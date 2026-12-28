@@ -1,0 +1,719 @@
+{
+  "id": "priscila",
+  "nome": "Priscila",
+  "identificacao": "Priscila, 24 anos, recepcionista",
+  "retrato": "res://arte/priscila.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Garganta",
+  "falas": [
+    [
+      "baixo",
+      "Minha garganta está péssima. Me passa uma amoxicilina?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 114,
+    "diastolica": 72,
+    "frequencia": 76
+  },
+  "balanca": "Balança: peso 61 kg, altura 1,63 m, IMC 23,0 kg/m²",
+  "recepcao": "Recepção: Priscila, 24 anos, feminino, recepcionista. Quer remédio para garganta.",
+  "historico": "Março de 2025, outra médica da UBS: resfriado.",
+  "exame": {
+    "Estado geral": "Bom estado geral, rouca. Tosse durante a consulta. Orientada.",
+    "Garganta": "Vermelha, sem placas. Úvula no meio.",
+    "Pescoço e axilas": "Sem linfonodos aumentados.",
+    "Pele": "Sem manchas.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Abdome": "Indolor. Baço não palpável.",
+    "Temperatura e SpO2": "Temperatura 36,6 °C. FR 16 irpm. Saturação 99% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pele": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "febre": "febre",
+    "tosse": "tosse e coriza"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que amoxicilina",
+        "curto": "Por que esse remédio?",
+        "pergunta": "Por que amoxicilina?",
+        "resposta": "Minha chefe tomou e sarou.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "inicio",
+        "rotulo": "Começo",
+        "pergunta": "Há quantos dias, e como começou?",
+        "resposta": "Três dias. Veio aos poucos.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Foi de repente?",
+            "Desde quando? Veio de repente ou aos poucos?"
+          ],
+          [
+            "O primeiro dia",
+            "Conte do primeiro dia: quando foi, e como começou?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre",
+        "pergunta": "Teve febre?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Temperatura",
+            "Mediu a temperatura? Teve febre?"
+          ],
+          [
+            "Calor e calafrio",
+            "Sentiu febre nesses dias?"
+          ]
+        ]
+      },
+      {
+        "id": "tosse",
+        "rotulo": "Tosse e coriza",
+        "pergunta": "Tem tosse, coriza ou rouquidão?",
+        "resposta": "Tudo isso. Estou sem voz.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Nariz e voz",
+            "E o nariz, a tosse, a voz: mudou alguma coisa?"
+          ],
+          [
+            "Junto com a garganta",
+            "Veio tosse, nariz escorrendo ou rouquidão junto?"
+          ]
+        ]
+      },
+      {
+        "id": "lados",
+        "rotulo": "Lado da dor",
+        "pergunta": "Dói dos dois lados? Consegue abrir a boca?",
+        "resposta": "Dos dois. Abro normal.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Abrir a boca",
+            "Consegue abrir bem a boca? Dói de um lado ou dos dois?"
+          ],
+          [
+            "Onde dói mais",
+            "Dói mais de um lado? E abrir a boca, consegue?"
+          ]
+        ]
+      },
+      {
+        "id": "corpo",
+        "rotulo": "Cansaço e caroços",
+        "pergunta": "Muito cansaço, caroços ou manchas no corpo?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O resto do corpo",
+            "E o resto do corpo: cansaço, caroço, mancha?"
+          ],
+          [
+            "Além da garganta",
+            "Além da garganta, notou cansaço demais, caroços ou manchas?"
+          ]
+        ]
+      },
+      {
+        "id": "reacao",
+        "rotulo": "Reação a antibiótico",
+        "pergunta": "Já passou mal com antibiótico? O que aconteceu?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de receitar",
+            "Antes de receitar: algum antibiótico já fez mal? Como foi?"
+          ],
+          [
+            "Alergia",
+            "Tem alergia a antibiótico? Conte o que aconteceu."
+          ]
+        ]
+      },
+      {
+        "id": "tomou",
+        "rotulo": "O que já tomou",
+        "pergunta": "O que já tomou?",
+        "resposta": "Mel com limão.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de vir",
+            "Antes de vir aqui, tomou o quê?"
+          ],
+          [
+            "Remédio de casa",
+            "Usou alguma coisa em casa para isso?"
+          ]
+        ]
+      },
+      {
+        "id": "camisinha",
+        "rotulo": "Relação sem camisinha",
+        "pergunta": "Pergunto a todos com febre e garganta: teve relação sem camisinha no último mês?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Uma pergunta reservada",
+            "Uma pergunta reservada, que faço a todos: relação sem camisinha no último mês?"
+          ],
+          [
+            "Vida sexual",
+            "Preciso perguntar da vida sexual: houve relação sem camisinha no último mês?"
+          ]
+        ]
+      },
+      {
+        "id": "p_voz",
+        "rotulo": "Trabalho com a voz",
+        "curto": "E no trabalho?",
+        "pergunta": "Trabalha com a voz?",
+        "resposta": "Recepção de clínica. Oitenta telefonemas por dia.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tosse"
+      },
+      {
+        "id": "p_mel",
+        "rotulo": "Efeito do mel",
+        "curto": "O mel ajudou?",
+        "pergunta": "O mel ajudou?",
+        "resposta": "Ajudou a minha gata, que lambeu a colher.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tomou"
+      },
+      {
+        "id": "p_casa",
+        "rotulo": "Alguém doente em casa",
+        "curto": "Mais alguém assim?",
+        "pergunta": "Tem mais alguém assim em casa?",
+        "resposta": "Meu irmão, semana passada. Ele não veio ao médico.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "inicio"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "inicio",
+      "febre",
+      "tosse",
+      "corpo"
+    ],
+    "principal": {
+      "Faringite viral": {
+        "vale": 1
+      },
+      "Gripe ou resfriado": {
+        "vale": 1
+      },
+      "Laringite": {
+        "vale": 0.8,
+        "nota": "Explica a rouquidão. O nariz e a garganta também estão no quadro."
+      }
+    },
+    "porque": "Tosse, coriza e rouquidão, sem febre, sem placas e sem linfonodo. Nenhum ponto a favor de estreptococo. É vírus, e passa sozinho.",
+    "seguranca": [
+      {
+        "texto": "perguntar por tosse e febre",
+        "porque": "São os itens que mais afastam o estreptococo.",
+        "quando": {
+          "perguntou": [
+            "tosse",
+            "febre"
+          ]
+        }
+      },
+      {
+        "texto": "combinar sinais para voltar",
+        "porque": "Febre que aparece, falta de ar, dor de um lado só ou mais de sete dias sem melhorar.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "não receitar antibiótico",
+        "porque": "Ele não encurta doença viral.",
+        "quando": {
+          "sem_remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ]
+        }
+      },
+      {
+        "texto": "remédio para a dor",
+        "porque": "É o que a alivia de verdade.",
+        "quando": {
+          "remedio": [
+            "Paracetamol",
+            "Dipirona"
+          ]
+        }
+      },
+      {
+        "texto": "explicar quanto dura",
+        "porque": "Ela pediu antibiótico porque está sofrendo. Quem sai sem prazo volta para pedir de novo.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "antibiótico",
+        "porque": "Não ajuda, pode dar diarreia e ensina a pedir da próxima vez.",
+        "quando": {
+          "remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ]
+        }
+      },
+      {
+        "texto": "hemograma",
+        "porque": "Não muda a conduta.",
+        "quando": {
+          "exame": [
+            "Hemograma"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Amigdalite estreptocócica": {
+        "porque": "Sem febre, com tosse e sem placas, a chance é muito baixa.",
+        "pista": [
+          "tosse",
+          "febre"
+        ]
+      },
+      "COVID-19": {
+        "porque": "Dá o mesmo quadro. Vale lembrar dela se alguém em casa tem risco.",
+        "pista": [
+          "tosse"
+        ]
+      }
+    },
+    "dados_do_exame": [
+      "Garganta"
+    ],
+    "mapa": {
+      "Faringite viral": [
+        "+tosse",
+        "+inicio",
+        "-febre",
+        "+Garganta"
+      ],
+      "Amigdalite estreptocócica": [
+        "-tosse",
+        "-febre",
+        "-Garganta"
+      ],
+      "COVID-19": [
+        "+tosse"
+      ]
+    }
+  },
+  "exames": {},
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "sintomas novos",
+      "r_tomou": "o que tomou, e por quantos dias"
+    },
+    "versoes": [
+      {
+        "nome": "foi_o_antibiotico",
+        "quando": {
+          "remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Sarei! Viu? Foi o antibiótico."
+          ]
+        ],
+        "respostas": {
+          "r_garganta": [
+            "Boa. Em uma semana passou.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O antibiótico, uns cinco dias.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Uma diarreia. Já parou.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_garganta",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "explicar que passaria sozinho",
+              "porque": "Se ninguém disser, ela pede de novo no próximo resfriado.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "antibiótico",
+              "porque": "Ela está bem.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Faringite viral": {
+              "vale": 1
+            },
+            "Gripe ou resfriado": {
+              "vale": 1
+            }
+          },
+          "porque": "Resfriado passa em cerca de uma semana, com ou sem antibiótico. Melhorar depois do remédio não prova que foi o remédio."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientada.",
+          "Garganta": "Sem alterações."
+        }
+      },
+      {
+        "nome": "ainda_rouca",
+        "quando": {
+          "passou_max": 4
+        },
+        "falas": [
+          [
+            "neutro",
+            "A voz está voltando. Ainda tusso."
+          ]
+        ],
+        "respostas": {
+          "r_garganta": [
+            "Menos que na semana passada.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O que passaram aqui. E mel.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_garganta",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "manter os sinais para voltar",
+              "porque": "Febre que aparece agora muda a história.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar quanto falta",
+              "porque": "Sem isso, ela procura outro lugar.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "antibiótico",
+              "porque": "Continua sendo vírus.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Faringite viral": {
+              "vale": 1
+            },
+            "Gripe ou resfriado": {
+              "vale": 1
+            }
+          },
+          "porque": "Poucos dias depois, é o esperado. A tosse costuma ser a última a ir embora."
+        },
+        "exame": {
+          "Garganta": "Menos vermelha, sem placas."
+        }
+      },
+      {
+        "nome": "passou",
+        "quando": {},
+        "falas": [
+          [
+            "sorriso",
+            "Passou. E a voz voltou: oitenta telefonemas hoje."
+          ]
+        ],
+        "respostas": {
+          "r_garganta": [
+            "Zerada.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O remédio da dor, dois dias. E mel.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_garganta",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "nenhum remédio a mais",
+              "porque": "Está bem.",
+              "quando": {
+                "sem_remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "antibiótico",
+              "porque": "Está bem.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Faringite viral": {
+              "vale": 1
+            },
+            "Gripe ou resfriado": {
+              "vale": 1
+            }
+          },
+          "porque": "Evoluiu como a maioria."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientada.",
+          "Garganta": "Sem alterações."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_garganta",
+        "rotulo": "Garganta",
+        "pergunta": "Como ficou a garganta?",
+        "outras": [
+          [
+            "Engolir",
+            "E engolir, ainda dói?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que tomou",
+        "pergunta": "O que tomou, e por quantos dias?",
+        "outras": [
+          [
+            "Até quando tomou",
+            "Tomou o quê, e até que dia?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: mancha, falta de ar, dor em outro lugar?",
+        "outras": [
+          [
+            "Outra coisa",
+            "Surgiu mancha, falta de ar ou dor em outro lugar?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "4a5578",
+    "pele": "c08a62",
+    "sapato": "6d4a55"
+  },
+  "braco": {
+    "circunferencia": 27
+  },
+  "andar": {}
+}

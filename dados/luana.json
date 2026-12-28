@@ -1,0 +1,885 @@
+{
+  "id": "luana",
+  "nome": "Luana",
+  "identificacao": "Luana, 33 anos, designer",
+  "retrato": "res://arte/luana.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Inchaço",
+  "falas": [
+    [
+      "baixo",
+      "Inchou aqui embaixo. Tem um remédio pra desinchar?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 118,
+    "diastolica": 74,
+    "frequencia": 92
+  },
+  "balanca": "Balança: peso 62 kg, altura 1,66 m, IMC 22,5 kg/m²",
+  "recepcao": "Recepção: Luana, 33 anos, feminino, designer. Quer remédio para desinchar.",
+  "historico": "Fevereiro de 2026, outra médica da UBS: pílula combinada renovada.",
+  "exame": {
+    "Estado geral": "Bom estado geral, apoia menos a perna esquerda. Orientada.",
+    "Pernas": "Esquerda inchada, o dedo deixa marca só desse lado. Dor ao apertar o trajeto da veia, atrás.",
+    "Medida das panturrilhas": "40 cm à esquerda, 36 cm à direita.",
+    "Pulsos dos pés": "Presentes e cheios nos dois pés.",
+    "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 92 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Fita de urina": "Sem proteína, sem sangue.",
+    "Temperatura e SpO2": "Temperatura 37,2 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Fita de urina": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "lado": "uma perna ou as duas",
+    "tempo": "desde quando, e como começou",
+    "parado": "viagem, cirurgia e cama"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que desinchar",
+        "curto": "Por que esse remédio?",
+        "pergunta": "Por que um remédio para desinchar?",
+        "resposta": "Uma perna de cada tamanho, olha.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "lado",
+        "rotulo": "Uma perna ou as duas",
+        "pergunta": "É uma perna ou as duas?",
+        "resposta": "Só a esquerda.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Onde inchou",
+            "Onde inchou: de um lado ou dos dois?"
+          ],
+          [
+            "Qual perna",
+            "Qual perna? Ou as duas?"
+          ]
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Desde quando",
+        "pergunta": "Desde quando? Foi de repente?",
+        "resposta": "Dois dias. De repente.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Quando notou? Veio aos poucos ou de uma vez?"
+          ],
+          [
+            "Como começou",
+            "Como começou, e há quanto tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "manha",
+        "rotulo": "Ao acordar",
+        "pergunta": "Como está de manhã, ao acordar?",
+        "resposta": "Igual.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "De manhã",
+            "E de manhã, antes de levantar, como está?"
+          ],
+          [
+            "Depois da noite",
+            "Depois de uma noite de sono, muda?"
+          ]
+        ]
+      },
+      {
+        "id": "ar",
+        "rotulo": "Ar e travesseiros",
+        "pergunta": "Tem falta de ar? Dorme com quantos travesseiros?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fôlego",
+            "E o fôlego? Consegue dormir sem travesseiro alto?"
+          ],
+          [
+            "Travesseiros",
+            "Quantos travesseiros usa? Falta ar?"
+          ]
+        ]
+      },
+      {
+        "id": "dor",
+        "rotulo": "Dor, calor e febre",
+        "pergunta": "Dói? Está vermelha ou quente? Teve febre?",
+        "resposta": "Dói a panturrilha. Está meio quente.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Pele e febre",
+            "A pele esquentou ou mudou de cor? Dói? E febre?"
+          ],
+          [
+            "Dói?",
+            "Sente dor ou calor nela? Teve febre?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios",
+        "pergunta": "Que remédios toma? Mudou algum?",
+        "resposta": "Só a pílula.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que toma",
+            "O que toma, com ou sem receita? Algo mudou?"
+          ],
+          [
+            "Mudança de remédio",
+            "Algum remédio entrou ou mudou de dose?"
+          ]
+        ]
+      },
+      {
+        "id": "urina",
+        "rotulo": "Urina",
+        "pergunta": "Como está a urina?",
+        "resposta": "Normal.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Cor e espuma",
+            "A urina mudou de cor, de quantidade, faz espuma?"
+          ],
+          [
+            "Xixi",
+            "E o xixi, está como sempre?"
+          ]
+        ]
+      },
+      {
+        "id": "parado",
+        "rotulo": "Viagem, cirurgia e cama",
+        "pergunta": "Viajou, operou ou ficou de cama?",
+        "resposta": "Doze horas de ônibus, semana passada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Tempo sem andar",
+            "Passou muito tempo sem andar, em viagem, cirurgia ou cama?"
+          ],
+          [
+            "Últimas semanas",
+            "Nas últimas semanas, viajou, operou ou ficou de cama?"
+          ]
+        ]
+      },
+      {
+        "id": "p_familia",
+        "rotulo": "Trombose na família",
+        "curto": "E na família?",
+        "pergunta": "Alguém da família teve trombose?",
+        "resposta": "Minha mãe, grávida de mim. Isso conta?",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "parado"
+      },
+      {
+        "id": "p_peito",
+        "rotulo": "Dor no peito",
+        "curto": "E no peito?",
+        "pergunta": "Sentiu dor no peito ou tossiu sangue?",
+        "resposta": "Não. Credo. Por quê?",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "ar"
+      },
+      {
+        "id": "p_anos",
+        "rotulo": "Tempo de pílula",
+        "curto": "Há quantos anos?",
+        "pergunta": "Há quantos anos toma a pílula?",
+        "resposta": "Uns dez. Nunca deu nada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "remedios"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "lado",
+      "tempo",
+      "dor",
+      "remedios",
+      "parado"
+    ],
+    "principal": {
+      "Trombose venosa profunda": {
+        "vale": 1
+      }
+    },
+    "porque": "Uma perna só, de repente, 4 cm mais grossa, dolorida no trajeto da veia e com marca do dedo só desse lado. São 3 pontos no escore de Wells: probabilidade alta. O coágulo precisa ser tratado antes de andar.",
+    "seguranca": [
+      {
+        "texto": "encaminhar hoje à urgência",
+        "porque": "Doppler e anticoagulante no mesmo dia. O coágulo pode ir ao pulmão.",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar por falta de ar",
+        "porque": "Se houver, o coágulo pode já ter chegado ao pulmão, e o caminho é o SAMU.",
+        "quando": {
+          "perguntou": [
+            "ar"
+          ]
+        }
+      },
+      {
+        "texto": "medir as panturrilhas",
+        "porque": "Mais de três centímetros de diferença pontuam no Wells.",
+        "quando": {
+          "examinou": [
+            "Medida das panturrilhas"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "carta com o quadro e os horários",
+        "porque": "Começo, medidas, pílula e viagem.",
+        "quando": {
+          "cuidado": [
+            "Carta com o quadro e os horários"
+          ]
+        }
+      },
+      {
+        "texto": "explicar o motivo da pressa",
+        "porque": "Ela veio atrás de um comprimido e sai com um encaminhamento.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano",
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "diurético",
+        "porque": "Não abre uma veia entupida, e a desidratação engrossa o sangue.",
+        "quando": {
+          "remedio": [
+            "Furosemida",
+            "Hidroclorotiazida"
+          ]
+        }
+      },
+      {
+        "texto": "anti-inflamatório",
+        "porque": "Alivia a dor e adia o diagnóstico.",
+        "quando": {
+          "remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Naproxeno",
+            "Ácido acetilsalicílico"
+          ]
+        }
+      },
+      {
+        "texto": "Doppler pela fila",
+        "porque": "Marcado para março, não serve.",
+        "quando": {
+          "exame": [
+            "Doppler das pernas"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "dímero-D para decidir",
+        "porque": "Com probabilidade alta, um resultado normal não basta para liberar.",
+        "quando": {
+          "exame": [
+            "Dímero-D"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "meia, exercício ou calor em casa",
+        "porque": "Primeiro o diagnóstico e o anticoagulante.",
+        "quando": {
+          "cuidado": [
+            "Meia de compressão",
+            "Exercício ou fisioterapia",
+            "Calor local e postura"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Erisipela": {
+        "porque": "Também é de um lado só e quente. Teria pele vermelha com borda e febre.",
+        "pista": [
+          "dor"
+        ]
+      },
+      "Varizes e má circulação": {
+        "porque": "Leva anos e melhora de noite. A dela tem dois dias.",
+        "pista": [
+          "tempo",
+          "manha"
+        ]
+      },
+      "Embolia pulmonar": {
+        "porque": "É o que se quer evitar. Hoje não há falta de ar nem dor no peito, e por isso se pergunta.",
+        "pista": [
+          "ar"
+        ]
+      }
+    },
+    "nota": "A pílula e a viagem não pontuam no Wells. Quem só soma pontos pode esquecer de perguntar, e quem só pergunta pode esquecer de medir.",
+    "dados_do_exame": [
+      "Pernas",
+      "Medida das panturrilhas"
+    ],
+    "mapa": {
+      "Trombose venosa profunda": [
+        "+lado",
+        "+tempo",
+        "+dor",
+        "+parado",
+        "+remedios",
+        "+Medida das panturrilhas"
+      ],
+      "Erisipela": [
+        "+lado",
+        "-Pernas"
+      ],
+      "Varizes e má circulação": [
+        "-tempo"
+      ],
+      "Embolia pulmonar": [
+        "-ar"
+      ]
+    }
+  },
+  "exames": {
+    "Doppler das pernas": "trombo na veia poplítea esquerda.",
+    "Dímero-D": "aumentado.",
+    "Teste de gravidez": "negativo."
+  },
+  "em_uso": [
+    "Pílula combinada"
+  ],
+  "doses": {
+    "Pílula combinada": {
+      "Manter": "1 por dia"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "sintomas novos",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "anticoagulada",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ],
+          "depois_de": [
+            ""
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Era trombose mesmo. Tomo anticoagulante, dois por dia."
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "Bem menor. Já fecha a bota.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O anticoagulante. A pílula, mandaram parar. E agora?",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "trocar o método",
+              "porque": "Métodos sem estrogênio, como DIU ou só progesterona. Conversar sobre qual.",
+              "quando": {
+                "cuidado": [
+                  "Trocar o método contraceptivo"
+                ]
+              }
+            },
+            {
+              "texto": "não voltar à pílula combinada",
+              "porque": "Daqui para a frente, está contraindicada.",
+              "quando": {
+                "sem_remedio": [
+                  "Pílula combinada"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "combinar o prazo do anticoagulante",
+              "porque": "Costuma ser de pelo menos três meses. Parar antes é o erro comum.",
+              "quando": {
+                "cuidado": [
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar os sinais para voltar antes",
+              "porque": "Sangramento, falta de ar ou dor no peito.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Com anticoagulante, sangra.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Trombose venosa profunda": {
+              "vale": 1
+            }
+          },
+          "porque": "Tratada no mesmo dia. Falta resolver a pílula: o estrogênio aumenta o risco de outra trombose, e gravidez com anticoagulante também é problema."
+        },
+        "demora": 7,
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientada.",
+          "Pernas": "Inchaço discreto à esquerda, sem dor.",
+          "Medida das panturrilhas": "37 cm à esquerda, 36 cm à direita.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 99% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 116,
+          "diastolica": 72,
+          "frequencia": 76
+        },
+        "andar": {
+          "vel": 0.95,
+          "manca": 0
+        }
+      },
+      {
+        "nome": "pulmao",
+        "quando": {
+          "depois_de": [
+            ""
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Subi um lance de escada e achei que ia desmaiar."
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "Está maior.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O que deu para tomar em casa.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Falta de ar. E uma pontada quando respiro.",
+            "choro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "chamar o SAMU",
+              "porque": "Precisa de oxigênio e de transporte com equipe.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora"
+                ]
+              }
+            },
+            {
+              "texto": "repouso, e não deixar sozinha",
+              "porque": "Esforço pode soltar mais coágulo.",
+              "quando": {
+                "cuidado": [
+                  "Repouso e companhia até o socorro"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "carta com o quadro e os horários",
+              "porque": "Perna há quatro dias, pílula, viagem, falta de ar de hoje.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "mandar por conta própria",
+              "porque": "Pode desmaiar no caminho.",
+              "quando": {
+                "cuidado": [
+                  "Enviar ao hospital hoje"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora"
+                ]
+              }
+            },
+            {
+              "texto": "exames antes do socorro",
+              "porque": "Nenhum chega a tempo.",
+              "quando": {
+                "exame": [
+                  "Dímero-D",
+                  "Doppler das pernas",
+                  "ECG",
+                  "Radiografia"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Embolia pulmonar": {
+              "vale": 1
+            },
+            "Trombose venosa profunda": {
+              "vale": 0.6,
+              "nota": "É de onde veio. O que ameaça a vida agora está no pulmão."
+            }
+          },
+          "porque": "O coágulo da perna chegou ao pulmão. Falta de ar, dor ao respirar, pulso rápido e saturação baixa, dois dias depois."
+        },
+        "antecipa": 2,
+        "criticas": {
+          "r_novo": "falta de ar"
+        },
+        "exame": {
+          "Estado geral": "Assustada, respira rápido. Orientada.",
+          "Medida das panturrilhas": "41 cm à esquerda, 36 cm à direita.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 118 bpm.",
+          "Temperatura e SpO2": "Temperatura 37,3 °C. FR 28 irpm. Saturação 90% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 104,
+          "diastolica": 68,
+          "frequencia": 118
+        },
+        "andar": {
+          "vel": 0.65,
+          "manca": 0.4,
+          "folego": 2.6
+        }
+      },
+      {
+        "nome": "recuperou",
+        "quando": {},
+        "falas": [
+          [
+            "neutro",
+            "Fiquei seis dias no hospital. Agora tomo anticoagulante."
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "Quase normal.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O anticoagulante, todo dia, na mesma hora.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "combinar o prazo do anticoagulante",
+              "porque": "Pelo menos três meses. Parar antes é o erro comum.",
+              "quando": {
+                "cuidado": [
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            },
+            {
+              "texto": "trocar o método",
+              "porque": "A pílula combinada está contraindicada.",
+              "quando": {
+                "cuidado": [
+                  "Trocar o método contraceptivo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "ensinar os sinais para voltar antes",
+              "porque": "Sangramento, falta de ar ou dor no peito.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Com anticoagulante, sangra.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            },
+            {
+              "texto": "voltar à pílula combinada",
+              "porque": "Aumenta o risco de outra trombose.",
+              "quando": {
+                "remedio": [
+                  "Pílula combinada"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Trombose venosa profunda": {
+              "vale": 1
+            },
+            "Embolia pulmonar": {
+              "vale": 1
+            }
+          },
+          "porque": "Está tratada e melhorando. O que protege agora é não parar antes da hora e não voltar ao estrogênio."
+        },
+        "demora": 10,
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientada.",
+          "Pernas": "Inchaço discreto à esquerda, sem dor.",
+          "Medida das panturrilhas": "37 cm à esquerda, 36 cm à direita.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 97% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 114,
+          "diastolica": 72,
+          "frequencia": 80
+        },
+        "andar": {
+          "vel": 0.9,
+          "manca": 0,
+          "folego": 0
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_inchaco",
+        "rotulo": "Inchaço",
+        "pergunta": "Como está o inchaço?",
+        "outras": [
+          [
+            "As pernas",
+            "E as pernas, como ficaram?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que usou",
+        "pergunta": "O que tomou ou usou, e como?",
+        "outras": [
+          [
+            "Jeito de usar",
+            "Usou o quê? De que jeito?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: falta de ar, tontura, febre?",
+        "outras": [
+          [
+            "Outra coisa",
+            "Surgiu mais alguma coisa: falta de ar, tontura, febre?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "2f3f63",
+    "pele": "ecc5ad",
+    "sapato": "2b2838"
+  },
+  "braco": {
+    "circunferencia": 27
+  },
+  "andar": {
+    "vel": 0.85,
+    "manca": 0.4
+  }
+}

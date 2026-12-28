@@ -1877,5 +1877,2033 @@
     ]
    }
   ]
+ },
+ "priscila": {
+  "boa": {
+   "remedios": {
+    "Dipirona": "500 mg de 6 em 6 horas, se doer"
+   },
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Explicar a hipótese e o plano",
+    "Combinar sinais para voltar antes"
+   ],
+   "principal": "Faringite viral",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Amigdalite estreptocócica",
+    "COVID-19"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "foi_o_antibiotico",
+    "mostra": "Recebeu antibiótico",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Amoxicilina": "500 mg de 8 em 8 horas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "ainda_rouca",
+    "mostra": "Voltou em 3 dias",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Dipirona": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Explicar a hipótese e o plano"
+       ]
+      },
+      "dias": 3
+     }
+    ]
+   },
+   {
+    "versao": "passou",
+    "mostra": "Sarou sem antibiótico",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Dipirona": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Explicar a hipótese e o plano"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   }
+  ]
+ },
+ "caio": {
+  "boa": {
+   "remedios": {
+    "Penicilina benzatina": "1.200.000 UI no músculo, dose única",
+    "Dipirona": "500 mg de 6 em 6 horas, se doer"
+   },
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Explicar a hipótese e o plano",
+    "Combinar sinais para voltar antes"
+   ],
+   "principal": "Amigdalite estreptocócica",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Faringite viral",
+    "Mononucleose"
+   ],
+   "retorno": 3
+  },
+  "voltas": [
+   {
+    "versao": "dose_unica",
+    "mostra": "Tomou a benzatina",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Penicilina benzatina": "1.200.000 UI, dose única"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 3
+     }
+    ]
+   },
+   {
+    "versao": "parou_cedo",
+    "mostra": "Parou no terceiro dia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Amoxicilina": "500 mg de 8 em 8 horas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "dez_dias",
+    "mostra": "Amoxicilina com prazo",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Amoxicilina": "500 mg de 8 em 8 horas, 10 dias"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Combinar o prazo do tratamento"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "outro_antibiotico",
+    "mostra": "Tomou azitromicina",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Azitromicina": "uma vez por dia"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "sem_tratamento",
+    "mostra": "Não recebeu antibiótico",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Dipirona": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   }
+  ]
+ },
+ "julia": {
+  "boa": {
+   "remedios": {
+    "Dipirona": "500 mg de 6 em 6 horas, se doer"
+   },
+   "em_uso": {},
+   "exames": [
+    "Hemograma",
+    "Teste rápido de HIV"
+   ],
+   "cuidados": [
+    "Sem esporte de contato",
+    "Combinar sinais para voltar antes",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Mononucleose",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Infecção aguda pelo HIV",
+    "Amigdalite estreptocócica",
+    "Toxoplasmose"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "manchas",
+    "mostra": "Tomou amoxicilina",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Amoxicilina": "500 mg de 8 em 8 horas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "handebol",
+    "mostra": "Fez o hemograma",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Dipirona": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {},
+       "exames": [
+        "Hemograma"
+       ],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "arrastando",
+    "mostra": "Sem exames",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Dipirona": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   }
+  ]
+ },
+ "wesley": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {
+    "Amoxicilina": "Suspender"
+   },
+   "exames": [],
+   "cuidados": [
+    "Enviar ao hospital hoje",
+    "Carta com o quadro e os horários",
+    "Envolver alguém da família"
+   ],
+   "principal": "Abscesso peritonsilar",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Amigdalite estreptocócica",
+    "Mononucleose"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "drenado",
+    "mostra": "Foi drenado no mesmo dia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Enviar ao hospital hoje"
+       ]
+      },
+      "dias": 4
+     }
+    ]
+   },
+   {
+    "versao": "sufocando",
+    "mostra": "Ficou com o antibiótico",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Amoxicilina-clavulanato": "de 8 em 8 horas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 1
+     }
+    ]
+   },
+   {
+    "versao": "drenado",
+    "mostra": "Piorou, depois foi drenado",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Clindamicina": "de 6 em 6 horas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 1
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Chamar o SAMU agora"
+       ]
+      },
+      "dias": 4
+     }
+    ]
+   },
+   {
+    "versao": "bem",
+    "mostra": "Terminou o tratamento",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Enviar ao hospital hoje"
+       ]
+      },
+      "dias": 4
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Combinar o prazo do tratamento"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   }
+  ]
+ },
+ "rita": {
+  "boa": {
+   "remedios": {
+    "Azitromicina": "500 mg uma vez por dia, 5 dias",
+    "Dipirona": "500 mg de 6 em 6 horas, se doer"
+   },
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Registrar reação a remédio",
+    "Combinar o prazo do tratamento",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Amigdalite estreptocócica",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Faringite viral",
+    "Mononucleose"
+   ],
+   "retorno": 3
+  },
+  "voltas": [
+   {
+    "versao": "reacao",
+    "mostra": "Tomou cefalexina",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Cefalexina": "500 mg de 6 em 6 horas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 1
+     }
+    ]
+   },
+   {
+    "versao": "depois_da_reacao",
+    "mostra": "Depois da reação",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Amoxicilina": "500 mg de 8 em 8 horas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 1
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Adrenalina": "0,5 mg no músculo"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Chamar o SAMU agora"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "copia",
+    "mostra": "Tomou azitromicina",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Azitromicina": "500 mg uma vez por dia, 5 dias"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Combinar o prazo do tratamento",
+        "Registrar reação a remédio"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "sem_tratamento",
+    "mostra": "Sem antibiótico",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Dipirona": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   }
+  ]
+ },
+ "diego": {
+  "boa": {
+   "remedios": {
+    "Dipirona": "500 mg de 6 em 6 horas, se doer"
+   },
+   "em_uso": {},
+   "exames": [
+    "Teste rápido de HIV",
+    "Teste rápido de sífilis",
+    "Carga viral do HIV"
+   ],
+   "cuidados": [
+    "Camisinha até o resultado",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Infecção aguda pelo HIV",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Mononucleose",
+    "Sífilis",
+    "Dengue"
+   ],
+   "retorno": 14
+  },
+  "voltas": [
+   {
+    "versao": "detectavel",
+    "mostra": "Pediu a carga viral",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Dipirona": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {},
+       "exames": [
+        "Teste rápido de HIV",
+        "Carga viral do HIV"
+       ],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "esperando",
+    "mostra": "Voltou antes do resultado",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Dipirona": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {},
+       "exames": [
+        "Teste rápido de HIV",
+        "Carga viral do HIV"
+       ],
+       "cuidados": []
+      },
+      "dias": 3
+     }
+    ]
+   },
+   {
+    "versao": "negativo",
+    "mostra": "Só o teste rápido",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Dipirona": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {},
+       "exames": [
+        "Teste rápido de HIV"
+       ],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "sarou",
+    "mostra": "Sem nenhum teste",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Amoxicilina": "500 mg de 8 em 8 horas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   }
+  ]
+ },
+ "lucia": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [
+    "Pesquisa de H. pylori"
+   ],
+   "cuidados": [
+    "Explicar a hipótese e o plano",
+    "Combinar sinais para voltar antes"
+   ],
+   "principal": "Dispepsia não investigada",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Refluxo",
+    "Úlcera péptica",
+    "Dispepsia por anti-inflamatório"
+   ],
+   "retorno": 28
+  },
+  "voltas": [
+   {
+    "versao": "curou",
+    "mostra": "Tratou a bactéria",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Pesquisa de H. pylori"
+       ],
+       "cuidados": []
+      },
+      "dias": 14
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Amoxicilina": "1 g de 12 em 12 horas",
+        "Claritromicina": "500 mg de 12 em 12 horas",
+        "Omeprazol": "20 mg de 12 em 12 horas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Combinar o prazo do tratamento"
+       ]
+      },
+      "dias": 42
+     }
+    ]
+   },
+   {
+    "versao": "falso_negativo",
+    "mostra": "Omeprazol e teste juntos",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": "20 mg, 30 minutos antes do café, por 8 semanas"
+       },
+       "em_uso": {},
+       "exames": [
+        "Pesquisa de H. pylori"
+       ],
+       "cuidados": [
+        "Combinar o prazo do tratamento"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "positivo",
+    "mostra": "Testou antes de tratar",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Pesquisa de H. pylori"
+       ],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "sem_prazo",
+    "mostra": "Omeprazol sem prazo",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": "20 mg em jejum"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 56
+     }
+    ]
+   },
+   {
+    "versao": "com_prazo",
+    "mostra": "Omeprazol com prazo",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": "20 mg, 30 minutos antes do café, por 8 semanas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Combinar o prazo do tratamento"
+       ]
+      },
+      "dias": 42
+     }
+    ]
+   },
+   {
+    "versao": "na_mesma",
+    "mostra": "Não testou nem tratou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "jorge": {
+  "boa": {
+   "remedios": {
+    "Omeprazol": "20 mg, 30 minutos antes do café, por 8 semanas",
+    "Paracetamol": "500 mg de 6 em 6 horas, se doer"
+   },
+   "em_uso": {
+    "Naproxeno": "Suspender"
+   },
+   "exames": [],
+   "cuidados": [
+    "Avisar: sem anti-inflamatório",
+    "Combinar sinais para voltar antes",
+    "Exercício ou fisioterapia",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Dispepsia por anti-inflamatório",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Úlcera péptica",
+    "Dispepsia não investigada",
+    "Lombalgia"
+   ],
+   "retorno": 28
+  },
+  "voltas": [
+   {
+    "versao": "depois_do_hospital",
+    "mostra": "Sangrou e foi ao hospital",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": "20 mg, 30 minutos antes do café, por 8 semanas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": "20 mg, 30 minutos antes do café, por 8 semanas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Naproxeno": "Suspender"
+       },
+       "exames": [],
+       "cuidados": [
+        "Enviar ao hospital hoje"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "sangrou",
+    "mostra": "Melhorou e depois sangrou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": "20 mg, 30 minutos antes do café, por 8 semanas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": "20 mg, 30 minutos antes do café, por 8 semanas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "coluna",
+    "mostra": "Naproxeno suspenso",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": "20 mg, 30 minutos antes do café, por 8 semanas"
+       },
+       "em_uso": {
+        "Naproxeno": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "otimo",
+    "mostra": "Só somou o omeprazol",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": "20 mg, 30 minutos antes do café, por 8 semanas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "igual",
+    "mostra": "Nada mudou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   }
+  ]
+ },
+ "dalva": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [
+    "Endoscopia",
+    "Hemograma"
+   ],
+   "cuidados": [
+    "Pedir com prioridade e acompanhar",
+    "Explicar a hipótese e o plano",
+    "Envolver alguém da família"
+   ],
+   "principal": "Dispepsia com sinais de alarme",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Câncer",
+    "Úlcera péptica",
+    "Anemia"
+   ],
+   "retorno": 14
+  },
+  "voltas": [
+   {
+    "versao": "lesao",
+    "mostra": "Endoscopia com prioridade",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Endoscopia",
+        "Hemograma"
+       ],
+       "cuidados": [
+        "Pedir com prioridade e acompanhar"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "esperou",
+    "mostra": "Tratou antes de investigar",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": "20 mg, 30 minutos antes do café, por 8 semanas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 56
+     }
+    ]
+   },
+   {
+    "versao": "na_fila",
+    "mostra": "Pediu, sem prioridade",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Endoscopia"
+       ],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "na_fila",
+    "mostra": "Voltou antes do exame",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Endoscopia"
+       ],
+       "cuidados": [
+        "Pedir com prioridade e acompanhar"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   }
+  ]
+ },
+ "nilton": {
+  "boa": {
+   "remedios": {
+    "Ácido acetilsalicílico": "200 mg mastigados agora"
+   },
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Chamar o SAMU agora",
+    "Repouso e companhia até o socorro",
+    "Carta com o quadro e os horários"
+   ],
+   "principal": "Síndrome coronariana aguda",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Refluxo",
+    "Úlcera péptica",
+    "Transtorno de pânico"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "stent",
+    "mostra": "SAMU na hora",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ácido acetilsalicílico": "200 mg mastigados agora"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Chamar o SAMU agora",
+        "Repouso e companhia até o socorro"
+       ]
+      },
+      "dias": 21
+     }
+    ]
+   },
+   {
+    "versao": "fraco",
+    "mostra": "Levou omeprazol",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": "20 mg em jejum"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "ladeira",
+    "mostra": "Depois do hospital",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ácido acetilsalicílico": "200 mg mastigados agora"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Chamar o SAMU agora"
+       ]
+      },
+      "dias": 21
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Peso, sono e atividade física"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "helio": {
+  "boa": {
+   "remedios": {
+    "Omeprazol": "20 mg, 30 minutos antes do café, por 8 semanas"
+   },
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Ensinar como tomar ou usar",
+    "Cabeceira alta e jantar cedo",
+    "Peso, sono e atividade física",
+    "Combinar o prazo do tratamento"
+   ],
+   "principal": "Refluxo",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Dispepsia não investigada",
+    "Síndrome coronariana aguda",
+    "Úlcera péptica"
+   ],
+   "retorno": 56
+  },
+  "voltas": [
+   {
+    "versao": "parou_bem",
+    "mostra": "Melhorou e parou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": "20 mg, 30 minutos antes do café, por 8 semanas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Ensinar como tomar ou usar",
+        "Cabeceira alta e jantar cedo",
+        "Combinar o prazo do tratamento"
+       ]
+      },
+      "dias": 56
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Cabeceira alta e jantar cedo"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "dorme",
+    "mostra": "Tomou antes do café",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": "20 mg, 30 minutos antes do café, por 8 semanas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Ensinar como tomar ou usar",
+        "Cabeceira alta e jantar cedo"
+       ]
+      },
+      "dias": 56
+     }
+    ]
+   },
+   {
+    "versao": "quando_queima",
+    "mostra": "Tomou quando queimava",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": "20 mg por dia"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 56
+     }
+    ]
+   },
+   {
+    "versao": "igual",
+    "mostra": "Nada mudou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "tereza": {
+  "boa": {
+   "remedios": {
+    "Dipirona": "500 mg na crise, de 6 em 6 horas"
+   },
+   "em_uso": {},
+   "exames": [
+    "Ultrassom de abdome"
+   ],
+   "cuidados": [
+    "Combinar sinais para voltar antes",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Cólica biliar",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Dispepsia não investigada",
+    "Refluxo",
+    "Síndrome coronariana aguda"
+   ],
+   "retorno": 14
+  },
+  "voltas": [
+   {
+    "versao": "operou",
+    "mostra": "Inflamou e foi operada",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": "20 mg, 30 minutos antes do café, por 8 semanas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 21
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Enviar ao hospital hoje"
+       ]
+      },
+      "dias": 10
+     }
+    ]
+   },
+   {
+    "versao": "febre",
+    "mostra": "Levou omeprazol",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": "20 mg, 30 minutos antes do café, por 8 semanas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 21
+     }
+    ]
+   },
+   {
+    "versao": "calculos",
+    "mostra": "Fez o ultrassom",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Dipirona": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {},
+       "exames": [
+        "Ultrassom de abdome"
+       ],
+       "cuidados": [
+        "Combinar sinais para voltar antes"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "esperando_cirurgia",
+    "mostra": "Na fila da cirurgia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Dipirona": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {},
+       "exames": [
+        "Ultrassom de abdome"
+       ],
+       "cuidados": [
+        "Combinar sinais para voltar antes"
+       ]
+      },
+      "dias": 14
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Dipirona": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Encaminhar ao especialista",
+        "Combinar sinais para voltar antes"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "crises",
+    "mostra": "Voltou antes do ultrassom",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Dipirona": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {},
+       "exames": [
+        "Ultrassom de abdome"
+       ],
+       "cuidados": []
+      },
+      "dias": 3
+     }
+    ]
+   }
+  ]
+ },
+ "sonia": {
+  "boa": {
+   "remedios": {
+    "Losartana": "50 mg de manhã"
+   },
+   "em_uso": {
+    "Anlodipino": "Reduzir"
+   },
+   "exames": [
+    "Creatinina",
+    "Potássio"
+   ],
+   "cuidados": [
+    "Explicar a hipótese e o plano",
+    "Combinar sinais para voltar antes"
+   ],
+   "principal": "Edema por medicamento",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Insuficiência cardíaca",
+    "Doença renal crônica",
+    "Varizes e má circulação"
+   ],
+   "retorno": 28
+  },
+  "voltas": [
+   {
+    "versao": "ajustou",
+    "mostra": "Reduziu e associou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Losartana": "50 mg de manhã"
+       },
+       "em_uso": {
+        "Anlodipino": "Reduzir"
+       },
+       "exames": [
+        "Creatinina",
+        "Potássio"
+       ],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "so_suspendeu",
+    "mostra": "Só suspendeu",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Anlodipino": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "reduziu",
+    "mostra": "Só reduziu",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Anlodipino": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "cascata",
+    "mostra": "Levou diurético",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Furosemida": "40 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "igual",
+    "mostra": "Nada mudou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "geraldo": {
+  "boa": {
+   "remedios": {
+    "Furosemida": "40 mg, 1 comprimido de manhã"
+   },
+   "em_uso": {
+    "Ibuprofeno": "Suspender"
+   },
+   "exames": [
+    "Creatinina",
+    "Sódio",
+    "Potássio",
+    "ECG",
+    "Ecocardiograma"
+   ],
+   "cuidados": [
+    "Combinar sinais para voltar antes",
+    "Pesar-se todo dia",
+    "Avisar: sem anti-inflamatório",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Insuficiência cardíaca",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Síndrome nefrótica",
+    "Doença renal crônica",
+    "Edema por medicamento"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "compensado",
+    "mostra": "Tratado, dois retornos depois",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Furosemida": "40 mg de manhã"
+       },
+       "em_uso": {
+        "Ibuprofeno": "Suspender"
+       },
+       "exames": [
+        "Creatinina",
+        "Sódio",
+        "Potássio",
+        "ECG",
+        "Ecocardiograma"
+       ],
+       "cuidados": [
+        "Pesar-se todo dia"
+       ]
+      },
+      "dias": 7
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Furosemida": "40 mg de manhã",
+        "Paracetamol": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Avisar: sem anti-inflamatório",
+        "Pesar-se todo dia"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "do_hospital",
+    "mostra": "Foi ao hospital",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Ibuprofeno": "Suspender"
+       },
+       "exames": [],
+       "cuidados": [
+        "Enviar ao hospital hoje"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "melhor",
+    "mostra": "Furosemida, sem ibuprofeno",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Furosemida": "40 mg de manhã"
+       },
+       "em_uso": {
+        "Ibuprofeno": "Suspender"
+       },
+       "exames": [
+        "Creatinina",
+        "Sódio",
+        "Potássio"
+       ],
+       "cuidados": [
+        "Pesar-se todo dia"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "rim",
+    "mostra": "Furosemida, com ibuprofeno",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Furosemida": "40 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "pior",
+    "mostra": "Ficou sem tratamento",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Ecocardiograma"
+       ],
+       "cuidados": []
+      },
+      "dias": 5
+     }
+    ]
+   }
+  ]
+ },
+ "vera": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Meia de compressão",
+    "Ensinar como tomar ou usar",
+    "Elevar as pernas",
+    "Exercício ou fisioterapia",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Varizes e má circulação",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Trombose venosa profunda",
+    "Insuficiência cardíaca",
+    "Edema por medicamento"
+   ],
+   "retorno": 56
+  },
+  "voltas": [
+   {
+    "versao": "leve",
+    "mostra": "Meia, com explicação",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Meia de compressão",
+        "Ensinar como tomar ou usar",
+        "Elevar as pernas"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "gaveta",
+    "mostra": "Meia, sem explicação",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Meia de compressão"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "banheiro",
+    "mostra": "Levou diurético",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Furosemida": "40 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "igual",
+    "mostra": "Nada mudou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "luana": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Enviar ao hospital hoje",
+    "Carta com o quadro e os horários",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Trombose venosa profunda",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Erisipela",
+    "Varizes e má circulação",
+    "Embolia pulmonar"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "anticoagulada",
+    "mostra": "Foi à urgência no mesmo dia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Enviar ao hospital hoje",
+        "Carta com o quadro e os horários"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "pulmao",
+    "mostra": "Foi para casa",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Furosemida": "40 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 2
+     }
+    ]
+   },
+   {
+    "versao": "recuperou",
+    "mostra": "Depois do hospital",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Doppler das pernas"
+       ],
+       "cuidados": []
+      },
+      "dias": 2
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Chamar o SAMU agora"
+       ]
+      },
+      "dias": 10
+     }
+    ]
+   }
+  ]
+ },
+ "igor": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [
+    "Exame de urina",
+    "Proteína e creatinina na urina",
+    "Albumina",
+    "Creatinina"
+   ],
+   "cuidados": [
+    "Encaminhar ao especialista",
+    "Combinar sinais para voltar antes",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Síndrome nefrótica",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Insuficiência cardíaca",
+    "Doença do fígado",
+    "Doença renal crônica"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "na_nefro",
+    "mostra": "Chegou à nefrologia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Proteína e creatinina na urina",
+        "Albumina",
+        "Creatinina"
+       ],
+       "cuidados": [
+        "Encaminhar ao especialista",
+        "Combinar sinais para voltar antes"
+       ]
+      },
+      "dias": 7
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Encaminhar ao especialista",
+        "Combinar sinais para voltar antes"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "trombose",
+    "mostra": "Levou só diurético",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Furosemida": "40 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "confirmou",
+    "mostra": "Fez os exames",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Proteína e creatinina na urina",
+        "Albumina",
+        "Creatinina"
+       ],
+       "cuidados": [
+        "Encaminhar ao especialista",
+        "Combinar sinais para voltar antes"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "sem_exame",
+    "mostra": "Ficou sem investigar",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   }
+  ]
+ },
+ "fatima": {
+  "boa": {
+   "remedios": {
+    "Cefalexina": "1 g de 6 em 6 horas, 7 dias"
+   },
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Combinar sinais para voltar antes",
+    "Marcar a borda com caneta",
+    "Tratar a micose dos pés",
+    "Elevar as pernas",
+    "Combinar o prazo do tratamento"
+   ],
+   "principal": "Erisipela",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Celulite",
+    "Trombose venosa profunda",
+    "Varizes e má circulação"
+   ],
+   "retorno": 3
+  },
+  "voltas": [
+   {
+    "versao": "voltou",
+    "mostra": "Esqueceu a micose",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Cefalexina": "1 g de 6 em 6 horas, 7 dias"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 3
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Cefalexina": "1 g de 6 em 6 horas, até completar 7 dias"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Combinar o prazo do tratamento"
+       ]
+      },
+      "dias": 112
+     }
+    ]
+   },
+   {
+    "versao": "sarou",
+    "mostra": "Tratou também a micose",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Cefalexina": "1 g de 6 em 6 horas, 7 dias"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Tratar a micose dos pés"
+       ]
+      },
+      "dias": 3
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Cefalexina": "1 g de 6 em 6 horas, até completar 7 dias"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Tratar a micose dos pés"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "do_hospital",
+    "mostra": "Foi ao hospital",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Enviar ao hospital hoje"
+       ]
+      },
+      "dias": 5
+     }
+    ]
+   },
+   {
+    "versao": "recuou",
+    "mostra": "Antibiótico certo",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Cefalexina": "1 g de 6 em 6 horas, 7 dias"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Marcar a borda com caneta"
+       ]
+      },
+      "dias": 3
+     }
+    ]
+   },
+   {
+    "versao": "avancou",
+    "mostra": "Ficou sem antibiótico",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Furosemida": "40 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 2
+     }
+    ]
+   }
+  ]
  }
 }

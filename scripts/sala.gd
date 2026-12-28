@@ -8,6 +8,7 @@ const VEL := 1.9 # metros por segundo
 const LARGURA := 0.2 # folga do corpo até os móveis
 const ASSENTO := Vector3(0, 0, -1.3)
 const AO_LADO := Vector3(-0.62, 0, -1.35) # de onde se senta na cadeira do paciente
+const JUNTO := Vector3(-0.62, 0, -1.5) # onde fica de pé quem veio com alguém
 const VAO := Rect2(-1.65, -3.2, 0.9, 0.7) # a passagem da porta
 const DE_LONGE := 6.0 # até onde o olhar alcança um objeto do consultório
 # Onde não se pisa: mesa, cadeiras, maca, armário e balança (x, z, largura, profundidade).
@@ -22,6 +23,7 @@ var cam: Camera3D
 var paciente: Sprite3D
 var assento: Node3D # gira com quem está sentado
 var _sombra: MeshInstance3D
+var ao_lado: Pessoa # a criança de pé, ou quem a trouxe, sentado enquanto ela se pesa
 var folha: Node3D # a porta, presa pela dobradiça
 var porta_aberta := false
 var unidade: Unidade # nula na tela inicial
@@ -47,6 +49,9 @@ func _ready() -> void:
 	_luzes()
 
 func esvaziar() -> void:
+	if ao_lado:
+		ao_lado.free()
+		ao_lado = null
 	if pesagem:
 		pesagem.desfazer()
 		pesagem.free()
@@ -63,7 +68,12 @@ func esvaziar() -> void:
 func sentar(caso: Dictionary) -> void:
 	esvaziar()
 	expressao = "neutro"
-	paciente = Corpo.folha(caso.id)
+	var senta: Dictionary = caso.get("acompanhante", caso) # quem veio com alguém fica de pé, ao lado
+	if caso.has("acompanhante"):
+		ao_lado = Pessoa.new(caso)
+		add_child(ao_lado)
+		ao_lado.position = JUNTO
+	paciente = Corpo.folha(senta.id)
 	assento.add_child(paciente)
 	_sombra = Corpo.sombra(Vector2(0.56, 0.5))
 	_sombra.position.z = 0.2
@@ -76,7 +86,11 @@ func pesar(caso: Dictionary) -> void: # a pessoa deixa a cadeira; quem a mostra 
 		if fora():
 			ir_para(ATRAS_DA_MESA)
 		lugar = ATRAS_DA_MESA
-	pesagem = Pesagem.new(caso, unidade.rota(AO_LADO, Pesagem.FRENTE), regua, visor)
+	if caso.has("acompanhante"):
+		ao_lado = Pessoa.new(caso.acompanhante)
+		add_child(ao_lado)
+		ao_lado.sentar_ja(Transform3D(Basis(), ASSENTO))
+	pesagem = Pesagem.new(caso, unidade.rota(JUNTO if ao_lado else AO_LADO, Pesagem.FRENTE), regua, visor)
 	add_child(pesagem)
 
 func levantar() -> void:
@@ -168,6 +182,9 @@ func _process(delta: float) -> void:
 	cam.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(abertura / 2.0)) * size.y / 180.0))
 	folha.rotation.y = move_toward(folha.rotation.y, deg_to_rad(100.0) if porta_aberta else 0.0, delta * 4.0)
 	assento.rotation.y = atan2(cam.position.x - assento.position.x, cam.position.z - assento.position.z)
+	if ao_lado:
+		ao_lado.passar(delta)
+		ao_lado.mostrar(cam)
 	if paciente:
 		var pisca := expressao == "neutro" and fmod(_tempo, 3.6) > 3.45
 		var linha := Corpo.Linha.SENTADO_RESPIRA if fmod(_tempo, 3.2) > 1.6 else Corpo.Linha.SENTADO

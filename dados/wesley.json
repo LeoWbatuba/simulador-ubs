@@ -1,0 +1,770 @@
+{
+  "id": "wesley",
+  "nome": "Wesley",
+  "identificacao": "Wesley, 31 anos, pintor",
+  "retrato": "res://arte/wesley.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Garganta",
+  "falas": [
+    [
+      "baixo",
+      "Minha garganta está péssima. Me passa uma amoxicilina?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 128,
+    "diastolica": 80,
+    "frequencia": 108
+  },
+  "balanca": "Balança: peso 79 kg, altura 1,75 m, IMC 25,8 kg/m²",
+  "recepcao": "Recepção: Wesley, 31 anos, masculino, pintor. Quer remédio para garganta.",
+  "historico": "Sem consultas anteriores.",
+  "exame": {
+    "Estado geral": "Voz abafada, cabeça inclinada, segura um lenço. Orientado.",
+    "Garganta": "Abre pouco a boca. Placas. O lado direito está abaulado e empurra a úvula para a esquerda.",
+    "Pescoço e axilas": "Linfonodo aumentado e doloroso na frente do pescoço, à direita.",
+    "Pele": "Sem manchas.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 108 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Abdome": "Indolor. Baço não palpável.",
+    "Temperatura e SpO2": "Temperatura 38,6 °C. FR 20 irpm. Saturação 97% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pele": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "lados": "dor de um lado e boca que não abre",
+    "Garganta": "a garganta"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que amoxicilina",
+        "curto": "Por que esse remédio?",
+        "pergunta": "Por que amoxicilina?",
+        "resposta": "Já comecei. Só falta a receita.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "inicio",
+        "rotulo": "Começo",
+        "pergunta": "Há quantos dias, e como começou?",
+        "resposta": "Cinco dias. Piorou de anteontem pra cá.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Foi de repente?",
+            "Desde quando? Veio de repente ou aos poucos?"
+          ],
+          [
+            "O primeiro dia",
+            "Conte do primeiro dia: quando foi, e como começou?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre",
+        "pergunta": "Teve febre?",
+        "resposta": "Tenho. Com calafrio.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Temperatura",
+            "Mediu a temperatura? Teve febre?"
+          ],
+          [
+            "Calor e calafrio",
+            "Sentiu febre nesses dias?"
+          ]
+        ]
+      },
+      {
+        "id": "tosse",
+        "rotulo": "Tosse e coriza",
+        "pergunta": "Tem tosse, coriza ou rouquidão?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Nariz e voz",
+            "E o nariz, a tosse, a voz: mudou alguma coisa?"
+          ],
+          [
+            "Junto com a garganta",
+            "Veio tosse, nariz escorrendo ou rouquidão junto?"
+          ]
+        ]
+      },
+      {
+        "id": "lados",
+        "rotulo": "Lado da dor",
+        "pergunta": "Dói dos dois lados? Consegue abrir a boca?",
+        "resposta": "Só do direito. Não abre mais que isso.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Abrir a boca",
+            "Consegue abrir bem a boca? Dói de um lado ou dos dois?"
+          ],
+          [
+            "Onde dói mais",
+            "Dói mais de um lado? E abrir a boca, consegue?"
+          ]
+        ]
+      },
+      {
+        "id": "corpo",
+        "rotulo": "Cansaço e caroços",
+        "pergunta": "Muito cansaço, caroços ou manchas no corpo?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O resto do corpo",
+            "E o resto do corpo: cansaço, caroço, mancha?"
+          ],
+          [
+            "Além da garganta",
+            "Além da garganta, notou cansaço demais, caroços ou manchas?"
+          ]
+        ]
+      },
+      {
+        "id": "reacao",
+        "rotulo": "Reação a antibiótico",
+        "pergunta": "Já passou mal com antibiótico? O que aconteceu?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de receitar",
+            "Antes de receitar: algum antibiótico já fez mal? Como foi?"
+          ],
+          [
+            "Alergia",
+            "Tem alergia a antibiótico? Conte o que aconteceu."
+          ]
+        ]
+      },
+      {
+        "id": "tomou",
+        "rotulo": "O que já tomou",
+        "pergunta": "O que já tomou?",
+        "resposta": "Amoxicilina, três dias. Sobrou da minha filha.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Amoxicilina"
+        ],
+        "outras": [
+          [
+            "Antes de vir",
+            "Antes de vir aqui, tomou o quê?"
+          ],
+          [
+            "Remédio de casa",
+            "Usou alguma coisa em casa para isso?"
+          ]
+        ]
+      },
+      {
+        "id": "camisinha",
+        "rotulo": "Relação sem camisinha",
+        "pergunta": "Pergunto a todos com febre e garganta: teve relação sem camisinha no último mês?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Uma pergunta reservada",
+            "Uma pergunta reservada, que faço a todos: relação sem camisinha no último mês?"
+          ],
+          [
+            "Vida sexual",
+            "Preciso perguntar da vida sexual: houve relação sem camisinha no último mês?"
+          ]
+        ]
+      },
+      {
+        "id": "p_saliva",
+        "rotulo": "Engolir a saliva",
+        "curto": "E engolir?",
+        "pergunta": "Consegue engolir a saliva?",
+        "resposta": "Dói tanto que eu cuspo.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "lados"
+      },
+      {
+        "id": "p_quantas",
+        "rotulo": "Como tomou o antibiótico",
+        "curto": "De quanto em quanto?",
+        "pergunta": "Quantas vezes por dia tomou?",
+        "resposta": "Quando doía.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tomou"
+      },
+      {
+        "id": "p_obra",
+        "rotulo": "Trabalho",
+        "curto": "E a obra?",
+        "pergunta": "Parou de trabalhar?",
+        "resposta": "Hoje, sim. Com a cabeça torta não dá pra pintar teto.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "inicio"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "inicio",
+      "febre",
+      "lados",
+      "tomou"
+    ],
+    "principal": {
+      "Abscesso peritonsilar": {
+        "vale": 1
+      },
+      "Amigdalite estreptocócica": {
+        "vale": 0.4,
+        "nota": "Foi assim que começou. Agora há uma coleção de pus, e isso muda o tratamento."
+      }
+    },
+    "porque": "Dor de um lado só, voz abafada, boca que não abre e úvula empurrada, piorando apesar do antibiótico. Quem soma pontos dá mais remédio, e o remédio não entra bem em pus fechado.",
+    "seguranca": [
+      {
+        "texto": "mandar hoje para drenar",
+        "porque": "É a drenagem que resolve, e a via aérea pode apertar.",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar se dói de um lado e se abre a boca",
+        "porque": "É a pergunta que acha o abscesso.",
+        "quando": {
+          "perguntou": [
+            "lados"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "carta com o quadro",
+        "porque": "Diz que o antibiótico já falhou e que a via aérea merece atenção.",
+        "quando": {
+          "cuidado": [
+            "Carta com o quadro e os horários"
+          ]
+        }
+      },
+      {
+        "texto": "alguém ir junto",
+        "porque": "Se a respiração piorar no caminho, ele não pode estar sozinho.",
+        "quando": {
+          "cuidado": [
+            "Envolver alguém da família",
+            "Chamar o SAMU agora"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "trocar o antibiótico e marcar retorno",
+        "porque": "A coleção continua crescendo.",
+        "quando": {
+          "remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "esperar exame da UBS",
+        "porque": "O diagnóstico está na garganta dele.",
+        "quando": {
+          "exame": [
+            "Hemograma",
+            "Radiografia"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Amigdalite estreptocócica": {
+        "porque": "O escore dá quatro pontos. Ele não pergunta se há abscesso.",
+        "pista": [
+          "lados"
+        ]
+      },
+      "Mononucleose": {
+        "porque": "Também dá placas, mas costuma ser dos dois lados e não empurra a úvula.",
+        "pista": [
+          "lados"
+        ]
+      }
+    },
+    "dados_do_exame": [
+      "Garganta"
+    ],
+    "mapa": {
+      "Abscesso peritonsilar": [
+        "+lados",
+        "+tomou",
+        "+Garganta",
+        "+inicio"
+      ],
+      "Amigdalite estreptocócica": [
+        "+febre",
+        "-lados"
+      ],
+      "Mononucleose": [
+        "-lados",
+        "-corpo"
+      ]
+    }
+  },
+  "exames": {},
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "sintomas novos",
+      "r_tomou": "o que tomou, e por quantos dias"
+    },
+    "versoes": [
+      {
+        "nome": "sufocando",
+        "quando": {
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ],
+          "depois_de": [
+            "",
+            "sufocando"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Ele não consegue mais falar. Baba e não aguenta deitar."
+          ]
+        ],
+        "respostas": {
+          "r_garganta": [
+            "Não engole nem água.",
+            "choro"
+          ],
+          "r_tomou": [
+            "O que passaram aqui. Vomitou o último.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Falta de ar desde a madrugada.",
+            "choro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_garganta",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "chamar o SAMU",
+              "porque": "Ele pode parar de respirar no caminho.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "deixar sentado e não ficar sozinho",
+              "porque": "Deitar pode fechar o que resta de passagem.",
+              "quando": {
+                "cuidado": [
+                  "Repouso e companhia até o socorro",
+                  "Envolver alguém da família"
+                ]
+              }
+            },
+            {
+              "texto": "carta com o quadro",
+              "porque": "Quem recebe precisa saber da via aérea.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "antibiótico",
+              "porque": "Não dá tempo de fazer efeito.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            },
+            {
+              "texto": "ir por conta própria ao hospital",
+              "porque": "Ele precisa de socorro com oxigênio e quem saiba abrir a via aérea.",
+              "quando": {
+                "cuidado": [
+                  "Enviar ao hospital hoje"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Abscesso peritonsilar": {
+              "vale": 1
+            }
+          },
+          "porque": "Baba, não deita e respira com esforço: a coleção está fechando a passagem do ar."
+        },
+        "antecipa": 1,
+        "quem_fala": "Esposa do Wesley",
+        "criticas": {
+          "r_novo": "falta de ar",
+          "Garganta": "a garganta"
+        },
+        "pressao": {
+          "sistolica": 142,
+          "diastolica": 88,
+          "frequencia": 124
+        },
+        "exame": {
+          "Estado geral": "Sentado, inclinado para a frente. Baba. Angustiado, orientado.",
+          "Garganta": "Quase não abre a boca. Abaulamento grande à direita.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 124 bpm.",
+          "Ausculta pulmonar": "Ruído agudo ao puxar o ar, mais alto no pescoço.",
+          "Temperatura e SpO2": "Temperatura 39,2 °C. FR 28 irpm. Saturação 92% em ar ambiente."
+        },
+        "andar": {
+          "vel": 0.6,
+          "folego": 2.2
+        }
+      },
+      {
+        "nome": "drenado",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ],
+          "depois_de": [
+            "",
+            "sufocando"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Furaram e saiu pus que não acabava. Comi feijão ontem."
+          ]
+        ],
+        "respostas": {
+          "r_garganta": [
+            "Só uma ardência.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O antibiótico do hospital. Falta uma semana.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_garganta",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "completar o antibiótico do hospital",
+              "porque": "Combinar o prazo. Ele já parou um pela metade.",
+              "quando": {
+                "cuidado": [
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "não guardar sobra de antibiótico",
+              "porque": "Foi a sobra da filha, tomada quando doía, que confundiu tudo.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "antibiótico",
+              "porque": "Ele já está tomando um.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Abscesso peritonsilar": {
+              "vale": 1
+            }
+          },
+          "porque": "A drenagem resolveu o que o remédio não alcançava."
+        },
+        "demora": 4,
+        "pressao": {
+          "sistolica": 122,
+          "diastolica": 78,
+          "frequencia": 78
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, voz normal. Orientado.",
+          "Garganta": "Pequeno corte cicatrizando à direita. Úvula no meio.",
+          "Pescoço e axilas": "Linfonodo pequeno à direita, sem dor.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 78 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "andar": {
+          "vel": 1
+        }
+      },
+      {
+        "nome": "bem",
+        "quando": {},
+        "falas": [
+          [
+            "sorriso",
+            "Zerado. Só não posso mais guardar resto de remédio, né?"
+          ]
+        ],
+        "respostas": {
+          "r_garganta": [
+            "Nem lembro.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Terminei tudo.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_garganta",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "nenhum antibiótico a mais",
+              "porque": "Está bem.",
+              "quando": {
+                "sem_remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Abscesso peritonsilar": {
+              "vale": 1
+            }
+          },
+          "porque": "Tratado até o fim."
+        },
+        "pressao": {
+          "sistolica": 122,
+          "diastolica": 78,
+          "frequencia": 74
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientado.",
+          "Garganta": "Sem alterações.",
+          "Pescoço e axilas": "Sem linfonodos aumentados.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 74 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "andar": {
+          "vel": 1
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_garganta",
+        "rotulo": "Garganta",
+        "pergunta": "Como ficou a garganta?",
+        "outras": [
+          [
+            "Engolir",
+            "E engolir, ainda dói?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que tomou",
+        "pergunta": "O que tomou, e por quantos dias?",
+        "outras": [
+          [
+            "Até quando tomou",
+            "Tomou o quê, e até que dia?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: mancha, falta de ar, dor em outro lugar?",
+        "outras": [
+          [
+            "Outra coisa",
+            "Surgiu mancha, falta de ar ou dor em outro lugar?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "5a6478",
+    "pele": "c8946a",
+    "sapato": "6b4a35"
+  },
+  "braco": {
+    "circunferencia": 32
+  },
+  "andar": {
+    "vel": 0.85,
+    "levanta": 0.9
+  }
+}

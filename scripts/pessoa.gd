@@ -33,7 +33,7 @@ func _init(caso: Dictionary) -> void:
 	jeito = caso.get("andar", {})
 	expressao = caso.falas[0][0] if caso.has("falas") else "neutro"
 	_passo = Corpo.caminhada(id, jeito)
-	desenho = Corpo.folha(id)
+	desenho = Corpo.folha(id, caso.get("altura", 1.0))
 	add_child(desenho)
 	add_child(Corpo.sombra())
 	_vida = randf() * 5.0

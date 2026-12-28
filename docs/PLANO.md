@@ -23,7 +23,7 @@ A avaliação separa processo de resultado. Quem acerta o diagnóstico sem pergu
 | Devolutiva | Mapa visual do que pesou, por partes, com pontos. |
 | Dias | Agenda, horários, prestígio, experiência por tema e vínculo com cada pessoa. |
 | Verbetes | Onze, ligados entre si, abertos pelo "?". Só cobrem o primeiro caso e o que ele cita. |
-| Pacientes | Quinze: três longos (Marlene, Valdir, Lourdes) e doze curtos. |
+| Pacientes | Trinta e três: três longos (Marlene, Valdir, Lourdes) e trinta curtos. |
 | Modo desenvolvedor | Escolhe paciente e versão do retorno, preenche a consulta, para o relógio, muda prestígio e vínculo. |
 
 ## Decisões e o motivo de cada uma

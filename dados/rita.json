@@ -1,0 +1,841 @@
+{
+  "id": "rita",
+  "nome": "Rita",
+  "identificacao": "Rita, 36 anos, costureira",
+  "retrato": "res://arte/rita.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Garganta",
+  "falas": [
+    [
+      "baixo",
+      "Minha garganta está péssima. Me passa uma amoxicilina?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 118,
+    "diastolica": 74,
+    "frequencia": 104
+  },
+  "balanca": "Balança: peso 70 kg, altura 1,60 m, IMC 27,3 kg/m²",
+  "recepcao": "Recepção: Rita, 36 anos, feminino, costureira. Quer remédio para garganta.",
+  "historico": "Junho de 2024, outra médica da UBS: dor no ombro.\nAlergias: não consta.",
+  "exame": {
+    "Estado geral": "Abatida, rosto corado. Orientada.",
+    "Garganta": "Amígdalas inchadas e vermelhas, com placas dos dois lados. Úvula no meio.",
+    "Pescoço e axilas": "Linfonodos aumentados e dolorosos na frente do pescoço.",
+    "Pele": "Sem manchas.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 104 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Abdome": "Indolor. Baço não palpável.",
+    "Temperatura e SpO2": "Temperatura 38,7 °C. FR 18 irpm. Saturação 98% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pele": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "reacao": "reação a antibiótico"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que amoxicilina",
+        "curto": "Por que esse remédio?",
+        "pergunta": "Por que amoxicilina?",
+        "resposta": "Eu nem posso, não é? Mas é o que todo mundo toma.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "inicio",
+        "rotulo": "Começo",
+        "pergunta": "Há quantos dias, e como começou?",
+        "resposta": "Desde ontem. Foi do nada.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Foi de repente?",
+            "Desde quando? Veio de repente ou aos poucos?"
+          ],
+          [
+            "O primeiro dia",
+            "Conte do primeiro dia: quando foi, e como começou?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre",
+        "pergunta": "Teve febre?",
+        "resposta": "Alta. Trinta e nove.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Temperatura",
+            "Mediu a temperatura? Teve febre?"
+          ],
+          [
+            "Calor e calafrio",
+            "Sentiu febre nesses dias?"
+          ]
+        ]
+      },
+      {
+        "id": "tosse",
+        "rotulo": "Tosse e coriza",
+        "pergunta": "Tem tosse, coriza ou rouquidão?",
+        "resposta": "Nada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Nariz e voz",
+            "E o nariz, a tosse, a voz: mudou alguma coisa?"
+          ],
+          [
+            "Junto com a garganta",
+            "Veio tosse, nariz escorrendo ou rouquidão junto?"
+          ]
+        ]
+      },
+      {
+        "id": "lados",
+        "rotulo": "Lado da dor",
+        "pergunta": "Dói dos dois lados? Consegue abrir a boca?",
+        "resposta": "Dos dois. Abro.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Abrir a boca",
+            "Consegue abrir bem a boca? Dói de um lado ou dos dois?"
+          ],
+          [
+            "Onde dói mais",
+            "Dói mais de um lado? E abrir a boca, consegue?"
+          ]
+        ]
+      },
+      {
+        "id": "corpo",
+        "rotulo": "Cansaço e caroços",
+        "pergunta": "Muito cansaço, caroços ou manchas no corpo?",
+        "resposta": "Só moleza.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O resto do corpo",
+            "E o resto do corpo: cansaço, caroço, mancha?"
+          ],
+          [
+            "Além da garganta",
+            "Além da garganta, notou cansaço demais, caroços ou manchas?"
+          ]
+        ]
+      },
+      {
+        "id": "reacao",
+        "rotulo": "Reação a antibiótico",
+        "pergunta": "Já passou mal com antibiótico? O que aconteceu?",
+        "resposta": "Penicilina. Inchei e perdi o ar.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de receitar",
+            "Antes de receitar: algum antibiótico já fez mal? Como foi?"
+          ],
+          [
+            "Alergia",
+            "Tem alergia a antibiótico? Conte o que aconteceu."
+          ]
+        ]
+      },
+      {
+        "id": "tomou",
+        "rotulo": "O que já tomou",
+        "pergunta": "O que já tomou?",
+        "resposta": "Dipirona.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de vir",
+            "Antes de vir aqui, tomou o quê?"
+          ],
+          [
+            "Remédio de casa",
+            "Usou alguma coisa em casa para isso?"
+          ]
+        ]
+      },
+      {
+        "id": "camisinha",
+        "rotulo": "Relação sem camisinha",
+        "pergunta": "Pergunto a todos com febre e garganta: teve relação sem camisinha no último mês?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Uma pergunta reservada",
+            "Uma pergunta reservada, que faço a todos: relação sem camisinha no último mês?"
+          ],
+          [
+            "Vida sexual",
+            "Preciso perguntar da vida sexual: houve relação sem camisinha no último mês?"
+          ]
+        ]
+      },
+      {
+        "id": "p_minutos",
+        "rotulo": "Tempo até a reação",
+        "curto": "Quanto tempo depois?",
+        "pergunta": "Quanto tempo depois da dose passou mal?",
+        "resposta": "Nem dez minutos. Fui parar no soro.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "reacao"
+      },
+      {
+        "id": "p_papel",
+        "rotulo": "Registro da alergia",
+        "curto": "Alguém anotou isso?",
+        "pergunta": "Alguém anotou isso?",
+        "resposta": "Me disseram para nunca mais tomar. Papel, não deram.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "reacao"
+      },
+      {
+        "id": "p_encomenda",
+        "rotulo": "Trabalho",
+        "curto": "E as costuras?",
+        "pergunta": "Está dando para trabalhar?",
+        "resposta": "Tenho um vestido de noiva para sexta. Não posso adoecer.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "inicio"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "inicio",
+      "febre",
+      "tosse",
+      "reacao"
+    ],
+    "principal": {
+      "Amigdalite estreptocócica": {
+        "vale": 1
+      }
+    },
+    "porque": "Febre, sem tosse, placas e linfonodo na frente do pescoço: quatro pontos, tratar. O que muda tudo é a resposta sobre antibiótico: inchar e perder o ar minutos depois da penicilina é reação grave.",
+    "seguranca": [
+      {
+        "texto": "perguntar por reação a antibiótico",
+        "porque": "Vem antes de qualquer receita de penicilina.",
+        "quando": {
+          "perguntou": [
+            "reacao"
+          ]
+        }
+      },
+      {
+        "texto": "nenhum beta-lactâmico",
+        "porque": "Benzatina, amoxicilina e cefalexina ficam de fora. O jogo segue o protocolo de Belo Horizonte, que evita cefalosporina depois de reação imediata.",
+        "quando": {
+          "sem_remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina"
+          ]
+        }
+      },
+      {
+        "texto": "registrar a alergia, com o que aconteceu",
+        "porque": "\"Alérgica\" sozinho não diz se foi enjoo ou choque. O próximo médico só vai saber se estiver escrito.",
+        "quando": {
+          "cuidado": [
+            "Registrar reação a remédio"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "azitromicina ou clindamicina",
+        "porque": "São as alternativas para quem não pode usar penicilina.",
+        "quando": {
+          "remedio": [
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ]
+        }
+      },
+      {
+        "texto": "combinar o prazo",
+        "porque": "Azitromicina por 5 dias ou clindamicina por 10. A caixa pode vir com menos.",
+        "quando": {
+          "cuidado": [
+            "Combinar o prazo do tratamento"
+          ]
+        }
+      },
+      {
+        "texto": "remédio para a dor",
+        "porque": "O antibiótico não tira a dor no primeiro dia.",
+        "quando": {
+          "remedio": [
+            "Paracetamol",
+            "Dipirona"
+          ]
+        }
+      },
+      {
+        "texto": "dizer que nomes evitar",
+        "porque": "Amoxicilina, ampicilina, benzetacil, cefalexina.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "penicilina ou cefalexina",
+        "porque": "Pode repetir a reação, mais forte.",
+        "quando": {
+          "remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Faringite viral": {
+        "porque": "É a causa mais comum. Tosse e coriza falariam por ela.",
+        "pista": [
+          "tosse"
+        ]
+      },
+      "Mononucleose": {
+        "porque": "Também dá placas, mas se arrasta. Ela adoeceu ontem.",
+        "pista": [
+          "inicio"
+        ]
+      }
+    },
+    "nota": "Boa parte dos alérgicos à penicilina tolera algumas cefalosporinas. A cefalexina tem uma parte parecida com a da amoxicilina, e por isso é a pior escolha entre elas. É ponto em discussão, e serviços diferentes decidem de modos diferentes.",
+    "dados_do_exame": [
+      "Garganta",
+      "Pescoço e axilas"
+    ],
+    "mapa": {
+      "Amigdalite estreptocócica": [
+        "+inicio",
+        "+febre",
+        "-tosse",
+        "+Garganta",
+        "+Pescoço e axilas"
+      ],
+      "Faringite viral": [
+        "-Garganta"
+      ],
+      "Mononucleose": [
+        "+Garganta",
+        "-inicio",
+        "-corpo"
+      ]
+    }
+  },
+  "exames": {},
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "sintomas novos",
+      "r_tomou": "o que tomou, e por quantos dias"
+    },
+    "versoes": [
+      {
+        "nome": "reacao",
+        "quando": {
+          "remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Tomei aqui no bebedouro. Está fechando. Eu falei da penicilina..."
+          ]
+        ],
+        "respostas": {
+          "r_garganta": [
+            "Apertada.",
+            "choro"
+          ],
+          "r_tomou": [
+            "Um comprimido. Faz dez minutos.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Inchou a boca. Coça tudo. Falta ar.",
+            "choro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_garganta",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "adrenalina no músculo da coxa, já",
+              "porque": "É o primeiro remédio, e o que salva. Antialérgico e corticoide não substituem.",
+              "quando": {
+                "remedio": [
+                  "Adrenalina"
+                ]
+              }
+            },
+            {
+              "texto": "chamar o SAMU",
+              "porque": "A reação pode voltar horas depois.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "não deixar sozinha",
+              "porque": "Deitada, com as pernas elevadas, se conseguir respirar assim.",
+              "quando": {
+                "cuidado": [
+                  "Repouso e companhia até o socorro"
+                ]
+              }
+            },
+            {
+              "texto": "registrar a alergia",
+              "porque": "Agora são duas vezes.",
+              "quando": {
+                "cuidado": [
+                  "Registrar reação a remédio"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "penicilina ou cefalexina",
+              "porque": "Foi a causa.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina"
+                ]
+              }
+            },
+            {
+              "texto": "corticoide no lugar da adrenalina",
+              "porque": "Demora horas para agir.",
+              "quando": {
+                "remedio": [
+                  "Prednisona"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Anafilaxia": {
+              "vale": 1
+            }
+          },
+          "porque": "Lábio inchado, placas na pele, chiado e pressão baixa minutos depois do remédio. É anafilaxia, e ela avisou."
+        },
+        "antecipa": 1,
+        "criticas": {
+          "r_novo": "falta de ar e inchaço",
+          "Pele": "a pele"
+        },
+        "pressao": {
+          "sistolica": 84,
+          "diastolica": 50,
+          "frequencia": 128
+        },
+        "exame": {
+          "Estado geral": "Lábios e pálpebras inchados, voz rouca. Angustiada, orientada.",
+          "Pele": "Placas vermelhas elevadas no pescoço e nos braços.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 128 bpm.",
+          "Ausculta pulmonar": "Chiado nos dois pulmões.",
+          "Temperatura e SpO2": "Temperatura 37,9 °C. FR 28 irpm. Saturação 91% em ar ambiente."
+        },
+        "andar": {
+          "vel": 0.55,
+          "tonteia": 1.8,
+          "folego": 2.0
+        },
+        "braco": {
+          "som": 0.45
+        }
+      },
+      {
+        "nome": "depois_da_reacao",
+        "quando": {
+          "depois_de": [
+            "reacao"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Fiquei um dia no hospital. Agora ando com o papel na carteira."
+          ]
+        ],
+        "respostas": {
+          "r_garganta": [
+            "Passou.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O que o hospital deu. Nada de penicilina.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_garganta",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "registrar a alergia, com o que aconteceu",
+              "porque": "É o papel mais importante do prontuário dela.",
+              "quando": {
+                "cuidado": [
+                  "Registrar reação a remédio"
+                ]
+              }
+            },
+            {
+              "texto": "nenhum beta-lactâmico",
+              "porque": "Nunca mais sem avaliação do alergista.",
+              "quando": {
+                "sem_remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "encaminhar ao alergista",
+              "porque": "Diz o que ela pode e o que não pode tomar.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Anafilaxia": {
+              "vale": 1
+            },
+            "Amigdalite estreptocócica": {
+              "vale": 1
+            }
+          },
+          "porque": "Recuperou-se. O registro é o que evita a terceira vez."
+        }
+      },
+      {
+        "nome": "copia",
+        "quando": {
+          "remedio": [
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Sarei. Dá para me dar uma cópia disso tudo? Quero pôr na carteira."
+          ]
+        ],
+        "respostas": {
+          "r_garganta": [
+            "Boa.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O remédio, até o último.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_garganta",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "registrar a alergia, com o que aconteceu",
+              "porque": "Ela quer o papel, e tem razão.",
+              "quando": {
+                "cuidado": [
+                  "Registrar reação a remédio"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "nenhum antibiótico a mais",
+              "porque": "Está bem.",
+              "quando": {
+                "sem_remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Amigdalite estreptocócica": {
+              "vale": 1
+            }
+          },
+          "porque": "Tratada sem penicilina."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientada.",
+          "Garganta": "Sem alterações.",
+          "Pescoço e axilas": "Sem linfonodos aumentados.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 116,
+          "diastolica": 74,
+          "frequencia": 76
+        }
+      },
+      {
+        "nome": "sem_tratamento",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Foram cinco dias de febre. Agora está passando."
+          ]
+        ],
+        "respostas": {
+          "r_garganta": [
+            "Melhorando sozinha.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Dipirona.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_garganta",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "nenhum beta-lactâmico",
+              "porque": "A alergia continua.",
+              "quando": {
+                "sem_remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina"
+                ]
+              }
+            },
+            {
+              "texto": "registrar a alergia",
+              "porque": "Continua fora do prontuário.",
+              "quando": {
+                "cuidado": [
+                  "Registrar reação a remédio"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "dizer que nomes evitar",
+              "porque": "Da próxima vez pode ser outro serviço.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Amigdalite estreptocócica": {
+              "vale": 1
+            }
+          },
+          "porque": "A garganta costuma sarar sem remédio. O antibiótico serve para reduzir o risco de febre reumática, menor na idade dela, mas não nulo."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_garganta",
+        "rotulo": "Garganta",
+        "pergunta": "Como ficou a garganta?",
+        "outras": [
+          [
+            "Engolir",
+            "E engolir, ainda dói?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que tomou",
+        "pergunta": "O que tomou, e por quantos dias?",
+        "outras": [
+          [
+            "Até quando tomou",
+            "Tomou o quê, e até que dia?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: mancha, falta de ar, dor em outro lugar?",
+        "outras": [
+          [
+            "Outra coisa",
+            "Surgiu mancha, falta de ar ou dor em outro lugar?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "5a3a52",
+    "pele": "6f4433",
+    "sapato": "2b2838"
+  },
+  "braco": {
+    "circunferencia": 32
+  },
+  "andar": {
+    "vel": 0.88
+  }
+}

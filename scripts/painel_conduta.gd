@@ -10,6 +10,7 @@ const PARTES := {"Remédios": "plano", "Exames": "exames", "Cuidados": "seguranc
 static var rascunho := {} # sobrevive a fechar, abrir e trocar de aba, enquanto a consulta for a mesma
 static var area := ""
 static var parte := "Remédios"
+static var abertos := {} # "parte/grupo": true, para as listas longas
 static var _de := ""
 
 var dados: Dictionary
@@ -30,6 +31,7 @@ func _ready() -> void:
 		_de = chave
 		area = areas.keys()[0]
 		parte = "Remédios"
+		abertos = {}
 		var antes := ficha.conduta_anterior()
 		rascunho = {"principal": antes.get("principal", ""), "certeza": antes.get("certeza", "Hipótese"), "diferenciais": [],
 			"remedios": antes.get("remedios", {}).duplicate(), "em_uso": {}, "exames": [], "cuidados": [], "retorno": -1}
@@ -142,19 +144,33 @@ func abrir_parte(p: String) -> void:
 	match p:
 		"Remédios": _remedios()
 		"Exames":
-			linha("O que pedir", lista, TITULO)
+			var por_grupo := {}
 			for e: String in dados.exames:
-				_marcavel("exames", e)
+				por_grupo.get_or_add(dados.exames[e].grupo, []).append(e)
+			for g: String in por_grupo:
+				if _grupo(g, por_grupo[g].filter(func(e: String) -> bool: return e in rascunho.exames).size()):
+					for e: String in por_grupo[g]:
+						_marcavel("exames", e)
 		"Cuidados":
 			for grupo: String in dados.cuidados:
-				linha(grupo, lista, TITULO)
-				for c: String in dados.cuidados[grupo]:
-					_marcavel("cuidados", c)
+				if _grupo(grupo, dados.cuidados[grupo].filter(func(c: String) -> bool: return c in rascunho.cuidados).size()):
+					for c: String in dados.cuidados[grupo]:
+						_marcavel("cuidados", c)
 		"Retorno":
 			linha("A pessoa volta em", lista, TITULO)
 			for par: Array in dados.retornos:
 				_opcao(par[0], 276, int(par[1]) == rascunho.retorno, _retornar.bind(int(par[1])), lista)
 	_resumir()
+
+func _grupo(nome: String, marcados: int) -> bool: # o título abre e fecha a lista dele; diz se está aberta
+	var chave := "%s/%s" % [parte, nome]
+	var aberto: bool = abertos.get(chave, false)
+	var b := _opcao("%s %s%s" % ["-" if aberto else "+", nome, "  (%d)" % marcados if marcados else ""], 276, false, func() -> void: pass, lista)
+	b.add_theme_color_override("font_color", TITULO)
+	b.pressed.connect(func() -> void:
+		abertos[chave] = not aberto
+		abrir_parte.call_deferred(parte))
+	return aberto
 
 func _remedios() -> void:
 	if ficha.ja_usa():
@@ -164,7 +180,8 @@ func _remedios() -> void:
 		b.pressed.connect(_mexer.bind(r, b))
 		_escrever_uso(r, b)
 	for grupo: String in dados.remedios:
-		linha(grupo, lista, TITULO)
+		if not _grupo(grupo, dados.remedios[grupo].filter(func(r: String) -> bool: return rascunho.remedios.has(r)).size()):
+			continue
 		for r: String in dados.remedios[grupo]:
 			var h := HBoxContainer.new()
 			h.add_theme_constant_override("separation", 3)

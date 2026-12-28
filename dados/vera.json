@@ -1,0 +1,840 @@
+{
+  "id": "vera",
+  "nome": "Vera",
+  "identificacao": "Vera, 61 anos, vendedora de loja",
+  "retrato": "res://arte/vera.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Inchaço",
+  "falas": [
+    [
+      "neutro",
+      "Inchou aqui embaixo. Tem um remédio pra desinchar?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 130,
+    "diastolica": 80,
+    "frequencia": 72
+  },
+  "balanca": "Balança: peso 79 kg, altura 1,59 m, IMC 31,2 kg/m²",
+  "recepcao": "Recepção: Vera, 61 anos, feminino, vendedora de loja. Quer remédio para desinchar.",
+  "historico": "Abril de 2025, enfermagem da UBS: curativos na perna esquerda por três meses.",
+  "exame": {
+    "Estado geral": "Bom estado geral. Orientada.",
+    "Pernas": "Varizes nas duas. Pele escura e seca perto dos tornozelos, mais à esquerda. Inchaço mole.",
+    "Medida das panturrilhas": "38 cm à esquerda, 37 cm à direita.",
+    "Pulsos dos pés": "Presentes e cheios nos dois pés.",
+    "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 72 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Fita de urina": "Sem proteína, sem sangue.",
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Fita de urina": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "lado": "uma perna ou as duas",
+    "manha": "como está ao acordar"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que desinchar",
+        "curto": "Por que esse remédio?",
+        "pergunta": "Por que um remédio para desinchar?",
+        "resposta": "Tenho um casamento sábado.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "lado",
+        "rotulo": "Uma perna ou as duas",
+        "pergunta": "É uma perna ou as duas?",
+        "resposta": "As duas. A esquerda mais.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Onde inchou",
+            "Onde inchou: de um lado ou dos dois?"
+          ],
+          [
+            "Qual perna",
+            "Qual perna? Ou as duas?"
+          ]
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Desde quando",
+        "pergunta": "Desde quando? Foi de repente?",
+        "resposta": "Anos. Piorou no calor.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Quando notou? Veio aos poucos ou de uma vez?"
+          ],
+          [
+            "Como começou",
+            "Como começou, e há quanto tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "manha",
+        "rotulo": "Ao acordar",
+        "pergunta": "Como está de manhã, ao acordar?",
+        "resposta": "De manhã, some.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "De manhã",
+            "E de manhã, antes de levantar, como está?"
+          ],
+          [
+            "Depois da noite",
+            "Depois de uma noite de sono, muda?"
+          ]
+        ]
+      },
+      {
+        "id": "ar",
+        "rotulo": "Ar e travesseiros",
+        "pergunta": "Tem falta de ar? Dorme com quantos travesseiros?",
+        "resposta": "Não. Um só.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fôlego",
+            "E o fôlego? Consegue dormir sem travesseiro alto?"
+          ],
+          [
+            "Travesseiros",
+            "Quantos travesseiros usa? Falta ar?"
+          ]
+        ]
+      },
+      {
+        "id": "dor",
+        "rotulo": "Dor, calor e febre",
+        "pergunta": "Dói? Está vermelha ou quente? Teve febre?",
+        "resposta": "Pesa e coça.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Pele e febre",
+            "A pele esquentou ou mudou de cor? Dói? E febre?"
+          ],
+          [
+            "Dói?",
+            "Sente dor ou calor nela? Teve febre?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios",
+        "pergunta": "Que remédios toma? Mudou algum?",
+        "resposta": "Nenhum.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que toma",
+            "O que toma, com ou sem receita? Algo mudou?"
+          ],
+          [
+            "Mudança de remédio",
+            "Algum remédio entrou ou mudou de dose?"
+          ]
+        ]
+      },
+      {
+        "id": "urina",
+        "rotulo": "Urina",
+        "pergunta": "Como está a urina?",
+        "resposta": "Normal.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Cor e espuma",
+            "A urina mudou de cor, de quantidade, faz espuma?"
+          ],
+          [
+            "Xixi",
+            "E o xixi, está como sempre?"
+          ]
+        ]
+      },
+      {
+        "id": "parado",
+        "rotulo": "Viagem, cirurgia e cama",
+        "pergunta": "Viajou, operou ou ficou de cama?",
+        "resposta": "Não. Fico em pé o dia todo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Tempo sem andar",
+            "Passou muito tempo sem andar, em viagem, cirurgia ou cama?"
+          ],
+          [
+            "Últimas semanas",
+            "Nas últimas semanas, viajou, operou ou ficou de cama?"
+          ]
+        ]
+      },
+      {
+        "id": "p_ferida",
+        "rotulo": "Ferida na perna",
+        "curto": "Já teve ferida?",
+        "pergunta": "Já teve ferida na perna?",
+        "resposta": "Uma vez. Demorou três meses.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "manha"
+      },
+      {
+        "id": "p_andar",
+        "rotulo": "Dor ao caminhar",
+        "curto": "E ao caminhar?",
+        "pergunta": "Dói para caminhar e passa ao parar?",
+        "resposta": "Não. Andando até melhora.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "dor"
+      },
+      {
+        "id": "p_banco",
+        "rotulo": "Sentar no trabalho",
+        "curto": "Dá para sentar?",
+        "pergunta": "Dá para sentar um pouco no trabalho?",
+        "resposta": "Tem um banquinho. Atrás do estoque, escondido.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "parado"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "lado",
+      "tempo",
+      "manha",
+      "ar"
+    ],
+    "principal": {
+      "Varizes e má circulação": {
+        "vale": 1
+      }
+    },
+    "porque": "Incha no fim do dia e some de noite, há anos, com varizes e pele escura. As válvulas das veias falham, e o sangue pesa sobre o tornozelo enquanto ela está em pé.",
+    "seguranca": [
+      {
+        "texto": "palpar os pulsos dos pés antes da meia",
+        "porque": "Apertar uma perna que recebe pouco sangue pode feri-la.",
+        "quando": {
+          "qualquer": [
+            {
+              "examinou": [
+                "Pulsos dos pés"
+              ]
+            },
+            {
+              "sem_cuidado": [
+                "Meia de compressão"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "perguntar se é uma perna ou as duas",
+        "porque": "É a pergunta que divide o caminho: um lado só lembra trombose e infecção.",
+        "quando": {
+          "perguntou": [
+            "lado"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "meia de compressão",
+        "porque": "É o que substitui a válvula que falha.",
+        "quando": {
+          "cuidado": [
+            "Meia de compressão"
+          ]
+        }
+      },
+      {
+        "texto": "ensinar a calçar antes de levantar",
+        "porque": "Depois que inchou, ela não entra. E tira para dormir.",
+        "quando": {
+          "cuidado": [
+            "Ensinar como tomar ou usar"
+          ]
+        }
+      },
+      {
+        "texto": "elevar as pernas",
+        "porque": "No intervalo e à noite.",
+        "quando": {
+          "cuidado": [
+            "Elevar as pernas"
+          ]
+        }
+      },
+      {
+        "texto": "caminhar e fortalecer a panturrilha",
+        "porque": "Ela é a bomba que empurra o sangue para cima.",
+        "quando": {
+          "cuidado": [
+            "Exercício ou fisioterapia",
+            "Peso, sono e atividade física"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "diurético",
+        "porque": "Tira água do corpo todo, e a válvula continua falhando.",
+        "quando": {
+          "remedio": [
+            "Furosemida",
+            "Hidroclorotiazida"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Trombose venosa profunda": {
+        "porque": "A esquerda é pior, e isso obriga a pensar. Mas são anos, as medidas quase não diferem e a noite resolve.",
+        "pista": [
+          "tempo",
+          "lado"
+        ]
+      },
+      "Insuficiência cardíaca": {
+        "porque": "Incharia dos dois lados, com falta de ar ao deitar.",
+        "pista": [
+          "ar"
+        ]
+      },
+      "Edema por medicamento": {
+        "porque": "Nenhum remédio em uso.",
+        "pista": [
+          "remedios"
+        ]
+      }
+    },
+    "dados_do_exame": [
+      "Pernas",
+      "Pulsos dos pés"
+    ],
+    "mapa": {
+      "Varizes e má circulação": [
+        "+manha",
+        "+tempo",
+        "+dor",
+        "+parado",
+        "+Pernas"
+      ],
+      "Trombose venosa profunda": [
+        "+lado",
+        "-tempo",
+        "-Medida das panturrilhas"
+      ],
+      "Insuficiência cardíaca": [
+        "-ar",
+        "-Veias do pescoço"
+      ],
+      "Edema por medicamento": [
+        "-remedios"
+      ]
+    }
+  },
+  "exames": {
+    "Doppler das pernas": "refluxo nas veias safenas dos dois lados. Sem trombo.",
+    "Creatinina": "0,8 mg/dL (referência 0,5 a 1,1)."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "sintomas novos",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "leve",
+        "quando": {
+          "cuidado": [
+            "Meia de compressão"
+          ],
+          "qualquer": [
+            {
+              "cuidado": [
+                "Ensinar como tomar ou usar"
+              ]
+            }
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Chego em casa e ainda sinto os pés. Dancei no casamento!"
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "Bem menos, no fim do dia.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "A meia, antes de levantar. Tiro para dormir.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "ensinar os sinais para voltar antes",
+              "porque": "Ferida, ou uma perna que incha de repente.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter a meia",
+              "porque": "Se parar, volta.",
+              "quando": {
+                "cuidado": [
+                  "Meia de compressão"
+                ]
+              }
+            },
+            {
+              "texto": "manter exercício e pernas elevadas",
+              "porque": "Ajudam a meia a trabalhar.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia",
+                  "Peso, sono e atividade física",
+                  "Elevar as pernas"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "diurético",
+              "porque": "Continua sem alcançar a causa.",
+              "quando": {
+                "remedio": [
+                  "Furosemida",
+                  "Hidroclorotiazida"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Varizes e má circulação": {
+              "vale": 1
+            }
+          },
+          "porque": "A meia funciona enquanto está na perna. É tratamento de todo dia, como óculos."
+        },
+        "exame": {
+          "Pernas": "Varizes nas duas. Pele escura, hidratada. Quase sem inchaço.",
+          "Medida das panturrilhas": "37 cm nas duas."
+        }
+      },
+      {
+        "nome": "gaveta",
+        "quando": {
+          "cuidado": [
+            "Meia de compressão"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Comprei a meia. Não entra. Está na gaveta."
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "Igual.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Tentei calçar depois do almoço. Suei mais que na loja.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "ensinar a calçar antes de levantar",
+              "porque": "É o passo que faltou.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter a meia",
+              "porque": "Agora com o jeito certo.",
+              "quando": {
+                "cuidado": [
+                  "Meia de compressão"
+                ]
+              }
+            },
+            {
+              "texto": "elevar as pernas",
+              "porque": "Dez minutos antes de calçar também ajudam.",
+              "quando": {
+                "cuidado": [
+                  "Elevar as pernas"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "diurético",
+              "porque": "Não substitui a meia.",
+              "quando": {
+                "remedio": [
+                  "Furosemida",
+                  "Hidroclorotiazida"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Varizes e má circulação": {
+              "vale": 1
+            }
+          },
+          "porque": "A meia certa, na hora errada. Depois do almoço a perna já inchou. Faltou explicar o como."
+        }
+      },
+      {
+        "nome": "banheiro",
+        "quando": {
+          "remedio": [
+            "Furosemida",
+            "Hidroclorotiazida"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Passo a tarde no banheiro da loja. A perna, igual."
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "Igual, no fim do dia.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O de desinchar. Minha gerente já reparou.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Tontura no balcão.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "suspender o diurético",
+              "porque": "Não trata e já incomoda.",
+              "quando": {
+                "sem_remedio": [
+                  "Furosemida",
+                  "Hidroclorotiazida"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "meia de compressão, com explicação",
+              "porque": "É o tratamento.",
+              "quando": {
+                "cuidado": [
+                  "Meia de compressão"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar a calçar antes de levantar",
+              "porque": "Sem isso, vira gaveta.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "diurético",
+              "porque": "Já se viu que não resolve.",
+              "quando": {
+                "remedio": [
+                  "Furosemida",
+                  "Hidroclorotiazida"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Varizes e má circulação": {
+              "vale": 1
+            }
+          },
+          "porque": "Menos água no corpo, e a mesma válvula falhando. Ganhou tontura e perdeu a tarde."
+        },
+        "pressao": {
+          "sistolica": 112,
+          "diastolica": 70,
+          "frequencia": 84
+        },
+        "andar": {
+          "tonteia": 0.8
+        }
+      },
+      {
+        "nome": "igual",
+        "quando": {},
+        "falas": [
+          [
+            "neutro",
+            "Fui de sapato emprestado. Dois números maior."
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "Todo fim de tarde.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Nada.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "ensinar os sinais para voltar antes",
+              "porque": "Ferida, ou uma perna que incha de repente.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "meia de compressão",
+              "porque": "É o tratamento.",
+              "quando": {
+                "cuidado": [
+                  "Meia de compressão"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar a calçar antes de levantar",
+              "porque": "Senão, ela não entra.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "diurético",
+              "porque": "Não alcança a causa.",
+              "quando": {
+                "remedio": [
+                  "Furosemida",
+                  "Hidroclorotiazida"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Varizes e má circulação": {
+              "vale": 1
+            }
+          },
+          "porque": "Sem tratar, a pele do tornozelo continua sofrendo. Ela já teve ferida ali."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_inchaco",
+        "rotulo": "Inchaço",
+        "pergunta": "Como está o inchaço?",
+        "outras": [
+          [
+            "As pernas",
+            "E as pernas, como ficaram?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que usou",
+        "pergunta": "O que tomou ou usou, e como?",
+        "outras": [
+          [
+            "Jeito de usar",
+            "Usou o quê? De que jeito?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: falta de ar, tontura, febre?",
+        "outras": [
+          [
+            "Outra coisa",
+            "Surgiu mais alguma coisa: falta de ar, tontura, febre?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "7a4a63",
+    "pele": "c48d66",
+    "sapato": "6d4a55"
+  },
+  "braco": {
+    "circunferencia": 32
+  },
+  "andar": {
+    "vel": 0.92
+  }
+}

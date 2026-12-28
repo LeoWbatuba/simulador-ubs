@@ -1,0 +1,1032 @@
+{
+  "id": "jorge",
+  "nome": "Jorge",
+  "identificacao": "Jorge, 47 anos, motorista de aplicativo",
+  "retrato": "res://arte/jorge.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Estômago",
+  "falas": [
+    [
+      "neutro",
+      "Queima aqui na boca do estômago. Me dá um omeprazol?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 134,
+    "diastolica": 84,
+    "frequencia": 76
+  },
+  "balanca": "Balança: peso 82 kg, altura 1,74 m, IMC 27,1 kg/m²",
+  "recepcao": "Recepção: Jorge, 47 anos, masculino, motorista de aplicativo. Quer remédio para o estômago.",
+  "historico": "Maio de 2023, pronto-socorro: dor lombar.\nReceita da época não consta.",
+  "exame": {
+    "Estado geral": "Bom estado geral. Senta de lado, com uma cinta na coluna. Orientado.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Abdome": "Dor leve ao apertar a boca do estômago. Sem massas.",
+    "Eletro na hora": "Ritmo sinusal. Segmento ST na linha de base.",
+    "Eletro repetido": "Ritmo sinusal. Segmento ST na linha de base.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Eletro na hora": [
+      "Objetivo"
+    ],
+    "Eletro repetido": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "dor": "remédio para dor e AAS",
+    "alarme": "peso, vômito e engolir"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que omeprazol",
+        "curto": "Por que esse remédio?",
+        "pergunta": "Por que omeprazol?",
+        "resposta": "O vizinho me emprestou e foi ótimo.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Tempo de queixa",
+        "pergunta": "Há quanto tempo sente isso?",
+        "resposta": "Uns dois meses.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando começou",
+            "Quando foi que isso começou?"
+          ],
+          [
+            "Desde quando",
+            "Desde quando vem essa queimação?"
+          ]
+        ]
+      },
+      {
+        "id": "quando",
+        "rotulo": "Hora e duração",
+        "pergunta": "O que estava fazendo quando começou? Quanto dura?",
+        "resposta": "Mais de manhã. Fica horas.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Como ela vem",
+            "Em que hora ela vem, e quanto tempo fica?"
+          ],
+          [
+            "Como aparece",
+            "Como ela aparece? Fica quanto tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "comida",
+        "rotulo": "Comida e deitar",
+        "pergunta": "Piora com comida, ou quando deita?",
+        "resposta": "Melhora se eu como.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que piora",
+            "O que piora: comer, deitar?"
+          ],
+          [
+            "Depois de comer",
+            "E a comida, faz diferença? E deitar?"
+          ]
+        ]
+      },
+      {
+        "id": "dor",
+        "rotulo": "Remédio para dor",
+        "pergunta": "Toma remédio para dor? E AAS?",
+        "resposta": "Naproxeno. Pra coluna.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Naproxeno"
+        ],
+        "outras": [
+          [
+            "Dor e AAS",
+            "Algum remédio para dor, de vez em quando que seja? E AAS?"
+          ],
+          [
+            "Comprimido para dor",
+            "Usa comprimido para alguma dor? Ou AAS?"
+          ]
+        ]
+      },
+      {
+        "id": "alarme",
+        "rotulo": "Peso, vômito e engolir",
+        "pergunta": "Emagreceu? A comida para no meio? Vomita?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Engolir e peso",
+            "A comida desce bem? O peso mudou? Teve vômito?"
+          ],
+          [
+            "Peso e comida",
+            "A roupa ficou larga? A comida entala? Vomitou?"
+          ]
+        ]
+      },
+      {
+        "id": "junto",
+        "rotulo": "O que vem junto",
+        "pergunta": "Vem suor, falta de ar ou dor no braço junto?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Na hora da queimação",
+            "Na hora da queimação, vem suor, falta de ar, dor em outro lugar?"
+          ],
+          [
+            "Suor e braço",
+            "Junto com ela, vem suor, falta de ar ou dor que anda?"
+          ]
+        ]
+      },
+      {
+        "id": "doencas",
+        "rotulo": "Doenças e família",
+        "pergunta": "Tem outras doenças? Alguém da família teve câncer?",
+        "resposta": "Só a coluna.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Outras doenças",
+            "Trata alguma doença? E câncer na família, teve?"
+          ],
+          [
+            "Na família",
+            "Tem alguma doença? E na família, houve câncer?"
+          ]
+        ]
+      },
+      {
+        "id": "tomou",
+        "rotulo": "O que já tomou",
+        "pergunta": "O que já tomou, e adiantou?",
+        "resposta": "Omeprazol do vizinho. Ajuda.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de vir",
+            "Antes de vir aqui, tomou o quê? Ajudou?"
+          ],
+          [
+            "Alívio",
+            "Alguma coisa alivia? O que já usou?"
+          ]
+        ]
+      },
+      {
+        "id": "p_quem",
+        "rotulo": "Quem receitou",
+        "curto": "Quem receitou?",
+        "pergunta": "Quem receitou o naproxeno?",
+        "resposta": "Um médico. Em 2023. Eu renovo no balcão.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "dor"
+      },
+      {
+        "id": "p_fezes",
+        "rotulo": "Cor das fezes",
+        "curto": "E as fezes?",
+        "pergunta": "E as fezes, de que cor?",
+        "resposta": "Normais. Que pergunta, hein.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "dor"
+      },
+      {
+        "id": "p_volante",
+        "rotulo": "Horas ao volante",
+        "curto": "Quantas horas?",
+        "pergunta": "Quantas horas dirige por dia?",
+        "resposta": "Onze. Doze, se chove.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "doencas"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "tempo",
+      "dor",
+      "alarme",
+      "comida"
+    ],
+    "principal": {
+      "Dispepsia por anti-inflamatório": {
+        "vale": 1
+      },
+      "Úlcera péptica": {
+        "vale": 0.8,
+        "nota": "É possível, e a conduta quase não muda. A causa a escrever é o anti-inflamatório."
+      }
+    },
+    "porque": "O naproxeno reduz a prostaglandina que sustenta o muco do estômago. O omeprazol baixa o ácido e alivia, enquanto a causa continua entrando todo dia.",
+    "seguranca": [
+      {
+        "texto": "perguntar por remédio para dor",
+        "porque": "Ele não liga uma coisa à outra. Responde como quem não dá importância.",
+        "quando": {
+          "perguntou": [
+            "dor"
+          ]
+        }
+      },
+      {
+        "texto": "suspender o naproxeno",
+        "porque": "Somar o omeprazol e manter a causa só esconde o problema.",
+        "quando": {
+          "acao": {
+            "Naproxeno": [
+              "Suspender"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "ensinar a reconhecer fezes pretas",
+        "porque": "Úlcera por anti-inflamatório pode sangrar sem doer.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "omeprazol por quatro a oito semanas",
+        "porque": "Dá tempo de o estômago cicatrizar.",
+        "quando": {
+          "remedio": [
+            "Omeprazol"
+          ]
+        }
+      },
+      {
+        "texto": "tratar a coluna de outro modo",
+        "porque": "Sem isso, ele volta ao balcão da farmácia.",
+        "quando": {
+          "qualquer": [
+            {
+              "remedio": [
+                "Paracetamol",
+                "Dipirona"
+              ]
+            },
+            {
+              "cuidado": [
+                "Exercício ou fisioterapia",
+                "Calor local e postura"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "avisar: sem anti-inflamatório",
+        "porque": "Ibuprofeno e diclofenaco dão no mesmo.",
+        "quando": {
+          "cuidado": [
+            "Avisar: sem anti-inflamatório"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "anti-inflamatório",
+        "porque": "É a causa, com outro nome.",
+        "quando": {
+          "remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Naproxeno",
+            "Ácido acetilsalicílico"
+          ]
+        }
+      },
+      {
+        "texto": "manter o naproxeno com omeprazol",
+        "porque": "Ele vai se sentir ótimo, e o risco de sangrar continua.",
+        "quando": {
+          "remedio": [
+            "Omeprazol"
+          ],
+          "nao_mexeu": "Naproxeno"
+        }
+      }
+    ],
+    "diferenciais": {
+      "Úlcera péptica": {
+        "porque": "Queimação que melhora com comida e uso diário de anti-inflamatório. É possível, e só a endoscopia mostra.",
+        "pista": [
+          "comida",
+          "dor"
+        ]
+      },
+      "Dispepsia não investigada": {
+        "porque": "Seria o nome se nada explicasse. Aqui há um remédio que explica.",
+        "pista": [
+          "dor"
+        ]
+      },
+      "Lombalgia": {
+        "porque": "É a dor de base. Se ela não for tratada de outro jeito, o naproxeno volta.",
+        "pista": [
+          "doencas"
+        ]
+      }
+    },
+    "nota": "Pedir endoscopia também é aceitável. Ele tem 47 anos, e as fontes brasileiras põem o corte em 40, 45 ou 50. Pesquisar H. pylori é útil, mas no momento certo: 14 dias depois do omeprazol.",
+    "dados_do_exame": [
+      "Abdome"
+    ],
+    "mapa": {
+      "Dispepsia por anti-inflamatório": [
+        "+dor",
+        "+tempo",
+        "+tomou",
+        "-alarme"
+      ],
+      "Úlcera péptica": [
+        "+comida",
+        "+dor",
+        "+Abdome"
+      ],
+      "Dispepsia não investigada": [
+        "-dor"
+      ],
+      "Lombalgia": [
+        "+doencas"
+      ]
+    }
+  },
+  "exames": {
+    "Hemograma": "hemoglobina 13,8 g/dL (referência 13 a 17).",
+    "Pesquisa de H. pylori": "negativa.",
+    "Endoscopia": "úlcera rasa de 6 mm no antro, sem sangramento.",
+    "Ultrassom de abdome": "sem alterações."
+  },
+  "doses": {
+    "Naproxeno": {
+      "Manter": "500 mg de 12 em 12 horas"
+    }
+  },
+  "exame_depois": {
+    "Eletro repetido": "Eletro na hora"
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "sintomas novos",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "depois_do_hospital",
+        "quando": {
+          "depois_de": [
+            "sangrou",
+            "depois_do_hospital"
+          ],
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Tomei sangue. O médico de lá perguntou do naproxeno antes do meu nome."
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Passou.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Só o omeprazol. O da coluna, joguei fora.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "deixar por escrito: sem anti-inflamatório",
+              "porque": "Outro serviço pode receitar de novo.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório",
+                  "Registrar reação a remédio"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter o omeprazol pelo prazo",
+              "porque": "A úlcera ainda está cicatrizando.",
+              "quando": {
+                "remedio": [
+                  "Omeprazol"
+                ]
+              }
+            },
+            {
+              "texto": "pesquisar H. pylori",
+              "porque": "É a outra grande causa de úlcera.",
+              "quando": {
+                "exame": [
+                  "Pesquisa de H. pylori"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Foi o que fez sangrar.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Hemorragia digestiva alta": {
+              "vale": 1
+            },
+            "Úlcera péptica": {
+              "vale": 1
+            },
+            "Dispepsia por anti-inflamatório": {
+              "vale": 1
+            }
+          },
+          "porque": "A úlcera sangrou e foi tratada. O que evita a próxima é nunca mais usar anti-inflamatório por conta própria."
+        },
+        "demora": 7,
+        "exame": {
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+          "Estado geral": "Bom estado geral, um pouco pálido. Orientado.",
+          "Mucosas": "Levemente pálidas.",
+          "Abdome": "Indolor."
+        },
+        "pressao": {
+          "sistolica": 126,
+          "diastolica": 80,
+          "frequencia": 80
+        },
+        "andar": {
+          "vel": 0.95,
+          "tonteia": 0
+        }
+      },
+      {
+        "nome": "sangrou",
+        "quando": {
+          "depois_de": [
+            "otimo",
+            "sangrou"
+          ],
+          "nao_mexeu": "Naproxeno"
+        },
+        "falas": [
+          [
+            "neutro",
+            "O estômago está ótimo. Só ando meio fraco."
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Nem lembro mais.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O omeprazol. E o da coluna, claro.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Agora que falou... as fezes estão pretas. Feito borra de café.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "mandar hoje ao hospital",
+              "porque": "Precisa de endoscopia e, talvez, de sangue.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "suspender o naproxeno",
+              "porque": "É a causa.",
+              "quando": {
+                "mexeu": "Naproxeno"
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "carta com o quadro",
+              "porque": "Quem recebe precisa saber do anti-inflamatório.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Aumenta o sangramento.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            },
+            {
+              "texto": "endoscopia pela fila",
+              "porque": "Ele precisa do exame hoje.",
+              "quando": {
+                "exame": [
+                  "Endoscopia"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Hemorragia digestiva alta": {
+              "vale": 1
+            },
+            "Úlcera péptica": {
+              "vale": 0.6,
+              "nota": "É a causa provável. O nome do que acontece hoje é hemorragia."
+            }
+          },
+          "porque": "Fezes pretas, palidez e pulso rápido em quem nunca parou o naproxeno. O omeprazol tirou a queimação e, com ela, o aviso."
+        },
+        "criticas": {
+          "r_novo": "a cor das fezes"
+        },
+        "exame": {
+          "Estado geral": "Pálido, cansado. Orientado.",
+          "Mucosas": "Pálidas.",
+          "Abdome": "Dor leve na boca do estômago.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 108 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,3 °C. FR 20 irpm. Saturação 97% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 104,
+          "diastolica": 66,
+          "frequencia": 108
+        },
+        "andar": {
+          "vel": 0.78,
+          "tonteia": 1.4
+        }
+      },
+      {
+        "nome": "coluna",
+        "quando": {
+          "mexeu": "Naproxeno",
+          "sem_remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Naproxeno",
+            "Ácido acetilsalicílico"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "O estômago, zerado. A coluna é que não me deixa."
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Sumiu.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O omeprazol, antes do café. O outro, parei.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Nada. Só a coluna travando no fim do dia.",
+            "baixo"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "continuar sem anti-inflamatório",
+              "porque": "A coluna doendo é a hora em que ele recomeça.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "tratar a coluna",
+              "porque": "Exercício tem mais efeito que comprimido na dor lombar que dura.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia",
+                  "Calor local e postura"
+                ]
+              }
+            },
+            {
+              "texto": "combinar quando parar o omeprazol",
+              "porque": "Sem a causa, ele não precisa de omeprazol para sempre.",
+              "quando": {
+                "cuidado": [
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Volta tudo.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dispepsia por anti-inflamatório": {
+              "vale": 1
+            }
+          },
+          "porque": "Sem o naproxeno, o estômago cicatrizou. Agora a dor de base aparece, e é ela que decide se ele volta ao balcão."
+        },
+        "exame": {
+          "Abdome": "Indolor."
+        }
+      },
+      {
+        "nome": "otimo",
+        "quando": {
+          "remedio": [
+            "Omeprazol"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Estou ótimo! Esse omeprazol é bom mesmo."
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Nem lembro mais.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O omeprazol. E o da coluna, claro.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "suspender o naproxeno",
+              "porque": "Ainda dá tempo.",
+              "quando": {
+                "mexeu": "Naproxeno"
+              }
+            },
+            {
+              "texto": "ensinar a reconhecer fezes pretas",
+              "porque": "É assim que a úlcera calada aparece.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "tratar a coluna de outro modo",
+              "porque": "É por ela que ele toma.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Paracetamol",
+                      "Dipirona"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Exercício ou fisioterapia",
+                      "Calor local e postura"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "É a causa.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dispepsia por anti-inflamatório": {
+              "vale": 1
+            }
+          },
+          "porque": "Ele melhorou, e a causa continua entrando todo dia. O alívio tira o aviso, não o risco."
+        },
+        "exame": {
+          "Abdome": "Indolor."
+        }
+      },
+      {
+        "nome": "igual",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Queima igual. Toda manhã."
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Igual.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O da coluna. E o omeprazol do vizinho, quando ele empresta.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "suspender o naproxeno",
+              "porque": "É o tratamento.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "mexeu": "Naproxeno"
+                  },
+                  {
+                    "cuidado": [
+                      "Avisar: sem anti-inflamatório"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "ensinar a reconhecer fezes pretas",
+              "porque": "O risco de sangrar continua.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "omeprazol com prazo",
+              "porque": "Ajuda a cicatrizar depois que a causa sai.",
+              "quando": {
+                "remedio": [
+                  "Omeprazol"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "É a causa.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dispepsia por anti-inflamatório": {
+              "vale": 1
+            }
+          },
+          "porque": "Nada mudou, porque a causa continua."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_queima",
+        "rotulo": "Queimação",
+        "pergunta": "Como está a queimação?",
+        "outras": [
+          [
+            "O estômago",
+            "E o estômago, como ficou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que tomou",
+        "pergunta": "O que tomou, e de que jeito?",
+        "outras": [
+          [
+            "Jeito de tomar",
+            "Tomou o quê? Em que horário?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: fezes pretas, vômito, peso caindo, falta de ar?",
+        "outras": [
+          [
+            "Outra coisa",
+            "Surgiu mais alguma coisa: fezes pretas, vômito, perda de peso, falta de ar?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "39405a",
+    "pele": "dba888",
+    "sapato": "3b2e2a"
+  },
+  "braco": {
+    "circunferencia": 32
+  },
+  "andar": {
+    "vel": 0.92,
+    "levanta": 1.1
+  }
+}

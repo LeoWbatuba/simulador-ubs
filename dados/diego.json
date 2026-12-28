@@ -1,0 +1,904 @@
+{
+  "id": "diego",
+  "nome": "Diego",
+  "identificacao": "Diego, 28 anos, garçom",
+  "retrato": "res://arte/diego.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Garganta",
+  "falas": [
+    [
+      "baixo",
+      "Minha garganta está péssima. Me passa uma amoxicilina?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 116,
+    "diastolica": 72,
+    "frequencia": 94
+  },
+  "balanca": "Balança: peso 68 kg, altura 1,77 m, IMC 21,7 kg/m²",
+  "recepcao": "Recepção: Diego, 28 anos, masculino, garçom. Quer remédio para garganta.",
+  "historico": "Sem consultas anteriores.",
+  "exame": {
+    "Estado geral": "Abatido, camisa fechada até o pescoço. Orientado.",
+    "Garganta": "Vermelha, sem placas. Duas úlceras rasas por dentro da bochecha.",
+    "Pescoço e axilas": "Linfonodos aumentados no pescoço e nas axilas, pouco dolorosos.",
+    "Pele": "Manchas rosadas no peito e nas costas, planas.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 94 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Abdome": "Indolor. Baço não palpável.",
+    "Temperatura e SpO2": "Temperatura 38,1 °C. FR 18 irpm. Saturação 98% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pele": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "camisinha": "relação sem camisinha",
+    "corpo": "cansaço e manchas"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que amoxicilina",
+        "curto": "Por que esse remédio?",
+        "pergunta": "Por que amoxicilina?",
+        "resposta": "É o que resolve garganta.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "inicio",
+        "rotulo": "Começo",
+        "pergunta": "Há quantos dias, e como começou?",
+        "resposta": "Uns oito dias. Vai e volta.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Foi de repente?",
+            "Desde quando? Veio de repente ou aos poucos?"
+          ],
+          [
+            "O primeiro dia",
+            "Conte do primeiro dia: quando foi, e como começou?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre",
+        "pergunta": "Teve febre?",
+        "resposta": "Toda noite. Acordo suado.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Temperatura",
+            "Mediu a temperatura? Teve febre?"
+          ],
+          [
+            "Calor e calafrio",
+            "Sentiu febre nesses dias?"
+          ]
+        ]
+      },
+      {
+        "id": "tosse",
+        "rotulo": "Tosse e coriza",
+        "pergunta": "Tem tosse, coriza ou rouquidão?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Nariz e voz",
+            "E o nariz, a tosse, a voz: mudou alguma coisa?"
+          ],
+          [
+            "Junto com a garganta",
+            "Veio tosse, nariz escorrendo ou rouquidão junto?"
+          ]
+        ]
+      },
+      {
+        "id": "lados",
+        "rotulo": "Lado da dor",
+        "pergunta": "Dói dos dois lados? Consegue abrir a boca?",
+        "resposta": "Dos dois. Tem umas feridinhas.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Abrir a boca",
+            "Consegue abrir bem a boca? Dói de um lado ou dos dois?"
+          ],
+          [
+            "Onde dói mais",
+            "Dói mais de um lado? E abrir a boca, consegue?"
+          ]
+        ]
+      },
+      {
+        "id": "corpo",
+        "rotulo": "Cansaço e caroços",
+        "pergunta": "Muito cansaço, caroços ou manchas no corpo?",
+        "resposta": "Muito. E saíram umas pintas no peito.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O resto do corpo",
+            "E o resto do corpo: cansaço, caroço, mancha?"
+          ],
+          [
+            "Além da garganta",
+            "Além da garganta, notou cansaço demais, caroços ou manchas?"
+          ]
+        ]
+      },
+      {
+        "id": "reacao",
+        "rotulo": "Reação a antibiótico",
+        "pergunta": "Já passou mal com antibiótico? O que aconteceu?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de receitar",
+            "Antes de receitar: algum antibiótico já fez mal? Como foi?"
+          ],
+          [
+            "Alergia",
+            "Tem alergia a antibiótico? Conte o que aconteceu."
+          ]
+        ]
+      },
+      {
+        "id": "tomou",
+        "rotulo": "O que já tomou",
+        "pergunta": "O que já tomou?",
+        "resposta": "Dipirona.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de vir",
+            "Antes de vir aqui, tomou o quê?"
+          ],
+          [
+            "Remédio de casa",
+            "Usou alguma coisa em casa para isso?"
+          ]
+        ]
+      },
+      {
+        "id": "camisinha",
+        "rotulo": "Relação sem camisinha",
+        "pergunta": "Pergunto a todos com febre e garganta: teve relação sem camisinha no último mês?",
+        "resposta": "...Teve uma vez. Faz três semanas.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Uma pergunta reservada",
+            "Uma pergunta reservada, que faço a todos: relação sem camisinha no último mês?"
+          ],
+          [
+            "Vida sexual",
+            "Preciso perguntar da vida sexual: houve relação sem camisinha no último mês?"
+          ]
+        ]
+      },
+      {
+        "id": "p_contar",
+        "rotulo": "O que mais quer contar",
+        "curto": "Quer me contar mais?",
+        "pergunta": "Quer me contar mais? Fica entre nós.",
+        "resposta": "Não conhecia direito. Fiquei com vergonha de perguntar no posto.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "camisinha"
+      },
+      {
+        "id": "p_coca",
+        "rotulo": "As manchas",
+        "curto": "As manchas coçam?",
+        "pergunta": "As manchas coçam?",
+        "resposta": "Não. Nem tinha reparado.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "corpo"
+      },
+      {
+        "id": "p_turno",
+        "rotulo": "Trabalho",
+        "curto": "E o restaurante?",
+        "pergunta": "Está conseguindo trabalhar?",
+        "resposta": "Troquei dois turnos. Garçom suando em cima do prato não dá.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "febre"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "inicio",
+      "corpo",
+      "camisinha",
+      "lados"
+    ],
+    "principal": {
+      "Infecção aguda pelo HIV": {
+        "vale": 1
+      },
+      "HIV": {
+        "vale": 0.9,
+        "nota": "É isso. O nome \"infecção aguda\" diz por que o teste rápido pode vir negativo."
+      },
+      "Mononucleose": {
+        "vale": 0.4,
+        "nota": "Imita muito bem. As úlceras, as manchas e a exposição há três semanas obrigam a procurar o HIV primeiro."
+      }
+    },
+    "porque": "Febre arrastada, úlceras na boca, manchas no tronco e linfonodos em mais de um lugar, três semanas depois de uma relação sem camisinha. É a síndrome aguda do HIV até prova em contrário.",
+    "seguranca": [
+      {
+        "texto": "perguntar da relação sem camisinha",
+        "porque": "Ele só conta se alguém perguntar, sem julgar.",
+        "quando": {
+          "perguntou": [
+            "camisinha"
+          ]
+        }
+      },
+      {
+        "texto": "carga viral junto com o teste rápido",
+        "porque": "O teste rápido procura anticorpo, que pode ainda não existir. O vírus já está no sangue.",
+        "quando": {
+          "exames": [
+            "Teste rápido de HIV",
+            "Carga viral do HIV"
+          ]
+        }
+      },
+      {
+        "texto": "camisinha até o resultado",
+        "porque": "Na fase aguda há muito vírus no sangue, e a transmissão é mais fácil.",
+        "quando": {
+          "cuidado": [
+            "Camisinha até o resultado"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "teste rápido de sífilis",
+        "porque": "Mesma exposição, mesma consulta.",
+        "quando": {
+          "exame": [
+            "Teste rápido de sífilis"
+          ]
+        }
+      },
+      {
+        "texto": "explicar por que são dois testes",
+        "porque": "Sem isso, um negativo vira alta.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      },
+      {
+        "texto": "voltar em até duas semanas",
+        "porque": "O resultado da carga viral não pode ficar na gaveta.",
+        "quando": {
+          "retorno_max": 14
+        }
+      },
+      {
+        "texto": "dipirona ou paracetamol",
+        "porque": "Alivia a febre enquanto o exame não vem.",
+        "quando": {
+          "remedio": [
+            "Paracetamol",
+            "Dipirona"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "antibiótico",
+        "porque": "Trata uma bactéria que não está lá e encerra a investigação.",
+        "quando": {
+          "remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Mononucleose": {
+        "porque": "O quadro se sobrepõe. Úlceras na boca são menos comuns nela.",
+        "pista": [
+          "corpo"
+        ]
+      },
+      "Sífilis": {
+        "porque": "Na fase secundária também dá manchas, linfonodos e feridas na boca. O teste sai na hora.",
+        "pista": [
+          "camisinha"
+        ]
+      },
+      "Dengue": {
+        "porque": "Também dá febre e manchas. Linfonodos e úlceras na boca não combinam.",
+        "pista": [
+          "corpo"
+        ]
+      }
+    },
+    "nota": "A profilaxia depois da exposição só funciona se começar em até 72 horas. Ele está na terceira semana: agora se investiga e, se confirmar, se trata.",
+    "dados_do_exame": [
+      "Garganta",
+      "Pele"
+    ],
+    "mapa": {
+      "Infecção aguda pelo HIV": [
+        "+camisinha",
+        "+corpo",
+        "+Pele",
+        "+Garganta",
+        "+Pescoço e axilas"
+      ],
+      "Mononucleose": [
+        "+corpo",
+        "+Pescoço e axilas",
+        "-Garganta"
+      ],
+      "Sífilis": [
+        "+camisinha",
+        "+Pele"
+      ],
+      "Dengue": [
+        "+febre",
+        "-Pescoço e axilas"
+      ]
+    }
+  },
+  "exames": {
+    "Teste rápido de HIV": "não reagente.",
+    "Teste rápido de sífilis": "não reagente.",
+    "Carga viral do HIV": "detectável, 1.200.000 cópias por mL.",
+    "Hemograma": "leucócitos 3.200 por mm³ (referência 4.000 a 11.000), plaquetas 138 mil (referência 150 a 450 mil)."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "sintomas novos",
+      "r_tomou": "o que tomou"
+    },
+    "versoes": [
+      {
+        "nome": "detectavel",
+        "quando": {
+          "desde_exame": [
+            "Carga viral do HIV",
+            7
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Me ligaram para vir logo. É aquilo, não é?"
+          ]
+        ],
+        "respostas": {
+          "r_garganta": [
+            "Sarou.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Só dipirona.",
+            "neutro"
+          ],
+          "r_novo": [
+            "As pintas sumiram. Estou com medo, só isso.",
+            "baixo"
+          ],
+          "r_medo": [
+            "Que as pessoas saibam. E de morrer cedo.",
+            "choro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_garganta",
+            "r_tomou",
+            "r_novo",
+            "r_medo"
+          ],
+          "seguranca": [
+            {
+              "texto": "começar o tratamento logo, com o serviço de HIV",
+              "porque": "Quanto antes, menos o vírus se instala.",
+              "quando": {
+                "cuidado": [
+                  "Vincular ao serviço de HIV"
+                ]
+              }
+            },
+            {
+              "texto": "acolher antes de informar",
+              "porque": "O que ele ouvir hoje decide se ele volta.",
+              "quando": {
+                "perguntou": [
+                  "r_medo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar que dá para viver bem",
+              "porque": "Um comprimido por dia muda a história da doença.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "notificar",
+              "porque": "A infecção pelo HIV é de notificação obrigatória, com sigilo.",
+              "quando": {
+                "cuidado": [
+                  "Notificar a vigilância"
+                ]
+              }
+            },
+            {
+              "texto": "camisinha até a carga ficar indetectável",
+              "porque": "Protege os outros e ele.",
+              "quando": {
+                "cuidado": [
+                  "Camisinha até o resultado"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Infecção aguda pelo HIV": {
+              "vale": 1
+            },
+            "HIV": {
+              "vale": 1
+            }
+          },
+          "porque": "Carga viral alta com teste rápido negativo: ele foi encontrado na fase mais cedo possível. Tratado, tem expectativa de vida próxima à de quem não tem o vírus, e com carga indetectável não o transmite por via sexual."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, tenso. Orientado.",
+          "Garganta": "Sem alterações.",
+          "Pele": "Sem manchas.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 84 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,7 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 122,
+          "diastolica": 76,
+          "frequencia": 84
+        },
+        "andar": {
+          "vel": 0.85
+        }
+      },
+      {
+        "nome": "esperando",
+        "quando": {
+          "exame": [
+            "Carga viral do HIV"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Vim saber do exame. Ainda não ligaram."
+          ]
+        ],
+        "respostas": {
+          "r_garganta": [
+            "Melhorando.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Só dipirona.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Nada de novo.",
+            "neutro"
+          ],
+          "r_medo": [
+            "Do resultado. Não durmo direito.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_garganta",
+            "r_tomou",
+            "r_novo",
+            "r_medo"
+          ],
+          "seguranca": [
+            {
+              "texto": "camisinha até o resultado",
+              "porque": "O risco de transmitir é agora.",
+              "quando": {
+                "cuidado": [
+                  "Camisinha até o resultado"
+                ]
+              }
+            },
+            {
+              "texto": "marcar a volta para o resultado",
+              "porque": "Exame que chega sem ninguém para ler é o pior desfecho.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar de novo por que esperar",
+              "porque": "Ele vai ouvir \"negativo\" e querer parar.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "antibiótico",
+              "porque": "Continua sem bactéria.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Infecção aguda pelo HIV": {
+              "vale": 1
+            }
+          },
+          "porque": "A carga viral ainda está na fila. O teste rápido negativo não encerra nada."
+        }
+      },
+      {
+        "nome": "negativo",
+        "quando": {
+          "exame": [
+            "Teste rápido de HIV"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Deu negativo. Então estou limpo, não é?"
+          ]
+        ],
+        "respostas": {
+          "r_garganta": [
+            "Sarou sozinha.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Só dipirona.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Nada. As pintas sumiram.",
+            "neutro"
+          ],
+          "r_medo": [
+            "Agora, de nada.",
+            "sorriso"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_garganta",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "carga viral, ou repetir o teste em 30 dias",
+              "porque": "Só então um negativo vale.",
+              "quando": {
+                "exame": [
+                  "Carga viral do HIV",
+                  "Teste rápido de HIV"
+                ]
+              }
+            },
+            {
+              "texto": "camisinha até o resultado",
+              "porque": "O risco continua.",
+              "quando": {
+                "cuidado": [
+                  "Camisinha até o resultado"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar a janela do teste",
+              "porque": "É a ideia que falta a ele.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Infecção aguda pelo HIV": {
+              "vale": 1
+            },
+            "HIV": {
+              "vale": 0.9,
+              "nota": "É a hipótese que ficou aberta."
+            }
+          },
+          "porque": "O teste procura anticorpo, e na terceira semana ele pode não existir. A garganta sara sozinha na infecção aguda também. Ele não sabe o que tem, e pode transmitir."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientado.",
+          "Garganta": "Sem alterações.",
+          "Pele": "Sem manchas.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 118,
+          "diastolica": 74,
+          "frequencia": 76
+        },
+        "andar": {
+          "vel": 1.05
+        }
+      },
+      {
+        "nome": "sarou",
+        "quando": {},
+        "falas": [
+          [
+            "sorriso",
+            "Passou sozinho. Nem precisava ter vindo."
+          ]
+        ],
+        "respostas": {
+          "r_garganta": [
+            "Boa.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O que passaram aqui.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Nada. As pintas sumiram.",
+            "neutro"
+          ],
+          "r_medo": [
+            "Agora, de nada.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_garganta",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "teste rápido e carga viral",
+              "porque": "Ele saiu da primeira consulta sem nenhum dos dois.",
+              "quando": {
+                "exame": [
+                  "Teste rápido de HIV",
+                  "Carga viral do HIV"
+                ]
+              }
+            },
+            {
+              "texto": "camisinha até o resultado",
+              "porque": "O risco continua.",
+              "quando": {
+                "cuidado": [
+                  "Camisinha até o resultado"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar por que testar agora",
+              "porque": "Ele se sente ótimo.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Infecção aguda pelo HIV": {
+              "vale": 1
+            },
+            "HIV": {
+              "vale": 0.9,
+              "nota": "É a hipótese que ficou aberta."
+            }
+          },
+          "porque": "A infecção aguda pelo HIV também passa sozinha, e isso não quer dizer que foi embora."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientado.",
+          "Garganta": "Sem alterações.",
+          "Pele": "Sem manchas.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 118,
+          "diastolica": 74,
+          "frequencia": 76
+        },
+        "andar": {
+          "vel": 1.05
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_garganta",
+        "rotulo": "Garganta",
+        "pergunta": "Como ficou a garganta?",
+        "outras": [
+          [
+            "Engolir",
+            "E engolir, ainda dói?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que tomou",
+        "pergunta": "O que tomou, e por quantos dias?",
+        "outras": [
+          [
+            "Até quando tomou",
+            "Tomou o quê, e até que dia?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: mancha, falta de ar, dor em outro lugar?",
+        "outras": [
+          [
+            "Outra coisa",
+            "Surgiu mancha, falta de ar ou dor em outro lugar?"
+          ]
+        ]
+      },
+      {
+        "id": "r_medo",
+        "rotulo": "O que preocupa",
+        "pergunta": "O que mais preocupa agora?",
+        "outras": [
+          [
+            "Medo",
+            "Do que tem medo agora?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "2f3550",
+    "pele": "e9bfa1",
+    "sapato": "2b2838"
+  },
+  "braco": {
+    "circunferencia": 28
+  },
+  "andar": {
+    "vel": 0.88
+  }
+}

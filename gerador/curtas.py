@@ -2,7 +2,7 @@
 import sys, json, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from molde import *
-import garganta # os próximos lotes entram aqui: queimacao, inchaco
+import garganta, queimacao, inchaco
 FL="Fluoxetina"; DI="Diclofenaco"; TRA="Tramadol"
 SEC={k:["Objetivo"]+[x for x in v if x in ("Altura","Peso","IMC","Temp.","FC","FR","Sat","PA")] for k,v in SEC_EX.items()}
 SEC.update({"Coluna":["Objetivo"],"Local da dor":["Objetivo"],"Prova do laço":["Objetivo"]})
@@ -239,7 +239,7 @@ neide=curta("neide","Neide",58,"diarista","feminino",B,[("Costa. Faz três seman
    av(["tomou","fezes"],um("Úlcera péptica"),"A anemia está se corrigindo e a úlcera, cicatrizando.",None,[it("manter o aviso sobre anti-inflamatório","O risco de nova úlcera continua alto.",cuidado=[SEM_AINE])],[it("cuidar da costa sem remédio","É o que ela consegue manter.",cuidado=[FISIO,CALOR,HAB])],[E_NOVO("Foi a causa.")]),pressao=pa(124,78,76),exame={"Estado geral":"Bom estado geral. Orientada.","Mucosas":"Coradas.","Ausculta cardíaca":"Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.","Temperatura e SpO2":"Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente."},exames={"Hemograma":"hemoglobina 11,4 g/dL (referência 12 a 16)."})],
  {"tomou":"o que ela já tomou","estomago":"a cor das fezes","Mucosas":"palidez"},r_extra=[("fezes","Fezes","Como estão as fezes?")],r_criticas={"r_fezes":"a cor das fezes"},revela={"tomou":[DI],"outros":[FL]},r_revela={"tomou":[FL]},fluoxetina=False,
  exames={"Hemograma":"hemoglobina 8,2 g/dL (referência 12 a 16).","Pesquisa de H. pylori":"positiva."})
-PERIGO_D=["Ibuprofeno",DI,"Ácido acetilsalicílico","Prednisona"]
+PERIGO_D=["Ibuprofeno",DI,"Naproxeno","Ácido acetilsalicílico","Prednisona"]
 fabio=curta("fabio","Fábio",35,"eletricista","masculino",B,[("Corpo todo. E atrás dos olhos.",B),("Um diclofenaco, ontem.",N),("Nenhum.",N),SIM,("Enjoo. Fezes normais.",B),("Três dias. Alta.",B),SIM],
  ex2(fc=98,t="38,4",fr=18,geral="Rosto vermelho, olhos semicerrados. Orientado.",dor="Dor muscular difusa. Sem articulação inchada.",laco="Positiva: 24 petéquias no quadrado (a partir de 20)."),pa(118,76,98),imc(70,1.74),"Sem consultas anteriores.",
  aval(["onde","tomou","estomago","febre","doencas"],um("Dengue"),"Três dias de febre alta, dor atrás dos olhos e no corpo, enjoo e prova do laço positiva. Nesta época, isso basta para tratar como dengue. A prova do laço positiva, sem sinal de alarme, o coloca no grupo B.",
@@ -306,7 +306,7 @@ PARES=[(("rosa","ivone"),"Rosa e Ivone disseram a mesma frase, e as duas estavam
  (("renato","fabio"),"Renato e Fábio pediram o mesmo remédio. Um podia tomar anti-inflamatório por alguns dias, para o outro ele é perigoso. A febre foi o que separou os dois."),
  (("osvaldo","neide"),"Seu Osvaldo e Neide tomavam diclofenaco da farmácia havia semanas. Nele o alvo foi o rim e a pressão. Nela, o estômago. A pergunta que achou os dois foi a mesma: o que já tomou, e por quantos dias?"),
  (("neide","marcio"),"Neide usava fluoxetina com anti-inflamatório, e Márcio, fluoxetina com tramadol. Trocar o tramadol dele por ibuprofeno levaria ao problema dela.")]
-FAMILIAS=[] # garganta.F_ entra quando houver retrato, listas e caminhos das seis pessoas (veja FILA.md)
+FAMILIAS=[garganta.F_,queimacao.F_,inchaco.F_]
 for f in FAMILIAS:
     CURTAS+=f.gente; PARES+=f.pares
     for c in f.gente: json.dump(c,open(D+c['id']+'.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)

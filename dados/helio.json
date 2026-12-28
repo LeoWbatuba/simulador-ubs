@@ -1,0 +1,792 @@
+{
+  "id": "helio",
+  "nome": "Hélio",
+  "identificacao": "Hélio, 41 anos, cozinheiro",
+  "retrato": "res://arte/helio.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Estômago",
+  "falas": [
+    [
+      "neutro",
+      "Queima aqui na boca do estômago. Me dá um omeprazol?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 128,
+    "diastolica": 82,
+    "frequencia": 78
+  },
+  "balanca": "Balança: peso 93 kg, altura 1,72 m, IMC 31,4 kg/m²",
+  "recepcao": "Recepção: Hélio, 41 anos, masculino, cozinheiro. Quer remédio para o estômago.",
+  "historico": "Novembro de 2025, outra médica da UBS: exame admissional. Peso de 86 kg.",
+  "exame": {
+    "Estado geral": "Bom estado geral. Orientado.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Abdome": "Globoso, indolor.",
+    "Eletro na hora": "Ritmo sinusal. Segmento ST na linha de base.",
+    "Eletro repetido": "Ritmo sinusal. Segmento ST na linha de base.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 78 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Temperatura e SpO2": "Temperatura 36,6 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Eletro na hora": [
+      "Objetivo"
+    ],
+    "Eletro repetido": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "comida": "comida e deitar",
+    "junto": "suor, falta de ar e dor que anda"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que omeprazol",
+        "curto": "Por que esse remédio?",
+        "pergunta": "Por que omeprazol?",
+        "resposta": "Vi a propaganda.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Tempo de queixa",
+        "pergunta": "Há quanto tempo sente isso?",
+        "resposta": "Uns dois meses.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando começou",
+            "Quando foi que isso começou?"
+          ],
+          [
+            "Desde quando",
+            "Desde quando vem essa queimação?"
+          ]
+        ]
+      },
+      {
+        "id": "quando",
+        "rotulo": "Hora e duração",
+        "pergunta": "O que estava fazendo quando começou? Quanto dura?",
+        "resposta": "De noite. Sobe até a garganta.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Como ela vem",
+            "Em que hora ela vem, e quanto tempo fica?"
+          ],
+          [
+            "Como aparece",
+            "Como ela aparece? Fica quanto tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "comida",
+        "rotulo": "Comida e deitar",
+        "pergunta": "Piora com comida, ou quando deita?",
+        "resposta": "Deitar é pior. Durmo sentado.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que piora",
+            "O que piora: comer, deitar?"
+          ],
+          [
+            "Depois de comer",
+            "E a comida, faz diferença? E deitar?"
+          ]
+        ]
+      },
+      {
+        "id": "dor",
+        "rotulo": "Remédio para dor",
+        "pergunta": "Toma remédio para dor? E AAS?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Dor e AAS",
+            "Algum remédio para dor, de vez em quando que seja? E AAS?"
+          ],
+          [
+            "Comprimido para dor",
+            "Usa comprimido para alguma dor? Ou AAS?"
+          ]
+        ]
+      },
+      {
+        "id": "alarme",
+        "rotulo": "Peso, vômito e engolir",
+        "pergunta": "Emagreceu? A comida para no meio? Vomita?",
+        "resposta": "Não. Só engordei.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Engolir e peso",
+            "A comida desce bem? O peso mudou? Teve vômito?"
+          ],
+          [
+            "Peso e comida",
+            "A roupa ficou larga? A comida entala? Vomitou?"
+          ]
+        ]
+      },
+      {
+        "id": "junto",
+        "rotulo": "O que vem junto",
+        "pergunta": "Vem suor, falta de ar ou dor no braço junto?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Na hora da queimação",
+            "Na hora da queimação, vem suor, falta de ar, dor em outro lugar?"
+          ],
+          [
+            "Suor e braço",
+            "Junto com ela, vem suor, falta de ar ou dor que anda?"
+          ]
+        ]
+      },
+      {
+        "id": "doencas",
+        "rotulo": "Doenças e família",
+        "pergunta": "Tem outras doenças? Alguém da família teve câncer?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Outras doenças",
+            "Trata alguma doença? E câncer na família, teve?"
+          ],
+          [
+            "Na família",
+            "Tem alguma doença? E na família, houve câncer?"
+          ]
+        ]
+      },
+      {
+        "id": "tomou",
+        "rotulo": "O que já tomou",
+        "pergunta": "O que já tomou, e adiantou?",
+        "resposta": "Sal de fruta. Ajuda uma hora.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de vir",
+            "Antes de vir aqui, tomou o quê? Ajudou?"
+          ],
+          [
+            "Alívio",
+            "Alguma coisa alivia? O que já usou?"
+          ]
+        ]
+      },
+      {
+        "id": "p_janta",
+        "rotulo": "Hora do jantar",
+        "curto": "A que horas janta?",
+        "pergunta": "A que horas janta?",
+        "resposta": "Onze da noite. Sou cozinheiro, janto o que sobra.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "comida"
+      },
+      {
+        "id": "p_pigarro",
+        "rotulo": "Pigarro de manhã",
+        "curto": "E de manhã?",
+        "pergunta": "Tem tosse ou rouquidão de manhã?",
+        "resposta": "Pigarro. Minha mulher imita.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "alarme"
+      },
+      {
+        "id": "p_sofa",
+        "rotulo": "Dormir sentado",
+        "curto": "Sentado onde?",
+        "pergunta": "Dorme sentado onde?",
+        "resposta": "No sofá. O cachorro reclama do espaço.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "quando"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "quando",
+      "comida",
+      "alarme",
+      "junto"
+    ],
+    "principal": {
+      "Refluxo": {
+        "vale": 1
+      }
+    },
+    "porque": "Queimação que sobe, piora ao deitar e depois de jantar tarde, com sete quilos ganhos em um ano. Sem alarme, o diagnóstico é clínico, e o tratamento já serve de teste.",
+    "seguranca": [
+      {
+        "texto": "perguntar pelos sinais de alarme",
+        "porque": "Perda de peso, comida que para e vômito mudam a pressa em qualquer idade.",
+        "quando": {
+          "perguntou": [
+            "alarme"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar se vem suor ou falta de ar",
+        "porque": "É a pergunta que separa do coração.",
+        "quando": {
+          "perguntou": [
+            "junto"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "omeprazol por oito semanas",
+        "porque": "20 mg por dia.",
+        "quando": {
+          "remedio": [
+            "Omeprazol"
+          ]
+        }
+      },
+      {
+        "texto": "ensinar a tomar 30 minutos antes do café",
+        "porque": "O remédio só bloqueia a bomba de ácido que está ativa, e é a refeição que a ativa.",
+        "quando": {
+          "cuidado": [
+            "Ensinar como tomar ou usar"
+          ]
+        }
+      },
+      {
+        "texto": "cabeceira alta e jantar cedo",
+        "porque": "A gravidade ajuda. Ele janta às onze e deita em seguida.",
+        "quando": {
+          "cuidado": [
+            "Cabeceira alta e jantar cedo"
+          ]
+        }
+      },
+      {
+        "texto": "falar do peso",
+        "porque": "Sete quilos em um ano empurram o estômago para cima.",
+        "quando": {
+          "cuidado": [
+            "Peso, sono e atividade física"
+          ]
+        }
+      },
+      {
+        "texto": "combinar o prazo",
+        "porque": "Em oito semanas se tenta parar.",
+        "quando": {
+          "cuidado": [
+            "Combinar o prazo do tratamento"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "endoscopia agora",
+        "porque": "Sem alarme e com quadro típico, não muda a conduta.",
+        "quando": {
+          "exame": [
+            "Endoscopia"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Dispepsia não investigada": {
+        "porque": "Fica no lugar e não depende de deitar. A dele sobe.",
+        "pista": [
+          "quando",
+          "comida"
+        ]
+      },
+      "Síndrome coronariana aguda": {
+        "porque": "Queimação que sobe também é do coração. A dele vem deitado, não no esforço, e sem suor.",
+        "pista": [
+          "junto",
+          "quando"
+        ]
+      },
+      "Úlcera péptica": {
+        "porque": "Sem anti-inflamatório e sem perda de peso, fica menos provável.",
+        "pista": [
+          "dor"
+        ]
+      }
+    },
+    "dados_do_exame": [
+      "Abdome"
+    ],
+    "mapa": {
+      "Refluxo": [
+        "+comida",
+        "+quando",
+        "-alarme"
+      ],
+      "Dispepsia não investigada": [
+        "-quando"
+      ],
+      "Síndrome coronariana aguda": [
+        "-junto",
+        "-quando"
+      ],
+      "Úlcera péptica": [
+        "-dor",
+        "-Abdome"
+      ]
+    }
+  },
+  "exames": {
+    "Hemograma": "hemoglobina 15,1 g/dL (referência 13 a 17).",
+    "Endoscopia": "esôfago com erosões pequenas na parte final.",
+    "Pesquisa de H. pylori": "negativa.",
+    "Ultrassom de abdome": "gordura no fígado, sem cálculos."
+  },
+  "exame_depois": {
+    "Eletro repetido": "Eletro na hora"
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "sintomas novos",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "parou_bem",
+        "quando": {
+          "depois_de": [
+            "dorme",
+            "parou_bem"
+          ],
+          "sem_remedio": [
+            "Omeprazol"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Parei o remédio. Só reclama quando eu exagero."
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Uma vez, depois de uma feijoada às onze da noite.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Nada. Só a cabeceira alta.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "manter jantar cedo e cabeceira alta",
+              "porque": "É o que ficou no lugar do remédio.",
+              "quando": {
+                "cuidado": [
+                  "Cabeceira alta e jantar cedo",
+                  "Peso, sono e atividade física"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "voltar ao omeprazol todo dia",
+              "porque": "Uma vez depois da feijoada não pede remédio diário.",
+              "quando": {
+                "remedio": [
+                  "Omeprazol"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Refluxo": {
+              "vale": 1
+            }
+          },
+          "porque": "Conseguiu parar. O que segura agora é a rotina."
+        },
+        "balanca": "Balança: peso 89 kg, altura 1,72 m, IMC 30,1 kg/m²"
+      },
+      {
+        "nome": "dorme",
+        "quando": {
+          "remedio": [
+            "Omeprazol"
+          ],
+          "cuidado": [
+            "Ensinar como tomar ou usar"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Dormi deitado! Minha mulher até estranhou."
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Uma vez na semana, se muito.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Trinta minutos antes do café, como combinamos.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "combinar como parar",
+              "porque": "Reduzir ou parar no fim das oito semanas. A queimação pode voltar por alguns dias sem ser recaída.",
+              "quando": {
+                "cuidado": [
+                  "Combinar o prazo do tratamento",
+                  "Retirada aos poucos, com plano"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter jantar cedo, cabeceira e peso",
+              "porque": "É o que permite ficar sem o remédio.",
+              "quando": {
+                "cuidado": [
+                  "Cabeceira alta e jantar cedo",
+                  "Peso, sono e atividade física"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "endoscopia agora",
+              "porque": "Melhorou.",
+              "quando": {
+                "exame": [
+                  "Endoscopia"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Refluxo": {
+              "vale": 1
+            }
+          },
+          "porque": "Tomado na hora certa, funcionou. Completado o prazo, é hora de tentar parar."
+        },
+        "balanca": "Balança: peso 91 kg, altura 1,72 m, IMC 30,8 kg/m²"
+      },
+      {
+        "nome": "quando_queima",
+        "quando": {
+          "remedio": [
+            "Omeprazol"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Ajudou pouco. Dá para dobrar a dose?"
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Quase toda noite.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Tomo quando queima. Depois da janta.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "ensinar a tomar 30 minutos antes do café, todo dia",
+              "porque": "É isso que falta, e não dose.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter o omeprazol, na hora certa",
+              "porque": "Agora sim começa o teste.",
+              "quando": {
+                "remedio": [
+                  "Omeprazol"
+                ]
+              }
+            },
+            {
+              "texto": "cabeceira alta e jantar cedo",
+              "porque": "Ainda não entrou na rotina.",
+              "quando": {
+                "cuidado": [
+                  "Cabeceira alta e jantar cedo"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "endoscopia agora",
+              "porque": "Antes, tomar direito.",
+              "quando": {
+                "exame": [
+                  "Endoscopia"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Refluxo": {
+              "vale": 1
+            }
+          },
+          "porque": "O remédio não falhou: foi tomado na hora errada. Depois da queimação, ele chega tarde."
+        }
+      },
+      {
+        "nome": "igual",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Continuo dormindo sentado."
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Toda noite.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Sal de fruta.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo pelos sinais de alarme",
+              "porque": "Engolir com dificuldade ou perder peso mudaria tudo.",
+              "quando": {
+                "perguntou": [
+                  "r_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "omeprazol por oito semanas",
+              "porque": "É o tratamento inicial.",
+              "quando": {
+                "remedio": [
+                  "Omeprazol"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar como tomar",
+              "porque": "Antes do café, todo dia.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            },
+            {
+              "texto": "cabeceira alta e jantar cedo",
+              "porque": "Vale com ou sem remédio.",
+              "quando": {
+                "cuidado": [
+                  "Cabeceira alta e jantar cedo"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Refluxo": {
+              "vale": 1
+            }
+          },
+          "porque": "Sem tratar, o refluxo continua."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_queima",
+        "rotulo": "Queimação",
+        "pergunta": "Como está a queimação?",
+        "outras": [
+          [
+            "O estômago",
+            "E o estômago, como ficou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que tomou",
+        "pergunta": "O que tomou, e de que jeito?",
+        "outras": [
+          [
+            "Jeito de tomar",
+            "Tomou o quê? Em que horário?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: fezes pretas, vômito, peso caindo, falta de ar?",
+        "outras": [
+          [
+            "Outra coisa",
+            "Surgiu mais alguma coisa: fezes pretas, vômito, perda de peso, falta de ar?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "3a3f58",
+    "pele": "b8835c",
+    "sapato": "2b2838"
+  },
+  "braco": {
+    "circunferencia": 35
+  },
+  "andar": {
+    "vel": 0.98
+  }
+}

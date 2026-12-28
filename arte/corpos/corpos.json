@@ -240,5 +240,259 @@
    "linha": 6,
    "volta": 1.051
   }
+ ],
+ "priscila": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "caio": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  }
+ ],
+ "julia": [
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.889
+  }
+ ],
+ "wesley": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  },
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.97
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 12,
+   "volta": 0.808
+  }
+ ],
+ "rita": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  },
+  {
+   "passo": 27,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.727
+  }
+ ],
+ "diego": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  },
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.97
+  }
+ ],
+ "mae_do_caio": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "lucia": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "jorge": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  },
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.889
+  }
+ ],
+ "dalva": [
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.889
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.808
+  }
+ ],
+ "nilton": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.808
+  }
+ ],
+ "helio": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "tereza": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  },
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.97
+  },
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 12,
+   "volta": 0.889
+  }
+ ],
+ "sonia": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  }
+ ],
+ "geraldo": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  },
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.889
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 12,
+   "volta": 0.808
+  }
+ ],
+ "vera": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  }
+ ],
+ "luana": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  },
+  {
+   "passo": 36,
+   "manca": 0.5,
+   "linha": 9,
+   "volta": 0.97
+  },
+  {
+   "passo": 30,
+   "manca": 0.5,
+   "linha": 13,
+   "volta": 0.808
+  }
+ ],
+ "igor": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  },
+  {
+   "passo": 33,
+   "manca": 0.5,
+   "linha": 9,
+   "volta": 0.889
+  }
+ ],
+ "fatima": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  },
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.97
+  },
+  {
+   "passo": 36,
+   "manca": 0.5,
+   "linha": 12,
+   "volta": 0.97
+  },
+  {
+   "passo": 30,
+   "manca": 0.5,
+   "linha": 16,
+   "volta": 0.808
+  }
  ]
 }

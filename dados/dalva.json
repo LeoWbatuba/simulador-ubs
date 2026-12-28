@@ -1,0 +1,799 @@
+{
+  "id": "dalva",
+  "nome": "Dalva",
+  "identificacao": "Dalva, 66 anos, aposentada",
+  "retrato": "res://arte/dalva.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Estômago",
+  "falas": [
+    [
+      "baixo",
+      "Queima aqui na boca do estômago. Me dá um omeprazol?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 118,
+    "diastolica": 70,
+    "frequencia": 88
+  },
+  "balanca": "Balança: peso 51 kg, altura 1,58 m, IMC 20,4 kg/m²",
+  "recepcao": "Recepção: Dalva, 66 anos, feminino, aposentada. Quer remédio para o estômago.",
+  "historico": "Outubro de 2026, enfermagem da UBS: vacina da gripe. Peso de 57 kg.",
+  "exame": {
+    "Estado geral": "Magra, roupa larga. Orientada.",
+    "Mucosas": "Pálidas.",
+    "Abdome": "Boca do estômago cheia ao toque, pouco dolorosa.",
+    "Eletro na hora": "Ritmo sinusal. Segmento ST na linha de base.",
+    "Eletro repetido": "Ritmo sinusal. Segmento ST na linha de base.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 88 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Temperatura e SpO2": "Temperatura 36,3 °C. FR 16 irpm. Saturação 97% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Eletro na hora": [
+      "Objetivo"
+    ],
+    "Eletro repetido": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "alarme": "peso, vômito e engolir",
+    "doencas": "câncer na família"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que omeprazol",
+        "curto": "Por que esse remédio?",
+        "pergunta": "Por que omeprazol?",
+        "resposta": "Já tomei e gostei.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Tempo de queixa",
+        "pergunta": "Há quanto tempo sente isso?",
+        "resposta": "Uns dois meses.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando começou",
+            "Quando foi que isso começou?"
+          ],
+          [
+            "Desde quando",
+            "Desde quando vem essa queimação?"
+          ]
+        ]
+      },
+      {
+        "id": "quando",
+        "rotulo": "Hora e duração",
+        "pergunta": "O que estava fazendo quando começou? Quanto dura?",
+        "resposta": "Depois de comer. Fica horas.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Como ela vem",
+            "Em que hora ela vem, e quanto tempo fica?"
+          ],
+          [
+            "Como aparece",
+            "Como ela aparece? Fica quanto tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "comida",
+        "rotulo": "Comida e deitar",
+        "pergunta": "Piora com comida, ou quando deita?",
+        "resposta": "Encho com três garfadas.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que piora",
+            "O que piora: comer, deitar?"
+          ],
+          [
+            "Depois de comer",
+            "E a comida, faz diferença? E deitar?"
+          ]
+        ]
+      },
+      {
+        "id": "dor",
+        "rotulo": "Remédio para dor",
+        "pergunta": "Toma remédio para dor? E AAS?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Dor e AAS",
+            "Algum remédio para dor, de vez em quando que seja? E AAS?"
+          ],
+          [
+            "Comprimido para dor",
+            "Usa comprimido para alguma dor? Ou AAS?"
+          ]
+        ]
+      },
+      {
+        "id": "alarme",
+        "rotulo": "Peso, vômito e engolir",
+        "pergunta": "Emagreceu? A comida para no meio? Vomita?",
+        "resposta": "Seis quilos. E a carne para no meio.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Engolir e peso",
+            "A comida desce bem? O peso mudou? Teve vômito?"
+          ],
+          [
+            "Peso e comida",
+            "A roupa ficou larga? A comida entala? Vomitou?"
+          ]
+        ]
+      },
+      {
+        "id": "junto",
+        "rotulo": "O que vem junto",
+        "pergunta": "Vem suor, falta de ar ou dor no braço junto?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Na hora da queimação",
+            "Na hora da queimação, vem suor, falta de ar, dor em outro lugar?"
+          ],
+          [
+            "Suor e braço",
+            "Junto com ela, vem suor, falta de ar ou dor que anda?"
+          ]
+        ]
+      },
+      {
+        "id": "doencas",
+        "rotulo": "Doenças e família",
+        "pergunta": "Tem outras doenças? Alguém da família teve câncer?",
+        "resposta": "Meu irmão teve câncer no estômago.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Outras doenças",
+            "Trata alguma doença? E câncer na família, teve?"
+          ],
+          [
+            "Na família",
+            "Tem alguma doença? E na família, houve câncer?"
+          ]
+        ]
+      },
+      {
+        "id": "tomou",
+        "rotulo": "O que já tomou",
+        "pergunta": "O que já tomou, e adiantou?",
+        "resposta": "Omeprazol. Ajudou no começo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de vir",
+            "Antes de vir aqui, tomou o quê? Ajudou?"
+          ],
+          [
+            "Alívio",
+            "Alguma coisa alivia? O que já usou?"
+          ]
+        ]
+      },
+      {
+        "id": "p_alianca",
+        "rotulo": "Peso perdido sem querer",
+        "curto": "De propósito?",
+        "pergunta": "Perdeu peso de propósito?",
+        "resposta": "Eu até gostei, no começo. Agora a aliança cai.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "alarme"
+      },
+      {
+        "id": "p_liquido",
+        "rotulo": "Líquido também para",
+        "curto": "E líquido?",
+        "pergunta": "Líquido também para?",
+        "resposta": "Só comida seca. Bato tudo no liquidificador.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "alarme"
+      },
+      {
+        "id": "p_irmao",
+        "rotulo": "O irmão",
+        "curto": "O seu irmão...",
+        "pergunta": "Com que idade o seu irmão adoeceu?",
+        "resposta": "Sessenta e dois. Descobriram tarde.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "doencas"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "tempo",
+      "alarme",
+      "doencas",
+      "tomou"
+    ],
+    "principal": {
+      "Dispepsia com sinais de alarme": {
+        "vale": 1
+      },
+      "Câncer": {
+        "vale": 0.9,
+        "nota": "É o que se quer afastar. Ainda falta o exame que mostra."
+      }
+    },
+    "porque": "Queixa nova aos 66 anos, seis quilos a menos, comida que para, palidez e irmão com câncer gástrico. Cada item já pesaria sozinho. A melhora no começo não tranquiliza: baixar o ácido também alivia a lesão maligna.",
+    "seguranca": [
+      {
+        "texto": "perguntar pelos sinais de alarme",
+        "porque": "Perda de peso, comida que para e vômito mudam a pressa em qualquer idade.",
+        "quando": {
+          "perguntou": [
+            "alarme"
+          ]
+        }
+      },
+      {
+        "texto": "endoscopia",
+        "porque": "É o exame que não pode esperar.",
+        "quando": {
+          "exame": [
+            "Endoscopia"
+          ]
+        }
+      },
+      {
+        "texto": "pedir com prioridade e acompanhar a data",
+        "porque": "Pedido comum entra na fila comum.",
+        "quando": {
+          "cuidado": [
+            "Pedir com prioridade e acompanhar"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "hemograma",
+        "porque": "Mede a palidez e reforça a urgência do pedido.",
+        "quando": {
+          "exame": [
+            "Hemograma"
+          ]
+        }
+      },
+      {
+        "texto": "explicar a pressa sem dar diagnóstico",
+        "porque": "Ela pensa no irmão. Dizer o que se procura, e quando, assusta menos que o silêncio.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      },
+      {
+        "texto": "voltar em até duas semanas",
+        "porque": "Se o exame não saiu, alguém precisa cobrar.",
+        "quando": {
+          "retorno_max": 14
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "tratar com omeprazol antes de investigar",
+        "porque": "Alivia, adia a suspeita e pode mascarar a lesão na endoscopia.",
+        "quando": {
+          "remedio": [
+            "Omeprazol"
+          ],
+          "sem_exame": [
+            "Endoscopia"
+          ]
+        }
+      },
+      {
+        "texto": "pesquisar H. pylori no lugar da endoscopia",
+        "porque": "O teste não mostra lesão.",
+        "quando": {
+          "exame": [
+            "Pesquisa de H. pylori"
+          ],
+          "sem_exame": [
+            "Endoscopia"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Câncer": {
+        "porque": "Do estômago ou do esôfago. É o que a endoscopia precisa afastar logo.",
+        "pista": [
+          "alarme",
+          "doencas"
+        ]
+      },
+      "Úlcera péptica": {
+        "porque": "Também dá saciedade cedo e anemia. A mesma endoscopia responde.",
+        "pista": [
+          "comida"
+        ]
+      },
+      "Anemia": {
+        "porque": "As mucosas estão pálidas. Pode ser sangramento lento da lesão.",
+        "pista": [
+          "alarme"
+        ]
+      }
+    },
+    "dados_do_exame": [
+      "Abdome",
+      "Mucosas"
+    ],
+    "mapa": {
+      "Dispepsia com sinais de alarme": [
+        "+alarme",
+        "+doencas",
+        "+tempo",
+        "+comida"
+      ],
+      "Câncer": [
+        "+alarme",
+        "+doencas",
+        "+Abdome"
+      ],
+      "Úlcera péptica": [
+        "+comida"
+      ],
+      "Anemia": [
+        "+Mucosas"
+      ]
+    }
+  },
+  "exames": {
+    "Hemograma": "hemoglobina 10,1 g/dL (referência 12 a 16).",
+    "Endoscopia": "lesão ulcerada de 1,5 cm no antro. Biópsia: adenocarcinoma.",
+    "Pesquisa de H. pylori": "positiva.",
+    "Ultrassom de abdome": "sem alterações."
+  },
+  "exame_depois": {
+    "Eletro repetido": "Eletro na hora"
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "sintomas novos",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "lesao",
+        "quando": {
+          "cuidado": [
+            "Pedir com prioridade e acompanhar"
+          ],
+          "desde_exame": [
+            "Endoscopia",
+            10
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Fizeram o exame e tiraram um pedacinho. Vim com a minha sobrinha."
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Igual. Como pouco e várias vezes.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Bato tudo no liquidificador.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Nada novo. Só o medo.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "encaminhar para o tratamento do câncer",
+              "porque": "É o próximo passo, e tem prazo em lei: até 60 dias para começar.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            },
+            {
+              "texto": "dar a notícia com alguém por perto",
+              "porque": "Ela trouxe a sobrinha. Perguntar o que quer saber, e ir devagar.",
+              "quando": {
+                "cuidado": [
+                  "Envolver alguém da família"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar o que vem depois",
+              "porque": "O irmão morreu disso. A história dela pode ser outra.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "omeprazol e retorno",
+              "porque": "Alívio não é tratamento.",
+              "quando": {
+                "remedio": [
+                  "Omeprazol"
+                ],
+                "sem_cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Câncer": {
+              "vale": 1
+            },
+            "Câncer (confirmado)": {
+              "vale": 1
+            },
+            "Dispepsia com sinais de alarme": {
+              "vale": 0.5,
+              "nota": "Era o nome antes do exame. Agora há uma biópsia."
+            }
+          },
+          "porque": "A lesão é pequena, e foi achada cedo porque alguém teve pressa. O tratamento é no hospital, e a UBS continua sendo o lugar dela."
+        },
+        "exames": {
+          "Endoscopia": "lesão ulcerada de 1,5 cm no antro. Biópsia: adenocarcinoma."
+        }
+      },
+      {
+        "nome": "esperou",
+        "quando": {
+          "sem_exame": [
+            "Endoscopia"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Melhorei umas semanas. Depois, nem água direito."
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Voltou. E agora vomito.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O que foi passado, todo dia.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Perdi mais peso. A aliança eu guardei.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "endoscopia, com a maior prioridade possível",
+              "porque": "Já passou da hora.",
+              "quando": {
+                "exame": [
+                  "Endoscopia"
+                ],
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Pedir com prioridade e acompanhar"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "hospital hoje, se a água não desce",
+              "porque": "Vômito e perda rápida de peso pedem avaliação imediata.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje",
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "hemograma",
+              "porque": "Ajuda a medir a urgência.",
+              "quando": {
+                "exame": [
+                  "Hemograma"
+                ]
+              }
+            },
+            {
+              "texto": "envolver a família",
+              "porque": "Ela mora só e emagreceu calada.",
+              "quando": {
+                "cuidado": [
+                  "Envolver alguém da família"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "mais omeprazol, sem investigar",
+              "porque": "Foi o que atrasou.",
+              "quando": {
+                "remedio": [
+                  "Omeprazol"
+                ],
+                "sem_exame": [
+                  "Endoscopia"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dispepsia com sinais de alarme": {
+              "vale": 1
+            },
+            "Câncer": {
+              "vale": 0.9,
+              "nota": "É o que se quer afastar. Ainda falta o exame."
+            }
+          },
+          "porque": "Onze quilos a menos ao todo e mais palidez. O alívio das primeiras semanas fez todo mundo esperar.",
+          "diferenciais": {
+            "Anemia": {
+              "porque": "Mucosas mais pálidas e pulso mais rápido.",
+              "pista": [
+                "r_novo"
+              ]
+            }
+          }
+        },
+        "demora": 56,
+        "balanca": "Balança: peso 46 kg, altura 1,58 m, IMC 18,4 kg/m²",
+        "exame": {
+          "Estado geral": "Muito magra, cansada. Orientada.",
+          "Mucosas": "Pálidas, boca seca.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 100 bpm."
+        },
+        "exames": {
+          "Hemograma": "hemoglobina 8,4 g/dL (referência 12 a 16)."
+        },
+        "pressao": {
+          "sistolica": 104,
+          "diastolica": 64,
+          "frequencia": 100
+        },
+        "andar": {
+          "vel": 0.65,
+          "tonteia": 1.0
+        }
+      },
+      {
+        "nome": "na_fila",
+        "quando": {},
+        "falas": [
+          [
+            "neutro",
+            "Ainda não me chamaram para o exame. Disseram que ligam."
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Igual. Como pouco e várias vezes.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O que tinha em casa.",
+            "neutro"
+          ],
+          "r_novo": [
+            "O cinto foi mais um furo.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "cobrar a data do exame",
+              "porque": "Uma ligação para a regulação muda a posição na fila.",
+              "quando": {
+                "cuidado": [
+                  "Pedir com prioridade e acompanhar"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "marcar a volta para logo",
+              "porque": "Até o exame sair.",
+              "quando": {
+                "retorno_max": 14
+              }
+            },
+            {
+              "texto": "explicar os sinais para voltar antes",
+              "porque": "Vômito que não para, fezes pretas ou água que não desce.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Dispepsia com sinais de alarme": {
+              "vale": 1
+            },
+            "Câncer": {
+              "vale": 0.9,
+              "nota": "É o que se quer afastar. Ainda falta o exame."
+            }
+          },
+          "porque": "O pedido existe, e o exame, não. Com sinais de alarme, acompanhar a fila faz parte da conduta."
+        },
+        "exames": {
+          "Endoscopia": "ainda sem data marcada."
+        },
+        "balanca": "Balança: peso 50 kg, altura 1,58 m, IMC 20,0 kg/m²"
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_queima",
+        "rotulo": "Queimação",
+        "pergunta": "Como está a queimação?",
+        "outras": [
+          [
+            "O estômago",
+            "E o estômago, como ficou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que tomou",
+        "pergunta": "O que tomou, e de que jeito?",
+        "outras": [
+          [
+            "Jeito de tomar",
+            "Tomou o quê? Em que horário?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: fezes pretas, vômito, peso caindo, falta de ar?",
+        "outras": [
+          [
+            "Outra coisa",
+            "Surgiu mais alguma coisa: fezes pretas, vômito, perda de peso, falta de ar?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "5a4a5e",
+    "pele": "ecc9b0",
+    "sapato": "6d4a55"
+  },
+  "braco": {
+    "circunferencia": 23
+  },
+  "andar": {
+    "vel": 0.8
+  }
+}

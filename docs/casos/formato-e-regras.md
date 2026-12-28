@@ -84,6 +84,15 @@ As perguntas ficam em grupos, como “Consulta”:
 - `criticas` liga o `id` da pergunta, ou o nome do exame, ao que não podia faltar. Exemplo: `"morte": "pensamentos de morte"`.
 - `retorno.versoes` traz um desfecho para cada caminho. O jogo usa **a primeira versão cuja condição vale**, e a última não tem condição.
 
+### Campos opcionais do paciente
+
+- `acompanhante` (`id`, `nome`, `retrato`, `aparencia` e `andar`): quem veio junto. Senta na cadeira, enquanto o paciente fica de pé ao lado e é quem se pesa. Na sala de espera, ocupa a cadeira vizinha.
+- `quem_fala`: o nome que aparece nas falas, quando não é o paciente que responde. Vale também nas voltas, salvo se a versão trouxer outro.
+- `altura`: tamanho do corpo em relação ao de um adulto. Caio usa 0,84.
+- `exame_depois`: `{"Eletro repetido": "Eletro na hora"}` deixa o primeiro apagado até o segundo ser feito.
+
+Em `dados/condutas.json`, cada exame tem um `grupo`, que é o título que abre e fecha na aba Plano.
+
 ### Uma versão do retorno
 
 | Campo | O que é |

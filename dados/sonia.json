@@ -1,0 +1,981 @@
+{
+  "id": "sonia",
+  "nome": "Sônia",
+  "identificacao": "Sônia, 55 anos, professora",
+  "retrato": "res://arte/sonia.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Inchaço",
+  "falas": [
+    [
+      "neutro",
+      "Inchou aqui embaixo. Tem um remédio pra desinchar?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 126,
+    "diastolica": 80,
+    "frequencia": 74
+  },
+  "balanca": "Balança: peso 71 kg, altura 1,62 m, IMC 27,1 kg/m²",
+  "recepcao": "Recepção: Sônia, 55 anos, feminino, professora. Quer remédio para desinchar.",
+  "historico": "Dezembro de 2026, outra médica da UBS: pressão de 150 por 90. Anlodipino de 5 para 10 mg.",
+  "exame": {
+    "Estado geral": "Bom estado geral. Orientada.",
+    "Pernas": "Inchaço mole nos dois tornozelos. O dedo deixa marca.",
+    "Medida das panturrilhas": "36 cm nas duas.",
+    "Pulsos dos pés": "Presentes e cheios nos dois pés.",
+    "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 74 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Fita de urina": "Sem proteína, sem sangue.",
+    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Fita de urina": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "remedios": "remédios, e o que mudou",
+    "ar": "falta de ar"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que desinchar",
+        "curto": "Por que esse remédio?",
+        "pergunta": "Por que um remédio para desinchar?",
+        "resposta": "A vizinha toma um e faz xixi que é uma beleza.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "lado",
+        "rotulo": "Uma perna ou as duas",
+        "pergunta": "É uma perna ou as duas?",
+        "resposta": "As duas.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Onde inchou",
+            "Onde inchou: de um lado ou dos dois?"
+          ],
+          [
+            "Qual perna",
+            "Qual perna? Ou as duas?"
+          ]
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Desde quando",
+        "pergunta": "Desde quando? Foi de repente?",
+        "resposta": "Umas três semanas.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Quando notou? Veio aos poucos ou de uma vez?"
+          ],
+          [
+            "Como começou",
+            "Como começou, e há quanto tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "manha",
+        "rotulo": "Ao acordar",
+        "pergunta": "Como está de manhã, ao acordar?",
+        "resposta": "Igual, quase.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "De manhã",
+            "E de manhã, antes de levantar, como está?"
+          ],
+          [
+            "Depois da noite",
+            "Depois de uma noite de sono, muda?"
+          ]
+        ]
+      },
+      {
+        "id": "ar",
+        "rotulo": "Ar e travesseiros",
+        "pergunta": "Tem falta de ar? Dorme com quantos travesseiros?",
+        "resposta": "Não. Um só.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fôlego",
+            "E o fôlego? Consegue dormir sem travesseiro alto?"
+          ],
+          [
+            "Travesseiros",
+            "Quantos travesseiros usa? Falta ar?"
+          ]
+        ]
+      },
+      {
+        "id": "dor",
+        "rotulo": "Dor, calor e febre",
+        "pergunta": "Dói? Está vermelha ou quente? Teve febre?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Pele e febre",
+            "A pele esquentou ou mudou de cor? Dói? E febre?"
+          ],
+          [
+            "Dói?",
+            "Sente dor ou calor nela? Teve febre?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios",
+        "pergunta": "Que remédios toma? Mudou algum?",
+        "resposta": "Anlodipino. Dobraram faz três semanas.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que toma",
+            "O que toma, com ou sem receita? Algo mudou?"
+          ],
+          [
+            "Mudança de remédio",
+            "Algum remédio entrou ou mudou de dose?"
+          ]
+        ]
+      },
+      {
+        "id": "urina",
+        "rotulo": "Urina",
+        "pergunta": "Como está a urina?",
+        "resposta": "Normal.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Cor e espuma",
+            "A urina mudou de cor, de quantidade, faz espuma?"
+          ],
+          [
+            "Xixi",
+            "E o xixi, está como sempre?"
+          ]
+        ]
+      },
+      {
+        "id": "parado",
+        "rotulo": "Viagem, cirurgia e cama",
+        "pergunta": "Viajou, operou ou ficou de cama?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Tempo sem andar",
+            "Passou muito tempo sem andar, em viagem, cirurgia ou cama?"
+          ],
+          [
+            "Últimas semanas",
+            "Nas últimas semanas, viajou, operou ou ficou de cama?"
+          ]
+        ]
+      },
+      {
+        "id": "p_dobrou",
+        "rotulo": "Por que a dose dobrou",
+        "curto": "Dobraram por quê?",
+        "pergunta": "Por que dobraram a dose?",
+        "resposta": "Estava quinze por nove. Agora está boa.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "remedios"
+      },
+      {
+        "id": "p_sapato",
+        "rotulo": "Sapatos",
+        "curto": "E o sapato?",
+        "pergunta": "O sapato serve?",
+        "resposta": "De chinelo desde o dia dez.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "manha"
+      },
+      {
+        "id": "p_aula",
+        "rotulo": "Horas em pé",
+        "curto": "E na sala de aula?",
+        "pergunta": "Quantas horas fica em pé dando aula?",
+        "resposta": "Quatro. Sempre fiquei, e nunca inchei assim.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "parado"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "lado",
+      "tempo",
+      "ar",
+      "remedios"
+    ],
+    "principal": {
+      "Edema por medicamento": {
+        "vale": 1
+      },
+      "Efeito adverso de remédio": {
+        "vale": 1
+      }
+    },
+    "porque": "A dose dobrou há três semanas, e o inchaço tem três semanas. O anlodipino abre a arteríola, e o capilar recebe mais pressão do que segura. Coração, pulmão e urina estão normais.",
+    "seguranca": [
+      {
+        "texto": "perguntar pela falta de ar",
+        "porque": "É o que não pode passar: coração e pulmão.",
+        "quando": {
+          "perguntou": [
+            "ar"
+          ]
+        }
+      },
+      {
+        "texto": "não deixar a pressão sem tratamento",
+        "porque": "Tirar o anlodipino sem pôr nada devolve o problema de antes.",
+        "quando": {
+          "qualquer": [
+            {
+              "remedio": [
+                "Losartana",
+                "Enalapril",
+                "Hidroclorotiazida"
+              ]
+            },
+            {
+              "usa": [
+                "Anlodipino"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "reduzir ou trocar o anlodipino",
+        "porque": "É tirar a causa.",
+        "quando": {
+          "mexeu": "Anlodipino"
+        }
+      },
+      {
+        "texto": "associar losartana ou enalapril",
+        "porque": "Controlam a pressão e dilatam também a saída do capilar.",
+        "quando": {
+          "remedio": [
+            "Losartana",
+            "Enalapril"
+          ]
+        }
+      },
+      {
+        "texto": "creatinina e potássio",
+        "porque": "Pedem-se ao começar um desses dois.",
+        "quando": {
+          "exames": [
+            "Creatinina",
+            "Potássio"
+          ]
+        }
+      },
+      {
+        "texto": "rever a pressão em até quatro semanas",
+        "porque": "A dose nova precisa ser conferida.",
+        "quando": {
+          "retorno_max": 28
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "diurético",
+        "porque": "Aqui não sobra sal nem água. Seria um remédio para o efeito de outro: a cascata de prescrição.",
+        "quando": {
+          "remedio": [
+            "Furosemida",
+            "Hidroclorotiazida"
+          ]
+        }
+      },
+      {
+        "texto": "losartana e enalapril juntas",
+        "porque": "Os dois agem no mesmo sistema. Somados, prejudicam o rim.",
+        "quando": {
+          "remedio": [
+            "Losartana"
+          ],
+          "qualquer": [
+            {
+              "remedio": [
+                "Enalapril"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Insuficiência cardíaca": {
+        "porque": "Também incha dos dois lados. Daria falta de ar ao deitar e veias do pescoço cheias.",
+        "pista": [
+          "ar"
+        ]
+      },
+      "Doença renal crônica": {
+        "porque": "Reteria líquido. A urina sem proteína e a creatinina respondem.",
+        "pista": [
+          "urina"
+        ]
+      },
+      "Varizes e má circulação": {
+        "porque": "Melhoraria depois da noite. O dela quase não muda.",
+        "pista": [
+          "manha"
+        ]
+      }
+    },
+    "dados_do_exame": [
+      "Pernas",
+      "PA"
+    ],
+    "mapa": {
+      "Edema por medicamento": [
+        "+remedios",
+        "+tempo",
+        "+lado",
+        "+Pernas"
+      ],
+      "Insuficiência cardíaca": [
+        "-ar",
+        "-Veias do pescoço",
+        "-Ausculta pulmonar"
+      ],
+      "Doença renal crônica": [
+        "-urina",
+        "-Fita de urina"
+      ],
+      "Varizes e má circulação": [
+        "-manha"
+      ]
+    }
+  },
+  "exames": {
+    "Creatinina": "0,8 mg/dL (referência 0,5 a 1,1).",
+    "Potássio": "4,3 mEq/L (referência 3,5 a 5,1).",
+    "Exame de urina": "sem proteína nem sangue."
+  },
+  "em_uso": [
+    "Anlodipino"
+  ],
+  "doses": {
+    "Anlodipino": {
+      "Manter": "10 mg por dia",
+      "Reduzir": "para 5 mg por dia"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "sintomas novos",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "ajustou",
+        "quando": {
+          "acao": {
+            "Anlodipino": [
+              "Reduzir",
+              "Suspender"
+            ]
+          },
+          "remedio": [
+            "Losartana",
+            "Enalapril"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Olha: sapato! De fivela."
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "Foi embora em dez dias.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O novo, todo dia. E o ajuste no outro, como combinamos.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "não juntar diurético",
+              "porque": "Não há o que tratar.",
+              "quando": {
+                "sem_remedio": [
+                  "Furosemida"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "conferir creatinina e potássio",
+              "porque": "O remédio novo pode mexer nos dois.",
+              "quando": {
+                "exame": [
+                  "Creatinina",
+                  "Potássio"
+                ]
+              }
+            },
+            {
+              "texto": "manter peso, sono e atividade",
+              "porque": "Ajudam a pressão a não pedir dose maior.",
+              "quando": {
+                "cuidado": [
+                  "Peso, sono e atividade física"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Edema por medicamento": {
+              "vale": 1
+            }
+          },
+          "porque": "O inchaço sumiu e a pressão continuou controlada. A causa era o remédio, e não o coração."
+        },
+        "exame": {
+          "Pernas": "Sem inchaço."
+        },
+        "pressao": {
+          "sistolica": 128,
+          "diastolica": 80,
+          "frequencia": 74
+        }
+      },
+      {
+        "nome": "so_suspendeu",
+        "quando": {
+          "acao": {
+            "Anlodipino": [
+              "Suspender"
+            ]
+          }
+        },
+        "falas": [
+          [
+            "sorriso",
+            "As pernas, ótimas. Nem lembro do inchaço."
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "Zero.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Nada. Tirei o da pressão, como combinado.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Uma dor na nuca, no fim da tarde.",
+            "neutro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "voltar a tratar a pressão",
+              "porque": "168 por 100, sem remédio nenhum.",
+              "quando": {
+                "remedio": [
+                  "Losartana",
+                  "Enalapril",
+                  "Hidroclorotiazida",
+                  "Anlodipino"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar por que a pressão precisa de remédio",
+              "porque": "Ela não sente a pressão, só sentia o pé.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até quatro semanas",
+              "porque": "A dose nova precisa ser conferida.",
+              "quando": {
+                "retorno_max": 28
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Sobe a pressão.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Hipertensão arterial": {
+              "vale": 1
+            }
+          },
+          "porque": "O inchaço passou, e a pressão voltou a subir. Trocar um problema que aparece por outro que não aparece não é ganho."
+        },
+        "criticas": {
+          "PA": "a pressão"
+        },
+        "exame": {
+          "Pernas": "Sem inchaço."
+        },
+        "pressao": {
+          "sistolica": 168,
+          "diastolica": 100,
+          "frequencia": 80
+        }
+      },
+      {
+        "nome": "reduziu",
+        "quando": {
+          "acao": {
+            "Anlodipino": [
+              "Reduzir"
+            ]
+          }
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Desinchou. Já consigo calçar."
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "Quase nada.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O da pressão, metade.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "associar outro remédio para a pressão",
+              "porque": "148 por 90 ainda está alto.",
+              "quando": {
+                "remedio": [
+                  "Losartana",
+                  "Enalapril"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "creatinina e potássio",
+              "porque": "Pedem-se ao começar losartana ou enalapril.",
+              "quando": {
+                "exame": [
+                  "Creatinina",
+                  "Potássio"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "voltar aos 10 mg",
+              "porque": "O pé incha de novo.",
+              "quando": {
+                "acao": {
+                  "Anlodipino": [
+                    "Aumentar"
+                  ]
+                }
+              }
+            }
+          ],
+          "principal": {
+            "Edema por medicamento": {
+              "vale": 1
+            },
+            "Hipertensão arterial": {
+              "vale": 1
+            }
+          },
+          "porque": "Com 5 mg ela desincha, e a pressão volta ao que era antes de dobrarem. Falta a outra metade do plano."
+        },
+        "exame": {
+          "Pernas": "Inchaço discreto nos tornozelos."
+        },
+        "pressao": {
+          "sistolica": 148,
+          "diastolica": 90,
+          "frequencia": 76
+        }
+      },
+      {
+        "nome": "cascata",
+        "quando": {
+          "remedio": [
+            "Furosemida",
+            "Hidroclorotiazida"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Faço xixi o dia inteiro. O pé, igual. E agora dá cãibra."
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "Igual. De chinelo ainda.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O de desinchar, de manhã. E o da pressão.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Cãibra de noite. E tonteio quando levanto.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "suspender o diurético",
+              "porque": "Não tratou nada e já faz mal.",
+              "quando": {
+                "sem_remedio": [
+                  "Furosemida",
+                  "Hidroclorotiazida"
+                ]
+              }
+            },
+            {
+              "texto": "sódio e potássio",
+              "porque": "Cãibra com diurético pede os dois.",
+              "quando": {
+                "exames": [
+                  "Sódio",
+                  "Potássio"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "reduzir ou trocar o anlodipino",
+              "porque": "A causa continua sendo tomada todo dia.",
+              "quando": {
+                "mexeu": "Anlodipino"
+              }
+            },
+            {
+              "texto": "associar losartana ou enalapril",
+              "porque": "Para a pressão não subir.",
+              "quando": {
+                "remedio": [
+                  "Losartana",
+                  "Enalapril"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "diurético",
+              "porque": "Foi o que trouxe a cãibra.",
+              "quando": {
+                "remedio": [
+                  "Furosemida",
+                  "Hidroclorotiazida"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Edema por medicamento": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 1
+            }
+          },
+          "porque": "O diurético não alcança a causa. Trouxe cãibra e tontura, e o próximo passo seria um remédio para a cãibra. É assim que a cascata cresce."
+        },
+        "exames": {
+          "Potássio": "3,2 mEq/L (referência 3,5 a 5,1).",
+          "Sódio": "134 mEq/L (referência 135 a 145)."
+        },
+        "pressao": {
+          "sistolica": 108,
+          "diastolica": 68,
+          "frequencia": 88
+        },
+        "andar": {
+          "tonteia": 0.9
+        }
+      },
+      {
+        "nome": "igual",
+        "quando": {},
+        "falas": [
+          [
+            "neutro",
+            "Continuo de chinelo."
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "Do mesmo jeito.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O da pressão, dois por dia.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo pela falta de ar",
+              "porque": "Se aparecer, a explicação muda.",
+              "quando": {
+                "perguntou": [
+                  "r_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "reduzir ou trocar o anlodipino",
+              "porque": "É tirar a causa.",
+              "quando": {
+                "mexeu": "Anlodipino"
+              }
+            },
+            {
+              "texto": "associar losartana ou enalapril",
+              "porque": "Para a pressão não subir.",
+              "quando": {
+                "remedio": [
+                  "Losartana",
+                  "Enalapril"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "diurético",
+              "porque": "Não alcança a causa.",
+              "quando": {
+                "remedio": [
+                  "Furosemida",
+                  "Hidroclorotiazida"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Edema por medicamento": {
+              "vale": 1
+            }
+          },
+          "porque": "A dose continua a mesma, e o inchaço também."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_inchaco",
+        "rotulo": "Inchaço",
+        "pergunta": "Como está o inchaço?",
+        "outras": [
+          [
+            "As pernas",
+            "E as pernas, como ficaram?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que usou",
+        "pergunta": "O que tomou ou usou, e como?",
+        "outras": [
+          [
+            "Jeito de usar",
+            "Usou o quê? De que jeito?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: falta de ar, tontura, febre?",
+        "outras": [
+          [
+            "Outra coisa",
+            "Surgiu mais alguma coisa: falta de ar, tontura, febre?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "4a3f6b",
+    "pele": "5f3b2c",
+    "sapato": "8a5a4a"
+  },
+  "braco": {
+    "circunferencia": 31
+  },
+  "andar": {
+    "vel": 0.95
+  }
+}

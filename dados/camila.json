@@ -367,6 +367,7 @@
           "sem_remedio": [
             "Ibuprofeno",
             "Diclofenaco",
+            "Naproxeno",
             "Ácido acetilsalicílico"
           ]
         }
@@ -438,6 +439,7 @@
           "remedio": [
             "Ibuprofeno",
             "Diclofenaco",
+            "Naproxeno",
             "Ácido acetilsalicílico"
           ]
         }
@@ -517,6 +519,7 @@
           "remedio": [
             "Ibuprofeno",
             "Diclofenaco",
+            "Naproxeno",
             "Ácido acetilsalicílico"
           ],
           "passou_min": 7
@@ -560,6 +563,7 @@
                 "sem_remedio": [
                   "Ibuprofeno",
                   "Diclofenaco",
+                  "Naproxeno",
                   "Ácido acetilsalicílico"
                 ]
               }
@@ -595,6 +599,7 @@
                 "remedio": [
                   "Ibuprofeno",
                   "Diclofenaco",
+                  "Naproxeno",
                   "Ácido acetilsalicílico"
                 ]
               }
@@ -665,6 +670,7 @@
                 "sem_remedio": [
                   "Ibuprofeno",
                   "Diclofenaco",
+                  "Naproxeno",
                   "Ácido acetilsalicílico"
                 ]
               }
@@ -689,6 +695,7 @@
                 "remedio": [
                   "Ibuprofeno",
                   "Diclofenaco",
+                  "Naproxeno",
                   "Ácido acetilsalicílico"
                 ]
               }
@@ -779,6 +786,7 @@
                 "remedio": [
                   "Ibuprofeno",
                   "Diclofenaco",
+                  "Naproxeno",
                   "Ácido acetilsalicílico"
                 ]
               }

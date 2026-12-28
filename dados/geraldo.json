@@ -1,0 +1,1245 @@
+{
+  "id": "geraldo",
+  "nome": "Geraldo",
+  "identificacao": "Geraldo, 68 anos, marceneiro aposentado",
+  "retrato": "res://arte/geraldo.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Inchaço",
+  "falas": [
+    [
+      "baixo",
+      "Inchou aqui embaixo. Tem um remédio pra desinchar?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 142,
+    "diastolica": 88,
+    "frequencia": 98
+  },
+  "balanca": "Balança: peso 83 kg, altura 1,70 m, IMC 28,7 kg/m²",
+  "recepcao": "Recepção: Geraldo, 68 anos, masculino, marceneiro aposentado. Quer remédio para desinchar.",
+  "historico": "Janeiro de 2025, hospital: infarto. Alta com enalapril.\nJulho de 2026, enfermagem da UBS: peso de 78 kg.",
+  "exame": {
+    "Estado geral": "Cansado, fala frases inteiras. Orientado.",
+    "Pernas": "Inchaço dos dois lados, até o joelho. O dedo deixa marca funda.",
+    "Medida das panturrilhas": "41 cm nas duas.",
+    "Pulsos dos pés": "Presentes e cheios nos dois pés.",
+    "Veias do pescoço": "Cheias até o ângulo da mandíbula, com o tronco a 45 graus.",
+    "Ausculta cardíaca": "Ritmo regular em 3 tempos, com terceira bulha. Sem sopros. FC 98 bpm.",
+    "Ausculta pulmonar": "Estalos finos nas bases ao puxar o ar.",
+    "Fita de urina": "Sem proteína, sem sangue.",
+    "Temperatura e SpO2": "Temperatura 36,3 °C. FR 20 irpm. Saturação 94% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Fita de urina": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "ar": "falta de ar e travesseiros",
+    "remedios": "remédios, com e sem receita"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que desinchar",
+        "curto": "Por que esse remédio?",
+        "pergunta": "Por que um remédio para desinchar?",
+        "resposta": "A bota não entra.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "lado",
+        "rotulo": "Uma perna ou as duas",
+        "pergunta": "É uma perna ou as duas?",
+        "resposta": "As duas.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Onde inchou",
+            "Onde inchou: de um lado ou dos dois?"
+          ],
+          [
+            "Qual perna",
+            "Qual perna? Ou as duas?"
+          ]
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Desde quando",
+        "pergunta": "Desde quando? Foi de repente?",
+        "resposta": "Umas três semanas.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Quando notou? Veio aos poucos ou de uma vez?"
+          ],
+          [
+            "Como começou",
+            "Como começou, e há quanto tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "manha",
+        "rotulo": "Ao acordar",
+        "pergunta": "Como está de manhã, ao acordar?",
+        "resposta": "Um pouco melhor.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "De manhã",
+            "E de manhã, antes de levantar, como está?"
+          ],
+          [
+            "Depois da noite",
+            "Depois de uma noite de sono, muda?"
+          ]
+        ]
+      },
+      {
+        "id": "ar",
+        "rotulo": "Ar e travesseiros",
+        "pergunta": "Tem falta de ar? Dorme com quantos travesseiros?",
+        "resposta": "Três. Deitado, me afogo.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fôlego",
+            "E o fôlego? Consegue dormir sem travesseiro alto?"
+          ],
+          [
+            "Travesseiros",
+            "Quantos travesseiros usa? Falta ar?"
+          ]
+        ]
+      },
+      {
+        "id": "dor",
+        "rotulo": "Dor, calor e febre",
+        "pergunta": "Dói? Está vermelha ou quente? Teve febre?",
+        "resposta": "Não. Só pesa.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Pele e febre",
+            "A pele esquentou ou mudou de cor? Dói? E febre?"
+          ],
+          [
+            "Dói?",
+            "Sente dor ou calor nela? Teve febre?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios",
+        "pergunta": "Que remédios toma? Mudou algum?",
+        "resposta": "O da pressão. E ibuprofeno pro joelho, faz um mês.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Ibuprofeno"
+        ],
+        "outras": [
+          [
+            "O que toma",
+            "O que toma, com ou sem receita? Algo mudou?"
+          ],
+          [
+            "Mudança de remédio",
+            "Algum remédio entrou ou mudou de dose?"
+          ]
+        ]
+      },
+      {
+        "id": "urina",
+        "rotulo": "Urina",
+        "pergunta": "Como está a urina?",
+        "resposta": "Pouca.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Cor e espuma",
+            "A urina mudou de cor, de quantidade, faz espuma?"
+          ],
+          [
+            "Xixi",
+            "E o xixi, está como sempre?"
+          ]
+        ]
+      },
+      {
+        "id": "parado",
+        "rotulo": "Viagem, cirurgia e cama",
+        "pergunta": "Viajou, operou ou ficou de cama?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Tempo sem andar",
+            "Passou muito tempo sem andar, em viagem, cirurgia ou cama?"
+          ],
+          [
+            "Últimas semanas",
+            "Nas últimas semanas, viajou, operou ou ficou de cama?"
+          ]
+        ]
+      },
+      {
+        "id": "p_escada",
+        "rotulo": "Subir escada",
+        "curto": "E uma escada?",
+        "pergunta": "Consegue subir uma escada?",
+        "resposta": "Um lance. Paro no meio e finjo que olho o celular.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "ar"
+      },
+      {
+        "id": "p_mercado",
+        "rotulo": "Quem indicou o ibuprofeno",
+        "curto": "Quem indicou?",
+        "pergunta": "Quem indicou o ibuprofeno?",
+        "resposta": "Ninguém. Peguei no mercado, do lado do chiclete.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "remedios"
+      },
+      {
+        "id": "p_sal",
+        "rotulo": "Sal na comida",
+        "curto": "E o sal?",
+        "pergunta": "Como anda o sal na comida?",
+        "resposta": "Carne-seca, dia sim, dia não. É o que tem gosto.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "urina"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "lado",
+      "ar",
+      "remedios"
+    ],
+    "principal": {
+      "Insuficiência cardíaca": {
+        "vale": 1
+      }
+    },
+    "porque": "Cinco quilos a mais, três travesseiros, terceira bulha, estalos e veias do pescoço cheias, em quem já teve infarto. O ibuprofeno faz o rim reter sal, e o coração não deu conta da sobra.",
+    "seguranca": [
+      {
+        "texto": "perguntar pela falta de ar",
+        "porque": "É o que não pode passar: coração e pulmão.",
+        "quando": {
+          "perguntou": [
+            "ar"
+          ]
+        }
+      },
+      {
+        "texto": "suspender o ibuprofeno",
+        "porque": "É o que descompensou.",
+        "quando": {
+          "acao": {
+            "Ibuprofeno": [
+              "Suspender"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "explicar quando correr ao hospital",
+        "porque": "Falta de ar em repouso, desmaio, confusão ou lábio roxo.",
+        "quando": {
+          "qualquer": [
+            {
+              "cuidado": [
+                "Combinar sinais para voltar antes"
+              ]
+            },
+            {
+              "cuidado": [
+                "Chamar o SAMU agora",
+                "Enviar ao hospital hoje"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "rever em até uma semana, ou encaminhar hoje",
+        "porque": "É piora recente. As duas saídas se defendem, e esperar mais não.",
+        "quando": {
+          "qualquer": [
+            {
+              "retorno_max": 7
+            },
+            {
+              "cuidado": [
+                "Chamar o SAMU agora",
+                "Enviar ao hospital hoje"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "furosemida de manhã, ou hospital hoje",
+        "porque": "Aqui sobra sal e água, e é isso que ela tira.",
+        "quando": {
+          "qualquer": [
+            {
+              "remedio": [
+                "Furosemida"
+              ]
+            },
+            {
+              "cuidado": [
+                "Chamar o SAMU agora",
+                "Enviar ao hospital hoje"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "creatinina, sódio e potássio",
+        "porque": "Diurético, enalapril e anti-inflamatório mexem nos três.",
+        "quando": {
+          "qualquer": [
+            {
+              "exames": [
+                "Creatinina",
+                "Sódio",
+                "Potássio"
+              ]
+            },
+            {
+              "cuidado": [
+                "Chamar o SAMU agora",
+                "Enviar ao hospital hoje"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "eletro e ecocardiograma",
+        "porque": "Mostram o infarto antigo e a força do coração. O tratamento não espera por eles.",
+        "quando": {
+          "qualquer": [
+            {
+              "exames": [
+                "ECG",
+                "Ecocardiograma"
+              ]
+            },
+            {
+              "cuidado": [
+                "Chamar o SAMU agora",
+                "Enviar ao hospital hoje"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "pesar-se todo dia",
+        "porque": "Dois quilos em três dias avisam antes da falta de ar.",
+        "quando": {
+          "cuidado": [
+            "Pesar-se todo dia"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "anti-inflamatório",
+        "porque": "Com enalapril e diurético, pode derrubar a filtração do rim.",
+        "quando": {
+          "remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Naproxeno",
+            "Ácido acetilsalicílico"
+          ]
+        }
+      },
+      {
+        "texto": "furosemida, mantendo o ibuprofeno",
+        "porque": "Um tira o sal, o outro segura.",
+        "quando": {
+          "remedio": [
+            "Furosemida"
+          ],
+          "nao_mexeu": "Ibuprofeno"
+        }
+      },
+      {
+        "texto": "esperar o ecocardiograma para tratar",
+        "porque": "O diagnóstico de hoje é da consulta.",
+        "quando": {
+          "exame": [
+            "Ecocardiograma"
+          ],
+          "sem_remedio": [
+            "Furosemida"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Síndrome nefrótica": {
+        "porque": "Também retém líquido e aumenta o peso. Não daria falta de ar ao deitar, e a fita mostraria proteína.",
+        "pista": [
+          "urina"
+        ]
+      },
+      "Doença renal crônica": {
+        "porque": "Enalapril, anti-inflamatório e pouca urina pedem para ver o rim.",
+        "pista": [
+          "urina",
+          "remedios"
+        ]
+      },
+      "Edema por medicamento": {
+        "porque": "O ibuprofeno retém sal, e é parte da história. Não explica sozinho o pulmão e a terceira bulha.",
+        "pista": [
+          "remedios"
+        ]
+      }
+    },
+    "nota": "Tratar na UBS com retorno em até sete dias ou mandar hoje à urgência: o texto do PCDT de 2024 permite as duas leituras. Falta de ar em repouso, saturação baixa, desmaio ou confusão obrigam a urgência.",
+    "dados_do_exame": [
+      "Veias do pescoço",
+      "Ausculta cardíaca",
+      "Ausculta pulmonar",
+      "Pernas"
+    ],
+    "mapa": {
+      "Insuficiência cardíaca": [
+        "+ar",
+        "+lado",
+        "+Veias do pescoço",
+        "+Ausculta cardíaca",
+        "+Ausculta pulmonar"
+      ],
+      "Síndrome nefrótica": [
+        "-ar",
+        "-Fita de urina"
+      ],
+      "Doença renal crônica": [
+        "+urina",
+        "+remedios"
+      ],
+      "Edema por medicamento": [
+        "+remedios",
+        "-Ausculta cardíaca"
+      ]
+    }
+  },
+  "exames": {
+    "ECG": "onda Q na parede anterior, de infarto antigo.",
+    "Ecocardiograma": "fração de ejeção de 34% (reduzida).",
+    "Creatinina": "1,1 mg/dL (referência 0,7 a 1,2).",
+    "Sódio": "136 mEq/L (referência 135 a 145).",
+    "Potássio": "4,6 mEq/L (referência 3,5 a 5,1).",
+    "Radiografia": "coração aumentado, líquido nas bases dos pulmões."
+  },
+  "em_uso": [
+    "Enalapril"
+  ],
+  "doses": {
+    "Enalapril": {
+      "Manter": "10 mg de 12 em 12 horas"
+    },
+    "Ibuprofeno": {
+      "Manter": "600 mg de 8 em 8 horas"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "sintomas novos",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "compensado",
+        "quando": {
+          "depois_de": [
+            "melhor",
+            "do_hospital",
+            "compensado"
+          ],
+          "nao_usa": [
+            "Ibuprofeno"
+          ],
+          "sem_remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Naproxeno",
+            "Ácido acetilsalicílico"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Dormi a noite toda. E plainei uma porta."
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "Só uma marquinha da meia.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Tudo na caixinha. E me peso todo dia.",
+            "sorriso"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "continuar sem anti-inflamatório",
+              "porque": "O joelho vai doer de novo.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "continuar a se pesar",
+              "porque": "É o alarme mais barato que existe.",
+              "quando": {
+                "cuidado": [
+                  "Pesar-se todo dia"
+                ]
+              }
+            },
+            {
+              "texto": "acompanhar com o cardiologista",
+              "porque": "Há remédios que prolongam a vida nessa doença.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Descompensa de novo.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Insuficiência cardíaca": {
+              "vale": 1
+            }
+          },
+          "porque": "Compensado. O peso anotado é o que avisa antes da falta de ar."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientado.",
+          "Pernas": "Marca leve nos tornozelos.",
+          "Medida das panturrilhas": "37 cm nas duas.",
+          "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 72 bpm.",
+          "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 97% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 124,
+          "diastolica": 76,
+          "frequencia": 72
+        },
+        "balanca": "Balança: peso 78 kg, altura 1,70 m, IMC 27,0 kg/m²",
+        "andar": {
+          "vel": 0.88,
+          "folego": 0
+        }
+      },
+      {
+        "nome": "do_hospital",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ],
+          "depois_de": [
+            "",
+            "pior",
+            "rim"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Fiquei cinco dias internado. Saí com quatro quilos a menos."
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "Desceu quase tudo.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O da água, de manhã. O da pressão. Ibuprofeno, proibiram.",
+            "neutro"
+          ],
+          "r_novo": [
+            "O joelho voltou a doer.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "continuar sem anti-inflamatório",
+              "porque": "O joelho dói, e é aí que ele volta ao mercado.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "tratar o joelho de outro modo",
+              "porque": "Paracetamol ou dipirona, e exercício.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Paracetamol",
+                      "Dipirona"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Exercício ou fisioterapia"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "pesar-se todo dia",
+              "porque": "Avisa antes da falta de ar.",
+              "quando": {
+                "cuidado": [
+                  "Pesar-se todo dia"
+                ]
+              }
+            },
+            {
+              "texto": "creatinina e potássio",
+              "porque": "Com diurético e enalapril, conferem-se logo.",
+              "quando": {
+                "exame": [
+                  "Creatinina",
+                  "Potássio"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Foi o que descompensou.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Insuficiência cardíaca": {
+              "vale": 1
+            }
+          },
+          "porque": "O hospital tirou o excesso de líquido e o ibuprofeno. O joelho é o que pode trazer os dois de volta."
+        },
+        "demora": 7,
+        "exames": {
+          "Creatinina": "1,2 mg/dL (referência 0,7 a 1,2)."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientado.",
+          "Pernas": "Inchaço leve nos tornozelos.",
+          "Medida das panturrilhas": "38 cm nas duas.",
+          "Veias do pescoço": "Pouco visíveis com o tronco a 45 graus.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 78 bpm.",
+          "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 96% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 126,
+          "diastolica": 78,
+          "frequencia": 78
+        },
+        "balanca": "Balança: peso 79 kg, altura 1,70 m, IMC 27,3 kg/m²",
+        "andar": {
+          "vel": 0.8,
+          "folego": 5.0
+        }
+      },
+      {
+        "nome": "melhor",
+        "quando": {
+          "remedio": [
+            "Furosemida"
+          ],
+          "mexeu": "Ibuprofeno",
+          "sem_remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Naproxeno",
+            "Ácido acetilsalicílico"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Quatro quilos a menos. E um travesseiro só!"
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "A bota entrou.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O da água, de manhã. Anotei o peso.",
+            "neutro"
+          ],
+          "r_novo": [
+            "O joelho voltou a doer.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "continuar sem anti-inflamatório",
+              "porque": "O joelho dói, e é aí que ele volta ao mercado.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            },
+            {
+              "texto": "creatinina e potássio",
+              "porque": "Com diurético e enalapril, conferem-se logo.",
+              "quando": {
+                "exame": [
+                  "Creatinina",
+                  "Potássio"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "tratar o joelho de outro modo",
+              "porque": "Paracetamol ou dipirona, e exercício.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Paracetamol",
+                      "Dipirona"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Exercício ou fisioterapia"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "continuar a se pesar",
+              "porque": "É o que mostra a hora de ajustar o diurético.",
+              "quando": {
+                "cuidado": [
+                  "Pesar-se todo dia"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Foi o que descompensou.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Insuficiência cardíaca": {
+              "vale": 1
+            }
+          },
+          "porque": "Sem o ibuprofeno e com a furosemida, o líquido saiu. Agora o joelho é que ameaça trazer tudo de volta."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientado.",
+          "Pernas": "Inchaço leve nos tornozelos.",
+          "Medida das panturrilhas": "38 cm nas duas.",
+          "Veias do pescoço": "Pouco visíveis com o tronco a 45 graus.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm.",
+          "Ausculta pulmonar": "Raros estalos nas bases.",
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 96% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 128,
+          "diastolica": 78,
+          "frequencia": 80
+        },
+        "balanca": "Balança: peso 79 kg, altura 1,70 m, IMC 27,3 kg/m²",
+        "andar": {
+          "vel": 0.82,
+          "folego": 5.0
+        }
+      },
+      {
+        "nome": "rim",
+        "quando": {
+          "remedio": [
+            "Furosemida"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Melhorou um pouco. Mas estou urinando quase nada."
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "Um pouco menos.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O da água, o da pressão e o do joelho.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Enjoo. E fraqueza.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "suspender o ibuprofeno",
+              "porque": "É o que falta tirar.",
+              "quando": {
+                "mexeu": "Ibuprofeno"
+              }
+            },
+            {
+              "texto": "creatinina e potássio hoje, ou hospital",
+              "porque": "O potássio pode subir com o rim parado.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "exames": [
+                      "Creatinina",
+                      "Potássio"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Chamar o SAMU agora",
+                      "Enviar ao hospital hoje"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "rever em até três dias",
+              "porque": "O rim costuma voltar quando a causa sai, e isso se confere.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "retorno_max": 3
+                  },
+                  {
+                    "cuidado": [
+                      "Chamar o SAMU agora",
+                      "Enviar ao hospital hoje"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "tratar o joelho de outro modo",
+              "porque": "Senão, ele volta ao mercado.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Paracetamol",
+                      "Dipirona"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Exercício ou fisioterapia"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "É o que está ferindo o rim.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Insuficiência cardíaca": {
+              "vale": 1
+            },
+            "Lesão renal aguda": {
+              "vale": 1
+            }
+          },
+          "porque": "Enalapril, diurético e anti-inflamatório agem em três pontos da filtração do rim. Juntos, derrubaram a creatinina para o lado errado."
+        },
+        "exames": {
+          "Creatinina": "1,9 mg/dL. Antes, 1,1 (referência 0,7 a 1,2).",
+          "Potássio": "5,4 mEq/L (referência 3,5 a 5,1)."
+        },
+        "exame": {
+          "Pernas": "Inchaço dos dois lados, até o meio da perna.",
+          "Medida das panturrilhas": "39 cm nas duas.",
+          "Ausculta cardíaca": "Ritmo regular em 3 tempos, com terceira bulha. Sem sopros. FC 92 bpm."
+        },
+        "pressao": {
+          "sistolica": 118,
+          "diastolica": 72,
+          "frequencia": 92
+        },
+        "balanca": "Balança: peso 81 kg, altura 1,70 m, IMC 28,0 kg/m²",
+        "andar": {
+          "vel": 0.68,
+          "folego": 3.4
+        }
+      },
+      {
+        "nome": "pior",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Dormi sentado na cadeira da cozinha."
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "Subiu para a coxa.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O da pressão.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Agora falta ar até parado.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "mandar hoje ao hospital",
+              "porque": "Falta de ar parado e saturação de 90% são urgência.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "suspender o ibuprofeno",
+              "porque": "Se ainda toma, continua retendo sal.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "mexeu": "Ibuprofeno"
+                  },
+                  {
+                    "nao_usa": [
+                      "Ibuprofeno"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "furosemida enquanto espera",
+              "porque": "Pode ser dada na UBS, sem atrasar a saída.",
+              "quando": {
+                "remedio": [
+                  "Furosemida"
+                ]
+              }
+            },
+            {
+              "texto": "carta com o quadro",
+              "porque": "Infarto, remédios e peso de antes.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Piora a retenção.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Insuficiência cardíaca": {
+              "vale": 1
+            }
+          },
+          "porque": "Falta de ar em repouso e saturação baixa: já não é caso para a UBS."
+        },
+        "antecipa": 5,
+        "criticas": {
+          "r_novo": "falta de ar parado"
+        },
+        "exame": {
+          "Estado geral": "Cansado, para no meio da frase. Orientado.",
+          "Pernas": "Inchaço dos dois lados, até a coxa.",
+          "Medida das panturrilhas": "43 cm nas duas.",
+          "Ausculta cardíaca": "Ritmo regular em 3 tempos, com terceira bulha. Sem sopros. FC 112 bpm.",
+          "Ausculta pulmonar": "Estalos até a metade dos dois pulmões.",
+          "Temperatura e SpO2": "Temperatura 36,3 °C. FR 28 irpm. Saturação 90% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 150,
+          "diastolica": 94,
+          "frequencia": 112
+        },
+        "balanca": "Balança: peso 86 kg, altura 1,70 m, IMC 29,8 kg/m²",
+        "andar": {
+          "vel": 0.6,
+          "folego": 2.4
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_inchaco",
+        "rotulo": "Inchaço",
+        "pergunta": "Como está o inchaço?",
+        "outras": [
+          [
+            "As pernas",
+            "E as pernas, como ficaram?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que usou",
+        "pergunta": "O que tomou ou usou, e como?",
+        "outras": [
+          [
+            "Jeito de usar",
+            "Usou o quê? De que jeito?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: falta de ar, tontura, febre?",
+        "outras": [
+          [
+            "Outra coisa",
+            "Surgiu mais alguma coisa: falta de ar, tontura, febre?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "4d4a3f",
+    "pele": "e0b094",
+    "sapato": "6b4a35"
+  },
+  "braco": {
+    "circunferencia": 33
+  },
+  "andar": {
+    "vel": 0.72,
+    "folego": 3.2,
+    "levanta": 1.1
+  }
+}

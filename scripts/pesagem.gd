@@ -23,16 +23,21 @@ var _visor: Visor
 var _topo := 0.0 # da cabeça, já em cima da balança
 var _volta := PackedVector3Array()
 var _tempo := 0.0
+var _em_pe := false # quem veio com alguém fica de pé, e a cadeira é de quem veio junto
 
 func _init(caso: Dictionary, ida: PackedVector3Array, regua: Node3D, visor: Visor) -> void:
 	peso = _numero("peso ([\\d,]+) kg", caso.balanca)
 	altura = _numero("altura ([\\d,]+) m", caso.balanca)
 	_regua = regua
 	_visor = visor
-	_topo = EM_CIMA.y + Corpo.altura(caso.id)
+	_topo = EM_CIMA.y + Corpo.altura(caso.id) * caso.get("altura", 1.0)
+	_em_pe = caso.has("acompanhante")
 	pessoa = Pessoa.new(caso)
 	add_child(pessoa)
-	pessoa.sentar_ja(Transform3D(Basis(), Sala.ASSENTO))
+	if _em_pe:
+		pessoa.position = Sala.JUNTO
+	else:
+		pessoa.sentar_ja(Transform3D(Basis(), Sala.ASSENTO))
 	_volta = ida.duplicate()
 	_volta.reverse()
 	_volta.insert(0, BEIRA)
@@ -57,7 +62,7 @@ func descer() -> void:
 		return
 	_ir_para(VOLTA)
 	_visor.apagar()
-	pessoa.ir(_volta, Transform3D(Basis(), Sala.ASSENTO))
+	pessoa.ir(_volta, null if _em_pe else Transform3D(Basis(), Sala.ASSENTO))
 
 func desfazer() -> void: # a sala volta ao que era, esteja onde estiver
 	_regua.position.y = REGUA_ALTA

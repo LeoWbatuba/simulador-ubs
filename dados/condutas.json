@@ -14,76 +14,147 @@
       "Dipirona",
       "Ibuprofeno",
       "Diclofenaco",
+      "Naproxeno",
       "Ácido acetilsalicílico",
       "Tramadol",
       "Prednisona"
     ],
-    "Pressão": [
+    "Antibióticos": [
+      "Amoxicilina",
+      "Amoxicilina-clavulanato",
+      "Penicilina benzatina",
+      "Cefalexina",
+      "Azitromicina",
+      "Claritromicina",
+      "Clindamicina"
+    ],
+    "Pressão e coração": [
       "Hidroclorotiazida",
+      "Furosemida",
       "Anlodipino",
       "Losartana",
-      "Enalapril"
+      "Enalapril",
+      "Isossorbida sublingual"
     ],
     "Outros": [
       "Omeprazol",
       "Levotiroxina",
-      "Polivitamínico"
+      "Polivitamínico",
+      "Pílula combinada",
+      "Adrenalina"
     ]
   },
   "exames": {
     "Hemograma": {
-      "normal": "Sem alterações."
+      "normal": "Sem alterações.",
+      "grupo": "Sangue"
     },
     "Glicemia de jejum": {
-      "normal": "Sem alterações."
+      "normal": "Sem alterações.",
+      "grupo": "Sangue"
     },
     "Creatinina": {
-      "normal": "Sem alterações."
+      "normal": "Sem alterações.",
+      "grupo": "Sangue"
     },
     "Sódio": {
-      "normal": "Sem alterações."
+      "normal": "Sem alterações.",
+      "grupo": "Sangue"
     },
     "Potássio": {
-      "normal": "Sem alterações."
+      "normal": "Sem alterações.",
+      "grupo": "Sangue"
     },
     "TSH": {
-      "normal": "Sem alterações."
+      "normal": "Sem alterações.",
+      "grupo": "Sangue"
     },
     "Vitamina B12": {
-      "normal": "Sem alterações."
+      "normal": "Sem alterações.",
+      "grupo": "Sangue"
     },
     "Perfil lipídico": {
-      "normal": "Sem alterações."
+      "normal": "Sem alterações.",
+      "grupo": "Sangue"
+    },
+    "Albumina": {
+      "normal": "Sem alterações.",
+      "grupo": "Sangue"
+    },
+    "Dímero-D": {
+      "normal": "Sem alterações.",
+      "grupo": "Sangue"
     },
     "Exame de urina": {
-      "normal": "Sem alterações."
+      "normal": "Sem alterações.",
+      "grupo": "Urina"
     },
-    "ECG": {
-      "normal": "Sem alterações."
-    },
-    "Radiografia": {
-      "normal": "Sem alterações."
-    },
-    "Endoscopia": {
-      "normal": "Sem alterações."
-    },
-    "Pesquisa de H. pylori": {
-      "normal": "Sem alterações."
+    "Proteína e creatinina na urina": {
+      "normal": "Sem alterações.",
+      "grupo": "Urina"
     },
     "Teste para dengue": {
-      "normal": "Sem alterações."
+      "normal": "Sem alterações.",
+      "grupo": "Infecções e gravidez"
+    },
+    "Teste rápido de HIV": {
+      "normal": "não reagente.",
+      "grupo": "Infecções e gravidez"
+    },
+    "Carga viral do HIV": {
+      "normal": "não detectada.",
+      "grupo": "Infecções e gravidez"
+    },
+    "Teste rápido de sífilis": {
+      "normal": "não reagente.",
+      "grupo": "Infecções e gravidez"
+    },
+    "Testes de hepatite B e C": {
+      "normal": "não reagentes.",
+      "grupo": "Infecções e gravidez"
+    },
+    "Pesquisa de H. pylori": {
+      "normal": "Sem alterações.",
+      "grupo": "Infecções e gravidez"
     },
     "Teste de gravidez": {
-      "normal": "Sem alterações."
+      "normal": "Sem alterações.",
+      "grupo": "Infecções e gravidez"
+    },
+    "ECG": {
+      "normal": "Sem alterações.",
+      "grupo": "Imagem, coração e sono"
+    },
+    "Ecocardiograma": {
+      "normal": "Sem alterações.",
+      "grupo": "Imagem, coração e sono"
+    },
+    "Radiografia": {
+      "normal": "Sem alterações.",
+      "grupo": "Imagem, coração e sono"
+    },
+    "Ultrassom de abdome": {
+      "normal": "Sem alterações.",
+      "grupo": "Imagem, coração e sono"
+    },
+    "Doppler das pernas": {
+      "normal": "Sem alterações.",
+      "grupo": "Imagem, coração e sono"
+    },
+    "Endoscopia": {
+      "normal": "Sem alterações.",
+      "grupo": "Imagem, coração e sono"
     },
     "Polissonografia": {
       "normal": "menos de 5 eventos por hora.",
+      "grupo": "Imagem, coração e sono",
       "demora": 70
     }
   },
   "cuidados": {
     "Conversa": [
       "Explicar a hipótese e o plano",
+      "Ensinar como tomar ou usar",
       "Decidir o tratamento junto",
       "Combinar o prazo do tratamento",
       "Retirada aos poucos, com plano",
@@ -97,7 +168,9 @@
       "Envolver alguém da família",
       "Proteger dinheiro e direção",
       "Orientar a não dirigir com sono",
-      "Registrar reação a remédio"
+      "Registrar reação a remédio",
+      "Camisinha até o resultado",
+      "Sem esporte de contato"
     ],
     "Corpo e rotina": [
       "Psicoterapia ou grupo",
@@ -108,7 +181,14 @@
       "Repouso absoluto",
       "Exercício ou fisioterapia",
       "Calor local e postura",
-      "Hidratação oral com volume"
+      "Hidratação oral com volume",
+      "Cabeceira alta e jantar cedo",
+      "Meia de compressão",
+      "Elevar as pernas",
+      "Pesar-se todo dia",
+      "Marcar a borda com caneta",
+      "Tratar a micose dos pés",
+      "Trocar o método contraceptivo"
     ],
     "Rede": [
       "Visita do agente de saúde",
@@ -117,8 +197,14 @@
       "Notificar a vigilância",
       "Encaminhar ao especialista",
       "Psiquiatria no mesmo dia",
+      "Vincular ao serviço de HIV",
+      "Pedir com prioridade e acompanhar"
+    ],
+    "Hoje mesmo": [
       "Enviar ao hospital hoje",
-      "Chamar o SAMU agora"
+      "Chamar o SAMU agora",
+      "Repouso e companhia até o socorro",
+      "Carta com o quadro e os horários"
     ]
   },
   "retornos": [
