@@ -1,7 +1,7 @@
 import json, os, sys
 import os
 D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','dados','')
-m=json.load(open(D+'marlene.json'))
+m=json.load(open(D+'marlene.json',encoding='utf-8'))
 ISRS=["Fluoxetina","Sertralina"]; TRI=["Amitriptilina","Nortriptilina","Clomipramina"]; AH=["Hidroclorotiazida","Anlodipino","Losartana"]; ANTID=ISRS+TRI
 SIL="(Ficar em silêncio um instante)"
 def react(*x): return [dict(texto=t,minutos=mi,vinculo=v,fala=f,**({'expressao':e} if e else {})) for t,mi,v,f,e in x]
@@ -308,7 +308,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import mapas, falas, bracos, passos
 for c in (m,val,lou):
     limpa(c); falas.por(c); mapas.por(c); bracos.por(c); passos.por(c)
-    json.dump(c,open(D+c['id']+'.json','w'),ensure_ascii=False,indent=2)
+    json.dump(c,open(D+c['id']+'.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)
 # pacientes.json é escrito por curtas.py
 # farmacia.json é escrito à mão, conferido na Rename
 S0="Sem alterações."
@@ -316,7 +316,7 @@ json.dump(dict(remedios={"Humor e sono": ["Fluoxetina", "Sertralina", "Amitripti
  exames={x:dict(normal=S0) for x in ("Hemograma","Glicemia de jejum","Creatinina","Sódio","Potássio","TSH","Vitamina B12","Perfil lipídico","Exame de urina","ECG","Radiografia","Endoscopia","Pesquisa de H. pylori","Teste para dengue","Teste de gravidez")}|{"Polissonografia":dict(normal="menos de 5 eventos por hora.",demora=70)},
  cuidados={"Conversa":[EXPL,JUNTO,PRAZO,RETIRA,AV,ALERTA,SEM_AINE],"Segurança":[SEG,GUARDA,FAM,PROT,VOL,REACAO],"Corpo e rotina":[PSI,HAB,ALC,REPA,GELO,REPOUSO,FISIO,CALOR,HIDRA],
   "Rede":[ACS,DENT,PRENATAL,NOTIF,ESP,PSIQ,HOSP,SAMU]},
- retornos=[["1 dia",1],["3 dias",3],["1 sem.",7],["2 sem.",14],["4 sem.",28],["8 sem.",56],["12 sem.",84],["Sem retorno",0]]),open(D+'condutas.json','w'),ensure_ascii=False,indent=2)
+ retornos=[["1 dia",1],["3 dias",3],["1 sem.",7],["2 sem.",14],["4 sem.",28],["8 sem.",56],["12 sem.",84],["Sem retorno",0]]),open(D+'condutas.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)
 json.dump({
  "Saúde mental":["Episódio depressivo","Episódio depressivo remitido","Distimia","Transtorno bipolar","Episódio maníaco","Hipomania","Ansiedade generalizada","Transtorno de pânico","Reação ao estresse","Transtorno de adaptação","Luto","Esgotamento profissional","Psicose","Transtorno alimentar","Violência em casa"],
  "Sono e neurologia":["Apneia obstrutiva do sono","Insônia primária","Sono insuficiente","Pernas inquietas","Narcolepsia","Enxaqueca","Cefaleia tensional","Demência","Delirium","Doença de Parkinson","AVC","Epilepsia"],
@@ -329,4 +329,4 @@ json.dump({
  "Ossos e músculos":["Lombalgia","Entorse","Fratura","Hérnia de disco","Fibromialgia","Artrose","Artrite reumatoide","Osteoporose","Tendinite"],
  "Remédios e drogas":["Efeito adverso de remédio","Interação entre remédios","Uso irregular do remédio","Síndrome serotoninérgica","Uso de benzodiazepínico","Uso nocivo de álcool","Dependência de álcool","Tabagismo","Uso de outras drogas"],
  "A esclarecer":["Cansaço a esclarecer","Insônia a esclarecer","Sonolência a esclarecer","Memória a esclarecer","Tontura a esclarecer","Perda de peso a esclarecer","Pressão a confirmar","Dor a esclarecer"]},
- open(D+'diagnosticos.json','w'),ensure_ascii=False,indent=2)
+ open(D+'diagnosticos.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)

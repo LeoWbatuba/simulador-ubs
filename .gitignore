@@ -1,4 +1,7 @@
 .godot/
+saida/
 *.exe
 *.zip
 __pycache__/
+CLAUDE.local.md
+.claude/settings.local.json

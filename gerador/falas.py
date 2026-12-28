@@ -166,7 +166,9 @@ FALHOU = {("marlene", "parou"): "*", ("rosa", "parou_sozinha"): "*", ("edson", "
  ("ivone", "reduziu_sem_plano"): ["Explicar a hipótese e o plano", "Combinar o prazo do tratamento"], ("lourdes", "sem_tratamento"): ["Peso, sono e atividade física", "Exercício ou fisioterapia"],
  ("marlene", "isrs_boa"): ["Peso, sono e atividade física"], ("valdir", "cpap"): ["Peso, sono e atividade física", "Orientar sobre o álcool"], ("osvaldo", "recuperou"): ["Exercício ou fisioterapia"],
  ("claudia", "respondeu"): ["Combinar o prazo do tratamento"], ("rosa", "manteve"): ["Combinar sinais para voltar antes"], ("renato", "bem"): ["Combinar sinais para voltar antes"], ("camila", "aliviou"): ["Exercício ou fisioterapia"]}
-def por(c, secoes_curta=("Subjetivo",)):
+def por_familia(c, consulta, retorno, primeira, proprias): # as famílias novas trazem os próprios textos
+    por(c, consulta=consulta, retorno=retorno, primeira=primeira, proprias=proprias)
+def por(c, secoes_curta=("Subjetivo",), consulta=None, retorno=None, primeira=None, proprias=None):
     """Acrescenta ao caso as outras redações e as perguntas próprias."""
     fem = c["genero"] == "feminino" if "genero" in c else c["id"] != "valdir"
     def troca(t): return t.replace("{S}", "A senhora" if fem else "O senhor").replace("{s}", "a senhora" if fem else "o senhor").replace("{o}", "a" if fem else "o")
@@ -177,15 +179,15 @@ def por(c, secoes_curta=("Subjetivo",)):
     for tema, qs in c["perguntas"].items(): # a Marlene é lida do próprio arquivo, que já pode ter passado por aqui
         c["perguntas"][tema] = [q for q in qs if not q["id"].startswith("p_")]
     for tema, qs in c["perguntas"].items():
-        for q in qs: outras(q, CURTAS if curta else LONGAS); onde[q["id"]] = (tema, q)
-    for q in c["retorno"]["perguntas"]: outras(q, RETORNO)
+        for q in qs: outras(q, consulta or (CURTAS if curta else LONGAS)); onde[q["id"]] = (tema, q)
+    for q in c["retorno"]["perguntas"]: outras(q, retorno or RETORNO)
     for v in c["retorno"]["versoes"]:
         if (c["id"], v["nome"]) in FALHOU: v["falhou"] = FALHOU[(c["id"], v["nome"])]
-    for pai, id_, rotulo, curto, pergunta, resposta, cara in PROPRIAS[c["id"]]:
+    for pai, id_, rotulo, curto, pergunta, resposta, cara in (proprias if proprias is not None else PROPRIAS[c["id"]]):
         tema, q = onde[pai]
         c["perguntas"][tema].append(dict(id=id_, rotulo=rotulo, curto=curto, pergunta=pergunta, resposta=resposta, expressao=cara, secoes=q["secoes"], depende_de=pai))
     if curta:
-        id_, rotulo, curto, pergunta, r = PRESSA if c["id"] in PRESSA[4] else PORQUE
+        id_, rotulo, curto, pergunta, r = primeira[:4] + ({c["id"]: primeira[4]},) if primeira else PRESSA if c["id"] in PRESSA[4] else PORQUE
         c["perguntas"]["Consulta"].insert(0, dict(id=id_, rotulo=rotulo, curto=curto, pergunta=pergunta, resposta=r[c["id"]][0], expressao=r[c["id"]][1], secoes=list(secoes_curta), **({"revela": REVELA[c["id"]]} if c["id"] in REVELA else {})))
     ids = [q["id"] for qs in c["perguntas"].values() for q in qs]; rot = [q["rotulo"] for qs in c["perguntas"].values() for q in qs]
     assert len(set(ids)) == len(ids) and len(set(rot)) == len(rot), (c["id"], [x for x in rot if rot.count(x) > 1])
@@ -193,6 +195,6 @@ def grava(pasta):
     import json
     cuidados = {k: dict(curto=a, pergunta=b, sim=s, nao=n) for k, (a, b, s, n) in COMBINADOS.items()}
     exames = dict(curto="E os exames?", pergunta="Conseguiu fazer o que eu pedi?", sim="Fiz. Disseram que o resultado vinha direto para cá.", nao="Ainda não me chamaram. Estou na fila.")
-    json.dump(dict(cuidados=cuidados, exames=exames), open(pasta + "combinados.json", "w"), ensure_ascii=False, indent=2)
+    json.dump(dict(cuidados=cuidados, exames=exames), open(pasta + "combinados.json",'w',encoding='utf-8',newline='\n'), ensure_ascii=False, indent=2)
 if __name__ == "__main__":
     print({k: len(v) for k, v in PROPRIAS.items()})

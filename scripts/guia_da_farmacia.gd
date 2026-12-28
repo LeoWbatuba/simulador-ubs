@@ -5,7 +5,6 @@ extends Control
 const MOSTRA := 5 # remédios listados; o resto vira "e mais"
 
 var agenda: Agenda
-var sala: Sala
 var topo := 6.0
 var base := 352.0
 var ocupado := false # há outro aviso no alto da tela
@@ -52,7 +51,7 @@ func _process(_delta: float) -> void:
 	var f := agenda.farmacia
 	passo.text = o_que_fazer() if agenda.aberta and agenda.atual == "" else "" # na consulta, só a consulta
 	passo.visible = passo.text != "" and not ocupado
-	passo.position = Vector2(8, topo)
+	passo.position = Vector2(8, topo) - Janela.sobra
 	passo.size.y = 0
 	var linhas := PackedStringArray(["[I] Sacola: %s" % ("vazia" if f.sacola.is_empty() else "%d de %d" % [f.na_sacola(), Farmacia.SACOLA])])
 	for r: String in f.sacola.keys().slice(0, MOSTRA):
@@ -61,5 +60,5 @@ func _process(_delta: float) -> void:
 		linhas.append("e mais %d" % (f.sacola.size() - MOSTRA))
 	texto.text = "\n".join(linhas)
 	sacola.size = Vector2(texto.get_minimum_size().x + 38, texto.get_minimum_size().y + 10)
-	sacola.position = Vector2(8, base - sacola.size.y)
+	sacola.position = Vector2(8 - Janela.sobra.x, base + Janela.sobra.y - sacola.size.y)
 	sacola.visible = agenda.atual == "" or not f.sacola.is_empty()

@@ -57,7 +57,7 @@ func _ready() -> void:
 		l.light_energy = 0.42
 		l.light_cull_mask = CAMADA
 		add_child(l)
-	_farmaceutico = Pessoa.new({"id": "farmaceutico", "aparencia": {"calca": "39405a", "pele": "8a5a42", "sapato": "2b2838"}})
+	_farmaceutico = Pessoa.new({"id": "farmaceutico"})
 	add_child(_farmaceutico)
 	_farmaceutico.position = Vector3(PORTA, 0, b.position.y - 0.45)
 	sala.util("Farmácia Central", Vector3(b.size.x, 1.95, b.size.y + 0.5), Vector3(b.get_center().x, 0.97, b.get_center().y - 0.2), [frente], Vector3.ZERO, self, 3.2)

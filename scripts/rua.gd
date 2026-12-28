@@ -25,9 +25,8 @@ const AVISOS := {
 }
 # x, z e lado da rua (0: o da UBS) de onde as pessoas saem e aonde vão
 const DESTINOS := [[-50.0, -12.5, 0], [44.0, -12.5, 0], [-50.0, -22.2, 1], [44.0, -22.2, 1], [-15.5, -23.3, 1], [FarmaciaCentral.PORTA, FarmaciaCentral.ATENDE, 1], [10.7, -23.3, 1]]
-const PEDESTRES := [
-	["rua_1", "3f5a86", "b8835c", 1.0], ["rua_2", "39405a", "6f4433", 0.9], ["rua_3", "4d4a3f", "d9946c", 1.15], ["rua_4", "2f3550", "e8bfa0", 0.95],
-	["rua_5", "6a7590", "7b5140", 0.8], ["rua_1", "4d4a3f", "b8835c", 0.85], ["rua_4", "4a5578", "e8bfa0", 1.1], ["rua_3", "2f3550", "d9946c", 0.9],
+const PEDESTRES := [ # desenho e velocidade; a caminhada de cada uma é desenhada em ferramentas/corpos.py
+	["rua_1", 1.0], ["rua_2", 0.9], ["rua_3", 1.15], ["rua_4", 0.95], ["rua_5", 0.8], ["rua_1", 0.85], ["rua_4", 1.1], ["rua_3", 0.9],
 ]
 
 class Carro:
@@ -67,15 +66,10 @@ func _process(delta: float) -> void:
 	for c in carros:
 		_dirigir(c, delta)
 	for p: Pessoa in pedestres.duplicate(): # quem é da UBS sai da lista ao ir embora
-		if p.fazendo == Pessoa.ANDA and (_espera_carro(p) or get_parent().barrada(p)):
-			p.pernas.passada(0.0, 0.0)
-		else:
-			p.passar(delta)
+		p.esperando = p.fazendo == Pessoa.ANDA and (_espera_carro(p) or get_parent().barrada(p))
+		p.passar(delta)
 		var na_loja := FarmaciaCentral.dentro(p.position)
 		p.visible = na_loja or (p.fazendo == Pessoa.ANDA and p.atraso <= 0.0)
-		if na_loja != p.get_meta("na_loja", false):
-			p.set_meta("na_loja", na_loja)
-			p.camada(FarmaciaCentral.CAMADA if na_loja else CAMADA)
 		p.position.y = altura(p.position)
 		p.mostrar(sala.cam)
 	central.passar(delta, [sala.lugar] + pedestres.map(func(p: Pessoa) -> Vector3: return p.position if p.atraso <= 0.0 else Vector3.ZERO))
@@ -140,9 +134,8 @@ func _espera_carro(p: Pessoa) -> bool: # na beira, espera passar quem já não c
 # ---------- gente
 func _por_pedestres() -> void:
 	for d: Array in PEDESTRES:
-		var p := Pessoa.new({"id": d[0], "aparencia": {"calca": d[1], "pele": d[2], "sapato": "2b2838"}, "andar": {"vel": d[3]}})
+		var p := Pessoa.new({"id": d[0], "andar": {"vel": d[1]}})
 		add_child(p)
-		p.camada(CAMADA)
 		pedestres.append(p)
 		p.set_meta("em", randi() % DESTINOS.size())
 		p.chegou.connect(_passear.bind(p))
@@ -189,7 +182,6 @@ static func _porta_da_central(x: float, z := -0.6) -> Vector3:
 func receber(p: Pessoa) -> void: # um paciente da UBS que vai comprar remédio do outro lado
 	p.reparent(self)
 	pedestres.append(p)
-	p.camada(CAMADA)
 	var x := FAIXA + randf_range(-0.8, 0.8)
 	var b := FarmaciaCentral.PORTA
 	p.set_meta("rumo", "comprar")

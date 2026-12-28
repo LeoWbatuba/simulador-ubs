@@ -23,7 +23,7 @@ func quadros(n := 4) -> void:
 		await process_frame
 
 func clique(onde: Vector2, apertar := true, soltar := true) -> void:
-	var escala := Vector2(root.size) / Vector2(640, 360)
+	var escala := Vector2(root.size) / root.get_visible_rect().size
 	for ap: bool in [true, false]:
 		if (ap and not apertar) or (not ap and not soltar):
 			continue
@@ -160,6 +160,12 @@ func _passadas() -> void: # cada caso e cada volta: todos chegam de qualquer cad
 			jeitos[v.nome] = c.andar.merged(v.get("andar", {}), true)
 		for nome: String in jeitos:
 			c.andar = jeitos[nome]
+			var passo := Corpo.caminhada(id, c.andar)
+			var folha: Texture2D = load("res://arte/corpos/%s.png" % id)
+			var ultima := int(passo.linha) + (3 if passo.manca > 0.0 else 2)
+			if absf(passo.manca - c.andar.get("manca", 0.0)) > 0.26 or absf(passo.passo - Corpo.passo_de(c.andar)) > 3.0 or folha.get_height() < Corpo.QUADRO.y * (ultima + 1):
+				print("sem caminhada desenhada: ", id, " ", nome) # falta rodar ferramentas/corpos.py depois de mudar o caso
+				falhas += 1
 			var n := posmod(hash(id + nome), 15)
 			var p := Pessoa.new(c)
 			u.add_child(p)
@@ -189,6 +195,7 @@ func _rodar() -> void:
 		return {"id": x[0], "data": jogo.agenda.hoje, "hora": Agenda.minutos(x[1]), "consulta": 1, "feita": false})
 	await quadros(30)
 	confere("o jogo começa na UBS fechada", jogo.sala.fora() and not jogo.agenda.aberta and jogo.agenda.esperando().is_empty())
+	jogo.aviso = 60.0 # a foto pode demorar, e o aviso não pode sumir antes do Esc
 	await foto("a1_fechada")
 	await esc()
 	confere("Esc fecha o aviso antes de abrir o menu", jogo.painel == null and not jogo.caixa_fala.visible)
@@ -210,6 +217,7 @@ func _rodar() -> void:
 	confere("a porta da frente abre o dia", jogo.agenda.aberta and jogo.agenda.esperando().size() == 1)
 	await quadros(50)
 	await foto("a3_aberta")
+	await _tamanhos_de_janela()
 	await ir("Recepção")
 	confere("a recepção mostra a agenda", jogo.painel != null)
 	await foto("a4_agenda")
@@ -250,9 +258,7 @@ func _rodar() -> void:
 	await foto("6_exame")
 	await esc()
 
-	await usar("balanca")
-	confere("balança vira achado", jogo.ficha.caso.balanca in jogo.ficha.achados)
-	await esc()
+	await _pesar()
 	await usar("armario")
 	await apertar("Fluoxetina")
 	await foto("7_armario")
@@ -439,7 +445,7 @@ func _anamnese() -> void:
 	var ids := {}
 	for tema: String in jogo.ficha.caso.perguntas:
 		for q: Dictionary in jogo.ficha.caso.perguntas[tema]:
-			confere("pergunta completa: " + q.id, not ids.has(q.id) and q.pergunta != "" and q.resposta != "" and Sala.QUADRO.has(q.expressao))
+			confere("pergunta completa: " + q.id, not ids.has(q.id) and q.pergunta != "" and q.resposta != "" and Corpo.EXPRESSAO.has(q.expressao))
 			ids[q.id] = true
 	for i in 3:
 		jogo.usar("paciente")
@@ -558,6 +564,7 @@ func _prontuario() -> void:
 	p.linhas["Nome"].insert_text_at_caret("Marlene")
 	p._escrever("Nome", p.linhas["Nome"].text)
 	await foto("9_identificacao")
+	await _escrever_em_sequencia(p)
 	p.abrir(p._pagina("Queixa Principal"))
 	p.campo.insert_text_at_caret("Cansaço e insônia há dois meses.")
 	p.abrir(p._pagina("Ouvidos"))
@@ -961,7 +968,7 @@ func _dados_dos_casos() -> void:
 		var f := Ficha.new(Agenda.caminho(id), RAIZ + "/dados")
 		var ids := f.todas_as_perguntas().map(func(q: Dictionary) -> String: return q.id)
 		for q: Dictionary in f.todas_as_perguntas():
-			var ok: bool = q.pergunta != "" and q.resposta != "" and Sala.QUADRO.has(q.expressao) and q.secoes.all(func(s: String) -> bool: return f.prontuario.has(s))
+			var ok: bool = q.pergunta != "" and q.resposta != "" and Corpo.EXPRESSAO.has(q.expressao) and q.secoes.all(func(s: String) -> bool: return f.prontuario.has(s))
 			if not ok or (q.has("depende_de") and q.depende_de not in ids):
 				confere("%s: pergunta %s" % [id, q.id], false)
 		for e: String in f.caso.exame:
@@ -982,10 +989,10 @@ func _dados_dos_casos() -> void:
 		for v: Dictionary in r.versoes:
 			visto[v.nome] = true
 			for q: String in ids_r:
-				if not v.respostas.has(q) or not Sala.QUADRO.has(v.respostas[q][1]):
+				if not v.respostas.has(q) or not Corpo.EXPRESSAO.has(v.respostas[q][1]):
 					confere("%s/%s responde %s" % [id, v.nome, q], false)
 			for fala: Array in v.falas:
-				if not Sala.QUADRO.has(fala[0]):
+				if not Corpo.EXPRESSAO.has(fala[0]):
 					confere("%s/%s fala" % [id, v.nome], false)
 			_avaliacao_integra(id + "/" + v.nome, v.avaliacao, ids + ids_r, nomes, condutas)
 			_condicao_integra(id + "/" + v.nome, v.quando, ids, condutas)
@@ -1251,8 +1258,112 @@ func _modo_desenvolvedor() -> void:
 	confere("mexe nos números", a.dominio("Sono") > 0 and a.prestigio >= 20)
 	await esc()
 
-func tecla(qual: Key) -> void:
+func _escrever_em_sequencia(p: Painel) -> void:
+	var f: Ficha = jogo.ficha
+	await tecla(KEY_ENTER)
+	confere("Enter desce para o campo seguinte", p.ultimo == p.linhas["Idade"] and p.ultimo.has_focus())
+	await tecla(KEY_TAB, true)
+	confere("Shift+Tab volta ao campo de cima", p.ultimo == p.linhas["Nome"] and p.ultimo.has_focus())
+	p.linhas["Extra"].grab_focus()
+	await tecla(KEY_ENTER)
+	confere("no fim da página, Enter abre a seguinte", p.pagina.nome == "Queixa Principal" and p.campo.has_focus())
+	p.campo.insert_text_at_caret("a")
+	await tecla(KEY_ENTER, true)
+	p.campo.insert_text_at_caret("b")
+	await quadros(2)
+	confere("Shift+Enter quebra a linha", p.campo.text == "a\nb" and p.pagina.nome == "Queixa Principal")
+	p.campo.text = ""
+	await tecla(KEY_ENTER)
+	await tecla(KEY_ENTER)
+	confere("Enter não deixa linha no texto e passa ao grupo seguinte", p.pagina.nome == "Sintomas Gerais" and p.campo.text == "" and f.prontuario["Queixa Principal"] == "" and f.prontuario["HDA"] == "")
+	await tecla(KEY_TAB, true)
+	confere("Shift+Tab volta à página anterior", p.pagina.nome == "HDA")
+	var vezes := 0
+	while root.gui_get_focus_owner() != p.b_diagnostico and vezes < 80:
+		await tecla(KEY_ENTER)
+		vezes += 1
+	confere("Enter percorre o prontuário inteiro (%d) e para no diagnóstico" % vezes, vezes < 80 and p.pagina.nome not in ["HDA", "Consultas anteriores"])
+	p.abrir(p._pagina("Identificação"))
+	await quadros(2)
+
+func _tamanhos_de_janela() -> void: # com a UBS à vista e nada aberto
+	var antes := root.size
+	jogo._calar()
+	for pedido: Vector2i in [Vector2i(1366, 768), Vector2i(1920, 1009), Vector2i(1920, 1200), Vector2i(3440, 1440)]:
+		root.size = pedido
+		await quadros(3)
+		var t := root.size # num monitor menor, a janela pode não chegar ao que se pediu
+		var visivel := root.get_visible_rect()
+		var tela: Rect2 = jogo.tela.get_global_rect()
+		var ok := tela.is_equal_approx(visivel) and absf(jogo.sala.size.x / float(jogo.sala.size.y) - t.x / float(t.y)) < 0.02
+		ok = ok and visivel.encloses(jogo.relogio.get_global_rect()) and visivel.end.y - jogo.relogio.get_global_rect().end.y < 70
+		var sacola: Rect2 = jogo.guia.sacola.get_global_rect()
+		ok = ok and jogo.guia.sacola.is_visible_in_tree() and visivel.encloses(sacola) and sacola.position.x - visivel.position.x < 12 and not sacola.intersects(jogo.relogio.get_global_rect())
+		await esc()
+		ok = ok and jogo.painel is PainelMenu and visivel.encloses(jogo.painel.get_global_rect())
+		await clique(botao("Continuar").get_global_rect().get_center())
+		await quadros(2)
+		confere("o jogo preenche %dx%d" % [t.x, t.y], ok and jogo.painel == null)
+	root.size = antes
+	await quadros(3)
+
+func _pesar() -> void: # uma vez até o fim, com o clique, e as outras saltando
+	var s: Sala = jogo.sala
+	var hora: float = jogo.agenda.minuto
+	var f: Ficha = jogo.ficha
+	jogo.sala.expressao = "neutro"
+	await usar("balanca")
+	confere("quem vai se pesar deixa a cadeira", s.pesagem != null and s.paciente == null and f.caso.balanca not in f.achados)
+	var fora := 0
+	var n := 0
+	while s.pesagem.etapa != Pesagem.LE and n < 1200:
+		await physics_frame
+		n += 1
+		if s.pesagem.etapa == Pesagem.VAI and s.pesagem.pessoa.fazendo == Pessoa.ANDA and s.pesagem.pessoa.position.z > Pesagem.FRENTE.z and not s.livre(s.pesagem.pessoa.position, true):
+			fora += 1
+	confere("chega à balança sem atravessar os móveis (%d quadros)" % n, n < 1200 and fora < 3) # um quadro no canto da folga não conta
+	confere("o visor mostra o peso e a altura do caso", s.visor.texto == "66,0 kg\n1,62 m")
+	confere("balança vira achado", f.caso.balanca in f.achados)
+	await quadros(30)
+	await foto("6b_balanca")
+	jogo.usar("esfigmo")
+	confere("ninguém mede a pressão de quem está na balança", jogo.painel == null)
+	await tecla(KEY_I)
+	confere("a sacola espera a leitura, e o guia da farmácia sai da frente", jogo.painel == null and not jogo.guia.visible)
+	await clique(root.get_visible_rect().size / 2.0 - Janela.sobra)
+	confere("o clique manda descer", s.pesagem.etapa == Pesagem.VOLTA and not jogo._na_balanca())
+	n = 0
+	while s.pesagem and n < 1200:
+		await physics_frame
+		n += 1
+	await quadros(3)
+	confere("volta e se senta", s.pesagem == null and s.paciente != null and s.objetos.has("paciente"))
+	await tecla(KEY_I)
+	confere("depois da balança, I abre a sacola", jogo.painel != null and jogo.painel.onde == "sacola")
+	await esc()
+	s.levantar()
+	await quadros(30)
+	await tecla(KEY_SPACE)
+	confere("Espaço pula quando ninguém está se pesando", s.pulo > 0.0)
+	await quadros(90)
+	confere("e volta ao chão", s.pulo == 0.0)
+	s.sentar_se()
+	await quadros(30)
+	confere("pesar não gasta a consulta", absf(jogo.agenda.minuto - hora) < 0.1)
+	await usar("balanca")
+	confere("de novo, só mostra o resultado", jogo.painel != null and s.pesagem == null)
+	await esc()
+	f.achados.erase(f.caso.balanca)
+	await usar("balanca")
+	await quadros(20)
+	await tecla(KEY_SPACE)
+	await esperar_cortina()
+	confere("quem pula vê o resultado e a pessoa já está sentada", jogo.painel != null and s.pesagem == null and s.paciente != null and f.caso.balanca in f.achados)
+	await esc()
+
+func tecla(qual: Key, com_shift := false) -> void:
 	var e := InputEventKey.new()
+	e.shift_pressed = com_shift
 	e.keycode = qual
 	e.physical_keycode = qual
 	e.pressed = true

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7ekmhho7mebf"
-path="res://.godot/imported/devolutiva_mapa.png-c10f894cc476eac78571eb2db6d73022.ctex"
+uid="uid://c1iasnc61pqua"
+path="res://.godot/imported/visor.png-373048696e0da5f9c61c8bc4b41f8b8e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/devolutiva_mapa.png"
-dest_files=["res://.godot/imported/devolutiva_mapa.png-c10f894cc476eac78571eb2db6d73022.ctex"]
+source_file="res://arte/visor.png"
+dest_files=["res://.godot/imported/visor.png-373048696e0da5f9c61c8bc4b41f8b8e.ctex"]
 
 [params]
 

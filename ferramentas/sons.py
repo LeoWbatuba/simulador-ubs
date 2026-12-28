@@ -1,4 +1,4 @@
-# Sons sintetizados: a batida na porta, o murmúrio da sala de espera e o que se ouve ao medir a pressão. E a água do bebedouro. Nenhum é gravação de alguém.
+# Sons sintetizados: a batida na porta, o murmúrio da sala de espera, o bip da balança, a água do bebedouro e o que se ouve ao medir a pressão. Nenhum é gravação de alguém.
 import os
 import wave
 import numpy as np
@@ -35,6 +35,10 @@ def murmurio():
 def tom(t, *partes): # soma de (frequência, força, queda por segundo)
     return sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * q) for f, a, q in partes)
 
+def bip(): # a balança parou num número
+    t = np.arange(int(T * 0.34)) / T; toca = lambda de, ate: np.clip(np.minimum(t - de, ate - t) / 0.006, 0, 1)
+    gravar('bip', (toca(0.0, 0.09) + toca(0.15, 0.32)) * (np.sin(2 * np.pi * 1760 * t) + 0.25 * np.sin(2 * np.pi * 3520 * t)), 0.22)
+
 def korotkoff():
     # O som real é grave, de 25 a 200 Hz. As partes mais agudas estão aqui para ele sair também em alto-falante pequeno.
     t = np.arange(int(T * 0.24)) / T; ataque = np.minimum(1, t / 0.004)
@@ -61,4 +65,4 @@ def beber(): # o copo enche na torneira, e depois vêm três goles (os tempos s�
     gravar('beber', x, 0.4)
 
 os.makedirs(SAIDA, exist_ok=True)
-batida(); murmurio(); korotkoff(); beber()
+batida(); murmurio(); korotkoff(); bip(); beber()

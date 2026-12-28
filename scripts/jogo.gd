@@ -10,7 +10,7 @@ const PRECISA_DE_GENTE := ["papel", "esfigmo", "estetoscopio", "balanca"]
 const TELAS := {"Agenda": "agenda", "Prontuário": "prontuario", "Exames": "exames", "Diagnóstico": "conduta", "Plano": "conduta", "Devolutiva": "devolutiva"}
 const TECLAS := {KEY_W: Vector2(0, -1), KEY_UP: Vector2(0, -1), KEY_S: Vector2(0, 1), KEY_DOWN: Vector2(0, 1),
 	KEY_A: Vector2(-1, 0), KEY_LEFT: Vector2(-1, 0), KEY_D: Vector2(1, 0), KEY_RIGHT: Vector2(1, 0)}
-const SENSIBILIDADE := 0.09
+const SENSIBILIDADE := 0.045 # graus por ponto que o mouse andou na mesa, igual em qualquer tamanho de janela
 const CORRENDO := 2.8 # vezes mais rápido que andando
 
 @export var raiz_dos_dados := "user://pacientes"
@@ -33,6 +33,7 @@ var dica: Label
 var mira: ColorRect
 var atalho: Label
 var recado: Label # alguém bate à porta; aparece por cima de tudo
+var r_teste: Label
 var som: AudioStreamPlayer
 var pressao := 0 # a última que já foi avisada
 var relogio: Relogio
@@ -57,6 +58,9 @@ func _ready() -> void:
 	sala.unidade = unidade
 	sala.add_child(unidade)
 	_montar_tela()
+	var j := Janela.new()
+	j.mudou.connect(_ajustar)
+	add_child(j)
 	if agenda.atual != "":
 		_receber(agenda.abrir(agenda.visita_atual()))
 		sentar_os_dois()
@@ -66,8 +70,8 @@ func _ready() -> void:
 			avisar("UBS", "Ainda fechada. Abra a porta da frente para começar o dia. Esc abre o menu.")
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if desenvolvedor:
-		var l := _rotulo_solto(Painel.criar_tema(), Vector2(8, 4), HORIZONTAL_ALIGNMENT_LEFT)
-		l.text = "Modo de teste [F2]"
+		r_teste = _rotulo_solto(Painel.criar_tema(), Vector2(8, 4) - Janela.sobra, HORIZONTAL_ALIGNMENT_LEFT)
+		r_teste.text = "Modo de teste [F2]"
 		abrir_teste.call_deferred()
 
 func _notification(o_que: int) -> void:
@@ -106,7 +110,6 @@ func _sair_do_jogo(para_o_inicio: bool) -> void:
 func _montar_tela() -> void:
 	tela = TextureRect.new()
 	tela.texture = sala.get_texture()
-	tela.size = Vector2(640, 360)
 	tela.stretch_mode = TextureRect.STRETCH_SCALE
 	tela.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var m := ShaderMaterial.new()
@@ -123,17 +126,13 @@ func _montar_tela() -> void:
 	dica = _rotulo_solto(tema, Vector2(0, 196), HORIZONTAL_ALIGNMENT_CENTER)
 	caixa_fala = Panel.new()
 	caixa_fala.theme = tema
-	caixa_fala.position = Vector2(0, 300)
-	caixa_fala.size = Vector2(640, 60)
 	caixa_fala.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(caixa_fala)
 	var nome := Label.new()
 	nome_fala = nome
-	nome.position = Vector2(14, 8)
 	nome.add_theme_color_override("font_color", Color("5d4180"))
 	caixa_fala.add_child(nome)
 	texto_fala = Label.new()
-	texto_fala.position = Vector2(14, 29)
 	caixa_fala.add_child(texto_fala)
 	caixa_fala.hide()
 	relogio = Relogio.new()
@@ -141,15 +140,13 @@ func _montar_tela() -> void:
 	add_child(relogio)
 	guia = GuiaDaFarmacia.new()
 	guia.agenda = agenda
-	guia.sala = sala
 	guia.topo = 24.0 if desenvolvedor else 6.0
 	add_child(guia)
-	atalho = _rotulo_solto(tema, Vector2(10, 336), HORIZONTAL_ALIGNMENT_LEFT)
+	atalho = _rotulo_solto(tema, Vector2.ZERO, HORIZONTAL_ALIGNMENT_LEFT)
 	atalho.text = "[Shift] Andar mais rápido    [F] Já sentar os dois"
 	atalho.hide()
 	recado = Label.new()
 	recado.theme = tema
-	recado.position = Vector2(110, 4)
 	recado.size = Vector2(420, 28)
 	recado.z_index = 5
 	recado.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -163,17 +160,28 @@ func _montar_tela() -> void:
 	cortina = Panel.new()
 	cortina.theme = tema
 	cortina.add_theme_stylebox_override("panel", Painel.caixa(Painel.TINTA, 0))
-	cortina.size = Vector2(640, 360)
 	cortina.z_index = 10
 	cortina.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(cortina)
 	r_cortina = Label.new()
-	r_cortina.size = Vector2(640, 360)
 	r_cortina.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	r_cortina.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	r_cortina.add_theme_color_override("font_color", Painel.PAPEL)
 	cortina.add_child(r_cortina)
 	cortina.hide()
+
+func _ajustar(sobra: Vector2) -> void: # o desenho fica no meio; cenário, fala, relógio e avisos vão até a borda
+	position = sobra
+	Janela.cenario(tela, sala)
+	Janela.preencher(cortina)
+	r_cortina.size = cortina.size
+	caixa_fala.position = Vector2(-sobra.x, 300 + sobra.y)
+	caixa_fala.size = Vector2(640 + sobra.x * 2.0, 60)
+	nome_fala.position = Vector2(14 + sobra.x, 8)
+	texto_fala.position = Vector2(14 + sobra.x, 29)
+	recado.position = Vector2(110, 4 - sobra.y)
+	if r_teste:
+		r_teste.position = Vector2(8, 4) - sobra
 
 func _rotulo_solto(tema: Theme, onde: Vector2, alinhar: HorizontalAlignment) -> Label:
 	var l := Label.new()
@@ -257,7 +265,7 @@ func ir_para_a_ubs(pela_rua := false) -> void: # de uma vez, sem andar
 
 func sentar_os_dois() -> void: # de uma vez, sem andar
 	unidade.recolher()
-	if ficha and sala.paciente == null:
+	if ficha and sala.paciente == null: # também quem está na balança
 		sala.sentar(ficha.caso)
 	sala.sentar_se()
 	sala.cam.position = sala.lugar
@@ -341,6 +349,7 @@ func _receber(f: Ficha) -> void:
 	fala = -1
 
 func _encerrar(conduta: Dictionary) -> void:
+	_voltar_da_balanca()
 	var c := Avaliador.avaliar(ficha, conduta)
 	if c:
 		conduta.devolutiva = c
@@ -447,15 +456,18 @@ func _testar(acao: String, valor: Variant) -> void:
 
 # ---------- quadro a quadro
 func _ocupado() -> bool:
-	return painel != null or ajuda_aberta != null or em_transicao or unidade.bebedouro.bebendo
+	return painel != null or ajuda_aberta != null or em_transicao or unidade.bebedouro.bebendo or _na_balanca()
+
+func _na_balanca() -> bool: # a câmera acompanha a pessoa até você ler o visor
+	return sala.pesagem != null and sala.pesagem.mostrando()
 
 func _physics_process(delta: float) -> void:
-	var parado: bool = ajuda_aberta != null or em_transicao or aguardando or relogio_parado or (painel != null and not painel.gasta_tempo) # ler, escrever e decidir não gastam consulta
+	var parado: bool = ajuda_aberta != null or em_transicao or aguardando or sala.pesagem != null or relogio_parado or (painel != null and not painel.gasta_tempo) # ler, escrever e decidir não gastam consulta
 	if not parado:
 		agenda.correr(delta, ficha.caso.tema if ficha and agenda.atual != "" else "")
 		_pressionar()
 	relogio.visible = painel == null
-	guia.visible = not _ocupado() and not aguardando
+	guia.visible = not _ocupado() and not aguardando and sala.pesagem == null # ali embaixo já há um atalho
 	guia.ocupado = recado.visible
 	guia.base = 296.0 if caixa_fala.visible else 352.0
 	relogio.base = 296.0 if caixa_fala.visible else 352.0
@@ -476,8 +488,10 @@ func _physics_process(delta: float) -> void:
 	em_vista = "" if _ocupado() else sala.alvo()
 	sala.acender(em_vista)
 	dica.text = "" if em_vista == "" else dica_de(em_vista)
-	atalho.visible = aguardando and not _ocupado()
-	atalho.position.y = relogio.base - 22
+	atalho.visible = (aguardando or sala.pesagem != null) and painel == null and ajuda_aberta == null and not em_transicao
+	if atalho.visible:
+		atalho.text = "[Shift] Andar mais rápido    [F] Já sentar os dois" if aguardando else "[Clique] Pronto, pode descer    [Espaço] Já sentar" if sala.pesagem.etapa == Pesagem.LE else "[Espaço] Pular"
+	atalho.position = Vector2(10 - Janela.sobra.x, relogio.base - 22 + Janela.sobra.y)
 	mira.visible = not _ocupado() and not caixa_fala.visible
 
 func _pressionar() -> void: # o tempo acabou: a recepção avisa e a sala de espera reclama, mas quem encerra é você
@@ -548,6 +562,14 @@ func _input(ev: InputEvent) -> void:
 	if aguardando and ev is InputEventKey and ev.pressed and not ev.echo and ev.physical_keycode == KEY_F:
 		_transicao("", sentar_os_dois, 0.3)
 		return
+	if sala.pesagem and ev is InputEventKey and ev.pressed and not ev.echo and ev.physical_keycode == KEY_SPACE:
+		_pular_pesagem()
+		return
+	if _na_balanca():
+		if tecla_e or (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT):
+			get_viewport().set_input_as_handled()
+			sala.pesagem.descer()
+		return
 	if ev is InputEventKey and ev.pressed and not ev.echo and ev.physical_keycode == KEY_SPACE:
 		sala.pular()
 		return
@@ -557,7 +579,7 @@ func _input(ev: InputEvent) -> void:
 	if tecla_e:
 		usar(em_vista)
 	elif ev is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		sala.girar(ev.relative * SENSIBILIDADE)
+		sala.girar(ev.screen_relative * SENSIBILIDADE)
 	elif ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 		get_viewport().set_input_as_handled()
 		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
@@ -568,7 +590,9 @@ func _input(ev: InputEvent) -> void:
 func usar(nome: String) -> void:
 	if nome != "paciente" and nome != "":
 		_calar()
-	if sala.paciente == null and nome in PRECISA_DE_GENTE:
+	if sala.pesagem and nome in PRECISA_DE_GENTE and nome != "papel":
+		return # ainda está voltando para a cadeira
+	if sala.paciente == null and sala.pesagem == null and nome in PRECISA_DE_GENTE:
 		avisar("Consultório", "Ninguém na sala. O computador mostra quem chamar.")
 		return
 	match nome:
@@ -586,11 +610,38 @@ func usar(nome: String) -> void:
 			var f: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://dados/farmacia.json"))
 			_abrir_lista("Armário de medicamentos", f.itens, f.fonte, false)
 		"balanca":
-			ficha.achar(ficha.caso.balanca)
-			_abrir_lista("Balança", {"Resultado": ficha.caso.balanca}, "Já está nos achados do prontuário.", false)
-			painel.escolher("Resultado")
+			if ficha.caso.balanca in ficha.achados:
+				_mostrar_peso()
+			else:
+				_pesar()
 		"": pass
 		_: usar_lugar(nome)
+
+# ---------- a balança
+func _pesar() -> void:
+	sala.pesar(ficha.caso)
+	sala.pesagem.leu.connect(func() -> void:
+		ficha.achar(ficha.caso.balanca)
+		_tocar("bip"))
+	sala.pesagem.sentou.connect(_voltar_da_balanca, CONNECT_DEFERRED)
+	avisar("Você", "Pode subir na balança, por favor?")
+
+func _voltar_da_balanca() -> void: # senta de uma vez, tenha ou não acabado de andar
+	if sala.pesagem:
+		var cara := sala.expressao
+		sala.sentar(ficha.caso)
+		sala.expressao = cara
+
+func _mostrar_peso() -> void:
+	ficha.achar(ficha.caso.balanca)
+	_abrir_lista("Balança", {"Resultado": ficha.caso.balanca}, "Já está nos achados do prontuário.", false)
+	painel.escolher("Resultado")
+
+func _pular_pesagem() -> void: # quem pula antes de ler vê o resultado numa ficha
+	var ja_leu: bool = ficha.caso.balanca in ficha.achados
+	_transicao("", _voltar_da_balanca, 0.3)
+	if not ja_leu:
+		_mostrar_peso()
 
 func abrir_ajuda() -> void: # sem termo com verbete na tela, não acontece nada
 	var a := Ajuda.new()

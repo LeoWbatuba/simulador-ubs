@@ -10,7 +10,7 @@ static func novo(caminho: String, lado: float, cara := "neutro", onde := Vector2
 	var a := AtlasTexture.new()
 	a.atlas = folha
 	var corte := lado if lado >= 48 else lado * 2 # nos pequenos, dois pontos do desenho viram um da interface
-	a.region = Rect2(Sala.QUADRO[cara] * folha.get_width() / 5.0 + 48 - corte / 2.0, maxf(QUEIXO + (0 if corte == lado else 3) - corte, 0), corte, corte)
+	a.region = Rect2(Corpo.EXPRESSAO[cara] * folha.get_width() / 5.0 + 48 - corte / 2.0, maxf(QUEIXO + (0 if corte == lado else 3) - corte, 0), corte, corte)
 	r.texture = a
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	r.size = Vector2(lado, lado)

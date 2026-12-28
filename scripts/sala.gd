@@ -14,17 +14,16 @@ const VAO := Rect2(-1.65, -3.2, 0.9, 0.7) # a passagem da porta
 const DE_LONGE := 6.0 # até onde o olhar alcança um objeto do consultório
 # Onde não se pisa: mesa, cadeiras, maca, armário e balança (x, z, largura, profundidade).
 const OBSTACULOS := [Rect2(-0.95, -0.91, 1.9, 0.72), Rect2(-0.3, -1.6, 0.6, 0.6), Rect2(1.25, -1.15, 0.7, 1.5),
-	Rect2(1.6, -2.25, 0.4, 1.0), Rect2(0.98, -2.75, 0.4, 0.5), Rect2(-0.24, -0.02, 0.48, 0.44)]
+	Rect2(1.6, -2.25, 0.4, 1.0), Rect2(0.88, -2.75, 0.4, 0.5), Rect2(-0.24, -0.02, 0.48, 0.44)]
+const ATRAS_DA_MESA := Vector3(0.0, EM_PE, 0.68)
 const DIST := 1.3
 const FOV := 50.0
 const FOV_EM_PE := 62.0
-const QUADRO := {"neutro": 0, "baixo": 2, "choro": 3, "sorriso": 4}
-const PISCAR := 1
 
 var cam: Camera3D
 var paciente: Sprite3D
 var assento: Node3D # gira com quem está sentado
-var pernas: Node3D
+var _sombra: MeshInstance3D
 var folha: Node3D # a porta, presa pela dobradiça
 var porta_aberta := false
 var unidade: Unidade # nula na tela inicial
@@ -32,10 +31,14 @@ var sentado := true
 var lugar := OLHO
 var expressao := "neutro"
 var giro := Vector2(0, -10)
+var abertura := FOV # para 180 linhas; com mais linhas a câmera abre junto
 var objetos := {}
 var ambiente: Environment
 var pulo := 0.0 # altura acima do chão
 var _subindo := 0.0
+var regua: Node3D # da balança, desce até a cabeça
+var visor: Visor
+var pesagem: Pesagem # enquanto a pessoa vai à balança, se pesa e volta
 var _aceso := ""
 var _tempo := 0.0
 
@@ -49,6 +52,10 @@ func _ready() -> void:
 	_luzes()
 
 func esvaziar() -> void:
+	if pesagem:
+		pesagem.desfazer()
+		pesagem.free()
+		pesagem = null
 	if paciente == null:
 		return
 	acender("")
@@ -56,27 +63,30 @@ func esvaziar() -> void:
 	objetos.erase("paciente")
 	paciente.free()
 	paciente = null
-	pernas.free()
+	_sombra.free()
 
 func sentar(caso: Dictionary) -> void:
 	esvaziar()
 	expressao = "neutro"
-	paciente = Sprite3D.new()
-	paciente.texture = load(caso.retrato)
-	paciente.hframes = 5
-	paciente.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	paciente.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
-	# Um pixel do desenho equivale a um pixel da tela, na distância da cadeira.
-	paciente.pixel_size = 2.0 * DIST * tan(deg_to_rad(FOV / 2.0)) / 180.0
-	paciente.position = Vector3(0, 1.375 - 66 * paciente.pixel_size, 0)
+	paciente = Corpo.folha(caso.id)
 	assento.add_child(paciente)
-	pernas = Corpo.pernas(caso.aparencia)
-	assento.add_child(pernas)
+	_sombra = Corpo.sombra(Vector2(0.56, 0.5))
+	_sombra.position.z = 0.2
+	assento.add_child(_sombra)
 	util("paciente", Vector3(0.42, 0.7, 0.05), Vector3(0, 1.03, 0), [], Vector3.ZERO, assento)
+
+func pesar(caso: Dictionary) -> void: # a pessoa deixa a cadeira; quem a mostra até ela voltar é a pesagem
+	esvaziar()
+	if lugar.z < -0.95: # sai da frente dela
+		if fora():
+			ir_para(ATRAS_DA_MESA)
+		lugar = ATRAS_DA_MESA
+	pesagem = Pesagem.new(caso, unidade.rota(AO_LADO, Pesagem.FRENTE), regua, visor)
+	add_child(pesagem)
 
 func levantar() -> void:
 	sentado = false
-	lugar = Vector3(0.0, EM_PE, 0.68)
+	lugar = ATRAS_DA_MESA
 
 func sentar_se() -> void:
 	sentado = true
@@ -127,6 +137,12 @@ func olhar_para(nome: String) -> void:
 	var d: Vector3 = (objetos[nome].area.global_position - cam.global_position).normalized()
 	giro = Vector2(rad_to_deg(atan2(-d.x, -d.z)), rad_to_deg(asin(d.y)))
 
+func _acompanhar(ponto: Vector3, delta: float) -> void: # o olhar vai atrás, sem tranco
+	var d := (ponto - cam.global_position).normalized()
+	var quanto := minf(delta * 5.0, 1.0)
+	giro.x = rad_to_deg(lerp_angle(deg_to_rad(giro.x), atan2(-d.x, -d.z), quanto))
+	giro.y = lerpf(giro.y, rad_to_deg(asin(d.y)), quanto)
+
 func alvo() -> String:
 	var de := cam.global_position
 	var q := PhysicsRayQueryParameters3D.create(de, de - cam.global_transform.basis.z * 12.0)
@@ -158,13 +174,20 @@ func _process(delta: float) -> void:
 	if sentado:
 		pulo = 0.0
 	cam.position = cam.position.move_toward(lugar + Vector3(0, pulo, 0), delta * (6.0 if sentado else 9.0))
-	cam.fov = move_toward(cam.fov, FOV if sentado else FOV_EM_PE, delta * 40.0)
+	var quer := FOV if sentado else FOV_EM_PE
+	if pesagem and pesagem.mostrando():
+		_acompanhar(pesagem.olhar(), delta)
+		var perto := pesagem.zoom(cam.position)
+		quer = perto if perto > 0.0 else quer
+	abertura = move_toward(abertura, quer, delta * 40.0)
+	cam.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(abertura / 2.0)) * size.y / 180.0))
 	folha.rotation.y = move_toward(folha.rotation.y, deg_to_rad(100.0) if porta_aberta else 0.0, delta * 4.0)
 	assento.rotation.y = atan2(cam.position.x - assento.position.x, cam.position.z - assento.position.z)
 	if paciente:
 		var pisca := expressao == "neutro" and fmod(_tempo, 3.6) > 3.45
-		paciente.frame = PISCAR if pisca else QUADRO[expressao]
-		paciente.offset.y = -1 if fmod(_tempo, 3.2) > 1.6 else 0 # respiração
+		var linha := Corpo.Linha.SENTADO_RESPIRA if fmod(_tempo, 3.2) > 1.6 else Corpo.Linha.SENTADO
+		paciente.frame = linha * Corpo.COLUNAS + (Corpo.PISCAR if pisca else Corpo.EXPRESSAO[expressao])
+		Corpo.virar(paciente, ASSENTO, cam.global_position, 0.3)
 
 func _mat(tex: String, cor: Color, rep: Vector2) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
@@ -320,11 +343,21 @@ func _uteis() -> void:
 	var est := Instrumentos.estetoscopio()
 	_por_na_mesa("estetoscopio", est, Vector3(0.5, 0.747, -0.35), 6, Vector3(0.34, 0.07, 0.26))
 	# balança com antropômetro
-	var base := caixa(Vector3(0.34, 0.08, 0.4), Vector3(1.18, 0.04, -2.45), "6a7590")
-	var haste := caixa(Vector3(0.06, 1.3, 0.05), Vector3(1.18, 0.7, -2.62), "f7f7f2")
-	var regua := caixa(Vector3(0.36, 0.09, 0.07), Vector3(1.18, 1.3, -2.6), "dfe6ea")
-	var peso := caixa(Vector3(0.05, 0.1, 0.08), Vector3(1.26, 1.3, -2.59), "2a2438")
-	util("balanca", Vector3(0.38, 1.4, 0.42), Vector3(1.18, 0.7, -2.5), [base, haste, regua, peso])
+	var base := caixa(Vector3(0.34, 0.08, 0.4), Vector3(1.08, 0.04, -2.45), "6a7590")
+	var tapete := caixa(Vector3(0.3, 0.01, 0.34), Vector3(1.08, 0.083, -2.43), "3d3a55")
+	var haste := caixa(Vector3(0.06, 2.0, 0.05), Vector3(1.08, 1.0, -2.64), "f7f7f2")
+	regua = Node3D.new()
+	regua.position = Vector3(1.08, Pesagem.REGUA_ALTA, -2.5)
+	add_child(regua)
+	var batente := caixa(Vector3(0.26, 0.03, 0.26), Vector3(0, 0.015, 0), "dfe6ea", regua)
+	var cursor := caixa(Vector3(0.1, 0.1, 0.08), Vector3(0, 0.03, -0.13), "98a3b3", regua)
+	var braco := caixa(Vector3(0.4, 0.04, 0.03), Vector3(1.27, 1.34, -2.765), "98a3b3")
+	var caixa_do_visor := caixa(Vector3(0.44, 0.32, 0.06), Vector3(1.62, 1.36, -2.68), "3d3a55")
+	caixa_do_visor.rotation_degrees.y = -22
+	visor = Visor.new()
+	visor.position.z = 0.032
+	caixa_do_visor.add_child(visor)
+	util("balanca", Vector3(0.38, 2.0, 0.42), Vector3(1.08, 1.0, -2.5), [base, tapete, haste, batente, cursor, braco, caixa_do_visor])
 	# armário
 	caixa(Vector3(0.36, 1.9, 1.0), Vector3(1.8, 0.95, -1.75), "98a3b3")
 	var frente := quadro("armario", Vector2(1.0, 1.9), Vector3(1.61, 0.95, -1.75), Vector3(0, -90, 0))

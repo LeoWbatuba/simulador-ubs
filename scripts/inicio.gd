@@ -5,6 +5,7 @@ extends Node2D
 const MODOS := {"Simulador": ["user://pacientes", false], "Modo desenvolvedor": ["user://desenvolvedor", true]}
 
 var sala: Sala
+var tela: TextureRect
 var tempo := 0.0
 
 static func abrir_jogo(arvore: SceneTree, raiz: String, desenvolvedor: bool) -> void:
@@ -23,9 +24,8 @@ func _ready() -> void:
 	add_child(sala)
 	var ids: Array = Ficha.ler("res://dados/pacientes.json").longos
 	sala.sentar(Ficha.ler(Agenda.caminho(ids.pick_random())))
-	var tela := TextureRect.new()
+	tela = TextureRect.new()
 	tela.texture = sala.get_texture()
-	tela.size = Vector2(640, 360)
 	tela.stretch_mode = TextureRect.STRETCH_SCALE
 	tela.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var m := ShaderMaterial.new()
@@ -52,6 +52,11 @@ func _ready() -> void:
 		p.corpo = null
 		y += 70
 	p.botao("Sair", Rect2(16, 264, 218, 32), func() -> void: get_tree().quit()).icon = load("res://arte/icones/sair.png")
+	var j := Janela.new()
+	j.mudou.connect(func(sobra: Vector2) -> void:
+		position = sobra
+		Janela.cenario(tela, sala))
+	add_child(j)
 
 func _resumo(modo: String) -> String:
 	if MODOS[modo][1]:

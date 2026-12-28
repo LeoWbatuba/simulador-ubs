@@ -64,5 +64,5 @@ BOAS = {
 SAIDA = os.environ.get("SAIDA", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dados"))
 if __name__ == "__main__":
     json.dump({p: dict(boa=BOAS[p], voltas=[dict(versao=v, mostra=m, passos=[dict(conduta=x, dias=d) for x, d in passos]) for v, m, passos in l]) for p, l in CAMINHOS.items()},
-              open(SAIDA + "/caminhos.json", "w"), ensure_ascii=False, indent=1)
+              open(SAIDA + "/caminhos.json",'w',encoding='utf-8',newline='\n'), ensure_ascii=False, indent=1)
     print(sum(len(l) for l in CAMINHOS.values()), "caminhos")

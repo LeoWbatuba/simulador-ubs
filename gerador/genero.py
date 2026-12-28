@@ -24,9 +24,9 @@ def suspeitos(caso):
             for a in re.finditer(r"\b%s(s?)\b" % re.escape(errada), t, re.I):
                 if a.group(1) == "": yield cam, errada, t
 def confere(pasta, aceitos):
-    P = json.load(open(pasta + "pacientes.json")); erros = []; usados = set()
+    P = json.load(open(pasta + "pacientes.json",encoding='utf-8')); erros = []; usados = set()
     for i in P["longos"] + P["curtos"]:
-        for cam, palavra, t in suspeitos(json.load(open(pasta + i + ".json"))):
+        for cam, palavra, t in suspeitos(json.load(open(pasta + i + ".json",encoding='utf-8'))):
             chave = next((k for k in sorted(aceitos, key=lambda k: -len(k[2])) if k[0] in (i, "*") and k[1] == palavra and k[2] in t), None)
             if chave: usados.add(chave)
             else: erros.append((i, palavra, cam, t))

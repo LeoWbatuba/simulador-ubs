@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5chxioimcaeg"
-path="res://.godot/imported/perguntas.png-5c37ef200d2b2ca372ee2c980a8c477e.ctex"
+uid="uid://clfjdxtbr5m2t"
+path="res://.godot/imported/tela.png-a9f51fbb7da083d4f24b81760a121adc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/perguntas.png"
-dest_files=["res://.godot/imported/perguntas.png-5c37ef200d2b2ca372ee2c980a8c477e.ctex"]
+source_file="res://arte/icones/tela.png"
+dest_files=["res://.godot/imported/tela.png-a9f51fbb7da083d4f24b81760a121adc.ctex"]
 
 [params]
 

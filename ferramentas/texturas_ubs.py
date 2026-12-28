@@ -2,7 +2,7 @@
 import os, random
 from PIL import Image, ImageDraw, ImageFont
 RAIZ=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
-g={}; f=open(os.path.join(RAIZ,'ferramentas','draw.py')).read(); exec(f[:f.index('c=C(W,H)')],g)
+g={}; f=open(os.path.join(RAIZ,'ferramentas','draw.py'),encoding='utf-8').read(); exec(f[:f.index('c=C(W,H)')],g)
 P,C=g['P'],g['C']; random.seed(23); SAIDA=os.path.join(RAIZ,'arte','hall'); os.makedirs(SAIDA,exist_ok=True)
 FONTE=lambda n: ImageFont.truetype(os.path.join(RAIZ,'arte','fonte.woff2'),n)
 def texto(c,t,y,cor,n=16,x=None): # sem suavizar, para continuar ponto a ponto

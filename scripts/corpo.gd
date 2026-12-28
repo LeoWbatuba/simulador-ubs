@@ -1,97 +1,74 @@
 class_name Corpo
 extends RefCounted
-# Pernas em volume: o tronco é um desenho plano, mas as coxas precisam sair para a frente quando se olha de cima.
+# O corpo inteiro é desenho. Cada pessoa tem uma folha em arte/corpos, feita por ferramentas/corpos.py, com quadros de frente, de lado e de costas.
 
-const CONTORNO := Color("2b1b26")
+const QUADRO := Vector2i(144, 276)
+const CHAO := 253 # linha do quadro em que a pessoa pisa
+const SOBRA := 0.16 # o que se desenha abaixo dela: o pé que está à frente, visto de cima
+const COLUNAS := 8
+enum Linha {SENTADO, SENTADO_RESPIRA, EM_PE, EM_PE_RESPIRA, LEVANTA, LEVANTA_DE_COSTAS}
+const SENTADO := {"frente": 0, "lado": 5, "costas": 6} # de frente há um quadro para cada expressão
+const EM_PE := {"frente": 0, "lado": 1, "costas": 2}
+const DESCANSA := {"frente": 3, "lado": 4, "costas": 5}
+const OLHOS_FECHADOS := 6
+const PISCA_EM_PE := 7 # fica na linha de quem está sentado
+const EXPRESSAO := {"neutro": 0, "baixo": 2, "choro": 3, "sorriso": 4}
+const PISCAR := 1
 
-static func pernas(a: Dictionary) -> Node3D:
-	var r := Node3D.new()
-	var calca := Color(a.calca)
-	for lado: float in [-1.0, 1.0]:
-		var quadril := Vector3(0.105 * lado, 0.525, 0.02)
-		var joelho := Vector3(0.125 * lado, 0.51, 0.37)
-		var tornozelo := Vector3(0.115 * lado, 0.12, 0.33)
-		_membro(quadril, joelho, 0.078, 0.064, calca, r)
-		_bola(joelho, 0.066, calca, r)
-		_membro(joelho, tornozelo, 0.062, 0.05, calca, r)
-		_membro(tornozelo, tornozelo + Vector3(0, -0.06, 0), 0.034, 0.034, Color(a.pele), r)
-		_bola(tornozelo + Vector3(0, -0.075, 0.055), 0.05, Color(a.sapato), r, Vector3(1.0, 0.8, 2.3))
-	return r
+static var _caminhadas := {}
+static var _alturas := {}
 
-# As mesmas pernas, com quadril e joelho que dobram, para quem anda.
-class Pernas:
-	extends Node3D
-	const DE_PE := 0.82 # altura do quadril
-	const SENTADO := 0.525
-	const COXA := 0.35
-	const CANELA := 0.385
-	var quadris := []
-	var joelhos := []
+static func folha(id: String) -> Sprite3D:
+	var s := Sprite3D.new()
+	s.texture = load("res://arte/corpos/%s.png" % id)
+	s.hframes = COLUNAS
+	s.vframes = s.texture.get_height() / QUADRO.y
+	s.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	s.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	s.pixel_size = Pessoa.ESCALA
+	s.offset.y = CHAO - QUADRO.y / 2.0 # a origem fica no chão
+	return s
 
-	func _init(a: Dictionary) -> void:
-		var calca := Color(a.calca)
-		for lado: float in [-1.0, 1.0]:
-			var q := Node3D.new()
-			q.position = Vector3(0.105 * lado, DE_PE, 0.0)
-			add_child(q)
-			Corpo._bola(Vector3.ZERO, 0.08, calca, q)
-			Corpo._membro(Vector3(0, 0, 0), Vector3(0.01 * lado, -COXA, 0), 0.078, 0.064, calca, q)
-			var j := Node3D.new()
-			j.position = Vector3(0.01 * lado, -COXA, 0)
-			q.add_child(j)
-			Corpo._bola(Vector3.ZERO, 0.066, calca, j)
-			Corpo._membro(Vector3.ZERO, Vector3(0, -CANELA, 0), 0.062, 0.05, calca, j)
-			Corpo._bola(Vector3(0, -CANELA - 0.035, 0.05), 0.05, Color(a.sapato), j, Vector3(1.0, 0.9, 2.2))
-			quadris.append(q)
-			joelhos.append(j)
+static func altura(id: String) -> float: # do chão ao alto da cabeça, em metros
+	if not _alturas.has(id):
+		var em_pe := (load("res://arte/corpos/%s.png" % id) as Texture2D).get_image().get_region(Rect2i(EM_PE.frente * QUADRO.x, Linha.EM_PE * QUADRO.y, QUADRO.x, QUADRO.y))
+		_alturas[id] = (CHAO - em_pe.get_used_rect().position.y) * Pessoa.ESCALA
+	return _alturas[id]
 
-	func sentar(quanto: float) -> void: # 0 em pé, 1 sentado
-		for i in 2:
-			quadris[i].position.y = lerpf(DE_PE, SENTADO, quanto)
-			quadris[i].rotation.x = -deg_to_rad(88.0) * quanto
-			joelhos[i].rotation.x = deg_to_rad(82.0) * quanto
+static func passo_de(jeito: Dictionary) -> float: # meio passo, em pontos do desenho; a mesma conta de corpos.py
+	return clampf(38.0 * (0.42 + 0.58 * float(jeito.get("vel", 1.0))), 16.0, 43.0)
 
-	func passada(fase: float, amplitude: float, dura := 0.0) -> void: # dura: o quanto o joelho da frente dói e não dobra
-		for i in 2:
-			var f := fase + PI * i
-			quadris[i].rotation.x = -sin(f) * amplitude * (1.0 - 0.45 * dura * i)
-			joelhos[i].rotation.x = maxf(cos(f), 0.0) * amplitude * 1.7 * (1.0 - 0.8 * dura * i) + 0.05
+static func caminhada(id: String, jeito: Dictionary) -> Dictionary: # a folha desenhada para este passo: {linha, volta, manca}
+	if _caminhadas.is_empty():
+		_caminhadas = JSON.parse_string(FileAccess.get_file_as_string("res://arte/corpos/corpos.json"))
+	var passo := passo_de(jeito)
+	var manca: float = jeito.get("manca", 0.0)
+	var melhor := {}
+	var menor := INF
+	for c: Dictionary in _caminhadas[id]:
+		var d := absf(c.passo - passo) + absf(c.manca - manca) * 100.0
+		if d < menor:
+			menor = d
+			melhor = c
+	return melhor
 
-static func _membro(de: Vector3, ate: Vector3, r0: float, r1: float, cor: Color, pai: Node3D) -> void:
-	var c := CylinderMesh.new()
-	c.bottom_radius = r0
-	c.top_radius = r1
-	c.height = de.distance_to(ate)
-	c.radial_segments = 12
-	var n := _peca(c, cor, pai)
-	n.position = (de + ate) / 2.0
-	n.quaternion = Quaternion(Vector3.UP, (ate - de).normalized())
+# Põe o desenho virado para a câmera. Adiantar aproxima e encolhe na mesma medida: na tela fica igual, mas passa à frente da cadeira.
+static func virar(s: Sprite3D, onde: Vector3, cam: Vector3, adianta := 0.0, tomba := 0.0) -> void:
+	var olhar := (cam - onde) * Vector3(1, 0, 1)
+	var perto := minf(1.0 - adianta / maxf(olhar.length(), 0.5), cam.y / (cam.y + SOBRA))
+	s.global_transform = Transform3D(Basis(Vector3.UP, atan2(olhar.x, olhar.z)) * Basis(Vector3.BACK, tomba) * Basis.from_scale(Vector3.ONE * perto), cam + (onde - cam) * perto)
 
-static func _bola(onde: Vector3, raio: float, cor: Color, pai: Node3D, escala := Vector3.ONE) -> void:
-	var e := SphereMesh.new()
-	e.radius = raio
-	e.height = raio * 2.0
-	e.radial_segments = 12
-	e.rings = 8
-	var n := _peca(e, cor, pai)
-	n.position = onde
-	n.scale = escala
-
-static func _peca(malha: Mesh, cor: Color, pai: Node3D) -> MeshInstance3D:
+static func sombra(tamanho := Vector2(0.56, 0.36)) -> MeshInstance3D:
+	var q := QuadMesh.new()
+	q.size = tamanho
 	var m := StandardMaterial3D.new()
-	m.albedo_color = cor
-	m.roughness = 1.0
-	m.metallic_specular = 0.0
-	# Contorno escuro, para combinar com o desenho do tronco: a mesma malha um pouco maior, vista por dentro.
-	var linha := StandardMaterial3D.new()
-	linha.albedo_color = CONTORNO
-	linha.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	linha.cull_mode = BaseMaterial3D.CULL_FRONT
-	linha.grow = true
-	linha.grow_amount = 0.007
-	m.next_pass = linha
+	m.albedo_texture = load("res://arte/sombra.png")
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	var n := MeshInstance3D.new()
-	n.mesh = malha
+	n.mesh = q
 	n.material_override = m
-	pai.add_child(n)
+	n.rotation_degrees.x = -90
+	n.position.y = 0.012
 	return n

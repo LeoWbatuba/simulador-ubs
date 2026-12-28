@@ -1,0 +1,166 @@
+# Formato e regras dos casos
+
+Este é o guia para escrever pacientes novos sem perder o que faz os atuais funcionarem. Primeiro vem a ideia, depois as regras, o formato e o que falta escrever.
+
+## A ideia: seis pessoas, uma frase
+
+Um **molde** é uma situação clínica conferida uma vez. Seis pacientes chegam com a mesma frase e respondem às mesmas oito perguntas. Entre um e outro muda pouca coisa, e essa pouca coisa muda a conduta.
+
+Isso treina o que a prova costuma esconder. Quem recebe um caso por capítulo já sabe a resposta pelo capítulo. Quem ouve “minha garganta está péssima” pela quarta vez precisa perguntar para saber se é vírus, estreptococo ou abscesso.
+
+Três regras sustentam o molde:
+
+1. **A mudança tem de alterar a decisão.** Trocar nome e profissão cria outro rosto, não outro caso.
+2. **Nada de sorteio livre.** Dados combinados ao acaso produzem pacientes impossíveis. Cada variação é escrita e conferida antes.
+3. **Os parecidos não vêm em seguida.** No mesmo dia, joga-se o molde, e não o paciente. Os pares aparecem em dias diferentes, e o comentário do segundo lembra o primeiro.
+
+Um dia comum tem uma consulta longa e duas ou três curtas, de 5 a 8 perguntas.
+
+## Regras clínicas
+
+- **Todo dado clínico tem fonte aberta, com ligação e data de consulta.** Preferir fonte brasileira: protocolos do Ministério da Saúde, Rename, TelessaúdeRS, bula. Fonte estrangeira entra quando não houver outra, com o aviso.
+- **Marcar o que foi inventado e o que não foi conferido.** Se a fonte foi lida só em parte, ou só o resumo, dizer.
+- **Nunca usar dados de pacientes reais**, nem disfarçados.
+- **Separar consenso, divergência e plausibilidade.** Quando duas condutas são defensáveis, o jogo aceita as duas e explica a diferença.
+- **Conferir a apresentação do remédio na Rename** antes de escrevê-la na receita.
+- **Suicídio ou acidente com vítimas nunca são castigo por erro do jogador.** O retorno de uma conduta perigosa mostra uma piora reconhecida a tempo.
+- **O retorno mostra o que pode acontecer, não o que sempre acontece.** Quando o desfecho é raro, o comentário diz.
+- **A lista de diagnósticos é a mesma para vários pacientes.** Se uma opção só aparece depois da pergunta certa, ela entrega a resposta.
+
+## Regras de escrita
+
+- **Respostas curtas**, como na vida. O paciente não narra a própria história em ordem.
+- **O paciente não sabe o que é importante.** Ele diz que o tramadol é “da coluna”, e só conta se alguém perguntar.
+- **Humor na fala, nunca às custas do paciente.** “Peguei no mercado, do lado do chiclete.”
+- **Não supor o gênero de quem joga.** Evitar “doutor”, “doutora”, “senhor”, “minha filha”. Ainda há “doutor” em falas dos casos 2 e 3, do lote 1, dos moldes e das urgências, e algumas já estão programadas.
+- **Não comentar a pista.** Se o paciente manca, o jogo mostra e fica calado.
+- **Escrever como quem ensina:** por que a pergunta separa, por que o erro é tentador. O texto explica o mecanismo só até onde ele muda a conduta.
+
+## O que cada arquivo de lote contém
+
+1. Título e uma abertura que diz o que o lote treina, com o aviso de que os pacientes são fictícios.
+2. O mecanismo ou a ideia que une os seis.
+3. A frase comum e as oito perguntas, com o motivo de cada uma.
+4. A tabela de respostas.
+5. Os pares que se confundem e a pergunta que os separa.
+6. Os seis casos: diagnóstico, diferenciais, plano aceitável, inadequado, perigoso e um retorno para cada caminho.
+7. Perguntas de aprofundamento, que só valem para um paciente ou só aparecem depois de outra.
+8. Receita ao pé da letra: a folha esperada e o que acontece quando ela é mal escrita.
+9. Dados para o jogo: aparência, sinais vitais, exame, perguntas que não podem faltar, prazo de retorno, diagnósticos e exames a acrescentar.
+10. Onde as fontes divergem e o que falta conferir.
+
+Os lotes 1 e 2 são anteriores a esse modelo e não têm todos os itens.
+
+## Como isso vira dado no jogo
+
+Descrição lida em `dados/` em 28/12/2026. **Se o código mudou, vale o código.**
+
+Cada paciente é um JSON com estes campos: `id`, `nome`, `identificacao`, `retrato`, `curta`, `genero`, `tema`, `falas`, `pressao`, `balanca`, `recepcao`, `historico`, `exame`, `exame_secoes`, `criticas`, `perguntas`, `avaliacao`, `exames`, `retorno`, `aparencia`, `braco` e `andar`. Quem já toma remédio tem também `em_uso` e `doses`. A ordem de chegada e o texto dos pares ficam em `dados/pacientes.json`.
+
+As perguntas ficam em grupos, como “Consulta”:
+
+```json
+{
+  "id": "novo",
+  "rotulo": "Remédio novo",
+  "curto": "Remédio novo?",
+  "pergunta": "Entrou algum remédio novo, mesmo de pronto-socorro?",
+  "resposta": "Tramadol, do pronto-socorro. Cinco dias.",
+  "expressao": "neutro",
+  "secoes": ["Subjetivo"],
+  "depende_de": "id de outra pergunta",
+  "revela": ["Tramadol"],
+  "outras": [["Rótulo alternativo", "Outra forma de perguntar"]]
+}
+```
+
+- `expressao` aceita `neutro`, `sorriso`, `baixo` e `choro`.
+- `curto`, `depende_de`, `revela` e `outras` são opcionais. Há mais quatro, também opcionais:
+  - `jeitos`: lista de formas de fazer a mesma pergunta, cada uma com `pergunta` e `resposta`. Quem joga escolhe. A que leva `"serve": false` fecha a resposta e é comentada na devolutiva.
+  - `reacoes`: o que dizer depois de uma resposta difícil. Cada uma tem `texto`, `minutos`, `vinculo` (de -1 a 1), `fala` e `expressao`.
+  - `minutos`: quanto a pergunta gasta, se for diferente do comum (`minutos_por_pergunta`, em `dados/tempo.json`).
+  - `sem_tempo`: verdadeiro nas perguntas de cadastro, que não gastam consulta.
+- Pergunta que só vale para um paciente leva `p_` no começo do `id`.
+- `criticas` liga o `id` da pergunta, ou o nome do exame, ao que não podia faltar. Exemplo: `"morte": "pensamentos de morte"`.
+- `retorno.versoes` traz um desfecho para cada caminho. O jogo usa **a primeira versão cuja condição vale**, e a última não tem condição.
+
+### Uma versão do retorno
+
+| Campo | O que é |
+| --- | --- |
+| `nome` | Identifica a versão. Aparece no modo desenvolvedor. |
+| `quando` | A condição, com as chaves da tabela abaixo. Todas precisam valer. |
+| `falas`, `respostas` | O que a pessoa diz e responde. |
+| `desfecho` | Como ela está: melhor, igual ou pior. |
+| `avaliacao`, `criticas` | O que a devolutiva cobra nessa consulta. |
+| `exame`, `exames`, `pressao`, `balanca`, `braco`, `andar` | Só o que mudou desde a consulta anterior. |
+| `antecipa`, `demora` | Dias antes ou depois do combinado em que ela aparece. |
+| `parou` | Largou o tratamento. |
+| `quem_fala` | Outra pessoa responde por ela. |
+| `fechadas` | Respostas de quem não tem confiança para contar. |
+
+| Condição | Vale quando |
+| --- | --- |
+| `remedio`, `sem_remedio` | Algum da lista foi receitado, ou nenhum foi |
+| `usa`, `nao_usa` | O mesmo, contando o que a pessoa já tomava e foi mantido |
+| `acao` | O que foi feito com um remédio em uso: Manter, Reduzir, Suspender |
+| `mexeu`, `nao_mexeu` | Reduziu ou suspendeu, ou deixou como estava |
+| `cuidado`, `sem_cuidado` | Algum cuidado foi marcado, ou nenhum |
+| `exame`, `sem_exame`, `exames` | Algum pedido, nenhum pedido, todos pedidos |
+| `desde_exame` | Um exame foi pedido há pelo menos tantos dias |
+| `examinou`, `perguntou` | Fez aquele exame físico ou aquela pergunta |
+| `tratamento`, com `dias_min` e `dias_max` | Há quantos dias usa um dos remédios |
+| `retorno_max` | O retorno foi marcado para no máximo tantos dias |
+| `passou_min`, `passou_max` | Dias que de fato se passaram |
+| `depois_de` | A versão em que ela veio da última vez |
+| `primeira` | Só no primeiro retorno |
+| `vinculo_max` | O vínculo não passa disso |
+| `qualquer` | Lista de condições: basta uma |
+
+As condições são avaliadas em `scripts/regra.gd` e em `_versao`, em `scripts/ficha.gd`. Uma chave nova precisa entrar também em `_condicao_integra`, em `testes/teste.gd`.
+
+### O jeito de andar
+
+O campo `andar` é informação clínica. Ele vale na chegada e pode mudar em cada retorno: Amélia pode voltar mexendo mais os braços antes de contar que melhorou.
+
+| Campo | O que faz |
+| --- | --- |
+| `vel` | Velocidade; 1 é o comum |
+| `manca` | De 0 a 1, quanto a pessoa poupa a perna que dói |
+| `levanta` | Segundos para levantar da cadeira |
+| `tonteia` | Segundos parada, tonta, ao ficar em pé |
+| `folego` | Distância andada entre uma parada para respirar e a seguinte |
+| `treme` | Tremor do corpo |
+| `bambeia` | Balança ao andar |
+
+Para o [lote 11](lote-11-marcha.md) faltavam: balanço de cada braço em separado, tamanho do passo independente da velocidade, tipo de pausa, virada em vários passos, tronco inclinado e tremor só da mão. Sem isso, o parkinsonismo vira apenas lentidão, e a pista se perde.
+
+## Os 11 moldes que faltam
+
+São propostas de tema. **Nenhum tem fonte conferida ainda.** A numeração é a da lista original de 21.
+
+| Molde | O que muda entre os pacientes |
+| --- | --- |
+| 2. Cansaço e sono ruim | Depressão, apneia, remédios no idoso, anemia, hipotireoidismo, álcool. Marlene, Valdir e Lourdes já são três variações |
+| 4. Resultado de exame | TSH pouco alterado, sódio baixo, anemia, tudo normal com sofrimento real |
+| 5. Palpitação e medo de morrer | Pânico, hipertireoidismo, arritmia, estimulantes, abstinência de álcool |
+| 6. Dor crônica e amitriptilina | Dose para dor, depressão junto, idoso com efeitos, soma com fluoxetina |
+| 8. Perda recente | Luto esperado, depressão no luto, risco de suicídio, álcool como alívio |
+| 9. Depressão que não melhora | Não tomou, dose baixa, bipolaridade, apneia, álcool |
+| 12. O antibiótico não funcionou | Não tomou, resistência, diagnóstico errado, abscesso, diarreia pelo remédio |
+| 14. Junta quente e inchada | Gota, artrite séptica, trauma, artrose, gota em quem usa tiazídico |
+| 15. Corticoide que ninguém tirou | Alívio real, glicemia alta, retirada brusca, infecção mascarada |
+| 17. Omeprazol há anos | Uso sem motivo, refluxo real, proteção necessária, falta de B12 |
+| 18. Diarreia | Viral, com sangue, pós-antibiótico, desidratação no idoso, crônica |
+
+Já escritos: 1 (lote 1), 3 (lote 8), 7 (lote 10), 10 (lote 3), 11 (lote 9), 13 (lote 2), 16 (lote 4), 19 (lote 5), 20 (lote 6) e 21 (lote 7). O lote 11, da marcha, foi acrescentado depois e não está na lista de 21.
+
+O molde 8 pede o mesmo cuidado que o caso de Nádia: leitura de um docente ou profissional de saúde mental antes de entrar no jogo.
+
+**Antes de escrever o próximo lote**, vale jogar os que já existem. Um defeito de formato se repete em todas as variações, e é mais barato achá-lo agora.
+
+## Nomes já usados
+
+Marlene, Valdir, Lourdes; Rosa, Ivone, Edson, Cláudia, Márcio, Taís; Renato, Osvaldo, Neide, Fábio, Camila, Leandro; Priscila, Caio, Júlia, Wesley, Rita, Diego; Lúcia, Jorge, Dalva, Nilton, Hélio, Tereza; Sônia, Geraldo, Vera, Luana, Igor, Fátima; Cida, Roberto, Iracema, Sandra, Joel, Marta; Zilda, Otávio, Elza, Gilberto, Patrícia, Bete; Helena, Sérgio, Odete, Wagner, Nádia, Murilo; Larissa, Simone, Débora, Rafael, Conceição, Tânia; Marilene, Dirce, Ademir, Rogério, Kelly, Nelson; Amélia, Benedito, Everaldo, Armando, Judite, Olavo.
+
+Também citados em exemplos ou em casos de apoio: Paulo, Bruna, Antenor, Celeste, Vinícius.

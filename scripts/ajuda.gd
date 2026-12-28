@@ -98,7 +98,7 @@ func _realcar(area: Rect2, id: String, dono: Control) -> void:
 		if pai is ScrollContainer and not pai.get_global_rect().has_point(area.get_center()):
 			return
 		pai = pai.get_parent()
-	var b := _botao("", area.grow(1), abrir.bind(id), self)
+	var b := _botao("", Rect2(area.position - global_position, area.size).grow(1), abrir.bind(id), self)
 	var s := Painel.caixa(REALCE, 0)
 	s.border_color = Color("c77f00")
 	s.border_width_bottom = 3

@@ -92,7 +92,6 @@ func atualizar(ja := false) -> void: # ja: sem mostrar a chegada
 			continue
 		var p := Pessoa.new(agenda.abrir(v).caso)
 		add_child(p)
-		p.camada(CAMADA)
 		esperando[v.id] = p
 		var n := _cadeira_livre(v.id)
 		_cadeiras[v.id] = n
@@ -136,7 +135,6 @@ func recolher() -> void: # já está sentada: daqui em diante quem a mostra é a
 
 func despedir(caso: Dictionary) -> void: # levanta da cadeira do consultório e vai para a rua
 	var p := _nova(caso)
-	p.camada(1)
 	p.sentar_ja(Transform3D(Basis(), Sala.ASSENTO))
 	if agenda.farmacia.receita_de(p.id).is_empty():
 		_ir_embora(p, Sala.AO_LADO, false)
@@ -198,9 +196,8 @@ func _process(delta: float) -> void:
 	if chamada:
 		todos.append(chamada)
 	for p: Pessoa in todos:
-		if not barrada(p):
-			p.passar(delta)
-		p.camada(1 if p.position.z > Z1 else CAMADA if p.position.z > Z0 else Rua.CAMADA)
+		p.esperando = p.fazendo == Pessoa.ANDA and barrada(p)
+		p.passar(delta)
 		p.mostrar(sala.cam)
 	jornal.passar(delta, visible)
 	bebedouro.passar(delta)
@@ -374,7 +371,7 @@ func _recepcionar() -> void:
 	sala.caixa(Vector3(0.28, 1.6, 2.0), Vector3(X1 - 0.15, 0.8, z), "6a7590", self)
 	_placa("recepcao", Vector3(X1 - 0.31, 1.78, z), -90)
 	_televisao(z)
-	_recepcao = Pessoa.new({"id": "recepcao", "aparencia": {"calca": "2b2838", "pele": "8a5a42", "sapato": "2b2838"}})
+	_recepcao = Pessoa.new({"id": "recepcao"})
 	add_child(_recepcao)
 	_recepcao.position = Vector3(0.62, 0, z - 0.05)
 	_recepcao.rotation.y = -PI / 2.0
@@ -467,7 +464,7 @@ func _farmacia() -> void: # uma sala de verdade atrás do guichê; a estante mos
 	for k in 3:
 		sala.caixa(Vector3(0.1, 0.09, 0.14), Vector3(X0 + 0.05, 1.03, GUICHE - 0.8 - k * 0.17), ["4f86c6", "f7f7f2", "d1495b"][k], self)
 	_placa("farmacia", Vector3(X0 + 0.015, 2.36, GUICHE), 90)
-	_farmaceutica = Pessoa.new({"id": "farmaceutica", "aparencia": {"calca": "39405a", "pele": "e8bfa0", "sapato": "f7f7f2"}})
+	_farmaceutica = Pessoa.new({"id": "farmaceutica"})
 	add_child(_farmaceutica)
 	_farmaceutica.position = Vector3(X0 - 0.75, 0, GUICHE - 0.1)
 	_farmaceutica.rotation.y = PI / 2.0

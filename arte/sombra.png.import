@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ckjqqio3t14bv"
-path="res://.godot/imported/pressao_nova.png-15aa8ecc74cc5eb991dfcbf75926ac0a.ctex"
+uid="uid://durrqualweosm"
+path="res://.godot/imported/sombra.png-9580e9033dba7f93dbf98cef52d53a0c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/pressao_nova.png"
-dest_files=["res://.godot/imported/pressao_nova.png-15aa8ecc74cc5eb991dfcbf75926ac0a.ctex"]
+source_file="res://arte/sombra.png"
+dest_files=["res://.godot/imported/sombra.png-9580e9033dba7f93dbf98cef52d53a0c.ctex"]
 
 [params]
 
