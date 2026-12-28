@@ -21,6 +21,8 @@ Jogo de estudo em pixel art sobre a consulta na atenção primária brasileira. 
 
 Na tela inicial há o Simulador e o Modo desenvolvedor, que deixa escolher o paciente e abre com F2.
 
+Depois de baixar uma versão nova, o Godot importa as imagens sozinho ao abrir o projeto.
+
 ## O que há em cada pasta
 
 | Pasta | Conteúdo |
@@ -28,16 +30,25 @@ Na tela inicial há o Simulador e o Modo desenvolvedor, que deixa escolher o pac
 | `scripts/`, `cenas/` | O jogo, em GDScript |
 | `dados/` | Pacientes, exames, remédios e avaliações, em JSON |
 | `verbetes/` | Os textos que o "?" abre, com as fontes |
-| `gerador/` | Programas em Python que escrevem os pacientes em `dados/` (comece por `curtas.py`) |
+| `gerador/` | Programas em Python que escrevem os pacientes em `dados/` |
 | `ferramentas/` | Programas em Python que desenham as imagens e sintetizam os sons |
 | `arte/` | O resultado de `ferramentas/` |
 | `testes/` | O teste que joga sozinho |
+| `docs/` | O [plano](docs/PLANO.md), a [fila do que falta](docs/FILA.md) e os [casos escritos](docs/casos/README.md), com as fontes |
 
-Para rodar o teste:
+**Os arquivos de `docs/casos/` e `gerador/` revelam as respostas.** Quem quer jogar às cegas não deve abri-los.
+
+## Para mexer no projeto
+
+`CLAUDE.md` explica a estrutura, as regras e as armadilhas, para pessoas e para o Claude Code. Com Python 3 e o Godot 4.8:
 
 ```
-godot --path . --fixed-fps 60 -s testes/teste.gd
+python tarefas.py testar      # o teste joga sozinho, sem abrir janela
+python tarefas.py dados       # reescreve dados/ a partir de gerador/
+python tarefas.py exportar    # cria o executável de Windows
 ```
+
+Se o Godot não estiver no PATH, ponha o caminho dele na variável `GODOT`. Para refazer imagens e sons: `pip install -r requirements.txt`.
 
 ## Créditos
 

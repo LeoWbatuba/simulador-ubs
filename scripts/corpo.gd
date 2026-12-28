@@ -16,6 +16,7 @@ const EXPRESSAO := {"neutro": 0, "baixo": 2, "choro": 3, "sorriso": 4}
 const PISCAR := 1
 
 static var _caminhadas := {}
+static var _alturas := {}
 
 static func folha(id: String) -> Sprite3D:
 	var s := Sprite3D.new()
@@ -27,6 +28,12 @@ static func folha(id: String) -> Sprite3D:
 	s.pixel_size = Pessoa.ESCALA
 	s.offset.y = CHAO - QUADRO.y / 2.0 # a origem fica no chão
 	return s
+
+static func altura(id: String) -> float: # do chão ao alto da cabeça, em metros
+	if not _alturas.has(id):
+		var em_pe := (load("res://arte/corpos/%s.png" % id) as Texture2D).get_image().get_region(Rect2i(EM_PE.frente * QUADRO.x, Linha.EM_PE * QUADRO.y, QUADRO.x, QUADRO.y))
+		_alturas[id] = (CHAO - em_pe.get_used_rect().position.y) * Pessoa.ESCALA
+	return _alturas[id]
 
 static func passo_de(jeito: Dictionary) -> float: # meio passo, em pontos do desenho; a mesma conta de corpos.py
 	return clampf(38.0 * (0.42 + 0.58 * float(jeito.get("vel", 1.0))), 16.0, 43.0)

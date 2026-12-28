@@ -295,13 +295,13 @@ def folha(p,ap,andares):
 def acha(d): # todos os campos "andar" do caso, somados ao de base como o jogo faz
     base=d.get('andar',{}); return [base]+[{**base,**v['andar']} for v in d['retorno']['versoes'] if 'andar' in v]
 if __name__=='__main__':
-    os.makedirs(ARTE,exist_ok=True); J=os.path.join(ARTE,'corpos.json'); info=json.load(open(J)) if os.path.exists(J) else {}; so=sys.argv[1:]
+    os.makedirs(ARTE,exist_ok=True); J=os.path.join(ARTE,'corpos.json'); info=json.load(open(J,encoding='utf-8')) if os.path.exists(J) else {}; so=sys.argv[1:]
     for n,p in {**PESSOAS,**EQUIPE}.items():
         if so and n not in so: continue
-        c=os.path.join(CASOS,n+'.json'); d=json.load(open(c)) if os.path.exists(c) else dict(aparencia=p.get('aparencia'),retorno=dict(versoes=[]))
+        c=os.path.join(CASOS,n+'.json'); d=json.load(open(c,encoding='utf-8')) if os.path.exists(c) else dict(aparencia=p.get('aparencia'),retorno=dict(versoes=[]))
         if not d['aparencia']: continue
         f,info[n]=folha(p,d['aparencia'],acha(d)); f.save(os.path.join(ARTE,n+'.png'))
-    json.dump(info,open(J,'w'),indent=1)
+    json.dump(info,open(J,'w',encoding='utf-8',newline='\n'),indent=1)
     s=Image.new('RGBA',(40,20)) # a sombra no chão, pontilhada na borda
     for y in range(20):
         for x in range(40):

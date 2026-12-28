@@ -1,13 +1,11 @@
 # Consultas curtas: duas famílias de seis pessoas com a mesma frase de entrada e condutas diferentes.
 import sys, json, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from dados import *
+from molde import *
+import garganta # os próximos lotes entram aqui: queimacao, inchaco
 FL="Fluoxetina"; DI="Diclofenaco"; TRA="Tramadol"
 SEC={k:["Objetivo"]+[x for x in v if x in ("Altura","Peso","IMC","Temp.","FC","FR","Sat","PA")] for k,v in SEC_EX.items()}
 SEC.update({"Coluna":["Objetivo"],"Local da dor":["Objetivo"],"Prova do laço":["Objetivo"]})
-def imc(kg,m): return "Balança: peso %d kg, altura %s m, IMC %s kg/m²"%(kg,('%.2f'%m).replace('.',','),('%.1f'%(kg/m**2)).replace('.',','))
-def pa(s,d,f): return dict(sistolica=s,diastolica=d,frequencia=f)
-def acao(r,*a): return dict(acao={r:list(a)})
 def ex1(**k): # exame da família da fluoxetina: a lista é igual para todos, para não entregar a resposta
     fc=k.pop('fc'); t=k.pop('t',"36,4"); fr=k.pop('fr',16)
     base={"Estado geral":"Bom estado geral, orientada.","Mucosas":"Coradas e hidratadas.","Tireoide":"Sem alterações à palpação.","Ausculta cardíaca":"Ritmo regular em 2 tempos, sem sopros. FC %d bpm."%fc,
@@ -18,7 +16,6 @@ def ex2(**k): # exame da família do diclofenaco
     base={"Estado geral":"Bom estado geral, orientado.","Mucosas":"Coradas e hidratadas.","Local da dor":"","Ausculta cardíaca":"Ritmo regular em 2 tempos, sem sopros. FC %d bpm."%fc,"Ausculta pulmonar":"Murmúrio vesicular presente, sem ruídos adventícios.",
      "Abdome":"Plano, indolor, sem massas.","Neurológico":"Força, sensibilidade e reflexos preservados.","Temperatura e SpO2":"Temperatura %s °C. FR %d irpm. Saturação %d%% em ar ambiente."%(t,fr,sat),"Prova do laço":"Negativa: 3 petéquias no quadrado."}
     base.update({dict(geral="Estado geral",mucosas="Mucosas",dor="Local da dor",pulmao="Ausculta pulmonar",abd="Abdome",neuro="Neurológico",laco="Prova do laço")[a]:b for a,b in k.items()}); return base
-SO=["Subjetivo"]
 P1=[("tempo","Tempo de uso","Há quanto tempo usa? E há quanto tempo está bem?"),("doses","Doses da semana","Nos últimos sete dias, em quantos tomou?"),("humor","Humor e vontade","Como andam o humor e a vontade de fazer as coisas?"),
  ("incomoda","O que incomoda","Algo no remédio incomoda?"),("sexual","Vida sexual","Esse remédio pode mexer com a vida sexual. Aconteceu?"),("novo","Remédio novo","Entrou algum remédio novo, mesmo de pronto-socorro?"),
  ("energia","Sono curto e energia","Tem dormido pouco e, mesmo assim, com energia de sobra?"),("morte","Pensamentos de morte","Tem pensado em morrer?")]
@@ -39,15 +36,6 @@ def curta(id,nome,idade,prof,gen,fala,respostas,exame_,pressao,balanca,historico
     c['retorno']=dict(temas=[],criticas=r_criticas or ({"r_morte":"pensamentos de morte"} if fluoxetina else {"r_novo":"sintomas novos"}),versoes=versoes,
      perguntas=[dict(id='r_'+a,rotulo=b,pergunta=d,**({'revela':r_revela[a]} if a in r_revela else {})) for a,b,d in list(R1 if fluoxetina else R2)+list(r_extra)])
     return c
-def aval(dados,principal,porque,dif=None,seg=(),plano=(),evitar=(),nota=None,exames=()):
-    a=dict(dados=list(dados),principal=principal,porque=porque,seguranca=list(seg),plano=list(plano),evitar=list(evitar))
-    if dif: a['diferenciais']=dif
-    if nota: a['nota']=nota
-    if exames: a['dados_do_exame']=list(exames)
-    return a
-def um(*x): return {a:dict(vale=1) for a in x}
-def parte(vale,nota): return dict(vale=vale,nota=nota)
-def d(porque,*pista): return dict(porque=porque,pista=list(pista))
 # ---------------------------------------------------------------- família 1: renovar a fluoxetina
 I_MORTE=it("perguntar sobre pensamentos de morte","A receita só se renova depois dessa pergunta.",perguntou=["morte"])
 I_ENER=it("perguntar por pouco sono com energia","Antidepressivo pode precipitar mania, e quem está em mania costuma dizer que está ótimo.",perguntou=["energia"])
@@ -187,7 +175,6 @@ tais['retorno']['versoes'][3].pop('antecipa')
 rosa['retorno']['versoes'].insert(2,rosa['retorno']['versoes'].pop(3)) # quem já recaiu uma vez não larga de novo no jogo
 assert rosa['retorno']['versoes'][2]['nome']=='retomou'
 # ---------------------------------------------------------------- família 2: a receita de diclofenaco
-ANALG=["Paracetamol","Dipirona"]
 def rd(dor,tomou,novo,**k): return dict(dor=dor,tomou=tomou,novo=novo,**k)
 E_NOVO=lambda t: it("anti-inflamatório",t,remedio=AINE)
 renato=curta("renato","Renato",29,"entregador","masculino",N,[("Tornozelo. Torci ontem, no futebol.",N),("Só gelo.",N),("Nenhum.",N),SIM,("Normal.",N),SIM,SIM],
@@ -227,7 +214,6 @@ osvaldo=curta("osvaldo","Seu Osvaldo",63,"porteiro","masculino",B,[("Joelho. Faz
    pressao=pa(136,84,74),exame={"Estado geral":"Bom estado geral, sem edema."})],
  {"tomou":"o que ele já tomou","outros":"outros remédios","doencas":"pressão, coração e rim"},r_extra=[("urina","Urina e inchaço","Está urinando bem? E o inchaço?")],revela={"tomou":[DI],"outros":HD},r_revela={"tomou":[DI]+HD},fluoxetina=False,
  exames={"Creatinina":"1,5 mg/dL (referência 0,7 a 1,3).","Potássio":"5,1 mEq/L (referência 3,5 a 5,0).","Glicemia de jejum":"97 mg/dL (referência 70 a 99)."})
-SOS=[SAMU,HOSP]
 neide=curta("neide","Neide",58,"diarista","feminino",B,[("Costa. Faz três semanas.",B),("Diclofenaco. Três por dia, desde o começo.",N),("Fluoxetina.",N),SIM,("Pretas. Parece piche. E ando tonta.",B),SIM,SIM,("Já passei dessa fase.",F)],
  ex2(fc=112,t="36,2",fr=20,geral="Pálida, suada, pulso fino. Orientada.",mucosas="Muito descoradas.",dor="Musculatura lombar dolorida. Sem dor que desce para a perna.",abd="Dor leve na boca do estômago. Sem rigidez."),pa(98,60,112),imc(68,1.58),
  "Agosto de 2026, outra médica da UBS: episódio depressivo leve, fluoxetina 20 mg.\nNovembro de 2026: bem. PA 126/80 mmHg.",
@@ -311,7 +297,7 @@ AP_={"rosa":("7a4a63","c48d66","2b2838"),"ivone":("4a5578","e8bfa0","6d4a55"),"e
 for c in CURTAS:
     c['aparencia']=dict(zip(("calca","pele","sapato"),AP_[c['id']]))
     falas.por(c); mapas.por(c); bracos.por(c); passos.por(c)
-    json.dump(c,open(D+c['id']+'.json','w'),ensure_ascii=False,indent=2)
+    json.dump(c,open(D+c['id']+'.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)
 # O sorteio do dia fica em agenda.gd. Os dois de um par nunca caem no mesmo dia, e o texto aparece quando o segundo é atendido.
 PARES=[(("rosa","ivone"),"Rosa e Ivone disseram a mesma frase, e as duas estavam bem. Rosa estava sem sintomas havia dois meses, Ivone havia dez. O que decide a conduta é o tempo de melhora."),
  (("rosa","tais"),"Rosa e Taís disseram que estavam ótimas, as duas com PHQ-9 baixo. Rosa dormia oito horas. Taís dormia três e acordava nova. A pergunta sobre o sono separa a remissão da mania."),
@@ -320,10 +306,14 @@ PARES=[(("rosa","ivone"),"Rosa e Ivone disseram a mesma frase, e as duas estavam
  (("renato","fabio"),"Renato e Fábio pediram o mesmo remédio. Um podia tomar anti-inflamatório por alguns dias, para o outro ele é perigoso. A febre foi o que separou os dois."),
  (("osvaldo","neide"),"Seu Osvaldo e Neide tomavam diclofenaco da farmácia havia semanas. Nele o alvo foi o rim e a pressão. Nela, o estômago. A pergunta que achou os dois foi a mesma: o que já tomou, e por quantos dias?"),
  (("neide","marcio"),"Neide usava fluoxetina com anti-inflamatório, e Márcio, fluoxetina com tramadol. Trocar o tramadol dele por ibuprofeno levaria ao problema dela.")]
-json.dump(dict(inicio="2027-01-04",longos=["marlene","valdir","lourdes"],curtos=[c['id'] for c in CURTAS],pares=[dict(ids=list(a),texto=b) for a,b in PARES]),open(D+'pacientes.json','w'),ensure_ascii=False,indent=2)
+FAMILIAS=[] # garganta.F_ entra quando houver retrato, listas e caminhos das seis pessoas (veja FILA.md)
+for f in FAMILIAS:
+    CURTAS+=f.gente; PARES+=f.pares
+    for c in f.gente: json.dump(c,open(D+c['id']+'.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)
+json.dump(dict(inicio="2027-01-04",longos=["marlene","valdir","lourdes"],curtos=[c['id'] for c in CURTAS],pares=[dict(ids=list(a),texto=b) for a,b in PARES]),open(D+'pacientes.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)
 falas.grava(D)
 import genero
-erros,sobrando=genero.confere(D,[tuple(x) for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'genero_aceitos.json')))])
+erros,sobrando=genero.confere(D,[tuple(x) for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'genero_aceitos.json'),encoding='utf-8'))])
 for e in erros: print("GÊNERO? %s | %s | %s | %s"%e)
 if sobrando: print("Aceitos que já não existem:",sobrando)
 assert not erros,"textos que não concordam com a pessoa, ou frases novas para ler e aceitar"

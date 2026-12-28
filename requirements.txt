@@ -1,0 +1,3 @@
+# Só para ferramentas/ (desenhos e sons). O jogo, o gerador/ e o teste não precisam disto.
+numpy
+Pillow

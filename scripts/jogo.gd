@@ -230,7 +230,7 @@ func ir_para_a_ubs(pela_rua := false) -> void: # de uma vez, sem andar
 
 func sentar_os_dois() -> void: # de uma vez, sem andar
 	unidade.recolher()
-	if ficha and sala.paciente == null:
+	if ficha and sala.paciente == null: # também quem está na balança
 		sala.sentar(ficha.caso)
 	sala.sentar_se()
 	sala.cam.position = sala.lugar
@@ -308,6 +308,7 @@ func _receber(f: Ficha) -> void:
 	fala = -1
 
 func _encerrar(conduta: Dictionary) -> void:
+	_voltar_da_balanca()
 	var c := Avaliador.avaliar(ficha, conduta)
 	if c:
 		conduta.devolutiva = c
@@ -414,10 +415,13 @@ func _testar(acao: String, valor: Variant) -> void:
 
 # ---------- quadro a quadro
 func _ocupado() -> bool:
-	return painel != null or ajuda_aberta != null or em_transicao
+	return painel != null or ajuda_aberta != null or em_transicao or _na_balanca()
+
+func _na_balanca() -> bool: # a câmera acompanha a pessoa até você ler o visor
+	return sala.pesagem != null and sala.pesagem.mostrando()
 
 func _physics_process(delta: float) -> void:
-	var parado: bool = ajuda_aberta != null or em_transicao or aguardando or relogio_parado or (painel != null and not painel.gasta_tempo) # ler, escrever e decidir não gastam consulta
+	var parado: bool = ajuda_aberta != null or em_transicao or aguardando or sala.pesagem != null or relogio_parado or (painel != null and not painel.gasta_tempo) # ler, escrever e decidir não gastam consulta
 	if not parado:
 		agenda.correr(delta, ficha.caso.tema if ficha and agenda.atual != "" else "")
 		_pressionar()
@@ -440,7 +444,9 @@ func _physics_process(delta: float) -> void:
 	em_vista = "" if _ocupado() else sala.alvo()
 	sala.acender(em_vista)
 	dica.text = "" if em_vista == "" else dica_de(em_vista)
-	atalho.visible = aguardando and not _ocupado()
+	atalho.visible = (aguardando or sala.pesagem != null) and painel == null and ajuda_aberta == null and not em_transicao
+	if atalho.visible:
+		atalho.text = "[Shift] Andar mais rápido    [Espaço] Já sentar os dois" if aguardando else "[Clique] Pronto, pode descer    [Espaço] Já sentar" if sala.pesagem.etapa == Pesagem.LE else "[Espaço] Pular"
 	atalho.position = Vector2(10 - Janela.sobra.x, relogio.base - 22 + Janela.sobra.y)
 	mira.visible = not _ocupado() and not caixa_fala.visible
 
@@ -461,12 +467,15 @@ func _chamar_atencao(texto: String, qual: String) -> void:
 	recado.text = texto
 	recado.modulate.a = 1.0
 	recado.show()
-	som.stream = load("res://arte/sons/%s.wav" % qual)
-	som.play()
+	_tocar(qual)
 	var t := create_tween()
 	t.tween_interval(5.0)
 	t.tween_property(recado, "modulate:a", 0.0, 0.5)
 	t.tween_callback(recado.hide)
+
+func _tocar(qual: String) -> void:
+	som.stream = load("res://arte/sons/%s.wav" % qual)
+	som.play()
 
 func _input(ev: InputEvent) -> void:
 	if em_transicao:
@@ -508,6 +517,14 @@ func _input(ev: InputEvent) -> void:
 	if aguardando and ev is InputEventKey and ev.pressed and not ev.echo and ev.physical_keycode == KEY_SPACE:
 		_transicao("", sentar_os_dois, 0.3)
 		return
+	if sala.pesagem and ev is InputEventKey and ev.pressed and not ev.echo and ev.physical_keycode == KEY_SPACE:
+		_pular_pesagem()
+		return
+	if _na_balanca():
+		if tecla_e or (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT):
+			get_viewport().set_input_as_handled()
+			sala.pesagem.descer()
+		return
 	if tecla_e:
 		usar(em_vista)
 	elif ev is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -522,7 +539,9 @@ func _input(ev: InputEvent) -> void:
 func usar(nome: String) -> void:
 	if nome != "paciente" and nome != "":
 		_calar()
-	if sala.paciente == null and nome in PRECISA_DE_GENTE:
+	if sala.pesagem and nome in PRECISA_DE_GENTE and nome != "papel":
+		return # ainda está voltando para a cadeira
+	if sala.paciente == null and sala.pesagem == null and nome in PRECISA_DE_GENTE:
 		avisar("Consultório", "Ninguém na sala. O computador mostra quem chamar.")
 		return
 	match nome:
@@ -540,11 +559,38 @@ func usar(nome: String) -> void:
 			var f: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://dados/farmacia.json"))
 			_abrir_lista("Armário de medicamentos", f.itens, f.fonte, false)
 		"balanca":
-			ficha.achar(ficha.caso.balanca)
-			_abrir_lista("Balança", {"Resultado": ficha.caso.balanca}, "Já está nos achados do prontuário.", false)
-			painel.escolher("Resultado")
+			if ficha.caso.balanca in ficha.achados:
+				_mostrar_peso()
+			else:
+				_pesar()
 		"": pass
 		_: usar_lugar(nome)
+
+# ---------- a balança
+func _pesar() -> void:
+	sala.pesar(ficha.caso)
+	sala.pesagem.leu.connect(func() -> void:
+		ficha.achar(ficha.caso.balanca)
+		_tocar("bip"))
+	sala.pesagem.sentou.connect(_voltar_da_balanca, CONNECT_DEFERRED)
+	avisar("Você", "Pode subir na balança, por favor?")
+
+func _voltar_da_balanca() -> void: # senta de uma vez, tenha ou não acabado de andar
+	if sala.pesagem:
+		var cara := sala.expressao
+		sala.sentar(ficha.caso)
+		sala.expressao = cara
+
+func _mostrar_peso() -> void:
+	ficha.achar(ficha.caso.balanca)
+	_abrir_lista("Balança", {"Resultado": ficha.caso.balanca}, "Já está nos achados do prontuário.", false)
+	painel.escolher("Resultado")
+
+func _pular_pesagem() -> void: # quem pula antes de ler vê o resultado numa ficha
+	var ja_leu: bool = ficha.caso.balanca in ficha.achados
+	_transicao("", _voltar_da_balanca, 0.3)
+	if not ja_leu:
+		_mostrar_peso()
 
 func abrir_ajuda() -> void: # sem termo com verbete na tela, não acontece nada
 	var a := Ajuda.new()

@@ -257,9 +257,7 @@ func _rodar() -> void:
 	await foto("6_exame")
 	await esc()
 
-	await usar("balanca")
-	confere("balança vira achado", jogo.ficha.caso.balanca in jogo.ficha.achados)
-	await esc()
+	await _pesar()
 	await usar("armario")
 	await apertar("Fluoxetina")
 	await foto("7_armario")
@@ -1285,9 +1283,10 @@ func _escrever_em_sequencia(p: Painel) -> void:
 func _tamanhos_de_janela() -> void: # com a UBS à vista e nada aberto
 	var antes := root.size
 	jogo._calar()
-	for t: Vector2i in [Vector2i(1366, 768), Vector2i(1920, 1009), Vector2i(1920, 1200), Vector2i(3440, 1440)]:
-		root.size = t
+	for pedido: Vector2i in [Vector2i(1366, 768), Vector2i(1920, 1009), Vector2i(1920, 1200), Vector2i(3440, 1440)]:
+		root.size = pedido
 		await quadros(3)
+		var t := root.size # num monitor menor, a janela pode não chegar ao que se pediu
 		var visivel := root.get_visible_rect()
 		var tela: Rect2 = jogo.tela.get_global_rect()
 		var ok := tela.is_equal_approx(visivel) and absf(jogo.sala.size.x / float(jogo.sala.size.y) - t.x / float(t.y)) < 0.02
@@ -1299,6 +1298,47 @@ func _tamanhos_de_janela() -> void: # com a UBS à vista e nada aberto
 		confere("o jogo preenche %dx%d" % [t.x, t.y], ok and jogo.painel == null)
 	root.size = antes
 	await quadros(3)
+
+func _pesar() -> void: # uma vez até o fim, com o clique, e as outras saltando
+	var s: Sala = jogo.sala
+	var hora: float = jogo.agenda.minuto
+	var f: Ficha = jogo.ficha
+	jogo.sala.expressao = "neutro"
+	await usar("balanca")
+	confere("quem vai se pesar deixa a cadeira", s.pesagem != null and s.paciente == null and f.caso.balanca not in f.achados)
+	var fora := 0
+	var n := 0
+	while s.pesagem.etapa != Pesagem.LE and n < 1200:
+		await physics_frame
+		n += 1
+		if s.pesagem.etapa == Pesagem.VAI and s.pesagem.pessoa.fazendo == Pessoa.ANDA and s.pesagem.pessoa.position.z > Pesagem.FRENTE.z and not s.livre(s.pesagem.pessoa.position, true):
+			fora += 1
+	confere("chega à balança sem atravessar os móveis (%d quadros)" % n, n < 1200 and fora < 3) # um quadro no canto da folga não conta
+	confere("o visor mostra o peso e a altura do caso", s.visor.texto == "66,0 kg\n1,62 m")
+	confere("balança vira achado", f.caso.balanca in f.achados)
+	await quadros(30)
+	await foto("6b_balanca")
+	jogo.usar("esfigmo")
+	confere("ninguém mede a pressão de quem está na balança", jogo.painel == null)
+	await clique(root.get_visible_rect().size / 2.0 - Janela.sobra)
+	confere("o clique manda descer", s.pesagem.etapa == Pesagem.VOLTA and not jogo._na_balanca())
+	n = 0
+	while s.pesagem and n < 1200:
+		await physics_frame
+		n += 1
+	await quadros(3)
+	confere("volta e se senta", s.pesagem == null and s.paciente != null and s.objetos.has("paciente"))
+	confere("pesar não gasta a consulta", absf(jogo.agenda.minuto - hora) < 0.1)
+	await usar("balanca")
+	confere("de novo, só mostra o resultado", jogo.painel != null and s.pesagem == null)
+	await esc()
+	f.achados.erase(f.caso.balanca)
+	await usar("balanca")
+	await quadros(20)
+	await tecla(KEY_SPACE)
+	await esperar_cortina()
+	confere("quem pula vê o resultado e a pessoa já está sentada", jogo.painel != null and s.pesagem == null and s.paciente != null and f.caso.balanca in f.achados)
+	await esc()
 
 func tecla(qual: Key, com_shift := false) -> void:
 	var e := InputEventKey.new()

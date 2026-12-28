@@ -1,0 +1,117 @@
+# Simulador de UBS
+
+Jogo de estudo em pixel art, em Godot 4.8, sobre a consulta na atenção primária brasileira. É um projeto pessoal de quem estuda medicina, e o repositório é público. O plano está em `docs/PLANO.md`, a fila em `docs/FILA.md` e os casos escritos em `docs/casos/`.
+
+## Como responder a quem pede
+
+- Em português, com frases completas. O resultado vem primeiro.
+- Seja rigoroso em medicina. Se uma ideia ou um raciocínio estiver errado, conteste e explique por quê, em vez de concordar.
+- Separe o que é consenso, o que é controverso e o que é só plausível. Diga o que não foi conferido.
+- **Não conte respostas.** Quem pede também joga. Não diga que paciente tem qual doença, achado ou jeito de andar, a menos que perguntem. `docs/casos/` revela tudo: avise antes de citar.
+
+## Tarefas
+
+`tarefas.py` serve em Windows, Mac e Linux. Ele procura o Godot na variável `GODOT` e depois no PATH. No Windows, use o executável que termina em `_console.exe`, porque o outro não mostra o texto.
+
+| Comando | O que faz |
+| --- | --- |
+| `python tarefas.py importar` | Prepara as imagens. Rode na primeira vez e sempre que mudar `arte/`. |
+| `python tarefas.py verificar` | Erros de sintaxe |
+| `python tarefas.py testar` | O teste joga sozinho, sem abrir janela, em menos de um minuto. Termina com `falhas: 0`. |
+| `python tarefas.py testar fotos` | O mesmo, com janela, e guarda uma foto de cada tela em `fotos/` |
+| `python tarefas.py dados` | Roda o gerador e reescreve `dados/` |
+| `python tarefas.py desenhar marlene` | Refaz o corpo inteiro de alguém. Precisa de `pip install -r requirements.txt`. |
+| `python tarefas.py exportar` | Cria `saida/UBS.exe`. Precisa dos modelos de exportação do Godot 4.8. |
+
+Depois de cada mudança: `verificar`, `testar` e, se mexeu no que se vê, olhe a foto. Só diga que funciona depois de rodar.
+
+## Estrutura
+
+| Pasta | O que é | Quem escreve |
+| --- | --- | --- |
+| `scripts/`, `cenas/` | O jogo | À mão |
+| `dados/` | Pacientes, remédios, exames, diagnósticos, horários | O gerador, com três exceções abaixo |
+| `gerador/` | Python que escreve `dados/` | À mão |
+| `ferramentas/` | Python que desenha as imagens e sintetiza os sons | À mão |
+| `arte/` | Imagens e sons | `ferramentas/`. Nunca edite à mão. |
+| `verbetes/` | Textos que o "?" abre, em Markdown com links `[[assim]]` | À mão |
+| `testes/teste.gd` | O teste que joga | À mão |
+| `docs/` | Plano, fila, casos e imagens do README. O Godot ignora a pasta. | À mão |
+
+`dados/marlene.json` e `dados/farmacia.json` são lidos **e** reescritos pelo gerador, e `dados/tempo.json` é só à mão. Em todos os outros JSON, a edição manual se perde na próxima geração.
+
+### O jogo por dentro
+
+- `jogo.gd` junta tudo: entrada, painéis, relógio, abrir e encerrar a consulta. Começa por `inicio.gd`, a tela inicial.
+- `sala.gd` é o consultório em 3D, desenhado em 320x180 e ampliado. `unidade.gd` é o resto da UBS, no mesmo espaço 3D: consultório em z maior que -2,8, sala de espera depois. As luzes do consultório ficam na camada 1, e as da UBS, na 2.
+- `corpo.gd` mostra a folha de desenhos de cada pessoa (`arte/corpos/<id>.png`), virada para a câmera. `pessoa.gd` faz andar, sentar, mancar e parar para respirar. `pesagem.gd` e `visor.gd` cuidam da balança.
+- `agenda.gd` é o calendário, a fila e o prestígio. `ficha.gd` é uma consulta: achados, texto, conduta e a versão em que a pessoa volta. `regra.gd` avalia as condições escritas nos dados.
+- `corretor.gd` confere o prontuário e `avaliador.gd` monta a devolutiva.
+- `painel_*.gd` são as telas. As abas do computador herdam de `computador.gd`, e as demais, de `painel.gd`.
+- `teste_rapido.gd` e `painel_teste.gd` são o modo desenvolvedor (F2 dentro do jogo aberto por ele).
+- `janela.gd` faz a tela preencher qualquer proporção. A interface tem base 640x360.
+
+### Um paciente novo
+
+1. Escreva o caso em `docs/casos/`, pelo guia `docs/casos/formato-e-regras.md`.
+2. Ponha-o no gerador. O lote 3 (`gerador/garganta.py`, com os ajudantes de `gerador/molde.py`) é o modelo mais novo.
+3. Acrescente a aparência em `PESSOAS`, em `ferramentas/retratos.py`. Depois rode `retratos.py`, `corpos.py` e `importar`.
+4. `corpos.py` lê o campo `andar` de `dados/`. **Se mudar o jeito de andar de alguém, redesenhe essa pessoa.** O teste avisa com "sem caminhada desenhada".
+5. Rode o teste. Ele joga todos os caminhos de cada caso e confere nomes, concordância de gênero, largura dos textos e se a conduta boa passa de 90 pontos.
+
+## Regras que não mudam sem combinar
+
+**Conteúdo clínico**
+
+- Todo dado clínico tem fonte aberta, com ligação e data. Preferir a brasileira: PCDT, Rename, bula, TelessaúdeRS.
+- O que foi inventado ou não foi conferido fica marcado. Nada aqui foi revisado por médico ou docente: não escreva o contrário.
+- Nunca use dados de paciente real, nem disfarçados. Se aparecer algum num arquivo, não copie e avise.
+- Suicídio e acidente com vítima nunca são castigo por erro. **Nádia, do lote 8, só entra depois da leitura de um docente ou profissional de saúde mental.** Quando entrar: sem piada, sem cronômetro, sem perder pontos por tempo e sem outro caso pesado no mesmo dia.
+- Condutas defensáveis valem as duas, com a diferença explicada.
+
+**Não entregar a resposta**
+
+- O jogo mostra e não comenta. Se alguém manca, ninguém diz. A ausculta descreve o som, não dá o nome. Exame alterado não vem destacado.
+- Listas de perguntas, exames e diagnósticos são iguais para pacientes parecidos.
+- O "?" explica um assunto que já está na tela. Ele não diz o que fazer com aquele paciente.
+- Na sala de espera não se vê o que só o exame mostraria.
+
+**Tempo e avaliação**
+
+- Consulta de 15 minutos que pressiona e nunca encerra sozinha. São 4 a 5 por dia, das 7h30 às 11h e das 13h30 às 17h.
+- O relógio para enquanto se lê, se escreve, se espera alguém andar ou se usa a balança.
+- Papel é pensamento e não vale nota. Prontuário é registro e passa pelo corretor.
+- O prestígio valoriza a consulta humanizada: vínculo, jeito de perguntar e escutar.
+- Três dificuldades: simples, média e difícil.
+
+**Interface**
+
+- Tela limpa, com pouco texto. A devolutiva é visual. Os comandos ficam em Esc, Controles: toda tecla nova entra ali.
+- Animação pode ser pulada com Espaço, sem mudar o tempo gasto.
+- Não supor o gênero de quem joga.
+
+**Arte e licenças**
+
+- Imagens e sons saem dos programas de `ferramentas/`. A única peça de fora é a fonte VT323 (SIL OFL 1.1).
+- Material de terceiros só com licença que permita redistribuir, e com a origem anotada no README.
+
+**Repositório público**
+
+- Nada pessoal: nome, e-mail, jogos salvos, prontuários, fichas preenchidas, senhas.
+- Nunca reescreva o histórico nem use `push --force`.
+
+## Estilo do código
+
+- GDScript com tabulação, tipos onde ajudam, nomes e comentários em português. O comentário diz o porquê.
+- Poucos arquivos e pouca abstração. Reaproveite antes de criar.
+- Condição nova em `regra.gd` ou `ficha.gd` precisa entrar em `_condicao_integra`, em `testes/teste.gd`, e na tabela de `docs/casos/formato-e-regras.md`.
+- Comportamento novo ganha uma conferência no teste.
+- Python com `encoding="utf-8"` em todo `open`. No Windows o padrão é outro e estraga os acentos.
+
+## Armadilhas conhecidas
+
+- O teste guarda tudo em `user://teste_pacientes` e apaga essa pasta. Os jogos salvos de verdade ficam em `user://pacientes` (no Windows, `%APPDATA%\Godot\app_userdata\UBS\pacientes`). **Não apague essa pasta.**
+- O teste precisa de `--fixed-fps 60`. Sem isso, as esperas por quadro ficam lentas.
+- Falas mais longas que a caixa e botões largos demais não dão erro no Godot. Quem pega é o teste ou a foto.
+- Não mude a escala da janela para números inteiros: foi isso que deixou uma borda preta em volta do jogo.
+- `corpos.py` lê `dados/`, então rode o gerador antes dele.
