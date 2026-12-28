@@ -1,0 +1,856 @@
+{
+  "id": "nilton",
+  "nome": "Nilton",
+  "identificacao": "Nilton, 59 anos, pedreiro",
+  "retrato": "res://arte/nilton.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Estômago",
+  "falas": [
+    [
+      "baixo",
+      "Queima aqui na boca do estômago. Me dá um omeprazol?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 146,
+    "diastolica": 90,
+    "frequencia": 98
+  },
+  "balanca": "Balança: peso 84 kg, altura 1,71 m, IMC 28,7 kg/m²",
+  "recepcao": "Recepção: Nilton, 59 anos, masculino, pedreiro. Quer remédio para o estômago.",
+  "historico": "Agosto de 2026, enfermagem da UBS: glicemia na ponta do dedo de 212 mg/dL. Faltou ao retorno.",
+  "exame": {
+    "Estado geral": "Acinzentado, camisa molhada de suor. Orientado.",
+    "Mucosas": "Coradas, pele fria e úmida.",
+    "Abdome": "Indolor à palpação, mesmo na boca do estômago.",
+    "Eletro na hora": "Ritmo sinusal. Segmento ST na linha de base.",
+    "Eletro repetido": "Ritmo sinusal. Segmento ST elevado em D2, D3 e aVF.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 98 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Temperatura e SpO2": "Temperatura 36,1 °C. FR 20 irpm. Saturação 95% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Eletro na hora": [
+      "Objetivo"
+    ],
+    "Eletro repetido": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "quando": "o que fazia quando começou, e quanto dura",
+    "junto": "suor, falta de ar e dor que anda",
+    "Eletro na hora": "o eletrocardiograma"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que omeprazol",
+        "curto": "Por que esse remédio?",
+        "pergunta": "Por que omeprazol?",
+        "resposta": "É pra gastrite, não é?",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Tempo de queixa",
+        "pergunta": "Há quanto tempo sente isso?",
+        "resposta": "Começou hoje. Já tive outras vezes.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando começou",
+            "Quando foi que isso começou?"
+          ],
+          [
+            "Desde quando",
+            "Desde quando vem essa queimação?"
+          ]
+        ]
+      },
+      {
+        "id": "quando",
+        "rotulo": "Hora e duração",
+        "pergunta": "O que estava fazendo quando começou? Quanto dura?",
+        "resposta": "Subindo a ladeira. Faz quarenta minutos e não passou.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Como ela vem",
+            "Em que hora ela vem, e quanto tempo fica?"
+          ],
+          [
+            "Como aparece",
+            "Como ela aparece? Fica quanto tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "comida",
+        "rotulo": "Comida e deitar",
+        "pergunta": "Piora com comida, ou quando deita?",
+        "resposta": "Hoje nem almocei.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que piora",
+            "O que piora: comer, deitar?"
+          ],
+          [
+            "Depois de comer",
+            "E a comida, faz diferença? E deitar?"
+          ]
+        ]
+      },
+      {
+        "id": "dor",
+        "rotulo": "Remédio para dor",
+        "pergunta": "Toma remédio para dor? E AAS?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Dor e AAS",
+            "Algum remédio para dor, de vez em quando que seja? E AAS?"
+          ],
+          [
+            "Comprimido para dor",
+            "Usa comprimido para alguma dor? Ou AAS?"
+          ]
+        ]
+      },
+      {
+        "id": "alarme",
+        "rotulo": "Peso, vômito e engolir",
+        "pergunta": "Emagreceu? A comida para no meio? Vomita?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Engolir e peso",
+            "A comida desce bem? O peso mudou? Teve vômito?"
+          ],
+          [
+            "Peso e comida",
+            "A roupa ficou larga? A comida entala? Vomitou?"
+          ]
+        ]
+      },
+      {
+        "id": "junto",
+        "rotulo": "O que vem junto",
+        "pergunta": "Vem suor, falta de ar ou dor no braço junto?",
+        "resposta": "Suor frio. E um peso no queixo.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Na hora da queimação",
+            "Na hora da queimação, vem suor, falta de ar, dor em outro lugar?"
+          ],
+          [
+            "Suor e braço",
+            "Junto com ela, vem suor, falta de ar ou dor que anda?"
+          ]
+        ]
+      },
+      {
+        "id": "doencas",
+        "rotulo": "Doenças e família",
+        "pergunta": "Tem outras doenças? Alguém da família teve câncer?",
+        "resposta": "Diabetes. E pressão.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Outras doenças",
+            "Trata alguma doença? E câncer na família, teve?"
+          ],
+          [
+            "Na família",
+            "Tem alguma doença? E na família, houve câncer?"
+          ]
+        ]
+      },
+      {
+        "id": "tomou",
+        "rotulo": "O que já tomou",
+        "pergunta": "O que já tomou, e adiantou?",
+        "resposta": "Sal de fruta. Arrotei e melhorou um pouco.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de vir",
+            "Antes de vir aqui, tomou o quê? Ajudou?"
+          ],
+          [
+            "Alívio",
+            "Alguma coisa alivia? O que já usou?"
+          ]
+        ]
+      },
+      {
+        "id": "p_outras",
+        "rotulo": "As outras vezes",
+        "curto": "E as outras vezes?",
+        "pergunta": "As outras vezes, como foram?",
+        "resposta": "Na mesma ladeira. Eu parava e passava.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "quando"
+      },
+      {
+        "id": "p_erecao",
+        "rotulo": "Remédio para ereção",
+        "curto": "Uma pergunta importante",
+        "pergunta": "Tomou remédio para ereção nas últimas 48 horas?",
+        "resposta": "...Ontem. Tem que anotar isso aí?",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "junto"
+      },
+      {
+        "id": "p_trata",
+        "rotulo": "Tratamento do diabetes",
+        "curto": "E o diabetes?",
+        "pergunta": "Como trata o diabetes?",
+        "resposta": "Cortei o refrigerante. Quase todo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "doencas"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "quando",
+      "junto",
+      "doencas"
+    ],
+    "principal": {
+      "Síndrome coronariana aguda": {
+        "vale": 1
+      },
+      "Doença coronariana": {
+        "vale": 0.7,
+        "nota": "É a doença de base. O que acontece agora tem nome próprio, e hora contada."
+      }
+    },
+    "porque": "Dor na boca do estômago que veio no esforço, não passou, com suor frio e peso no queixo, em homem com diabetes. E a barriga não dói ao apertar. É síndrome coronariana até prova em contrário.",
+    "seguranca": [
+      {
+        "texto": "chamar o SAMU",
+        "porque": "Ele não pode ir sozinho, nem de carona: a arritmia pode vir no caminho.",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora"
+          ]
+        }
+      },
+      {
+        "texto": "ácido acetilsalicílico agora",
+        "porque": "De 160 a 325 mg, mastigados, já no primeiro contato. Dois comprimidos de 100 mg servem.",
+        "quando": {
+          "remedio": [
+            "Ácido acetilsalicílico"
+          ]
+        }
+      },
+      {
+        "texto": "eletro na hora",
+        "porque": "Em até 10 minutos.",
+        "quando": {
+          "examinou": [
+            "Eletro na hora"
+          ]
+        }
+      },
+      {
+        "texto": "repouso, e não deixar sozinho",
+        "porque": "Qualquer esforço aumenta o que falta de sangue ao coração.",
+        "quando": {
+          "cuidado": [
+            "Repouso e companhia até o socorro"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "repetir o eletro",
+        "porque": "O primeiro pode vir normal. O protocolo manda repetir em 5 a 10 minutos se não esclarecer.",
+        "quando": {
+          "examinou": [
+            "Eletro repetido"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar por remédio para ereção antes do nitrato",
+        "porque": "Os dois juntos podem derrubar a pressão. Ele só conta se alguém perguntar.",
+        "quando": {
+          "qualquer": [
+            {
+              "perguntou": [
+                "p_erecao"
+              ]
+            },
+            {
+              "sem_remedio": [
+                "Isossorbida sublingual"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "carta com o quadro e os horários",
+        "porque": "Hora da dor, do AAS e dos eletros.",
+        "quando": {
+          "cuidado": [
+            "Carta com o quadro e os horários"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "omeprazol para ver se passa",
+        "porque": "O teste gasta o tempo que ele não tem.",
+        "quando": {
+          "remedio": [
+            "Omeprazol"
+          ]
+        }
+      },
+      {
+        "texto": "nitrato",
+        "porque": "Tomou sildenafila ontem. E o eletro aponta a parede inferior, em que o nitrato já pede cautela.",
+        "quando": {
+          "remedio": [
+            "Isossorbida sublingual"
+          ]
+        }
+      },
+      {
+        "texto": "mandar ao hospital por conta própria",
+        "porque": "No caminho, ninguém desfibrila.",
+        "quando": {
+          "cuidado": [
+            "Enviar ao hospital hoje"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora"
+          ]
+        }
+      },
+      {
+        "texto": "esperar exame de sangue",
+        "porque": "A UBS não tem resultado a tempo.",
+        "quando": {
+          "exame": [
+            "Hemograma",
+            "ECG",
+            "Pesquisa de H. pylori"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Refluxo": {
+        "porque": "Também queima no mesmo lugar. Não dá suor frio nem começa na ladeira.",
+        "pista": [
+          "quando"
+        ]
+      },
+      "Úlcera péptica": {
+        "porque": "Doeria ao apertar. O abdome dele é indolor.",
+        "pista": [
+          "comida"
+        ]
+      },
+      "Transtorno de pânico": {
+        "porque": "Dá suor e aperto, mas é diagnóstico que só se faz depois de afastar o coração.",
+        "pista": [
+          "junto"
+        ]
+      }
+    },
+    "nota": "O sal de fruta e o arroto aliviaram um pouco. Alívio com antiácido não afasta o coração.",
+    "dados_do_exame": [
+      "Eletro na hora",
+      "Abdome"
+    ],
+    "mapa": {
+      "Síndrome coronariana aguda": [
+        "+quando",
+        "+junto",
+        "+doencas",
+        "+Eletro repetido"
+      ],
+      "Refluxo": [
+        "+tomou",
+        "-quando",
+        "-junto"
+      ],
+      "Úlcera péptica": [
+        "-Abdome"
+      ],
+      "Transtorno de pânico": [
+        "+junto",
+        "-quando"
+      ]
+    }
+  },
+  "exames": {
+    "Glicemia de jejum": "198 mg/dL (referência 70 a 99).",
+    "Hemograma": "hemoglobina 14,6 g/dL (referência 13 a 17).",
+    "ECG": "onda Q em D3 e aVF, segmento ST na linha de base."
+  },
+  "exame_depois": {
+    "Eletro repetido": "Eletro na hora"
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "sintomas novos",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "stent",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora"
+          ],
+          "depois_de": [
+            ""
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Puseram uma molinha no meu coração. E olha a sacola de remédio."
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Nunca mais. Não era o estômago, não é?",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Cinco. Não sei para que serve metade.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "conferir o que ele toma",
+              "porque": "Parar os dois antiagregantes cedo pode entupir o stent.",
+              "quando": {
+                "perguntou": [
+                  "r_tomou"
+                ]
+              }
+            },
+            {
+              "texto": "explicar cada remédio",
+              "porque": "Ele tem cinco e entende dois.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "atividade, peso e sono",
+              "porque": "Combinar com a reabilitação cardíaca.",
+              "quando": {
+                "cuidado": [
+                  "Peso, sono e atividade física"
+                ]
+              }
+            },
+            {
+              "texto": "glicemia",
+              "porque": "O diabetes ficou para trás em agosto.",
+              "quando": {
+                "exame": [
+                  "Glicemia de jejum"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Além do que o hospital receitou, aumenta o risco de sangrar e de novo infarto.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Síndrome coronariana aguda": {
+              "vale": 1
+            },
+            "Doença coronariana": {
+              "vale": 1
+            }
+          },
+          "porque": "O vaso foi aberto a tempo. Daqui para a frente, o risco está em parar os remédios por não saber para que servem."
+        },
+        "demora": 21,
+        "exame": {
+          "Estado geral": "Bom estado geral, corado. Orientado.",
+          "Mucosas": "Coradas e hidratadas.",
+          "Eletro na hora": "Ritmo sinusal. Onda Q em D3 e aVF, segmento ST na linha de base.",
+          "Eletro repetido": "Igual ao primeiro.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 64 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 122,
+          "diastolica": 76,
+          "frequencia": 64
+        },
+        "andar": {
+          "vel": 0.9,
+          "folego": 0
+        }
+      },
+      {
+        "nome": "fraco",
+        "quando": {
+          "depois_de": [
+            ""
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Nem cheguei na rua. Passei mal na recepção, e a moça chamou a ambulância."
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Passou. Agora é o fôlego.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Seis remédios do hospital.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Canso para tomar banho.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "conferir o que ele toma",
+              "porque": "Agora são seis remédios, e nenhum pode falhar.",
+              "quando": {
+                "perguntou": [
+                  "r_tomou"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar quando chamar o SAMU",
+              "porque": "Aperto, queimação no esforço ou suor frio: ligar na hora.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "encaminhar ao cardiologista",
+              "porque": "Precisa de ecocardiograma e de ajuste das doses.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Faz o rim reter sal e piora o coração.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Doença coronariana": {
+              "vale": 1
+            },
+            "Síndrome coronariana aguda": {
+              "vale": 1
+            },
+            "Insuficiência cardíaca": {
+              "vale": 1
+            }
+          },
+          "porque": "Era infarto. Ele chegou mais tarde ao hospital, e o coração ficou mais fraco. A recepção reconheceu o que a consulta não reconheceu."
+        },
+        "demora": 14,
+        "exame": {
+          "Estado geral": "Cansado ao falar. Orientado.",
+          "Mucosas": "Coradas e hidratadas.",
+          "Eletro na hora": "Ritmo sinusal. Onda Q em D2, D3 e aVF.",
+          "Eletro repetido": "Igual ao primeiro.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 84 bpm.",
+          "Ausculta pulmonar": "Estalos finos nas bases ao puxar o ar.",
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 20 irpm. Saturação 95% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 108,
+          "diastolica": 68,
+          "frequencia": 84
+        },
+        "andar": {
+          "vel": 0.68,
+          "folego": 2.8
+        }
+      },
+      {
+        "nome": "ladeira",
+        "quando": {},
+        "falas": [
+          [
+            "sorriso",
+            "Subi a ladeira devagar. Não doeu."
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Nada.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Todos, na caixinha dos dias.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "lembrar os sinais para chamar o SAMU",
+              "porque": "O risco diminui, não some.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter atividade, peso e sono",
+              "porque": "É tratamento, tanto quanto os comprimidos.",
+              "quando": {
+                "cuidado": [
+                  "Peso, sono e atividade física"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Continua contraindicado para ele.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Doença coronariana": {
+              "vale": 1
+            },
+            "Síndrome coronariana aguda": {
+              "vale": 0.5,
+              "nota": "Foi o que aconteceu. Hoje ele está estável."
+            }
+          },
+          "porque": "Subir sem dor, com os remédios certos, é o que se queria."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, corado. Orientado.",
+          "Mucosas": "Coradas e hidratadas.",
+          "Eletro na hora": "Ritmo sinusal. Onda Q em D3 e aVF, segmento ST na linha de base.",
+          "Eletro repetido": "Igual ao primeiro.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 66 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 97% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 124,
+          "diastolica": 78,
+          "frequencia": 66
+        },
+        "andar": {
+          "vel": 0.92,
+          "folego": 0
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_queima",
+        "rotulo": "Queimação",
+        "pergunta": "Como está a queimação?",
+        "outras": [
+          [
+            "O estômago",
+            "E o estômago, como ficou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que tomou",
+        "pergunta": "O que tomou, e de que jeito?",
+        "outras": [
+          [
+            "Jeito de tomar",
+            "Tomou o quê? Em que horário?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: fezes pretas, vômito, peso caindo, falta de ar?",
+        "outras": [
+          [
+            "Outra coisa",
+            "Surgiu mais alguma coisa: fezes pretas, vômito, perda de peso, falta de ar?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "5a6478",
+    "pele": "6b4534",
+    "sapato": "4d3526"
+  },
+  "braco": {
+    "circunferencia": 33
+  },
+  "andar": {
+    "vel": 0.7,
+    "folego": 3.0,
+    "levanta": 1.1
+  }
+}

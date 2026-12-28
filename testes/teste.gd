@@ -183,6 +183,72 @@ func _passadas() -> void: # cada caso e cada volta: todos chegam de qualquer cad
 			p.free()
 	confere("quem está mal demora mais", tempos["neide 1"] > tempos["rosa 1"] * 1.7 and tempos["renato bem"] < tempos["renato 1"] and tempos.values().max() < 4.0)
 
+func _quem_vem_junto() -> void: # a mãe ocupa a cadeira ao lado, senta e responde; a criança fica de pé, e é ela que se pesa
+	var u: Unidade = jogo.unidade
+	var s: Sala = jogo.sala
+	var caio: Dictionary = Ficha.ler(Agenda.caminho("caio"))
+	var ninguem := s.paciente == null
+	for ocupadas in [[], [0, 1, 2, 3, 5, 6, 7, 8, 10, 11, 12]]:
+		var guardadas := u._cadeiras
+		u._cadeiras = {}
+		for n: int in ocupadas:
+			u._cadeiras[str(n)] = n
+		var n := u._cadeira_livre("caio", true)
+		confere("há duas cadeiras juntas, na mesma fileira", n % Unidade.LUGARES_POR_FILEIRA < Unidade.LUGARES_POR_FILEIRA - 1 and n not in ocupadas and n + 1 not in ocupadas)
+		u._cadeiras = guardadas
+	u.esperando.caio = Pessoa.new(caio)
+	u._acompanhantes.caio = Pessoa.new(caio.acompanhante)
+	for p: Pessoa in [u.esperando.caio, u._acompanhantes.caio]:
+		u.add_child(p)
+		p.sentar_ja(u.cadeira(6 if p.id == "caio" else 7))
+	s.porta_aberta = true
+	u.chamar("caio")
+	var passos := 0
+	while not u.chegaram() and passos < 2400:
+		await physics_frame
+		passos += 1
+	confere("mãe e filho vêm andando, ela até a cadeira e ele até o lado", u.chegaram() and u.chamada.id == "mae_do_caio" and u.com_ela.position.distance_to(Sala.JUNTO) < 0.05)
+	u.recolher()
+	s.porta_aberta = false
+	s.sentar(caio)
+	s.sentar_se()
+	s.cam.position = s.lugar
+	await quadros(30)
+	await foto("a6_acompanhante")
+	confere("quem senta é a mãe, e a criança fica de pé, menor", s.paciente.texture == load("res://arte/corpos/mae_do_caio.png") and s.ao_lado.id == "caio" and s.ao_lado.sentada == 0.0 and s.ao_lado.desenho.pixel_size < s.paciente.pixel_size)
+	s.pesar(caio)
+	await quadros(40)
+	await foto("a6_acompanhante_vai")
+	confere("quem se pesa é a criança, e a mãe continua sentada", s.pesagem.pessoa.id == "caio" and s.ao_lado.id == "mae_do_caio" and s.ao_lado.sentada == 1.0)
+	var voltou := [false]
+	s.pesagem.sentou.connect(func() -> void: voltou[0] = true)
+	var t := 0
+	while not voltou[0] and t < 1800:
+		await physics_frame
+		t += 1
+		if s.pesagem.etapa == Pesagem.LE:
+			await foto("a6_acompanhante_peso")
+			s.pesagem.descer()
+	confere("a criança volta a ficar ao lado da mãe", voltou[0] and s.pesagem.pessoa.position.distance_to(Sala.JUNTO) < 0.05)
+	s.esvaziar()
+	confere("ninguém fica para trás", ninguem and s.ao_lado == null and s.paciente == null)
+	u.despedir(caio)
+	confere("os dois vão embora", u.saindo.size() >= 2)
+	for p: Pessoa in u.saindo:
+		p.queue_free()
+	u.saindo.clear()
+	jogo.ir_para_a_ubs(true)
+	var lista: Painel = load("res://scripts/painel_lista.gd").new()
+	lista.ficha = Ficha.new(Agenda.caminho("nilton"), RAIZ + "/avulso")
+	lista.registra = true
+	lista.itens = lista.ficha.caso.exame
+	lista.depois = lista.ficha.caso.exame_depois
+	root.add_child(lista)
+	confere("o exame repetido espera o primeiro", lista._botoes["Eletro repetido"].disabled and not lista._botoes["Eletro na hora"].disabled)
+	lista.escolher("Eletro na hora")
+	confere("depois do primeiro, dá para repetir", not lista._botoes["Eletro repetido"].disabled)
+	lista.free()
+
 func _rodar() -> void:
 	limpar()
 	jogo = load("res://cenas/jogo.tscn").instantiate()
@@ -213,6 +279,7 @@ func _rodar() -> void:
 	await esc()
 	await esc()
 	confere("Esc sai do menu", jogo.painel == null)
+	await _quem_vem_junto()
 	await ir("Saída")
 	confere("a porta da frente abre o dia", jogo.agenda.aberta and jogo.agenda.esperando().size() == 1)
 	await quadros(50)
@@ -732,6 +799,18 @@ func _encerrar() -> void:
 		c.abrir_parte(parte)
 		await quadros(2)
 		await foto("c4_" + parte.left(4).to_lower())
+	c.abrir_parte("Exames")
+	await quadros(1)
+	confere("os exames ficam guardados por grupo, com a conta dos pedidos", botao("Hemograma") == null and botao("+ Sangue  (2)") != null)
+	await apertar("+ Sangue  (2)")
+	await quadros(2)
+	await foto("c4_grupo_aberto")
+	await apertar("Creatinina")
+	confere("dá para pedir dentro do grupo aberto", "Creatinina" in c.rascunho.exames)
+	await apertar("Creatinina")
+	await apertar("- Sangue  (2)")
+	await quadros(2)
+	confere("o grupo fecha", botao("Hemograma") == null and c.rascunho.exames == ["Hemograma", "TSH"])
 	c.abrir_parte("Remédios")
 	await quadros(1)
 	await apertar("Encerrar consulta")

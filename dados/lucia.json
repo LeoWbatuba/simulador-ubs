@@ -1,0 +1,1030 @@
+{
+  "id": "lucia",
+  "nome": "Lúcia",
+  "identificacao": "Lúcia, 34 anos, analista de RH",
+  "retrato": "res://arte/lucia.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Estômago",
+  "falas": [
+    [
+      "neutro",
+      "Queima aqui na boca do estômago. Me dá um omeprazol?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 114,
+    "diastolica": 72,
+    "frequencia": 74
+  },
+  "balanca": "Balança: peso 60 kg, altura 1,64 m, IMC 22,3 kg/m²",
+  "recepcao": "Recepção: Lúcia, 34 anos, feminino, analista de RH. Quer remédio para o estômago.",
+  "historico": "Setembro de 2025, outra médica da UBS: preventivo, sem alterações.",
+  "exame": {
+    "Estado geral": "Bom estado geral. Orientada.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Abdome": "Dor leve ao apertar a boca do estômago. Sem massas.",
+    "Eletro na hora": "Ritmo sinusal. Segmento ST na linha de base.",
+    "Eletro repetido": "Ritmo sinusal. Segmento ST na linha de base.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 74 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 99% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Eletro na hora": [
+      "Objetivo"
+    ],
+    "Eletro repetido": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "dor": "remédio para dor e AAS",
+    "alarme": "peso, vômito e engolir"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que omeprazol",
+        "curto": "Por que esse remédio?",
+        "pergunta": "Por que omeprazol?",
+        "resposta": "Minha mãe toma há dez anos.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Tempo de queixa",
+        "pergunta": "Há quanto tempo sente isso?",
+        "resposta": "Uns dois meses.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando começou",
+            "Quando foi que isso começou?"
+          ],
+          [
+            "Desde quando",
+            "Desde quando vem essa queimação?"
+          ]
+        ]
+      },
+      {
+        "id": "quando",
+        "rotulo": "Hora e duração",
+        "pergunta": "O que estava fazendo quando começou? Quanto dura?",
+        "resposta": "Qualquer hora. Fica a tarde toda.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Como ela vem",
+            "Em que hora ela vem, e quanto tempo fica?"
+          ],
+          [
+            "Como aparece",
+            "Como ela aparece? Fica quanto tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "comida",
+        "rotulo": "Comida e deitar",
+        "pergunta": "Piora com comida, ou quando deita?",
+        "resposta": "Comida pesada piora um pouco.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que piora",
+            "O que piora: comer, deitar?"
+          ],
+          [
+            "Depois de comer",
+            "E a comida, faz diferença? E deitar?"
+          ]
+        ]
+      },
+      {
+        "id": "dor",
+        "rotulo": "Remédio para dor",
+        "pergunta": "Toma remédio para dor? E AAS?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Dor e AAS",
+            "Algum remédio para dor, de vez em quando que seja? E AAS?"
+          ],
+          [
+            "Comprimido para dor",
+            "Usa comprimido para alguma dor? Ou AAS?"
+          ]
+        ]
+      },
+      {
+        "id": "alarme",
+        "rotulo": "Peso, vômito e engolir",
+        "pergunta": "Emagreceu? A comida para no meio? Vomita?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Engolir e peso",
+            "A comida desce bem? O peso mudou? Teve vômito?"
+          ],
+          [
+            "Peso e comida",
+            "A roupa ficou larga? A comida entala? Vomitou?"
+          ]
+        ]
+      },
+      {
+        "id": "junto",
+        "rotulo": "O que vem junto",
+        "pergunta": "Vem suor, falta de ar ou dor no braço junto?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Na hora da queimação",
+            "Na hora da queimação, vem suor, falta de ar, dor em outro lugar?"
+          ],
+          [
+            "Suor e braço",
+            "Junto com ela, vem suor, falta de ar ou dor que anda?"
+          ]
+        ]
+      },
+      {
+        "id": "doencas",
+        "rotulo": "Doenças e família",
+        "pergunta": "Tem outras doenças? Alguém da família teve câncer?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Outras doenças",
+            "Trata alguma doença? E câncer na família, teve?"
+          ],
+          [
+            "Na família",
+            "Tem alguma doença? E na família, houve câncer?"
+          ]
+        ]
+      },
+      {
+        "id": "tomou",
+        "rotulo": "O que já tomou",
+        "pergunta": "O que já tomou, e adiantou?",
+        "resposta": "Sal de fruta. Ajuda.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de vir",
+            "Antes de vir aqui, tomou o quê? Ajudou?"
+          ],
+          [
+            "Alívio",
+            "Alguma coisa alivia? O que já usou?"
+          ]
+        ]
+      },
+      {
+        "id": "p_dias",
+        "rotulo": "Rotina",
+        "curto": "E o seu dia?",
+        "pergunta": "Como estão os seus dias?",
+        "resposta": "Mudei de emprego. Almoço em pé.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "quando"
+      },
+      {
+        "id": "p_caixinha",
+        "rotulo": "Quanto sal de fruta",
+        "curto": "Quanto por semana?",
+        "pergunta": "Quantos sais de fruta por semana?",
+        "resposta": "Uma caixinha. É muito?",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tomou"
+      },
+      {
+        "id": "p_pesada",
+        "rotulo": "Comida pesada",
+        "curto": "Pesada como?",
+        "pergunta": "O que é comida pesada?",
+        "resposta": "A coxinha da firma. Toda sexta.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "comida"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "tempo",
+      "dor",
+      "alarme",
+      "tomou"
+    ],
+    "principal": {
+      "Dispepsia não investigada": {
+        "vale": 1
+      },
+      "Gastrite": {
+        "vale": 0.7,
+        "nota": "É como todo mundo chama. Gastrite é achado de biópsia, e quem tem dispepsia muitas vezes não a tem."
+      }
+    },
+    "porque": "Dois meses de queimação, 34 anos, sem sinal de alarme e sem remédio que explique. É dispepsia não investigada, e nessa idade a endoscopia quase nunca muda a conduta.",
+    "seguranca": [
+      {
+        "texto": "perguntar pelos sinais de alarme",
+        "porque": "Perda de peso, comida que para e vômito mudam a pressa em qualquer idade.",
+        "quando": {
+          "perguntou": [
+            "alarme"
+          ]
+        }
+      },
+      {
+        "texto": "não juntar o omeprazol com o teste",
+        "porque": "O remédio reduz a bactéria, e o teste pode vir falso negativo. São 14 dias sem omeprazol antes de testar.",
+        "quando": {
+          "qualquer": [
+            {
+              "sem_exame": [
+                "Pesquisa de H. pylori"
+              ]
+            },
+            {
+              "sem_remedio": [
+                "Omeprazol"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "testar H. pylori, ou omeprazol com prazo",
+        "porque": "As duas saídas têm respaldo: testar e tratar já, ou até oito semanas de omeprazol e testar se não melhorar.",
+        "quando": {
+          "qualquer": [
+            {
+              "exame": [
+                "Pesquisa de H. pylori"
+              ]
+            },
+            {
+              "remedio": [
+                "Omeprazol"
+              ],
+              "qualquer": [
+                {
+                  "cuidado": [
+                    "Combinar o prazo do tratamento"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "explicar a hipótese",
+        "porque": "A mãe toma omeprazol há dez anos. Sem explicação, vira o plano dela também.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      },
+      {
+        "texto": "marcar retorno em até oito semanas",
+        "porque": "É quando se decide parar, testar ou investigar.",
+        "quando": {
+          "retorno_max": 56
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "endoscopia de rotina",
+        "porque": "Sem alarme e nessa idade, raramente muda a conduta.",
+        "quando": {
+          "exame": [
+            "Endoscopia"
+          ]
+        }
+      },
+      {
+        "texto": "omeprazol sem prazo",
+        "porque": "Quem sai sem data para parar costuma não parar.",
+        "quando": {
+          "remedio": [
+            "Omeprazol"
+          ],
+          "sem_cuidado": [
+            "Combinar o prazo do tratamento"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Refluxo": {
+        "porque": "Refluxo sobe e piora ao deitar. A queimação dela fica no lugar.",
+        "pista": [
+          "comida",
+          "quando"
+        ]
+      },
+      "Úlcera péptica": {
+        "porque": "Pode dar o mesmo quadro. Pesquisar a bactéria e tratá-la já cobre boa parte das úlceras.",
+        "pista": [
+          "dor"
+        ]
+      },
+      "Dispepsia por anti-inflamatório": {
+        "porque": "A pergunta sobre remédio para dor é que afasta.",
+        "pista": [
+          "dor"
+        ]
+      }
+    },
+    "nota": "As fontes divergem na ordem. O V Consenso Brasileiro, de 2026, testa e trata até os 45 anos sem alarme. O TeleCondutas de 2022 tenta antes o omeprazol por cerca de dois meses. O jogo aceita os dois.",
+    "dados_do_exame": [
+      "Abdome"
+    ],
+    "mapa": {
+      "Dispepsia não investigada": [
+        "+tempo",
+        "-alarme",
+        "-dor",
+        "+Abdome"
+      ],
+      "Refluxo": [
+        "-comida",
+        "-quando"
+      ],
+      "Úlcera péptica": [
+        "+Abdome",
+        "-dor"
+      ],
+      "Dispepsia por anti-inflamatório": [
+        "-dor"
+      ]
+    }
+  },
+  "exames": {
+    "Pesquisa de H. pylori": "positiva.",
+    "Hemograma": "hemoglobina 13,4 g/dL (referência 12 a 16).",
+    "Endoscopia": "mucosa do antro avermelhada, sem úlcera. Teste da urease positivo.",
+    "Ultrassom de abdome": "sem alterações."
+  },
+  "exame_depois": {
+    "Eletro repetido": "Eletro na hora"
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "sintomas novos",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "curou",
+        "quando": {
+          "depois_de": [
+            "positivo",
+            "curou"
+          ],
+          "remedio": [
+            "Amoxicilina"
+          ],
+          "usa": [
+            "Claritromicina"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Acabou o remédio e acabou a queimação."
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Nada. Comi feijoada e testei.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Os três, até o fim. A boca ficou com gosto de metal.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_alergia": [
+            "Nunca.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "repetir o teste depois do tratamento",
+              "porque": "Pelo menos quatro semanas sem antibiótico e duas sem omeprazol.",
+              "quando": {
+                "exame": [
+                  "Pesquisa de H. pylori"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "continuar o omeprazol",
+              "porque": "Não há mais motivo.",
+              "quando": {
+                "remedio": [
+                  "Omeprazol"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dispepsia não investigada": {
+              "vale": 1
+            }
+          },
+          "porque": "A bactéria foi tratada, e o sintoma foi embora. Isso é provável, mas não garante a cura: quem confirma é um novo teste."
+        }
+      },
+      {
+        "nome": "falso_negativo",
+        "quando": {
+          "depois_de": [
+            ""
+          ],
+          "exame": [
+            "Pesquisa de H. pylori"
+          ],
+          "remedio": [
+            "Omeprazol"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "O teste deu negativo. E melhorou um pouco com o remédio."
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Uns dias, nada. Uns dias, volta.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O omeprazol, todo dia. Tomei até no dia do teste.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_alergia": [
+            "Nunca.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "não aceitar este negativo",
+              "porque": "Repetir depois de 14 dias sem omeprazol.",
+              "quando": {
+                "exame": [
+                  "Pesquisa de H. pylori"
+                ]
+              }
+            },
+            {
+              "texto": "suspender o omeprazol antes do novo teste",
+              "porque": "É o que falseia o resultado.",
+              "quando": {
+                "sem_remedio": [
+                  "Omeprazol"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar por que repetir",
+              "porque": "Para ela, o assunto já estava encerrado.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "endoscopia de rotina",
+              "porque": "Falta fazer direito o teste simples.",
+              "quando": {
+                "exame": [
+                  "Endoscopia"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dispepsia não investigada": {
+              "vale": 1
+            }
+          },
+          "porque": "O teste foi feito com omeprazol, que reduz a bactéria. Este negativo não vale."
+        },
+        "exames": {
+          "Pesquisa de H. pylori": "negativa."
+        }
+      },
+      {
+        "nome": "positivo",
+        "quando": {
+          "depois_de": [
+            "",
+            "positivo"
+          ],
+          "exame": [
+            "Pesquisa de H. pylori"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Trouxe o papel. Tem uma bactéria no meu estômago?"
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Do mesmo jeito.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Só o sal de fruta.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_alergia": [
+            "Não. Tomei amoxicilina quando era pequena.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo",
+            "r_alergia"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar por alergia a penicilina",
+              "porque": "O esquema leva amoxicilina.",
+              "quando": {
+                "perguntou": [
+                  "r_alergia"
+                ]
+              }
+            },
+            {
+              "texto": "combinar os 14 dias",
+              "porque": "Se parar antes, a bactéria pode ficar, e o segundo tratamento é mais difícil.",
+              "quando": {
+                "cuidado": [
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "amoxicilina",
+              "porque": "1 g de 12 em 12 horas.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina"
+                ]
+              }
+            },
+            {
+              "texto": "claritromicina",
+              "porque": "500 mg de 12 em 12 horas.",
+              "quando": {
+                "remedio": [
+                  "Claritromicina"
+                ]
+              }
+            },
+            {
+              "texto": "omeprazol junto",
+              "porque": "20 mg de 12 em 12 horas. Aqui ele ajuda os antibióticos.",
+              "quando": {
+                "remedio": [
+                  "Omeprazol"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "endoscopia de rotina",
+              "porque": "O teste já respondeu.",
+              "quando": {
+                "exame": [
+                  "Endoscopia"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dispepsia não investigada": {
+              "vale": 1
+            }
+          },
+          "porque": "Com o teste positivo, trata-se a bactéria. Parte das pessoas melhora do sintoma, e o risco de úlcera cai.",
+          "nota": "O esquema de 14 dias é o do protocolo de Jundiaí. O V Consenso aceita outros."
+        }
+      },
+      {
+        "nome": "sem_prazo",
+        "quando": {
+          "remedio": [
+            "Omeprazol"
+          ],
+          "sem_cuidado": [
+            "Combinar o prazo do tratamento"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Ótimo, esse remédio. Me dá receita para o ano todo?"
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Só quando esqueço de tomar.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Todo dia. Minha mãe falou que é para sempre.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_alergia": [
+            "Nunca.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "combinar quando parar",
+              "porque": "Ao parar, a queimação pode voltar por alguns dias. Avisar evita que ela recomece sozinha.",
+              "quando": {
+                "cuidado": [
+                  "Combinar o prazo do tratamento",
+                  "Retirada aos poucos, com plano"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar por que não é para sempre",
+              "porque": "A comparação dela é a mãe.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "endoscopia de rotina",
+              "porque": "Continua sem sinal de alarme.",
+              "quando": {
+                "exame": [
+                  "Endoscopia"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dispepsia não investigada": {
+              "vale": 1
+            }
+          },
+          "porque": "Melhorou, e ninguém disse quando parar. É assim que oito semanas viram dez anos."
+        }
+      },
+      {
+        "nome": "com_prazo",
+        "quando": {
+          "remedio": [
+            "Omeprazol"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Melhorou. Estou contando os dias para parar."
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Quase nada.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Antes do café, como está na receita.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_alergia": [
+            "Nunca.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "manter o combinado de parar",
+              "porque": "O prazo continua valendo.",
+              "quando": {
+                "cuidado": [
+                  "Combinar o prazo do tratamento",
+                  "Retirada aos poucos, com plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "endoscopia de rotina",
+              "porque": "Melhorou, e sem sinal de alarme.",
+              "quando": {
+                "exame": [
+                  "Endoscopia"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dispepsia não investigada": {
+              "vale": 1
+            }
+          },
+          "porque": "Respondeu ao omeprazol. No fim do prazo, para. Se voltar, testa-se a bactéria."
+        }
+      },
+      {
+        "nome": "na_mesma",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Continua queimando. A tarde toda."
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Igual.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Sal de fruta.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_alergia": [
+            "Nunca.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo pelos sinais de alarme",
+              "porque": "Eles podem aparecer depois.",
+              "quando": {
+                "perguntou": [
+                  "r_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "testar H. pylori, ou omeprazol com prazo",
+              "porque": "As duas saídas se defendem, uma de cada vez.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "exame": [
+                      "Pesquisa de H. pylori"
+                    ]
+                  },
+                  {
+                    "remedio": [
+                      "Omeprazol"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "endoscopia de rotina",
+              "porque": "Continua sem sinal de alarme.",
+              "quando": {
+                "exame": [
+                  "Endoscopia"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dispepsia não investigada": {
+              "vale": 1
+            }
+          },
+          "porque": "Sem teste nem tratamento, nada mudou."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_queima",
+        "rotulo": "Queimação",
+        "pergunta": "Como está a queimação?",
+        "outras": [
+          [
+            "O estômago",
+            "E o estômago, como ficou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que tomou",
+        "pergunta": "O que tomou, e de que jeito?",
+        "outras": [
+          [
+            "Jeito de tomar",
+            "Tomou o quê? Em que horário?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: fezes pretas, vômito, peso caindo, falta de ar?",
+        "outras": [
+          [
+            "Outra coisa",
+            "Surgiu mais alguma coisa: fezes pretas, vômito, perda de peso, falta de ar?"
+          ]
+        ]
+      },
+      {
+        "id": "r_alergia",
+        "rotulo": "Alergia a antibiótico",
+        "pergunta": "Já passou mal com antibiótico?",
+        "outras": [
+          [
+            "Antes de receitar",
+            "Algum antibiótico já fez mal?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "3f4a63",
+    "pele": "c08a62",
+    "sapato": "2b2838"
+  },
+  "braco": {
+    "circunferencia": 27
+  },
+  "andar": {}
+}

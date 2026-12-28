@@ -12,6 +12,7 @@ const CAMADA := 2 # as luzes daqui não entram no consultório, nem as de lá sa
 const ENTRADA := Vector3(-3.2, 0, -10.3)
 const RUA := Vector3(-3.2, 0, -12.2) # a calçada, logo depois da porta
 const FARMACIA := Rect2(-14.6, -9.5, 3.1, 3.8) # a sala atrás do guichê (x, z)
+const AO_LADO_NO_BALCAO := Vector3(0.55, 0, 0.3) # atrás de quem fala no guichê
 const GUICHE := -7.6 # z do meio
 const CAIXA_DO_BALCAO := Rect2(-0.25, -9.3, 2.25, 3.2)
 const JANELAS := [-9.3, -6.4, 0.4] # x de cada uma, na parede da rua
@@ -32,14 +33,17 @@ var sala: Sala
 var rua: Rua
 var esperando := {} # id: Pessoa
 var saindo := [] # quem já foi atendido e está indo embora
-var chamada: Pessoa # a caminho do consultório
+var chamada: Pessoa # a caminho da cadeira do consultório
+var com_ela: Pessoa # quem vai junto e fica de pé: a criança que veio com alguém
+var _acompanhantes := {} # id de quem se consulta: quem veio junto, na cadeira ao lado
 var _cadeiras := {} # id: número da cadeira
 var _obstaculos: Array[Rect2] = [CAIXA_DO_BALCAO]
 var _malha: AStarGrid2D
 var _luzes := []
 var _folhas := []
 var _ponteiros := []
-var na_farmacia := {} # id: Pessoa; no balcão, esperando remédio
+var na_farmacia := {} # id de quem se consultou: Pessoa no balcão, esperando remédio
+var _junto_no_balcao := {} # o mesmo id: a criança, ao lado de quem a trouxe
 var jornal: Jornal # a TV
 var bebedouro: Bebedouro
 var _recepcao: Pessoa
@@ -68,48 +72,70 @@ func _ready() -> void:
 func atualizar(ja := false) -> void: # ja: sem mostrar a chegada
 	for id: String in na_farmacia.keys(): # o dia virou
 		if agenda.farmacia.receita_de(id).is_empty():
-			saindo.erase(na_farmacia[id])
-			na_farmacia[id].queue_free()
-			na_farmacia.erase(id)
+			for quem: Dictionary in [na_farmacia, _junto_no_balcao]:
+				if quem.has(id):
+					saindo.erase(quem[id])
+					quem[id].queue_free()
+					quem.erase(id)
 	if ja:
 		for x: Dictionary in agenda.farmacia.receitas:
 			if not na_farmacia.has(x.id):
-				var p := _nova(Ficha.ler(Agenda.caminho(x.id)))
+				var caso: Dictionary = Ficha.ler(Agenda.caminho(x.id))
+				var p := _nova(caso.get("acompanhante", caso))
+				var junto: Pessoa = _nova(caso) if caso.has("acompanhante") else null
 				p.position = _lugar_no_balcao()
-				p.set_meta("lugar", p.position)
 				p.rotation.y = -PI / 2.0
-				na_farmacia[x.id] = p
+				if junto:
+					junto.position = p.position + AO_LADO_NO_BALCAO
+					junto.rotation.y = -PI / 2.0
+				_no_balcao(p, junto, x.id, p.position)
 	var ids := agenda.esperando().map(func(v: Dictionary) -> String: return v.id) if agenda.aberta else []
 	for id: String in esperando.keys():
 		if id not in ids:
 			esperando[id].queue_free()
 			esperando.erase(id)
 			_cadeiras.erase(id)
+			if _acompanhantes.has(id):
+				_acompanhantes[id].queue_free()
+				_acompanhantes.erase(id)
+				_cadeiras.erase(id + "+")
 			sala.tirar_util("@" + id)
 	var fila := 0
 	for v: Dictionary in agenda.esperando() if agenda.aberta else []:
 		if esperando.has(v.id):
 			continue
-		var p := Pessoa.new(agenda.abrir(v).caso)
-		add_child(p)
+		var caso: Dictionary = agenda.abrir(v).caso
+		var p := Pessoa.new(caso)
 		esperando[v.id] = p
-		var n := _cadeira_livre(v.id)
+		var n := _cadeira_livre(v.id, caso.has("acompanhante"))
 		_cadeiras[v.id] = n
-		if ja or sala.lugar.z > Z1:
-			p.sentar_ja(cadeira(n))
-		else:
-			# vem pela calçada; de mais longe se você estiver na rua, para não surgir do nada
-			p.position = RUA + Vector3(14.0 if sala.lugar.z < Z0 else 4.0, 0, 0)
-			p.atraso = fila * 1.6 # quem chega junto entra um de cada vez
-			fila += 1
-			var r := PackedVector3Array([RUA])
-			r.append_array(rota(ENTRADA, frente_da(n)))
-			p.ir(r, cadeira(n))
+		var chegam := [[p, n]]
+		if caso.has("acompanhante"):
+			_acompanhantes[v.id] = Pessoa.new(caso.acompanhante)
+			var m := n + 1 if n % LUGARES_POR_FILEIRA < LUGARES_POR_FILEIRA - 1 and n + 1 not in _cadeiras.values() else _cadeira_livre(v.id)
+			_cadeiras[v.id + "+"] = m
+			chegam.append([_acompanhantes[v.id], m])
+		for c: Array in chegam:
+			add_child(c[0])
+			if ja or sala.lugar.z > Z1:
+				c[0].sentar_ja(cadeira(c[1]))
+			else:
+				# vem pela calçada; de mais longe se você estiver na rua, para não surgir do nada
+				c[0].position = RUA + Vector3(14.0 if sala.lugar.z < Z0 else 4.0, 0, 0)
+				c[0].atraso = fila * 1.6 # quem chega junto entra um de cada vez
+				fila += 1
+				var r := PackedVector3Array([RUA])
+				r.append_array(rota(ENTRADA, frente_da(c[1])))
+				c[0].ir(r, cadeira(c[1]))
 		sala.util("@" + v.id, Vector3(0.5, 1.3, 0.5), Vector3(0, 0.75, 0), [], Vector3.ZERO, p)
 
-func _cadeira_livre(id: String) -> int:
+func _cadeira_livre(id: String, duas := false) -> int: # duas: de preferência com a seguinte livre, na mesma fileira
 	var total := FILEIRAS.size() * LUGARES_POR_FILEIRA
 	var n := posmod(hash(id), total)
+	for i in total if duas else 0:
+		var m := (n + i) % total
+		if m not in _cadeiras.values() and m % LUGARES_POR_FILEIRA < LUGARES_POR_FILEIRA - 1 and m + 1 not in _cadeiras.values():
+			return m
 	while n in _cadeiras.values():
 		n = (n + 4) % total
 	return n
@@ -121,29 +147,61 @@ func frente_da(n: int) -> Vector3:
 	return cadeira(n).origin + Vector3(0.5, 0, 0)
 
 func chamar(id: String) -> void: # levanta e vai para a cadeira do consultório
-	chamada = esperando[id]
+	var quem: Pessoa = esperando[id]
 	esperando.erase(id)
 	_cadeiras.erase(id)
 	sala.tirar_util("@" + id)
-	var de := chamada.position + (chamada.transform.basis.z * 0.5 if chamada.sentada > 0.5 else Vector3.ZERO)
-	chamada.ir(rota(de, Sala.AO_LADO), Transform3D(Basis(), Sala.ASSENTO))
+	if _acompanhantes.has(id):
+		com_ela = quem
+		com_ela.ir(rota(_de_pe(com_ela), Sala.JUNTO))
+		com_ela.atraso = 0.8
+		quem = _acompanhantes[id]
+		_acompanhantes.erase(id)
+		_cadeiras.erase(id + "+")
+	chamada = quem
+	chamada.ir(rota(_de_pe(chamada), Sala.AO_LADO), Transform3D(Basis(), Sala.ASSENTO))
+
+func _de_pe(p: Pessoa) -> Vector3: # onde fica ao se levantar
+	return p.position + (p.transform.basis.z * 0.5 if p.sentada > 0.5 else Vector3.ZERO)
+
+func chegaram() -> bool: # cada um no seu lugar, no consultório
+	return chamada != null and chamada.sentada >= 1.0 and chamada.fazendo == Pessoa.PARADA and chamada.position.z > Z1 \
+		and (com_ela == null or com_ela.fazendo == Pessoa.PARADA)
 
 func recolher() -> void: # já está sentada: daqui em diante quem a mostra é a Sala
 	if chamada:
 		chamada.queue_free()
 		chamada = null
+	if com_ela:
+		com_ela.queue_free()
+		com_ela = null
 
 func despedir(caso: Dictionary) -> void: # levanta da cadeira do consultório e vai para a rua
-	var p := _nova(caso)
+	var p := _nova(caso.get("acompanhante", caso))
 	p.sentar_ja(Transform3D(Basis(), Sala.ASSENTO))
-	if agenda.farmacia.receita_de(p.id).is_empty():
+	var junto: Pessoa = null # a criança que veio com alguém, e que espera ao lado no balcão
+	if caso.has("acompanhante"):
+		junto = _nova(caso)
+		junto.position = Sala.JUNTO
+	if agenda.farmacia.receita_de(caso.id).is_empty():
 		_ir_embora(p, Sala.AO_LADO, false)
+		if junto:
+			_ir_embora(junto, Sala.JUNTO, false)
 	else:
 		var onde := _lugar_no_balcao()
-		na_farmacia[p.id] = p
-		p.set_meta("lugar", onde)
+		_no_balcao(p, junto, caso.id, onde)
 		p.set_meta("rumo", "balcao")
 		p.ir(rota(Sala.AO_LADO, onde))
+		if junto:
+			junto.set_meta("rumo", "ao_lado")
+			junto.ir(rota(Sala.JUNTO, onde + AO_LADO_NO_BALCAO))
+
+func _no_balcao(p: Pessoa, junto: Pessoa, id: String, onde: Vector3) -> void: # a receita é de quem se consultou, e quem fala no balcão é o adulto
+	na_farmacia[id] = p
+	p.set_meta("lugar", onde)
+	p.set_meta("receita", id)
+	if junto:
+		_junto_no_balcao[id] = junto
 
 func _nova(caso: Dictionary) -> Pessoa: # alguém que já foi atendido
 	var p := Pessoa.new(caso)
@@ -164,6 +222,9 @@ func liberar(id: String, para_central: bool) -> void: # já tem o que precisava 
 		var p: Pessoa = na_farmacia[id]
 		na_farmacia.erase(id)
 		_ir_embora(p, p.position, para_central)
+		if _junto_no_balcao.has(id):
+			_ir_embora(_junto_no_balcao[id], _junto_no_balcao[id].position, para_central)
+			_junto_no_balcao.erase(id)
 
 func _ir_embora(p: Pessoa, de: Vector3, para_central: bool) -> void:
 	var r := rota(de, ENTRADA)
@@ -177,7 +238,9 @@ func _chegou(p: Pessoa) -> void:
 	match p.get_meta("rumo", ""):
 		"balcao":
 			p.rotation.y = -PI / 2.0
-			chegou_ao_balcao.emit(p.id)
+			chegou_ao_balcao.emit(p.get_meta("receita"))
+		"ao_lado":
+			p.rotation.y = -PI / 2.0
 		"central": # daqui em diante quem cuida é a rua
 			saindo.erase(p)
 			rua.receber(p)
@@ -192,9 +255,7 @@ func _process(delta: float) -> void:
 	visible = sala.fora() or sala.folha.rotation.y > 0.01 # com a porta fechada, não há o que desenhar daqui
 	if agenda.aberta and agenda.esperando().size() != esperando.size():
 		atualizar()
-	var todos: Array = esperando.values() + saindo
-	if chamada:
-		todos.append(chamada)
+	var todos: Array = esperando.values() + _acompanhantes.values() + saindo + [chamada, com_ela].filter(func(p: Pessoa) -> bool: return p != null)
 	for p: Pessoa in todos:
 		p.esperando = p.fazendo == Pessoa.ANDA and barrada(p)
 		p.passar(delta)

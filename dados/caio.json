@@ -1,0 +1,885 @@
+{
+  "id": "caio",
+  "nome": "Caio",
+  "identificacao": "Caio, 10 anos, estudante",
+  "retrato": "res://arte/caio.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Garganta",
+  "falas": [
+    [
+      "neutro",
+      "A garganta dele está péssima. Me passa uma amoxicilina?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 100,
+    "diastolica": 62,
+    "frequencia": 112
+  },
+  "balanca": "Balança: peso 32 kg, altura 1,38 m, IMC 16,8 kg/m²",
+  "recepcao": "Recepção: Caio, 10 anos, masculino, estudante. Veio com a mãe. Quer remédio para garganta.",
+  "historico": "Fevereiro de 2026, enfermagem da UBS: vacinas em dia.",
+  "exame": {
+    "Estado geral": "Abatido, colabora com o exame. Orientado.",
+    "Garganta": "Amígdalas inchadas e vermelhas, com placas dos dois lados. Úvula no meio.",
+    "Pescoço e axilas": "Linfonodos aumentados e dolorosos na frente do pescoço.",
+    "Pele": "Sem manchas.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 112 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Abdome": "Indolor. Baço não palpável.",
+    "Temperatura e SpO2": "Temperatura 38,9 °C. FR 22 irpm. Saturação 98% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pele": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "inicio": "há quantos dias começou",
+    "reacao": "reação a antibiótico"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que amoxicilina",
+        "curto": "Por que esse remédio?",
+        "pergunta": "Por que amoxicilina?",
+        "resposta": "Foi o que deram para o irmão dele.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "inicio",
+        "rotulo": "Começo",
+        "pergunta": "Há quantos dias, e como começou?",
+        "resposta": "Desde ontem. Foi do nada.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Foi de repente?",
+            "Desde quando ele está assim? Veio de repente?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre",
+        "pergunta": "Ele teve febre?",
+        "resposta": "Alta. Trinta e nove.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Temperatura",
+            "Mediu a temperatura dele?"
+          ]
+        ]
+      },
+      {
+        "id": "tosse",
+        "rotulo": "Tosse e coriza",
+        "pergunta": "Ele tem tosse, coriza ou rouquidão?",
+        "resposta": "Nada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Nariz e voz",
+            "E o nariz, a tosse, a voz dele?"
+          ]
+        ]
+      },
+      {
+        "id": "lados",
+        "rotulo": "Lado da dor",
+        "pergunta": "Dói dos dois lados? Ele consegue abrir a boca?",
+        "resposta": "Dos dois. Ele abre.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Abrir a boca",
+            "Ele abre bem a boca? Dói de um lado ou dos dois?"
+          ]
+        ]
+      },
+      {
+        "id": "corpo",
+        "rotulo": "Cansaço e caroços",
+        "pergunta": "Muito cansaço, caroços ou manchas no corpo dele?",
+        "resposta": "Só moleza.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O resto do corpo",
+            "E o resto do corpo dele: cansaço, caroço, mancha?"
+          ]
+        ]
+      },
+      {
+        "id": "reacao",
+        "rotulo": "Reação a antibiótico",
+        "pergunta": "Ele já passou mal com antibiótico? O que aconteceu?",
+        "resposta": "Nunca.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de receitar",
+            "Antes de receitar: algum antibiótico já fez mal a ele?"
+          ]
+        ]
+      },
+      {
+        "id": "tomou",
+        "rotulo": "O que já tomou",
+        "pergunta": "O que ele já tomou?",
+        "resposta": "Dipirona.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de vir",
+            "Antes de vir aqui, ele tomou o quê?"
+          ]
+        ]
+      },
+      {
+        "id": "camisinha",
+        "rotulo": "Outros doentes",
+        "pergunta": "Tem mais alguém doente em casa ou na escola?",
+        "resposta": "Dois na sala dele.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Casa e escola",
+            "E em casa ou na escola, alguém mais adoeceu?"
+          ]
+        ]
+      },
+      {
+        "id": "p_juntas",
+        "rotulo": "Juntas e coração",
+        "curto": "Juntas e coração...",
+        "pergunta": "Ele já teve dor nas juntas ou problema no coração?",
+        "resposta": "Ele, não. A tia dele teve febre no sangue e operou o coração.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "corpo"
+      },
+      {
+        "id": "p_injecao",
+        "rotulo": "Injeção ou dez dias",
+        "curto": "Injeção ou dez dias?",
+        "pergunta": "O que é melhor para vocês: uma injeção ou dez dias de remédio?",
+        "resposta": "O Caio respondeu antes de mim: \"Remédio!\"",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "reacao"
+      },
+      {
+        "id": "p_dose",
+        "rotulo": "Horário da dipirona",
+        "curto": "A que horas?",
+        "pergunta": "A que horas foi a última dipirona?",
+        "resposta": "Seis da manhã. Aí a febre volta no almoço.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tomou"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "inicio",
+      "febre",
+      "tosse",
+      "reacao"
+    ],
+    "principal": {
+      "Amigdalite estreptocócica": {
+        "vale": 1
+      }
+    },
+    "porque": "Febre alta, sem tosse, placas, linfonodo doloroso na frente do pescoço e 10 anos: cinco pontos no escore. O antibiótico encurta pouco a doença. A razão principal para dá-lo é evitar a febre reumática.",
+    "seguranca": [
+      {
+        "texto": "perguntar por reação a antibiótico",
+        "porque": "Vem antes de qualquer receita de penicilina.",
+        "quando": {
+          "perguntou": [
+            "reacao"
+          ]
+        }
+      },
+      {
+        "texto": "combinar a volta se a febre não ceder em três dias",
+        "porque": "Febre que persiste com o tratamento pede outra explicação.",
+        "quando": {
+          "qualquer": [
+            {
+              "cuidado": [
+                "Combinar sinais para voltar antes"
+              ]
+            },
+            {
+              "retorno_max": 3
+            }
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "penicilina benzatina em dose única, ou amoxicilina por dez dias",
+        "porque": "As duas evitam a febre reumática. A injeção não depende de ninguém lembrar.",
+        "quando": {
+          "remedio": [
+            "Penicilina benzatina",
+            "Amoxicilina"
+          ]
+        }
+      },
+      {
+        "texto": "combinar os dez dias, se for por boca",
+        "porque": "A febre passa antes, e é aí que a maioria para.",
+        "quando": {
+          "qualquer": [
+            {
+              "remedio": [
+                "Penicilina benzatina"
+              ]
+            },
+            {
+              "cuidado": [
+                "Combinar o prazo do tratamento"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "remédio para a dor",
+        "porque": "O antibiótico não tira a dor no primeiro dia.",
+        "quando": {
+          "remedio": [
+            "Paracetamol",
+            "Dipirona"
+          ]
+        }
+      },
+      {
+        "texto": "explicar por que tratar",
+        "porque": "A mãe precisa saber o que se quer evitar.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "azitromicina ou clindamicina",
+        "porque": "São a reserva para quem tem alergia. Ele não tem.",
+        "quando": {
+          "remedio": [
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ]
+        }
+      },
+      {
+        "texto": "amoxicilina com clavulanato",
+        "porque": "Cobre mais bactérias do que o preciso, com mais diarreia.",
+        "quando": {
+          "remedio": [
+            "Amoxicilina-clavulanato"
+          ]
+        }
+      },
+      {
+        "texto": "ácido acetilsalicílico",
+        "porque": "Evita-se em criança com doença que pode ser viral, pelo risco de síndrome de Reye.",
+        "quando": {
+          "remedio": [
+            "Ácido acetilsalicílico"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Faringite viral": {
+        "porque": "É a causa mais comum de dor de garganta, mesmo na criança. Tosse e coriza falariam por ela.",
+        "pista": [
+          "tosse"
+        ]
+      },
+      "Mononucleose": {
+        "porque": "Também dá febre e placas, mas se arrasta por dias, com muito cansaço. Ele adoeceu ontem.",
+        "pista": [
+          "inicio",
+          "corpo"
+        ]
+      }
+    },
+    "dados_do_exame": [
+      "Garganta",
+      "Pescoço e axilas"
+    ],
+    "mapa": {
+      "Amigdalite estreptocócica": [
+        "+inicio",
+        "+febre",
+        "-tosse",
+        "+Garganta",
+        "+Pescoço e axilas"
+      ],
+      "Faringite viral": [
+        "+camisinha",
+        "-Garganta"
+      ],
+      "Mononucleose": [
+        "+Garganta",
+        "-inicio",
+        "-corpo"
+      ]
+    }
+  },
+  "exames": {},
+  "quem_fala": "Mãe do Caio",
+  "acompanhante": {
+    "id": "mae_do_caio",
+    "nome": "Mãe do Caio",
+    "retrato": "res://arte/mae_do_caio.png",
+    "aparencia": {
+      "calca": "7a4a63",
+      "pele": "7a4d39",
+      "sapato": "6d4a55"
+    },
+    "andar": {}
+  },
+  "altura": 0.84,
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "sintomas novos",
+      "r_tomou": "o que tomou, e por quantos dias"
+    },
+    "versoes": [
+      {
+        "nome": "dose_unica",
+        "quando": {
+          "remedio": [
+            "Penicilina benzatina"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "A febre foi embora no dia seguinte. Já voltou para a escola."
+          ]
+        ],
+        "respostas": {
+          "r_garganta": [
+            "Nem lembra mais.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Só a injeção. Ele reclamou dois dias.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_garganta",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "dizer o que faria voltar",
+              "porque": "Dor que muda de junta ou falta de ar nas próximas semanas.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "nenhum antibiótico a mais",
+              "porque": "O tratamento está completo.",
+              "quando": {
+                "sem_remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "antibiótico",
+              "porque": "Já foi tratado.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Amigdalite estreptocócica": {
+              "vale": 1
+            }
+          },
+          "porque": "A dose única completou o tratamento. Ninguém esquece uma injeção já aplicada."
+        }
+      },
+      {
+        "nome": "parou_cedo",
+        "quando": {
+          "remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Cefalexina"
+          ],
+          "sem_cuidado": [
+            "Combinar o prazo do tratamento"
+          ],
+          "passou_min": 3
+        },
+        "falas": [
+          [
+            "baixo",
+            "A garganta dele voltou a doer."
+          ]
+        ],
+        "respostas": {
+          "r_garganta": [
+            "Doendo de novo, desde ontem.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O remédio. Dei até ele melhorar. Três dias.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Febre de novo.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_garganta",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "tratar até o fim, ou dar a dose única",
+              "porque": "É o que evita a febre reumática.",
+              "quando": {
+                "remedio": [
+                  "Penicilina benzatina",
+                  "Amoxicilina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "combinar os dez dias, se for por boca",
+              "porque": "Foi o que faltou.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Penicilina benzatina"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Combinar o prazo do tratamento"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "explicar o porquê, sem culpar a mãe",
+              "porque": "Ela fez o que parecia certo: parou quando ele sarou.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "azitromicina ou clindamicina",
+              "porque": "Não houve falha do remédio, e sim do tempo.",
+              "quando": {
+                "remedio": [
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Amigdalite estreptocócica": {
+              "vale": 1
+            }
+          },
+          "porque": "Parou quando a febre passou, e a infecção não tinha ido embora. A receita não dizia o prazo, ou não disse o motivo dele."
+        },
+        "exame": {
+          "Garganta": "Amígdalas vermelhas, com placas do lado esquerdo.",
+          "Temperatura e SpO2": "Temperatura 38,3 °C. FR 20 irpm. Saturação 98% em ar ambiente.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 104 bpm."
+        },
+        "pressao": {
+          "sistolica": 100,
+          "diastolica": 62,
+          "frequencia": 104
+        }
+      },
+      {
+        "nome": "dez_dias",
+        "quando": {
+          "remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Cefalexina"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Melhorou em dois dias. A gente está marcando no calendário."
+          ]
+        ],
+        "respostas": {
+          "r_garganta": [
+            "Boa.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "De manhã, de tarde e de noite. Ele já sabe a hora.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_garganta",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "reforçar o prazo",
+              "porque": "Ele está ótimo, e é agora que se para.",
+              "quando": {
+                "cuidado": [
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar o que faria voltar",
+              "porque": "Dor que muda de junta ou falta de ar nas próximas semanas.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Amigdalite estreptocócica": {
+              "vale": 1
+            }
+          },
+          "porque": "A febre passou antes do fim do remédio, como quase sempre. O prazo é que protege o coração."
+        }
+      },
+      {
+        "nome": "outro_antibiotico",
+        "quando": {
+          "remedio": [
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Sarou. Já voltou para a escola."
+          ]
+        ],
+        "respostas": {
+          "r_garganta": [
+            "Boa.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O remédio, até acabar a caixa.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_garganta",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "dizer o que faria voltar",
+              "porque": "Dor que muda de junta ou falta de ar nas próximas semanas.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "nenhum antibiótico a mais",
+              "porque": "Está bem.",
+              "quando": {
+                "sem_remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Amigdalite estreptocócica": {
+              "vale": 1
+            }
+          },
+          "porque": "Ele melhorou. Isso não torna a escolha boa: há estreptococo resistente a azitromicina, e ela é a reserva de quem não pode usar penicilina."
+        }
+      },
+      {
+        "nome": "sem_tratamento",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Ficou quatro dias com febre. Perdeu a prova de ciências."
+          ]
+        ],
+        "respostas": {
+          "r_garganta": [
+            "Melhorou sozinha.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Dipirona.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_garganta",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "tratar, se ainda está no prazo",
+              "porque": "Até nove dias do começo, ainda protege.",
+              "quando": {
+                "remedio": [
+                  "Penicilina benzatina",
+                  "Amoxicilina"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar os sinais de febre reumática",
+              "porque": "Dor que muda de junta, falta de ar, movimentos sem controle.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar por que tratar agora",
+              "porque": "Ele está melhor, e a mãe vai estranhar.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Amigdalite estreptocócica": {
+              "vale": 1
+            }
+          },
+          "porque": "A garganta costuma sarar sem remédio. O que não se vê é o risco de febre reumática, que o antibiótico reduz mesmo se dado até o nono dia."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_garganta",
+        "rotulo": "Garganta",
+        "pergunta": "Como ficou a garganta?",
+        "outras": [
+          [
+            "Engolir",
+            "E engolir, ainda dói?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que tomou",
+        "pergunta": "O que tomou, e por quantos dias?",
+        "outras": [
+          [
+            "Até quando tomou",
+            "Tomou o quê, e até que dia?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: mancha, falta de ar, dor em outro lugar?",
+        "outras": [
+          [
+            "Outra coisa",
+            "Surgiu mancha, falta de ar ou dor em outro lugar?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "2f3f63",
+    "pele": "7a4d39",
+    "sapato": "2b2838"
+  },
+  "braco": {
+    "circunferencia": 20
+  },
+  "andar": {
+    "vel": 0.85
+  }
+}

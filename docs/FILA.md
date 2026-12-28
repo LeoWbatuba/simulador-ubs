@@ -1,32 +1,19 @@
 # O que falta, em ordem
 
-Atualizado em 28 de dezembro de 2026. Entregue uma versão jogável depois de cada parte. **Esta página cita desfechos de casos que ainda não entraram.**
+Atualizado em 28 de dezembro de 2026. Entregue uma versão jogável depois de cada parte. **Esta página pode citar desfechos de casos.**
 
 ## Onde o trabalho parou
 
 A última versão tem tela cheia em qualquer proporção (F11), Enter que segue pelo prontuário e a pesagem animada. O teste passa inteiro.
 
-Os 18 pacientes dos lotes 3, 4 e 5 estavam no começo. Existe no código:
+Os 18 pacientes dos lotes 3, 4 e 5 entraram em 28 de dezembro de 2026: `gerador/garganta.py`, `gerador/queimacao.py` e `gerador/inchaco.py`, todos no molde de `gerador/molde.py`. São 33 pacientes e 154 caminhos de teste. Também entraram os grupos que abrem e fecham nas listas do plano, o armário com rolagem e as apresentações da Rename 2024, o acompanhante e o exame que só se repete depois do primeiro.
 
-- `gerador/molde.py`: ajudantes comuns e a classe `Familia`, que monta seis pessoas a partir das mesmas perguntas.
-- `gerador/garganta.py`: textos, respostas, retornos e avaliação dos seis do lote 3. Monta os seis sem erro, mas eles nunca entraram no jogo nem passaram pelo teste.
-- Em `gerador/curtas.py`, a lista `FAMILIAS` está vazia de propósito. Com `garganta.F_` nela, os seis entram no jogo, e o teste vai apontar o que falta.
+## 1. O que sobrou dos 18 pacientes
 
-## 1. Os 18 pacientes
-
-Para cada lote, os textos estão em `docs/casos/`. Falta:
-
-1. **Escrever** `gerador/queimacao.py` (lote 4) e `gerador/inchaco.py` (lote 5), no molde de `garganta.py`.
-2. **Listas**, em `gerador/dados.py`. Remédios: antibióticos, naproxeno, furosemida, isossorbida sublingual, adrenalina, pílula combinada. Exames: teste rápido de HIV e de sífilis, carga viral, hepatites, albumina, proteína e creatinina na urina, ecocardiograma, Doppler das pernas, dímero-D, ultrassom de abdome, endoscopia. Cuidados e diagnósticos novos: os que os três arquivos citam. Naproxeno precisa entrar também em `AINE` (`dados.py`) e em `PERIGO_D` (`curtas.py`).
-3. **Apresentações do armário.** Vários itens ainda dizem "Falta conferir a apresentação na Rename". A lista conferida na Rename 2024 está em `docs/casos/receitas.md`, na parte "O que muda no armário".
-4. **Grupos que abrem e fecham** nas listas de remédios, exames e cuidados, porque elas vão ficar longas.
-5. **`gerador/caminhos.py`**: juntar `caminhos` e `boas` de cada família. Toda versão de retorno precisa de um exemplo de conduta que leve a ela.
-6. **Concordância de gênero**: ler as frases que `genero.py` apontar e aceitar em `genero_aceitos.json` só as certas.
-7. **Rosto e corpo** das 18 pessoas em `ferramentas/retratos.py`, mais a mãe de Caio.
-8. **Acompanhante.** Caio é criança: a mãe senta, fala e aparece como "Mãe do Caio". Ele fica em pé ao lado, em escala 0,84. Na sala de espera, ela ocupa a cadeira vizinha. O computador mostra o retrato dele.
-9. **ECG repetido** só depois do primeiro. `garganta.py` e `molde.py` já gravam essa dependência em `exame_depois`, que o jogo ainda não lê.
-
-Cuidados de quem planejou: o problema na perna não pode aparecer na sala de espera (calça comum ou saia comprida), e os exames da garganta e da perna são iguais para os seis de cada lote.
+- **Conferência clínica.** Os textos novos dos lotes 4 e 5 seguem `docs/casos/`, mas falas, exames e retornos foram escritos sem leitura de médico ou docente. A parte "O que falta conferir" de cada lote continua valendo.
+- **Receita ao pé da letra.** A tabela de cada lote está em `docs/casos/`, e o jogo ainda não lê a dose escrita. Entra com a "Receita escrita", no item 4.
+- **Acompanhante fora de Caio.** O sistema existe (`acompanhante`, `quem_fala` e `altura` no caso) e hoje só Caio usa. No retorno em que outra pessoa responde pelo paciente, ela ainda não aparece na cena.
+- **Jogar os 18.** O teste atende todos sozinho; ninguém jogou os 18 com calma.
 
 ## 2. Alterações da marcha
 

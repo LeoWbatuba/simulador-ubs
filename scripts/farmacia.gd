@@ -19,7 +19,7 @@ func _init() -> void:
 	for r: String in dados.estoque:
 		estoque[r] = int(dados.estoque[r].tem)
 
-static func do_sus(r: String) -> bool:
+static func do_sus(r: String) -> bool: # o que o SUS entrega na UBS; o componente especializado fica de fora
 	return dados.itens.has(r)
 
 static func descricao(r: String) -> String:
@@ -32,7 +32,7 @@ func tem(r: String) -> int:
 	return int(estoque.get(r, 0))
 
 func situacao(r: String) -> String:
-	return "fora do SUS" if not do_sus(r) else "em falta" if tem(r) == 0 else "1 caixa" if tem(r) == 1 else "%d caixas" % tem(r)
+	return "não vem à UBS" if not do_sus(r) else "em falta" if tem(r) == 0 else "1 caixa" if tem(r) == 1 else "%d caixas" % tem(r)
 
 func faltas() -> Array:
 	return estoque.keys().filter(func(r: String) -> bool: return tem(r) == 0)

@@ -1,0 +1,955 @@
+{
+  "id": "igor",
+  "nome": "Igor",
+  "identificacao": "Igor, 22 anos, estudante e entregador",
+  "retrato": "res://arte/igor.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Inchaço",
+  "falas": [
+    [
+      "neutro",
+      "Inchou aqui embaixo. Tem um remédio pra desinchar?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 120,
+    "diastolica": 78,
+    "frequencia": 76
+  },
+  "balanca": "Balança: peso 76 kg, altura 1,75 m, IMC 24,8 kg/m²",
+  "recepcao": "Recepção: Igor, 22 anos, masculino, estudante e entregador. Quer remédio para desinchar.",
+  "historico": "Agosto de 2026, enfermagem da UBS: vacina. Peso de 68 kg.",
+  "exame": {
+    "Estado geral": "Bom estado geral, pálpebras inchadas. Orientado.",
+    "Pernas": "Inchaço dos dois lados, até a coxa. O dedo deixa marca.",
+    "Medida das panturrilhas": "39 cm nas duas.",
+    "Pulsos dos pés": "Presentes e cheios nos dois pés.",
+    "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular diminuído nas bases, sem ruídos adventícios.",
+    "Fita de urina": "Proteína 4+. Sem sangue.",
+    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Fita de urina": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "manha": "como está ao acordar",
+    "urina": "a urina",
+    "Fita de urina": "a fita de urina"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que desinchar",
+        "curto": "Por que esse remédio?",
+        "pergunta": "Por que um remédio para desinchar?",
+        "resposta": "Minha mãe que mandou.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "lado",
+        "rotulo": "Uma perna ou as duas",
+        "pergunta": "É uma perna ou as duas?",
+        "resposta": "As duas.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Onde inchou",
+            "Onde inchou: de um lado ou dos dois?"
+          ],
+          [
+            "Qual perna",
+            "Qual perna? Ou as duas?"
+          ]
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Desde quando",
+        "pergunta": "Desde quando? Foi de repente?",
+        "resposta": "Umas três semanas.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Quando notou? Veio aos poucos ou de uma vez?"
+          ],
+          [
+            "Como começou",
+            "Como começou, e há quanto tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "manha",
+        "rotulo": "Ao acordar",
+        "pergunta": "Como está de manhã, ao acordar?",
+        "resposta": "O rosto é que amanhece inchado.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "De manhã",
+            "E de manhã, antes de levantar, como está?"
+          ],
+          [
+            "Depois da noite",
+            "Depois de uma noite de sono, muda?"
+          ]
+        ]
+      },
+      {
+        "id": "ar",
+        "rotulo": "Ar e travesseiros",
+        "pergunta": "Tem falta de ar? Dorme com quantos travesseiros?",
+        "resposta": "Não. Um só.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fôlego",
+            "E o fôlego? Consegue dormir sem travesseiro alto?"
+          ],
+          [
+            "Travesseiros",
+            "Quantos travesseiros usa? Falta ar?"
+          ]
+        ]
+      },
+      {
+        "id": "dor",
+        "rotulo": "Dor, calor e febre",
+        "pergunta": "Dói? Está vermelha ou quente? Teve febre?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Pele e febre",
+            "A pele esquentou ou mudou de cor? Dói? E febre?"
+          ],
+          [
+            "Dói?",
+            "Sente dor ou calor nela? Teve febre?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios",
+        "pergunta": "Que remédios toma? Mudou algum?",
+        "resposta": "Nenhum.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que toma",
+            "O que toma, com ou sem receita? Algo mudou?"
+          ],
+          [
+            "Mudança de remédio",
+            "Algum remédio entrou ou mudou de dose?"
+          ]
+        ]
+      },
+      {
+        "id": "urina",
+        "rotulo": "Urina",
+        "pergunta": "Como está a urina?",
+        "resposta": "Espuma feito chope.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Cor e espuma",
+            "A urina mudou de cor, de quantidade, faz espuma?"
+          ],
+          [
+            "Xixi",
+            "E o xixi, está como sempre?"
+          ]
+        ]
+      },
+      {
+        "id": "parado",
+        "rotulo": "Viagem, cirurgia e cama",
+        "pergunta": "Viajou, operou ou ficou de cama?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Tempo sem andar",
+            "Passou muito tempo sem andar, em viagem, cirurgia ou cama?"
+          ],
+          [
+            "Últimas semanas",
+            "Nas últimas semanas, viajou, operou ou ficou de cama?"
+          ]
+        ]
+      },
+      {
+        "id": "p_espuma",
+        "rotulo": "Desde quando espuma",
+        "curto": "Espuma desde quando?",
+        "pergunta": "Desde quando espuma?",
+        "resposta": "Um mês. Achei que era o produto do vaso.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "urina"
+      },
+      {
+        "id": "p_whey",
+        "rotulo": "Anti-inflamatório e suplemento",
+        "curto": "E suplemento?",
+        "pergunta": "Tomou anti-inflamatório ou suplemento?",
+        "resposta": "Só whey. Parei, achando que era ele.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "remedios"
+      },
+      {
+        "id": "p_moto",
+        "rotulo": "O trabalho",
+        "curto": "E as entregas?",
+        "pergunta": "Está conseguindo trabalhar?",
+        "resposta": "De moto, sim. O capacete é que não entra de manhã.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tempo"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "lado",
+      "manha",
+      "ar",
+      "urina"
+    ],
+    "principal": {
+      "Síndrome nefrótica": {
+        "vale": 1
+      }
+    },
+    "porque": "Rosto inchado de manhã, pernas à tarde, urina que espuma e oito quilos a mais. A albumina que segura a água dentro do vaso está saindo pela urina.",
+    "seguranca": [
+      {
+        "texto": "procurar proteína na urina",
+        "porque": "A fita responde em um minuto.",
+        "quando": {
+          "qualquer": [
+            {
+              "examinou": [
+                "Fita de urina"
+              ]
+            },
+            {
+              "exame": [
+                "Exame de urina",
+                "Proteína e creatinina na urina"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "ensinar os sinais para voltar antes",
+        "porque": "Falta de ar, febre ou uma perna mais grossa que a outra: quem perde albumina coagula mais.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "proteína e creatinina na urina, e albumina",
+        "porque": "Medem a perda e confirmam a síndrome.",
+        "quando": {
+          "exames": [
+            "Proteína e creatinina na urina",
+            "Albumina"
+          ]
+        }
+      },
+      {
+        "texto": "creatinina",
+        "porque": "Mostra se o rim ainda filtra bem.",
+        "quando": {
+          "exame": [
+            "Creatinina"
+          ]
+        }
+      },
+      {
+        "texto": "nefrologia com prioridade",
+        "porque": "Ele deve precisar de biópsia e de remédio que não se começa na UBS.",
+        "quando": {
+          "cuidado": [
+            "Encaminhar ao especialista"
+          ]
+        }
+      },
+      {
+        "texto": "voltar em até duas semanas, com os exames",
+        "porque": "Sem os resultados, o encaminhamento volta.",
+        "quando": {
+          "retorno_max": 14
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "só o diurético",
+        "porque": "Desincha e faz todo mundo esquecer da urina.",
+        "quando": {
+          "remedio": [
+            "Furosemida",
+            "Hidroclorotiazida"
+          ],
+          "sem_exame": [
+            "Exame de urina",
+            "Proteína e creatinina na urina",
+            "Albumina"
+          ]
+        }
+      },
+      {
+        "texto": "anti-inflamatório",
+        "porque": "Pode ferir o rim, que já está doente.",
+        "quando": {
+          "remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Naproxeno",
+            "Ácido acetilsalicílico"
+          ]
+        }
+      },
+      {
+        "texto": "corticoide por conta própria",
+        "porque": "Antes, é preciso saber qual doença está por trás.",
+        "quando": {
+          "remedio": [
+            "Prednisona"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Insuficiência cardíaca": {
+        "porque": "Também incha dos dois lados e aumenta o peso. Ele deita bem, e as veias do pescoço não aparecem.",
+        "pista": [
+          "ar"
+        ]
+      },
+      "Doença do fígado": {
+        "porque": "O fígado doente fabrica pouca albumina. A urina com proteína aponta para outra saída.",
+        "pista": [
+          "urina"
+        ]
+      },
+      "Doença renal crônica": {
+        "porque": "É preciso medir a creatinina para saber quanto o rim ainda filtra.",
+        "pista": [
+          "urina"
+        ]
+      }
+    },
+    "nota": "Furosemida para conforto é aceitável com a investigação em andamento. Testes de HIV, sífilis e hepatites ajudam a procurar a causa.",
+    "dados_do_exame": [
+      "Pernas",
+      "Fita de urina"
+    ],
+    "mapa": {
+      "Síndrome nefrótica": [
+        "+manha",
+        "+urina",
+        "+lado",
+        "+Fita de urina"
+      ],
+      "Insuficiência cardíaca": [
+        "-ar",
+        "-Veias do pescoço"
+      ],
+      "Doença do fígado": [
+        "-urina"
+      ],
+      "Doença renal crônica": [
+        "+urina"
+      ]
+    }
+  },
+  "exames": {
+    "Exame de urina": "proteína 4+, sem sangue nem leucócitos.",
+    "Proteína e creatinina na urina": "7,8 g de proteína por g de creatinina (até 0,2).",
+    "Albumina": "1,9 g/dL (referência 3,5 a 5,0).",
+    "Creatinina": "0,9 mg/dL (referência 0,7 a 1,2).",
+    "Perfil lipídico": "colesterol total de 340 mg/dL."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "sintomas novos",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "na_nefro",
+        "quando": {
+          "depois_de": [
+            "confirmou",
+            "na_nefro"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Fiz a biópsia. Doeu menos que o preço do estacionamento."
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "Diminuindo.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O que o nefrologista passou. Fico com fome o dia todo.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "repetir os sinais para voltar antes",
+              "porque": "Febre, falta de ar ou uma perna mais grossa.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "continuar com o nefrologista",
+              "porque": "Os retornos de lá não podem falhar.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            },
+            {
+              "texto": "dar espaço para as perguntas",
+              "porque": "Vinte e dois anos e uma doença com nome difícil.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Envolver alguém da família"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Continua proibido.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Síndrome nefrótica": {
+              "vale": 1
+            }
+          },
+          "porque": "Está em tratamento. O papel da UBS agora é vigiar infecção, pressão e trombose, e estar por perto."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, rosto menos inchado. Orientado.",
+          "Pernas": "Inchaço leve, até o tornozelo.",
+          "Medida das panturrilhas": "37 cm nas duas.",
+          "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+          "Fita de urina": "Proteína 2+. Sem sangue."
+        },
+        "balanca": "Balança: peso 71 kg, altura 1,75 m, IMC 23,2 kg/m²"
+      },
+      {
+        "nome": "trombose",
+        "quando": {
+          "depois_de": [
+            "",
+            "sem_exame"
+          ],
+          "sem_exame": [
+            "Exame de urina",
+            "Proteína e creatinina na urina",
+            "Albumina"
+          ],
+          "remedio": [
+            "Furosemida",
+            "Hidroclorotiazida"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Desinchei e nem voltei. Agora esta perna está mais grossa."
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "Uma só. A direita.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O de desinchar. Acabou faz duas semanas.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Dói atrás do joelho. E a espuma continua.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "mandar hoje ao hospital",
+              "porque": "Doppler, anticoagulante e a investigação do rim, tudo no mesmo lugar.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "carta com o quadro",
+              "porque": "A perna e a urina, juntas. Uma explica a outra.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            },
+            {
+              "texto": "alguém ir junto",
+              "porque": "Ele adiou uma vez.",
+              "quando": {
+                "cuidado": [
+                  "Envolver alguém da família",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "diurético",
+              "porque": "Engrossa o sangue.",
+              "quando": {
+                "remedio": [
+                  "Furosemida",
+                  "Hidroclorotiazida"
+                ]
+              }
+            },
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Pode ferir o rim.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            },
+            {
+              "texto": "Doppler pela fila",
+              "porque": "É para hoje.",
+              "quando": {
+                "exame": [
+                  "Doppler das pernas"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Trombose venosa profunda": {
+              "vale": 1
+            },
+            "Síndrome nefrótica": {
+              "vale": 1
+            }
+          },
+          "porque": "O diurético tirou o inchaço, e com ele a pista. A proteína continuou saindo, inclusive a que impede o sangue de coagular. Agora há uma perna 4 cm maior."
+        },
+        "demora": 28,
+        "criticas": {
+          "Medida das panturrilhas": "a medida das panturrilhas",
+          "r_novo": "dor e espuma"
+        },
+        "exame": {
+          "Pernas": "Direita inchada até a coxa, dolorida atrás do joelho. Esquerda com inchaço leve.",
+          "Medida das panturrilhas": "42 cm à direita, 38 cm à esquerda.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 96 bpm."
+        },
+        "pressao": {
+          "sistolica": 118,
+          "diastolica": 76,
+          "frequencia": 96
+        },
+        "balanca": "Balança: peso 74 kg, altura 1,75 m, IMC 24,2 kg/m²",
+        "andar": {
+          "vel": 0.75,
+          "manca": 0.4
+        }
+      },
+      {
+        "nome": "confirmou",
+        "quando": {
+          "exame": [
+            "Exame de urina",
+            "Proteína e creatinina na urina",
+            "Albumina"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Trouxe os exames. Vou precisar de hemodiálise?"
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "Igual. O olho nem abre de manhã.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Nada além do que combinamos.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "nefrologia com prioridade",
+              "porque": "Com os resultados, o pedido anda.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar os sinais para voltar antes",
+              "porque": "Falta de ar, febre ou uma perna mais grossa que a outra.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "responder à pergunta dele",
+              "porque": "Sem prometer, e sem assustar.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "procurar a causa",
+              "porque": "HIV, sífilis e hepatites podem estar por trás.",
+              "quando": {
+                "exame": [
+                  "Teste rápido de HIV",
+                  "Teste rápido de sífilis",
+                  "Testes de hepatite B e C"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Pode ferir o rim.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            },
+            {
+              "texto": "corticoide por conta própria",
+              "porque": "Antes, a biópsia.",
+              "quando": {
+                "remedio": [
+                  "Prednisona"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Síndrome nefrótica": {
+              "vale": 1
+            },
+            "Síndrome nefrótica (confirmado)": {
+              "vale": 1
+            }
+          },
+          "porque": "Albumina muito baixa e proteína alta na urina: confirmada a síndrome. A causa quem mostra é a biópsia, e a maioria não precisa de diálise ao começar."
+        }
+      },
+      {
+        "nome": "sem_exame",
+        "quando": {},
+        "falas": [
+          [
+            "neutro",
+            "Minha mãe mandou voltar. Continuo igual."
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "Igual. O rosto, de manhã.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Nada.",
+            "neutro"
+          ],
+          "r_novo": [
+            "A espuma continua.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "procurar proteína na urina",
+              "porque": "Era o passo que faltava.",
+              "quando": {
+                "exame": [
+                  "Exame de urina",
+                  "Proteína e creatinina na urina"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar os sinais para voltar antes",
+              "porque": "O risco de trombose cresce enquanto a albumina cai.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "albumina e creatinina",
+              "porque": "Medem a gravidade.",
+              "quando": {
+                "exame": [
+                  "Albumina",
+                  "Creatinina"
+                ]
+              }
+            },
+            {
+              "texto": "nefrologia com prioridade",
+              "porque": "Não dá para adiar mais.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Pode ferir o rim.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Síndrome nefrótica": {
+              "vale": 1
+            }
+          },
+          "porque": "Três semanas viraram mais tempo, e ainda ninguém mediu o que ele perde na urina."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_inchaco",
+        "rotulo": "Inchaço",
+        "pergunta": "Como está o inchaço?",
+        "outras": [
+          [
+            "As pernas",
+            "E as pernas, como ficaram?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que usou",
+        "pergunta": "O que tomou ou usou, e como?",
+        "outras": [
+          [
+            "Jeito de usar",
+            "Usou o quê? De que jeito?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: falta de ar, tontura, febre?",
+        "outras": [
+          [
+            "Outra coisa",
+            "Surgiu mais alguma coisa: falta de ar, tontura, febre?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "39405a",
+    "pele": "c08a62",
+    "sapato": "e8e6df"
+  },
+  "braco": {
+    "circunferencia": 28
+  },
+  "andar": {
+    "vel": 0.97
+  }
+}

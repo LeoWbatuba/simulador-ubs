@@ -49,7 +49,7 @@ func atender(id: String, remedios: Dictionary) -> void: # do consultório até a
 func _regras() -> void:
 	var f := Farmacia.new()
 	confere("todo remédio que se receita está numa das farmácias", Ficha.ler("res://dados/condutas.json").remedios.values().all(func(g: Array) -> bool: return g.all(func(r: String) -> bool: return Farmacia.descricao(r) != "")))
-	confere("sertralina não é do SUS", not Farmacia.do_sus("Sertralina") and f.situacao("Sertralina") == "fora do SUS")
+	confere("sertralina não é do SUS", not Farmacia.do_sus("Sertralina") and f.situacao("Sertralina") == "não vem à UBS")
 	f.receitar("x", ["Losartana", "Azitromicina", "Tramadol"])
 	confere("entrega o que tem", f.entregar("x", "Losartana") and f.tem("Losartana") == 2)
 	confere("não entrega duas vezes, nem o que falta, nem o que não é do SUS", not f.entregar("x", "Losartana") and not f.entregar("x", "Azitromicina") and not f.entregar("x", "Tramadol"))
@@ -88,9 +88,53 @@ func _regras() -> void:
 	var agora: int = f.estoque.values().reduce(func(x: int, y: int) -> int: return x + y, 0)
 	confere("o bairro também gasta (%d)" % (antes - agora), agora < antes and f.estoque.values().min() >= 0)
 
+func _tudo_que_se_receita() -> void: # caso novo com remédio novo: ele precisa de um lugar na farmácia
+	var grupos: Dictionary = Ficha.ler("res://dados/condutas.json").remedios
+	var orfaos := []
+	for g: String in grupos:
+		for r: String in grupos[g]:
+			if Farmacia.descricao(r) == "" or Farmacia.do_sus(r) != Farmacia.dados.estoque.has(r):
+				orfaos.append(r)
+	confere("todo remédio que se receita existe na farmácia %s" % [orfaos], orfaos.is_empty())
+
+func _com_acompanhante() -> void: # a receita é da criança, e quem espera e recebe é a mãe, com ela ao lado
+	var a: Agenda = jogo.agenda
+	var u: Unidade = jogo.unidade
+	var caso: Dictionary = Ficha.ler(Agenda.caminho("caio"))
+	a.farmacia.guardar_remedio("Amoxicilina")
+	a.farmacia.estoque["Amoxicilina"] = 3
+	a.farmacia.receitar("caio", ["Amoxicilina"])
+	u.despedir(caso)
+	var mae: Pessoa = u.na_farmacia.get("caio")
+	var filho: Pessoa = u._junto_no_balcao.get("caio")
+	confere("a mãe vai ao balcão com o filho", mae != null and mae.id == "mae_do_caio" and filho != null and filho.id == "caio")
+	var avisos := []
+	var anota := func(id: String) -> void: avisos.append(id)
+	u.chegou_ao_balcao.connect(anota)
+	for i in 2400:
+		if mae.fazendo == Pessoa.PARADA and filho.fazendo == Pessoa.PARADA:
+			break
+		await process_frame
+	u.chegou_ao_balcao.disconnect(anota)
+	confere("chegam os dois, lado a lado, e o aviso é um só", avisos == ["caio"] and mae.position.distance_to(filho.position) < 0.8 and u.livre(filho.position))
+	jogo.sala.ir_para(Vector3(-8.6, 0, -6.4), Vector2(75, -6))
+	jogo._calar()
+	jogo.recado.hide()
+	await foto("d_mae_e_filho")
+	u.atualizar(true)
+	confere("ninguém aparece dobrado", u.na_farmacia.size() == 1 and u.na_farmacia.caio == mae)
+	jogo.usar("Farmácia")
+	await quadros()
+	botoes("Entregar remédio")[0].pressed.emit()
+	await quadros()
+	jogo.painel.fechar()
+	confere("com o remédio na mão, vão embora juntos", mae.get_meta("rumo") == "casa" and filho.get_meta("rumo") == "casa" and u.na_farmacia.is_empty() and u._junto_no_balcao.is_empty())
+	await quadros()
+
 func _rodar() -> void:
 	seed(3)
 	_regras()
+	_tudo_que_se_receita()
 	limpar(RAIZ)
 	jogo = load("res://cenas/jogo.tscn").instantiate()
 	jogo.raiz_dos_dados = RAIZ
@@ -219,6 +263,8 @@ func _rodar() -> void:
 	confere("fecha mesmo assim, e a pessoa vai embora", not a.aberta and a.farmacia.receitas.is_empty())
 	await quadros()
 	confere("não sobra ninguém no balcão", u.na_farmacia.is_empty())
+	jogo.ir_para_a_ubs(true)
+	await _com_acompanhante()
 	limpar(RAIZ)
 	print("falhas: %d" % falhas)
 	quit(1 if falhas else 0)

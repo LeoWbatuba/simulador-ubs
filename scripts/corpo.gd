@@ -18,14 +18,14 @@ const PISCAR := 1
 static var _caminhadas := {}
 static var _alturas := {}
 
-static func folha(id: String) -> Sprite3D:
+static func folha(id: String, altura_relativa := 1.0) -> Sprite3D: # criança é o mesmo desenho, menor
 	var s := Sprite3D.new()
 	s.texture = load("res://arte/corpos/%s.png" % id)
 	s.hframes = COLUNAS
 	s.vframes = s.texture.get_height() / QUADRO.y
 	s.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	s.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
-	s.pixel_size = Pessoa.ESCALA
+	s.pixel_size = Pessoa.ESCALA * altura_relativa
 	s.offset.y = CHAO - QUADRO.y / 2.0 # a origem fica no chão
 	return s
 

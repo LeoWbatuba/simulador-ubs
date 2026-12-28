@@ -333,7 +333,7 @@ func chamar(id: String) -> void:
 	avisar("Você", "%s?" % f.caso.nome)
 
 func _esperar_sentar() -> void: # a consulta começa, e a porta se fecha, quando os dois estão sentados
-	if unidade.chamada and unidade.chamada.sentada >= 1.0 and unidade.chamada.fazendo == Pessoa.PARADA and unidade.chamada.position.z > Unidade.Z1:
+	if unidade.chegaram():
 		unidade.recolher()
 		sala.sentar(ficha.caso)
 	if sala.paciente and (sala.sentado or painel or fala >= 0): # conversar em pé também conta
@@ -605,7 +605,7 @@ func usar(nome: String) -> void:
 		"computador":
 			computador("Prontuário" if ficha else "Agenda")
 		"esfigmo": _abrir(load("res://scripts/painel_pressao.gd").new())
-		"estetoscopio": _abrir_lista("Exame físico e escalas", ficha.caso.exame, "Vai para os achados do prontuário. As escalas demoram mais.", true)
+		"estetoscopio": _abrir_lista("Exame físico e escalas", ficha.caso.exame, "Vai para os achados do prontuário. As escalas demoram mais.", true, ficha.caso.get("exame_depois", {}))
 		"armario":
 			var f: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://dados/farmacia.json"))
 			_abrir_lista("Armário de medicamentos", f.itens, f.fonte, false)
@@ -665,12 +665,13 @@ func _ao_fechar_ajuda() -> void:
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
-func _abrir_lista(titulo: String, itens: Dictionary, rodape: String, registra: bool) -> void:
+func _abrir_lista(titulo: String, itens: Dictionary, rodape: String, registra: bool, depois := {}) -> void:
 	var p: Painel = load("res://scripts/painel_lista.gd").new()
 	p.titulo = titulo
 	p.itens = itens
 	p.rodape = rodape
 	p.registra = registra
+	p.depois = depois
 	_abrir(p)
 
 func _abrir(p: Painel, f := ficha) -> void:

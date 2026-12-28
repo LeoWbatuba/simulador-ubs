@@ -48,8 +48,11 @@
     "Hipotensão postural",
     "Insuficiência cardíaca",
     "Doença coronariana",
+    "Síndrome coronariana aguda",
     "Arritmia",
-    "Varizes e má circulação"
+    "Varizes e má circulação",
+    "Trombose venosa profunda",
+    "Embolia pulmonar"
   ],
   "Respiratório": [
     "Asma",
@@ -59,13 +62,22 @@
     "Sinusite",
     "Pneumonia",
     "Tuberculose",
-    "Gripe ou resfriado"
+    "Gripe ou resfriado",
+    "Faringite viral",
+    "Amigdalite estreptocócica",
+    "Abscesso peritonsilar",
+    "Laringite"
   ],
   "Digestivo e urinário": [
     "Refluxo",
+    "Dispepsia não investigada",
+    "Dispepsia por anti-inflamatório",
+    "Dispepsia com sinais de alarme",
     "Gastrite",
     "Úlcera péptica",
     "Hemorragia digestiva alta",
+    "Cólica biliar",
+    "Colecistite",
     "Constipação funcional",
     "Intestino irritável",
     "Doença do fígado",
@@ -75,6 +87,7 @@
     "Lesão renal aguda",
     "Aumento da próstata",
     "Doença renal crônica",
+    "Síndrome nefrótica",
     "Bexiga hiperativa"
   ],
   "Gestação": [
@@ -91,8 +104,13 @@
     "Leptospirose",
     "Dor de dente",
     "HIV",
+    "Infecção aguda pelo HIV",
     "Sífilis",
     "Hepatite viral",
+    "Mononucleose",
+    "Toxoplasmose",
+    "Erisipela",
+    "Celulite",
     "Câncer"
   ],
   "Ossos e músculos": [
@@ -108,6 +126,8 @@
   ],
   "Remédios e drogas": [
     "Efeito adverso de remédio",
+    "Anafilaxia",
+    "Edema por medicamento",
     "Interação entre remédios",
     "Uso irregular do remédio",
     "Síndrome serotoninérgica",

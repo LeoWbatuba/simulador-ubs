@@ -17,7 +17,25 @@
     "neide",
     "fabio",
     "camila",
-    "leandro"
+    "leandro",
+    "priscila",
+    "caio",
+    "julia",
+    "wesley",
+    "rita",
+    "diego",
+    "lucia",
+    "jorge",
+    "dalva",
+    "nilton",
+    "helio",
+    "tereza",
+    "sonia",
+    "geraldo",
+    "vera",
+    "luana",
+    "igor",
+    "fatima"
   ],
   "pares": [
     {
@@ -68,6 +86,97 @@
         "marcio"
       ],
       "texto": "Neide usava fluoxetina com anti-inflamatório, e Márcio, fluoxetina com tramadol. Trocar o tramadol dele por ibuprofeno levaria ao problema dela."
+    },
+    {
+      "ids": [
+        "caio",
+        "rita"
+      ],
+      "texto": "Caio e Rita tinham a mesma doença, o mesmo exame e quase a mesma conta no escore. Mudou uma resposta, a da reação à penicilina, e o tratamento de um virou perigo para a outra."
+    },
+    {
+      "ids": [
+        "julia",
+        "diego"
+      ],
+      "texto": "Júlia e Diego tinham febre arrastada, cansaço e linfonodos. Nela, os caroços ficavam atrás do pescoço e o namorado adoeceu antes. Nele, havia manchas no tronco, úlceras na boca e uma exposição há três semanas. Os quadros se sobrepõem tanto que o teste de HIV cabia nos dois."
+    },
+    {
+      "ids": [
+        "caio",
+        "julia"
+      ],
+      "texto": "As placas de Caio e de Júlia eram iguais. O tempo separou: um dia nele, dez nela. O mesmo antibiótico que protegia o coração dele cobriria o corpo dela de manchas."
+    },
+    {
+      "ids": [
+        "rita",
+        "wesley"
+      ],
+      "texto": "Rita e Wesley somavam quatro pontos no escore. Ela precisava de antibiótico, ele precisava de drenagem. O escore responde se é estreptococo, e não pergunta se há pus."
+    },
+    {
+      "ids": [
+        "lucia",
+        "dalva"
+      ],
+      "texto": "Lúcia e Dalva tinham dois meses de queixa e se sentiam cheias. A idade, o peso perdido e a comida que para no meio mudaram a pressa: numa, a endoscopia era dispensável; na outra, não podia esperar."
+    },
+    {
+      "ids": [
+        "lucia",
+        "jorge"
+      ],
+      "texto": "Lúcia e Jorge deram quase as mesmas respostas. A diferença estava no remédio para dor, que ele contou sem dar importância. Nela se testa ou se trata; nele, primeiro se tira a causa."
+    },
+    {
+      "ids": [
+        "helio",
+        "nilton"
+      ],
+      "texto": "Hélio e Nilton tinham queimação que sobe. A de Hélio vinha ao deitar. A de Nilton veio na ladeira, com suor frio, e a barriga não doía ao apertar."
+    },
+    {
+      "ids": [
+        "tereza",
+        "nilton"
+      ],
+      "texto": "Tereza e Nilton tinham dor em crises, no mesmo lugar. A dela vinha depois da fritura e passava por completo. A dele vinha no esforço, e naquele dia não passou."
+    },
+    {
+      "ids": [
+        "jorge",
+        "neide"
+      ],
+      "texto": "Jorge e Neide usavam anti-inflamatório por causa de uma dor. Ele chegou com queimação, antes de sangrar. O omeprazol sem suspender o naproxeno o levaria ao caminho dela."
+    },
+    {
+      "ids": [
+        "sonia",
+        "geraldo"
+      ],
+      "texto": "Sônia e Geraldo incharam dos dois lados, há três semanas, depois de algo mudar nos remédios. O travesseiro separou os dois: ela dormia com um, ele com três. Só nele a furosemida trata a causa."
+    },
+    {
+      "ids": [
+        "luana",
+        "fatima"
+      ],
+      "texto": "Luana e Fátima tinham uma perna só, há dois dias, quente e dolorida. Numa doía fundo, na panturrilha. Na outra doía a pele, com borda e febre. A separação não é perfeita: trombose também pode dar febre baixa."
+    },
+    {
+      "ids": [
+        "geraldo",
+        "igor"
+      ],
+      "texto": "Geraldo e Igor retinham líquido e ganharam peso. Um não conseguia deitar. O outro deitava bem e acordava com o rosto inchado. Num, a pista estava no pescoço. No outro, na urina."
+    },
+    {
+      "ids": [
+        "vera",
+        "luana"
+      ],
+      "texto": "Vera e Luana tinham a perna esquerda pior. A de Vera levou anos e sumia de noite. A de Luana tinha dois dias."
     }
   ]
 }

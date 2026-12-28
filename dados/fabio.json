@@ -324,6 +324,7 @@
           "sem_remedio": [
             "Ibuprofeno",
             "Diclofenaco",
+            "Naproxeno",
             "Ácido acetilsalicílico",
             "Prednisona"
           ]
@@ -402,6 +403,7 @@
           "remedio": [
             "Ibuprofeno",
             "Diclofenaco",
+            "Naproxeno",
             "Ácido acetilsalicílico",
             "Prednisona"
           ]
@@ -535,6 +537,7 @@
                 "remedio": [
                   "Ibuprofeno",
                   "Diclofenaco",
+                  "Naproxeno",
                   "Ácido acetilsalicílico"
                 ]
               }
@@ -566,6 +569,7 @@
           "remedio": [
             "Ibuprofeno",
             "Diclofenaco",
+            "Naproxeno",
             "Ácido acetilsalicílico",
             "Prednisona"
           ]
@@ -619,6 +623,7 @@
                 "sem_remedio": [
                   "Ibuprofeno",
                   "Diclofenaco",
+                  "Naproxeno",
                   "Ácido acetilsalicílico",
                   "Prednisona"
                 ]
@@ -769,6 +774,7 @@
                 "remedio": [
                   "Ibuprofeno",
                   "Diclofenaco",
+                  "Naproxeno",
                   "Ácido acetilsalicílico",
                   "Prednisona"
                 ]
@@ -885,6 +891,7 @@
                 "remedio": [
                   "Ibuprofeno",
                   "Diclofenaco",
+                  "Naproxeno",
                   "Ácido acetilsalicílico",
                   "Prednisona"
                 ]
@@ -983,6 +990,7 @@
                 "remedio": [
                   "Ibuprofeno",
                   "Diclofenaco",
+                  "Naproxeno",
                   "Ácido acetilsalicílico",
                   "Prednisona"
                 ]

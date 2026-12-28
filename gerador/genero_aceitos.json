@@ -1,5 +1,35 @@
 [
 [
+"caio",
+"boa",
+"Boa."
+],
+[
+"caio",
+"boa",
+"Ele melhorou. Isso não torna a escolha boa: há estreptococo "
+],
+[
+"caio",
+"ela",
+"Ela fez o que parecia certo: parou quando ele sarou."
+],
+[
+"caio",
+"ela",
+"Ele melhorou. Isso não torna a escolha boa: há estreptococo "
+],
+[
+"caio",
+"ela",
+"É a causa mais comum de dor de garganta, mesmo na criança. T"
+],
+[
+"caio",
+"sozinha",
+"Melhorou sozinha."
+],
+[
 "camila",
 "bom",
 "Bom estado geral, casaco largo. Orientada."
@@ -35,6 +65,51 @@
 "Entrou algum remédio novo, mesmo de pronto-socorro?"
 ],
 [
+"dalva",
+"lento",
+"As mucosas estão pálidas. Pode ser sangramento lento da lesã"
+],
+[
+"dalva",
+"perdido",
+"Peso perdido sem querer"
+],
+[
+"dalva",
+"sozinho",
+"Queixa nova aos 66 anos, seis quilos a menos, comida que par"
+],
+[
+"diego",
+"boa",
+"Boa."
+],
+[
+"diego",
+"nela",
+"O quadro se sobrepõe. Úlceras na boca são menos comuns nela."
+],
+[
+"diego",
+"sozinha",
+"A infecção aguda pelo HIV também passa sozinha, e isso não q"
+],
+[
+"diego",
+"sozinha",
+"O teste procura anticorpo, e na terceira semana ele pode não"
+],
+[
+"diego",
+"sozinha",
+"Sarou sozinha."
+],
+[
+"diego",
+"vermelha",
+"Vermelha, sem placas. Duas úlceras rasas por dentro da boche"
+],
+[
 "edson",
 "ela",
 "Com a minha mulher? Não. Ela acha que é com ela."
@@ -60,6 +135,86 @@
 "Também dá febre e dor, mas o que domina é a articulação, inc"
 ],
 [
+"fatima",
+"bom",
+"Bom estado geral. Orientada."
+],
+[
+"fatima",
+"vermelho",
+"Olha a linha da caneta. O vermelho fugiu dela."
+],
+[
+"geraldo",
+"ela",
+"Aqui sobra sal e água, e é isso que ela tira."
+],
+[
+"geraldo",
+"nela",
+"Sente dor ou calor nela? Teve febre?"
+],
+[
+"geraldo",
+"segura",
+"Um tira o sal, o outro segura."
+],
+[
+"geraldo",
+"vermelha",
+"Dói? Está vermelha ou quente? Teve febre?"
+],
+[
+"helio",
+"ela",
+"Como ela aparece? Fica quanto tempo?"
+],
+[
+"helio",
+"ela",
+"Como ela vem"
+],
+[
+"helio",
+"ela",
+"Em que hora ela vem, e quanto tempo fica?"
+],
+[
+"helio",
+"ela",
+"Junto com ela, vem suor, falta de ar ou dor que anda?"
+],
+[
+"helio",
+"segura",
+"Conseguiu parar. O que segura agora é a rotina."
+],
+[
+"igor",
+"dolorida",
+"Direita inchada até a coxa, dolorida atrás do joelho. Esquer"
+],
+[
+"igor",
+"inchada",
+"Direita inchada até a coxa, dolorida atrás do joelho. Esquer"
+],
+[
+"igor",
+"nela",
+"Sente dor ou calor nela? Teve febre?"
+],
+[
+"igor",
+"segura",
+"Rosto inchado de manhã, pernas à tarde, urina que espuma e o"
+],
+[
+"igor",
+"vermelha",
+"Dói? Está vermelha ou quente? Teve febre?"
+],
+[
 "ivone",
 "ele",
 "Que eu nunca mais vou saber quem sou sem ele."
@@ -83,6 +238,71 @@
 "ivone",
 "tranquilo",
 "Tranquilo. Até enjoei de falar disso."
+],
+[
+"jorge",
+"calada",
+"É assim que a úlcera calada aparece."
+],
+[
+"jorge",
+"ela",
+"Como ela aparece? Fica quanto tempo?"
+],
+[
+"jorge",
+"ela",
+"Como ela vem"
+],
+[
+"jorge",
+"ela",
+"Em que hora ela vem, e quanto tempo fica?"
+],
+[
+"jorge",
+"ela",
+"Fezes pretas, palidez e pulso rápido em quem nunca parou o n"
+],
+[
+"jorge",
+"ela",
+"Junto com ela, vem suor, falta de ar ou dor que anda?"
+],
+[
+"jorge",
+"ela",
+"Sem o naproxeno, o estômago cicatrizou. Agora a dor de base "
+],
+[
+"jorge",
+"ela",
+"É a dor de base. Se ela não for tratada de outro jeito, o na"
+],
+[
+"jorge",
+"ela",
+"É por ela que ele toma."
+],
+[
+"jorge",
+"tratada",
+"A úlcera sangrou e foi tratada. O que evita a próxima é nunc"
+],
+[
+"jorge",
+"tratada",
+"É a dor de base. Se ela não for tratada de outro jeito, o na"
+],
+[
+"julia",
+"ele",
+"Dez dias, exaustão e linfonodo atrás do pescoço, em alguém d"
+],
+[
+"julia",
+"ele",
+"O baço pode aumentar e se romper com uma pancada. Não palpar"
 ],
 [
 "lourdes",
@@ -113,6 +333,36 @@
 "lourdes",
 "sozinho",
 "Antidepressivo sozinho pode precipitar mania no transtorno b"
+],
+[
+"luana",
+"bom",
+"Bom estado geral, apoia menos a perna esquerda. Orientada."
+],
+[
+"luana",
+"bom",
+"Bom estado geral. Orientada."
+],
+[
+"luana",
+"parado",
+"parado"
+],
+[
+"luana",
+"tratado",
+"Uma perna só, de repente, 4 cm mais grossa, dolorida no traj"
+],
+[
+"lucia",
+"bom",
+"Bom estado geral. Orientada."
+],
+[
+"lucia",
+"ele",
+"20 mg de 12 em 12 horas. Aqui ele ajuda os antibióticos."
 ],
 [
 "marcio",
@@ -200,14 +450,94 @@
 "O que o senhor passou."
 ],
 [
+"nilton",
+"ela",
+"Como ela aparece? Fica quanto tempo?"
+],
+[
+"nilton",
+"ela",
+"Como ela vem"
+],
+[
+"nilton",
+"ela",
+"Em que hora ela vem, e quanto tempo fica?"
+],
+[
+"nilton",
+"ela",
+"Junto com ela, vem suor, falta de ar ou dor que anda?"
+],
+[
 "osvaldo",
 "boa",
 "Pressão. Estava boa, não sei o que deu."
 ],
 [
+"priscila",
+"bom",
+"Bom estado geral, rouca. Tosse durante a consulta. Orientada"
+],
+[
+"priscila",
+"bom",
+"Bom estado geral. Orientada."
+],
+[
+"priscila",
+"ele",
+"Ele não encurta doença viral."
+],
+[
+"priscila",
+"ele",
+"Meu irmão, semana passada. Ele não veio ao médico."
+],
+[
+"priscila",
+"sozinho",
+"Tosse, coriza e rouquidão, sem febre, sem placas e sem linfo"
+],
+[
+"priscila",
+"sozinho",
+"explicar que passaria sozinho"
+],
+[
+"rita",
+"bom",
+"Bom estado geral. Orientada."
+],
+[
+"rita",
+"corado",
+"Abatida, rosto corado. Orientada."
+],
+[
+"rita",
+"inchado",
+"Lábio inchado, placas na pele, chiado e pressão baixa minuto"
+],
+[
+"rita",
+"sozinho",
+"\"Alérgica\" sozinho não diz se foi enjoo ou choque. O próximo"
+],
+[
 "rosa",
 "pronto",
 "Entrou algum remédio novo, mesmo de pronto-socorro?"
+],
+[
+"sonia",
+"bom",
+"Bom estado geral. Orientada."
+],
+[
+"sonia",
+"parado",
+"parado"
 ],
 [
 "tais",
@@ -255,6 +585,26 @@
 "nenhum antidepressivo sozinho"
 ],
 [
+"tereza",
+"bom",
+"Bom estado geral, sem dor agora. Orientada."
+],
+[
+"tereza",
+"bom",
+"Bom estado geral. Orientada."
+],
+[
+"tereza",
+"bom",
+"Dor de um dia inteiro, febre e dor do lado direito que prend"
+],
+[
+"tereza",
+"dele",
+"Ela precisa dele hoje."
+],
+[
 "valdir",
 "dela",
 "Só o Rivotril dela, um vidrinho."
@@ -293,5 +643,20 @@
 "valdir",
 "tratada",
 "Tratada a causa, a sonolência e o humor melhoraram juntos."
+],
+[
+"vera",
+"bom",
+"Bom estado geral. Orientada."
+],
+[
+"vera",
+"parado",
+"parado"
+],
+[
+"wesley",
+"segura",
+"Voz abafada, cabeça inclinada, segura um lenço. Orientado."
 ]
 ]

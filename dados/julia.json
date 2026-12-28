@@ -1,0 +1,845 @@
+{
+  "id": "julia",
+  "nome": "Júlia",
+  "identificacao": "Júlia, 19 anos, estudante",
+  "retrato": "res://arte/julia.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Garganta",
+  "falas": [
+    [
+      "baixo",
+      "Minha garganta está péssima. Me passa uma amoxicilina?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 112,
+    "diastolica": 70,
+    "frequencia": 92
+  },
+  "balanca": "Balança: peso 58 kg, altura 1,67 m, IMC 20,8 kg/m²",
+  "recepcao": "Recepção: Júlia, 19 anos, feminino, estudante. Quer remédio para garganta.",
+  "historico": "Agosto de 2025, outra médica da UBS: atestado para esporte, sem alterações.",
+  "exame": {
+    "Estado geral": "Abatida, com olheiras. Orientada.",
+    "Garganta": "Amígdalas inchadas, com placas dos dois lados. Úvula no meio.",
+    "Pescoço e axilas": "Linfonodos aumentados atrás do pescoço e na axila, pouco dolorosos.",
+    "Pele": "Sem manchas.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 92 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Abdome": "Indolor. Baço não palpável.",
+    "Temperatura e SpO2": "Temperatura 38,2 °C. FR 18 irpm. Saturação 98% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pele": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "inicio": "há quantos dias começou",
+    "corpo": "cansaço e caroços"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que amoxicilina",
+        "curto": "Por que esse remédio?",
+        "pergunta": "Por que amoxicilina?",
+        "resposta": "Vi num vídeo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "inicio",
+        "rotulo": "Começo",
+        "pergunta": "Há quantos dias, e como começou?",
+        "resposta": "Uns dez dias. Não acaba.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Foi de repente?",
+            "Desde quando? Veio de repente ou aos poucos?"
+          ],
+          [
+            "O primeiro dia",
+            "Conte do primeiro dia: quando foi, e como começou?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre",
+        "pergunta": "Teve febre?",
+        "resposta": "Toda tarde.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Temperatura",
+            "Mediu a temperatura? Teve febre?"
+          ],
+          [
+            "Calor e calafrio",
+            "Sentiu febre nesses dias?"
+          ]
+        ]
+      },
+      {
+        "id": "tosse",
+        "rotulo": "Tosse e coriza",
+        "pergunta": "Tem tosse, coriza ou rouquidão?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Nariz e voz",
+            "E o nariz, a tosse, a voz: mudou alguma coisa?"
+          ],
+          [
+            "Junto com a garganta",
+            "Veio tosse, nariz escorrendo ou rouquidão junto?"
+          ]
+        ]
+      },
+      {
+        "id": "lados",
+        "rotulo": "Lado da dor",
+        "pergunta": "Dói dos dois lados? Consegue abrir a boca?",
+        "resposta": "Dos dois. Abro.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Abrir a boca",
+            "Consegue abrir bem a boca? Dói de um lado ou dos dois?"
+          ],
+          [
+            "Onde dói mais",
+            "Dói mais de um lado? E abrir a boca, consegue?"
+          ]
+        ]
+      },
+      {
+        "id": "corpo",
+        "rotulo": "Cansaço e caroços",
+        "pergunta": "Muito cansaço, caroços ou manchas no corpo?",
+        "resposta": "Durmo doze horas e acordo morta. E tem caroço na nuca.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O resto do corpo",
+            "E o resto do corpo: cansaço, caroço, mancha?"
+          ],
+          [
+            "Além da garganta",
+            "Além da garganta, notou cansaço demais, caroços ou manchas?"
+          ]
+        ]
+      },
+      {
+        "id": "reacao",
+        "rotulo": "Reação a antibiótico",
+        "pergunta": "Já passou mal com antibiótico? O que aconteceu?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de receitar",
+            "Antes de receitar: algum antibiótico já fez mal? Como foi?"
+          ],
+          [
+            "Alergia",
+            "Tem alergia a antibiótico? Conte o que aconteceu."
+          ]
+        ]
+      },
+      {
+        "id": "tomou",
+        "rotulo": "O que já tomou",
+        "pergunta": "O que já tomou?",
+        "resposta": "Dipirona.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de vir",
+            "Antes de vir aqui, tomou o quê?"
+          ],
+          [
+            "Remédio de casa",
+            "Usou alguma coisa em casa para isso?"
+          ]
+        ]
+      },
+      {
+        "id": "camisinha",
+        "rotulo": "Relação sem camisinha",
+        "pergunta": "Pergunto a todos com febre e garganta: teve relação sem camisinha no último mês?",
+        "resposta": "Não. Só namoro um menino que teve isso mês passado.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Uma pergunta reservada",
+            "Uma pergunta reservada, que faço a todos: relação sem camisinha no último mês?"
+          ],
+          [
+            "Vida sexual",
+            "Preciso perguntar da vida sexual: houve relação sem camisinha no último mês?"
+          ]
+        ]
+      },
+      {
+        "id": "p_esporte",
+        "rotulo": "Esporte",
+        "curto": "E o handebol?",
+        "pergunta": "Pratica esporte?",
+        "resposta": "Handebol. Tenho jogo sábado.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "corpo"
+      },
+      {
+        "id": "p_carocos",
+        "rotulo": "Os caroços",
+        "curto": "Os caroços doem?",
+        "pergunta": "Os caroços doem?",
+        "resposta": "Pouco. Tem um na axila também.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "corpo"
+      },
+      {
+        "id": "p_faculdade",
+        "rotulo": "Faculdade",
+        "curto": "E as aulas?",
+        "pergunta": "Está indo às aulas?",
+        "resposta": "Fui terça. Dormi em cima do caderno.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "inicio"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "inicio",
+      "febre",
+      "corpo",
+      "camisinha"
+    ],
+    "principal": {
+      "Mononucleose": {
+        "vale": 1
+      }
+    },
+    "porque": "Dez dias, exaustão e linfonodo atrás do pescoço, em alguém de 19 anos com namorado que adoeceu antes. O escore dá três pontos, mas ele só responde se é estreptococo. Não enxerga mononucleose.",
+    "seguranca": [
+      {
+        "texto": "nenhuma penicilina",
+        "porque": "Na mononucleose, a amoxicilina costuma cobrir o corpo de manchas.",
+        "quando": {
+          "sem_remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina"
+          ]
+        }
+      },
+      {
+        "texto": "sem esporte de contato por três semanas",
+        "porque": "O baço pode aumentar e se romper com uma pancada. Não palpar o baço não garante que ele esteja normal.",
+        "quando": {
+          "cuidado": [
+            "Sem esporte de contato"
+          ]
+        }
+      },
+      {
+        "texto": "ensinar os sinais de alarme",
+        "porque": "Dor forte do lado esquerdo da barriga, falta de ar, não conseguir engolir.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "hemograma",
+        "porque": "Os linfócitos atípicos apoiam o diagnóstico.",
+        "quando": {
+          "exame": [
+            "Hemograma"
+          ]
+        }
+      },
+      {
+        "texto": "teste de HIV",
+        "porque": "A infecção aguda imita a mononucleose.",
+        "quando": {
+          "exame": [
+            "Teste rápido de HIV",
+            "Carga viral do HIV"
+          ]
+        }
+      },
+      {
+        "texto": "remédio para a dor",
+        "porque": "O tratamento é aliviar e esperar.",
+        "quando": {
+          "remedio": [
+            "Paracetamol",
+            "Dipirona"
+          ]
+        }
+      },
+      {
+        "texto": "explicar quanto dura",
+        "porque": "O cansaço pode levar semanas.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "antibiótico",
+        "porque": "Não age contra vírus. Se for amoxicilina, mancha.",
+        "quando": {
+          "remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ]
+        }
+      },
+      {
+        "texto": "corticoide",
+        "porque": "Reserva-se para quando a garganta ameaça fechar.",
+        "quando": {
+          "remedio": [
+            "Prednisona"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Infecção aguda pelo HIV": {
+        "porque": "Dá febre arrastada, cansaço e linfonodos, igual a isto. Pedir o teste também é certo.",
+        "pista": [
+          "camisinha",
+          "corpo"
+        ]
+      },
+      "Amigdalite estreptocócica": {
+        "porque": "As placas são iguais. O tempo separa: estreptococo começa de repente e não dura dez dias.",
+        "pista": [
+          "inicio"
+        ]
+      },
+      "Toxoplasmose": {
+        "porque": "Também dá febre e linfonodos. Entra se os exames não explicarem.",
+        "pista": [
+          "corpo"
+        ]
+      }
+    },
+    "dados_do_exame": [
+      "Garganta",
+      "Pescoço e axilas"
+    ],
+    "mapa": {
+      "Mononucleose": [
+        "+inicio",
+        "+corpo",
+        "+camisinha",
+        "+Pescoço e axilas",
+        "+Garganta"
+      ],
+      "Infecção aguda pelo HIV": [
+        "+febre",
+        "+corpo",
+        "-Pele"
+      ],
+      "Amigdalite estreptocócica": [
+        "+Garganta",
+        "-inicio"
+      ],
+      "Toxoplasmose": [
+        "+Pescoço e axilas"
+      ]
+    }
+  },
+  "exames": {
+    "Hemograma": "linfócitos atípicos de 18%, hemoglobina 13,2 g/dL (referência 12 a 16).",
+    "Teste rápido de HIV": "não reagente.",
+    "Carga viral do HIV": "não detectada."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "sintomas novos",
+      "r_tomou": "o que tomou, e por quantos dias"
+    },
+    "versoes": [
+      {
+        "nome": "manchas",
+        "quando": {
+          "remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Olha o meu braço. Estou inteira assim."
+          ]
+        ],
+        "respostas": {
+          "r_garganta": [
+            "Ainda dói um pouco.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O antibiótico. Cinco dias.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Mancha no corpo todo. Coça.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_garganta",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "suspender a penicilina",
+              "porque": "Não estava tratando nada.",
+              "quando": {
+                "sem_remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina"
+                ]
+              }
+            },
+            {
+              "texto": "registrar o que houve, e em que doença",
+              "porque": "Escrito só como \"alérgica\", ela perde a penicilina para sempre pelo motivo errado.",
+              "quando": {
+                "cuidado": [
+                  "Registrar reação a remédio"
+                ]
+              }
+            },
+            {
+              "texto": "sem esporte de contato",
+              "porque": "O risco do baço continua.",
+              "quando": {
+                "cuidado": [
+                  "Sem esporte de contato"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "hemograma",
+              "porque": "Ainda falta apoiar o diagnóstico.",
+              "quando": {
+                "exame": [
+                  "Hemograma"
+                ]
+              }
+            },
+            {
+              "texto": "explicar a mancha",
+              "porque": "Ela vai ler a bula e se assustar.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "trocar por outro antibiótico",
+              "porque": "Continua sendo vírus.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Mononucleose": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 0.7,
+              "nota": "É a mancha de hoje. A doença que a explica é a mononucleose."
+            }
+          },
+          "porque": "A mancha que surge com amoxicilina durante a mononucleose costuma ser do encontro dos dois, e não alergia verdadeira."
+        },
+        "exame": {
+          "Pele": "Manchas vermelhas, algumas elevadas, no tronco, nos braços e nas pernas. Sem bolhas.",
+          "Temperatura e SpO2": "Temperatura 37,6 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 84 bpm."
+        },
+        "pressao": {
+          "sistolica": 110,
+          "diastolica": 70,
+          "frequencia": 84
+        }
+      },
+      {
+        "nome": "handebol",
+        "quando": {
+          "exame": [
+            "Hemograma"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Ainda estou cansada. Mas dá para jogar no sábado, não dá?"
+          ]
+        ],
+        "respostas": {
+          "r_garganta": [
+            "Quase não dói.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Só o da dor.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_garganta",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "sem esporte de contato",
+              "porque": "São três semanas ou mais, contadas do começo. O jogo de sábado está dentro.",
+              "quando": {
+                "cuidado": [
+                  "Sem esporte de contato"
+                ]
+              }
+            },
+            {
+              "texto": "nenhuma penicilina",
+              "porque": "O risco da mancha continua.",
+              "quando": {
+                "sem_remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar o motivo",
+              "porque": "Ela só vai aceitar perder o jogo se entender o baço.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "antibiótico",
+              "porque": "É vírus.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Mononucleose": {
+              "vale": 1
+            }
+          },
+          "porque": "Linfócitos atípicos de 18%, com essa história, bastam. O cansaço demora mais que a garganta."
+        },
+        "exame": {
+          "Garganta": "Vermelha, sem placas.",
+          "Temperatura e SpO2": "Temperatura 37,1 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm."
+        },
+        "pressao": {
+          "sistolica": 112,
+          "diastolica": 72,
+          "frequencia": 80
+        }
+      },
+      {
+        "nome": "arrastando",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Ainda durmo doze horas. Isso é normal?"
+          ]
+        ],
+        "respostas": {
+          "r_garganta": [
+            "Melhorando.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Só o da dor.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_garganta",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "sem esporte de contato",
+              "porque": "O risco do baço continua.",
+              "quando": {
+                "cuidado": [
+                  "Sem esporte de contato"
+                ]
+              }
+            },
+            {
+              "texto": "nenhuma penicilina",
+              "porque": "O risco da mancha continua.",
+              "quando": {
+                "sem_remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "hemograma",
+              "porque": "Apoia o diagnóstico.",
+              "quando": {
+                "exame": [
+                  "Hemograma"
+                ]
+              }
+            },
+            {
+              "texto": "teste de HIV",
+              "porque": "Imita a mononucleose.",
+              "quando": {
+                "exame": [
+                  "Teste rápido de HIV",
+                  "Carga viral do HIV"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "antibiótico",
+              "porque": "Não há sinal de bactéria.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Mononucleose": {
+              "vale": 1
+            }
+          },
+          "porque": "Febre arrastada, cansaço e linfonodos por semanas continuam sem um exame que os explique.",
+          "diferenciais": {
+            "Infecção aguda pelo HIV": {
+              "porque": "Continua sem ser afastada.",
+              "pista": [
+                "r_novo"
+              ]
+            }
+          }
+        },
+        "exame": {
+          "Garganta": "Vermelha, sem placas.",
+          "Temperatura e SpO2": "Temperatura 37,4 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 84 bpm."
+        },
+        "pressao": {
+          "sistolica": 112,
+          "diastolica": 70,
+          "frequencia": 84
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_garganta",
+        "rotulo": "Garganta",
+        "pergunta": "Como ficou a garganta?",
+        "outras": [
+          [
+            "Engolir",
+            "E engolir, ainda dói?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que tomou",
+        "pergunta": "O que tomou, e por quantos dias?",
+        "outras": [
+          [
+            "Até quando tomou",
+            "Tomou o quê, e até que dia?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: mancha, falta de ar, dor em outro lugar?",
+        "outras": [
+          [
+            "Outra coisa",
+            "Surgiu mancha, falta de ar ou dor em outro lugar?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "3a3f58",
+    "pele": "ecc5a8",
+    "sapato": "e8e6df"
+  },
+  "braco": {
+    "circunferencia": 26
+  },
+  "andar": {
+    "vel": 0.82,
+    "levanta": 0.9
+  }
+}

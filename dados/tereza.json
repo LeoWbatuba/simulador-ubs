@@ -1,0 +1,953 @@
+{
+  "id": "tereza",
+  "nome": "Tereza",
+  "identificacao": "Tereza, 45 anos, cabeleireira",
+  "retrato": "res://arte/tereza.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Estômago",
+  "falas": [
+    [
+      "neutro",
+      "Queima aqui na boca do estômago. Me dá um omeprazol?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 124,
+    "diastolica": 78,
+    "frequencia": 76
+  },
+  "balanca": "Balança: peso 77 kg, altura 1,60 m, IMC 30,1 kg/m²",
+  "recepcao": "Recepção: Tereza, 45 anos, feminino, cabeleireira. Quer remédio para o estômago.",
+  "historico": "Março de 2024, outra médica da UBS: exames de rotina, sem alterações.",
+  "exame": {
+    "Estado geral": "Bom estado geral, sem dor agora. Orientada.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Abdome": "Indolor. Sem massas.",
+    "Eletro na hora": "Ritmo sinusal. Segmento ST na linha de base.",
+    "Eletro repetido": "Ritmo sinusal. Segmento ST na linha de base.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 99% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Eletro na hora": [
+      "Objetivo"
+    ],
+    "Eletro repetido": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "quando": "quando vem, e quanto dura",
+    "comida": "comida e deitar"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que omeprazol",
+        "curto": "Por que esse remédio?",
+        "pergunta": "Por que omeprazol?",
+        "resposta": "A moça da farmácia falou.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Tempo de queixa",
+        "pergunta": "Há quanto tempo sente isso?",
+        "resposta": "Uns dois meses. Vem e vai.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando começou",
+            "Quando foi que isso começou?"
+          ],
+          [
+            "Desde quando",
+            "Desde quando vem essa queimação?"
+          ]
+        ]
+      },
+      {
+        "id": "quando",
+        "rotulo": "Hora e duração",
+        "pergunta": "O que estava fazendo quando começou? Quanto dura?",
+        "resposta": "Umas duas horas depois da janta. Aperta, dura uma hora e some.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Como ela vem",
+            "Em que hora ela vem, e quanto tempo fica?"
+          ],
+          [
+            "Como aparece",
+            "Como ela aparece? Fica quanto tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "comida",
+        "rotulo": "Comida e deitar",
+        "pergunta": "Piora com comida, ou quando deita?",
+        "resposta": "Fritura é certeza.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que piora",
+            "O que piora: comer, deitar?"
+          ],
+          [
+            "Depois de comer",
+            "E a comida, faz diferença? E deitar?"
+          ]
+        ]
+      },
+      {
+        "id": "dor",
+        "rotulo": "Remédio para dor",
+        "pergunta": "Toma remédio para dor? E AAS?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Dor e AAS",
+            "Algum remédio para dor, de vez em quando que seja? E AAS?"
+          ],
+          [
+            "Comprimido para dor",
+            "Usa comprimido para alguma dor? Ou AAS?"
+          ]
+        ]
+      },
+      {
+        "id": "alarme",
+        "rotulo": "Peso, vômito e engolir",
+        "pergunta": "Emagreceu? A comida para no meio? Vomita?",
+        "resposta": "Uma vez vomitei.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Engolir e peso",
+            "A comida desce bem? O peso mudou? Teve vômito?"
+          ],
+          [
+            "Peso e comida",
+            "A roupa ficou larga? A comida entala? Vomitou?"
+          ]
+        ]
+      },
+      {
+        "id": "junto",
+        "rotulo": "O que vem junto",
+        "pergunta": "Vem suor, falta de ar ou dor no braço junto?",
+        "resposta": "Não. Mas vai pras costas.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Na hora da queimação",
+            "Na hora da queimação, vem suor, falta de ar, dor em outro lugar?"
+          ],
+          [
+            "Suor e braço",
+            "Junto com ela, vem suor, falta de ar ou dor que anda?"
+          ]
+        ]
+      },
+      {
+        "id": "doencas",
+        "rotulo": "Doenças e família",
+        "pergunta": "Tem outras doenças? Alguém da família teve câncer?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Outras doenças",
+            "Trata alguma doença? E câncer na família, teve?"
+          ],
+          [
+            "Na família",
+            "Tem alguma doença? E na família, houve câncer?"
+          ]
+        ]
+      },
+      {
+        "id": "tomou",
+        "rotulo": "O que já tomou",
+        "pergunta": "O que já tomou, e adiantou?",
+        "resposta": "Sal de fruta. Aí passa.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de vir",
+            "Antes de vir aqui, tomou o quê? Ajudou?"
+          ],
+          [
+            "Alívio",
+            "Alguma coisa alivia? O que já usou?"
+          ]
+        ]
+      },
+      {
+        "id": "p_entre",
+        "rotulo": "Entre as crises",
+        "curto": "E entre as crises?",
+        "pergunta": "Entre as crises, como fica?",
+        "resposta": "Ótima. Por isso eu esqueço de vir.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "comida"
+      },
+      {
+        "id": "p_amarela",
+        "rotulo": "Pele, olhos e urina",
+        "curto": "Olhos e urina",
+        "pergunta": "A pele ou os olhos já amarelaram? E a urina escureceu?",
+        "resposta": "Não. Isso eu teria reparado.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "alarme"
+      },
+      {
+        "id": "p_cliente",
+        "rotulo": "A última crise",
+        "curto": "E a última?",
+        "pergunta": "Como foi a última crise?",
+        "resposta": "No meio de uma escova. Terminei com uma mão só.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "quando"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "quando",
+      "comida",
+      "junto",
+      "tomou"
+    ],
+    "principal": {
+      "Cólica biliar": {
+        "vale": 1
+      }
+    },
+    "porque": "Crises que apertam, chegam ao máximo em menos de uma hora, vão para as costas, vêm depois da fritura e passam por completo. Entre elas, está ótima. Dispepsia não costuma ser tão pontual.",
+    "seguranca": [
+      {
+        "texto": "ensinar quando correr ao hospital",
+        "porque": "Dor por mais de seis horas, febre, vômito que não para ou olhos amarelos.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar quanto dura e se passa por completo",
+        "porque": "É o que separa a cólica da inflamação da vesícula.",
+        "quando": {
+          "perguntou": [
+            "quando"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "ultrassom de abdome",
+        "porque": "É o exame que mostra os cálculos.",
+        "quando": {
+          "exame": [
+            "Ultrassom de abdome"
+          ]
+        }
+      },
+      {
+        "texto": "remédio para a crise",
+        "porque": "Dipirona na hora da dor, com limite de tempo.",
+        "quando": {
+          "remedio": [
+            "Paracetamol",
+            "Dipirona"
+          ]
+        }
+      },
+      {
+        "texto": "explicar a hipótese",
+        "porque": "Ela esquece de vir porque entre as crises está ótima.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "omeprazol",
+        "porque": "Vai parecer que funcionou, até a próxima crise.",
+        "quando": {
+          "remedio": [
+            "Omeprazol"
+          ]
+        }
+      },
+      {
+        "texto": "endoscopia como primeiro exame",
+        "porque": "Não mostra a vesícula.",
+        "quando": {
+          "exame": [
+            "Endoscopia"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Dispepsia não investigada": {
+        "porque": "Dura horas ou dias, sem começo e fim tão marcados.",
+        "pista": [
+          "quando"
+        ]
+      },
+      "Refluxo": {
+        "porque": "Subiria e pioraria ao deitar.",
+        "pista": [
+          "comida"
+        ]
+      },
+      "Síndrome coronariana aguda": {
+        "porque": "Dor em crises que vai para as costas também obriga a lembrar do coração. Não vem no esforço, nem com suor.",
+        "pista": [
+          "junto"
+        ]
+      }
+    },
+    "dados_do_exame": [
+      "Abdome"
+    ],
+    "mapa": {
+      "Cólica biliar": [
+        "+quando",
+        "+comida",
+        "+junto"
+      ],
+      "Dispepsia não investigada": [
+        "-quando"
+      ],
+      "Refluxo": [
+        "-comida"
+      ],
+      "Síndrome coronariana aguda": [
+        "-junto",
+        "-quando"
+      ]
+    }
+  },
+  "exames": {
+    "Ultrassom de abdome": "vários cálculos móveis na vesícula, parede fina.",
+    "Hemograma": "hemoglobina 13,0 g/dL (referência 12 a 16).",
+    "Pesquisa de H. pylori": "negativa.",
+    "Endoscopia": "sem alterações."
+  },
+  "exame_depois": {
+    "Eletro repetido": "Eletro na hora"
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "sintomas novos",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "operou",
+        "quando": {
+          "depois_de": [
+            "febre",
+            "operou"
+          ],
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Tiraram a vesícula. Me deram as pedras num potinho."
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Nunca mais.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Dipirona, três dias.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "explicar o que esperar",
+              "porque": "Pode haver intestino mais solto nas primeiras semanas.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "omeprazol",
+              "porque": "Não tem para quê.",
+              "quando": {
+                "remedio": [
+                  "Omeprazol"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Cólica biliar": {
+              "vale": 1
+            },
+            "Colecistite": {
+              "vale": 1
+            }
+          },
+          "porque": "A inflamação foi tratada no hospital, com cirurgia. Sem a vesícula, a maioria come de tudo."
+        },
+        "demora": 10,
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientada.",
+          "Abdome": "Quatro cortes pequenos, secos. Indolor.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 122,
+          "diastolica": 76,
+          "frequencia": 76
+        },
+        "andar": {
+          "vel": 0.92,
+          "levanta": 0.8
+        }
+      },
+      {
+        "nome": "febre",
+        "quando": {
+          "sem_exame": [
+            "Ultrassom de abdome"
+          ],
+          "depois_de": [
+            "",
+            "febre"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Fiquei bem um tempo. Desde ontem dói sem parar, e tive febre."
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Não é queimação. É dor, aqui do lado direito.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O que foi passado. Não adiantou.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Febre e vômito. Desde ontem.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "mandar hoje ao hospital",
+              "porque": "É caso de cirurgia e antibiótico na veia.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "carta com o quadro",
+              "porque": "Hora do começo, febre e o que já tomou.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            },
+            {
+              "texto": "alguém ir junto",
+              "porque": "Com febre e vômito, não deve ir sozinha.",
+              "quando": {
+                "cuidado": [
+                  "Envolver alguém da família",
+                  "Chamar o SAMU agora"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "antibiótico em casa",
+              "porque": "A vesícula inflamada precisa de cirurgião.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "ultrassom pela fila",
+              "porque": "Ela precisa dele hoje.",
+              "quando": {
+                "exame": [
+                  "Ultrassom de abdome"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Colecistite": {
+              "vale": 1
+            },
+            "Cólica biliar": {
+              "vale": 0.5,
+              "nota": "Foi assim que começou. Agora há febre e dor que não passa."
+            }
+          },
+          "porque": "Dor de um dia inteiro, febre e dor do lado direito que prende a respiração. O tempo bom não foi o remédio: foi o intervalo entre as crises.",
+          "diferenciais": {
+            "Hepatite viral": {
+              "porque": "Também dói do lado direito. A febre com dor que prende a respiração fala mais da vesícula.",
+              "pista": [
+                "r_novo"
+              ]
+            }
+          }
+        },
+        "antecipa": 21,
+        "criticas": {
+          "r_novo": "febre e vômito",
+          "Abdome": "o abdome"
+        },
+        "exame": {
+          "Estado geral": "Abatida, mão do lado direito da barriga. Orientada.",
+          "Abdome": "Dor forte à direita, sob as costelas. Ao apertar, interrompe a respiração.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 106 bpm.",
+          "Temperatura e SpO2": "Temperatura 38,5 °C. FR 20 irpm. Saturação 97% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 118,
+          "diastolica": 74,
+          "frequencia": 106
+        },
+        "andar": {
+          "vel": 0.72,
+          "levanta": 1.3
+        }
+      },
+      {
+        "nome": "calculos",
+        "quando": {
+          "desde_exame": [
+            "Ultrassom de abdome",
+            7
+          ],
+          "depois_de": [
+            "",
+            "crises",
+            "febre"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Trouxe o ultrassom. Pedra. Posso comer ovo?"
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Tive uma crise. Foi depois do pastel.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Dipirona. Passou em uma hora.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "ensinar quando correr ao hospital",
+              "porque": "Enquanto espera, a vesícula pode inflamar.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "encaminhar à cirurgia",
+              "porque": "Quem já teve crise costuma ter outras.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            },
+            {
+              "texto": "falar da comida",
+              "porque": "Ovo não é proibido. Vale evitar o que ela sabe que dispara a crise.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "omeprazol",
+              "porque": "Não age na vesícula.",
+              "quando": {
+                "remedio": [
+                  "Omeprazol"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Cólica biliar": {
+              "vale": 1
+            },
+            "Cólica biliar (confirmado)": {
+              "vale": 1
+            }
+          },
+          "porque": "Cálculos e crises típicas: a cirurgia programada é o tratamento. Operar com calma é melhor do que operar com febre."
+        }
+      },
+      {
+        "nome": "esperando_cirurgia",
+        "quando": {
+          "depois_de": [
+            "calculos",
+            "esperando_cirurgia"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Já tenho consulta com quem opera. E comi ovo. Dois."
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Uma crise curta.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Dipirona, uma vez.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "repetir quando correr ao hospital",
+              "porque": "O aviso é o que protege durante a espera.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "acompanhar a data da cirurgia",
+              "porque": "Crises mais frequentes adiantam a fila.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista",
+                  "Pedir com prioridade e acompanhar"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "omeprazol",
+              "porque": "Não age na vesícula.",
+              "quando": {
+                "remedio": [
+                  "Omeprazol"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Cólica biliar": {
+              "vale": 1
+            },
+            "Cólica biliar (confirmado)": {
+              "vale": 1
+            }
+          },
+          "porque": "Está na fila, sem complicação."
+        }
+      },
+      {
+        "nome": "crises",
+        "quando": {},
+        "falas": [
+          [
+            "neutro",
+            "Tive outra crise. Depois da pizza."
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Uma hora e passou.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Dipirona.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "ensinar quando correr ao hospital",
+              "porque": "Mais de seis horas, febre, vômito que não para ou olhos amarelos.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "ultrassom de abdome",
+              "porque": "Continua sendo o exame certo.",
+              "quando": {
+                "exame": [
+                  "Ultrassom de abdome"
+                ]
+              }
+            },
+            {
+              "texto": "remédio para a crise",
+              "porque": "Dipirona, com limite de tempo.",
+              "quando": {
+                "remedio": [
+                  "Paracetamol",
+                  "Dipirona"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "omeprazol",
+              "porque": "Não age na vesícula.",
+              "quando": {
+                "remedio": [
+                  "Omeprazol"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Cólica biliar": {
+              "vale": 1
+            }
+          },
+          "porque": "O padrão se repetiu, e o ultrassom ainda não saiu."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_queima",
+        "rotulo": "Queimação",
+        "pergunta": "Como está a queimação?",
+        "outras": [
+          [
+            "O estômago",
+            "E o estômago, como ficou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que tomou",
+        "pergunta": "O que tomou, e de que jeito?",
+        "outras": [
+          [
+            "Jeito de tomar",
+            "Tomou o quê? Em que horário?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: fezes pretas, vômito, peso caindo, falta de ar?",
+        "outras": [
+          [
+            "Outra coisa",
+            "Surgiu mais alguma coisa: fezes pretas, vômito, perda de peso, falta de ar?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "4a3f58",
+    "pele": "eec4a6",
+    "sapato": "8a5a4a"
+  },
+  "braco": {
+    "circunferencia": 33
+  },
+  "andar": {}
+}

@@ -123,7 +123,7 @@ func _virar_retorno() -> void: # troca falas, respostas e exame pela versão que
 	caso.desfecho = v.get("desfecho", "igual")
 	parou = v.get("parou", false)
 	versao = v.nome
-	caso.quem_fala = v.get("quem_fala", caso.nome)
+	caso.quem_fala = v.get("quem_fala", caso.get("quem_fala", caso.nome)) # na criança, quem responde é quem veio com ela
 	caso.exame.merge(v.get("exame", {}), true)
 	caso.exames = caso.get("exames", {}).merged(v.get("exames", {}), true)
 	caso.pressao = v.get("pressao", caso.pressao)

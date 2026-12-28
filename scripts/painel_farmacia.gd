@@ -18,8 +18,8 @@ const PASSOS := ["1. O paciente sai da consulta e espera no balcão da farmácia
 	"3. Acabou? Atravesse a rua, pegue as caixas na Farmácia Central e volte. Elas vêm na sua sacola.",
 	"4. No balcão da UBS, guarde a sacola na prateleira. Dá para entregar direto dela também.",
 	"5. Sem pressa? Peça por telefone, no balcão. Chega sozinho no próximo dia útil.",
-	"6. Se o remédio não é do SUS, mande o paciente à Farmácia Central, onde ele compra.",
-	"Mandar comprar o que é do SUS custa 1 de prestígio. Deixar alguém sem atendimento também."]
+	"6. Se o remédio não vem à UBS, mande o paciente à Farmácia Central, onde ele compra.",
+	"Mandar comprar o que a UBS recebe custa 1 de prestígio. Deixar alguém sem atendimento também."]
 
 var agenda: Agenda
 var onde := "ubs"
@@ -118,7 +118,7 @@ func _receita(x: Dictionary, r: String, h: Node) -> void:
 		_texto("   %s: %s" % [r, "tem %s na prateleira" % _caixas(f.tem(r)) if f.tem(r) else "tem %s na sua sacola" % _caixas(f.levo(r))], h)
 		pintar(botao("Entregar remédio", Rect2(0, 0, 160, 26), _entregar.bind(x.id, r), h), COR)
 	else:
-		_texto("   %s: %s" % [r, "acabou. Busque na Farmácia Central, ou:" if Farmacia.do_sus(r) else "não é do SUS"], h, ALERTA)
+		_texto("   %s: %s" % [r, "acabou. Busque na Farmácia Central, ou:" if Farmacia.do_sus(r) else "não vem à UBS"], h, ALERTA)
 		botao("Mandar comprar" if Farmacia.do_sus(r) else "Mandar à Central", Rect2(0, 0, 160, 26), _enviar.bind(x.id, r), h)
 
 func _entregar(id: String, r: String) -> void:
@@ -127,7 +127,7 @@ func _entregar(id: String, r: String) -> void:
 
 func _enviar(id: String, r: String) -> void:
 	agenda.mandar_para_central(id, r)
-	_depois(id, "%s é do SUS, e a pessoa vai ter que pagar. Prestígio: -1." % r if Farmacia.do_sus(r) else "")
+	_depois(id, "%s vem à UBS, e a pessoa vai ter que pagar. Prestígio: -1." % r if Farmacia.do_sus(r) else "")
 
 func _depois(id: String, aviso: String) -> void:
 	var destino := f.concluir(id)
@@ -224,7 +224,7 @@ func _tirei(r: String) -> void:
 	_de_novo("%s voltou para a loja." % r)
 
 func _fora_do_sus() -> void:
-	_frase("Estes não são do SUS. O paciente vem comprar aqui quando você manda, no balcão da UBS:")
+	_frase("Estes não vêm à UBS. O paciente vem comprar aqui quando você manda, no balcão da UBS:")
 	var lista := coluna(Rect2(12, 104, 600, 180))
 	for r: String in Farmacia.dados.fora:
 		linha("%s. %s" % [r, Farmacia.dados.fora[r]], lista)

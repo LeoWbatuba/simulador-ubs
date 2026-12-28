@@ -43,7 +43,7 @@ func o_que_fazer() -> String:
 		"entregar": return "%s espera %s. Entregue no balcão da farmácia da UBS." % [quem, r]
 		"guardar": return "Leve a sacola ao balcão da farmácia da UBS e guarde na prateleira."
 		"faltou": return "%s espera %s, que acabou. Busque na Farmácia Central, do outro lado da rua." % [quem, r]
-		"mandar": return "%s precisa de %s, que não é do SUS. No balcão, mande à Farmácia Central." % [quem, r]
+		"mandar": return "%s precisa de %s, que não vem à UBS. No balcão, mande à Farmácia Central." % [quem, r]
 		"repor": return "Acabou %s. Peça por telefone no balcão da farmácia, ou busque na Farmácia Central." % r
 	return ""
 

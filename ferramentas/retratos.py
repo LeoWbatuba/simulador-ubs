@@ -200,6 +200,11 @@ def roupa(p,P,L,R,E,dy,d,pe=None):
         if pe is None:
             E(37,115,60,130,'o'); E(38,116,59,129,'s'); E(40,117,54,123,'sl')
             for x in (43,47,51,55): L([(x,120),(x+1,127)],'sh')
+def cores(pele,cabelo,roupa,**k): # as sombras saem da cor de base; k troca o que for preciso
+    def m(c,f,para=0): return ''.join('%02x'%round(v+(255-v)*f if f>0 else v*(1+f)+para) for v in h(c)[:3])
+    r=h(pele)
+    return {**dict(s=pele,sl=m(pele,.28),sh=m(pele,-.21),sd=m(pele,-.37),ch='%02x%02x%02x'%(min(255,r[0]+8),round(r[1]*.84),round(r[2]*.84)),h=cabelo,hl=m(cabelo,.22),hd=m(cabelo,-.28),g=m(cabelo,.3),
+        b=roupa,bl=m(roupa,.28),bd=m(roupa,-.22),bo=m(roupa,-.52),lip='%02x%02x%02x'%(round(r[0]*.8),round(r[1]*.58),round(r[2]*.62)),lipd='%02x%02x%02x'%(round(r[0]*.56),round(r[1]*.4),round(r[2]*.44))),**k}
 PESSOAS={
  'marlene': dict(calcado='sapatilha'),
  'valdir': dict(calcado='sapato',cabelo='curto',homem=True,largo=True,bigode=True,roupa='uniforme',cor=dict(s='c08a62',sl='d6a379',sh='9a6848',sd='7d5139',ch='c47e62',h='5d5a60',hl='8d8a90',hd='45424a',g='b9b6bc',b='7fa9d4',bl='a3c6e6',bd='5f88b5',bo='41618a',lip='a06555',lipd='6f3f39')),
@@ -218,6 +223,28 @@ PESSOAS={
  'fabio': dict(calcado='bota',cabelo='cheio',homem=True,barba=True,febre=True,roupa='uniforme',cor=dict(s='edb69b',sl='f7cfb8',sh='cc8a72',sd='a5675a',ch='e0665c',h='7a5236',hl='a0744f',hd='583a26',g='a0744f',b='b9a06a',bl='d5c08d',bd='947d4d',bo='5d4d2d',lip='b85c52',lipd='863f3a')),
  'camila': dict(cabelo='rabo',sem_joias=True,roupa='moletom',cor=dict(s='c8926b',sl='deb088',sh='a16f50',sd='80533e',ch='cf7f68',h='5a3a2c',hl='85594a',hd='3f281f',g='85594a',b='8f8fb8',bl='b0b0d2',bd='6d6d96',bo='454568',lip='b0605a',lipd='7f403d')),
  'leandro': dict(corpo='magro',cabelo='franja',homem=True,oculos=True,mao_no_rosto=True,roupa='camiseta',cor=dict(s='e6bd94',sl='f4d6b3',sh='c4936e',sd='9e7056',ch='d98e76',h='2a2630',hl='4d4757',hd='1c1920',g='4d4757',b='4f8f6a',bl='74b08a',bd='3a6e52',bo='234836',ocu='2a2630',lip='b0675a',lipd='7e463e')),
+ # consultas curtas: pedido de amoxicilina
+ 'priscila': dict(calcado='sapatilha',cachos=True,roupa='cardiga',cor=cores('c08a62','3a2622','c46a3f',v='f3ece2')),
+ 'caio': dict(cabelo='curto',homem=True,febre=True,corpo='magro',roupa='camiseta',cor=cores('7a4d39','241a1d','e4e8ee',bo='3a639f',g='241a1d')),
+ 'julia': dict(cabelo='solto',sem_joias=True,roupa='moletom',cor=cores('ecc5a8','6b4030','5b6f9a',hx='7d4d3a')),
+ 'wesley': dict(calcado='bota',cabelo='raspado',homem=True,febre=True,mao_no_rosto=True,inclina=5,roupa='camiseta',cor=cores('c8946a','2c2024','4f8d84')),
+ 'rita': dict(calcado='sapato',cabelo='chanel',oculos=True,febre=True,roupa='social',cor=cores('6f4433','2a1f24','d9a441',ocu='2a2630')),
+ 'diego': dict(calcado='sapato',cabelo='cheio',homem=True,barba=True,roupa='social',cor=cores('e9bfa1','4a3026','6f8fb5')),
+ 'mae_do_caio': dict(calcado='sapatilha',cabelo='rabo',roupa='polo',aparencia=dict(calca='7a4a63',pele='7a4d39',sapato='6d4a55'),cor=cores('7a4d39','2a1d20','8f5fa0',v='f3ece2')),
+ # consultas curtas: pedido de omeprazol
+ 'lucia': dict(calcado='sapatilha',cabelo='chanel',oculos=True,roupa='social',cor=cores('c08a62','3a2622','f0ebe0',ocu='6a2f3a')),
+ 'jorge': dict(cabelo='curto',homem=True,largo=True,roupa='polo',cor=cores('dba888','4a3a34','3f7f6a',v='f2c14e')),
+ 'dalva': dict(calcado='sapatilha',corpo='magro',cabelo='coque',rugas=True,roupa='cardiga',cor=cores('ecc9b0','b9b4b2','7d8fb0',v='f3ece2')),
+ 'nilton': dict(calcado='bota',cabelo='bone',homem=True,suor=True,manchas=True,rugas=True,roupa='camiseta',cor=cores('6b4534','4a4446','c98f3c',cap='8a3a34',capd='682a26',sl='82665a',ch='6e4f44')),
+ 'helio': dict(cabelo='raspado',homem=True,largo=True,bigode=True,roupa='uniforme',cor=cores('b8835c','2c2222','f3f1ea',bo='5f5a6a')),
+ 'tereza': dict(calcado='sapatilha',cabelo='solto',maquiagem=True,roupa='camiseta',cor=cores('eec4a6','a83f3a','3d3450',hx='d9734a',mq='8f6fb5',lip='c03a55',lipd='85263a')),
+ # consultas curtas: pedido de diurético. A perna doente nunca aparece: é o exame que mostra
+ 'sonia': dict(baixo='saia',saia=.9,calcado='chinelo',cabelo='trancas',roupa='florido',cor=cores('5f3b2c','2a1f22','c8763a',v='4a3f6b',fl='f2c14e')),
+ 'geraldo': dict(calcado='bota',cabelo='calvo',homem=True,largo=True,rugas=True,inclina=4,roupa='xadrez',cor=cores('e0b094','cfcac6','5f7f5a',v='d9cfa0')),
+ 'vera': dict(baixo='saia',saia=.95,calcado='sapatilha',cabelo='coque',rugas=True,roupa='polo',cor=cores('c48d66','6a4a44','2f7f88',v='f3ece2')),
+ 'luana': dict(cabelo='franja',calcado='tenis',roupa='camiseta',cor=cores('ecc5ad','2a2630','e0a03c')),
+ 'igor': dict(cabelo='bone',homem=True,largo=True,corpo='',roupa='moletom',cor=cores('c08a62','2c2222','b04a3f',cap='2a2630',capd='1c1920')),
+ 'fatima': dict(calcado='chinelo',cabelo='lenco',febre=True,largo=True,roupa='camiseta',cor=cores('6f4433','2a1f22','9ab04a',lk='7f5fa8',lkd='5c4280',fl='f3ece2')),
 }
 QUADROS=[('neutro',0),('neutro',1),('baixo',0),('choro',0),('sorriso',0)]
 ARTE=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','arte')
