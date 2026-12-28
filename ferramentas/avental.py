@@ -1,4 +1,4 @@
-# Quem é examinado na maca, de avental: sentado na beira, inclinado à frente, em pé, agachado, e deitado com a cabeceira alta, de barriga para cima ou sobre o lado esquerdo.
+# Quem é examinado na maca, de avental: sentado na beira, inclinado à frente, em pé, agachado, em pé de costas, e deitado com a cabeceira alta, de barriga para cima ou sobre o lado esquerdo.
 # Usa as mesmas peças de corpos.py, com outra roupa. Grava arte/maca/<nome>.png (de pé e sentado, quadros de 144x276) e arte/maca/<nome>_deita.png (quadros de 288x200).
 import os, sys, json, math
 from PIL import Image
@@ -54,15 +54,15 @@ def em_pe_ou_sentado(p):
     f=lambda e='neutro',b=False: K.no_colo(p,e,b); pe=lambda e='neutro',b=False: K.frame(p,e,b,pe=0); reto=[(2,0,0),(-2,0,0)]
     l=[K.de_frente(p,f(),*K.SENTA,c=.4,sentado=True),K.de_frente(p,f('neutro',True),*K.SENTA,c=.4,sentado=True),K.de_frente(p,f('baixo'),*K.SENTA,c=.4,sentado=True),
        K.de_frente(p,f('baixo'),*K.SENTA,c=.4,sentado=True,encurta=16),K.de_frente(p,pe(),111,reto),K.de_frente(p,pe('neutro',True),111,reto),
-       K.de_lado(p,46,[(20,0,0),(4,6,-16)],38,30,26,qx=-14),K.de_lado(p,*K.SENTA,sentado=True)]
+       K.de_lado(p,46,[(20,0,0),(4,6,-16)],38,30,26,qx=-14),K.de_lado(p,*K.SENTA,sentado=True),K.de_frente(p,K.costas(p),111,reto,costas=True)]
     return [l,[K.respira(q,155 if k<4 or k==7 else 105) if k!=6 else q for k,q in enumerate(l)]]
 BARRIGA={'grande':9,'distendida':11,'ascite':11,'utero':9,'utero_menor':5,'bexiga':3}
 def folhas(p,ap,forma='plana',torso=12):
-    p=tira_a_roupa(p,ap); a=em_pe_ou_sentado(p); f=Image.new('RGBA',(K.CW*8,K.CH*2))
+    p=tira_a_roupa(p,ap); a=em_pe_ou_sentado(p); f=Image.new('RGBA',(K.CW*9,K.CH*2))
     for i,x in enumerate(a):
         for k,q in enumerate(x): f.paste(q,(K.CW*k,K.CH*i))
     g=Image.new('RGBA',(LW*3,LH*4)); alto=BARRIGA.get(forma,0)
-    for i,x in enumerate(((deitado(p),deitado(p,sobe=1),deitado(p,54)),(de_lado_esquerdo(p),de_lado_esquerdo(p,sobe=1),deitado(p,78)),(de_costas(p),de_costas(p,2),de_costas(p,0,5)),(joelhos_dobrados(p,0,alto,torso),joelhos_dobrados(p,2,alto,torso)))):
+    for i,x in enumerate(((deitado(p),deitado(p,sobe=1),deitado(p,54)),(de_lado_esquerdo(p),de_lado_esquerdo(p,sobe=1),deitado(p,78)),(de_costas(p),de_costas(p,2),de_costas(p,0,5)),(joelhos_dobrados(p,0,alto,torso),joelhos_dobrados(p,2,alto,torso),deitado(p,45)))):
         for k,q in enumerate(x): g.paste(q,(LW*k,LH*i))
     return f,g
 CARAS=[('neutro',0),('neutro',1),('incomodo',0),('dor',0),('ar_preso',0)]; CORTE=(12,3,84,61) # o rosto de perto, para a barriga que dói

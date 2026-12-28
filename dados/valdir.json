@@ -89,6 +89,18 @@
     "Mini-Exame": [
       "Ex. Neurológico",
       "Psíquico"
+    ],
+    "Pernas": [
+      "Inspeção",
+      "Ex. Cardio"
+    ],
+    "Medida das panturrilhas": [
+      "Inspeção",
+      "Ex. Cardio"
+    ],
+    "Pulsos dos pés": [
+      "Inspeção",
+      "Ex. Cardio"
     ]
   },
   "criticas": {
@@ -110,7 +122,8 @@
     "Dispositivos": "Sem sondas, cateteres ou drenos.",
     "PHQ-9": "10 de 27. Interesse 0, humor 1, sono 3, cansaço 3, apetite 1, culpa 0, concentração 2, lentidão 0, morte 0.",
     "Epworth": "15 de 24.",
-    "Mini-Exame": "29 de 30."
+    "Mini-Exame": "29 de 30.",
+    "Pernas": "Sem inchaço, iguais dos dois lados."
   },
   "exames": {
     "Glicemia de jejum": "96 mg/dL (referência 70 a 99).",
@@ -2627,6 +2640,7 @@
     "achados": [],
     "volume": 0.7
   },
+  "pernas": {},
   "torax": [],
   "abdome": [
     {

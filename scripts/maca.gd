@@ -26,7 +26,7 @@ const QUASE_RETA := 12.0 # para o exame da barriga
 const QUADRO := Vector2i(288, 200) # de quem está deitado
 const NO_QUADRO := Vector2(150, 170) # o quadril, onde encosta no colchão
 enum {VAI, FECHA, TROCA, ABRE, DEITA, EXAMINA, LEVANTA, FECHA_DE_NOVO, DESTROCA, ABRE_DE_NOVO, VOLTA}
-enum Sentado {NEUTRO, PISCA, BAIXO, INCLINADO, EM_PE, EM_PE_PISCA, AGACHADO, DE_LADO}
+enum Sentado {NEUTRO, PISCA, BAIXO, INCLINADO, EM_PE, EM_PE_PISCA, AGACHADO, DE_LADO, PELAS_COSTAS}
 const DURA := {FECHA: 0.8, TROCA: 1.5, ABRE: 0.7, DEITA: 1.5, LEVANTA: 1.3, FECHA_DE_NOVO: 0.7, DESTROCA: 1.3, ABRE_DE_NOVO: 0.7}
 const NO_COLCHAO := {"deitado": 0, "lado_esquerdo": 3, "de_costas": 6, "joelhos": 9} # posição: o quadro. As outras são na beira ou em pé
 const DEITANDO := [[0.35, "senta"], [0.6, 5], [0.85, 2], [INF, 0]] # segundos e quadro: na beira, com as pernas para cima, reclinando, deitada
@@ -67,7 +67,7 @@ func _init(caso: Dictionary, ida: PackedVector3Array, cabeceira: Node3D, cortina
 	_ida.append(AO_PE)
 	pessoa.ir(_ida.duplicate())
 	pessoa.chegou.connect(_chegou)
-	_de_avental = _folha("res://arte/maca/%s.png" % caso.id, Vector2i(8, 2), Vector2(Corpo.QUADRO.x / 2.0, Corpo.CHAO), Corpo.QUADRO)
+	_de_avental = _folha("res://arte/maca/%s.png" % caso.id, Vector2i(9, 2), Vector2(Corpo.QUADRO.x / 2.0, Corpo.CHAO), Corpo.QUADRO)
 	_deitada = _folha("res://arte/maca/%s_deita.png" % caso.id, Vector2i(3, 4), NO_QUADRO, QUADRO)
 	_deitada.no_depth_test = true # a cabeça afunda no travesseiro sem sumir dentro dele
 
@@ -228,15 +228,17 @@ func _mostrar() -> void:
 		_deitada.global_transform = Transform3D(Basis(Vector3.BACK, -sobe) * Basis(Vector3.UP, -PI / 2.0), onde + Vector3(0, treme, 0))
 	elif _de_avental.visible:
 		var pisca := fmod(_vida, 3.6) > 3.45
-		var em_pe: bool = etapa == EXAMINA and posicao == "em_pe" and _mudou > 0.3
+		var em_pe: bool = etapa == EXAMINA and posicao in ["em_pe", "em_pe_de_costas"] and _mudou > 0.3
 		var coluna: int = Sentado.PISCA if pisca else Sentado.NEUTRO
-		if em_pe:
+		if em_pe and posicao == "em_pe_de_costas":
+			coluna = Sentado.PELAS_COSTAS
+		elif em_pe:
 			coluna = Sentado.AGACHADO if esforco == "agachar" else Sentado.EM_PE_PISCA if pisca else Sentado.EM_PE
 		elif etapa == EXAMINA and posicao == "inclinado_a_frente":
 			coluna = Sentado.INCLINADO
 		elif esforco in ["valsalva", "apertar_as_maos", "soltar_o_ar"]:
 			coluna = Sentado.BAIXO
-		_de_avental.frame = coluna + (8 if respira else 0)
+		_de_avental.frame = coluna + (9 if respira else 0)
 		var onde := AO_PE if em_pe else BEIRA + Vector3(0, 0.45 * (1.0 - _escala), 0)
 		if esforco == "valsalva":
 			onde.z += sin(_vida * 60.0) * 0.003

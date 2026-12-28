@@ -663,6 +663,18 @@
           "ritmo": "regular",
           "achados": []
         },
+        "pernas": {
+          "direita": {
+            "inchaco": 1,
+            "marca": 1,
+            "medida": 37
+          },
+          "esquerda": {
+            "inchaco": 1,
+            "marca": 1,
+            "medida": 37
+          }
+        },
         "torax": []
       },
       {
@@ -804,6 +816,18 @@
           "ritmo": "regular",
           "achados": []
         },
+        "pernas": {
+          "direita": {
+            "inchaco": 1,
+            "marca": 1,
+            "medida": 38
+          },
+          "esquerda": {
+            "inchaco": 1,
+            "marca": 1,
+            "medida": 38
+          }
+        },
         "torax": []
       },
       {
@@ -941,6 +965,18 @@
         "coracao": {
           "ritmo": "regular",
           "achados": []
+        },
+        "pernas": {
+          "direita": {
+            "inchaco": 1,
+            "marca": 1,
+            "medida": 38
+          },
+          "esquerda": {
+            "inchaco": 1,
+            "marca": 1,
+            "medida": 38
+          }
         },
         "torax": [
           {
@@ -1112,6 +1148,18 @@
         "andar": {
           "vel": 0.68,
           "folego": 3.4
+        },
+        "pernas": {
+          "direita": {
+            "inchaco": 2,
+            "marca": 2,
+            "medida": 39
+          },
+          "esquerda": {
+            "inchaco": 2,
+            "marca": 2,
+            "medida": 39
+          }
         }
       },
       {
@@ -1236,6 +1284,18 @@
           "folego": 2.4
         },
         "na_cadeira": "Deitar? Eu afogo.",
+        "pernas": {
+          "direita": {
+            "inchaco": 4,
+            "marca": 3,
+            "medida": 43
+          },
+          "esquerda": {
+            "inchaco": 4,
+            "marca": 3,
+            "medida": 43
+          }
+        },
         "torax": [
           {
             "ponto": "base_costas_direito",
@@ -1340,6 +1400,18 @@
         "som": "terceira"
       }
     ]
+  },
+  "pernas": {
+    "direita": {
+      "inchaco": 3,
+      "marca": 3,
+      "medida": 41
+    },
+    "esquerda": {
+      "inchaco": 3,
+      "marca": 3,
+      "medida": 41
+    }
   },
   "torax": [
     {

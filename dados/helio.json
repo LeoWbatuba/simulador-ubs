@@ -28,7 +28,8 @@
     "Eletro repetido": "Ritmo sinusal. Segmento ST na linha de base.",
     "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 78 bpm.",
     "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
-    "Temperatura e SpO2": "Temperatura 36,6 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+    "Temperatura e SpO2": "Temperatura 36,6 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+    "Pernas": "Sem inchaço, iguais dos dois lados."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -58,6 +59,15 @@
       "Temp.",
       "FR",
       "Sat"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
     ]
   },
   "criticas": {
@@ -793,6 +803,7 @@
     "ritmo": "regular",
     "achados": []
   },
+  "pernas": {},
   "torax": [],
   "abdome": [
     {

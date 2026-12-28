@@ -663,6 +663,15 @@
         "andar": {
           "vel": 1,
           "manca": 0
+        },
+        "pernas": {
+          "direita": {
+            "medida": 38
+          },
+          "esquerda": {
+            "medida": 38,
+            "descama": true
+          }
         }
       },
       {
@@ -766,6 +775,17 @@
         "andar": {
           "vel": 0.92,
           "manca": 0
+        },
+        "pernas": {
+          "direita": {
+            "medida": 38
+          },
+          "esquerda": {
+            "medida": 39,
+            "cor": "rosada",
+            "descama": true,
+            "rachadura": true
+          }
         }
       },
       {
@@ -878,6 +898,17 @@
         "andar": {
           "vel": 0.9,
           "manca": 0.2
+        },
+        "pernas": {
+          "direita": {
+            "medida": 38
+          },
+          "esquerda": {
+            "medida": 39,
+            "cor": "rosada",
+            "quente": 1,
+            "rachadura": true
+          }
         }
       },
       {
@@ -996,6 +1027,22 @@
         "andar": {
           "vel": 0.68,
           "manca": 0.6
+        },
+        "pernas": {
+          "direita": {
+            "medida": 38
+          },
+          "esquerda": {
+            "inchaco": 3,
+            "marca": 1,
+            "medida": 42,
+            "dor": 2,
+            "bolhas": true,
+            "cor": "vermelha",
+            "quente": 2,
+            "borda": true,
+            "rachadura": true
+          }
         }
       }
     ],
@@ -1050,6 +1097,21 @@
   "coracao": {
     "ritmo": "regular",
     "achados": []
+  },
+  "pernas": {
+    "direita": {
+      "medida": 38
+    },
+    "esquerda": {
+      "inchaco": 2,
+      "marca": 1,
+      "medida": 40,
+      "dor": 1,
+      "cor": "vermelha",
+      "quente": 2,
+      "borda": true,
+      "rachadura": true
+    }
   },
   "torax": [],
   "abdome": []

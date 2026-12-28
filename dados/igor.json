@@ -556,6 +556,18 @@
           "Fita de urina": "Proteína 2+. Sem sangue."
         },
         "balanca": "Balança: peso 71 kg, altura 1,75 m, IMC 23,2 kg/m²",
+        "pernas": {
+          "direita": {
+            "inchaco": 1,
+            "marca": 1,
+            "medida": 37
+          },
+          "esquerda": {
+            "inchaco": 1,
+            "marca": 1,
+            "medida": 37
+          }
+        },
         "torax": []
       },
       {
@@ -701,6 +713,19 @@
         "andar": {
           "vel": 0.75,
           "manca": 0.4
+        },
+        "pernas": {
+          "direita": {
+            "inchaco": 4,
+            "marca": 3,
+            "medida": 42,
+            "dor": 2
+          },
+          "esquerda": {
+            "inchaco": 1,
+            "marca": 1,
+            "medida": 38
+          }
         }
       },
       {
@@ -964,6 +989,18 @@
         "som": "duas_no_ar"
       }
     ]
+  },
+  "pernas": {
+    "direita": {
+      "inchaco": 4,
+      "marca": 3,
+      "medida": 39
+    },
+    "esquerda": {
+      "inchaco": 4,
+      "marca": 3,
+      "medida": 39
+    }
   },
   "torax": [
     {

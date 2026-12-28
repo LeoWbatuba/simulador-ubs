@@ -28,7 +28,8 @@
     "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 112 bpm.",
     "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
     "Abdome": "Indolor. Baço não palpável.",
-    "Temperatura e SpO2": "Temperatura 38,9 °C. FR 22 irpm. Saturação 98% em ar ambiente."
+    "Temperatura e SpO2": "Temperatura 38,9 °C. FR 22 irpm. Saturação 98% em ar ambiente.",
+    "Pernas": "Sem inchaço, iguais dos dois lados."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -58,6 +59,15 @@
       "Temp.",
       "FR",
       "Sat"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
     ]
   },
   "criticas": {
@@ -886,6 +896,7 @@
     "ritmo": "regular",
     "achados": []
   },
+  "pernas": {},
   "torax": [],
   "abdome": []
 }

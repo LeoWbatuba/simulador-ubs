@@ -60,6 +60,12 @@
       "FR",
       "Sat"
     ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
     "Abdome": [
       "Objetivo"
     ]
@@ -925,6 +931,7 @@
       "agachar": "Agachar? Do jeito que eu estou, não levanto mais."
     }
   },
+  "pernas": {},
   "torax": [],
   "abdome": []
 }

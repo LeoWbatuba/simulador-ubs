@@ -29,6 +29,7 @@
     "Coluna": "Sem dor à palpação, mobilidade preservada.",
     "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
     "PHQ-9": "1 de 27.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos a mais.",
     "Abdome": "Plano, indolor, sem massas."
   },
@@ -88,6 +89,15 @@
       "Objetivo"
     ],
     "Mini-Exame": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
       "Objetivo"
     ],
     "Coluna": [
@@ -1067,6 +1077,7 @@
     "ritmo": "regular",
     "achados": []
   },
+  "pernas": {},
   "torax": [],
   "abdome": [],
   "andar": {

@@ -66,6 +66,12 @@
       "Temp.",
       "FR",
       "Sat"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
     ]
   },
   "criticas": {
@@ -1032,6 +1038,12 @@
   "coracao": {
     "ritmo": "regular",
     "achados": []
+  },
+  "pernas": {
+    "direita": {
+      "joelho": "Estala ao dobrar, sem dor."
+    },
+    "esquerda": {}
   },
   "torax": [],
   "abdome": [

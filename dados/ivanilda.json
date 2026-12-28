@@ -60,6 +60,12 @@
       "FR",
       "Sat"
     ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
     "Abdome": [
       "Objetivo"
     ]
@@ -633,6 +639,10 @@
         "coracao": {
           "pulso_no_punho": 72
         },
+        "pernas": {
+          "direita": {},
+          "esquerda": {}
+        },
         "torax": []
       },
       {
@@ -1009,6 +1019,16 @@
     "pulso_no_punho": 86,
     "b1": {
       "volume": 1.5
+    }
+  },
+  "pernas": {
+    "direita": {
+      "inchaco": 1,
+      "marca": 1
+    },
+    "esquerda": {
+      "inchaco": 1,
+      "marca": 1
     }
   },
   "torax": [

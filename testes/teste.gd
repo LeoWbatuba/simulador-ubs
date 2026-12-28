@@ -349,6 +349,7 @@ func _rodar() -> void:
 	_o_coracao()
 	_o_pulmao()
 	_a_barriga()
+	_pernas()
 	await _na_maca()
 	await usar("armario")
 	await apertar("Fluoxetina")
@@ -1856,6 +1857,118 @@ func _no_abdome(f: Ficha) -> void: # olhar, ouvir, bater, apertar, medir, virar 
 	f.descritos.erase("Abdome")
 	f.achados.assign(f.achados.filter(func(a: String) -> bool: return not a.begins_with("Abdome: ")))
 
+func _pernas() -> void: # descrever o que há vale tudo, em todo mundo; errar de lado, inventar e calar custam
+	var casos := []
+	var gente := Ficha.ler("res://dados/pacientes.json")
+	for id: String in gente.longos + gente.curtos:
+		var c := Ficha.ler(Agenda.caminho(id))
+		casos.append([id, c.pernas, PainelExame.tipo_de_corpo(c)])
+		for v: Dictionary in c.retorno.versoes:
+			if v.has("pernas"):
+				casos.append([id + "/" + v.nome, v.pernas, PainelExame.tipo_de_corpo(c)])
+	for g: Dictionary in Ficha.ler("res://dados/coracao.json").treino:
+		for t: Dictionary in g.itens:
+			if t.has("pernas"):
+				casos.append([t.nome, t.pernas, "mulher"])
+	var alteradas := 0
+	for c: Array in casos:
+		var d := {}
+		var sao := true
+		for l: String in Pernas.LADOS:
+			var v := Pernas.verdade(Pernas.de(c[1], l, c[2]))
+			sao = sao and v.normal
+			d[l] = {"inchaco": str(v.inchaco) if v.inchaco else "nao", "marca": v.marca, "cor": v.cor, "outros": v.outros, "pulso": v.pulso}
+		alteradas += int(not sao)
+		var r1 := Pernas.corrigir(d, c[1], c[2])
+		var r2 := Pernas.corrigir(Pernas.normal(), c[1], c[2])
+		if r1.vale < 0.999 or (r2.vale > 0.9) != sao or Pernas.em_texto(d).contains("<null>"):
+			confere("%s: descrição das pernas (%s, %s)" % [c[0], r1, r2], false)
+	confere("em todas as pessoas, descrever as pernas que há vale tudo (%d, %d alteradas)" % [casos.size(), alteradas], casos.size() > 60 and alteradas > 15)
+	var uma := {"esquerda": {"inchaco": 3, "marca": 2, "medida": 40, "dor": 2}, "direita": {"medida": 36}}
+	var trocada := Pernas.corrigir({"esquerda": {"inchaco": "nao"}, "direita": {"inchaco": "3", "marca": "funda", "outros": ["dor"]}}, uma)
+	confere("dizer a perna errada custa metade, e a devolutiva explica os lados", trocada.vale <= 0.5 and trocada.texto.contains("outra perna"))
+	confere("dizer que está normal quando não está perde quase tudo", Pernas.corrigir(Pernas.normal(), uma).vale < 0.4)
+	confere("inventar inchaço custa", Pernas.corrigir({"esquerda": {"inchaco": "1"}, "direita": {"inchaco": "1"}}, {}).vale < 0.5)
+	confere("fita em alturas diferentes não vale", Pernas.corrigir_fita({"direita": {"cm": 34, "abaixo": 16.0}, "esquerda": {"cm": 40, "abaixo": 10.0}}, uma).vale < 0.7)
+
+func _nas_pernas(f: Ficha) -> void: # apertar e ver a marca, comparar o calor, a fita, o pulso, os dedos do pé e ver por trás
+	var s: Sala = jogo.sala
+	var guarda: Dictionary = f.caso.pernas
+	f.caso.pernas = {"esquerda": {"inchaco": 3, "marca": 2, "medida": 40, "dor": 2, "quente": 2, "cor": "vermelha", "borda": true, "rachadura": true, "pe": 0, "tornozelo": 0.0}, "direita": {"medida": 36}}
+	jogo._examinar_em("Pernas")
+	await quadros(30)
+	var p: Painel = jogo.painel
+	p._saida = null
+	confere("para as pernas, a pessoa se deita", s.maca.posicao == "deitado")
+	p.registrar(Pernas.normal())
+	confere("sem apertar, não dá para dizer que está normal", jogo.painel == p)
+	p.por(Vector2(180, 150))
+	await quadros(20)
+	p.soltar()
+	confere("apertar rápido demais não diz nada", p.apertou.is_empty() and p.marcas.is_empty())
+	p.por(Vector2(180, 80))
+	await quadros(100)
+	p.soltar()
+	p.por(Vector2(56, 150))
+	await quadros(100)
+	p.soltar()
+	confere("o dedo deixa marca só onde há inchaço", p.apertou.size() == 2 and p.marcas.size() == 1 and p.marcas[0].p.x > 118.0)
+	await foto("6j_pernas_marca")
+	p.pegar("fita")
+	p.por(Vector2(62, 105))
+	p.por(Vector2(174, 105))
+	confere("a fita na altura certa dá o que está escrito no caso (%.1f e %.1f)" % [p.fitas.direita.cm, p.fitas.esquerda.cm], roundi(p.fitas.direita.cm) == 36 and roundi(p.fitas.esquerda.cm) == 40)
+	p.arrastar(Vector2(62, 150))
+	confere("mais embaixo a perna é mais fina", p.fitas.direita.cm < 33.0)
+	p.arrastar(Vector2(62, 105))
+	await foto("6j_pernas_fita")
+	p.pegar("calor")
+	p.por(Vector2(62, 150))
+	p.por(Vector2(174, 150))
+	await quadros(3)
+	await foto("6j_pernas_calor")
+	p.pegar("pulso")
+	p.por(p.lugar_do_pulso("direita").pe)
+	await quadros(100)
+	confere("dois dedos no lugar certo sentem o pulso", p.achou.has("direita pe") and p.motor.forca > 0.9 and p.palpou.direita > 1.5)
+	await foto("6j_pernas_pulso")
+	p.por(p.lugar_do_pulso("esquerda").pe)
+	await quadros(100)
+	confere("e no pé sem pulso não sentem nada", p.motor.forca == 0.0)
+	p.pegar("dedos")
+	p.por(Vector2(174, 214))
+	await quadros(3)
+	confere("abre os dedos do pé que você clicou", p.abriu.has("esquerda") and not p.abriu.has("direita"))
+	await foto("6j_pernas_dedos")
+	p.pegar("apertar")
+	p.virar()
+	await quadros(40)
+	confere("para ver atrás, a pessoa fica em pé de costas, e os lados trocam na tela", s.maca.posicao == "em_pe_de_costas" and p.lado_em(Vector2(60, 100)) == "esquerda")
+	await foto("6j_pernas_tras")
+	p._abrir_pagina("descrever")
+	p._falar_de("esquerda")
+	p._marcar("rachadura")
+	p._escolher("inchaco", "3")
+	p._escolher("marca", "funda")
+	p._escolher("cor", "vermelha")
+	p._escolher("pulso", "nao")
+	for o: String in ["dor", "quente", "borda"]:
+		p._marcar(o)
+	confere("só se anota depois de falar das duas pernas", p._b.anotar.disabled)
+	p._falar_de("direita")
+	p._escolher("inchaco", "nao")
+	p._marcar("rachadura")
+	confere("não se descreve o pé que ninguém abriu", "rachadura" not in p.descricao.direita.get("outros", []))
+	p._escolher("pulso", "cheio")
+	await foto("6j_pernas_descrever")
+	p.registrar(p.descricao)
+	await quadros(3)
+	confere("a descrição das pernas vira achado, com a fita e os pulsos", jogo.painel == null and f.achados.any(func(a: String) -> bool: return a.begins_with("Pernas: Direita: sem inchaço. Esquerda: inchaço até o joelho") and a.contains("40 cm à esquerda, 36 cm à direita")))
+	confere("e acertar tudo vale tudo", f.comparar_descrito("Pernas").vale > 0.99)
+	f.caso.pernas = guarda
+	f.descritos.erase("Pernas")
+	f.achados.assign(f.achados.filter(func(a: String) -> bool: return not a.begins_with("Pernas: ")))
+
 func _na_maca() -> void: # a cena inteira uma vez, a ausculta com o estetoscópio na mão, e a volta à cadeira
 	var s: Sala = jogo.sala
 	var f: Ficha = jogo.ficha
@@ -1900,6 +2013,7 @@ func _na_maca() -> void: # a cena inteira uma vez, a ausculta com o estetoscópi
 	confere("e guarda como você ouviu", f.descritos["Ausculta cardíaca"].ouviu == ["mitral"] and "em_pe" in f.descritos["Ausculta cardíaca"].posicoes and f.descritos["Ausculta cardíaca"].pulso)
 	await _no_torax(f)
 	await _no_abdome(f)
+	await _nas_pernas(f)
 	jogo.usar("balanca")
 	confere("quem está na maca não se pesa", s.pesagem == null)
 	if jogo.caixa_fala.visible:

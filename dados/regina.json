@@ -60,6 +60,12 @@
       "FR",
       "Sat"
     ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
     "Abdome": [
       "Objetivo"
     ]
@@ -759,6 +765,7 @@
       "volume": 0.6
     }
   },
+  "pernas": {},
   "torax": [],
   "abdome": []
 }

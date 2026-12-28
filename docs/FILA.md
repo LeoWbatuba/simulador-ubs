@@ -12,10 +12,12 @@ Pronto em 28/12:
 - **Exame do pulmão.** De costas e de frente, em onze pontos: ouvir, bater com o dedo e sentir a voz com as duas mãos. A pessoa respira fundo, sopra, tosse e diz trinta e três. Todos os pacientes têm um pulmão próprio, e entraram os seis do lote 13.
 - **Exame da barriga.** Deitada, com os joelhos dobrados: ouvir, bater, apertar de leve e fundo, medir o fígado com a caneta, virar de lado para ver se o líquido escorre e bater com o punho nas costas. O rosto responde antes do texto. Todos os pacientes têm uma barriga própria, o treino tem dez, e entraram os seis do lote 14.
 
+- **Exame das pernas.** Uma ao lado da outra, de frente e por trás, em pé: apertar e ver se a marca fica, passar a fita na mesma altura, comparar o calor, sentir os pulsos no ritmo do coração da pessoa e abrir os dedos do pé. Todos os pacientes têm pernas próprias, e o treino tem seis.
+
 Falta do exame físico, nesta ordem, com os textos prontos em `docs/casos/torax-e-abdome.md`:
 
-1. **Pernas**: inchaço, panturrilhas e pulsos.
-2. **Veias do pescoço** e **garganta**.
+1. **Pescoço**: veias, pulso, traqueia e linfonodos.
+2. **Garganta**, com lanterna e abaixador.
 
 ## 1. O que sobrou dos 18 pacientes
 

@@ -66,6 +66,12 @@
       "Temp.",
       "FR",
       "Sat"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
     ]
   },
   "criticas": {
@@ -633,7 +639,11 @@
             "percussao": "macico",
             "sente": ""
           }
-        ]
+        ],
+        "pernas": {
+          "direita": {},
+          "esquerda": {}
+        }
       },
       {
         "nome": "rim",
@@ -954,6 +964,16 @@
   "coracao": {
     "ritmo": "regular",
     "achados": []
+  },
+  "pernas": {
+    "direita": {
+      "inchaco": 1,
+      "marca": 1
+    },
+    "esquerda": {
+      "inchaco": 1,
+      "marca": 1
+    }
   },
   "torax": [],
   "abdome": [

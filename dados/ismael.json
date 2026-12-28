@@ -56,6 +56,12 @@
       "FR",
       "Sat"
     ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
     "Abdome": [
       "Objetivo"
     ]
@@ -1092,6 +1098,7 @@
     "ritmo": "regular",
     "achados": []
   },
+  "pernas": {},
   "torax": [],
   "abdome": []
 }

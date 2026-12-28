@@ -29,7 +29,8 @@
     "Abdome": "Plano, indolor, sem massas.",
     "Neurológico": "Força, sensibilidade e reflexos preservados.",
     "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
-    "Prova do laço": "Negativa: 3 petéquias no quadrado."
+    "Prova do laço": "Negativa: 3 petéquias no quadrado.",
+    "Pernas": "Tornozelo direito inchado e roxo por fora. O resto, igual dos dois lados."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -87,6 +88,15 @@
       "Objetivo"
     ],
     "Mini-Exame": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
       "Objetivo"
     ],
     "Coluna": [
@@ -551,7 +561,12 @@
         },
         "exame": {
           "Estado geral": "Bom estado geral. Manca.",
-          "Local da dor": "Sem inchaço. Pouca mobilidade, sem dor óssea."
+          "Local da dor": "Sem inchaço. Pouca mobilidade, sem dor óssea.",
+          "Pernas": "Sem inchaço, iguais dos dois lados."
+        },
+        "pernas": {
+          "direita": {},
+          "esquerda": {}
         }
       },
       {
@@ -635,11 +650,16 @@
         },
         "exame": {
           "Estado geral": "Bom estado geral. Anda sem mancar.",
-          "Local da dor": "Sem inchaço nem dor óssea."
+          "Local da dor": "Sem inchaço nem dor óssea.",
+          "Pernas": "Sem inchaço, iguais dos dois lados."
         },
         "falhou": [
           "Combinar sinais para voltar antes"
         ],
+        "pernas": {
+          "direita": {},
+          "esquerda": {}
+        },
         "andar": {
           "vel": 1.1,
           "manca": 0
@@ -710,7 +730,16 @@
           "porque": "Poucos dias depois, é o esperado."
         },
         "exame": {
-          "Local da dor": "Menos inchado. Sem dor óssea."
+          "Local da dor": "Menos inchado. Sem dor óssea.",
+          "Pernas": "Tornozelo direito um pouco inchado por fora."
+        },
+        "pernas": {
+          "direita": {
+            "inchaco": 1,
+            "marca": 0,
+            "torcao": true
+          },
+          "esquerda": {}
         },
         "andar": {
           "vel": 0.85,
@@ -774,6 +803,14 @@
         "som": "duas_no_ar"
       }
     ]
+  },
+  "pernas": {
+    "direita": {
+      "inchaco": 1,
+      "marca": 0,
+      "torcao": true
+    },
+    "esquerda": {}
   },
   "torax": [],
   "abdome": [],

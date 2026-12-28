@@ -530,6 +530,18 @@
         "exame": {
           "Pernas": "Varizes nas duas. Pele escura, hidratada. Quase sem inchaço.",
           "Medida das panturrilhas": "37 cm nas duas."
+        },
+        "pernas": {
+          "direita": {
+            "medida": 37,
+            "varizes": true,
+            "cor": "escura"
+          },
+          "esquerda": {
+            "medida": 37,
+            "varizes": true,
+            "cor": "escura"
+          }
         }
       },
       {
@@ -844,6 +856,22 @@
   "coracao": {
     "ritmo": "regular",
     "achados": []
+  },
+  "pernas": {
+    "direita": {
+      "inchaco": 1,
+      "marca": 1,
+      "medida": 37,
+      "varizes": true,
+      "cor": "escura"
+    },
+    "esquerda": {
+      "inchaco": 1,
+      "marca": 1,
+      "medida": 38,
+      "varizes": true,
+      "cor": "escura"
+    }
   },
   "torax": [],
   "abdome": []

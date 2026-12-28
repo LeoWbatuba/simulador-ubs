@@ -1877,6 +1877,116 @@
      "porque": "Fino, metálico e em salvas: o intestino empurra contra algo fechado. O ouvido erra muito aqui, e quem levanta a suspeita é a história."
     }
    ]
+  },
+  {
+   "grupo": "Pernas e pulsos",
+   "itens": [
+    {
+     "nome": "Pernas normais",
+     "pernas": {
+      "direita": {},
+      "esquerda": {}
+     },
+     "fc": 74,
+     "procure": "Compare sempre uma com a outra: olho, dedo, fita, calor e pulso.",
+     "porque": "Diferença de até 1 cm entre as panturrilhas é comum. O dedo apertado por uns segundos não deixa marca."
+    },
+    {
+     "nome": "Inchaço dos dois lados",
+     "pernas": {
+      "direita": {
+       "inchaco": 3,
+       "marca": 3,
+       "medida": 41
+      },
+      "esquerda": {
+       "inchaco": 3,
+       "marca": 3,
+       "medida": 41
+      }
+     },
+     "fc": 74,
+     "procure": "Aperte a canela por uns segundos e solte. Suba até onde a marca some.",
+     "porque": "Dos dois lados, a causa costuma estar longe da perna: coração, rim, fígado ou remédio. A altura em que a marca some serve para comparar na volta."
+    },
+    {
+     "nome": "Uma perna só",
+     "pernas": {
+      "direita": {
+       "medida": 36
+      },
+      "esquerda": {
+       "inchaco": 3,
+       "marca": 2,
+       "medida": 40,
+       "dor": 2,
+       "quente": 1
+      }
+     },
+     "fc": 74,
+     "procure": "Passe a fita nas duas, na mesma altura. Depois aperte atrás.",
+     "porque": "Quatro centímetros de diferença, inchaço e dor de um lado só pedem pensar em trombose. Perna nenhuma confirma nem afasta: é o escore de Wells, e depois o dímero-D ou o Doppler."
+    },
+    {
+     "nome": "Vermelha com borda",
+     "pernas": {
+      "direita": {
+       "medida": 38
+      },
+      "esquerda": {
+       "inchaco": 2,
+       "marca": 1,
+       "medida": 40,
+       "dor": 1,
+       "cor": "vermelha",
+       "quente": 2,
+       "borda": true,
+       "rachadura": true
+      }
+     },
+     "fc": 74,
+     "procure": "Encoste o dorso da mão nas duas. Abra os dedos do pé.",
+     "porque": "Vermelha, quente e com borda nítida sugere erisipela. A rachadura entre os dedos é a porta por onde a bactéria entrou, e tratá-la evita a próxima."
+    },
+    {
+     "nome": "Veias e pele escura",
+     "pernas": {
+      "direita": {
+       "inchaco": 1,
+       "marca": 1,
+       "medida": 37,
+       "varizes": true,
+       "cor": "escura"
+      },
+      "esquerda": {
+       "inchaco": 1,
+       "marca": 1,
+       "medida": 38,
+       "varizes": true,
+       "cor": "escura"
+      }
+     },
+     "fc": 74,
+     "procure": "Olhe por trás, com a pessoa em pé. Sinta os pulsos dos dois pés.",
+     "porque": "Em pé, a veia doente enche e aparece. O sangue parado mancha a pele acima do tornozelo. Antes de apertar com meia, confirme que chega sangue: sinta os pulsos."
+    },
+    {
+     "nome": "Pulso que não se acha",
+     "pernas": {
+      "direita": {
+       "pe": 0,
+       "tornozelo": 0.35
+      },
+      "esquerda": {
+       "pe": 1,
+       "tornozelo": 1
+      }
+     },
+     "fc": 74,
+     "procure": "Dois dedos na parte de cima do pé e atrás do osso de dentro. Espere algumas batidas em cada lugar.",
+     "porque": "Quase todo mundo tem os quatro. Faltar o de cima do pé acontece em cerca de 2 em cada 100 pessoas sadias; faltar o de trás do tornozelo é raríssimo. Aqui os dois estão ruins do mesmo lado: é artéria."
+    }
+   ]
   }
  ]
 }

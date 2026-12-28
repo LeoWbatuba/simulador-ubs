@@ -88,6 +88,18 @@
     "Mini-Exame": [
       "Ex. Neurológico",
       "Psíquico"
+    ],
+    "Pernas": [
+      "Inspeção",
+      "Ex. Cardio"
+    ],
+    "Medida das panturrilhas": [
+      "Inspeção",
+      "Ex. Cardio"
+    ],
+    "Pulsos dos pés": [
+      "Inspeção",
+      "Ex. Cardio"
     ]
   },
   "criticas": {
@@ -110,7 +122,8 @@
     "Dispositivos": "Sem sondas, cateteres ou drenos.",
     "PHQ-9": "16 de 27. Interesse 3, humor 2, sono 3, cansaço 2, apetite 2, culpa 1, concentração 2, lentidão 0, morte 1.",
     "Epworth": "6 de 24.",
-    "Mini-Exame": "24 de 30, com quatro anos de estudo. Diz \"não sei\" antes de tentar e acerta quando recebe uma pista."
+    "Mini-Exame": "24 de 30, com quatro anos de estudo. Diz \"não sei\" antes de tentar e acerta quando recebe uma pista.",
+    "Pernas": "Sem inchaço, iguais dos dois lados."
   },
   "exames": {
     "Sódio": "134 mEq/L (referência 135 a 145).",
@@ -3049,6 +3062,7 @@
     "ritmo": "regular",
     "achados": []
   },
+  "pernas": {},
   "torax": [],
   "abdome": [
     {

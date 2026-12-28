@@ -130,8 +130,8 @@ func _virar_retorno() -> void: # troca falas, respostas e exame pela versão que
 	caso.pressao = v.get("pressao", caso.pressao)
 	for c: String in ["braco", "andar", "coracao"]:
 		caso[c] = caso.get(c, {}).merged(v.get(c, {}), true)
-	for c: String in ["torax", "abdome"]: # aqui a volta traz a lista inteira, e a vazia quer dizer que normalizou
-		caso[c] = v.get(c, caso.get(c, []))
+	for c: String in ["torax", "abdome", "pernas"]: # aqui a volta traz tudo, e o vazio quer dizer que normalizou
+		caso[c] = v.get(c, caso.get(c, {} if c == "pernas" else []))
 	caso.balanca = v.get("balanca", caso.balanca)
 	caso.doses = caso.get("doses", {}).merged(v.get("doses", {}), true)
 	caso.erase("nao_deita") # era daquele dia
@@ -405,6 +405,8 @@ func coracao() -> Dictionary: # o da pessoa, com cada som já por extenso
 	return c
 
 func descrever(e: String, d: Dictionary) -> void: # o achado é o que você descreveu, e o último vale
+	if e == Pernas.PERNAS:
+		d = _partes_das_pernas(d)
 	descritos[e] = d
 	achados.assign(achados.filter(func(a: String) -> bool: return not do_exame(a, e)))
 	var texto := ""
@@ -412,12 +414,31 @@ func descrever(e: String, d: Dictionary) -> void: # o achado é o que você desc
 		"Ausculta cardíaca": texto = Descricao.em_texto(d, int(caso.pressao.frequencia))
 		"Ausculta pulmonar": texto = Torax.em_texto(d)
 		"Abdome": texto = Abdome.em_texto(d)
+		Pernas.PERNAS: texto = Pernas.em_texto(d) + (" Panturrilhas: " + Pernas.fita_em_texto(d.fita) if d.has("fita") else "") + (" Pulsos: " + Pernas.pulsos_em_texto(d).to_lower() if d.direita.has("pulso") and d.esquerda.has("pulso") else "")
+		Pernas.FITA: texto = Pernas.fita_em_texto(d)
+		Pernas.PULSOS: texto = Pernas.pulsos_em_texto(d)
 	achar("%s: %s" % [e, texto])
+
+func _partes_das_pernas(d: Dictionary) -> Dictionary: # a fita e os pulsos viram achados à parte em quem tem esses exames na lista
+	d = d.duplicate(true)
+	if d.has("fita") and caso.exame.has(Pernas.FITA):
+		descrever(Pernas.FITA, d.fita)
+		d.erase("fita")
+	if caso.exame.has(Pernas.PULSOS):
+		d.pulsos_a_parte = true
+		if d.direita.has("pulso") and d.esquerda.has("pulso"):
+			descrever(Pernas.PULSOS, {"direita": {"pulso": d.direita.pulso}, "esquerda": {"pulso": d.esquerda.pulso}})
+		d.direita.erase("pulso")
+		d.esquerda.erase("pulso")
+	return d
 
 func comparar_descrito(e: String) -> Dictionary: # {vale: 0 a 1, texto}
 	match e:
 		"Ausculta cardíaca": return Descricao.corrigir(descritos[e], coracao())
 		"Ausculta pulmonar": return Torax.corrigir(descritos[e], caso.get("torax", []))
+		Pernas.PERNAS: return Pernas.corrigir(descritos[e], caso.get("pernas", {}), PainelExame.tipo_de_corpo(caso))
+		Pernas.FITA: return Pernas.corrigir_fita(descritos[e], caso.get("pernas", {}), PainelExame.tipo_de_corpo(caso))
+		Pernas.PULSOS: return Pernas.corrigir_pulsos(descritos[e], caso.get("pernas", {}), PainelExame.tipo_de_corpo(caso))
 	return Abdome.corrigir(descritos[e], caso.get("abdome", []), caso.get("gestante", false))
 
 func pressao_medida() -> String:

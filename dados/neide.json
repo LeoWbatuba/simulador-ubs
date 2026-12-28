@@ -29,7 +29,8 @@
     "Abdome": "Dor leve na boca do estômago. Sem rigidez.",
     "Neurológico": "Força, sensibilidade e reflexos preservados.",
     "Temperatura e SpO2": "Temperatura 36,2 °C. FR 20 irpm. Saturação 98% em ar ambiente.",
-    "Prova do laço": "Negativa: 3 petéquias no quadrado."
+    "Prova do laço": "Negativa: 3 petéquias no quadrado.",
+    "Pernas": "Sem inchaço, iguais dos dois lados."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -87,6 +88,15 @@
       "Objetivo"
     ],
     "Mini-Exame": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
       "Objetivo"
     ],
     "Coluna": [
@@ -1142,6 +1152,7 @@
       }
     ]
   },
+  "pernas": {},
   "torax": [],
   "abdome": [
     {

@@ -596,6 +596,16 @@
         "andar": {
           "vel": 0.95,
           "manca": 0
+        },
+        "pernas": {
+          "direita": {
+            "medida": 36
+          },
+          "esquerda": {
+            "inchaco": 1,
+            "marca": 1,
+            "medida": 37
+          }
         }
       },
       {
@@ -724,6 +734,18 @@
           "folego": 2.6
         },
         "na_cadeira": "Se eu levantar, me falta o ar.",
+        "pernas": {
+          "direita": {
+            "medida": 36
+          },
+          "esquerda": {
+            "inchaco": 3,
+            "marca": 2,
+            "medida": 41,
+            "dor": 2,
+            "quente": 1
+          }
+        },
         "torax": []
       },
       {
@@ -837,6 +859,16 @@
           "vel": 0.9,
           "manca": 0,
           "folego": 0
+        },
+        "pernas": {
+          "direita": {
+            "medida": 36
+          },
+          "esquerda": {
+            "inchaco": 1,
+            "marca": 1,
+            "medida": 37
+          }
         }
       }
     ],
@@ -891,6 +923,18 @@
   "coracao": {
     "ritmo": "regular",
     "achados": []
+  },
+  "pernas": {
+    "direita": {
+      "medida": 36
+    },
+    "esquerda": {
+      "inchaco": 3,
+      "marca": 2,
+      "medida": 40,
+      "dor": 2,
+      "quente": 1
+    }
   },
   "torax": [],
   "abdome": []

@@ -37,7 +37,8 @@
     "Dispositivos": "Sem sondas, cateteres ou drenos.",
     "PHQ-9": "14 de 27. Interesse 2, humor 2, sono 3, cansaço 2, apetite 1, culpa 1, concentração 2, lentidão 0, morte 1.",
     "Epworth": "4 de 24.",
-    "Mini-Exame": "28 de 30."
+    "Mini-Exame": "28 de 30.",
+    "Pernas": "Sem inchaço, iguais dos dois lados."
   },
   "perguntas": {
     "Cadastro": [
@@ -1190,6 +1191,18 @@
     "Mini-Exame": [
       "Ex. Neurológico",
       "Psíquico"
+    ],
+    "Pernas": [
+      "Inspeção",
+      "Ex. Cardio"
+    ],
+    "Medida das panturrilhas": [
+      "Inspeção",
+      "Ex. Cardio"
+    ],
+    "Pulsos dos pés": [
+      "Inspeção",
+      "Ex. Cardio"
     ]
   },
   "criticas": {
@@ -2593,5 +2606,6 @@
         "laparoscopia"
       ]
     }
-  ]
+  ],
+  "pernas": {}
 }
