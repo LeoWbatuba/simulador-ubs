@@ -5,6 +5,8 @@ extends SubViewport
 const OLHO := Vector3(0, 1.2, 0) # sentado
 const EM_PE := 1.58
 const VEL := 1.9 # metros por segundo
+const IMPULSO := 3.1 # do pulo, em metros por segundo
+const GRAVIDADE := 10.0
 const LARGURA := 0.2 # folga do corpo até os móveis
 const ASSENTO := Vector3(0, 0, -1.3)
 const AO_LADO := Vector3(-0.62, 0, -1.35) # de onde se senta na cadeira do paciente
@@ -31,6 +33,9 @@ var lugar := OLHO
 var expressao := "neutro"
 var giro := Vector2(0, -10)
 var objetos := {}
+var ambiente: Environment
+var pulo := 0.0 # altura acima do chão
+var _subindo := 0.0
 var _aceso := ""
 var _tempo := 0.0
 
@@ -109,6 +114,11 @@ func livre(p: Vector3, porta := false) -> bool: # porta: conta como aberta
 			return false
 	return true
 
+func pular() -> void:
+	if not sentado and pulo == 0.0:
+		_subindo = IMPULSO
+		pulo = 0.001
+
 func girar(d: Vector2) -> void:
 	giro.x = clampf(giro.x - d.x, -110, 110) if sentado else wrapf(giro.x - d.x, -180, 180)
 	giro.y = clampf(giro.y - d.y, -60, 30)
@@ -142,7 +152,12 @@ func _process(delta: float) -> void:
 	_tempo += delta
 	cam.rotation_degrees = Vector3(giro.y, giro.x, 0)
 	# Levantar e sentar deslizam; andar segue direto.
-	cam.position = cam.position.move_toward(lugar, delta * 6.0)
+	if pulo > 0.0:
+		_subindo -= GRAVIDADE * delta
+		pulo = maxf(pulo + _subindo * delta, 0.0)
+	if sentado:
+		pulo = 0.0
+	cam.position = cam.position.move_toward(lugar + Vector3(0, pulo, 0), delta * (6.0 if sentado else 9.0))
 	cam.fov = move_toward(cam.fov, FOV if sentado else FOV_EM_PE, delta * 40.0)
 	folha.rotation.y = move_toward(folha.rotation.y, deg_to_rad(100.0) if porta_aberta else 0.0, delta * 4.0)
 	assento.rotation.y = atan2(cam.position.x - assento.position.x, cam.position.z - assento.position.z)
@@ -211,7 +226,7 @@ func tirar_util(nome: String) -> void:
 			objetos[nome].area.queue_free()
 		objetos.erase(nome)
 
-func parede(de: Vector3, ate: Vector3, vaos: Array, pai: Node = self) -> void: # vista por quem tem "de" à esquerda; cada vão é [começo, fim, altura]
+func parede(de: Vector3, ate: Vector3, vaos: Array, pai: Node = self) -> void: # vista por quem tem "de" à esquerda; cada vão é [começo, fim, altura], e janela tem também o peitoril
 	const ALTO := 2.6
 	var rumo := (ate - de).normalized()
 	var giro_da_parede := Vector3(0, rad_to_deg(atan2(-rumo.z, rumo.x)), 0)
@@ -220,6 +235,9 @@ func parede(de: Vector3, ate: Vector3, vaos: Array, pai: Node = self) -> void: #
 	for v: Array in vaos:
 		pecas.append([x, v[0], 0.0])
 		pecas.append([v[0], v[1], v[2]])
+		if v.size() > 3:
+			var baixo := quadro("parede", Vector2(v[1] - v[0], v[3]), de + rumo * (v[0] + v[1]) / 2.0 + Vector3(0, v[3] / 2.0, 0), giro_da_parede, Vector2((v[1] - v[0]) / 0.8, v[3] / ALTO), pai)
+			(baixo.material_override as StandardMaterial3D).uv1_offset = Vector3(v[0] / 0.8, 1.0 - v[3] / ALTO, 0)
 		x = v[1]
 	pecas.append([x, de.distance_to(ate), 0.0])
 	for p: Array in pecas:
@@ -246,7 +264,7 @@ func _estrutura() -> void:
 	lados[1].layers = 3
 	util("porta", Vector3(0.88, 2.09, 0.05), Vector3(0.44, 1.045, -0.02), lados, Vector3.ZERO, folha, 2.6)
 	quadro("cartaz", Vector2(0.5, 0.68), Vector3(0.66, 1.6, -2.78))
-	quadro("janela", Vector2(1.4, 1.0), Vector3(-1.98, 1.5, -1.3), Vector3(0, 90, 0))
+	quadro("rua/vidro_fosco", Vector2(1.4, 1.0), Vector3(-1.98, 1.5, -1.3), Vector3(0, 90, 0))
 
 func _moveis() -> void:
 	# cadeira da paciente
@@ -332,6 +350,7 @@ func _luzes() -> void:
 	e.ambient_light_color = Color("cfd2e6")
 	e.ambient_light_energy = 0.55
 	amb.environment = e
+	ambiente = e
 	add_child(amb)
 	var sol := SpotLight3D.new() # luz quente que entra pela janela
 	sol.light_color = Color("ffe2ad")

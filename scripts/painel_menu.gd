@@ -8,6 +8,8 @@ signal tela_inicial
 const CONTROLES := [
 	["Andar", "W A S D ou setas"],
 	["Correr", "Segure Shift"],
+	["Pular", "Espaço"],
+	["Ver a sacola de remédios", "I"],
 	["Olhar em volta", "Mouse, no consultório"],
 	["Usar, conversar, abrir portas", "Clique ou E"],
 	["Sentar", "Clique ou E na sua cadeira"],
@@ -60,7 +62,7 @@ func controles() -> void:
 	for c: Array in CONTROLES:
 		rotulo(c[0], Vector2(16, y))
 		rotulo(c[1], Vector2(250, y)).add_theme_color_override("font_color", Color("3a639f"))
-		y += 24
+		y += 21
 	rotulo("O relógio para enquanto você lê e escreve.", Vector2(16, 254)).add_theme_color_override("font_color", APAGADO)
 	botao("Voltar", Rect2(340, 248, 88, 28), fechar)
 

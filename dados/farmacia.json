@@ -1,20 +1,193 @@
 {
-  "fonte": "Rename 2024, componente básico. Falta conferir com a Rename 2026.",
+  "fonte": "Rename 2024, 2ª edição, componente básico. A Rename 2026 ainda não foi conferida.",
   "itens": {
     "Fluoxetina": "ISRS. Cápsula ou comprimido de 20 mg.",
     "Amitriptilina": "Tricíclico. Comprimidos de 25 mg e 75 mg.",
     "Nortriptilina": "Tricíclico. Cápsulas de 10, 25, 50 e 75 mg.",
     "Clomipramina": "Tricíclico. Comprimidos de 10 mg e 25 mg.",
     "Carbonato de lítio": "Estabilizador do humor. Comprimido de 300 mg.",
+    "Clonazepam": "Benzodiazepínico. Solução oral de 2,5 mg/mL.",
     "Levotiroxina": "Hormônio da tireoide. Comprimidos de 12,5 a 100 mcg.",
     "Hidroclorotiazida": "Diurético tiazídico. Comprimidos de 12,5 mg e 25 mg.",
     "Anlodipino": "Bloqueador do canal de cálcio. Comprimidos de 5 mg e 10 mg.",
     "Losartana": "Bloqueador do receptor AT1. Comprimido de 50 mg.",
-    "Clonazepam": "Benzodiazepínico. Solução oral de 2,5 mg/mL.",
-    "Enalapril": "Inibidor da ECA. Falta conferir a apresentação na Rename.",
-    "Ibuprofeno": "Anti-inflamatório não esteroide. Falta conferir a apresentação na Rename.",
-    "Paracetamol": "Analgésico e antitérmico. Falta conferir a apresentação na Rename.",
-    "Dipirona": "Analgésico e antitérmico. Falta conferir a apresentação na Rename.",
-    "Omeprazol": "Inibidor da bomba de prótons. Falta conferir a apresentação na Rename."
+    "Enalapril": "Inibidor da ECA. Comprimidos de 5, 10 e 20 mg.",
+    "Atenolol": "Betabloqueador. Comprimidos de 50 mg e 100 mg.",
+    "Furosemida": "Diurético de alça. Comprimido de 40 mg.",
+    "Paracetamol": "Analgésico e antitérmico. Comprimido de 500 mg e solução oral de 200 mg/mL.",
+    "Dipirona": "Analgésico e antitérmico. Comprimido de 500 mg e solução oral de 500 mg/mL.",
+    "Ibuprofeno": "Anti-inflamatório não esteroide. Comprimidos de 300 mg e 600 mg e suspensão oral de 50 mg/mL.",
+    "Ácido acetilsalicílico": "Antiagregante; analgésico em dose maior. Comprimidos de 100 mg e 500 mg.",
+    "Prednisona": "Corticoide. Comprimidos de 5 mg e 20 mg.",
+    "Omeprazol": "Inibidor da bomba de prótons. Cápsulas de 10 mg e 20 mg.",
+    "Metformina": "Antidiabético. Comprimidos de 500 mg e 850 mg.",
+    "Sinvastatina": "Estatina. Comprimidos de 10, 20 e 40 mg.",
+    "Amoxicilina": "Antibiótico. Cápsula ou comprimido de 500 mg e suspensão oral de 50 mg/mL.",
+    "Azitromicina": "Antibiótico. Comprimido de 500 mg e pó para suspensão oral de 40 mg/mL.",
+    "Loratadina": "Antialérgico. Comprimido de 10 mg e xarope de 1 mg/mL.",
+    "Salbutamol": "Broncodilatador. Aerossol de 100 mcg por dose.",
+    "Beclometasona": "Corticoide inalatório. Pó, cápsula ou aerossol, de 50 a 400 mcg por dose.",
+    "Albendazol": "Antiparasitário. Comprimido mastigável de 400 mg e suspensão oral de 40 mg/mL.",
+    "Sais para reidratação oral": "Pó para solução oral.",
+    "Sulfato ferroso": "Ferro. Comprimido com 40 mg de ferro elementar e solução oral de 25 mg/mL.",
+    "Ácido fólico": "Vitamina. Comprimido de 5 mg e solução oral de 0,2 mg/mL."
+  },
+  "fora": {
+    "Sertralina": "ISRS. Não está na Rename 2024.",
+    "Diclofenaco": "Anti-inflamatório não esteroide. Não está na Rename 2024.",
+    "Tramadol": "Opioide. Não está na Rename 2024.",
+    "Polivitamínico": "Mistura de vitaminas. Não está na Rename 2024."
+  },
+  "estoque": {
+    "Fluoxetina": {
+      "tem": 10,
+      "cabe": 20,
+      "saida": 1
+    },
+    "Amitriptilina": {
+      "tem": 6,
+      "cabe": 15,
+      "saida": 1
+    },
+    "Nortriptilina": {
+      "tem": 4,
+      "cabe": 10,
+      "saida": 0.3
+    },
+    "Clomipramina": {
+      "tem": 3,
+      "cabe": 10,
+      "saida": 0.3
+    },
+    "Carbonato de lítio": {
+      "tem": 4,
+      "cabe": 10,
+      "saida": 0.3
+    },
+    "Clonazepam": {
+      "tem": 5,
+      "cabe": 10,
+      "saida": 0.5
+    },
+    "Levotiroxina": {
+      "tem": 8,
+      "cabe": 20,
+      "saida": 1
+    },
+    "Hidroclorotiazida": {
+      "tem": 12,
+      "cabe": 30,
+      "saida": 2
+    },
+    "Anlodipino": {
+      "tem": 9,
+      "cabe": 30,
+      "saida": 1.5
+    },
+    "Losartana": {
+      "tem": 3,
+      "cabe": 30,
+      "saida": 2
+    },
+    "Enalapril": {
+      "tem": 10,
+      "cabe": 30,
+      "saida": 1.5
+    },
+    "Atenolol": {
+      "tem": 6,
+      "cabe": 20,
+      "saida": 1
+    },
+    "Furosemida": {
+      "tem": 6,
+      "cabe": 15,
+      "saida": 0.5
+    },
+    "Paracetamol": {
+      "tem": 14,
+      "cabe": 30,
+      "saida": 2
+    },
+    "Dipirona": {
+      "tem": 2,
+      "cabe": 30,
+      "saida": 2
+    },
+    "Ibuprofeno": {
+      "tem": 9,
+      "cabe": 20,
+      "saida": 1.5
+    },
+    "Ácido acetilsalicílico": {
+      "tem": 10,
+      "cabe": 20,
+      "saida": 1
+    },
+    "Prednisona": {
+      "tem": 6,
+      "cabe": 15,
+      "saida": 0.5
+    },
+    "Omeprazol": {
+      "tem": 12,
+      "cabe": 30,
+      "saida": 2
+    },
+    "Metformina": {
+      "tem": 11,
+      "cabe": 30,
+      "saida": 2
+    },
+    "Sinvastatina": {
+      "tem": 9,
+      "cabe": 30,
+      "saida": 1.5
+    },
+    "Amoxicilina": {
+      "tem": 7,
+      "cabe": 20,
+      "saida": 1
+    },
+    "Azitromicina": {
+      "tem": 0,
+      "cabe": 15,
+      "saida": 0.5
+    },
+    "Loratadina": {
+      "tem": 6,
+      "cabe": 15,
+      "saida": 1
+    },
+    "Salbutamol": {
+      "tem": 5,
+      "cabe": 15,
+      "saida": 0.5
+    },
+    "Beclometasona": {
+      "tem": 4,
+      "cabe": 10,
+      "saida": 0.5
+    },
+    "Albendazol": {
+      "tem": 8,
+      "cabe": 15,
+      "saida": 0.5
+    },
+    "Sais para reidratação oral": {
+      "tem": 12,
+      "cabe": 30,
+      "saida": 1
+    },
+    "Sulfato ferroso": {
+      "tem": 8,
+      "cabe": 20,
+      "saida": 1
+    },
+    "Ácido fólico": {
+      "tem": 7,
+      "cabe": 15,
+      "saida": 0.5
+    }
   }
 }

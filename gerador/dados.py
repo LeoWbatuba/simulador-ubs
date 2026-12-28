@@ -310,14 +310,9 @@ for c in (m,val,lou):
     limpa(c); falas.por(c); mapas.por(c); bracos.por(c); passos.por(c)
     json.dump(c,open(D+c['id']+'.json','w'),ensure_ascii=False,indent=2)
 # pacientes.json é escrito por curtas.py
-CONF=" Falta conferir a apresentação na Rename."
-farm=json.load(open(D+'farmacia.json')); farm['itens'].update({"Hidroclorotiazida":"Diurético tiazídico. Comprimidos de 12,5 mg e 25 mg.","Anlodipino":"Bloqueador do canal de cálcio. Comprimidos de 5 mg e 10 mg.","Losartana":"Bloqueador do receptor AT1. Comprimido de 50 mg.","Clonazepam":"Benzodiazepínico. Solução oral de 2,5 mg/mL.",
- "Enalapril":"Inibidor da ECA."+CONF,"Ibuprofeno":"Anti-inflamatório não esteroide."+CONF,"Paracetamol":"Analgésico e antitérmico."+CONF,"Dipirona":"Analgésico e antitérmico."+CONF,"Omeprazol":"Inibidor da bomba de prótons."+CONF})
-json.dump(farm,open(D+'farmacia.json','w'),ensure_ascii=False,indent=2)
+# farmacia.json é escrito à mão, conferido na Rename
 S0="Sem alterações."
-json.dump(dict(remedios={"Humor e sono":["Fluoxetina","Sertralina","Amitriptilina","Nortriptilina","Clomipramina","Carbonato de lítio","Clonazepam"],
-  "Dor e febre":["Paracetamol","Dipirona","Ibuprofeno","Diclofenaco","Ácido acetilsalicílico","Tramadol","Prednisona"],
-  "Pressão":["Hidroclorotiazida","Anlodipino","Losartana","Enalapril"],"Outros":["Omeprazol","Levotiroxina","Polivitamínico"]},
+json.dump(dict(remedios={"Humor e sono": ["Fluoxetina", "Sertralina", "Amitriptilina", "Nortriptilina", "Clomipramina", "Carbonato de lítio", "Clonazepam"], "Dor e febre": ["Paracetamol", "Dipirona", "Ibuprofeno", "Diclofenaco", "Ácido acetilsalicílico", "Tramadol", "Prednisona"], "Pressão e coração": ["Hidroclorotiazida", "Anlodipino", "Losartana", "Enalapril", "Atenolol", "Furosemida"], "Diabetes e colesterol": ["Metformina", "Sinvastatina"], "Infecção, alergia e pulmão": ["Amoxicilina", "Azitromicina", "Albendazol", "Loratadina", "Salbutamol", "Beclometasona"], "Outros": ["Omeprazol", "Levotiroxina", "Sulfato ferroso", "Ácido fólico", "Sais para reidratação oral", "Polivitamínico"]},
  exames={x:dict(normal=S0) for x in ("Hemograma","Glicemia de jejum","Creatinina","Sódio","Potássio","TSH","Vitamina B12","Perfil lipídico","Exame de urina","ECG","Radiografia","Endoscopia","Pesquisa de H. pylori","Teste para dengue","Teste de gravidez")}|{"Polissonografia":dict(normal="menos de 5 eventos por hora.",demora=70)},
  cuidados={"Conversa":[EXPL,JUNTO,PRAZO,RETIRA,AV,ALERTA,SEM_AINE],"Segurança":[SEG,GUARDA,FAM,PROT,VOL,REACAO],"Corpo e rotina":[PSI,HAB,ALC,REPA,GELO,REPOUSO,FISIO,CALOR,HIDRA],
   "Rede":[ACS,DENT,PRENATAL,NOTIF,ESP,PSIQ,HOSP,SAMU]},

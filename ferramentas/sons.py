@@ -1,4 +1,4 @@
-# Sons sintetizados: a batida na porta, o murmúrio da sala de espera e o que se ouve ao medir a pressão. Nenhum é gravação de alguém.
+# Sons sintetizados: a batida na porta, o murmúrio da sala de espera e o que se ouve ao medir a pressão. E a água do bebedouro. Nenhum é gravação de alguém.
 import os
 import wave
 import numpy as np
@@ -48,5 +48,17 @@ def korotkoff():
     n = int(T * 3.0); x = filtrar(rng.normal(size=n), 60, 700); k = int(T * 0.3); rampa = np.linspace(0, 1, k)     # chiado de fundo, sem emenda
     x = np.concatenate([x[:k] * rampa + x[-k:] * (1 - rampa), x[k:-k]]); gravar('fundo_estetoscopio', x, 0.3)
 
+def beber(): # o copo enche na torneira, e depois vêm três goles (os tempos são os de scripts/bebedouro.gd)
+    n = int(T * 3.8); t = np.arange(n) / T; x = np.zeros(n)
+    enche = np.clip((t - 0.35) / 0.08, 0, 1) * np.clip((1.3 - t) / 0.06, 0, 1)
+    agua = filtrar(rng.normal(size=n), 500, 2600); x += 0.35 * enche * agua / np.abs(agua).max()
+    for k in range(9): # borbulhas, cada vez mais agudas
+        i = int(T * (0.42 + 0.095 * k)); m = int(T * 0.06); u = np.arange(m) / T
+        x[i:i + m] += 0.35 * np.sin(2 * np.pi * (380 + 45 * k + 2600 * u) * u) * np.exp(-u * 55)
+    for inicio in (2.2, 2.75, 3.3):
+        i = int(T * inicio); m = int(T * 0.16); u = np.arange(m) / T
+        x[i:i + m] += np.sin(2 * np.pi * (210 - 500 * u) * u) * np.minimum(1, u / 0.012) * np.exp(-u * 26)
+    gravar('beber', x, 0.4)
+
 os.makedirs(SAIDA, exist_ok=True)
-batida(); murmurio(); korotkoff()
+batida(); murmurio(); korotkoff(); beber()

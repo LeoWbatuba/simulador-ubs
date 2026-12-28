@@ -109,7 +109,7 @@ func esperar_cortina() -> void:
 
 func sentar_juntos() -> void: # quando o caminho não interessa
 	if jogo.aguardando:
-		await tecla(KEY_SPACE)
+		await tecla(KEY_F)
 	await esperar_cortina()
 
 func _caminhar_ate_o_consultorio() -> void: # a primeira pessoa vai a pé, sem pular, e o médico também
@@ -1091,6 +1091,11 @@ func _voltar_outro_dia() -> void:
 	await esc()
 	await esperar_cortina()
 	await quadros(2)
+	confere("quem tem receita espera na farmácia", a.farmacia.receitas.map(func(x: Dictionary) -> String: return x.id) == ["marlene"])
+	for r: String in a.farmacia.receita_de("marlene").itens:
+		a.farmacia.entregar("marlene", r)
+		a.farmacia.enviar("marlene", r)
+	jogo.unidade.liberar("marlene", a.farmacia.concluir("marlene") == Farmacia.CENTRAL)
 	await ir("Saída")
 	await foto("e2_calendario")
 	await esperar_cortina()

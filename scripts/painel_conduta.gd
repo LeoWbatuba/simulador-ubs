@@ -180,6 +180,16 @@ func _remedios() -> void:
 				_resumir())
 			h.add_child(dose)
 			b.pressed.connect(_receitar.bind(r, b, dose))
+			var tem := Label.new() # o que há na farmácia da UBS
+			tem.name = "Tem"
+			tem.text = agenda.farmacia.situacao(r)
+			tem.add_theme_color_override("font_color", Color("b0402f") if agenda.farmacia.tem(r) == 0 else APAGADO)
+			tem.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			tem.position = Vector2(166, 4)
+			tem.size = Vector2(102, 18)
+			tem.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			tem.visible = not dose.visible
+			b.add_child(tem)
 
 func _receitar(r: String, b: Button, dose: LineEdit) -> void:
 	if rascunho.remedios.has(r):
@@ -188,6 +198,7 @@ func _receitar(r: String, b: Button, dose: LineEdit) -> void:
 		rascunho.remedios[r] = dose.text
 	dose.visible = rascunho.remedios.has(r)
 	b.custom_minimum_size.x = 134 if dose.visible else 276
+	b.get_node("Tem").visible = not dose.visible
 	pintar(b, cor if dose.visible else VAZIO)
 	if dose.visible:
 		dose.grab_focus()

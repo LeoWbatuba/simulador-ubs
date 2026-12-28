@@ -6,7 +6,17 @@ AQUI=os.path.dirname(os.path.abspath(__file__))
 R_=runpy.run_path(os.path.join(AQUI,'retratos.py')); C,frame,pintar,PESSOAS=R_['C'],R_['frame'],R_['pintar'],R_['PESSOAS']; bracos_soltos=R_['bracos_soltos']
 ARTE=os.path.join(AQUI,'..','arte','corpos'); W,H=96,150
 # quem trabalha na UBS
-EQUIPE={'recepcao':dict(cachos=True,roupa='uniforme',cor=dict(s='8a5a42',sl='a8745a',sh='6b4332',sd='52332a',ch='9c5f50',h='2b2026',hl='574049',hd='1e161b',g='574049',b='3f9c8f',bl='6fc3b5',bd='2d7569',bo='1d4f48',lip='a04a4c',lipd='6e2f33'))}
+EQUIPE={'recepcao':dict(cachos=True,roupa='uniforme',cor=dict(s='8a5a42',sl='a8745a',sh='6b4332',sd='52332a',ch='9c5f50',h='2b2026',hl='574049',hd='1e161b',g='574049',b='3f9c8f',bl='6fc3b5',bd='2d7569',bo='1d4f48',lip='a04a4c',lipd='6e2f33')),
+ 'farmaceutica': dict(cabelo='rabo',oculos=True,roupa='cardiga',cor=dict(s='e8bfa0',sl='f5d6bc',sh='c4937a',sd='9f6f5c',ch='dd9384',h='4a2f28',hl='79503f',hd='33201c',g='6a463a',b='f3f4f6',bl='ffffff',bd='c5ccd6',bo='6a7590',v='3a9c96',lip='b5615c',lipd='854441',ocu='2a2438')),
+ 'farmaceutico': dict(cabelo='curto',homem=True,barba=True,roupa='cardiga',cor=dict(s='8a5a42',sl='a8745a',sh='6b4332',sd='52332a',ch='9c5f50',h='2b2026',hl='574049',hd='1e161b',g='574049',b='f3f4f6',bl='ffffff',bd='c5ccd6',bo='6a7590',v='5fa455',lip='8a4a42',lipd='5a2f2b'))}
+# quem passa na rua; nenhum deles é paciente
+PEDESTRES={
+ 'rua_1': dict(cabelo='cheio',homem=True,roupa='polo',cor=dict(s='b8835c',sl='cf9d75',sh='936347',sd='754c38',ch='bb765c',h='33262a',hl='57434a',hd='231a1e',g='57434a',b='4f86c6',bl='86b7e6',bd='3a639f',bo='28406a',v='f7f7f2',lip='99594a',lipd='6b3a33')),
+ 'rua_2': dict(cabelo='solto',cor=dict(s='6f4433',sl='8a5a44',sh='54322a',sd='3f2520',ch='85493c',h='2c2027',hl='54404b',hd='1f161b',g='54404b',hx='2c2027',b='f2c14e',bl='f7d98a',bd='d1933f',bo='7d5a1d',lip='8a3f43',lipd='5a2629')),
+ 'rua_3': dict(cabelo='bone',homem=True,roupa='moletom',cor=dict(s='d9946c',sl='eab48c',sh='b3704f',sd='8d5440',ch='d8705a',h='6b4a35',hl='8d6a4c',hd='4d3526',g='8d6a4c',b='5fa455',bl='93c866',bd='3f7a4c',bo='28502f',cap='d1495b',capd='a3344e',lip='a8604f',lipd='7a4338')),
+ 'rua_4': dict(cabelo='chanel',roupa='social',cor=dict(s='e8bfa0',sl='f5d6bc',sh='c4937a',sd='9f6f5c',ch='dd9384',h='7a3b2a',hl='a05a40',hd='54261c',g='a05a40',b='7d5a9c',bl='a07fc0',bd='5d4180',bo='3b2a55',lip='b5615c',lipd='854441')),
+ 'rua_5': dict(cabelo='raspado',homem=True,barba=True,roupa='camiseta',cor=dict(s='7b5140',sl='946655',sh='5f3d32',sd='482d26',ch='80564a',h='2c2027',hl='4a3a42',hd='1f161b',g='4a3a42',b='d1495b',bl='e58fa0',bd='a3344e',bo='5f1d28',lip='7a3d3c',lipd='54272a')),
+}
 CURTOS=('curto','cheio','raspado','calvo','bone','franja')
 class T: # uma peça: pinta sem contorno e depois ganha um, de um ponto
     def __init__(s): s.i=Image.new('RGBA',(W,H)); s.d=ImageDraw.Draw(s.i)
@@ -148,4 +158,4 @@ def folha(p):
     return f
 if __name__=='__main__':
     os.makedirs(ARTE,exist_ok=True)
-    for n,p in {**PESSOAS,**EQUIPE}.items(): folha(p).save(os.path.join(ARTE,n+'.png'))
+    for n,p in {**PESSOAS,**EQUIPE,**PEDESTRES}.items(): folha(p).save(os.path.join(ARTE,n+'.png'))

@@ -31,12 +31,15 @@ Na tela inicial há o Simulador e o Modo desenvolvedor, que deixa escolher o pac
 | `gerador/` | Programas em Python que escrevem os pacientes em `dados/` (comece por `curtas.py`) |
 | `ferramentas/` | Programas em Python que desenham as imagens e sintetizam os sons |
 | `arte/` | O resultado de `ferramentas/` |
-| `testes/` | O teste que joga sozinho |
+| `testes/` | Os testes que jogam sozinhos: o jogo todo, a rua, as farmácias e a recepção |
 
 Para rodar o teste:
 
 ```
 godot --path . --fixed-fps 60 -s testes/teste.gd
+godot --headless --path . --fixed-fps 60 -s testes/rua.gd
+godot --headless --path . --fixed-fps 60 -s testes/farmacia.gd
+godot --headless --path . --fixed-fps 60 -s testes/recepcao.gd
 ```
 
 ## Créditos

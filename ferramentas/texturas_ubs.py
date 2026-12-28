@@ -46,10 +46,6 @@ for sy in (6,36,66):
         c.r(x,sy+26-hh,w,hh,k); c.r(x+w-1,sy+26-hh,1,hh,'ink2'); c.r(x,sy+30-hh,w-1,3,random.choice(['red','blu','wh','leaf'])); x+=w+random.choice([0,0,0,2])
     c.r(2,sy+26,156,3,'gr')
 salvar(c,'prontuarios')
-# televisão, 88x52
-c=C(88,52); c.box(0,0,88,52,'ink'); c.r(3,3,82,44,'blu2'); c.r(3,3,82,12,'yel'); texto(c,'VACINE-SE',1,'ink2'); grande(c,10,20,SERINGA,{'a':'gr','b':'bluh','w':'wh'},3)
-for y,w in ((22,38),(28,30),(34,36)): c.r(42,y,w,2,'wh')
-c.r(42,40,24,4,'red'); c.px(82,49,'scr2'); salvar(c,'tv')
 # guichê da farmácia, 240x104
 c=C(240,104); c.box(0,0,240,104,'gr',hi='wh'); c.r(6,6,228,92,'scr')
 for sy in (34,64,94):

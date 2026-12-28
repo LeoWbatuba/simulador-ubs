@@ -18,15 +18,32 @@
       "Tramadol",
       "Prednisona"
     ],
-    "Pressão": [
+    "Pressão e coração": [
       "Hidroclorotiazida",
       "Anlodipino",
       "Losartana",
-      "Enalapril"
+      "Enalapril",
+      "Atenolol",
+      "Furosemida"
+    ],
+    "Diabetes e colesterol": [
+      "Metformina",
+      "Sinvastatina"
+    ],
+    "Infecção, alergia e pulmão": [
+      "Amoxicilina",
+      "Azitromicina",
+      "Albendazol",
+      "Loratadina",
+      "Salbutamol",
+      "Beclometasona"
     ],
     "Outros": [
       "Omeprazol",
       "Levotiroxina",
+      "Sulfato ferroso",
+      "Ácido fólico",
+      "Sais para reidratação oral",
       "Polivitamínico"
     ]
   },
