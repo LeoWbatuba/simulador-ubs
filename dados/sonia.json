@@ -29,7 +29,8 @@
     "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 74 bpm.",
     "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
     "Fita de urina": "Sem proteína, sem sangue.",
-    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+    "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -62,6 +63,9 @@
       "Temp.",
       "FR",
       "Sat"
+    ],
+    "Abdome": [
+      "Objetivo"
     ]
   },
   "criticas": {

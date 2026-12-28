@@ -2,7 +2,7 @@ extends Painel
 # O painel do modo desenvolvedor (F2): escolher quem atender e em que ponto da história, mexer no dia e nos números, e ir direto a um recurso.
 signal pediu(acao: String, valor: Variant)
 
-const PARTES := {"Paciente": "pessoais", "Consulta": "prontuario", "Pressão": "medidas", "Coração": "fisico", "Dia e números": "relogio"}
+const PARTES := {"Paciente": "pessoais", "Consulta": "prontuario", "Pressão": "medidas", "Exame": "fisico", "Dia e números": "relogio"}
 const IR := [["Conversa", "queixa"], ["Exame físico", "fisico"], ["Maca", "fisico"], ["Pressão", "medidas"], ["Balança", "medidas"], ["Papel", "nota"], ["Armário", "plano"],
 	["Prontuário", "prontuario"], ["Exames", "exames"], ["Diagnóstico", "diagnostico"], ["Plano", "plano"]]
 const COR := Color("f0b665")
@@ -48,7 +48,7 @@ func abrir(p: String) -> void:
 		"Paciente": _pacientes()
 		"Consulta": _consulta()
 		"Pressão": _treino()
-		"Coração": _coracoes()
+		"Exame": _coracoes()
 		"Dia e números": _dia()
 	corpo = null
 

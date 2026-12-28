@@ -47,8 +47,8 @@ Depois de cada mudança: `verificar`, `testar` e, se mexeu no que se vê, olhe a
 - `corpo.gd` mostra a folha de desenhos de cada pessoa (`arte/corpos/<id>.png`), virada para a câmera. `pessoa.gd` faz andar, sentar, mancar e parar para respirar. `pesagem.gd` e `visor.gd` cuidam da balança.
 - `maca.gd` leva a pessoa à maca: cortina, avental, deitar, virar, sentar, ficar de costas, ficar em pé e voltar. Os desenhos saem de `ferramentas/maca.py` e `avental.py`, uma folha por paciente, em `arte/maca/`.
 - `coracao.gd` é o som: monta cada batida com peças curtas de `arte/sons/coracao/`, conforme o foco, a peça, a posição e a manobra. `painel_ausculta.gd` é a tela, e `descricao.gd` compara o que você descreveu com o que havia.
-- `pulmao.gd` faz o mesmo com o ar, a batida do dedo e a voz, em onze pontos do tórax. `painel_torax.gd` é a tela, e `torax.gd` compara. As duas telas herdam de `painel_exame.gd`, que cuida do som, do traço, das páginas e da janela ao vivo.
-- Os `.import` de `arte/sons/coracao/` e `arte/sons/pulmao/` precisam de `compress/mode=0`, porque o jogo lê as amostras.
+- `pulmao.gd` faz o mesmo com o ar, a batida do dedo e a voz, em onze pontos do tórax. `painel_torax.gd` é a tela, e `torax.gd` compara. `barriga.gd`, `painel_abdome.gd` e `abdome.gd` são o mesmo para a barriga: onde está cada órgão, o líquido que escorre, os roncos e o que dói. `batida.gd` é a percussão das duas telas, um golpe de cada vez. As três telas herdam de `painel_exame.gd`, que cuida do som, do traço, das páginas e da janela ao vivo.
+- Os `.import` de `arte/sons/coracao/`, `arte/sons/pulmao/` e `arte/sons/barriga/` precisam de `compress/mode=0`, porque o jogo lê as amostras.
 - Um exame com tela própria entra em `EXAMES_NA_MACA`, em `jogo.gd`, e o que você descreveu nele fica em `Ficha.descritos`.
 - `rua.gd` é a rua atrás da porta da frente, com carros e pedestres, e `farmacia_central.gd`, a farmácia do outro lado. Cada lugar tem a sua camada de luz (4 e 8).
 - `farmacia.gd` guarda o estoque da UBS, as receitas por entregar, os pedidos e a sacola. `painel_farmacia.gd` são os balcões e a sacola, e `guia_da_farmacia.gd`, o próximo passo no canto da tela. Remédio novo nas condutas precisa entrar em `dados/farmacia.json`, em `itens` e `estoque`, ou em `fora`. O que o médico aplica no consultório entra também em `na_hora`.
@@ -80,7 +80,7 @@ Depois de cada mudança: `verificar`, `testar` e, se mexeu no que se vê, olhe a
 
 **Não entregar a resposta**
 
-- O jogo mostra e não comenta. Se alguém manca, ninguém diz. No coração e no pulmão, quem joga ouve, bate, sente e descreve; o nome só aparece na devolutiva. Exame alterado não vem destacado.
+- O jogo mostra e não comenta. Se alguém manca, ninguém diz. No coração, no pulmão e na barriga, quem joga ouve, bate, aperta e descreve; o nome só aparece na devolutiva. Exame alterado não vem destacado.
 - Listas de perguntas, exames e diagnósticos são iguais para pacientes parecidos.
 - O "?" explica um assunto que já está na tela. Ele não diz o que fazer com aquele paciente.
 - Na sala de espera não se vê o que só o exame mostraria.

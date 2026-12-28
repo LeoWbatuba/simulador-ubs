@@ -2586,5 +2586,12 @@
     "achados": []
   },
   "torax": [],
-  "abdome": []
+  "abdome": [
+    {
+      "ponto": "geral",
+      "cicatrizes": [
+        "laparoscopia"
+      ]
+    }
+  ]
 }

@@ -282,7 +282,7 @@ func _rodar() -> void:
 		await foto("a2_" + t.left(5).to_lower())
 		await esc()
 		confere("Esc volta de %s ao menu" % t, jogo.painel is PainelMenu and botao("Continuar") != null)
-	await apertar("Treinar a ausculta")
+	await apertar("Treinar o exame")
 	await quadros(2)
 	await foto("a2_treinar")
 	await apertar("Estenose aórtica")
@@ -348,6 +348,7 @@ func _rodar() -> void:
 	await _pesar()
 	_o_coracao()
 	_o_pulmao()
+	_a_barriga()
 	await _na_maca()
 	await usar("armario")
 	await apertar("Fluoxetina")
@@ -1697,6 +1698,157 @@ func _no_torax(f: Ficha) -> void: # o exame do pulmão, de costas e de frente
 	var d: Dictionary = f.descritos.get("Ausculta pulmonar", {})
 	confere("guarda o que ouviu, bateu e sentiu no pulmão", jogo.painel == null and d.ouviu.size() == 3 and "base_costas_direito" in d.bateu and d.sentiu.size() == 2 and not d.has("onde"))
 
+func _a_barriga() -> void: # a batida segue o que está embaixo da mão, o líquido escorre, e descrever o que há vale tudo
+	var r := Barriga.REGIOES
+	var normal := Barriga.new([], "homem", 3)
+	confere("barriga normal: oca no meio, surda no fígado, oca no Traube", normal.batida_em(r.mesogastrio) == "timpanico" and normal.batida_em(Vector2(74, 88)) == "macico" and normal.batida_em(Barriga.TRAUBE) == "timpanico" and normal.batida_em(Vector2(74, 30)) == "claro")
+	for g: Array in [[[], 9.0], [[{"ponto": "hipocondrio_direito", "figado_abaixo_cm": 5}], 14.0]]: # quem desce batendo e risca acha o tamanho certo
+		var b := Barriga.new(g[0], "homem", 3)
+		var surdo := []
+		for y in range(10, 200):
+			if b.batida_em(Vector2(76, y)) == "macico":
+				surdo.append(y)
+		var cm: float = (surdo[-1] - surdo[0]) / b.por_cm
+		confere("o fígado de %d cm se mede com a batida (%.1f)" % [g[1], cm], absf(cm - g[1]) < 1.6)
+	var agua := Barriga.new([{"ponto": "geral", "forma": "ascite", "liquido": 0.6}], "homem", 3)
+	confere("líquido solto: surdo dos dois lados, oco no meio", agua.batida_em(r.flanco_direito) == "macico" and agua.batida_em(r.flanco_esquerdo) == "macico" and agua.batida_em(r.mesogastrio) == "timpanico")
+	agua.de_lado = 1.0
+	confere("de lado, o flanco de cima fica oco e o de baixo continua surdo", agua.batida_em(r.flanco_direito) == "timpanico" and agua.batida_em(r.flanco_esquerdo) == "macico")
+	var gas := Barriga.new([{"ponto": "mesogastrio", "percussao": "timpanico_alto"}], "homem", 3)
+	gas.de_lado = 1.0
+	confere("gás não muda de lugar", gas.batida_em(r.mesogastrio) == "timpanico_alto")
+	var roncos := func(ruidos: String) -> int: # em um minuto de escuta
+		var b := Barriga.new([{"ponto": "geral", "ruidos": ruidos}], "homem", 3)
+		b.ouvindo = true
+		var n := 0
+		var fim := 0
+		while b.agora < 60 * Barriga.T:
+			b.amostras(735)
+			if b._proximo != fim and not b._eventos.is_empty():
+				n += 1
+				fim = b._proximo
+		return n
+	confere("o intestino ronca de vez em quando, demais ou nada (%d, %d, %d)" % [roncos.call("presentes"), roncos.call("aumentados"), roncos.call("ausentes")], roncos.call("presentes") > 5 and roncos.call("aumentados") > roncos.call("presentes") * 2 and roncos.call("ausentes") == 0)
+	var pico := 0.0
+	for i in 120:
+		normal.bater(r.mesogastrio)
+		for v in normal.amostras(368):
+			pico = maxf(pico, absf(v))
+	confere("a batida da barriga se ouve e não soma (%.2f)" % pico, pico > 0.3 and pico < 0.9)
+
+	var gente := Ficha.ler("res://dados/pacientes.json")
+	var casos := []
+	for id: String in gente.longos + gente.curtos:
+		var c := Ficha.ler(Agenda.caminho(id))
+		casos.append([id, c.abdome, c.get("gestante", false)])
+		if not ResourceLoader.exists("res://arte/maca/%s_rosto.png" % id):
+			confere("%s tem o rosto de perto" % id, false)
+		for v: Dictionary in c.retorno.versoes:
+			if v.has("abdome"):
+				casos.append([id + "/" + v.nome, v.abdome, c.get("gestante", false)])
+	for g: Dictionary in Ficha.ler("res://dados/coracao.json").treino:
+		for t: Dictionary in g.itens:
+			if t.has("abdome"):
+				casos.append([t.nome, t.abdome, false])
+	var alteradas := 0
+	for c: Array in casos:
+		var v := Abdome.verdade(c[1])
+		alteradas += int(not v.normal)
+		var d := {"ruidos": v.ruidos, "pontos": v.pede, "forma": v.forma, "figado": v.figado}
+		if v.punho != "nada":
+			d.punho = v.punho
+		if v.vira == "muda":
+			d.vira = "muda"
+		var r1 := Abdome.corrigir(d, c[1], c[2])
+		var r2 := Abdome.corrigir(Abdome.normal(), c[1], c[2])
+		if r1.vale < 0.999 or (r2.vale > 0.9) != v.normal or Abdome.em_texto(d).contains("<null>"):
+			confere("%s: descrição da barriga (%s, %s)" % [c[0], r1, r2], false)
+	confere("em todas as pessoas, descrever a barriga que há vale tudo (%d, %d alteradas)" % [casos.size(), alteradas], casos.size() > 40 and alteradas > 12)
+	var murphy := [{"ponto": "hipocondrio_direito", "dor": 3, "interrompe_a_inspiracao": true}]
+	confere("dizer que está normal quando não está perde quase tudo", Abdome.corrigir(Abdome.normal(), murphy).vale < 0.4)
+	var inventa := Abdome.corrigir({"ruidos": "presentes", "pontos": {"epigastrio": ["dor"], "traube": ["surdo"]}}, [])
+	confere("inventar achado na barriga custa, e a devolutiva diz por quê", inventa.vale < 0.6 and inventa.texto.contains("inventado"))
+	confere("acertar o achado no lugar errado vale parte", absf(Abdome.corrigir({"ruidos": "presentes", "pontos": {"fossa_iliaca_direita": ["dor_forte", "ar_para"]}}, murphy).vale - 0.5) < 0.1)
+
+func _no_abdome(f: Ficha) -> void: # olhar, ouvir, bater, apertar, medir, virar de lado e o punho nas costas
+	var s: Sala = jogo.sala
+	var r := Barriga.REGIOES
+	var guarda: Array = f.caso.get("abdome", [])
+	f.caso.abdome = [{"ponto": "geral", "forma": "plana", "liquido": 0.5}, {"ponto": "fossa_iliaca_direita", "dor": 3, "defesa": true, "sente": "Dói muito."}, {"ponto": "hipocondrio_direito", "dor": 1, "interrompe_a_inspiracao": true, "sente": "Dói."}, {"ponto": "lombar_direito", "dor": 2, "sente": "Dá um pulo."}]
+	jogo._examinar_em("Abdome")
+	await quadros(60)
+	var p: Painel = jogo.painel
+	p._saida = null
+	confere("para a barriga, deita com os joelhos dobrados", s.maca.posicao == "joelhos")
+	p.registrar(Abdome.normal())
+	confere("sem ouvir a barriga, não dá para dizer que está normal", jogo.painel == p)
+	p.encostar(r.mesogastrio)
+	await quadros(330)
+	await foto("6i_barriga_ouvir")
+	confere("ouve quem fica parado", p.escuta >= 5.0 and p.barriga.ouvindo)
+	p.registrar(Abdome.normal())
+	confere("só ouvir não basta: falta a mão", jogo.painel == p)
+	p.pegar("bater")
+	p.encostar(r.flanco_direito)
+	await quadros(3)
+	await foto("6i_barriga_bater")
+	confere("bater marca a parte da barriga", p.bateu.has("flanco_direito") and not p.bateu_virada)
+	p.virar()
+	await quadros(510)
+	confere("de lado, o líquido leva um tempo para assentar", s.maca.posicao == "lado_esquerdo" and p.barriga.de_lado >= 1.0)
+	p.encostar(r.flanco_direito)
+	await foto("6i_barriga_de_lado")
+	confere("e a batida ali muda", p.bateu_virada and p.barriga.batida_em(r.flanco_direito) == "timpanico")
+	p.virar()
+	p.pegar("apertar")
+	p.encostar(r.fossa_iliaca_direita)
+	await quadros(40)
+	confere("onde a barriga endurece, a mão não entra e o rosto muda", p.forca <= p.DUREZA and p.cara == "dor" and p.comecou_pela_dor)
+	await foto("6i_barriga_apertar")
+	p.soltar()
+	p.arisca = 0.0
+	p.fundo = true
+	p.encostar(r.hipocondrio_direito)
+	for i in 120:
+		await quadros()
+		if p.barriga.preso:
+			break
+	confere("com a mão embaixo da costela, a respiração para no meio", p.barriga.preso)
+	await quadros(3)
+	await foto("6i_barriga_ar_para")
+	p.soltar()
+	confere("tirou a mão, volta a respirar", not p.barriga.preso)
+	p.pegar("riscar")
+	p.encostar(Vector2(76, 66))
+	p.encostar(Vector2(76, 104))
+	confere("dois riscos medem o fígado (%.1f cm)" % p.medida(), p.medida() > 5.0 and p.medida() < 9.0)
+	await foto("6i_barriga_riscar")
+	p.pegar("punho")
+	await quadros(20)
+	confere("para o punho, a pessoa se senta de costas", s.maca.posicao == "de_costas")
+	p.encostar(Barriga.LOMBARES.lombar_direito)
+	await quadros(12)
+	confere("o punho no rim que dói dá um pulo", p.socou.has("lombar_direito") and p.cara == "dor")
+	await foto("6i_barriga_punho")
+	p._abrir_pagina("descrever")
+	p._escolher("punho", "lombar_direito")
+	confere("só diz que o outro lado não dói quem testou", not p.descricao.has("punho"))
+	p._escolher("ruidos", "presentes")
+	p._marcar("dor")
+	confere("achado sem lugar não se marca", p.descricao.pontos.is_empty())
+	p.encostar(r.fossa_iliaca_direita)
+	p._marcar("dor_forte")
+	p._marcar("duro")
+	await foto("6i_barriga_descrever")
+	p.registrar(p.descricao)
+	await quadros(3)
+	var d: Dictionary = f.descritos.get("Abdome", {})
+	confere("guarda o que marcou, mediu e a ordem do exame", jogo.painel == null and d.pontos == {"fossa_iliaca_direita": ["dor_forte", "duro"]} and d.has("figado") and d.comecou_pela_dor and not d.mexeu_antes)
+	confere("e vira achado no prontuário", f.achados.any(func(a: String) -> bool: return a.begins_with("Abdome: Ruídos presentes. Fossa ilíaca direita")))
+	f.caso.abdome = guarda
+	f.descritos.erase("Abdome")
+	f.achados.assign(f.achados.filter(func(a: String) -> bool: return not a.begins_with("Abdome: ")))
+
 func _na_maca() -> void: # a cena inteira uma vez, a ausculta com o estetoscópio na mão, e a volta à cadeira
 	var s: Sala = jogo.sala
 	var f: Ficha = jogo.ficha
@@ -1740,6 +1892,7 @@ func _na_maca() -> void: # a cena inteira uma vez, a ausculta com o estetoscópi
 	confere("a descrição vira achado, com a frequência", jogo.painel == null and f.achados.any(func(a: String) -> bool: return a.begins_with("Ausculta cardíaca: Ritmo regular em 2 tempos, sem sopros. FC")))
 	confere("e guarda como você ouviu", f.descritos["Ausculta cardíaca"].ouviu == ["mitral"] and "em_pe" in f.descritos["Ausculta cardíaca"].posicoes and f.descritos["Ausculta cardíaca"].pulso)
 	await _no_torax(f)
+	await _no_abdome(f)
 	jogo.usar("balanca")
 	confere("quem está na maca não se pesa", s.pesagem == null)
 	if jogo.caixa_fala.visible:

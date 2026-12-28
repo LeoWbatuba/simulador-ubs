@@ -28,7 +28,8 @@
     "Ausculta cardíaca": "Ritmo regular. Sopro rude no meio da sístole, no terceiro e no quarto espaços à esquerda, que não vai para o pescoço e aumenta em pé. FC 68 bpm.",
     "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
     "Pernas": "Sem inchaço.",
-    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 99% em ar ambiente."
+    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 99% em ar ambiente.",
+    "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -58,6 +59,9 @@
       "Temp.",
       "FR",
       "Sat"
+    ],
+    "Abdome": [
+      "Objetivo"
     ]
   },
   "criticas": {

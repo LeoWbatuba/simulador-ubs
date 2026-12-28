@@ -6,7 +6,7 @@ const DICAS := {
 	"esfigmo": "Medir a pressão", "estetoscopio": "Examinar", "balanca": "Pesar e medir",
 	"armario": "Ver medicamentos", "cadeira": "Sentar", "maca": "Examinar na maca",
 }
-const EXAMES_NA_MACA := {"Ausculta cardíaca": "ausculta", "Ausculta pulmonar": "torax"} # exame: a tela em que se faz
+const EXAMES_NA_MACA := {"Ausculta cardíaca": "ausculta", "Ausculta pulmonar": "torax", "Abdome": "abdome"} # exame: a tela em que se faz
 const PRECISA_DE_GENTE := ["papel", "esfigmo", "estetoscopio", "balanca", "maca"]
 const TELAS := {"Agenda": "agenda", "Prontuário": "prontuario", "Exames": "exames", "Diagnóstico": "conduta", "Plano": "conduta", "Devolutiva": "devolutiva"}
 const TECLAS := {KEY_W: Vector2(0, -1), KEY_UP: Vector2(0, -1), KEY_S: Vector2(0, 1), KEY_DOWN: Vector2(0, 1),
@@ -718,7 +718,7 @@ func _abrir_exame(e: String) -> void:
 
 func treinar_ausculta(qual: String) -> void: # fora de consulta; vazio sorteia sem dizer o nome
 	var som := TesteRapido.som_de_treino(qual)
-	var p: Painel = load("res://scripts/painel_%s.gd" % ("torax" if som.has("torax") else "ausculta")).new()
+	var p: Painel = load("res://scripts/painel_%s.gd" % ("torax" if som.has("torax") else "abdome" if som.has("abdome") else "ausculta")).new()
 	var f := TesteRapido.coracao_de_treino(agenda.raiz + "/treino")
 	p.treino = som
 	p.treino.pediu_outro = func() -> void:

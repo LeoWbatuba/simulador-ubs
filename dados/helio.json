@@ -796,8 +796,12 @@
   "torax": [],
   "abdome": [
     {
+      "ponto": "geral",
+      "forma": "grande"
+    },
+    {
       "ponto": "mesogastrio",
-      "sente": "Barriga grande e macia. A batida soa oca. Virando de lado, o som não muda de lugar.",
+      "sente": "Barriga grande e macia.",
       "percussao": "timpanico",
       "dor": 0
     }

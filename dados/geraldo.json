@@ -29,7 +29,8 @@
     "Ausculta cardíaca": "Ritmo regular em 3 tempos. Um som grave logo depois da segunda bulha, na ponta. Sem sopros. FC 98 bpm.",
     "Ausculta pulmonar": "Estalos finos nas bases ao puxar o ar.",
     "Fita de urina": "Sem proteína, sem sangue.",
-    "Temperatura e SpO2": "Temperatura 36,3 °C. FR 20 irpm. Saturação 94% em ar ambiente."
+    "Temperatura e SpO2": "Temperatura 36,3 °C. FR 20 irpm. Saturação 94% em ar ambiente.",
+    "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -62,6 +63,9 @@
       "Temp.",
       "FR",
       "Sat"
+    ],
+    "Abdome": [
+      "Objetivo"
     ]
   },
   "criticas": {
@@ -1363,5 +1367,6 @@
       ]
     }
   ],
-  "abdome": []
+  "abdome": [],
+  "cabeceira": 30
 }

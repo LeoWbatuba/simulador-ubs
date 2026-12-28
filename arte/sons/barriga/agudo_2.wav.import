@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://dttu4ycor6yag"
-path="res://.godot/imported/intestino.wav-0239f00b98915022c2d93dda9f2aeeb5.sample"
+uid="uid://c7u6oykhmm2du"
+path="res://.godot/imported/agudo_2.wav-59d10392a5df48fd7dc8ff918ae732f1.sample"
 
 [deps]
 
-source_file="res://arte/sons/pulmao/intestino.wav"
-dest_files=["res://.godot/imported/intestino.wav-0239f00b98915022c2d93dda9f2aeeb5.sample"]
+source_file="res://arte/sons/barriga/agudo_2.wav"
+dest_files=["res://.godot/imported/agudo_2.wav-59d10392a5df48fd7dc8ff918ae732f1.sample"]
 
 [params]
 

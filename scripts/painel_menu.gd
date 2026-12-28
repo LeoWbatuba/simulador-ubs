@@ -48,7 +48,7 @@ func inicio() -> void:
 	no_inicio = true
 	_limpar("Jogo parado", Rect2(210, 11, 220, 338))
 	var y := 42.0
-	for o: Array in [["Continuar", "continuar", fechar], ["Treinar a ausculta", "cardio", treino], ["Controles", "controles", controles], ["Dificuldade: %s" % NIVEIS[agenda.dificuldade][1].to_lower(), NIVEIS[agenda.dificuldade][0], dificuldade],
+	for o: Array in [["Continuar", "continuar", fechar], ["Treinar o exame", "cardio", treino], ["Controles", "controles", controles], ["Dificuldade: %s" % NIVEIS[agenda.dificuldade][1].to_lower(), NIVEIS[agenda.dificuldade][0], dificuldade],
 			["Sair da tela cheia" if Janela.cheia(get_window()) else "Tela cheia", "tela", _tela_cheia],
 			["Novo jogo", "novo", novo], ["Tela inicial", "casa", _tela], ["Sair do jogo", "sair", _sair]]:
 		var b := botao(o[0], Rect2(16, y, 188, 30), func() -> void: o[2].call_deferred())
@@ -69,7 +69,7 @@ func fechar() -> void:
 
 func treino() -> void:
 	no_inicio = false
-	_limpar("Treinar a ausculta", Rect2(8, 8, 624, 344))
+	_limpar("Treinar o exame", Rect2(8, 8, 624, 344))
 	TesteRapido.lista_de_sons(self, 36, func(som: String) -> void: treinar_ausculta.emit.call_deferred(som))
 
 func controles() -> void:

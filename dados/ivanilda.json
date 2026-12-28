@@ -28,7 +28,8 @@
     "Ausculta cardíaca": "Ritmo irregular, sem padrão. Primeira bulha forte. Um estalo logo depois da segunda e um sopro grave na diástole, na ponta, só com a campânula. FC 104 bpm.",
     "Ausculta pulmonar": "Estalos finos nas bases ao puxar o ar.",
     "Pernas": "Marca leve nos tornozelos.",
-    "Temperatura e SpO2": "Temperatura 36,6 °C. FR 22 irpm. Saturação 94% em ar ambiente."
+    "Temperatura e SpO2": "Temperatura 36,6 °C. FR 22 irpm. Saturação 94% em ar ambiente.",
+    "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -58,6 +59,9 @@
       "Temp.",
       "FR",
       "Sat"
+    ],
+    "Abdome": [
+      "Objetivo"
     ]
   },
   "criticas": {

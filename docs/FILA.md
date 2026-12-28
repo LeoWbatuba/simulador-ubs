@@ -10,10 +10,11 @@ Pronto em 28/12:
 
 - **Ausculta cardíaca.** A pessoa vai à maca, troca de roupa atrás da cortina, deita, vira de lado, senta, inclina e fica em pé. Você põe o estetoscópio em sete lugares, troca de peça, pede manobras, sente o pulso e descreve o que ouviu. Todos os pacientes têm um coração próprio, e entraram os seis do lote 12.
 - **Exame do pulmão.** De costas e de frente, em onze pontos: ouvir, bater com o dedo e sentir a voz com as duas mãos. A pessoa respira fundo, sopra, tosse e diz trinta e três. Todos os pacientes têm um pulmão próprio, e entraram os seis do lote 13.
+- **Exame da barriga.** Deitada, com os joelhos dobrados: ouvir, bater, apertar de leve e fundo, medir o fígado com a caneta, virar de lado para ver se o líquido escorre e bater com o punho nas costas. O rosto responde antes do texto. Todos os pacientes têm uma barriga própria, e o treino tem dez.
 
 Falta do exame físico, nesta ordem, com os textos prontos em `docs/casos/torax-e-abdome.md`:
 
-1. **Abdome**: olhar, ouvir, percutir e palpar, com o lugar que dói por último.
+1. **Seis pacientes com dor de barriga**, do lote 14.
 2. **Pernas**: inchaço, panturrilhas e pulsos.
 3. **Veias do pescoço** e **garganta**.
 

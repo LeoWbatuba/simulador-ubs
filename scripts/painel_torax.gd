@@ -20,9 +20,6 @@ var caminho: Array = [] # a ordem em que passou por eles
 var bateu := {}
 var sentiu := {}
 var usou := {}
-var _bateu := 9.0 # segundos desde o último golpe
-var _bateu_em := Vector2(-99, -99)
-var _faltam := 0 # golpes que ainda vão sair, no ritmo
 var _tempo := 0.0
 var _tonta := false
 var _camadas := {}
@@ -43,7 +40,7 @@ func _ready() -> void:
 	for l: String in _camadas:
 		_camadas[l][0].modulate = cor_da_pele()
 		_camadas[l][1].hide()
-	for d: String in ["diafragma", "mao_aberta", "mao_encostada", "dedo_que_bate"]:
+	for d: String in ["diafragma", "mao_aberta"]:
 		_desenhos[d] = load("res://arte/torax/%s.png" % d)
 	_mapa = _tela_por_cima(_desenhar_mapa)
 	_maos = _tela_por_cima(_desenhar_maos)
@@ -184,31 +181,26 @@ func por(onde: Vector2) -> void:
 		return
 	var perto := ponto_perto(onde)
 	if gesto == "bater": # dois golpes no mesmo lugar
-		_golpe(false)
-		_faltam = 1
+		bater_aqui()
 	if perto != "" and not treino and _pagina == "examinar" and ficha.dificuldade == "simples":
 		avisar(ONDE[perto.get_slice("_", 0)])
 	elif _no_osso(onde) and ficha.dificuldade != "dificil" and _pagina == "examinar":
 		avisar("Em cima do osso o som chega abafado.")
 
-func arrastar(onde: Vector2) -> void: # a mão desce batendo, um golpe de cada vez, onde ela estiver
-	if gesto != "bater":
+func arrastar(onde: Vector2) -> void:
+	if gesto == "bater":
+		descer_batendo(onde)
+	else:
 		por(onde)
-		return
-	if onde.distance_to(_bateu_em) >= 2.0: # a mão parada não bate de novo
-		_faltam = maxi(_faltam, 1)
-	ponto = onde
 
-func _golpe(no_ritmo: bool) -> void:
-	_faltam -= 1
+func _bater(no_ritmo: bool) -> bool:
 	if not _no_peito():
-		return
-	_bateu = 0.0
-	_bateu_em = ponto
+		return false
 	pulmao.bater(batida_em(ponto), no_ritmo)
 	var perto := ponto_perto(ponto)
 	if perto != "":
 		bateu[perto] = true
+	return true
 
 func _no_peito() -> bool:
 	return Rect2(0, 0, LADO, LADO).has_point(ponto)
@@ -272,9 +264,7 @@ func fechar() -> void:
 # ---------- o tempo passa
 func _process(delta: float) -> void:
 	_tempo += delta
-	_bateu += delta
-	if _faltam > 0 and pulmao.batida.na_vez(pulmao.agora):
-		_golpe(true)
+	seguir_batendo(delta)
 	_tocar(delta)
 	var perto := ponto_perto(ponto) if pulmao.pesos else ""
 	if perto != "":
@@ -331,12 +321,7 @@ func _desenhar_maos() -> void:
 			desenhar_tubo(_maos, ponto)
 			_maos.draw_texture(_desenhos.diafragma, (ponto - Vector2(15, 15)).round())
 		"bater": # a mão de baixo encosta o dedo do meio; o da outra cai nele duas vezes
-			_maos.draw_texture(_desenhos.mao_encostada, (ponto - Vector2(12, 18)).round())
-			var golpe := _bateu if _bateu < Batida.RITMO else 9.0
-			var longe := 13.0 if golpe > 0.16 else 0.0 if golpe < 0.06 else 7.0
-			_maos.draw_texture(_desenhos.dedo_que_bate, (ponto + Vector2(-13 + longe * 0.6, 1 + longe)).round())
-			if golpe < 0.08:
-				_maos.draw_arc(ponto, 9.0 + golpe * 60.0, PI, TAU, 14, Color(PAPEL, 0.8), 1.0)
+			desenhar_batida(_maos, ponto)
 		"sentir":
 			for p: Vector2 in [ponto, _do_outro_lado(ponto)]:
 				var treme := pulmao.tremor(pesos_em(p))

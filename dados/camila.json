@@ -627,6 +627,10 @@
         },
         "abdome": [
           {
+            "ponto": "geral",
+            "forma": "utero_menor"
+          },
+          {
             "ponto": "hipogastrio",
             "sente": "Firme e arredondado, e termina antes do umbigo. Não endurece durante o exame.",
             "percussao": "macico",
@@ -881,18 +885,23 @@
   "torax": [],
   "abdome": [
     {
+      "ponto": "geral",
+      "forma": "utero"
+    },
+    {
       "ponto": "mesogastrio",
-      "sente": "Firme e arredondado até a altura do umbigo. Ali a batida é surda.",
+      "sente": "Firme e arredondado até a altura do umbigo.",
       "percussao": "macico",
       "dor": 0
     },
     {
       "ponto": "hipogastrio",
-      "sente": "Continua firme e surdo até o púbis. Não endurece durante o exame.",
+      "sente": "Continua firme até o púbis. Não endurece durante o exame.",
       "percussao": "macico",
       "dor": 0
     }
   ],
+  "cabeceira": 30,
   "andar": {
     "vel": 0.95
   }

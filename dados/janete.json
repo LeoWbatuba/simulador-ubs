@@ -27,7 +27,8 @@
     "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 96 bpm.",
     "Ausculta pulmonar": "Base esquerda: não se ouve o ar, a batida é surda e a voz não chega à mão. Logo acima, a voz sai anasalada. À direita, limpo.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
-    "Temperatura e SpO2": "Temperatura 37,8 °C. FR 20 irpm. Saturação 95% em ar ambiente."
+    "Temperatura e SpO2": "Temperatura 37,8 °C. FR 20 irpm. Saturação 95% em ar ambiente.",
+    "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -54,6 +55,9 @@
       "Temp.",
       "FR",
       "Sat"
+    ],
+    "Abdome": [
+      "Objetivo"
     ]
   },
   "criticas": {

@@ -22,12 +22,13 @@ const DE_ONDE_SE_EXAMINA := Vector3(0.93, 1.5, 0.3)
 const DE_FRENTE := Vector3(0.96, 1.4, 0.98) # um passo atrás, para ver inteiro quem se senta ou fica de pé
 const ALTURA_DO_COLCHAO := 0.77
 const SOBE := 30.0 # graus da cabeceira
+const QUASE_RETA := 12.0 # para o exame da barriga
 const QUADRO := Vector2i(288, 200) # de quem está deitado
 const NO_QUADRO := Vector2(150, 170) # o quadril, onde encosta no colchão
 enum {VAI, FECHA, TROCA, ABRE, DEITA, EXAMINA, LEVANTA, FECHA_DE_NOVO, DESTROCA, ABRE_DE_NOVO, VOLTA}
 enum Sentado {NEUTRO, PISCA, BAIXO, INCLINADO, EM_PE, EM_PE_PISCA, AGACHADO, DE_LADO}
 const DURA := {FECHA: 0.8, TROCA: 1.5, ABRE: 0.7, DEITA: 1.5, LEVANTA: 1.3, FECHA_DE_NOVO: 0.7, DESTROCA: 1.3, ABRE_DE_NOVO: 0.7}
-const NO_COLCHAO := {"deitado": 0, "lado_esquerdo": 3, "de_costas": 6} # posição: o quadro. As outras são na beira ou em pé
+const NO_COLCHAO := {"deitado": 0, "lado_esquerdo": 3, "de_costas": 6, "joelhos": 9} # posição: o quadro. As outras são na beira ou em pé
 const DEITANDO := [[0.35, "senta"], [0.6, 5], [0.85, 2], [INF, 0]] # segundos e quadro: na beira, com as pernas para cima, reclinando, deitada
 
 var pessoa: Pessoa
@@ -67,7 +68,7 @@ func _init(caso: Dictionary, ida: PackedVector3Array, cabeceira: Node3D, cortina
 	pessoa.ir(_ida.duplicate())
 	pessoa.chegou.connect(_chegou)
 	_de_avental = _folha("res://arte/maca/%s.png" % caso.id, Vector2i(8, 2), Vector2(Corpo.QUADRO.x / 2.0, Corpo.CHAO), Corpo.QUADRO)
-	_deitada = _folha("res://arte/maca/%s_deita.png" % caso.id, Vector2i(3, 3), NO_QUADRO, QUADRO)
+	_deitada = _folha("res://arte/maca/%s_deita.png" % caso.id, Vector2i(3, 4), NO_QUADRO, QUADRO)
 	_deitada.no_depth_test = true # a cabeça afunda no travesseiro sem sumir dentro dele
 
 func _folha(caminho: String, partes: Vector2i, origem: Vector2, quadro: Vector2i) -> Sprite3D: # origem: o ponto do quadro que fica no lugar do nó
@@ -102,7 +103,7 @@ func olhar() -> Vector3:
 		return Vector3(1.6, 1.0, -0.2)
 	if posicao == "de_costas":
 		return Vector3(1.6, 1.12, -0.06)
-	if posicao in ["deitado", "lado_esquerdo"]:
+	if posicao in ["deitado", "lado_esquerdo", "joelhos"]:
 		return Vector3(1.7, 0.92, -0.12)
 	return Vector3(1.24, 0.7 if esforco == "agachar" else 0.97, -0.32)
 
@@ -164,7 +165,7 @@ func _process(delta: float) -> void:
 	if t >= 1.0 and DURA.has(etapa):
 		_seguir()
 	var alta := etapa in [DEITA, EXAMINA] and NO_COLCHAO.has(posicao)
-	_cabeceira.rotation.x = move_toward(_cabeceira.rotation.x, deg_to_rad(SOBE) if alta or etapa == EXAMINA else 0.0, delta * 0.9)
+	_cabeceira.rotation.x = move_toward(_cabeceira.rotation.x, deg_to_rad(_caso.get("cabeceira", QUASE_RETA) if posicao == "joelhos" else SOBE) if alta or etapa == EXAMINA else 0.0, delta * 0.9)
 	_mostrar()
 
 func _seguir() -> void:
@@ -217,7 +218,7 @@ func _mostrar() -> void:
 	var respira := fmod(_vida, 3.4) > 1.7 and esforco not in ["puxar_o_ar", "soltar_o_ar", "valsalva"] or esforco in ["puxar_o_ar", "valsalva"]
 	if _deitada.visible:
 		var f: int = quadro
-		if f in [0, 3, 6] and respira:
+		if f in NO_COLCHAO.values() and respira:
 			f += 1
 		_deitada.frame = f
 		var onde := Vector3(X - 0.1, ALTURA_DO_COLCHAO + 0.02, QUADRIL + 0.08)

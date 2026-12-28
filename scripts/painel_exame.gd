@@ -9,6 +9,8 @@ signal esforcar(qual: String)
 const LADO := 236.0
 const LUGAR_DO_CORPO := Vector2(14, 36)
 const ADIANTE := 0.13 # segundos de som sempre prontos
+const MAO_ENCOSTADA := preload("res://arte/torax/mao_encostada.png")
+const DEDO_QUE_BATE := preload("res://arte/torax/dedo_que_bate.png")
 const PASSO := 110 # amostras em cada ponto do traço
 
 var treino: Dictionary = {} # fora de consulta: {nome, procure, porque, e o que há para achar}
@@ -31,6 +33,9 @@ var _fixos: Array = [] # botões que ficam em todas as páginas
 var _direita: Control
 var _r_aviso: Label
 var _tela_do_traco: Control
+var _bateu := 9.0 # segundos desde o último golpe
+var _bateu_em := Vector2(-99, -99)
+var _faltam := 0 # golpes que ainda vão sair, no ritmo
 var _pagina := ""
 
 func comecar(titulo: String, com_som := true) -> void: # antes de desenhar o corpo
@@ -158,12 +163,21 @@ func _acender() -> void:
 func por(_onde: Vector2) -> void: # a mão ou o estetoscópio, em pontos do desenho do corpo
 	pass
 
-func arrastar(onde: Vector2) -> void: # com o botão apertado: chega dezenas de vezes por segundo
+func arrastar(onde: Vector2) -> void: # com o botão apertado
 	por(onde)
 
+func soltar() -> void: # soltou o botão ou a tecla
+	pass
+
 func _no_corpo(ev: InputEvent) -> void:
-	if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT and ev.pressed:
-		por(ev.position - Vector2(2, 2))
+	if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT:
+		if ev.pressed:
+			por(ev.position - Vector2(2, 2))
+		else:
+			soltar()
+		_moldura.accept_event()
+	elif ev is InputEventMouseMotion and ev.button_mask & MOUSE_BUTTON_MASK_LEFT:
+		arrastar(ev.position - Vector2(2, 2))
 		_moldura.accept_event()
 	elif ev is InputEventMouseMotion and ev.button_mask & MOUSE_BUTTON_MASK_LEFT:
 		arrastar(ev.position - Vector2(2, 2))
@@ -174,9 +188,44 @@ func teclas() -> Array: # os lugares das teclas de 1 em diante
 
 func _unhandled_key_input(ev: InputEvent) -> void:
 	var lugares := teclas()
-	if ev is InputEventKey and ev.pressed and not ev.echo and ev.physical_keycode >= KEY_1 and ev.physical_keycode < KEY_1 + lugares.size():
-		por(lugares[ev.physical_keycode - KEY_1])
+	if ev is InputEventKey and not ev.echo and ev.physical_keycode >= KEY_1 and ev.physical_keycode < KEY_1 + lugares.size():
+		if ev.pressed:
+			por(lugares[ev.physical_keycode - KEY_1])
+		else:
+			soltar()
 		get_viewport().set_input_as_handled()
+
+# ---------- a percussão: dois golpes onde clicou; arrastando, um golpe de cada vez, no ritmo, onde a mão estiver
+func bater_aqui() -> void:
+	_golpear(false)
+	_faltam = 1
+
+func descer_batendo(onde: Vector2) -> void:
+	if onde.distance_to(_bateu_em) >= 2.0: # a mão parada não bate de novo
+		_faltam = maxi(_faltam, 1)
+	ponto = onde
+
+func seguir_batendo(delta: float) -> void: # a cada quadro
+	_bateu += delta
+	if _faltam > 0 and motor.batida.na_vez(motor.agora):
+		_golpear(true)
+
+func _golpear(no_ritmo: bool) -> void:
+	_faltam -= 1
+	if _bater(no_ritmo):
+		_bateu = 0.0
+		_bateu_em = ponto
+
+func _bater(_no_ritmo: bool) -> bool: # um golpe em `ponto`; falso se ali não dá
+	return false
+
+func desenhar_batida(c: Control, onde: Vector2) -> void: # a mão de baixo encosta o dedo do meio, e o da outra cai nele
+	c.draw_texture(MAO_ENCOSTADA, (onde - Vector2(12, 18)).round())
+	var golpe := _bateu if _bateu < Batida.RITMO else 9.0
+	var longe := 13.0 if golpe > 0.16 else 0.0 if golpe < 0.06 else 7.0
+	c.draw_texture(DEDO_QUE_BATE, (onde + Vector2(-13 + longe * 0.6, 1 + longe)).round())
+	if golpe < 0.08:
+		c.draw_arc(onde, 9.0 + golpe * 60.0, PI, TAU, 14, Color(PAPEL, 0.8), 1.0)
 
 # ---------- o som
 func _tocar(delta: float) -> void:

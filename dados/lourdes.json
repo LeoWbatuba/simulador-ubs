@@ -1941,26 +1941,33 @@
         },
         "abdome": [
           {
+            "ponto": "geral",
+            "forma": "distendida",
+            "cicatrizes": [
+              "cesariana"
+            ]
+          },
+          {
             "ponto": "mesogastrio",
-            "sente": "A batida soa oca, como um tambor.",
+            "sente": "Estufada e tensa, sem doer.",
             "percussao": "timpanico_alto",
             "dor": 0
           },
           {
             "ponto": "flanco_direito",
-            "sente": "A batida soa oca, como um tambor.",
+            "sente": "Estufada e tensa, sem doer.",
             "percussao": "timpanico_alto",
             "dor": 0
           },
           {
             "ponto": "flanco_esquerdo",
-            "sente": "A batida soa oca, como um tambor.",
+            "sente": "Estufada e tensa, sem doer.",
             "percussao": "timpanico_alto",
             "dor": 0
           },
           {
             "ponto": "hipogastrio",
-            "sente": "Uma bola lisa acima do púbis. A batida ali é surda, e apertar dá vontade de urinar.",
+            "sente": "Uma bola lisa acima do púbis. Apertar dá vontade de urinar.",
             "percussao": "macico",
             "dor": 1,
             "defesa": false
@@ -3045,20 +3052,27 @@
   "torax": [],
   "abdome": [
     {
+      "ponto": "geral",
+      "forma": "distendida",
+      "cicatrizes": [
+        "cesariana"
+      ]
+    },
+    {
       "ponto": "mesogastrio",
-      "sente": "A batida soa oca, como um tambor.",
+      "sente": "Estufada e tensa, sem doer.",
       "percussao": "timpanico_alto",
       "dor": 0
     },
     {
       "ponto": "flanco_direito",
-      "sente": "A batida soa oca, como um tambor.",
+      "sente": "Estufada e tensa, sem doer.",
       "percussao": "timpanico_alto",
       "dor": 0
     },
     {
       "ponto": "flanco_esquerdo",
-      "sente": "A batida soa oca, como um tambor.",
+      "sente": "Estufada e tensa, sem doer.",
       "percussao": "timpanico_alto",
       "dor": 0
     }

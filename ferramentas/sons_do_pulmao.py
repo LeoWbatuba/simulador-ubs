@@ -1,4 +1,4 @@
-# As peças do exame do tórax e da barriga: o ar que entra e sai, os ruídos a mais, a batida do dedo, a voz e a tosse.
+# As peças do exame do tórax: o ar que entra e sai, os ruídos a mais, a batida do dedo (também a da barriga), a voz e a tosse.
 # Quem põe cada uma no tempo e no lugar é scripts/pulmao.gd. Tudo é sintetizado aqui; nada é gravação de alguém.
 import os
 import numpy as np
@@ -65,8 +65,3 @@ if __name__ == '__main__':
     m = int(T * 0.95); t = np.arange(m) / T; x = np.zeros(m)                                             # duas tossidas
     for de, forca in ((0.02, 1), (0.48, 0.8)): u = np.maximum(t - de, 0); x += forca * (t > de) * (filtrar(ruido(m), 260, 2600) * np.exp(-u * 13) + 0.7 * filtrar(ruido(m), 180, 700) * np.exp(-((u - 0.17) / 0.07) ** 2))
     guardar('tosse', x, 0.8)
-    n = int(T * 6); x = np.zeros(n)                                                                       # a barriga: borbulhas de vez em quando
-    for de in np.sort(rng.uniform(0.2, 5.2, 9)):
-        d = rng.uniform(0.10, 0.45); k = int(d * T); u = np.arange(k) / T; f = rng.uniform(130, 330) * (1 + rng.uniform(-0.3, 0.5) * u / d); i = int(de * T)
-        x[i:i + k] += rng.uniform(0.4, 1) * np.sin(2 * np.pi * np.cumsum(f) / T) * np.sin(np.pi * u / d) * (0.5 + 0.5 * np.sin(2 * np.pi * rng.uniform(14, 30) * u))
-    guardar('intestino', x + 0.03 * filtrar(ruido(n), 100, 400), 0.8)

@@ -405,10 +405,18 @@ func coracao() -> Dictionary: # o da pessoa, com cada som já por extenso
 func descrever(e: String, d: Dictionary) -> void: # o achado é o que você descreveu, e o último vale
 	descritos[e] = d
 	achados.assign(achados.filter(func(a: String) -> bool: return not do_exame(a, e)))
-	achar("%s: %s" % [e, Descricao.em_texto(d, int(caso.pressao.frequencia)) if e == "Ausculta cardíaca" else Torax.em_texto(d)])
+	var texto := ""
+	match e:
+		"Ausculta cardíaca": texto = Descricao.em_texto(d, int(caso.pressao.frequencia))
+		"Ausculta pulmonar": texto = Torax.em_texto(d)
+		"Abdome": texto = Abdome.em_texto(d)
+	achar("%s: %s" % [e, texto])
 
 func comparar_descrito(e: String) -> Dictionary: # {vale: 0 a 1, texto}
-	return Descricao.corrigir(descritos[e], coracao()) if e == "Ausculta cardíaca" else Torax.corrigir(descritos[e], caso.get("torax", []))
+	match e:
+		"Ausculta cardíaca": return Descricao.corrigir(descritos[e], coracao())
+		"Ausculta pulmonar": return Torax.corrigir(descritos[e], caso.get("torax", []))
+	return Abdome.corrigir(descritos[e], caso.get("abdome", []), caso.get("gestante", false))
 
 func pressao_medida() -> String:
 	var n := medidas.size()

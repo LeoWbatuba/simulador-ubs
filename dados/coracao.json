@@ -1703,6 +1703,180 @@
      "porque": "Dos dois lados e há anos: enfisema. A batida oca aparece em poucos, mas, quando existe, pesa bastante."
     }
    ]
+  },
+  {
+   "grupo": "Barriga",
+   "itens": [
+    {
+     "nome": "Barriga normal",
+     "abdome": [],
+     "procure": "Olhe, ouça, bata e só então aperte.",
+     "porque": "Oca quase toda, surda no fígado, macia. O intestino ronca quando quer: silêncio de poucos segundos não diz nada."
+    },
+    {
+     "nome": "Barriga cheia de gás",
+     "abdome": [
+      {
+       "ponto": "geral",
+       "forma": "distendida"
+      },
+      {
+       "ponto": "mesogastrio",
+       "percussao": "timpanico_alto",
+       "sente": "Estufada e tensa, sem doer."
+      },
+      {
+       "ponto": "flanco_direito",
+       "percussao": "timpanico_alto",
+       "sente": "Estufada e tensa, sem doer."
+      },
+      {
+       "ponto": "flanco_esquerdo",
+       "percussao": "timpanico_alto",
+       "sente": "Estufada e tensa, sem doer."
+      }
+     ],
+     "procure": "Bata no meio e nos lados. Vire de lado e bata de novo.",
+     "porque": "Oca demais em toda parte, e não muda quando a pessoa vira. É ar preso no intestino. Se parou de sair gás e há vômito, pode ser obstrução."
+    },
+    {
+     "nome": "Líquido solto",
+     "abdome": [
+      {
+       "ponto": "geral",
+       "forma": "ascite",
+       "liquido": 0.6
+      },
+      {
+       "ponto": "mesogastrio",
+       "sente": "Tensa e lisa."
+      }
+     ],
+     "procure": "Bata do umbigo para os lados, marque onde muda, vire de lado e espere.",
+     "porque": "O líquido vai para baixo e o intestino com ar boia. Por isso os lados são surdos, o meio é oco, e tudo muda de lugar quando a pessoa vira."
+    },
+    {
+     "nome": "Fígado grande",
+     "abdome": [
+      {
+       "ponto": "hipocondrio_direito",
+       "figado_abaixo_cm": 5,
+       "sente": "Uma borda lisa vem ao encontro dos dedos quando ela puxa o ar."
+      }
+     ],
+     "procure": "Bata descendo pela direita e risque onde fica surdo e onde volta a ser oco. Aperte pedindo para respirar fundo.",
+     "porque": "A batida mede de cima a baixo. Borda que se sente não é, sozinha, fígado grande: ele pode só estar empurrado para baixo."
+    },
+    {
+     "nome": "Baço grande",
+     "abdome": [
+      {
+       "ponto": "traube",
+       "percussao": "macico"
+      }
+     ],
+     "procure": "Últimas costelas da esquerda: ali deveria soar oco.",
+     "porque": "O espaço de Traube guarda o ar do estômago. Surdo, sugere baço grande, ou almoço recente. A mão só alcança o baço quando ele cresceu bastante."
+    },
+    {
+     "nome": "Bexiga cheia demais",
+     "abdome": [
+      {
+       "ponto": "geral",
+       "forma": "bexiga"
+      },
+      {
+       "ponto": "hipogastrio",
+       "percussao": "macico",
+       "dor": 2,
+       "defesa": false,
+       "massa": true,
+       "sente": "Uma bola lisa e tensa. Apertar dá vontade de urinar."
+      }
+     ],
+     "procure": "Desça batendo do umbigo até o púbis.",
+     "porque": "Uma bola surda que nasce atrás do púbis. Quem está assim costuma dizer que vai toda hora ao banheiro, porque só pinga."
+    },
+    {
+     "nome": "A respiração que para",
+     "abdome": [
+      {
+       "ponto": "hipocondrio_direito",
+       "dor": 3,
+       "defesa": false,
+       "interrompe_a_inspiracao": true,
+       "sente": "Dói forte."
+      }
+     ],
+     "procure": "Mão embaixo da costela direita, e peça para respirar fundo.",
+     "porque": "Ao puxar o ar, a vesícula inflamada desce até a mão, e a pessoa para no meio. É o sinal de Murphy."
+    },
+    {
+     "nome": "Barriga que endurece",
+     "abdome": [
+      {
+       "ponto": "fossa_iliaca_direita",
+       "dor": 3,
+       "defesa": true,
+       "dor_ao_percutir": true,
+       "sente": "A barriga endurece sozinha debaixo da mão."
+      },
+      {
+       "ponto": "fossa_iliaca_esquerda",
+       "dor": 1,
+       "defesa": false,
+       "sente": "Apertar aqui dói do outro lado."
+      }
+     ],
+     "procure": "Comece longe da dor. Bata de leve antes de apertar.",
+     "porque": "O forro da barriga inflamou, e o músculo se fecha sem a pessoa querer. Isso é defesa, e pede hospital hoje."
+    },
+    {
+     "nome": "Dor no rim",
+     "abdome": [
+      {
+       "ponto": "lombar_direito",
+       "dor": 2,
+       "sente": "Dá um pulo e leva a mão às costas."
+      }
+     ],
+     "procure": "Punho nas costas, dos dois lados, de leve.",
+     "porque": "A batida sacode o rim inflamado. Com febre, sugere infecção do rim; com dor em onda, pedra. Um músculo dolorido também pode doer."
+    },
+    {
+     "nome": "Roncos agudos",
+     "abdome": [
+      {
+       "ponto": "geral",
+       "forma": "distendida",
+       "ruidos": "agudos"
+      },
+      {
+       "ponto": "mesogastrio",
+       "percussao": "timpanico_alto",
+       "dor": 1,
+       "defesa": false,
+       "sente": "Tensa. Dói um pouco."
+      },
+      {
+       "ponto": "flanco_direito",
+       "percussao": "timpanico_alto",
+       "dor": 1,
+       "defesa": false,
+       "sente": "Tensa. Dói um pouco."
+      },
+      {
+       "ponto": "flanco_esquerdo",
+       "percussao": "timpanico_alto",
+       "dor": 1,
+       "defesa": false,
+       "sente": "Tensa. Dói um pouco."
+      }
+     ],
+     "procure": "Ouça sem pressa, antes de mexer.",
+     "porque": "Fino, metálico e em salvas: o intestino empurra contra algo fechado. O ouvido erra muito aqui, e quem levanta a suspeita é a história."
+    }
+   ]
   }
  ]
 }

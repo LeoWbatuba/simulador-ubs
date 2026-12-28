@@ -503,7 +503,15 @@
         "andar": {
           "vel": 0.92,
           "levanta": 0.8
-        }
+        },
+        "abdome": [
+          {
+            "ponto": "geral",
+            "cicatrizes": [
+              "laparoscopia"
+            ]
+          }
+        ]
       },
       {
         "nome": "febre",
@@ -652,7 +660,7 @@
         "abdome": [
           {
             "ponto": "hipocondrio_direito",
-            "sente": "Dói forte. Com a mão ali, a respiração para no meio da subida.",
+            "sente": "Dói forte.",
             "dor": 3,
             "defesa": false,
             "interrompe_a_inspiracao": true,

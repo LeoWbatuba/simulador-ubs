@@ -27,7 +27,8 @@
     "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm.",
     "Ausculta pulmonar": "Assobio fino no fim da saída do ar, dos dois lados. Soprando com força, aumenta. Batida clara.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
-    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 18 irpm. Saturação 97% em ar ambiente."
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 18 irpm. Saturação 97% em ar ambiente.",
+    "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -54,6 +55,9 @@
       "Temp.",
       "FR",
       "Sat"
+    ],
+    "Abdome": [
+      "Objetivo"
     ]
   },
   "criticas": {

@@ -28,7 +28,8 @@
     "Ausculta cardíaca": "Ritmo regular em 2 tempos. Sopro curto e musical no começo da sístole, no quarto espaço à esquerda, que não vai a lugar nenhum e quase some em pé. FC 74 bpm.",
     "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
     "Pernas": "Sem inchaço.",
-    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 99% em ar ambiente."
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 99% em ar ambiente.",
+    "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -58,6 +59,9 @@
       "Temp.",
       "FR",
       "Sat"
+    ],
+    "Abdome": [
+      "Objetivo"
     ]
   },
   "criticas": {

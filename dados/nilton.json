@@ -892,5 +892,6 @@
     "achados": []
   },
   "torax": [],
-  "abdome": []
+  "abdome": [],
+  "cabeceira": 30
 }

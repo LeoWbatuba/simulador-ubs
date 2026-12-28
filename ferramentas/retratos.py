@@ -1,4 +1,5 @@
 # Retratos de quem é atendido: cinco quadros (neutro, piscando, olhar baixo, choro, sorriso), 96x132, do colo para cima.
+# As caras de quem está sendo examinado (incomodo, dor, ar_preso) só entram nas folhas de avental.py.
 import os
 from PIL import Image, ImageDraw
 def h(s): return tuple(int(s[i:i+2],16) for i in (0,2,4))+(255,)
@@ -118,13 +119,17 @@ def frame(p,expr,blink=False,b=0,pe=None): # pe: em pé, com os braços soltos; 
     ey=34+hy
     if expr=='neutro': L([(35,ey-5),(39,ey-6),(43,ey-5)],'h'); L([(53,ey-5),(57,ey-6),(61,ey-5)],'h')
     elif expr=='sorriso': L([(35,ey-5),(39,ey-7),(43,ey-6)],'h'); L([(53,ey-6),(57,ey-7),(61,ey-5)],'h')
+    elif expr in ('incomodo','dor'): b_=expr=='dor'; L([(35,ey-6),(39,ey-5),(44,ey-3+b_)],'h',1+b_); L([(52,ey-3+b_),(57,ey-5),(61,ey-6)],'h',1+b_); L([(47,ey-5),(47,ey-2)],'sh'); L([(49,ey-5),(49,ey-2)],'sd')
+    elif expr=='ar_preso': L([(35,ey-7),(39,ey-9),(43,ey-8)],'h'); L([(53,ey-8),(57,ey-9),(61,ey-7)],'h')
     else: L([(35,ey-4),(39,ey-6),(43,ey-7)],'h'); L([(53,ey-7),(57,ey-6),(61,ey-4)],'h')
     # olhos
     for x,m in((35,0),(53,1)):
-        if blink or expr=='baixo':
+        if expr=='dor' or expr=='incomodo' and m: # apertados
+            R(x,ey-2,x+8,ey+3,'sh' if m else 's'); a,b_=(x+7,x+1) if m else (x+1,x+7); L([(a,ey-2),(b_,ey+1),(a,ey+3)],'o'); L([(a+(1 if m else -1),ey-1),(a+(2 if m else -2),ey-2)],'sd'); L([(a+(1 if m else -1),ey+2),(a+(2 if m else -2),ey+4)],'sd')
+        elif blink or expr=='baixo':
             R(x,ey-1,x+8,ey+2,'sh' if m else 's'); L([(x,ey+1),(x+3,ey+3),(x+5,ey+3),(x+8,ey+1)],'o'); L([(x+1,ey-2),(x+7,ey-2)],'sh')
         else:
-            t0=ey-1 if expr!='sorriso' and not p.get('febre') else ey
+            t0=ey-2 if expr=='ar_preso' else ey-1 if expr not in ('sorriso','incomodo') and not p.get('febre') else ey
             if p.get('maquiagem'): P([(x-1,ey),(x+1,ey-4),(x+7,ey-4),(x+9,ey)],'mq')
             R(x+1,t0,x+7,ey+2,'w'); R(x+3,t0,x+5,ey+2,'i'); d.point((x+3,t0),fill=C['w']); L([(x,ey),(x+1,ey-2),(x+7,ey-2),(x+8,ey)],'o'); L([(x+2,ey+3),(x+6,ey+3)],'sh'); 
         L([(x+1,ey+6),(x+4,ey+7),(x+7,ey+6)],'sh')  # olheiras
@@ -135,6 +140,9 @@ def frame(p,expr,blink=False,b=0,pe=None): # pe: em pé, com os braços soltos; 
     my=50+hy
     if expr=='sorriso': L([(42,my-1),(44,my+1),(52,my+1),(54,my-1)],'lipd'); L([(45,my+2),(51,my+2)],'lip')
     elif expr=='neutro': L([(43,my),(53,my)],'lipd'); L([(45,my+1),(51,my+1)],'lip'); L([(45,my-1),(51,my-1)],'lip')
+    elif expr=='incomodo': L([(43,my+1),(46,my-1),(50,my),(53,my-1)],'lipd'); L([(46,my+1),(51,my+1)],'lip')
+    elif expr=='dor': d.rounded_rectangle([(41,my-2),(55,my+3)],2,fill=C['w'],outline=C['lipd']); L([(42,my),(54,my)],'sh'); [L([(x,my-1),(x,my+2)],'sh') for x in (45,48,51)]; L([(38,my-6),(39,my-1)],'sd'); L([(58,my-6),(57,my-1)],'sd')
+    elif expr=='ar_preso': E(45,my-2,51,my+4,'lipd'); E(46,my-1,50,my+3,'o')
     else: L([(43,my+1),(45,my),(51,my),(53,my+1)],'lipd'); L([(45,my+1),(51,my+1)],'lip')
     L([(41,my-4),(40,my-1)],'sh'); L([(55,my-4),(56,my-1)],'sd'); L([(46,my+4),(50,my+4)],'sh')
     if p.get('bigode'):
