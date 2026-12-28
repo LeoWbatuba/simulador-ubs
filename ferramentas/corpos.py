@@ -19,7 +19,7 @@ PEDESTRES={
  'rua_4': dict(aparencia=dict(calca='2f3550',sapato='2b2838'),andar=[0.95, 1.1],cabelo='chanel',roupa='social',cor=dict(s='e8bfa0',sl='f5d6bc',sh='c4937a',sd='9f6f5c',ch='dd9384',h='7a3b2a',hl='a05a40',hd='54261c',g='a05a40',b='7d5a9c',bl='a07fc0',bd='5d4180',bo='3b2a55',lip='b5615c',lipd='854441')),
  'rua_5': dict(aparencia=dict(calca='6a7590',sapato='2b2838'),andar=[0.8],cabelo='raspado',homem=True,barba=True,roupa='camiseta',cor=dict(s='7b5140',sl='946655',sh='5f3d32',sd='482d26',ch='80564a',h='2c2027',hl='4a3a42',hd='1f161b',g='4a3a42',b='d1495b',bl='e58fa0',bd='a3344e',bo='5f1d28',lip='7a3d3c',lipd='54272a')),
 }
-CURTOS=('curto','cheio','raspado','calvo','bone','franja')
+CURTOS=('curto','cheio','raspado','calvo','bone','palha','franja')
 def contorno(im,cor): # um ponto em volta do que está pintado
     a=im.getchannel('A').point(lambda v: 255 if v else 0); w,h=im.size; m=Image.new('L',(w,h))
     for dx,dy in ((0,1),(1,0),(0,-1),(-1,0)): q=Image.new('L',(w,h)); q.paste(a,(dx,dy)); m=ImageChops.lighter(m,q)
@@ -100,6 +100,8 @@ def costas(p,passo=0,sentado=False,um_braco=False): # um_braco: deitado de lado,
     if cab=='rabo': t=T(); t.P([(44,18),(52,18),(56,36),(55,62),(48,76),(42,62),(41,36)],'h'); t.L([(46,24),(44,44),(47,68)],'hl'); t.R(43,17,53,21,'lip'); t.em(tela)
     if cab=='bone':
         t=T(); t.P([(28,28),(29,15),(38,7),(48,6),(58,7),(67,15),(68,28)],'cap'); t.P([(58,7),(67,15),(68,28),(60,28)],'capd'); t.E(41,20,55,34,'h'); t.L([(41,28),(55,28)],'capd',2); t.em(tela)
+    if cab=='palha':
+        t=T(); t.E(14,14,82,30,'cap'); t.P([(34,24),(62,24),(66,29),(30,29)],'capd'); t.em(tela); t=T(); t.P([(33,22),(34,10),(40,4),(56,4),(62,10),(63,22)],'cap'); t.P([(55,4),(62,10),(63,22),(57,22)],'capd'); t.R(33,15,63,20,'fita'); t.em(tela)
     if cab=='lenco': t=T(); t.P([(40,38),(56,38),(54,46),(42,46)],'lk'); t.P([(44,45),(36,58),(42,60),(48,47)],'lkd'); t.P([(50,45),(60,57),(54,60),(47,47)],'lk'); t.em(tela)
     return tela
 def braco(p,angulo): # de lado, preso no ombro; o cotovelo dobra um pouco e mais quando o braço vai à frente
@@ -174,6 +176,8 @@ def lado(p,angulo=0,sentado=False,de_la=None): # olhando para a direita; devolve
     if cab=='coque': t=T(); t.E(29,0,47,14,'h'); t.L([(33,5),(38,3),(43,5)],'hl'); t.L([(32,9),(38,7),(44,9)],'hl'); t.em(tela)
     if cab=='bone':
         t=T(); t.P([(65,24),(63,13),(54,7),(42,6),(32,11),(27,24),(46,27)],'cap'); t.P([(32,11),(27,24),(36,26),(37,9)],'capd'); t.P([(60,21),(80,25),(80,28),(62,27)],'capd'); t.em(tela)
+    if cab=='palha':
+        t=T(); t.P([(12,22),(30,18),(66,18),(84,23),(82,27),(64,25),(32,25),(14,26)],'cap'); t.P([(14,25),(32,24),(64,24),(82,26),(64,27),(32,27)],'capd'); t.em(tela); t=T(); t.P([(31,20),(33,9),(39,4),(55,4),(61,9),(63,20)],'cap'); t.P([(31,20),(33,9),(39,4),(40,20)],'capd'); t.R(31,14,63,19,'fita'); t.em(tela)
     if cab=='lenco': t=T(); t.P([(28,28),(16,24),(14,32),(27,36)],'lk'); t.P([(27,34),(17,42),(20,50),(29,38)],'lkd'); t.em(tela)
     q=Risco(tela)
     if p.get('oculos'): q.rounded_rectangle((57,30,66,39),2,outline=C['ocu']); q.line([(56,33),(46,34)],fill=C['ocu'])

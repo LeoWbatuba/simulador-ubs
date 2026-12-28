@@ -186,7 +186,7 @@ func _versao(versoes: Array) -> Dictionary: # vale a primeira que servir; a últ
 	return versoes[-1]
 
 func _historico() -> Dictionary: # o remédio é o da última consulta; exames, cuidados e retiradas se acumulam
-	var tudo := {"remedios": _conduta_de(numero - 1).get("remedios", {}), "exames": [], "cuidados": [], "em_uso": {}}
+	var tudo := {"remedios": _conduta_de(numero - 1).get("remedios", {}), "exames": [], "cuidados": [], "em_uso": {}, "examinou": []}
 	for n in range(1, numero):
 		if ler(_caminho(n)).get("parou", false): # já não tomava quando chegou àquela consulta
 			for r: String in caso.get("em_uso", []):
@@ -194,6 +194,8 @@ func _historico() -> Dictionary: # o remédio é o da última consulta; exames, 
 		var c := _conduta_de(n)
 		tudo.exames.append_array(c.get("exames", []))
 		tudo.cuidados.append_array(c.get("cuidados", []))
+		var vistos: Array = ler(_caminho(n)).get("achados", [])
+		tudo.examinou.append_array(caso.exame.keys().filter(func(e: String) -> bool: return vistos.any(func(a: String) -> bool: return do_exame(a, e))))
 		for r: String in c.get("em_uso", {}):
 			if c.em_uso[r] != "Manter":
 				tudo.em_uso[r] = c.em_uso[r]

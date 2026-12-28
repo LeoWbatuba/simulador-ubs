@@ -1,0 +1,937 @@
+{
+  "id": "kaua",
+  "nome": "Kauã",
+  "identificacao": "Kauã, 19 anos, ajudante de padaria",
+  "retrato": "res://arte/kaua.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Dor de barriga",
+  "falas": [
+    [
+      "baixo",
+      "É dor de barriga. Me dá um Buscopan?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 118,
+    "diastolica": 74,
+    "frequencia": 98
+  },
+  "balanca": "Balança: peso 66 kg, altura 1,74 m, IMC 21,8 kg/m²",
+  "recepcao": "Recepção: Kauã, 19 anos, masculino, ajudante de padaria. Quer Buscopan.",
+  "historico": "Sem consultas anteriores.",
+  "exame": {
+    "Estado geral": "Quieto, evita se mexer, respira curto. Orientado.",
+    "Pele e mucosas": "Coradas e hidratadas. Olhos brancos.",
+    "Abdome": "Plano, ruídos presentes. Embaixo, à direita, a batida leve já dói e a barriga endurece sozinha. Apertar à esquerda dói à direita.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 98 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Mãos e pescoço": "Mãos estendidas, firmes. Veias do pescoço que não aparecem com o tronco a 45 graus.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Exame íntimo": "Explicado e aceito, com acompanhante. Testículos no lugar, sem dor nem inchaço.",
+    "Urina, testada na hora": "Fita sem alterações.",
+    "Temperatura e SpO2": "Temperatura 37,9 °C. FR 18 irpm. Saturação 98% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Pele e mucosas": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Mãos e pescoço": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Exame íntimo": [
+      "Objetivo"
+    ],
+    "Urina, testada na hora": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "onde": "por onde a dor andou",
+    "febre": "febre, vômito e fome",
+    "Abdome": "a barriga, com a batida e a mão"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "O que imagina que seja",
+        "curto": "E o que acha que é?",
+        "pergunta": "O que você acha que é?",
+        "resposta": "Coxinha de ontem.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "onde",
+        "rotulo": "Onde dói",
+        "pergunta": "Onde começou, e onde dói agora?",
+        "resposta": "Começou no umbigo. Agora é aqui, ó. Com um dedo eu mostro.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O lugar da dor",
+            "Mostra com a mão: onde dói? Sempre foi aí?"
+          ],
+          [
+            "A dor andou?",
+            "A dor começou nesse lugar ou mudou?"
+          ]
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Desde quando",
+        "pergunta": "Desde quando? Já teve igual antes?",
+        "resposta": "Desde ontem à noite. Nunca tive.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando começou",
+            "Quando começou essa dor? É a primeira vez?"
+          ],
+          [
+            "Outras vezes",
+            "Já sentiu essa mesma dor antes? Há quanto tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre, vômito e fome",
+        "pergunta": "Teve febre, vômito ou perdeu a fome?",
+        "resposta": "Vomitei, mas a dor veio antes. Nem quis pão, e eu faço o pão.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que veio antes",
+            "Vomitou? Teve febre? O que veio primeiro, isso ou a dor?"
+          ],
+          [
+            "Fome e enjoo",
+            "E a fome? Enjoo, vômito, corpo quente?"
+          ]
+        ]
+      },
+      {
+        "id": "intestino",
+        "rotulo": "Intestino",
+        "pergunta": "E o intestino? Saem gases? Já viu sangue?",
+        "resposta": "Não fui hoje.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As fezes",
+            "Como está indo ao banheiro? Sai gás? Sangue?"
+          ],
+          [
+            "Ir ao banheiro",
+            "O intestino mudou? Está saindo gás?"
+          ]
+        ]
+      },
+      {
+        "id": "urina",
+        "rotulo": "Urina",
+        "pergunta": "Está urinando bem?",
+        "resposta": "Normal.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O xixi",
+            "E a urina? Quando foi a última vez que saiu bem?"
+          ],
+          [
+            "Quanto urina",
+            "Tem urinado o de sempre? Sai com força?"
+          ]
+        ]
+      },
+      {
+        "id": "regra",
+        "rotulo": "Menstruação",
+        "pergunta": "Quando foi a última menstruação?",
+        "resposta": "Não. Só a barriga.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Última menstruação",
+            "A última menstruação veio quando? Foi como as outras?"
+          ],
+          [
+            "Chance de gravidez",
+            "A menstruação está em dia? Pode haver gravidez?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios e bebida",
+        "pergunta": "Que remédios usa? E bebida?",
+        "resposta": "Um Buscopan ontem. Nada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que toma",
+            "O que toma, com e sem receita? Bebe álcool?"
+          ],
+          [
+            "Farmácia e bar",
+            "Comprou algum remédio nestes dias? E cerveja, bebe?"
+          ]
+        ]
+      },
+      {
+        "id": "peso",
+        "rotulo": "Peso e cirurgias",
+        "pergunta": "Emagreceu? Já operou a barriga?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Operações",
+            "Já fez cirurgia na barriga? O peso mudou?"
+          ],
+          [
+            "Roupa e cicatriz",
+            "A roupa ficou larga ou apertada? Tem alguma cirurgia?"
+          ]
+        ]
+      },
+      {
+        "id": "p_piora",
+        "rotulo": "O que piora",
+        "curto": "O que piora?",
+        "pergunta": "O que faz doer mais?",
+        "resposta": "Tossir. E a lombada da avenida.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "onde"
+      },
+      {
+        "id": "p_hora",
+        "rotulo": "A hora do começo",
+        "curto": "Que horas começou?",
+        "pergunta": "Que horas começou?",
+        "resposta": "Umas dez da noite. Fechei a padaria torto.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tempo"
+      },
+      {
+        "id": "p_colega",
+        "rotulo": "Quem comeu junto",
+        "curto": "Alguém mais passou mal?",
+        "pergunta": "Alguém comeu o mesmo e passou mal?",
+        "resposta": "A turma toda comeu a coxinha. Só eu estou assim.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "febre"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "onde",
+      "febre",
+      "tempo"
+    ],
+    "principal": {
+      "Apendicite": {
+        "vale": 1
+      },
+      "Dor a esclarecer": {
+        "vale": 0.3,
+        "nota": "Dor que mudou de lugar e barriga que endurece já têm nome. Escrever “a esclarecer” o deixa na fila comum."
+      }
+    },
+    "porque": "Primeiro o apêndice esticou, e órgão oco dá dor vaga, no umbigo. Quando a inflamação chegou ao forro da barriga, a dor ganhou endereço. A perda de fome, o vômito depois da dor, a febre baixa e a barriga que endurece fecham o quadro. Nenhum exame precisa vir antes do cirurgião.",
+    "seguranca": [
+      {
+        "texto": "hospital hoje, acompanhado",
+        "porque": "Apêndice que rompe leva a infecção para a barriga inteira. As horas contam.",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "examinar a barriga",
+        "porque": "Comece longe da dor. A batida leve embaixo, à direita, já responde.",
+        "quando": {
+          "examinou": [
+            "Abdome"
+          ]
+        }
+      },
+      {
+        "texto": "nada de escopolamina e casa",
+        "porque": "Relaxa o intestino, não desinflama nada e adia o cirurgião.",
+        "quando": {
+          "qualquer": [
+            {
+              "sem_remedio": [
+                "Escopolamina"
+              ]
+            },
+            {
+              "cuidado": [
+                "Chamar o SAMU agora",
+                "Enviar ao hospital hoje"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "nenhum laxante",
+        "porque": "Apressar um intestino inflamado pode romper.",
+        "quando": {
+          "sem_remedio": [
+            "Lactulose"
+          ],
+          "sem_cuidado": [
+            "Enema para esvaziar o intestino"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "carta com a hora do começo e o endereço da dor",
+        "porque": "“Dor abdominal a esclarecer” espera horas numa cadeira.",
+        "quando": {
+          "cuidado": [
+            "Carta com o quadro e os horários"
+          ]
+        }
+      },
+      {
+        "texto": "nada para comer ou beber",
+        "porque": "Se operar hoje, o estômago precisa estar vazio.",
+        "quando": {
+          "cuidado": [
+            "Nada pela boca até o hospital"
+          ]
+        }
+      },
+      {
+        "texto": "remédio para a dor, junto com o encaminhamento",
+        "porque": "Dipirona não esconde o diagnóstico. O que faz mal é dá-la no lugar do hospital.",
+        "quando": {
+          "qualquer": [
+            {
+              "remedio": [
+                "Paracetamol",
+                "Dipirona"
+              ]
+            },
+            {
+              "cuidado": [
+                "Chamar o SAMU agora"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "alguém para ir junto",
+        "porque": "Dor assim não se leva de ônibus, sem ninguém ao lado.",
+        "quando": {
+          "cuidado": [
+            "Chamar alguém para ficar junto",
+            "Repouso e companhia até o socorro",
+            "Chamar o SAMU agora"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "hemograma ou ultrassom, com retorno amanhã",
+        "porque": "Leucócito normal e ultrassom que não vê o apêndice não afastam apendicite.",
+        "quando": {
+          "exame": [
+            "Hemograma",
+            "Ultrassom de abdome"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "antibiótico e casa",
+        "porque": "Sem cirurgião avaliando, é apostar na sorte.",
+        "quando": {
+          "remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Gastroenterite": {
+        "porque": "O vômito costuma vir antes da dor, com diarreia. A dor dele veio primeiro e parou num lugar.",
+        "pista": [
+          "febre",
+          "intestino"
+        ]
+      },
+      "Cálculo renal": {
+        "porque": "Também dá dor forte de um lado. Quem tem pedra não para quieto, e ele não quer se mexer.",
+        "pista": [
+          "urina",
+          "p_piora"
+        ]
+      },
+      "Torção do testículo": {
+        "porque": "Dói na barriga, e quase ninguém conta. Por isso se pergunta e se examina.",
+        "pista": [
+          "regra",
+          "Exame íntimo"
+        ]
+      }
+    },
+    "nota": "Mais da metade das pessoas com apendicite foge do quadro típico. O quadro típico basta para mandar; o atípico não basta para tranquilizar.",
+    "dados_do_exame": [
+      "Abdome",
+      "Temperatura e SpO2"
+    ],
+    "mapa": {
+      "Apendicite": [
+        "+onde",
+        "+febre",
+        "+tempo",
+        "+Abdome",
+        "+Temperatura e SpO2"
+      ],
+      "Gastroenterite": [
+        "+febre",
+        "-intestino"
+      ],
+      "Cálculo renal": [
+        "-urina",
+        "-Urina, testada na hora"
+      ],
+      "Torção do testículo": [
+        "-regra",
+        "-Exame íntimo"
+      ]
+    }
+  },
+  "exames": {
+    "Hemograma": "leucócitos 14.200 (referência 4 a 11 mil).",
+    "Ultrassom de abdome": "apêndice não visto. Gases atrapalham.",
+    "Exame de urina": "normal.",
+    "Radiografia": "gases distribuídos. Nada de especial."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "intestino, urina e febre",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "operado",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Operaram na mesma noite. Quatro pontos!"
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Só quando eu rio.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O remédio da dor, por três dias. Depois nem precisei.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Tudo normal. Posso carregar farinha?",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "olhar os cortes",
+              "porque": "Vermelho, quente ou com pus muda a conversa.",
+              "quando": {
+                "examinou": [
+                  "Abdome"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "combinar o que faz voltar antes",
+              "porque": "Febre, vômito ou barriga que volta a doer.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            },
+            {
+              "texto": "nada de peso por algumas semanas",
+              "porque": "Saco de farinha tem 25 quilos.",
+              "quando": {
+                "cuidado": [
+                  "Evitar esforço e direção",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "escopolamina",
+              "porque": "Não há cólica a tratar.",
+              "quando": {
+                "remedio": [
+                  "Escopolamina"
+                ]
+              }
+            },
+            {
+              "texto": "antibiótico por garantia",
+              "porque": "O apêndice saiu inteiro.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Apendicite": {
+              "vale": 1
+            }
+          },
+          "porque": "Chegou ao hospital com a carta dizendo a hora do começo. O apêndice estava inteiro."
+        },
+        "demora": 7,
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientado.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 74 bpm.",
+          "Abdome": "Plano, macio. Três cortes pequenos, limpos e secos. Dor leve perto deles.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 14 irpm. Saturação 99% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 118,
+          "diastolica": 72,
+          "frequencia": 74
+        },
+        "andar": {
+          "vel": 0.95,
+          "levanta": 0.8
+        },
+        "abdome": [
+          {
+            "ponto": "geral",
+            "cicatrizes": [
+              "laparoscopia"
+            ]
+          },
+          {
+            "ponto": "fossa_iliaca_direita",
+            "dor": 1,
+            "defesa": false,
+            "sente": "Dói um pouco perto do corte. A barriga continua macia."
+          }
+        ]
+      },
+      {
+        "nome": "enganado",
+        "quando": {
+          "remedio": [
+            "Escopolamina"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "O remédio funcionou, né? Passou por três horas."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Agora só no corte. Que é grande.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O Buscopan. A dor sumiu, eu até comi. Depois doeu a barriga inteira.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Fiquei nove dias internado. Tive muita febre.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "olhar o corte",
+              "porque": "Depois de infecção na barriga, é onde ela costuma voltar.",
+              "quando": {
+                "examinou": [
+                  "Abdome"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar o que aconteceu",
+              "porque": "Ele acha que o remédio funcionou, e vai usá-lo de novo.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "combinar o que faz voltar antes",
+              "porque": "Febre, vômito ou barriga inchada.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "escopolamina",
+              "porque": "De novo, não.",
+              "quando": {
+                "remedio": [
+                  "Escopolamina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Apendicite": {
+              "vale": 1
+            }
+          },
+          "porque": "A dor não passou com o remédio. O apêndice rompeu, a pressão dentro dele caiu, e por três horas ele se sentiu melhor. Depois a barriga inteira inflamou. Ele se recuperou."
+        },
+        "demora": 12,
+        "exame": {
+          "Estado geral": "Mais magro, anda devagar. Orientado.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 82 bpm.",
+          "Abdome": "Plano, macio. Corte de cinco centímetros embaixo, à direita, seco. Dor leve em volta.",
+          "Temperatura e SpO2": "Temperatura 36,7 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 112,
+          "diastolica": 70,
+          "frequencia": 82
+        },
+        "balanca": "Balança: peso 61 kg, altura 1,74 m, IMC 20,3 kg/m²",
+        "andar": {
+          "vel": 0.75,
+          "levanta": 1.2
+        },
+        "abdome": [
+          {
+            "ponto": "geral",
+            "cicatrizes": [
+              "apendice"
+            ]
+          },
+          {
+            "ponto": "fossa_iliaca_direita",
+            "dor": 1,
+            "defesa": false,
+            "sente": "Dói um pouco em volta do corte. A barriga continua macia."
+          }
+        ]
+      },
+      {
+        "nome": "furou",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Não deu tempo de voltar com o exame. Fui de ambulância."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Agora só no corte. Que é grande.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Esperei em casa. Sumiu por três horas, e voltou na barriga inteira.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Fiquei nove dias internado. Tive muita febre.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "olhar o corte",
+              "porque": "Depois de infecção na barriga, é onde ela costuma voltar.",
+              "quando": {
+                "examinou": [
+                  "Abdome"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "reconhecer o atraso",
+              "porque": "Ele veio na hora certa.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            },
+            {
+              "texto": "combinar o que faz voltar antes",
+              "porque": "Febre, vômito ou barriga inchada.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "escopolamina",
+              "porque": "Não há cólica a tratar.",
+              "quando": {
+                "remedio": [
+                  "Escopolamina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Apendicite": {
+              "vale": 1
+            }
+          },
+          "porque": "Enquanto se esperava, o apêndice rompeu. A melhora de três horas era a pressão caindo, e não a doença indo embora. Ele se recuperou."
+        },
+        "demora": 12,
+        "exame": {
+          "Estado geral": "Mais magro, anda devagar. Orientado.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 82 bpm.",
+          "Abdome": "Plano, macio. Corte de cinco centímetros embaixo, à direita, seco. Dor leve em volta.",
+          "Temperatura e SpO2": "Temperatura 36,7 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 112,
+          "diastolica": 70,
+          "frequencia": 82
+        },
+        "balanca": "Balança: peso 61 kg, altura 1,74 m, IMC 20,3 kg/m²",
+        "andar": {
+          "vel": 0.75,
+          "levanta": 1.2
+        },
+        "abdome": [
+          {
+            "ponto": "geral",
+            "cicatrizes": [
+              "apendice"
+            ]
+          },
+          {
+            "ponto": "fossa_iliaca_direita",
+            "dor": 1,
+            "defesa": false,
+            "sente": "Dói um pouco em volta do corte. A barriga continua macia."
+          }
+        ]
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_dor",
+        "rotulo": "Dor",
+        "pergunta": "Como está a dor?",
+        "outras": [
+          [
+            "A barriga",
+            "E a barriga, como ficou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "O que mudou",
+        "pergunta": "O intestino, a urina, a febre: mudou algo?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu febre, vômito ou alguma coisa parou de sair?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "6a7590",
+    "pele": "c08a62",
+    "sapato": "e8e6df"
+  },
+  "braco": {
+    "circunferencia": 28
+  },
+  "andar": {
+    "vel": 0.68,
+    "levanta": 1.6
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "torax": [],
+  "abdome": [
+    {
+      "ponto": "fossa_iliaca_direita",
+      "percussao": "timpanico",
+      "dor": 3,
+      "defesa": true,
+      "dor_ao_percutir": true,
+      "sente": "A barriga endurece sozinha debaixo da mão."
+    },
+    {
+      "ponto": "mesogastrio",
+      "dor": 1,
+      "defesa": false,
+      "sente": "Incomoda pouco. Aponta outro lugar."
+    },
+    {
+      "ponto": "fossa_iliaca_esquerda",
+      "dor": 1,
+      "defesa": false,
+      "sente": "Apertar aqui dói do outro lado."
+    }
+  ]
+}

@@ -10,17 +10,16 @@ Pronto em 28/12:
 
 - **Ausculta cardíaca.** A pessoa vai à maca, troca de roupa atrás da cortina, deita, vira de lado, senta, inclina e fica em pé. Você põe o estetoscópio em sete lugares, troca de peça, pede manobras, sente o pulso e descreve o que ouviu. Todos os pacientes têm um coração próprio, e entraram os seis do lote 12.
 - **Exame do pulmão.** De costas e de frente, em onze pontos: ouvir, bater com o dedo e sentir a voz com as duas mãos. A pessoa respira fundo, sopra, tosse e diz trinta e três. Todos os pacientes têm um pulmão próprio, e entraram os seis do lote 13.
-- **Exame da barriga.** Deitada, com os joelhos dobrados: ouvir, bater, apertar de leve e fundo, medir o fígado com a caneta, virar de lado para ver se o líquido escorre e bater com o punho nas costas. O rosto responde antes do texto. Todos os pacientes têm uma barriga própria, e o treino tem dez.
+- **Exame da barriga.** Deitada, com os joelhos dobrados: ouvir, bater, apertar de leve e fundo, medir o fígado com a caneta, virar de lado para ver se o líquido escorre e bater com o punho nas costas. O rosto responde antes do texto. Todos os pacientes têm uma barriga própria, o treino tem dez, e entraram os seis do lote 14.
 
 Falta do exame físico, nesta ordem, com os textos prontos em `docs/casos/torax-e-abdome.md`:
 
-1. **Seis pacientes com dor de barriga**, do lote 14.
-2. **Pernas**: inchaço, panturrilhas e pulsos.
-3. **Veias do pescoço** e **garganta**.
+1. **Pernas**: inchaço, panturrilhas e pulsos.
+2. **Veias do pescoço** e **garganta**.
 
 ## 1. O que sobrou dos 18 pacientes
 
-- **Conferência clínica.** Os textos novos dos lotes 4 e 5 seguem `docs/casos/`, mas falas, exames e retornos foram escritos sem leitura de médico ou docente. A parte "O que falta conferir" de cada lote continua valendo.
+- **Conferência clínica.** Os textos novos dos lotes 4, 5, 12, 13 e 14 seguem `docs/casos/`, mas falas, exames e retornos foram escritos sem leitura de médico ou docente. A parte "O que falta conferir" de cada lote continua valendo.
 - **Receita ao pé da letra.** A tabela de cada lote está em `docs/casos/`, e o jogo ainda não lê a dose escrita. Entra com a "Receita escrita", no item 4.
 - **Acompanhante fora de Caio.** O sistema existe (`acompanhante`, `quem_fala` e `altura` no caso) e hoje só Caio e Lívia usam. No retorno em que outra pessoa responde pelo paciente, ela ainda não aparece na cena.
 - **Jogar os 18.** O teste atende todos sozinho; ninguém jogou os 18 com calma.

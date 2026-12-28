@@ -2,7 +2,7 @@
 # Só está escrito o que foge do normal: ponto ausente é normal, volta sem o bloco repete a chegada, e lista vazia quer dizer que normalizou.
 import json,os,re
 TUDO=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"torax_e_abdome.json"),encoding="utf-8"))
-PONTOS=TUDO["pontos_torax"]; DADOS={**TUDO["no_jogo"],**TUDO["lote_13"]}
+PONTOS=TUDO["pontos_torax"]; DADOS={**TUDO["no_jogo"],**TUDO["lote_13"],**TUDO["lote_14"]}
 COSTAS=[p for p in PONTOS if "costas" in p]; BASES=COSTAS[4:]; PEITO=[p for p in PONTOS if p!="pescoco"]; DIREITO=[p for p in PEITO if p.endswith("direito")]
 def em(pontos,**k): return [dict(ponto=p,**k) for p in pontos]
 def estalos(quantos,tipo="estalos_finos",inicio=.6): return [dict(tipo=tipo,fase="inspiracao",inicio=inicio,fim=1,quantidade=quantos)]

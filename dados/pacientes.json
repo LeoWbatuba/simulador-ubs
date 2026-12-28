@@ -47,7 +47,13 @@
     "janete",
     "ismael",
     "sueli",
-    "davi"
+    "davi",
+    "vanessa",
+    "kaua",
+    "aldo",
+    "firmino",
+    "raquel",
+    "nair"
   ],
   "pares": [
     {
@@ -266,6 +272,55 @@
         "luana"
       ],
       "texto": "Davi e Luana ficaram sem ar de repente, com dor ao respirar. Nele, um lado do peito está oco e calado. Nela, os dois lados são iguais, e isso aponta para o vaso, e não para o pulmão."
+    },
+    {
+      "ids": [
+        "vanessa",
+        "raquel"
+      ],
+      "texto": "Vanessa e Raquel têm dor embaixo e a barriga macia. Uma tem a mesma dor há três anos, e ela alivia ao evacuar. A outra tem uma dor de hoje e uma menstruação que não foi menstruação. O exame foi quase o mesmo. A história decidiu o que ele valia."
+    },
+    {
+      "ids": [
+        "aldo",
+        "nair"
+      ],
+      "texto": "Aldo e Nair têm a barriga grande. A dele é água, a dela é gás. A batida separa sem exame nenhum: água é surda e muda de lugar quando a pessoa vira."
+    },
+    {
+      "ids": [
+        "firmino",
+        "nair"
+      ],
+      "texto": "Firmino vai toda hora ao banheiro, e Nair diz que está com diarreia. Nos dois, a saída está fechada. Pingar não é urinar, e vazar não é evacuar. Nos dois, um remédio recente fechou a porta."
+    },
+    {
+      "ids": [
+        "kaua",
+        "raquel"
+      ],
+      "texto": "Kauã e Raquel precisavam de cirurgião no mesmo dia. O exame dele grita, e o dela cochicha. Barriga macia só tranquiliza quando a história também tranquiliza."
+    },
+    {
+      "ids": [
+        "kaua",
+        "tereza"
+      ],
+      "texto": "Tereza e Kauã têm dor à direita. A altura da mão separa: embaixo da costela, vesícula; embaixo, perto da virilha, apêndice."
+    },
+    {
+      "ids": [
+        "aldo",
+        "geraldo"
+      ],
+      "texto": "Geraldo e Aldo têm líquido demais. Em Geraldo, começou pelas pernas, com as veias do pescoço cheias: é o coração. Em Aldo, começou pela barriga, com o pescoço vazio: é o fígado."
+    },
+    {
+      "ids": [
+        "aldo",
+        "helio"
+      ],
+      "texto": "Hélio e Aldo têm a barriga crescida. A de Hélio soa oca em toda parte e não muda quando ele vira. A de Aldo é surda nos lados e muda."
     }
   ]
 }

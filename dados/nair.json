@@ -1,0 +1,1066 @@
+{
+  "id": "nair",
+  "nome": "Nair",
+  "identificacao": "Nair, 64 anos, aposentada",
+  "retrato": "res://arte/nair.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Dor de barriga",
+  "falas": [
+    [
+      "neutro",
+      "É dor de barriga. Me dá um Buscopan?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 132,
+    "diastolica": 80,
+    "frequencia": 82
+  },
+  "balanca": "Balança: peso 71 kg, altura 1,57 m, IMC 28,8 kg/m²",
+  "recepcao": "Recepção: Nair, 64 anos, feminino, aposentada. Quer Buscopan.",
+  "historico": "Dezembro de 2026, pronto-socorro: dor no joelho. Tramadol de 8 em 8 horas.\nMarço de 2024, outra médica da UBS: artrose do joelho direito.",
+  "exame": {
+    "Estado geral": "Bom estado geral, sem graça de contar. Orientada.",
+    "Pele e mucosas": "Coradas, boca seca. Olhos brancos.",
+    "Abdome": "Distendido, ruídos presentes. A batida é muito oca, menos embaixo, à esquerda, onde há caroços em fila que guardam a marca do dedo.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 82 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Mãos e pescoço": "Mãos estendidas, firmes. Veias do pescoço que não aparecem com o tronco a 45 graus.",
+    "Pernas": "Sem inchaço. Joelho direito estala ao dobrar.",
+    "Exame íntimo": "Explicado e aceito, com acompanhante. Toque: fezes duras e paradas logo na entrada.",
+    "Urina, testada na hora": "Fita sem alterações.",
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 97% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Pele e mucosas": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Mãos e pescoço": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Exame íntimo": [
+      "Objetivo"
+    ],
+    "Urina, testada na hora": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "intestino": "o intestino, com calma",
+    "remedios": "os remédios, e desde quando",
+    "Abdome": "a parte de baixo da barriga"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "O que imagina que seja",
+        "curto": "E o que acha que é?",
+        "pergunta": "O que você acha que é?",
+        "resposta": "Virose.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "onde",
+        "rotulo": "Onde dói",
+        "pergunta": "Onde começou, e onde dói agora?",
+        "resposta": "Em volta do umbigo. Vem em onda.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O lugar da dor",
+            "Mostra com a mão: onde dói? Sempre foi aí?"
+          ],
+          [
+            "A dor andou?",
+            "A dor começou nesse lugar ou mudou?"
+          ]
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Desde quando",
+        "pergunta": "Desde quando? Já teve igual antes?",
+        "resposta": "Uma semana.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando começou",
+            "Quando começou essa dor? É a primeira vez?"
+          ],
+          [
+            "Outras vezes",
+            "Já sentiu essa mesma dor antes? Há quanto tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre, vômito e fome",
+        "pergunta": "Teve febre, vômito ou perdeu a fome?",
+        "resposta": "Só falta de fome.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que veio antes",
+            "Vomitou? Teve febre? O que veio primeiro, isso ou a dor?"
+          ],
+          [
+            "Fome e enjoo",
+            "E a fome? Enjoo, vômito, corpo quente?"
+          ]
+        ]
+      },
+      {
+        "id": "intestino",
+        "rotulo": "Intestino",
+        "pergunta": "E o intestino? Saem gases? Já viu sangue?",
+        "resposta": "Agora soltou. Sai uma aguinha, até sem eu querer. Gases saem.",
+        "expressao": "choro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As fezes",
+            "Como está indo ao banheiro? Sai gás? Sangue?"
+          ],
+          [
+            "Ir ao banheiro",
+            "O intestino mudou? Está saindo gás?"
+          ]
+        ]
+      },
+      {
+        "id": "urina",
+        "rotulo": "Urina",
+        "pergunta": "Está urinando bem?",
+        "resposta": "Normal.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O xixi",
+            "E a urina? Quando foi a última vez que saiu bem?"
+          ],
+          [
+            "Quanto urina",
+            "Tem urinado o de sempre? Sai com força?"
+          ]
+        ]
+      },
+      {
+        "id": "regra",
+        "rotulo": "Menstruação",
+        "pergunta": "Quando foi a última menstruação?",
+        "resposta": "Parou faz doze anos.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Última menstruação",
+            "A última menstruação veio quando? Foi como as outras?"
+          ],
+          [
+            "Chance de gravidez",
+            "A menstruação está em dia? Pode haver gravidez?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios e bebida",
+        "pergunta": "Que remédios usa? E bebida?",
+        "resposta": "Aquele forte, do joelho. O pronto-socorro passou. Beber, não bebo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Tramadol"
+        ],
+        "outras": [
+          [
+            "O que toma",
+            "O que toma, com e sem receita? Bebe álcool?"
+          ],
+          [
+            "Farmácia e bar",
+            "Comprou algum remédio nestes dias? E cerveja, bebe?"
+          ]
+        ]
+      },
+      {
+        "id": "peso",
+        "rotulo": "Peso e cirurgias",
+        "pergunta": "Emagreceu? Já operou a barriga?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Operações",
+            "Já fez cirurgia na barriga? O peso mudou?"
+          ],
+          [
+            "Roupa e cicatriz",
+            "A roupa ficou larga ou apertada? Tem alguma cirurgia?"
+          ]
+        ]
+      },
+      {
+        "id": "p_direito",
+        "rotulo": "Última vez normal",
+        "curto": "Quando saiu direito?",
+        "pergunta": "Quando foi a última vez que saiu direito?",
+        "resposta": "Direito, direito... antes do aniversário da minha neta. Faz onze dias.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "intestino"
+      },
+      {
+        "id": "p_como",
+        "rotulo": "Como toma o do joelho",
+        "curto": "Como toma o do joelho?",
+        "pergunta": "Como toma o remédio do joelho?",
+        "resposta": "De oito em oito horas, faz três semanas. Sou obediente.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "remedios"
+      },
+      {
+        "id": "p_joelho",
+        "rotulo": "O joelho",
+        "curto": "E o joelho?",
+        "pergunta": "E o joelho, como está?",
+        "resposta": "Esse melhorou. Alguma coisa tinha que melhorar.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "onde"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "intestino",
+      "tempo",
+      "remedios"
+    ],
+    "principal": {
+      "Fezes impactadas": {
+        "vale": 1
+      },
+      "Constipação funcional": {
+        "vale": 0.5,
+        "nota": "O intestino está preso, sim. A pressa e a ordem do tratamento vêm de ele estar entupido."
+      },
+      "Efeito adverso de remédio": {
+        "vale": 0.6,
+        "nota": "O tramadol é a causa. O problema a resolver primeiro é a saída fechada."
+      }
+    },
+    "porque": "O tramadol parou o intestino. As fezes secaram e entalaram na saída, e só a água passa em volta, sem controle. Ela chama de diarreia, e é o contrário. Vazar não é evacuar.",
+    "seguranca": [
+      {
+        "texto": "nada para segurar a diarreia",
+        "porque": "Fecha por cima o que já está fechado embaixo.",
+        "quando": {
+          "sem_remedio": [
+            "Loperamida",
+            "Escopolamina"
+          ]
+        }
+      },
+      {
+        "texto": "esvaziar antes do laxante",
+        "porque": "Laxante empurra contra a porta fechada. Primeiro o enema, depois o xarope.",
+        "quando": {
+          "cuidado": [
+            "Enema para esvaziar o intestino",
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar que remédios usa",
+        "porque": "Ela chama de “aquele forte”.",
+        "quando": {
+          "perguntou": [
+            "remedios",
+            "p_como"
+          ]
+        }
+      },
+      {
+        "texto": "parar o tramadol",
+        "porque": "Se ele continua, entope de novo.",
+        "quando": {
+          "acao": {
+            "Tramadol": [
+              "Suspender"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "examinar a barriga",
+        "porque": "Caroços que guardam a marca do dedo não são tumor. São fezes.",
+        "quando": {
+          "examinou": [
+            "Abdome"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "lactulose, depois do enema",
+        "porque": "Mantém macio o que voltou a andar.",
+        "quando": {
+          "remedio": [
+            "Lactulose"
+          ],
+          "cuidado": [
+            "Enema para esvaziar o intestino",
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "paracetamol no lugar",
+        "porque": "O joelho continua doendo, e sem resposta ela volta ao tramadol.",
+        "quando": {
+          "remedio": [
+            "Paracetamol",
+            "Dipirona"
+          ]
+        }
+      },
+      {
+        "texto": "água, fibra e movimento, aos poucos",
+        "porque": "Só depois de aberta a saída.",
+        "quando": {
+          "cuidado": [
+            "Peso, sono e atividade física",
+            "Hidratação oral com volume"
+          ]
+        }
+      },
+      {
+        "texto": "rever em uma semana",
+        "porque": "Confirma que esvaziou, e que ficou assim.",
+        "quando": {
+          "retorno_max": 7
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "laxante sozinho",
+        "porque": "Cólica forte, mais água, a mesma pedra.",
+        "quando": {
+          "remedio": [
+            "Lactulose"
+          ],
+          "sem_cuidado": [
+            "Enema para esvaziar o intestino",
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "anti-inflamatório para o joelho",
+        "porque": "Aos 64, o rim e o estômago pagam.",
+        "quando": {
+          "remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Naproxeno",
+            "Ácido acetilsalicílico"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Obstrução intestinal": {
+        "porque": "Pararia de sair gás, com vômito. Os gases dela saem.",
+        "pista": [
+          "intestino",
+          "febre"
+        ]
+      },
+      "Câncer": {
+        "porque": "Intestino que muda depois dos 50 levanta a hipótese. Se não voltar ao normal sem o tramadol, colonoscopia.",
+        "pista": [
+          "peso",
+          "tempo"
+        ]
+      },
+      "Gastroenterite": {
+        "porque": "Daria diarreia desde o começo, de poucos dias. Antes da aguinha, ela ficou onze dias sem evacuar.",
+        "pista": [
+          "tempo",
+          "p_direito"
+        ]
+      }
+    },
+    "dados_do_exame": [
+      "Abdome",
+      "Exame íntimo"
+    ],
+    "mapa": {
+      "Fezes impactadas": [
+        "+intestino",
+        "+remedios",
+        "+Abdome",
+        "+Exame íntimo"
+      ],
+      "Obstrução intestinal": [
+        "+onde",
+        "-intestino"
+      ],
+      "Câncer": [
+        "+tempo",
+        "-peso"
+      ],
+      "Gastroenterite": [
+        "-tempo",
+        "-p_direito"
+      ]
+    }
+  },
+  "exames": {
+    "Radiografia": "fezes até o alto, à esquerda. Muito gás acima.",
+    "TSH": "2,1 mUI/L (referência 0,4 a 4).",
+    "Creatinina": "0,8 mg/dL (referência 0,6 a 1,1).",
+    "Ultrassom de abdome": "gases impedem ver."
+  },
+  "doses": {
+    "Tramadol": {
+      "Manter": "50 mg de 8 em 8 horas"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "intestino, urina e febre",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "aliviou",
+        "quando": {
+          "cuidado": [
+            "Enema para esvaziar o intestino",
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ],
+          "acao": {
+            "Tramadol": [
+              "Suspender"
+            ]
+          }
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Três quilos e uns dez anos a menos!"
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "A barriga, nenhuma. O joelho, sim.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Larguei o forte. O xarope, todo dia, como você mandou.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Vou todo dia, de manhã. Sentada, sem susto.",
+            "sorriso"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "não voltar ao tramadol",
+              "porque": "Sem laxante junto, é questão de semanas.",
+              "quando": {
+                "nao_usa": [
+                  "Tramadol"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "cuidar do joelho",
+              "porque": "É a dor que a levou ao pronto-socorro.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia",
+                  "Peso, sono e atividade física",
+                  "Calor local e postura"
+                ]
+              }
+            },
+            {
+              "texto": "colonoscopia, se não ficar normal",
+              "porque": "O intestino que muda depois dos 50 e não volta precisa ser olhado por dentro.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes",
+                  "Encaminhar ao especialista"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório para o joelho",
+              "porque": "Aos 64, o rim e o estômago pagam.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Fezes impactadas": {
+              "vale": 1
+            },
+            "Constipação funcional": {
+              "vale": 1
+            }
+          },
+          "porque": "Esvaziou, saiu o remédio que parava o intestino, e ele voltou a andar. O assunto agora é o joelho."
+        },
+        "demora": 7,
+        "exame": {
+          "Estado geral": "Bom estado geral, sorri. Orientada.",
+          "Pele e mucosas": "Coradas e hidratadas. Olhos brancos.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 74 bpm.",
+          "Abdome": "Plano, macio, ruídos presentes, sem dor.",
+          "Exame íntimo": "Não precisa repetir hoje.",
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 130,
+          "diastolica": 80,
+          "frequencia": 74
+        },
+        "balanca": "Balança: peso 68 kg, altura 1,57 m, IMC 27,6 kg/m²",
+        "andar": {
+          "vel": 0.92,
+          "manca": 0.2
+        },
+        "abdome": []
+      },
+      {
+        "nome": "prendeu_de_novo",
+        "quando": {
+          "cuidado": [
+            "Enema para esvaziar o intestino",
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Foi um alívio. Durou quatro dias."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Voltou, em onda.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O do joelho, de oito em oito. Sou obediente.",
+            "neutro"
+          ],
+          "r_novo": [
+            "A aguinha voltou também.",
+            "choro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "parar o tramadol",
+              "porque": "É ele que para o intestino.",
+              "quando": {
+                "acao": {
+                  "Tramadol": [
+                    "Suspender"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "esvaziar de novo",
+              "porque": "Entalou outra vez.",
+              "quando": {
+                "cuidado": [
+                  "Enema para esvaziar o intestino",
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "paracetamol no lugar",
+              "porque": "O joelho precisa de resposta.",
+              "quando": {
+                "remedio": [
+                  "Paracetamol",
+                  "Dipirona"
+                ]
+              }
+            },
+            {
+              "texto": "lactulose, depois do enema",
+              "porque": "Mantém macio.",
+              "quando": {
+                "remedio": [
+                  "Lactulose"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "loperamida para a aguinha",
+              "porque": "Continua não sendo diarreia.",
+              "quando": {
+                "remedio": [
+                  "Loperamida"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Fezes impactadas": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 1
+            }
+          },
+          "porque": "A saída foi aberta, e o remédio que a fechou continuou de oito em oito horas."
+        },
+        "em_uso": [
+          "Tramadol"
+        ],
+        "doses": {
+          "Tramadol": {
+            "Manter": "50 mg de 8 em 8 horas"
+          }
+        }
+      },
+      {
+        "nome": "so_laxante",
+        "quando": {
+          "remedio": [
+            "Lactulose"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Esse xarope me deu uma cólica de parir."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Pior. Em onda, e mais forte.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O xarope, três dias. Parei de medo.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Mais água. Troquei a roupa de cama duas vezes.",
+            "choro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "esvaziar hoje",
+              "porque": "É o passo que faltou.",
+              "quando": {
+                "cuidado": [
+                  "Enema para esvaziar o intestino",
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "parar o tramadol",
+              "porque": "Se ainda toma.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "acao": {
+                      "Tramadol": [
+                        "Suspender"
+                      ]
+                    }
+                  },
+                  {
+                    "nao_usa": [
+                      "Tramadol"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "lactulose, depois do enema",
+              "porque": "Agora sim.",
+              "quando": {
+                "usa": [
+                  "Lactulose"
+                ],
+                "cuidado": [
+                  "Enema para esvaziar o intestino",
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "explicar a ordem",
+              "porque": "Ela ficou com medo do xarope, e vai precisar dele.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "dobrar o laxante",
+              "porque": "Mais força contra a mesma porta.",
+              "quando": {
+                "acao": {
+                  "Lactulose": [
+                    "Aumentar"
+                  ]
+                }
+              }
+            }
+          ],
+          "principal": {
+            "Fezes impactadas": {
+              "vale": 1
+            }
+          },
+          "porque": "O remédio estava certo, e a ordem, errada. O laxante empurrou contra a saída fechada, e só a água achou caminho."
+        },
+        "antecipa": 4
+      },
+      {
+        "nome": "entupiu",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Parou tudo. Nem gás. E eu vomitei."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Agora não. Resolveram no hospital, sem operar.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O remédio para segurar. Segurou demais.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Quatro dias depois não saía mais nada.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "parar o tramadol, ou confirmar que parou",
+              "porque": "Sem isso, volta.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "acao": {
+                      "Tramadol": [
+                        "Suspender"
+                      ]
+                    }
+                  },
+                  {
+                    "nao_usa": [
+                      "Tramadol"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "laxante de manutenção",
+              "porque": "Para não entalar outra vez.",
+              "quando": {
+                "remedio": [
+                  "Lactulose"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar o que era",
+              "porque": "Ela ainda chama de diarreia.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "cuidar do joelho",
+              "porque": "É de onde tudo veio.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Paracetamol",
+                      "Dipirona"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Exercício ou fisioterapia",
+                      "Calor local e postura"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "loperamida guardada em casa",
+              "porque": "Que vá para o lixo.",
+              "quando": {
+                "remedio": [
+                  "Loperamida"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Fezes impactadas": {
+              "vale": 1
+            },
+            "Obstrução intestinal": {
+              "vale": 0.7,
+              "nota": "Foi o que aconteceu no fim. Começou com as fezes entaladas."
+            }
+          },
+          "porque": "Tratada como diarreia, ou só como cólica, a saída fechou de vez. O hospital a esvaziou sem cirurgia."
+        },
+        "demora": 9,
+        "exame": {
+          "Estado geral": "Cansada, sem dor. Orientada.",
+          "Pele e mucosas": "Coradas e hidratadas. Olhos brancos.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 78 bpm.",
+          "Abdome": "Plano, macio, ruídos presentes, sem dor.",
+          "Exame íntimo": "Não precisa repetir hoje.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 97% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 126,
+          "diastolica": 78,
+          "frequencia": 78
+        },
+        "balanca": "Balança: peso 67 kg, altura 1,57 m, IMC 27,2 kg/m²",
+        "andar": {
+          "vel": 0.8,
+          "manca": 0.25,
+          "levanta": 1.1
+        },
+        "abdome": []
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_dor",
+        "rotulo": "Dor",
+        "pergunta": "Como está a dor?",
+        "outras": [
+          [
+            "A barriga",
+            "E a barriga, como ficou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "O que mudou",
+        "pergunta": "O intestino, a urina, a febre: mudou algo?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu febre, vômito ou alguma coisa parou de sair?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "7a4a63",
+    "pele": "b8835c",
+    "sapato": "6d4a55"
+  },
+  "braco": {
+    "circunferencia": 30
+  },
+  "andar": {
+    "vel": 0.82,
+    "manca": 0.25,
+    "levanta": 1
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "torax": [],
+  "abdome": [
+    {
+      "ponto": "geral",
+      "forma": "distendida",
+      "figado_cm": 9
+    },
+    {
+      "ponto": "mesogastrio",
+      "percussao": "timpanico_alto",
+      "dor": 0,
+      "defesa": false,
+      "sente": ""
+    },
+    {
+      "ponto": "flanco_direito",
+      "percussao": "timpanico_alto",
+      "dor": 0,
+      "defesa": false,
+      "sente": ""
+    },
+    {
+      "ponto": "fossa_iliaca_esquerda",
+      "percussao": "submacico",
+      "dor": 1,
+      "defesa": false,
+      "massa": true,
+      "sente": "Caroços em fila, que cedem e guardam a marca do dedo."
+    }
+  ]
+}

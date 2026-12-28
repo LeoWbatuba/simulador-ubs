@@ -1,0 +1,883 @@
+{
+  "id": "vanessa",
+  "nome": "Vanessa",
+  "identificacao": "Vanessa, 26 anos, estudante para concurso",
+  "retrato": "res://arte/vanessa.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Dor de barriga",
+  "falas": [
+    [
+      "neutro",
+      "É dor de barriga. Me dá um Buscopan?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 112,
+    "diastolica": 70,
+    "frequencia": 72
+  },
+  "balanca": "Balança: peso 64 kg, altura 1,63 m, IMC 24,1 kg/m²",
+  "recepcao": "Recepção: Vanessa, 26 anos, feminino, estudante para concurso. Quer Buscopan.",
+  "historico": "Maio de 2026, pronto-socorro: dor abdominal. Escopolamina na veia.\nNovembro de 2025, pronto-socorro: dor abdominal. Escopolamina na veia.",
+  "exame": {
+    "Estado geral": "Bom estado geral. Orientada.",
+    "Pele e mucosas": "Coradas e hidratadas. Olhos brancos.",
+    "Abdome": "Plano, ruídos presentes, macio, sem dor em lugar nenhum.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 72 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Mãos e pescoço": "Mãos estendidas, firmes. Veias do pescoço que não aparecem com o tronco a 45 graus.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Exame íntimo": "Explicado. Ela prefere não fazer hoje, e não muda a conduta.",
+    "Urina, testada na hora": "Fita sem alterações. Teste de gravidez negativo.",
+    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 14 irpm. Saturação 99% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Pele e mucosas": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Mãos e pescoço": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Exame íntimo": [
+      "Objetivo"
+    ],
+    "Urina, testada na hora": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "intestino": "o intestino e os sinais de alarme",
+    "tempo": "há quanto tempo"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "O que imagina que seja",
+        "curto": "E o que acha que é?",
+        "pergunta": "O que você acha que é?",
+        "resposta": "Nervoso, dizem.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "onde",
+        "rotulo": "Onde dói",
+        "pergunta": "Onde começou, e onde dói agora?",
+        "resposta": "Embaixo. Cada dia num canto.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O lugar da dor",
+            "Mostra com a mão: onde dói? Sempre foi aí?"
+          ],
+          [
+            "A dor andou?",
+            "A dor começou nesse lugar ou mudou?"
+          ]
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Desde quando",
+        "pergunta": "Desde quando? Já teve igual antes?",
+        "resposta": "Uns três anos. Piora em época de prova.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando começou",
+            "Quando começou essa dor? É a primeira vez?"
+          ],
+          [
+            "Outras vezes",
+            "Já sentiu essa mesma dor antes? Há quanto tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre, vômito e fome",
+        "pergunta": "Teve febre, vômito ou perdeu a fome?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que veio antes",
+            "Vomitou? Teve febre? O que veio primeiro, isso ou a dor?"
+          ],
+          [
+            "Fome e enjoo",
+            "E a fome? Enjoo, vômito, corpo quente?"
+          ]
+        ]
+      },
+      {
+        "id": "intestino",
+        "rotulo": "Intestino",
+        "pergunta": "E o intestino? Saem gases? Já viu sangue?",
+        "resposta": "Prende três dias, depois solta. Quando vou, alivia.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As fezes",
+            "Como está indo ao banheiro? Sai gás? Sangue?"
+          ],
+          [
+            "Ir ao banheiro",
+            "O intestino mudou? Está saindo gás?"
+          ]
+        ]
+      },
+      {
+        "id": "urina",
+        "rotulo": "Urina",
+        "pergunta": "Está urinando bem?",
+        "resposta": "Normal.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O xixi",
+            "E a urina? Quando foi a última vez que saiu bem?"
+          ],
+          [
+            "Quanto urina",
+            "Tem urinado o de sempre? Sai com força?"
+          ]
+        ]
+      },
+      {
+        "id": "regra",
+        "rotulo": "Menstruação",
+        "pergunta": "Quando foi a última menstruação?",
+        "resposta": "Semana passada, certinha.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Última menstruação",
+            "A última menstruação veio quando? Foi como as outras?"
+          ],
+          [
+            "Chance de gravidez",
+            "A menstruação está em dia? Pode haver gravidez?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios e bebida",
+        "pergunta": "Que remédios usa? E bebida?",
+        "resposta": "Café. Muito.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que toma",
+            "O que toma, com e sem receita? Bebe álcool?"
+          ],
+          [
+            "Farmácia e bar",
+            "Comprou algum remédio nestes dias? E cerveja, bebe?"
+          ]
+        ]
+      },
+      {
+        "id": "peso",
+        "rotulo": "Peso e cirurgias",
+        "pergunta": "Emagreceu? Já operou a barriga?",
+        "resposta": "Engordei, estudando. Nunca operei.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Operações",
+            "Já fez cirurgia na barriga? O peso mudou?"
+          ],
+          [
+            "Roupa e cicatriz",
+            "A roupa ficou larga ou apertada? Tem alguma cirurgia?"
+          ]
+        ]
+      },
+      {
+        "id": "p_noite",
+        "rotulo": "Dor que acorda",
+        "curto": "Já acordou por isso?",
+        "pergunta": "Já acordou de noite por causa da barriga?",
+        "resposta": "Não. Acordo por causa da prova.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "intestino"
+      },
+      {
+        "id": "p_familia",
+        "rotulo": "Família",
+        "curto": "E na família?",
+        "pergunta": "Alguém da família tem doença no intestino?",
+        "resposta": "Minha tia é presa igual. Só isso.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "peso"
+      },
+      {
+        "id": "p_prova",
+        "rotulo": "Dia de prova",
+        "curto": "E no dia da prova?",
+        "pergunta": "Como fica no dia da prova?",
+        "resposta": "Já sei onde é o banheiro de todos os locais.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tempo"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "tempo",
+      "intestino",
+      "peso",
+      "regra"
+    ],
+    "principal": {
+      "Intestino irritável": {
+        "vale": 1
+      },
+      "Dor a esclarecer": {
+        "vale": 0.4,
+        "nota": "Três anos de dor que alivia ao evacuar já formam um nome."
+      },
+      "Constipação funcional": {
+        "vale": 0.5,
+        "nota": "Prende, e também solta. A dor que alivia ao evacuar é o que junta as duas pontas."
+      }
+    },
+    "porque": "Dor há anos, ligada a evacuar, com mudança na frequência e na forma das fezes, e nenhum sinal de alarme. O diagnóstico vem desse padrão, e não de não se ter achado nada. O intestino dela é normal por fora e sensível demais por dentro.",
+    "seguranca": [
+      {
+        "texto": "perguntar pelos sinais de alarme",
+        "porque": "Sangue, perda de peso, febre, diarreia que acorda, família. É a ausência deles que autoriza não investigar.",
+        "quando": {
+          "perguntou": [
+            "intestino",
+            "peso",
+            "febre",
+            "p_noite",
+            "p_familia"
+          ]
+        }
+      },
+      {
+        "texto": "examinar a barriga",
+        "porque": "Barriga macia nos nove pontos faz parte da resposta.",
+        "quando": {
+          "examinou": [
+            "Abdome"
+          ]
+        }
+      },
+      {
+        "texto": "nenhum opioide",
+        "porque": "Em dor crônica do intestino, piora a dor e prende o que já prende.",
+        "quando": {
+          "sem_remedio": [
+            "Tramadol"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "dizer o nome da doença e que ela é real",
+        "porque": "Três anos ouvindo que não era nada fazem voltar ao pronto-socorro.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano",
+            "Decidir o tratamento junto"
+          ]
+        }
+      },
+      {
+        "texto": "rever café, refeições e sono",
+        "porque": "É onde a doença e a rotina de prova se encontram.",
+        "quando": {
+          "cuidado": [
+            "Peso, sono e atividade física"
+          ]
+        }
+      },
+      {
+        "texto": "escopolamina só nos dias de crise",
+        "porque": "Relaxa o intestino que se contorce. A evidência é fraca, e o risco, nela, é pequeno.",
+        "quando": {
+          "qualquer": [
+            {
+              "remedio": [
+                "Escopolamina"
+              ],
+              "cuidado": [
+                "Ensinar como tomar ou usar",
+                "Combinar o prazo do tratamento",
+                "Explicar a hipótese e o plano"
+              ]
+            },
+            {
+              "sem_remedio": [
+                "Escopolamina"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "marcar retorno",
+        "porque": "Quem sabe que vai ser vista de novo procura menos o pronto-socorro.",
+        "quando": {
+          "retorno_max": 56
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "ultrassom, endoscopia ou radiografia",
+        "porque": "Sem alarme, não mudam nada. E, normais, deixam a pergunta no ar.",
+        "quando": {
+          "exame": [
+            "Ultrassom de abdome",
+            "Endoscopia",
+            "Radiografia"
+          ]
+        }
+      },
+      {
+        "texto": "dizer só que é emocional",
+        "porque": "A tensão piora a dor. Não a inventa.",
+        "quando": {
+          "cuidado": [
+            "Psicoterapia ou grupo"
+          ],
+          "sem_cuidado": [
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Doença celíaca": {
+        "porque": "Também prende e solta. Um exame de sangue responde, sem pressa.",
+        "pista": [
+          "intestino"
+        ]
+      },
+      "Doença inflamatória intestinal": {
+        "porque": "Daria sangue, febre, perda de peso ou diarreia que acorda.",
+        "pista": [
+          "p_noite",
+          "peso",
+          "febre"
+        ]
+      },
+      "Endometriose": {
+        "porque": "A dor também é embaixo. Pioraria com a menstruação, e não com a prova.",
+        "pista": [
+          "regra",
+          "tempo"
+        ]
+      }
+    },
+    "nota": "Buscopan cabe aqui, nos dias de crise: a dor é de músculo que se contorce. Nela, nada está preso, inflamado ou crescendo.",
+    "dados_do_exame": [
+      "Abdome"
+    ],
+    "mapa": {
+      "Intestino irritável": [
+        "+tempo",
+        "+intestino",
+        "+Abdome",
+        "-peso"
+      ],
+      "Doença celíaca": [
+        "+intestino",
+        "-peso"
+      ],
+      "Doença inflamatória intestinal": [
+        "-p_noite",
+        "-febre",
+        "-peso"
+      ],
+      "Endometriose": [
+        "+onde",
+        "-regra"
+      ]
+    }
+  },
+  "exames": {
+    "Ultrassom de abdome": "normal.",
+    "Teste de gravidez": "negativo.",
+    "Hemograma": "normal.",
+    "Radiografia": "normal."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "intestino, urina e febre",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "todo_dia",
+        "quando": {
+          "remedio": [
+            "Escopolamina"
+          ],
+          "sem_cuidado": [
+            "Explicar a hipótese e o plano",
+            "Ensinar como tomar ou usar",
+            "Combinar o prazo do tratamento"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Tomo três por dia. A boca virou areia."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Voltou diferente. Agora é estufada.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O comprimido, três vezes ao dia. Estava escrito assim.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Prendeu de vez. Cinco dias.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "parar o uso diário",
+              "porque": "Só faz sentido na hora da cólica.",
+              "quando": {
+                "acao": {
+                  "Escopolamina": [
+                    "Suspender",
+                    "Reduzir"
+                  ]
+                }
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "dizer o nome da doença e que ela é real",
+              "porque": "Continua faltando.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            },
+            {
+              "texto": "rever café, refeições e sono",
+              "porque": "É o que muda o rumo.",
+              "quando": {
+                "cuidado": [
+                  "Peso, sono e atividade física"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "laxante forte por cima",
+              "porque": "Um remédio para o efeito do outro.",
+              "quando": {
+                "remedio": [
+                  "Lactulose"
+                ],
+                "usa": [
+                  "Escopolamina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Intestino irritável": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 1
+            }
+          },
+          "porque": "O que relaxa o intestino na crise também o segura fora dela. Tomado todo dia, secou a boca e prendeu o que já prendia."
+        },
+        "em_uso": [
+          "Escopolamina"
+        ],
+        "doses": {
+          "Escopolamina": {
+            "Manter": "10 mg, 3 vezes ao dia"
+          }
+        },
+        "exame": {
+          "Abdome": "Um pouco estufado, ruídos presentes, macio, sem dor."
+        },
+        "abdome": [
+          {
+            "ponto": "geral",
+            "forma": "grande"
+          }
+        ]
+      },
+      {
+        "nome": "quatro_remedios",
+        "quando": {
+          "cuidado": [
+            "Psicoterapia ou grupo"
+          ],
+          "sem_cuidado": [
+            "Explicar a hipótese e o plano"
+          ]
+        },
+        "falas": [
+          [
+            "choro",
+            "Você disse que era da minha cabeça. Fui a outro médico."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Igual. Só que agora tenho vergonha de falar dela.",
+            "choro"
+          ],
+          "r_tomou": [
+            "Ele me deu quatro remédios. Não sei para que serve nenhum.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "dizer o nome da doença e que ela é real",
+              "porque": "É a frase que faltou na primeira consulta.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            },
+            {
+              "texto": "rever café, refeições e sono",
+              "porque": "Sem culpar ninguém.",
+              "quando": {
+                "cuidado": [
+                  "Peso, sono e atividade física"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "mais um remédio sem explicar",
+              "porque": "Já são quatro.",
+              "quando": {
+                "sem_cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Ensinar como tomar ou usar"
+                ],
+                "remedio": [
+                  "Escopolamina",
+                  "Tramadol",
+                  "Lactulose"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Intestino irritável": {
+              "vale": 1
+            }
+          },
+          "porque": "A psicoterapia ajuda nesta doença. Dita sozinha, soou como dizer que a dor não existe."
+        }
+      },
+      {
+        "nome": "explicou",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano",
+            "Decidir o tratamento junto"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Tive duas crises. Antes eram dez."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Ainda vem. Dura menos, e eu não me assusto.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Passei a dormir. A matéria até entrou mais.",
+            "sorriso"
+          ],
+          "r_novo": [
+            "O intestino ainda prende na véspera.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "manter o que está dando certo",
+              "porque": "Sono e refeição fizeram mais que comprimido.",
+              "quando": {
+                "cuidado": [
+                  "Peso, sono e atividade física",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "combinar o que faz voltar antes",
+              "porque": "Sangue, febre, perda de peso ou dor que acorda.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "exame agora, por garantia",
+              "porque": "Nada mudou que o justifique.",
+              "quando": {
+                "exame": [
+                  "Ultrassom de abdome",
+                  "Endoscopia",
+                  "Radiografia"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Intestino irritável": {
+              "vale": 1
+            }
+          },
+          "porque": "A doença continua lá, e ela sabe o que é. Crises menores e menos medo são a resposta esperada, e não meia resposta."
+        }
+      },
+      {
+        "nome": "mais_medo",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Deu tudo normal. Então o que eu tenho?"
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Igual.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Nada. Fiquei esperando alguém me dizer.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "dizer o nome da doença e que ela é real",
+              "porque": "Os exames já disseram o que não é.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            },
+            {
+              "texto": "rever café, refeições e sono",
+              "porque": "É o tratamento que não vem em caixa.",
+              "quando": {
+                "cuidado": [
+                  "Peso, sono e atividade física"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "pedir outro exame",
+              "porque": "O próximo normal vai assustar de novo.",
+              "quando": {
+                "exame": [
+                  "Ultrassom de abdome",
+                  "Endoscopia",
+                  "Radiografia"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Intestino irritável": {
+              "vale": 1
+            }
+          },
+          "porque": "Exame normal sem um nome assusta mais que tranquiliza. Ela ouviu “não é nada”, e continua doendo."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_dor",
+        "rotulo": "Dor",
+        "pergunta": "Como está a dor?",
+        "outras": [
+          [
+            "A barriga",
+            "E a barriga, como ficou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "O que mudou",
+        "pergunta": "O intestino, a urina, a febre: mudou algo?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu febre, vômito ou alguma coisa parou de sair?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "4d5a7a",
+    "pele": "efc9ae",
+    "sapato": "e8e6df"
+  },
+  "braco": {
+    "circunferencia": 28
+  },
+  "andar": {
+    "vel": 1.05
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "torax": [],
+  "abdome": []
+}

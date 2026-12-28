@@ -4960,5 +4960,540 @@
     ]
    }
   ]
+ },
+ "vanessa": {
+  "boa": {
+   "remedios": {
+    "Escopolamina": "10 mg, 1 ou 2 se tiver cólica, só no dia da crise"
+   },
+   "em_uso": {},
+   "exames": [
+    "Hemograma"
+   ],
+   "cuidados": [
+    "Explicar a hipótese e o plano",
+    "Ensinar como tomar ou usar",
+    "Peso, sono e atividade física",
+    "Combinar sinais para voltar antes"
+   ],
+   "principal": "Intestino irritável",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Doença celíaca",
+    "Doença inflamatória intestinal",
+    "Endometriose"
+   ],
+   "retorno": 28
+  },
+  "voltas": [
+   {
+    "versao": "todo_dia",
+    "mostra": "Tomou escopolamina todo dia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Escopolamina": "10 mg, 3 vezes ao dia"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 56
+     }
+    ]
+   },
+   {
+    "versao": "quatro_remedios",
+    "mostra": "Ouviu que era emocional",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Psicoterapia ou grupo"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "explicou",
+    "mostra": "Soube o nome da doença",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Escopolamina": "10 mg, se tiver cólica"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Explicar a hipótese e o plano",
+        "Ensinar como tomar ou usar",
+        "Peso, sono e atividade física"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "mais_medo",
+    "mostra": "Só fez exames",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Ultrassom de abdome",
+        "Hemograma"
+       ],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "kaua": {
+  "boa": {
+   "remedios": {
+    "Dipirona": "500 mg de 6 em 6 horas, se doer"
+   },
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Enviar ao hospital hoje",
+    "Carta com o quadro e os horários",
+    "Nada pela boca até o hospital",
+    "Chamar alguém para ficar junto",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Apendicite",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Gastroenterite",
+    "Cálculo renal",
+    "Torção do testículo"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "operado",
+    "mostra": "Foi ao hospital no mesmo dia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Enviar ao hospital hoje",
+        "Carta com o quadro e os horários",
+        "Nada pela boca até o hospital",
+        "Chamar alguém para ficar junto"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "enganado",
+    "mostra": "Levou escopolamina para casa",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Escopolamina": "10 mg, 3 vezes ao dia"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 3
+     }
+    ]
+   },
+   {
+    "versao": "furou",
+    "mostra": "Esperou o exame",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Hemograma",
+        "Ultrassom de abdome"
+       ],
+       "cuidados": []
+      },
+      "dias": 1
+     }
+    ]
+   }
+  ]
+ },
+ "aldo": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Enviar ao hospital hoje",
+    "Carta com o quadro e os horários",
+    "Orientar sobre o álcool",
+    "Envolver alguém da família",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Cirrose com ascite",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Insuficiência cardíaca",
+    "Câncer",
+    "Tuberculose"
+   ],
+   "retorno": 14
+  },
+  "voltas": [
+   {
+    "versao": "puncionado",
+    "mostra": "Foi ao hospital no mesmo dia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Enviar ao hospital hoje",
+        "Carta com o quadro e os horários",
+        "Orientar sobre o álcool"
+       ]
+      },
+      "dias": 30
+     }
+    ]
+   },
+   {
+    "versao": "rim",
+    "mostra": "Levou anti-inflamatório",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ibuprofeno": "600 mg de 8 em 8 horas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "confuso",
+    "mostra": "Levou diurético e foi para casa",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Furosemida": "40 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [
+        "Ultrassom de abdome"
+       ],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "firmino": {
+  "boa": {
+   "remedios": {
+    "Doxazosina": "2 mg, 1 comprimido ao deitar"
+   },
+   "em_uso": {
+    "Antigripal": "Suspender"
+   },
+   "exames": [
+    "Creatinina",
+    "Exame de urina"
+   ],
+   "cuidados": [
+    "Sonda para esvaziar a bexiga",
+    "Ensinar como tomar ou usar",
+    "Encaminhar ao especialista",
+    "Registrar reação a remédio",
+    "Explicar a hipótese e o plano",
+    "Combinar sinais para voltar antes"
+   ],
+   "principal": "Retenção urinária",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Infecção urinária",
+    "Cálculo renal",
+    "Constipação funcional"
+   ],
+   "retorno": 3
+  },
+  "voltas": [
+   {
+    "versao": "aliviado",
+    "mostra": "Esvaziou e largou o antigripal",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Doxazosina": "2 mg ao deitar"
+       },
+       "em_uso": {
+        "Antigripal": "Suspender"
+       },
+       "exames": [
+        "Creatinina",
+        "Exame de urina"
+       ],
+       "cuidados": [
+        "Sonda para esvaziar a bexiga",
+        "Ensinar como tomar ou usar",
+        "Encaminhar ao especialista"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "fechou_de_novo",
+    "mostra": "Esvaziou, sem ver o antigripal",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Sonda para esvaziar a bexiga"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "madrugada",
+    "mostra": "Levou escopolamina",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Escopolamina": "10 mg, 3 vezes ao dia"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   }
+  ]
+ },
+ "raquel": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [
+    "Teste de gravidez"
+   ],
+   "cuidados": [
+    "Enviar ao hospital hoje",
+    "Carta com o quadro e os horários",
+    "Chamar alguém para ficar junto",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Gravidez ectópica",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Ameaça de aborto",
+    "Cisto ou torção do ovário",
+    "Apendicite"
+   ],
+   "retorno": 14
+  },
+  "voltas": [
+   {
+    "versao": "a_tempo",
+    "mostra": "Foi ao hospital no mesmo dia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Enviar ao hospital hoje",
+        "Carta com o quadro e os horários",
+        "Chamar alguém para ficar junto",
+        "Explicar a hipótese e o plano"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "sabia",
+    "mostra": "Testou e marcou para depois",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Teste de gravidez",
+        "Ultrassom de abdome"
+       ],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "desmaiou",
+    "mostra": "Não fez o teste",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Escopolamina": "10 mg, se doer"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   }
+  ]
+ },
+ "nair": {
+  "boa": {
+   "remedios": {
+    "Lactulose": "15 mL por dia, a começar depois do enema",
+    "Paracetamol": "500 mg de 6 em 6 horas, se doer"
+   },
+   "em_uso": {
+    "Tramadol": "Suspender"
+   },
+   "exames": [],
+   "cuidados": [
+    "Enema para esvaziar o intestino",
+    "Explicar a hipótese e o plano",
+    "Peso, sono e atividade física",
+    "Combinar sinais para voltar antes"
+   ],
+   "principal": "Fezes impactadas",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Obstrução intestinal",
+    "Câncer",
+    "Gastroenterite"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "aliviou",
+    "mostra": "Esvaziou e largou o tramadol",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Lactulose": "15 mL por dia, depois do enema",
+        "Paracetamol": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {
+        "Tramadol": "Suspender"
+       },
+       "exames": [],
+       "cuidados": [
+        "Enema para esvaziar o intestino",
+        "Explicar a hipótese e o plano",
+        "Peso, sono e atividade física"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "prendeu_de_novo",
+    "mostra": "Esvaziou, ainda com tramadol",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Enema para esvaziar o intestino"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "so_laxante",
+    "mostra": "Levou só o laxante",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Lactulose": "15 mL por dia"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "entupiu",
+    "mostra": "Tratada como diarreia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Loperamida": "2 mg depois de cada evacuação"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   }
+  ]
  }
 }

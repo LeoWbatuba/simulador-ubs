@@ -1350,6 +1350,153 @@
    "traqueia": "no meio"
   }
  },
+ "lote_14": {
+  "vanessa": {
+   "abdome": []
+  },
+  "kaua": {
+   "abdome": [
+    {
+     "ponto": "fossa_iliaca_direita",
+     "percussao": "timpanico",
+     "dor": 3,
+     "defesa": true,
+     "dor_ao_percutir": true,
+     "sente": "A barriga endurece sozinha debaixo da mão. A batida leve já faz careta."
+    },
+    {
+     "ponto": "mesogastrio",
+     "dor": 1,
+     "defesa": false,
+     "sente": "Incomoda pouco. Aponta outro lugar."
+    },
+    {
+     "ponto": "fossa_iliaca_esquerda",
+     "dor": 1,
+     "defesa": false,
+     "sente": "Apertar aqui dói do outro lado."
+    }
+   ]
+  },
+  "aldo": {
+   "abdome": [
+    {
+     "ponto": "geral",
+     "forma": "ascite",
+     "liquido": 0.7,
+     "figado_cm": 6
+    },
+    {
+     "ponto": "flanco_direito",
+     "percussao": "macico",
+     "dor": 1,
+     "defesa": false,
+     "sente": "A batida é surda. Virando de lado, o som muda de lugar."
+    },
+    {
+     "ponto": "flanco_esquerdo",
+     "percussao": "macico",
+     "dor": 1,
+     "defesa": false,
+     "sente": "A batida é surda. Virando de lado, o som muda de lugar."
+    },
+    {
+     "ponto": "mesogastrio",
+     "percussao": "timpanico",
+     "dor": 1,
+     "defesa": false,
+     "sente": "Tensa e lisa. No alto, a batida soa oca."
+    },
+    {
+     "ponto": "hipogastrio",
+     "percussao": "macico",
+     "dor": 1,
+     "defesa": false,
+     "sente": "A batida é surda. Dói um pouco, como no resto."
+    },
+    {
+     "ponto": "traube",
+     "percussao": "macico",
+     "sente": "Onde a batida deveria soar oca, soa surda."
+    }
+   ]
+  },
+  "firmino": {
+   "abdome": [
+    {
+     "ponto": "geral",
+     "forma": "bexiga",
+     "figado_cm": 9,
+     "cicatrizes": [
+      "vesicula"
+     ]
+    },
+    {
+     "ponto": "hipogastrio",
+     "percussao": "macico",
+     "dor": 2,
+     "defesa": false,
+     "massa": true,
+     "sente": "Uma bola lisa e tensa, do púbis até perto do umbigo. A batida é surda. Apertar dá vontade de urinar."
+    }
+   ]
+  },
+  "raquel": {
+   "abdome": [
+    {
+     "ponto": "geral",
+     "figado_cm": 9,
+     "cicatrizes": [
+      "cesariana"
+     ]
+    },
+    {
+     "ponto": "fossa_iliaca_esquerda",
+     "dor": 1,
+     "defesa": false,
+     "dor_ao_percutir": false,
+     "sente": "Incomoda ao apertar fundo. A barriga continua mole."
+    },
+    {
+     "ponto": "hipogastrio",
+     "dor": 1,
+     "defesa": false,
+     "sente": "Incomoda um pouco. Mole."
+    }
+   ]
+  },
+  "nair": {
+   "abdome": [
+    {
+     "ponto": "geral",
+     "forma": "distendida",
+     "figado_cm": 9
+    },
+    {
+     "ponto": "mesogastrio",
+     "percussao": "timpanico_alto",
+     "dor": 0,
+     "defesa": false,
+     "sente": "A batida soa muito oca, como um tambor."
+    },
+    {
+     "ponto": "flanco_direito",
+     "percussao": "timpanico_alto",
+     "dor": 0,
+     "defesa": false,
+     "sente": "A batida soa muito oca, como um tambor."
+    },
+    {
+     "ponto": "fossa_iliaca_esquerda",
+     "percussao": "submacico",
+     "dor": 1,
+     "defesa": false,
+     "massa": true,
+     "sente": "Caroços em fila, que cedem e guardam a marca do dedo. A batida é meio surda."
+    }
+   ]
+  }
+ },
  "outros_lotes": {
   "zilda": {
    "torax": [

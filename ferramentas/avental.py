@@ -8,7 +8,7 @@ ARTE=os.path.join(K.AQUI,'..','arte','maca'); LW,LH=288,200; QUADRIL=(150,152) #
 AVENTAL='a9d6cf'; MEIO,CHAO,PE=K.MEIO,K.CHAO,K.PE
 def tira_a_roupa(p,ap):
     p={**p,'roupa':'avental','baixo':'saia','saia':.18,'calcado':'descalco','manchas':False,'mao_no_rosto':False,'inclina':0}
-    if p.get('cabelo')=='bone': p['cabelo']='curto'
+    if p.get('cabelo') in ('bone','palha'): p['cabelo']='curto'
     m=K.R_['cores']('c08a62','000000',AVENTAL); p['cor']={**p.get('cor',{}),**{k:m[k] for k in ('b','bl','bd','bo')},'v':'5f9f98'}
     K.pintar(p); K.vestir(p,dict(calca=AVENTAL,sapato=ap['pele'])); C.update(curta=True,z=C['s'],zd=C['sh'],zl=C['sl'],kdd=C['bo'])
     p['_k']={'largo':4,'magro':-3}.get(p.get('corpo','largo' if p.get('largo') else ''),0); return p

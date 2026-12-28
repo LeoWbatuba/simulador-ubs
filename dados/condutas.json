@@ -45,18 +45,25 @@
     ],
     "Alergia, pulmão e vermes": [
       "Loratadina",
+      "Antigripal",
       "Salbutamol",
       "Beclometasona",
       "Budesonida com formoterol",
       "Xarope de guaco",
       "Albendazol"
     ],
-    "Outros": [
+    "Barriga e bexiga": [
       "Omeprazol",
+      "Escopolamina",
+      "Lactulose",
+      "Loperamida",
+      "Doxazosina",
+      "Sais para reidratação oral"
+    ],
+    "Outros": [
       "Levotiroxina",
       "Sulfato ferroso",
       "Ácido fólico",
-      "Sais para reidratação oral",
       "Polivitamínico",
       "Pílula combinada",
       "Adrenalina"
@@ -226,7 +233,9 @@
       "Tratar a micose dos pés",
       "Trocar o método contraceptivo",
       "Mel e líquidos mornos",
-      "Apoiar a parada do cigarro"
+      "Apoiar a parada do cigarro",
+      "Sonda para esvaziar a bexiga",
+      "Enema para esvaziar o intestino"
     ],
     "Rede": [
       "Visita do agente de saúde",
@@ -245,7 +254,9 @@
       "Enviar ao hospital hoje",
       "Chamar o SAMU agora",
       "Repouso e companhia até o socorro",
-      "Carta com o quadro e os horários"
+      "Carta com o quadro e os horários",
+      "Nada pela boca até o hospital",
+      "Chamar alguém para ficar junto"
     ]
   },
   "retornos": [

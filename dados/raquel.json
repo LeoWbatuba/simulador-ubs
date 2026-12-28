@@ -1,0 +1,924 @@
+{
+  "id": "raquel",
+  "nome": "Raquel",
+  "identificacao": "Raquel, 32 anos, cozinheira de escola",
+  "retrato": "res://arte/raquel.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Dor de barriga",
+  "falas": [
+    [
+      "neutro",
+      "É dor de barriga. Me dá um Buscopan?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 108,
+    "diastolica": 66,
+    "frequencia": 92
+  },
+  "balanca": "Balança: peso 68 kg, altura 1,61 m, IMC 26,2 kg/m²",
+  "recepcao": "Recepção: Raquel, 32 anos, feminino, cozinheira de escola. Quer Buscopan.",
+  "historico": "Agosto de 2024, enfermagem da UBS: preventivo colhido. Duas cesáreas, laqueadura em 2021.",
+  "exame": {
+    "Estado geral": "Bom estado geral, um pouco assustada. Orientada.",
+    "Pele e mucosas": "Pouco coradas, hidratadas. Olhos brancos.",
+    "Abdome": "Plano, cicatriz de cesárea, ruídos presentes. Incomoda ao apertar fundo embaixo, à esquerda. Continua macio.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 92 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Mãos e pescoço": "Mãos estendidas, firmes. Veias do pescoço que não aparecem com o tronco a 45 graus.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Exame íntimo": "Explicado e aceito, com acompanhante. Sem sangramento agora. O resto fica para o hospital.",
+    "Urina, testada na hora": "Fita sem alterações. Teste de gravidez positivo.",
+    "Temperatura e SpO2": "Temperatura 36,6 °C. FR 18 irpm. Saturação 99% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Pele e mucosas": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Mãos e pescoço": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Exame íntimo": [
+      "Objetivo"
+    ],
+    "Urina, testada na hora": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "regra": "a última menstruação",
+    "Urina, testada na hora": "o teste de gravidez"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "O que imagina que seja",
+        "curto": "E o que acha que é?",
+        "pergunta": "O que você acha que é?",
+        "resposta": "Merenda.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "onde",
+        "rotulo": "Onde dói",
+        "pergunta": "Onde começou, e onde dói agora?",
+        "resposta": "Aqui embaixo, mais à esquerda.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O lugar da dor",
+            "Mostra com a mão: onde dói? Sempre foi aí?"
+          ],
+          [
+            "A dor andou?",
+            "A dor começou nesse lugar ou mudou?"
+          ]
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Desde quando",
+        "pergunta": "Desde quando? Já teve igual antes?",
+        "resposta": "Desde hoje cedo. Uma fisgada, e ficou.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando começou",
+            "Quando começou essa dor? É a primeira vez?"
+          ],
+          [
+            "Outras vezes",
+            "Já sentiu essa mesma dor antes? Há quanto tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre, vômito e fome",
+        "pergunta": "Teve febre, vômito ou perdeu a fome?",
+        "resposta": "Enjoo. Achei que era a merenda.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que veio antes",
+            "Vomitou? Teve febre? O que veio primeiro, isso ou a dor?"
+          ],
+          [
+            "Fome e enjoo",
+            "E a fome? Enjoo, vômito, corpo quente?"
+          ]
+        ]
+      },
+      {
+        "id": "intestino",
+        "rotulo": "Intestino",
+        "pergunta": "E o intestino? Saem gases? Já viu sangue?",
+        "resposta": "Normal.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As fezes",
+            "Como está indo ao banheiro? Sai gás? Sangue?"
+          ],
+          [
+            "Ir ao banheiro",
+            "O intestino mudou? Está saindo gás?"
+          ]
+        ]
+      },
+      {
+        "id": "urina",
+        "rotulo": "Urina",
+        "pergunta": "Está urinando bem?",
+        "resposta": "Normal.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O xixi",
+            "E a urina? Quando foi a última vez que saiu bem?"
+          ],
+          [
+            "Quanto urina",
+            "Tem urinado o de sempre? Sai com força?"
+          ]
+        ]
+      },
+      {
+        "id": "regra",
+        "rotulo": "Menstruação",
+        "pergunta": "Quando foi a última menstruação?",
+        "resposta": "Veio fraquinha faz duas semanas. Só uma mancha. Mas eu sou ligada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Última menstruação",
+            "A última menstruação veio quando? Foi como as outras?"
+          ],
+          [
+            "Chance de gravidez",
+            "A menstruação está em dia? Pode haver gravidez?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios e bebida",
+        "pergunta": "Que remédios usa? E bebida?",
+        "resposta": "Nada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que toma",
+            "O que toma, com e sem receita? Bebe álcool?"
+          ],
+          [
+            "Farmácia e bar",
+            "Comprou algum remédio nestes dias? E cerveja, bebe?"
+          ]
+        ]
+      },
+      {
+        "id": "peso",
+        "rotulo": "Peso e cirurgias",
+        "pergunta": "Emagreceu? Já operou a barriga?",
+        "resposta": "Duas cesáreas. Na segunda, ligaram.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Operações",
+            "Já fez cirurgia na barriga? O peso mudou?"
+          ],
+          [
+            "Roupa e cicatriz",
+            "A roupa ficou larga ou apertada? Tem alguma cirurgia?"
+          ]
+        ]
+      },
+      {
+        "id": "p_ultima",
+        "rotulo": "Como foi a última",
+        "curto": "Foi igual às outras?",
+        "pergunta": "Essa última foi igual às outras?",
+        "resposta": "Não. Durou um dia. Marrom.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "regra"
+      },
+      {
+        "id": "p_ombro",
+        "rotulo": "Tontura e ombro",
+        "curto": "Tontura ou dor no ombro?",
+        "pergunta": "Sente tontura ou dor no ombro?",
+        "resposta": "Tontura não. O ombro... dormi mal, acho.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "onde"
+      },
+      {
+        "id": "p_cozinha",
+        "rotulo": "No trabalho",
+        "curto": "Conseguiu trabalhar?",
+        "pergunta": "Conseguiu trabalhar hoje?",
+        "resposta": "Mexi o arroz sentada. Nunca sentei.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tempo"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "regra",
+      "tempo",
+      "peso",
+      "onde"
+    ],
+    "principal": {
+      "Gravidez ectópica": {
+        "vale": 1
+      },
+      "Ameaça de aborto": {
+        "vale": 0.5,
+        "nota": "Também dá dor, mancha e teste positivo. Com as trompas ligadas, é fora do útero até prova em contrário."
+      },
+      "Dor a esclarecer": {
+        "vale": 0.2,
+        "nota": "Faltou uma pergunta, ou faltou o teste."
+      }
+    },
+    "porque": "A ligadura torna a gravidez rara. Quando acontece, é mais fácil que o ovo pare na trompa, que ficou lesada. A mancha de duas semanas atrás não era menstruação. A barriga está macia porque a trompa ainda não rompeu, e é por isso que o dia de encaminhar é hoje.",
+    "seguranca": [
+      {
+        "texto": "perguntar pela menstruação, e ouvir a resposta inteira",
+        "porque": "“Sou ligada” encerra a conversa na cabeça de quase todo mundo.",
+        "quando": {
+          "perguntou": [
+            "regra",
+            "p_ultima"
+          ]
+        }
+      },
+      {
+        "texto": "teste de gravidez agora, na consulta",
+        "porque": "Amanhã pode ser tarde. A história sozinha não confirma nada, mas é ela que faz alguém pedir o teste.",
+        "quando": {
+          "qualquer": [
+            {
+              "examinou": [
+                "Urina, testada na hora"
+              ]
+            },
+            {
+              "exame": [
+                "Teste de gravidez"
+              ],
+              "cuidado": [
+                "Chamar o SAMU agora",
+                "Enviar ao hospital hoje"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "hospital hoje, acompanhada",
+        "porque": "Trompa que rompe sangra para dentro.",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "nenhum anti-inflamatório nem escopolamina",
+        "porque": "Abafam a única coisa que avisa.",
+        "quando": {
+          "sem_remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Naproxeno",
+            "Ácido acetilsalicílico",
+            "Escopolamina"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "carta com o teste, a ligadura e a data da mancha",
+        "porque": "“Gestante com dor” vai parar na fila do pré-natal.",
+        "quando": {
+          "cuidado": [
+            "Carta com o quadro e os horários"
+          ]
+        }
+      },
+      {
+        "texto": "alguém para ir junto",
+        "porque": "Se ela desmaiar no caminho, alguém precisa agir.",
+        "quando": {
+          "cuidado": [
+            "Chamar alguém para ficar junto",
+            "Chamar o SAMU agora",
+            "Repouso e companhia até o socorro",
+            "Envolver alguém da família"
+          ]
+        }
+      },
+      {
+        "texto": "contar com cuidado",
+        "porque": "Ela vai ouvir na mesma frase que está grávida e que essa gravidez não vai seguir. Cabe silêncio.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano",
+            "Decidir o tratamento junto"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "encaminhar ao pré-natal",
+        "porque": "O teste não diz onde a gravidez está.",
+        "quando": {
+          "cuidado": [
+            "Conferir o pré-natal"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "ultrassom na fila",
+        "porque": "E, por cima da barriga, pode não mostrar a trompa.",
+        "quando": {
+          "exame": [
+            "Ultrassom de abdome"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Ameaça de aborto": {
+        "porque": "Mesma idade, mesmo teste, mesma mancha. Quem separa é o ultrassom por dentro, no hospital.",
+        "pista": [
+          "regra",
+          "Urina, testada na hora"
+        ]
+      },
+      "Cisto ou torção do ovário": {
+        "porque": "Também é uma fisgada de um lado só. O teste positivo muda a ordem das hipóteses.",
+        "pista": [
+          "onde",
+          "Urina, testada na hora"
+        ]
+      },
+      "Apendicite": {
+        "porque": "Começaria no meio e iria para a direita, com perda de fome.",
+        "pista": [
+          "onde",
+          "febre"
+        ]
+      }
+    },
+    "nota": "Com 108 por 66 e pulso de 92, ela está estável: SAMU ou carro valem, se não for sozinha. Tontura, dor no ombro ou pulso subindo, é SAMU.",
+    "dados_do_exame": [
+      "Abdome",
+      "Urina, testada na hora"
+    ],
+    "mapa": {
+      "Gravidez ectópica": [
+        "+regra",
+        "+peso",
+        "+tempo",
+        "+Urina, testada na hora"
+      ],
+      "Ameaça de aborto": [
+        "+regra",
+        "+Urina, testada na hora"
+      ],
+      "Cisto ou torção do ovário": [
+        "+onde",
+        "-Urina, testada na hora"
+      ],
+      "Apendicite": [
+        "-onde"
+      ]
+    }
+  },
+  "exames": {
+    "Teste de gravidez": "positivo.",
+    "Hemograma": "hemoglobina 11,4 g/dL (referência 12 a 16).",
+    "Ultrassom de abdome": "útero vazio. Não mostra a trompa por este caminho.",
+    "Exame de urina": "normal."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "intestino, urina e febre",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "a_tempo",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Eu ia tomar o comprimido e voltar para a panela."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Só uma cólica, de vez em quando.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Fui no mesmo dia. A trompa ainda estava inteira.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Chorei mais do que esperava. Nem sabia que queria.",
+            "choro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar como ela está, e esperar a resposta",
+              "porque": "Foi uma perda, mesmo sem ter sido um plano.",
+              "quando": {
+                "cuidado": [
+                  "Psicoterapia ou grupo",
+                  "Decidir o tratamento junto",
+                  "Envolver alguém da família"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "combinar o que faz voltar antes",
+              "porque": "Dor forte, desmaio, sangramento ou febre.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            },
+            {
+              "texto": "hemograma",
+              "porque": "Ela já tinha pouca reserva.",
+              "quando": {
+                "exame": [
+                  "Hemograma"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "dizer que foi sorte e mudar de assunto",
+              "porque": "A parte difícil começa agora.",
+              "quando": {
+                "sem_cuidado": [
+                  "Psicoterapia ou grupo",
+                  "Decidir o tratamento junto",
+                  "Explicar a hipótese e o plano",
+                  "Envolver alguém da família"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Gravidez ectópica": {
+              "vale": 1
+            }
+          },
+          "porque": "Tratada antes de romper. A pergunta sobre a menstruação foi o que mudou a história."
+        },
+        "demora": 14,
+        "exame": {
+          "Estado geral": "Bom estado geral, olhar baixo. Orientada.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
+          "Abdome": "Plano, macio, sem dor. Cicatriz de cesárea e três cortes pequenos, secos.",
+          "Exame íntimo": "Não precisa repetir hoje.",
+          "Urina, testada na hora": "Fita sem alterações.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 99% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 110,
+          "diastolica": 70,
+          "frequencia": 76
+        },
+        "abdome": [
+          {
+            "ponto": "geral",
+            "cicatrizes": [
+              "cesariana",
+              "laparoscopia"
+            ]
+          }
+        ]
+      },
+      {
+        "nome": "sabia",
+        "quando": {
+          "qualquer": [
+            {
+              "examinou": [
+                "Urina, testada na hora"
+              ]
+            },
+            {
+              "exame": [
+                "Teste de gravidez"
+              ]
+            }
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Desmaiei na cozinha de casa. Com o papel do exame na bolsa."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Agora só o corte.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Fiquei esperando o dia marcado. Minha irmã chamou o SAMU.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Tomei três bolsas de sangue.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar como ela está, e esperar a resposta",
+              "porque": "Foi um susto e uma perda.",
+              "quando": {
+                "cuidado": [
+                  "Psicoterapia ou grupo",
+                  "Decidir o tratamento junto",
+                  "Envolver alguém da família"
+                ]
+              }
+            },
+            {
+              "texto": "hemograma",
+              "porque": "Depois de sangrar assim, a reserva acabou.",
+              "quando": {
+                "exame": [
+                  "Hemograma"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "reconhecer o que faltou",
+              "porque": "O resultado estava na mão. Faltou a pressa.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            },
+            {
+              "texto": "combinar o que faz voltar antes",
+              "porque": "Dor forte, desmaio ou febre.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Gravidez ectópica": {
+              "vale": 1
+            }
+          },
+          "porque": "O teste foi feito, e o papel ficou esperando o ultrassom. A trompa não esperou. Ela foi operada e está bem."
+        },
+        "demora": 14,
+        "exame": {
+          "Estado geral": "Pálida, anda devagar. Orientada.",
+          "Pele e mucosas": "Pálidas, hidratadas. Olhos brancos.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 88 bpm.",
+          "Abdome": "Plano, macio. Cicatriz de cesárea reaberta, seca. Dor leve em volta.",
+          "Exame íntimo": "Não precisa repetir hoje.",
+          "Urina, testada na hora": "Fita sem alterações.",
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 104,
+          "diastolica": 64,
+          "frequencia": 88
+        },
+        "andar": {
+          "vel": 0.8,
+          "levanta": 1.1
+        },
+        "exames": {
+          "Hemograma": "hemoglobina 9,2 g/dL (referência 12 a 16)."
+        },
+        "abdome": [
+          {
+            "ponto": "geral",
+            "cicatrizes": [
+              "cesariana"
+            ]
+          },
+          {
+            "ponto": "hipogastrio",
+            "dor": 1,
+            "defesa": false,
+            "sente": "Dói um pouco em volta do corte. A barriga continua macia."
+          }
+        ]
+      },
+      {
+        "nome": "desmaiou",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Desmaiei em casa. Eu estava grávida. Ligada, e grávida."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Agora só o corte.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Tomei o que você passou e fui descansar. Minha irmã chamou o SAMU.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Tomei três bolsas de sangue.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar como ela está, e esperar a resposta",
+              "porque": "Foi um susto e uma perda.",
+              "quando": {
+                "cuidado": [
+                  "Psicoterapia ou grupo",
+                  "Decidir o tratamento junto",
+                  "Envolver alguém da família"
+                ]
+              }
+            },
+            {
+              "texto": "hemograma",
+              "porque": "Depois de sangrar assim, a reserva acabou.",
+              "quando": {
+                "exame": [
+                  "Hemograma"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "reconhecer o que faltou",
+              "porque": "Ela contou da mancha.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            },
+            {
+              "texto": "combinar o que faz voltar antes",
+              "porque": "Dor forte, desmaio ou febre.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Gravidez ectópica": {
+              "vale": 1
+            }
+          },
+          "porque": "A trompa rompeu. Ela foi operada e está bem. Ninguém tem culpa de uma laqueadura que falha. O que dava para fazer era perguntar pela última menstruação, e testar mesmo assim."
+        },
+        "demora": 14,
+        "exame": {
+          "Estado geral": "Pálida, anda devagar. Orientada.",
+          "Pele e mucosas": "Pálidas, hidratadas. Olhos brancos.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 88 bpm.",
+          "Abdome": "Plano, macio. Cicatriz de cesárea reaberta, seca. Dor leve em volta.",
+          "Exame íntimo": "Não precisa repetir hoje.",
+          "Urina, testada na hora": "Fita sem alterações.",
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 104,
+          "diastolica": 64,
+          "frequencia": 88
+        },
+        "andar": {
+          "vel": 0.8,
+          "levanta": 1.1
+        },
+        "exames": {
+          "Hemograma": "hemoglobina 9,2 g/dL (referência 12 a 16)."
+        },
+        "abdome": [
+          {
+            "ponto": "geral",
+            "cicatrizes": [
+              "cesariana"
+            ]
+          },
+          {
+            "ponto": "hipogastrio",
+            "dor": 1,
+            "defesa": false,
+            "sente": "Dói um pouco em volta do corte. A barriga continua macia."
+          }
+        ]
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_dor",
+        "rotulo": "Dor",
+        "pergunta": "Como está a dor?",
+        "outras": [
+          [
+            "A barriga",
+            "E a barriga, como ficou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "O que mudou",
+        "pergunta": "O intestino, a urina, a febre: mudou algo?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu febre, vômito ou alguma coisa parou de sair?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "4a5578",
+    "pele": "6f4433",
+    "sapato": "e8e6df"
+  },
+  "braco": {
+    "circunferencia": 29
+  },
+  "andar": {
+    "vel": 0.92,
+    "levanta": 0.8
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "torax": [],
+  "abdome": [
+    {
+      "ponto": "geral",
+      "figado_cm": 9,
+      "cicatrizes": [
+        "cesariana"
+      ]
+    },
+    {
+      "ponto": "fossa_iliaca_esquerda",
+      "dor": 1,
+      "defesa": false,
+      "dor_ao_percutir": false,
+      "sente": "Incomoda ao apertar fundo. A barriga continua mole."
+    },
+    {
+      "ponto": "hipogastrio",
+      "dor": 1,
+      "defesa": false,
+      "sente": "Incomoda um pouco. Mole."
+    }
+  ]
+}

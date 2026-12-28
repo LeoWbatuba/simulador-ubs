@@ -9,7 +9,7 @@ C={}
 W,H=96,132
 def frame(p,expr,blink=False,b=0,pe=None): # pe: em pé, com os braços soltos; o número é quanto um desce e o outro sobe
     cab=p.get('cabelo','coque'); homem=p.get('homem',False); joias=not homem and not p.get('sem_joias')
-    curto=cab in ('curto','cheio','raspado','calvo','bone','franja')
+    curto=cab in ('curto','cheio','raspado','calvo','bone','palha','franja')
     im=Image.new('RGBA',(W,H if pe is None else 150)); d=ImageDraw.Draw(im)
     P=lambda pts,c: d.polygon(pts,fill=C[c]); L=lambda pts,c,w=1: d.line(pts,fill=C[c],width=w); E=lambda x0,y0,x1,y1,c: d.ellipse((x0,y0,x1,y1),fill=C[c])
     R=lambda x0,y0,x1,y1,c: d.rectangle((x0,y0,x1,y1),fill=C[c])
@@ -92,6 +92,12 @@ def frame(p,expr,blink=False,b=0,pe=None): # pe: em pé, com os braços soltos; 
         P([(28,34+hy),(29,24+hy),(67,24+hy),(68,34+hy),(65,33+hy),(64,26+hy),(32,26+hy),(31,33+hy)],'h')
         P([(28,25+hy),(29,14+hy),(38,6+hy),(58,6+hy),(67,14+hy),(68,25+hy)],'o'); P([(29,23+hy),(30,15+hy),(39,7+hy),(57,7+hy),(66,15+hy),(67,23+hy)],'cap'); P([(56,7+hy),(66,15+hy),(67,23+hy),(60,23+hy)],'capd'); L([(48,7+hy),(48,21+hy)],'capd'); R(43,12+hy,53,18+hy,'w'); L([(45,15+hy),(51,15+hy)],'capd')
         P([(26,27+hy),(32,21+hy),(64,21+hy),(70,27+hy),(60,26+hy),(36,26+hy)],'o'); P([(28,26+hy),(33,22+hy),(63,22+hy),(68,26+hy),(60,24+hy),(36,24+hy)],'capd')
+    elif cab=='palha': # chapéu de palha, de aba larga
+        P([(28,36+hy),(29,24+hy),(67,24+hy),(68,36+hy),(65,35+hy),(64,27+hy),(32,27+hy),(31,35+hy)],'h')
+        P([(32,24+hy),(33,10+hy),(39,4+hy),(57,4+hy),(63,10+hy),(64,24+hy)],'o'); P([(33,23+hy),(34,11+hy),(40,5+hy),(56,5+hy),(62,11+hy),(63,23+hy)],'cap'); P([(55,5+hy),(62,11+hy),(63,23+hy),(57,23+hy)],'capd')
+        E(14,16+hy,82,31+hy,'o'); E(15,17+hy,81,30+hy,'cap'); P([(33,24+hy),(63,24+hy),(66,30+hy),(30,30+hy)],'capd'); R(33,15+hy,63,20+hy,'fita')
+        for a in range(5): L([(18+a*3,22+hy+a%2),(24+a*3,21+hy+a%2)],'capd'); L([(66+a*2,21+hy+a%2),(70+a*2,22+hy+a%2)],'capd')
+        for a in range(4): L([(37+a*6,8+hy),(37+a*6,13+hy)],'capd')
     elif cab=='chanel':
         P([(27,44+hy),(26,24+hy),(36,12+hy),(52,10+hy),(48,17+hy),(38,23+hy),(33,32+hy),(32,48+hy)],'h'); P([(69,46+hy),(70,24+hy),(62,13+hy),(50,10+hy),(52,17+hy),(60,22+hy),(64,30+hy),(65,48+hy)],'hd')
         for a in range(3): L([(47-a*4,12+hy+a),(36-a*3,20+hy+a*2),(29,34+hy+a)],'hl')
@@ -148,9 +154,10 @@ def frame(p,expr,blink=False,b=0,pe=None): # pe: em pé, com os braços soltos; 
     if p.get('bigode'):
         P([(40,my-4),(44,my-6),(48,my-5),(52,my-6),(56,my-4),(57,my-1),(52,my-2),(48,my-3),(44,my-2),(39,my-1)],'h'); L([(43,my-4),(47,my-4)],'g'); L([(50,my-4),(54,my-4)],'hl')
     if p.get('suor'):
-        for x,y in ((36,24),(58,26),(62,44),(35,48)): L([(x,y+hy),(x,y+2+hy)],'t'); d.point((x,y+3+hy),fill=C['w'])
+        for x,y in ((36,24),(58,26),(62,44),(35,48))[2*(cab=='palha'):]: L([(x,y+hy),(x,y+2+hy)],'t'); d.point((x,y+3+hy),fill=C['w'])
     if p.get('rugas'):
-        L([(37,20+hy),(44,19+hy)],'sh'); L([(52,19+hy),(59,20+hy)],'sh'); L([(38,23+hy),(43,22+hy)],'sh'); L([(38,ey+9),(41,my-3)],'sh'); L([(58,ey+9),(55,my-3)],'sd'); L([(33,ey+2),(31,ey+4)],'sh'); L([(63,ey+2),(65,ey+4)],'sd')
+        if cab!='palha': L([(37,20+hy),(44,19+hy)],'sh'); L([(52,19+hy),(59,20+hy)],'sh'); L([(38,23+hy),(43,22+hy)],'sh')
+        L([(38,ey+9),(41,my-3)],'sh'); L([(58,ey+9),(55,my-3)],'sd'); L([(33,ey+2),(31,ey+4)],'sh'); L([(63,ey+2),(65,ey+4)],'sd')
     if p.get('oculos'):
         for x in (34,52): d.rounded_rectangle((x-1,ey-4,x+10,ey+5),3,outline=C['ocu'])
         L([(44,ey-1),(51,ey-1)],'ocu'); L([(33,ey-1),(29,ey)],'ocu'); L([(62,ey-1),(66,ey)],'ocu')
@@ -273,6 +280,13 @@ PESSOAS={
  'ismael': dict(calcado='sapato',cabelo='calvo',homem=True,oculos=True,rugas=True,roupa='social',cor=cores('b8835c','8d8a90','f0ece4',bo='6a7590',ocu='4a3a34')),
  'sueli': dict(calcado='tenis',cabelo='trancas',maquiagem=True,roupa='moletom',cor=cores('5f3b2c','241a1f','e0843c',v='4a3f6b',mq='c9709a',lip='a04a5a',lipd='6a2f3a')),
  'davi': dict(calcado='tenis',corpo='magro',cabelo='franja',homem=True,mao_no_rosto=False,roupa='camiseta',cor=cores('efc9ae','7a4a30','3a4a6a',ch='e0a08c')),
+ # consultas curtas: a dor de barriga. A barriga crescida só se vê bem na maca
+ 'vanessa': dict(calcado='tenis',cabelo='rabo',oculos=True,roupa='moletom',cor=cores('efc9ae','8a4a2c','5f7f9a',ocu='2a2630')),
+ 'kaua': dict(calcado='tenis',corpo='magro',cabelo='franja',homem=True,suor=True,febre=True,manchas=True,inclina=9,roupa='camiseta',cor=cores('c08a62','2a1f22','7a5a8f')),
+ 'aldo': dict(calcado='sapato',cabelo='curto',homem=True,largo=True,corpo='',bigode=True,rugas=True,roupa='social',cor=cores('dfc08a','6a6468','f3f1ea',bo='5f5a6a',sh='b5945f',sd='8d7048')),
+ 'firmino': dict(calcado='bota',cabelo='palha',homem=True,rugas=True,suor=True,roupa='xadrez',cor=cores('5f3b2c','d8d5d0','5f8a4f',cap='e0bf72',capd='b8924a',fita='8a3a34',v='d9cfa0')),
+ 'raquel': dict(calcado='sapatilha',cabelo='lenco',roupa='cardiga',cor=cores('6f4433','2a1f22','e0a03c',lk='f3ece2',lkd='c9c2b8',fl='e4574c',v='f7f7f2')),
+ 'nair': dict(baixo='saia',saia=.75,calcado='chinelo',cabelo='solto',rugas=True,roupa='florido',cor=cores('b8835c','b9a89f','7a4a63',hx='9a8a82',v='2f7f88',fl='f2c14e')),
 }
 QUADROS=[('neutro',0),('neutro',1),('baixo',0),('choro',0),('sorriso',0)]
 ARTE=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','arte')

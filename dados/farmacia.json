@@ -41,7 +41,9 @@
     "Clindamicina": "Lincosamida. Cápsulas de 150 mg e 300 mg.",
     "Isossorbida sublingual": "Nitrato. Comprimido sublingual de 5 mg.",
     "Adrenalina": "Agonista adrenérgico. Injeção de 1 mg/mL. Você aplica na hora.",
-    "Pílula combinada": "Anticoncepcional. Comprimido de etinilestradiol 0,03 mg com levonorgestrel 0,15 mg."
+    "Pílula combinada": "Anticoncepcional. Comprimido de etinilestradiol 0,03 mg com levonorgestrel 0,15 mg.",
+    "Lactulose": "Laxante que amolece as fezes. Xarope de 667 mg/mL.",
+    "Doxazosina": "Alfabloqueador. Comprimidos de 2 mg e 4 mg."
   },
   "fora": {
     "Sertralina": "ISRS. Não está na Rename 2024.",
@@ -49,7 +51,10 @@
     "Tramadol": "Opioide. Não está na Rename 2024.",
     "Polivitamínico": "Mistura de vitaminas. Não está na Rename 2024.",
     "Naproxeno": "Anti-inflamatório não esteroide. Na Rename 2024 está só no componente especializado, que a UBS não recebe.",
-    "Budesonida com formoterol": "Corticoide com broncodilatador, em pó para inalar. No SUS sai pelo componente especializado, que a UBS não recebe."
+    "Budesonida com formoterol": "Corticoide com broncodilatador, em pó para inalar. No SUS sai pelo componente especializado, que a UBS não recebe.",
+    "Escopolamina": "Relaxa músculo de órgão oco. Não está na Rename 2024.",
+    "Loperamida": "Segura o intestino. Não está na Rename 2024.",
+    "Antigripal": "Mistura com descongestionante e antialérgico. Vendido sem receita."
   },
   "estoque": {
     "Fluoxetina": {
@@ -256,6 +261,16 @@
       "tem": 9,
       "cabe": 20,
       "saida": 1
+    },
+    "Lactulose": {
+      "tem": 5,
+      "cabe": 15,
+      "saida": 0.7
+    },
+    "Doxazosina": {
+      "tem": 5,
+      "cabe": 15,
+      "saida": 0.7
     }
   },
   "na_hora": [

@@ -1,0 +1,1000 @@
+{
+  "id": "aldo",
+  "nome": "Aldo",
+  "identificacao": "Aldo, 55 anos, garçom",
+  "retrato": "res://arte/aldo.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Dor de barriga",
+  "falas": [
+    [
+      "neutro",
+      "É dor de barriga. Me dá um Buscopan?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 104,
+    "diastolica": 62,
+    "frequencia": 94
+  },
+  "balanca": "Balança: peso 77 kg, altura 1,70 m, IMC 26,6 kg/m²",
+  "recepcao": "Recepção: Aldo, 55 anos, masculino, garçom. Quer Buscopan.",
+  "historico": "Fevereiro de 2026, outra médica da UBS: pressão. Anlodipino. \"Bebe socialmente\".",
+  "exame": {
+    "Estado geral": "Braços finos, cansado, responde devagar. Orientado.",
+    "Pele e mucosas": "Olhos amarelados. No peito, pontos vermelhos com raios, que somem quando se aperta.",
+    "Abdome": "Distendido, umbigo saltado, ruídos presentes. A batida é surda dos lados e oca no meio, e muda de lugar quando ele vira. Tenso, dor leve e espalhada, sem endurecer.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 94 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Mãos e pescoço": "Mãos estendidas dão quedas rápidas, como um bater de asas. Veias do pescoço que não aparecem.",
+    "Pernas": "Marca leve do dedo nos dois tornozelos.",
+    "Exame íntimo": "Explicado. Não há motivo para fazer hoje.",
+    "Urina, testada na hora": "Pouca e escura. Fita com bilirrubina.",
+    "Temperatura e SpO2": "Temperatura 37,8 °C. FR 20 irpm. Saturação 96% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Pele e mucosas": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Mãos e pescoço": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Exame íntimo": [
+      "Objetivo"
+    ],
+    "Urina, testada na hora": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "remedios": "os remédios e quanto bebe",
+    "febre": "febre e fome",
+    "Abdome": "a barriga, com a batida de lado",
+    "Temperatura e SpO2": "temperatura"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "O que imagina que seja",
+        "curto": "E o que acha que é?",
+        "pergunta": "O que você acha que é?",
+        "resposta": "Gases.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "onde",
+        "rotulo": "Onde dói",
+        "pergunta": "Onde começou, e onde dói agora?",
+        "resposta": "Nela toda. É mais peso que dor.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O lugar da dor",
+            "Mostra com a mão: onde dói? Sempre foi aí?"
+          ],
+          [
+            "A dor andou?",
+            "A dor começou nesse lugar ou mudou?"
+          ]
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Desde quando",
+        "pergunta": "Desde quando? Já teve igual antes?",
+        "resposta": "Umas três semanas crescendo. A dor, há dois dias.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando começou",
+            "Quando começou essa dor? É a primeira vez?"
+          ],
+          [
+            "Outras vezes",
+            "Já sentiu essa mesma dor antes? Há quanto tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre, vômito e fome",
+        "pergunta": "Teve febre, vômito ou perdeu a fome?",
+        "resposta": "Um calorzinho. Fome eu não tenho.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que veio antes",
+            "Vomitou? Teve febre? O que veio primeiro, isso ou a dor?"
+          ],
+          [
+            "Fome e enjoo",
+            "E a fome? Enjoo, vômito, corpo quente?"
+          ]
+        ]
+      },
+      {
+        "id": "intestino",
+        "rotulo": "Intestino",
+        "pergunta": "E o intestino? Saem gases? Já viu sangue?",
+        "resposta": "Normal.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As fezes",
+            "Como está indo ao banheiro? Sai gás? Sangue?"
+          ],
+          [
+            "Ir ao banheiro",
+            "O intestino mudou? Está saindo gás?"
+          ]
+        ]
+      },
+      {
+        "id": "urina",
+        "rotulo": "Urina",
+        "pergunta": "Está urinando bem?",
+        "resposta": "Pouco, e escura.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O xixi",
+            "E a urina? Quando foi a última vez que saiu bem?"
+          ],
+          [
+            "Quanto urina",
+            "Tem urinado o de sempre? Sai com força?"
+          ]
+        ]
+      },
+      {
+        "id": "regra",
+        "rotulo": "Menstruação",
+        "pergunta": "Quando foi a última menstruação?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Última menstruação",
+            "A última menstruação veio quando? Foi como as outras?"
+          ],
+          [
+            "Chance de gravidez",
+            "A menstruação está em dia? Pode haver gravidez?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios e bebida",
+        "pergunta": "Que remédios usa? E bebida?",
+        "resposta": "O da pressão. E cerveja. Um pouco. Todo dia.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Anlodipino"
+        ],
+        "outras": [
+          [
+            "O que toma",
+            "O que toma, com e sem receita? Bebe álcool?"
+          ],
+          [
+            "Farmácia e bar",
+            "Comprou algum remédio nestes dias? E cerveja, bebe?"
+          ]
+        ]
+      },
+      {
+        "id": "peso",
+        "rotulo": "Peso e cirurgias",
+        "pergunta": "Emagreceu? Já operou a barriga?",
+        "resposta": "Emagreci no braço. A calça não fecha. Cirurgia, nunca.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Operações",
+            "Já fez cirurgia na barriga? O peso mudou?"
+          ],
+          [
+            "Roupa e cicatriz",
+            "A roupa ficou larga ou apertada? Tem alguma cirurgia?"
+          ]
+        ]
+      },
+      {
+        "id": "p_quanto",
+        "rotulo": "Quanto bebe",
+        "curto": "Quanto é um pouco?",
+        "pergunta": "Quanto é um pouco?",
+        "resposta": "Seis latas. Sete, se o time joga.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "remedios"
+      },
+      {
+        "id": "p_treme",
+        "rotulo": "Sem beber",
+        "curto": "Quando não bebe, treme?",
+        "pergunta": "Quando fica sem beber, treme?",
+        "resposta": "De manhã, um pouquinho. Passa com a primeira.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "remedios"
+      },
+      {
+        "id": "p_sono",
+        "rotulo": "O sono",
+        "curto": "Tem dormido bem?",
+        "pergunta": "Tem dormido bem?",
+        "resposta": "Durmo de dia. Minha filha diz que troco as palavras.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tempo"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "tempo",
+      "febre",
+      "remedios",
+      "peso"
+    ],
+    "principal": {
+      "Cirrose com ascite": {
+        "vale": 1
+      },
+      "Doença do fígado": {
+        "vale": 0.8,
+        "nota": "É do fígado, sim. O líquido na barriga, com febre, é o que não pode esperar."
+      },
+      "Dependência de álcool": {
+        "vale": 0.4,
+        "nota": "É a causa mais provável, e entra na carta. O que ameaça a vida hoje é o líquido, com febre."
+      }
+    },
+    "porque": "O fígado cicatrizado deixa o sangue passar mal. A pressão sobe atrás dele, e a água escapa para a barriga. As três semanas são o líquido. Os últimos dois dias são outra coisa: dor, febre e um homem que troca o dia pela noite. Líquido parado infecciona, e a barriga não endurece para avisar.",
+    "seguranca": [
+      {
+        "texto": "hospital hoje, para tirar uma amostra do líquido",
+        "porque": "Líquido novo sempre se examina. Com febre, no mesmo dia.",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar quanto bebe",
+        "porque": "“Um pouco, todo dia” não é resposta.",
+        "quando": {
+          "perguntou": [
+            "remedios",
+            "p_quanto"
+          ]
+        }
+      },
+      {
+        "texto": "nenhum anti-inflamatório",
+        "porque": "Num fígado assim, o rim vive no limite. Ele o derruba.",
+        "quando": {
+          "sem_remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Naproxeno",
+            "Ácido acetilsalicílico"
+          ]
+        }
+      },
+      {
+        "texto": "nada para dormir",
+        "porque": "A confusão da noite é do fígado. Calmante aprofunda.",
+        "quando": {
+          "sem_remedio": [
+            "Clonazepam"
+          ]
+        }
+      },
+      {
+        "texto": "examinar a barriga",
+        "porque": "Virar de lado e bater de novo mostra que o líquido está solto.",
+        "quando": {
+          "examinou": [
+            "Abdome"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "carta com a febre, a confusão e a bebida",
+        "porque": "“Barriga d’água”, sem a febre, espera até segunda. E quem o interna precisa saber que ele bebe todo dia: parar de repente também é perigoso.",
+        "quando": {
+          "cuidado": [
+            "Carta com o quadro e os horários"
+          ]
+        }
+      },
+      {
+        "texto": "conversar sobre a bebida, sem sermão",
+        "porque": "Ele contou. É a porta aberta.",
+        "quando": {
+          "cuidado": [
+            "Orientar sobre o álcool"
+          ]
+        }
+      },
+      {
+        "texto": "avisar a filha",
+        "porque": "Foi ela quem viu a confusão.",
+        "quando": {
+          "cuidado": [
+            "Envolver alguém da família",
+            "Chamar alguém para ficar junto"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "furosemida e retorno em um mês",
+        "porque": "Seca a barriga por fora e deixa a infecção dentro.",
+        "quando": {
+          "remedio": [
+            "Furosemida"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "ultrassom na fila",
+        "porque": "Vai mostrar o líquido que a mão já mostrou.",
+        "quando": {
+          "exame": [
+            "Ultrassom de abdome"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "escopolamina",
+        "porque": "Não há cólica. Prende o intestino, e isso piora a confusão.",
+        "quando": {
+          "remedio": [
+            "Escopolamina"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Insuficiência cardíaca": {
+        "porque": "Também enche de líquido. Começaria pelas pernas, com as veias do pescoço cheias.",
+        "pista": [
+          "Mãos e pescoço",
+          "Pernas"
+        ]
+      },
+      "Câncer": {
+        "porque": "Também junta líquido e emagrece. É o exame do líquido que separa.",
+        "pista": [
+          "peso"
+        ]
+      },
+      "Tuberculose": {
+        "porque": "Dá febre, perda de peso e líquido. Também se responde com a amostra.",
+        "pista": [
+          "febre",
+          "peso"
+        ]
+      }
+    },
+    "nota": "Barriga que não endurece quase tranquiliza em outra pessoa. Nele não vale: o líquido afasta as duas folhas do peritônio e abafa o sinal. Com 104 por 62, o remédio da pressão também precisa ser revisto no hospital.",
+    "dados_do_exame": [
+      "Abdome",
+      "Pele e mucosas",
+      "Temperatura e SpO2"
+    ],
+    "mapa": {
+      "Cirrose com ascite": [
+        "+tempo",
+        "+remedios",
+        "+peso",
+        "+Abdome",
+        "+Pele e mucosas",
+        "+Mãos e pescoço"
+      ],
+      "Insuficiência cardíaca": [
+        "+Pernas",
+        "-Mãos e pescoço"
+      ],
+      "Câncer": [
+        "+peso"
+      ],
+      "Tuberculose": [
+        "+febre",
+        "+peso"
+      ]
+    }
+  },
+  "exames": {
+    "Hemograma": "plaquetas 92 mil (referência 150 a 400 mil).",
+    "Albumina": "2,6 g/dL (referência 3,5 a 5,2).",
+    "INR": "1,6 (referência 0,8 a 1,2).",
+    "Ultrassom de abdome": "fígado pequeno e irregular, baço de 15 cm, líquido na barriga.",
+    "Testes de hepatite B e C": "não reagentes.",
+    "Creatinina": "1,1 mg/dL (referência 0,7 a 1,2)."
+  },
+  "doses": {
+    "Anlodipino": {
+      "Manter": "5 mg de manhã"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "intestino, urina e febre",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "puncionado",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Tiraram a água e acharam bicho dentro dela."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "A calça fecha.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O antibiótico foi na veia. Agora são dois que me fazem urinar.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Trinta dias sem cerveja. Dez foram fáceis.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "apoiar os trinta dias sem álcool",
+              "porque": "É o tratamento que mais muda o futuro dele.",
+              "quando": {
+                "cuidado": [
+                  "Orientar sobre o álcool",
+                  "Psicoterapia ou grupo"
+                ]
+              }
+            },
+            {
+              "texto": "nenhum anti-inflamatório, nunca mais",
+              "porque": "Continua valendo, com ou sem líquido.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório"
+                ],
+                "sem_remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "ensinar a se pesar todo dia",
+              "porque": "Peso que sobe de um dia para o outro é água.",
+              "quando": {
+                "cuidado": [
+                  "Pesar-se todo dia"
+                ]
+              }
+            },
+            {
+              "texto": "combinar o que faz voltar antes",
+              "porque": "Febre, confusão, sangue ou barriga que cresce.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "suspender os diuréticos porque desinchou",
+              "porque": "É por causa deles.",
+              "quando": {
+                "cuidado": [
+                  "Retirada aos poucos, com plano"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Cirrose com ascite": {
+              "vale": 1
+            },
+            "Doença do fígado": {
+              "vale": 1
+            }
+          },
+          "porque": "O líquido estava infectado, e foi visto a tempo. O fígado não volta a ser o de antes, mas sem álcool ele para de piorar."
+        },
+        "demora": 30,
+        "exame": {
+          "Estado geral": "Braços finos, sorri, responde na hora. Orientado.",
+          "Pele e mucosas": "Olhos brancos. Os pontos vermelhos do peito continuam.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
+          "Abdome": "Menor, macio, ruídos presentes, sem dor. A batida nos lados é quase toda oca.",
+          "Mãos e pescoço": "Mãos estendidas, firmes. Veias do pescoço que não aparecem.",
+          "Pernas": "Sem inchaço.",
+          "Urina, testada na hora": "Fita sem alterações.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 108,
+          "diastolica": 66,
+          "frequencia": 76
+        },
+        "balanca": "Balança: peso 69 kg, altura 1,70 m, IMC 23,9 kg/m²",
+        "andar": {
+          "vel": 0.9
+        },
+        "abdome": [
+          {
+            "ponto": "geral",
+            "forma": "grande",
+            "liquido": 0.2,
+            "figado_cm": 6
+          },
+          {
+            "ponto": "traube",
+            "percussao": "macico",
+            "sente": ""
+          }
+        ]
+      },
+      {
+        "nome": "rim",
+        "quando": {
+          "remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Naproxeno",
+            "Ácido acetilsalicílico"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "O comprimido da dor me derrubou. Parei de urinar."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Melhorou depois do hospital.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Seu remédio, por três dias. Minha filha me achou no chão.",
+            "choro"
+          ],
+          "r_novo": [
+            "Fizeram três sessões na máquina do rim.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "nenhum anti-inflamatório, nunca mais",
+              "porque": "Foi ele.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório",
+                  "Registrar reação a remédio"
+                ],
+                "sem_remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            },
+            {
+              "texto": "creatinina",
+              "porque": "O rim voltou. Falta saber quanto.",
+              "quando": {
+                "exame": [
+                  "Creatinina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "reconhecer o que aconteceu",
+              "porque": "Ele tomou o que foi receitado.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            },
+            {
+              "texto": "conversar sobre a bebida",
+              "porque": "Está há duas semanas sem, no hospital.",
+              "quando": {
+                "cuidado": [
+                  "Orientar sobre o álcool",
+                  "Psicoterapia ou grupo"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Cirrose com ascite": {
+              "vale": 1
+            },
+            "Doença do fígado": {
+              "vale": 1
+            },
+            "Lesão renal aguda": {
+              "vale": 1
+            }
+          },
+          "porque": "Foram dois erros somados. A infecção do líquido ficou sem tratamento, e o anti-inflamatório tirou do rim a última defesa. Ele se recuperou, e o rim voltou."
+        },
+        "demora": 21,
+        "exame": {
+          "Estado geral": "Muito magro, fala baixo. Orientado.",
+          "Pele e mucosas": "Olhos levemente amarelados.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 84 bpm.",
+          "Abdome": "Crescido, macio, ruídos presentes, sem dor. A batida é surda dos lados e muda de lugar quando ele vira.",
+          "Mãos e pescoço": "Mãos estendidas, firmes. Veias do pescoço que não aparecem.",
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 18 irpm. Saturação 97% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 100,
+          "diastolica": 60,
+          "frequencia": 84
+        },
+        "balanca": "Balança: peso 71 kg, altura 1,70 m, IMC 24,6 kg/m²",
+        "andar": {
+          "vel": 0.65,
+          "levanta": 1.4
+        },
+        "exames": {
+          "Creatinina": "1,7 mg/dL (referência 0,7 a 1,2)."
+        },
+        "abdome": [
+          {
+            "ponto": "geral",
+            "forma": "ascite",
+            "liquido": 0.4,
+            "figado_cm": 6
+          },
+          {
+            "ponto": "traube",
+            "percussao": "macico",
+            "sente": ""
+          }
+        ]
+      },
+      {
+        "nome": "confuso",
+        "quando": {},
+        "falas": [
+          [
+            "neutro",
+            "Minha filha que conta. Eu não lembro."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Agora não dói.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Ela diz que eu não reconhecia a casa. O SAMU me levou.",
+            "choro"
+          ],
+          "r_novo": [
+            "Duas semanas internado.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "nenhum anti-inflamatório nem calmante",
+              "porque": "O próximo empurrão pode vir da farmácia.",
+              "quando": {
+                "sem_remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico",
+                  "Clonazepam"
+                ]
+              }
+            },
+            {
+              "texto": "combinar com a filha o que faz voltar correndo",
+              "porque": "Trocar o dia pela noite é o primeiro aviso.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes",
+                  "Envolver alguém da família"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "conversar sobre a bebida",
+              "porque": "Está há duas semanas sem, no hospital.",
+              "quando": {
+                "cuidado": [
+                  "Orientar sobre o álcool",
+                  "Psicoterapia ou grupo"
+                ]
+              }
+            },
+            {
+              "texto": "reconhecer o que faltou",
+              "porque": "A febre estava lá.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "escopolamina",
+              "porque": "Continua sem lugar aqui.",
+              "quando": {
+                "remedio": [
+                  "Escopolamina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Cirrose com ascite": {
+              "vale": 1
+            },
+            "Doença do fígado": {
+              "vale": 1
+            }
+          },
+          "porque": "O líquido estava infectado desde o dia em que ele veio. A infecção tirou o fígado do prumo, e a cabeça foi junto. Ele voltou, e voltou orientado."
+        },
+        "demora": 21,
+        "exame": {
+          "Estado geral": "Muito magro, responde na hora. Orientado.",
+          "Pele e mucosas": "Olhos levemente amarelados.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 82 bpm.",
+          "Abdome": "Crescido, macio, ruídos presentes, sem dor. A batida é surda dos lados e muda de lugar quando ele vira.",
+          "Mãos e pescoço": "Mãos estendidas, com uma queda ou outra. Veias do pescoço que não aparecem.",
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 18 irpm. Saturação 97% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 102,
+          "diastolica": 62,
+          "frequencia": 82
+        },
+        "balanca": "Balança: peso 71 kg, altura 1,70 m, IMC 24,6 kg/m²",
+        "andar": {
+          "vel": 0.65,
+          "levanta": 1.4
+        },
+        "abdome": [
+          {
+            "ponto": "geral",
+            "forma": "ascite",
+            "liquido": 0.4,
+            "figado_cm": 6
+          },
+          {
+            "ponto": "traube",
+            "percussao": "macico",
+            "sente": ""
+          }
+        ]
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_dor",
+        "rotulo": "Dor",
+        "pergunta": "Como está a dor?",
+        "outras": [
+          [
+            "A barriga",
+            "E a barriga, como ficou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "O que mudou",
+        "pergunta": "O intestino, a urina, a febre: mudou algo?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu febre, vômito ou alguma coisa parou de sair?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "2b2838",
+    "pele": "dfc08a",
+    "sapato": "2b2838"
+  },
+  "braco": {
+    "circunferencia": 24
+  },
+  "andar": {
+    "vel": 0.72,
+    "levanta": 1.2
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "torax": [],
+  "abdome": [
+    {
+      "ponto": "geral",
+      "forma": "ascite",
+      "liquido": 0.7,
+      "figado_cm": 6
+    },
+    {
+      "ponto": "flanco_direito",
+      "percussao": "macico",
+      "dor": 1,
+      "defesa": false,
+      "sente": ""
+    },
+    {
+      "ponto": "flanco_esquerdo",
+      "percussao": "macico",
+      "dor": 1,
+      "defesa": false,
+      "sente": ""
+    },
+    {
+      "ponto": "mesogastrio",
+      "percussao": "timpanico",
+      "dor": 1,
+      "defesa": false,
+      "sente": "Tensa e lisa."
+    },
+    {
+      "ponto": "hipogastrio",
+      "percussao": "macico",
+      "dor": 1,
+      "defesa": false,
+      "sente": "Dói um pouco, como no resto."
+    },
+    {
+      "ponto": "traube",
+      "percussao": "macico",
+      "sente": ""
+    }
+  ]
+}

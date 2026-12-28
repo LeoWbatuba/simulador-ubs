@@ -1,0 +1,962 @@
+{
+  "id": "firmino",
+  "nome": "Firmino",
+  "identificacao": "Firmino, 70 anos, jardineiro aposentado",
+  "retrato": "res://arte/firmino.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Dor de barriga",
+  "falas": [
+    [
+      "baixo",
+      "É dor de barriga. Me dá um Buscopan?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 164,
+    "diastolica": 94,
+    "frequencia": 92
+  },
+  "balanca": "Balança: peso 68 kg, altura 1,67 m, IMC 24,4 kg/m²",
+  "recepcao": "Recepção: Firmino, 70 anos, masculino, jardineiro aposentado. Quer Buscopan.",
+  "historico": "Outubro de 2025, enfermagem da UBS: vacina da gripe. \"O jato nem molha a parede\".",
+  "exame": {
+    "Estado geral": "Inquieto, a mão no pé da barriga, não acha posição. Orientado.",
+    "Pele e mucosas": "Coradas e hidratadas. Olhos brancos.",
+    "Abdome": "Abaulado embaixo, cicatriz antiga sob a costela direita. A batida é surda do púbis até perto do umbigo, sobre uma bola lisa. Apertar dá vontade de urinar.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 92 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Mãos e pescoço": "Mãos estendidas, firmes. Veias do pescoço que não aparecem com o tronco a 45 graus.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Exame íntimo": "Explicado e aceito, com acompanhante. Toque: próstata grande, lisa e elástica, sem dor.",
+    "Urina, testada na hora": "Saem gotas, sem ardência. Fita sem sinais de infecção.",
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 18 irpm. Saturação 97% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Pele e mucosas": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Mãos e pescoço": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Exame íntimo": [
+      "Objetivo"
+    ],
+    "Urina, testada na hora": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "urina": "a urina, com calma",
+    "remedios": "os remédios sem receita",
+    "Abdome": "a parte de baixo da barriga"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "O que imagina que seja",
+        "curto": "E o que acha que é?",
+        "pergunta": "O que você acha que é?",
+        "resposta": "Friagem na bexiga.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "onde",
+        "rotulo": "Onde dói",
+        "pergunta": "Onde começou, e onde dói agora?",
+        "resposta": "Aqui embaixo. Parece que vai estourar.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O lugar da dor",
+            "Mostra com a mão: onde dói? Sempre foi aí?"
+          ],
+          [
+            "A dor andou?",
+            "A dor começou nesse lugar ou mudou?"
+          ]
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Desde quando",
+        "pergunta": "Desde quando? Já teve igual antes?",
+        "resposta": "Desde ontem de tarde.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando começou",
+            "Quando começou essa dor? É a primeira vez?"
+          ],
+          [
+            "Outras vezes",
+            "Já sentiu essa mesma dor antes? Há quanto tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre, vômito e fome",
+        "pergunta": "Teve febre, vômito ou perdeu a fome?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que veio antes",
+            "Vomitou? Teve febre? O que veio primeiro, isso ou a dor?"
+          ],
+          [
+            "Fome e enjoo",
+            "E a fome? Enjoo, vômito, corpo quente?"
+          ]
+        ]
+      },
+      {
+        "id": "intestino",
+        "rotulo": "Intestino",
+        "pergunta": "E o intestino? Saem gases? Já viu sangue?",
+        "resposta": "Normal.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As fezes",
+            "Como está indo ao banheiro? Sai gás? Sangue?"
+          ],
+          [
+            "Ir ao banheiro",
+            "O intestino mudou? Está saindo gás?"
+          ]
+        ]
+      },
+      {
+        "id": "urina",
+        "rotulo": "Urina",
+        "pergunta": "Está urinando bem?",
+        "resposta": "Pinga. Vou toda hora e pinga.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O xixi",
+            "E a urina? Quando foi a última vez que saiu bem?"
+          ],
+          [
+            "Quanto urina",
+            "Tem urinado o de sempre? Sai com força?"
+          ]
+        ]
+      },
+      {
+        "id": "regra",
+        "rotulo": "Menstruação",
+        "pergunta": "Quando foi a última menstruação?",
+        "resposta": "A virilha não. É a barriga.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Última menstruação",
+            "A última menstruação veio quando? Foi como as outras?"
+          ],
+          [
+            "Chance de gravidez",
+            "A menstruação está em dia? Pode haver gravidez?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios e bebida",
+        "pergunta": "Que remédios usa? E bebida?",
+        "resposta": "Um antigripal, faz três dias. Bebida, não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Antigripal"
+        ],
+        "outras": [
+          [
+            "O que toma",
+            "O que toma, com e sem receita? Bebe álcool?"
+          ],
+          [
+            "Farmácia e bar",
+            "Comprou algum remédio nestes dias? E cerveja, bebe?"
+          ]
+        ]
+      },
+      {
+        "id": "peso",
+        "rotulo": "Peso e cirurgias",
+        "pergunta": "Emagreceu? Já operou a barriga?",
+        "resposta": "Só a vesícula, faz vinte anos.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Operações",
+            "Já fez cirurgia na barriga? O peso mudou?"
+          ],
+          [
+            "Roupa e cicatriz",
+            "A roupa ficou larga ou apertada? Tem alguma cirurgia?"
+          ]
+        ]
+      },
+      {
+        "id": "p_jato",
+        "rotulo": "O jato de antes",
+        "curto": "Como era o jato antes?",
+        "pergunta": "Como era o jato antes disso?",
+        "resposta": "Já regava só a ponta do sapato.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "urina"
+      },
+      {
+        "id": "p_caixa",
+        "rotulo": "A caixa do antigripal",
+        "curto": "Trouxe a caixa?",
+        "pergunta": "Trouxe a caixa do antigripal?",
+        "resposta": "Está aqui. Letra miúda, viu.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "remedios"
+      },
+      {
+        "id": "p_ultima",
+        "rotulo": "A última vez que saiu bem",
+        "curto": "Quando saiu bem?",
+        "pergunta": "Quando foi a última vez que urinou de verdade?",
+        "resposta": "Ontem, antes do almoço.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tempo"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "urina",
+      "tempo",
+      "remedios"
+    ],
+    "principal": {
+      "Retenção urinária": {
+        "vale": 1
+      },
+      "Aumento da próstata": {
+        "vale": 0.6,
+        "nota": "É a causa antiga. O que não espera é a bexiga cheia."
+      },
+      "Efeito adverso de remédio": {
+        "vale": 0.6,
+        "nota": "Foi o empurrão final, e vai na receita. O que não espera é a bexiga cheia."
+      }
+    },
+    "porque": "A próstata já apertava a saída. O antigripal somou dois remédios: um enfraquece a bexiga, o outro fecha o canal. Ela encheu até transbordar aos pingos. Pingar não é urinar. A pressão de 164 por 94 é dor, e desce quando a bexiga esvazia.",
+    "seguranca": [
+      {
+        "texto": "esvaziar a bexiga hoje",
+        "porque": "O rim trabalha contra a pressão. Vale a sonda na UBS, se houver material e equipe, ou a emergência.",
+        "quando": {
+          "cuidado": [
+            "Sonda para esvaziar a bexiga",
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar o que tomou nestes dias",
+        "porque": "Ele não chama antigripal de remédio.",
+        "quando": {
+          "perguntou": [
+            "remedios",
+            "p_caixa"
+          ]
+        }
+      },
+      {
+        "texto": "suspender o antigripal",
+        "porque": "Se ele continua, ela fecha de novo.",
+        "quando": {
+          "acao": {
+            "Antigripal": [
+              "Suspender"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "nenhuma escopolamina",
+        "porque": "Solta ainda mais a bexiga que já não aperta.",
+        "quando": {
+          "sem_remedio": [
+            "Escopolamina"
+          ]
+        }
+      },
+      {
+        "texto": "examinar a barriga",
+        "porque": "A bola surda acima do púbis faz o diagnóstico sem exame nenhum.",
+        "quando": {
+          "examinou": [
+            "Abdome"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "creatinina e exame de urina",
+        "porque": "Mostram se o rim sofreu e se há infecção.",
+        "quando": {
+          "exame": [
+            "Creatinina",
+            "Exame de urina"
+          ]
+        }
+      },
+      {
+        "texto": "urologista",
+        "porque": "A próstata continua lá depois da sonda.",
+        "quando": {
+          "cuidado": [
+            "Encaminhar ao especialista"
+          ]
+        }
+      },
+      {
+        "texto": "doxazosina à noite",
+        "porque": "Afrouxa a saída. Baixa a pressão ao levantar, e por isso se toma deitado.",
+        "quando": {
+          "qualquer": [
+            {
+              "remedio": [
+                "Doxazosina"
+              ],
+              "cuidado": [
+                "Ensinar como tomar ou usar",
+                "Avisar dos efeitos e da demora",
+                "Explicar a hipótese e o plano"
+              ]
+            },
+            {
+              "sem_remedio": [
+                "Doxazosina"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "escrever que antigripal não pode",
+        "porque": "O próximo resfriado vem no inverno.",
+        "quando": {
+          "cuidado": [
+            "Registrar reação a remédio",
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "antibiótico para infecção",
+        "porque": "Não arde, não há febre, e a fita está limpa.",
+        "quando": {
+          "remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ]
+        }
+      },
+      {
+        "texto": "furosemida ou bastante água",
+        "porque": "Enche o que não esvazia.",
+        "quando": {
+          "remedio": [
+            "Furosemida"
+          ]
+        }
+      },
+      {
+        "texto": "ultrassom na fila",
+        "porque": "A mão já mostrou.",
+        "quando": {
+          "exame": [
+            "Ultrassom de abdome"
+          ],
+          "sem_cuidado": [
+            "Sonda para esvaziar a bexiga",
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Infecção urinária": {
+        "porque": "Também faz ir toda hora. Arde, e a bexiga está vazia.",
+        "pista": [
+          "urina",
+          "Urina, testada na hora"
+        ]
+      },
+      "Cálculo renal": {
+        "porque": "Também deixa inquieto. A dor viria das costas para a virilha, e não haveria a bola.",
+        "pista": [
+          "onde",
+          "Abdome"
+        ]
+      },
+      "Constipação funcional": {
+        "porque": "Fezes paradas comprimem o canal da urina. Ele evacua normal.",
+        "pista": [
+          "intestino"
+        ]
+      }
+    },
+    "dados_do_exame": [
+      "Abdome",
+      "Urina, testada na hora"
+    ],
+    "mapa": {
+      "Retenção urinária": [
+        "+urina",
+        "+remedios",
+        "+Abdome"
+      ],
+      "Infecção urinária": [
+        "+urina",
+        "-Urina, testada na hora"
+      ],
+      "Cálculo renal": [
+        "-Abdome"
+      ],
+      "Constipação funcional": [
+        "-intestino"
+      ]
+    }
+  },
+  "exames": {
+    "Creatinina": "1,5 mg/dL (referência 0,7 a 1,2).",
+    "Exame de urina": "sem sinais de infecção.",
+    "Ultrassom de abdome": "bexiga com 900 mL. Próstata grande."
+  },
+  "doses": {
+    "Antigripal": {
+      "Manter": "1 comprimido de 8 em 8 horas"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "intestino, urina e febre",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "aliviado",
+        "quando": {
+          "cuidado": [
+            "Sonda para esvaziar a bexiga",
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ],
+          "acao": {
+            "Antigripal": [
+              "Suspender"
+            ]
+          }
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Saiu quase um litro! Nunca abracei tanto uma enfermeira."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Acabou na hora.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Joguei o antigripal fora. Tirei a sonda, e dois dias depois fui sozinho.",
+            "sorriso"
+          ],
+          "r_novo": [
+            "O jato ainda é preguiçoso.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "lembrar que antigripal não pode",
+              "porque": "O neto vive resfriado.",
+              "quando": {
+                "cuidado": [
+                  "Registrar reação a remédio",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "tratar a próstata, ou encaminhar",
+              "porque": "Senão acontece de novo.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "usa": [
+                      "Doxazosina"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Encaminhar ao especialista"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "combinar o que faz voltar antes",
+              "porque": "Voltou a pingar: é no mesmo dia.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "antibiótico por causa da sonda",
+              "porque": "Sem sintoma, não precisa.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Retenção urinária": {
+              "vale": 1
+            },
+            "Aumento da próstata": {
+              "vale": 1
+            }
+          },
+          "porque": "Esvaziou, tirou o que fechava, e a bexiga voltou a trabalhar. A próstata continua grande, e é dela que se cuida agora."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, sorri. Orientado.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 74 bpm.",
+          "Abdome": "Plano, macio, sem dor. Cicatriz antiga sob a costela direita.",
+          "Exame íntimo": "Não precisa repetir hoje.",
+          "Urina, testada na hora": "Fita sem alterações.",
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 138,
+          "diastolica": 82,
+          "frequencia": 74
+        },
+        "andar": {
+          "vel": 0.95
+        },
+        "abdome": [
+          {
+            "ponto": "geral",
+            "cicatrizes": [
+              "vesicula"
+            ]
+          }
+        ]
+      },
+      {
+        "nome": "fechou_de_novo",
+        "quando": {
+          "cuidado": [
+            "Sonda para esvaziar a bexiga",
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Meu neto espirrou, eu tomei de novo. E fechou de novo."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Igualzinha à outra.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O antigripal. Ninguém me disse que era ele.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Pinga outra vez.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "esvaziar a bexiga hoje",
+              "porque": "Outra vez.",
+              "quando": {
+                "cuidado": [
+                  "Sonda para esvaziar a bexiga",
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "suspender o antigripal, por escrito",
+              "porque": "Com o nome dos dois componentes.",
+              "quando": {
+                "acao": {
+                  "Antigripal": [
+                    "Suspender"
+                  ]
+                }
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "registrar a reação",
+              "porque": "Para a farmácia também saber.",
+              "quando": {
+                "cuidado": [
+                  "Registrar reação a remédio"
+                ]
+              }
+            },
+            {
+              "texto": "urologista",
+              "porque": "São duas vezes em um mês.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "escopolamina",
+              "porque": "A bexiga já não aperta.",
+              "quando": {
+                "remedio": [
+                  "Escopolamina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Retenção urinária": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 1
+            }
+          },
+          "porque": "A sonda resolveu a noite. O que fechou a saída continuou no armário, e ele não tinha como adivinhar."
+        },
+        "antecipa": 10,
+        "em_uso": [
+          "Antigripal"
+        ]
+      },
+      {
+        "nome": "madrugada",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Fui parar na emergência de madrugada. Achei que ia rasgar."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Passou quando puseram a sonda. Um litro e quatrocentos.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O que você mandou. Só piorou.",
+            "baixo"
+          ],
+          "r_novo": [
+            "O rim sofreu. Fiquei uma semana.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "suspender o antigripal, ou confirmar que parou",
+              "porque": "Ainda está em casa.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "acao": {
+                      "Antigripal": [
+                        "Suspender"
+                      ]
+                    }
+                  },
+                  {
+                    "cuidado": [
+                      "Registrar reação a remédio"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "creatinina",
+              "porque": "Precisa voltar ao que era.",
+              "quando": {
+                "exame": [
+                  "Creatinina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "urologista",
+              "porque": "Com o rim avisando, com prioridade.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            },
+            {
+              "texto": "reconhecer o que faltou",
+              "porque": "Ele disse “pinga”, e era a resposta.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "escopolamina",
+              "porque": "De novo, não.",
+              "quando": {
+                "remedio": [
+                  "Escopolamina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Retenção urinária": {
+              "vale": 1
+            },
+            "Lesão renal aguda": {
+              "vale": 1
+            }
+          },
+          "porque": "A bexiga encheu até a pressão subir para o rim. Esvaziada, o rim voltou em uma semana."
+        },
+        "demora": 9,
+        "exame": {
+          "Estado geral": "Cansado, sem dor. Orientado.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 78 bpm.",
+          "Abdome": "Plano, macio, sem dor. Cicatriz antiga sob a costela direita.",
+          "Exame íntimo": "Não precisa repetir hoje.",
+          "Urina, testada na hora": "Fita sem alterações.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 97% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 142,
+          "diastolica": 84,
+          "frequencia": 78
+        },
+        "andar": {
+          "vel": 0.8,
+          "levanta": 1
+        },
+        "abdome": [
+          {
+            "ponto": "geral",
+            "cicatrizes": [
+              "vesicula"
+            ]
+          }
+        ],
+        "exames": {
+          "Creatinina": "1,3 mg/dL (referência 0,7 a 1,2)."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_dor",
+        "rotulo": "Dor",
+        "pergunta": "Como está a dor?",
+        "outras": [
+          [
+            "A barriga",
+            "E a barriga, como ficou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "O que mudou",
+        "pergunta": "O intestino, a urina, a febre: mudou algo?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu febre, vômito ou alguma coisa parou de sair?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "5a5648",
+    "pele": "5f3b2c",
+    "sapato": "4a3a2c"
+  },
+  "braco": {
+    "circunferencia": 29
+  },
+  "andar": {
+    "vel": 1.15,
+    "levanta": 0.4
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "torax": [],
+  "abdome": [
+    {
+      "ponto": "geral",
+      "forma": "bexiga",
+      "figado_cm": 9,
+      "cicatrizes": [
+        "vesicula"
+      ]
+    },
+    {
+      "ponto": "hipogastrio",
+      "percussao": "macico",
+      "dor": 2,
+      "defesa": false,
+      "massa": true,
+      "sente": "Uma bola lisa e tensa, do púbis até perto do umbigo. Apertar dá vontade de urinar."
+    }
+  ]
+}

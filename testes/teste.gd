@@ -1135,6 +1135,13 @@ func _redacoes() -> void:
 		f = Ficha.new(Agenda.caminho(par[0]), RAIZ + "/combinados", 2, "2027-02-01")
 		var ditos := f._combinados(f.caso.retorno.versoes[par[1]])
 		confere("cumprir não depende de ter melhorado: " + f.caso.retorno.versoes[par[1]].nome, (ditos[0].resposta == falas.cuidados["Envolver alguém da família"].sim) == par[2])
+	for visto in [true, false]: # a volta pode depender do que foi examinado antes
+		var f := Ficha.new(Agenda.caminho("raquel"), RAIZ + "/examinou%s" % visto, 1, "2027-01-04")
+		if visto:
+			f.achar("Urina, testada na hora: " + f.caso.exame["Urina, testada na hora"])
+		f.encerrar({"remedios": {}, "em_uso": {}, "exames": [], "cuidados": [], "retorno": 14})
+		f = Ficha.new(Agenda.caminho("raquel"), RAIZ + "/examinou%s" % visto, 2, "2027-01-18")
+		confere("a volta sabe o que você examinou: %s" % visto, f.versao == ("sabia" if visto else "desmaiou"))
 	confere("a resposta do combinado cabe na evolução", volta.cabe("%s: \"x\"" % volta.caso.perguntas.Combinados[0].rotulo) == ["Subjetivo"])
 
 func _avaliacao_integra(onde: String, a: Dictionary, ids: Array, nomes: Array, condutas: Dictionary) -> void:
