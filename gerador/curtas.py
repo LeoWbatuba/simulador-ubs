@@ -2,7 +2,7 @@
 import sys, json, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from molde import *
-import garganta, queimacao, inchaco, sopro
+import garganta, queimacao, inchaco, sopro, tosse
 FL="Fluoxetina"; DI="Diclofenaco"; TRA="Tramadol"
 SEC={k:["Objetivo"]+[x for x in v if x in ("Altura","Peso","IMC","Temp.","FC","FR","Sat","PA")] for k,v in SEC_EX.items()}
 SEC.update({"Coluna":["Objetivo"],"Local da dor":["Objetivo"],"Prova do laço":["Objetivo"]})
@@ -296,7 +296,7 @@ AP_={"rosa":("7a4a63","c48d66","2b2838"),"ivone":("4a5578","e8bfa0","6d4a55"),"e
  "renato":("3a3f58","b07a54","e8e6df"),"osvaldo":("5b4a3f","e3b594","3a2a26"),"neide":("7b8a9a","7b5140","6d4a55"),"fabio":("4d4a3f","edb69b","2b2838"),"camila":("3f5a86","c8926b","8f8fb8"),"leandro":("39405a","e6bd94","e8e6df")}
 for c in CURTAS:
     c['aparencia']=dict(zip(("calca","pele","sapato"),AP_[c['id']]))
-    falas.por(c); mapas.por(c); bracos.por(c); coracao.por(c); passos.por(c)
+    falas.por(c); mapas.por(c); bracos.por(c); coracao.por(c); torax.por(c); passos.por(c)
     json.dump(c,open(D+c['id']+'.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)
 # O sorteio do dia fica em agenda.gd. Os dois de um par nunca caem no mesmo dia, e o texto aparece quando o segundo é atendido.
 PARES=[(("rosa","ivone"),"Rosa e Ivone disseram a mesma frase, e as duas estavam bem. Rosa estava sem sintomas havia dois meses, Ivone havia dez. O que decide a conduta é o tempo de melhora."),
@@ -306,10 +306,10 @@ PARES=[(("rosa","ivone"),"Rosa e Ivone disseram a mesma frase, e as duas estavam
  (("renato","fabio"),"Renato e Fábio pediram o mesmo remédio. Um podia tomar anti-inflamatório por alguns dias, para o outro ele é perigoso. A febre foi o que separou os dois."),
  (("osvaldo","neide"),"Seu Osvaldo e Neide tomavam diclofenaco da farmácia havia semanas. Nele o alvo foi o rim e a pressão. Nela, o estômago. A pergunta que achou os dois foi a mesma: o que já tomou, e por quantos dias?"),
  (("neide","marcio"),"Neide usava fluoxetina com anti-inflamatório, e Márcio, fluoxetina com tramadol. Trocar o tramadol dele por ibuprofeno levaria ao problema dela.")]
-FAMILIAS=[garganta.F_,queimacao.F_,inchaco.F_,sopro.F_]
+FAMILIAS=[garganta.F_,queimacao.F_,inchaco.F_,sopro.F_,tosse.F_]
 for f in FAMILIAS:
     CURTAS+=f.gente; PARES+=f.pares
-    for c in f.gente: coracao.por(c); json.dump(c,open(D+c['id']+'.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)
+    for c in f.gente: coracao.por(c); torax.por(c); json.dump(c,open(D+c['id']+'.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)
 json.dump(dict(inicio="2027-01-04",longos=["marlene","valdir","lourdes"],curtos=[c['id'] for c in CURTAS],pares=[dict(ids=list(a),texto=b) for a,b in PARES]),open(D+'pacientes.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)
 falas.grava(D)
 import genero

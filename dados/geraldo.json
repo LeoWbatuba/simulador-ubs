@@ -658,7 +658,8 @@
         "coracao": {
           "ritmo": "regular",
           "achados": []
-        }
+        },
+        "torax": []
       },
       {
         "nome": "do_hospital",
@@ -798,7 +799,8 @@
         "coracao": {
           "ritmo": "regular",
           "achados": []
-        }
+        },
+        "torax": []
       },
       {
         "nome": "melhor",
@@ -935,7 +937,33 @@
         "coracao": {
           "ritmo": "regular",
           "achados": []
-        }
+        },
+        "torax": [
+          {
+            "ponto": "base_costas_direito",
+            "sons": [
+              {
+                "tipo": "estalos_finos",
+                "fase": "inspiracao",
+                "inicio": 0.6,
+                "fim": 1,
+                "quantidade": 0.3
+              }
+            ]
+          },
+          {
+            "ponto": "base_costas_esquerdo",
+            "sons": [
+              {
+                "tipo": "estalos_finos",
+                "fase": "inspiracao",
+                "inicio": 0.6,
+                "fim": 1,
+                "quantidade": 0.3
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "rim",
@@ -1203,7 +1231,53 @@
           "vel": 0.6,
           "folego": 2.4
         },
-        "na_cadeira": "Deitar? Eu afogo."
+        "na_cadeira": "Deitar? Eu afogo.",
+        "torax": [
+          {
+            "ponto": "base_costas_direito",
+            "sons": [
+              {
+                "tipo": "estalos_finos",
+                "fase": "inspiracao",
+                "inicio": 0.6,
+                "fim": 1
+              }
+            ]
+          },
+          {
+            "ponto": "base_costas_esquerdo",
+            "sons": [
+              {
+                "tipo": "estalos_finos",
+                "fase": "inspiracao",
+                "inicio": 0.6,
+                "fim": 1
+              }
+            ]
+          },
+          {
+            "ponto": "meio_costas_direito",
+            "sons": [
+              {
+                "tipo": "estalos_finos",
+                "fase": "inspiracao",
+                "inicio": 0.6,
+                "fim": 1
+              }
+            ]
+          },
+          {
+            "ponto": "meio_costas_esquerdo",
+            "sons": [
+              {
+                "tipo": "estalos_finos",
+                "fase": "inspiracao",
+                "inicio": 0.6,
+                "fim": 1
+              }
+            ]
+          }
+        ]
       }
     ],
     "perguntas": [
@@ -1262,5 +1336,32 @@
         "som": "terceira"
       }
     ]
-  }
+  },
+  "torax": [
+    {
+      "ponto": "base_costas_direito",
+      "sons": [
+        {
+          "tipo": "estalos_finos",
+          "fase": "inspiracao",
+          "inicio": 0.6,
+          "fim": 1,
+          "quantidade": 1
+        }
+      ]
+    },
+    {
+      "ponto": "base_costas_esquerdo",
+      "sons": [
+        {
+          "tipo": "estalos_finos",
+          "fase": "inspiracao",
+          "inicio": 0.6,
+          "fim": 1,
+          "quantidade": 1
+        }
+      ]
+    }
+  ],
+  "abdome": []
 }

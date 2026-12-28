@@ -4418,5 +4418,547 @@
     ]
    }
   ]
+ },
+ "breno": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Explicar a hipótese e o plano",
+    "Combinar o prazo do tratamento",
+    "Combinar sinais para voltar antes",
+    "Mel e líquidos mornos"
+   ],
+   "principal": "Tosse pós-viral",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Pneumonia",
+    "Asma",
+    "Sinusite"
+   ],
+   "retorno": 28
+  },
+  "voltas": [
+   {
+    "versao": "antibiotico",
+    "mostra": "Levou antibiótico",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Amoxicilina": "500 mg de 8 em 8 horas, 7 dias"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "virose",
+    "mostra": "Só ouviu que era virose",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "passou",
+    "mostra": "Soube quanto tempo dura",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Explicar a hipótese e o plano",
+        "Combinar sinais para voltar antes",
+        "Mel e líquidos mornos"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "celio": {
+  "boa": {
+   "remedios": {
+    "Amoxicilina": "500 mg de 8 em 8 horas, 7 dias",
+    "Dipirona": "500 mg de 6 em 6 horas, se doer"
+   },
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Ensinar como tomar ou usar",
+    "Combinar o prazo do tratamento",
+    "Combinar sinais para voltar antes",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Pneumonia",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Derrame pleural",
+    "Tuberculose",
+    "Embolia pulmonar"
+   ],
+   "retorno": 3
+  },
+  "voltas": [
+   {
+    "versao": "parou_cedo",
+    "mostra": "Parou no terceiro dia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Amoxicilina": "500 mg de 8 em 8 horas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "sem_febre",
+    "mostra": "Tratou com prazo",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Amoxicilina": "500 mg de 8 em 8 horas, 7 dias"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Ensinar como tomar ou usar",
+        "Combinar sinais para voltar antes"
+       ]
+      },
+      "dias": 3
+     }
+    ]
+   },
+   {
+    "versao": "hospital",
+    "mostra": "Foi ao hospital",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Enviar ao hospital hoje"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "internou",
+    "mostra": "Levou só xarope",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Xarope de guaco": "5 mL, 3 vezes ao dia"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 9
+     }
+    ]
+   }
+  ]
+ },
+ "janete": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [
+    "Radiografia",
+    "Teste rápido de HIV",
+    "Teste molecular para tuberculose"
+   ],
+   "cuidados": [
+    "Encaminhar ao especialista",
+    "Pedir com prioridade e acompanhar",
+    "Carta com o quadro e os horários",
+    "Examinar quem mora junto",
+    "Máscara e janela aberta",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Derrame pleural",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Tuberculose",
+    "Pneumonia",
+    "Câncer"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "tratando",
+    "mostra": "Foi puncionada a tempo",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Radiografia",
+        "Teste rápido de HIV"
+       ],
+       "cuidados": [
+        "Encaminhar ao especialista",
+        "Pedir com prioridade e acompanhar",
+        "Carta com o quadro e os horários",
+        "Examinar quem mora junto"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "sentada",
+    "mostra": "Tratada como pneumonia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Amoxicilina": "500 mg de 8 em 8 horas, 7 dias"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 21
+     }
+    ]
+   },
+   {
+    "versao": "achada",
+    "mostra": "Levou outro xarope",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Xarope de guaco": "5 mL, 3 vezes ao dia"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "ismael": {
+  "boa": {
+   "remedios": {
+    "Losartana": "50 mg de manhã"
+   },
+   "em_uso": {
+    "Enalapril": "Suspender"
+   },
+   "exames": [
+    "Teste molecular para tuberculose"
+   ],
+   "cuidados": [
+    "Explicar a hipótese e o plano",
+    "Avisar dos efeitos e da demora",
+    "Combinar sinais para voltar antes"
+   ],
+   "principal": "Efeito adverso de remédio",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Refluxo",
+    "Asma",
+    "Tuberculose"
+   ],
+   "retorno": 28
+  },
+  "voltas": [
+   {
+    "versao": "os_dois",
+    "mostra": "Tomou os dois juntos",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Losartana": "50 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "silencio",
+    "mostra": "Trocou, avisado do prazo",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Losartana": "50 mg de manhã"
+       },
+       "em_uso": {
+        "Enalapril": "Suspender"
+       },
+       "exames": [
+        "Teste molecular para tuberculose"
+       ],
+       "cuidados": [
+        "Explicar a hipótese e o plano"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "voltou_ao_antigo",
+    "mostra": "Trocou sem saber do prazo",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Losartana": "50 mg de manhã"
+       },
+       "em_uso": {
+        "Enalapril": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "so_parou",
+    "mostra": "Só parou o enalapril",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Enalapril": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "tossindo",
+    "mostra": "Nada mudou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "sueli": {
+  "boa": {
+   "remedios": {
+    "Budesonida com formoterol": "1 inalação quando houver sintoma"
+   },
+   "em_uso": {
+    "Salbutamol": "Suspender"
+   },
+   "exames": [
+    "Espirometria",
+    "Teste molecular para tuberculose"
+   ],
+   "cuidados": [
+    "Ensinar como tomar ou usar",
+    "Combinar sinais para voltar antes",
+    "Explicar a hipótese e o plano",
+    "Apoiar a parada do cigarro"
+   ],
+   "principal": "Asma",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Tosse pós-viral",
+    "Refluxo",
+    "Tuberculose"
+   ],
+   "retorno": 28
+  },
+  "voltas": [
+   {
+    "versao": "lingua",
+    "mostra": "Tratou sem aprender a usar",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Beclometasona": "200 mcg, 2 vezes ao dia"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "dormiu",
+    "mostra": "Tratou e aprendeu a usar",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Beclometasona": "200 mcg, 2 vezes ao dia"
+       },
+       "em_uso": {
+        "Salbutamol": "Manter"
+       },
+       "exames": [
+        "Espirometria"
+       ],
+       "cuidados": [
+        "Ensinar como tomar ou usar",
+        "Combinar sinais para voltar antes",
+        "Explicar a hipótese e o plano"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "um_frasco",
+    "mostra": "Ficou só com a bombinha",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Salbutamol": "2 jatos se faltar ar"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "outro_inverno",
+    "mostra": "Nada mudou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Salbutamol": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "davi": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Enviar ao hospital hoje",
+    "Repouso e companhia até o socorro",
+    "Carta com o quadro e os horários",
+    "Explicar a hipótese e o plano",
+    "Apoiar a parada do cigarro"
+   ],
+   "principal": "Pneumotórax",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Embolia pulmonar",
+    "Derrame pleural",
+    "Pneumonia"
+   ],
+   "retorno": 14
+  },
+  "voltas": [
+   {
+    "versao": "reexpandido",
+    "mostra": "Foi ao hospital no mesmo dia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Enviar ao hospital hoje",
+        "Repouso e companhia até o socorro",
+        "Carta com o quadro e os horários"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "duas_noites",
+    "mostra": "Tratado como dor muscular",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ibuprofeno": "600 mg de 8 em 8 horas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 5
+     }
+    ]
+   }
+  ]
  }
 }

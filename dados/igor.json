@@ -27,7 +27,7 @@
     "Pulsos dos pés": "Presentes e cheios nos dois pés.",
     "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
     "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
-    "Ausculta pulmonar": "Murmúrio vesicular diminuído nas bases, sem ruídos adventícios.",
+    "Ausculta pulmonar": "O ar entra pouco nas duas bases, sem ruídos. Ali a batida é meio surda e a voz chega fraca, igual dos dois lados.",
     "Fita de urina": "Proteína 4+. Sem sangue.",
     "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente."
   },
@@ -551,7 +551,8 @@
           "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
           "Fita de urina": "Proteína 2+. Sem sangue."
         },
-        "balanca": "Balança: peso 71 kg, altura 1,75 m, IMC 23,2 kg/m²"
+        "balanca": "Balança: peso 71 kg, altura 1,75 m, IMC 23,2 kg/m²",
+        "torax": []
       },
       {
         "nome": "trombose",
@@ -959,5 +960,20 @@
         "som": "duas_no_ar"
       }
     ]
-  }
+  },
+  "torax": [
+    {
+      "ponto": "base_costas_direito",
+      "murmurio": 0.6,
+      "percussao": "submacico",
+      "fremito": 0.6
+    },
+    {
+      "ponto": "base_costas_esquerdo",
+      "murmurio": 0.6,
+      "percussao": "submacico",
+      "fremito": 0.6
+    }
+  ],
+  "abdome": []
 }

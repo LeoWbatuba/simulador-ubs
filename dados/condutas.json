@@ -47,6 +47,8 @@
       "Loratadina",
       "Salbutamol",
       "Beclometasona",
+      "Budesonida com formoterol",
+      "Xarope de guaco",
       "Albendazol"
     ],
     "Outros": [
@@ -117,6 +119,10 @@
       "normal": "Sem alterações.",
       "grupo": "Infecções e gravidez"
     },
+    "Teste molecular para tuberculose": {
+      "normal": "não detectado.",
+      "grupo": "Infecções e gravidez"
+    },
     "Teste rápido de HIV": {
       "normal": "não reagente.",
       "grupo": "Infecções e gravidez"
@@ -169,6 +175,11 @@
       "normal": "menos de 5 eventos por hora.",
       "grupo": "Imagem, coração e sono",
       "demora": 70
+    },
+    "Espirometria": {
+      "normal": "dentro do esperado para a idade e a altura.",
+      "grupo": "Imagem, coração e sono",
+      "demora": 14
     }
   },
   "cuidados": {
@@ -190,6 +201,7 @@
       "Orientar a não dirigir com sono",
       "Registrar reação a remédio",
       "Camisinha até o resultado",
+      "Máscara e janela aberta",
       "Sem esporte de contato",
       "Parar o esporte até a avaliação",
       "Evitar esforço e direção",
@@ -212,10 +224,13 @@
       "Pesar-se todo dia",
       "Marcar a borda com caneta",
       "Tratar a micose dos pés",
-      "Trocar o método contraceptivo"
+      "Trocar o método contraceptivo",
+      "Mel e líquidos mornos",
+      "Apoiar a parada do cigarro"
     ],
     "Rede": [
       "Visita do agente de saúde",
+      "Examinar quem mora junto",
       "Encaminhar ao dentista",
       "Carta para o dentista",
       "Adiar o dentista até o exame",

@@ -570,7 +570,8 @@
         "andar": {
           "vel": 0.95,
           "tonteia": 0
-        }
+        },
+        "abdome": []
       },
       {
         "nome": "sangrou",
@@ -789,7 +790,8 @@
         },
         "exame": {
           "Abdome": "Indolor."
-        }
+        },
+        "abdome": []
       },
       {
         "nome": "otimo",
@@ -888,7 +890,8 @@
         },
         "exame": {
           "Abdome": "Indolor."
-        }
+        },
+        "abdome": []
       },
       {
         "nome": "igual",
@@ -1032,5 +1035,15 @@
   "coracao": {
     "ritmo": "regular",
     "achados": []
-  }
+  },
+  "torax": [],
+  "abdome": [
+    {
+      "ponto": "epigastrio",
+      "sente": "Dói de leve ao apertar. A barriga continua macia.",
+      "dor": 1,
+      "defesa": false,
+      "solta": "não piora"
+    }
+  ]
 }

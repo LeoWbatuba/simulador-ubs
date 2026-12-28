@@ -6,15 +6,16 @@ Atualizado em 28 de dezembro de 2026. Entregue uma versão jogável depois de ca
 
 Ordem pedida por Leonardo em 28/12, à noite: **exame físico primeiro**, depois as marchas.
 
-Pronto em 28/12: a **ausculta cardíaca**. A pessoa vai à maca, troca de roupa atrás da cortina, deita, vira de lado, senta, inclina e fica em pé. Você põe o estetoscópio em sete lugares, troca de peça, pede manobras, sente o pulso e descreve o que ouviu. Todos os pacientes têm um coração próprio, e entraram os seis do lote 12.
+Pronto em 28/12:
 
-Falta do exame físico, nesta ordem, com os textos prontos em `docs/casos/torax-e-abdome.md` e `lote-13-tosse.md`:
+- **Ausculta cardíaca.** A pessoa vai à maca, troca de roupa atrás da cortina, deita, vira de lado, senta, inclina e fica em pé. Você põe o estetoscópio em sete lugares, troca de peça, pede manobras, sente o pulso e descreve o que ouviu. Todos os pacientes têm um coração próprio, e entraram os seis do lote 12.
+- **Exame do pulmão.** De costas e de frente, em onze pontos: ouvir, bater com o dedo e sentir a voz com as duas mãos. A pessoa respira fundo, sopra, tosse e diz trinta e três. Todos os pacientes têm um pulmão próprio, e entraram os seis do lote 13.
 
-1. **Ausculta pulmonar**, com lugares na frente e nas costas, comparando os lados.
-2. **Percussão** do tórax e **frêmito**.
-3. **Abdome**: olhar, ouvir, percutir e palpar.
-4. **Pernas**: inchaço, panturrilhas e pulsos.
-5. **Lote 13**, que pede itens novos no catálogo. O armário está cheio, com 40 remédios: `ESTANTE`, em `unidade.gd`, precisa crescer.
+Falta do exame físico, nesta ordem, com os textos prontos em `docs/casos/torax-e-abdome.md`:
+
+1. **Abdome**: olhar, ouvir, percutir e palpar, com o lugar que dói por último.
+2. **Pernas**: inchaço, panturrilhas e pulsos.
+3. **Veias do pescoço** e **garganta**.
 
 ## 1. O que sobrou dos 18 pacientes
 
@@ -56,12 +57,12 @@ Os textos estão em `docs/casos/`, nos arquivos `receitas.md`, `ausculta.md`, `u
 
 ## 5. Verbetes
 
-O "?" tem doze textos: onze do primeiro caso e a ausculta do coração. Os pacientes seguintes quase não têm verbete.
+O "?" tem treze textos: onze do primeiro caso, a ausculta do coração e o exame do pulmão. Os pacientes seguintes quase não têm verbete.
 
 ## 6. O que nunca foi conferido
 
 - Conteúdo clínico lido por médico ou docente.
-- Som: quem programou não ouve os arquivos. Os do coração são sintéticos, conferidos só pelo desenho da onda. Falta comparar com gravações reais, como as do [CirCor DigiScope](https://physionet.org/content/circor-heart-sound/1.0.3/) (licença ODC-BY), e com o ouvido de um professor.
+- Som: quem programou não ouve os arquivos. Os do coração e do pulmão são sintéticos, conferidos só pelo desenho da onda. Falta comparar com gravações reais, como as do [CirCor DigiScope](https://physionet.org/content/circor-heart-sound/1.0.3/) (coração, licença ODC-BY) e as de [Fraiwan e colaboradores](https://doi.org/10.17632/jwyy9np4gv.3) (pulmão, licença CC BY 4.0), e com o ouvido de um professor.
 - Fluidez numa placa de vídeo de verdade e a passagem para tela cheia pelo F11 no Windows.
 - Rename 2026, lista detalhada.
 - "Doutor, é rapidinho", no lote 1, supõe o gênero de quem joga.

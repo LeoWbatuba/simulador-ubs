@@ -799,5 +799,16 @@
   "coracao": {
     "ritmo": "regular",
     "achados": []
-  }
+  },
+  "torax": [],
+  "abdome": [
+    {
+      "ponto": "epigastrio",
+      "sente": "Resistência funda, mal delimitada. A batida é um pouco surda. Incomoda pouco.",
+      "percussao": "submacico",
+      "dor": 1,
+      "defesa": false,
+      "solta": "não piora"
+    }
+  ]
 }

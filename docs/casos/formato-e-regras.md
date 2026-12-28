@@ -92,7 +92,10 @@ As perguntas ficam em grupos, como “Consulta”:
 - `altura`: tamanho do corpo em relação ao de um adulto. Caio usa 0,84.
 - `exame_depois`: `{"Eletro repetido": "Eletro na hora"}` deixa o primeiro apagado até o segundo ser feito.
 
-- `na_cadeira`: a frase de quem hoje não pode ir à maca, dita quando você a chama. A ausculta é feita sentada.
+- `na_cadeira`: a frase de quem hoje não pode ir à maca, dita quando você a chama. O exame é feito sentado.
+- `nao_deita`: a frase de quem vai à maca e não consegue deitar. Vale só para a consulta em que está escrita. Davi usa.
+- `torax`: o que há no pulmão. Lista vazia é pulmão normal, e só se escreve o ponto alterado: `ponto` (os nomes estão em `scripts/pulmao.gd`), `murmurio` (0 a 1), `respiracao` (`vesicular` ou `bronquica`), `expiracao` (quantas vezes mais demorada), `percussao` (`claro`, `submacico`, `macico` ou `hipersonoro`), `fremito` (1 é o normal), `voz` (`abafada` ou `egofonia`), `sons` (`estalos_finos`, `estalos_grossos`, `sibilos`, `roncos` ou `estridor`, com `fase`, `inicio`, `fim` e `volume` ou `quantidade`) e `manobras`. Fica em `gerador/torax.py`, que lê `torax_e_abdome.json`. O texto de `exame["Ausculta pulmonar"]` precisa dizer a mesma coisa.
+- `abdome`: o que há na barriga, no formato de [torax-e-abdome.md](torax-e-abdome.md). Já está nos dados, e a tela ainda não existe.
 - `coracao`: o que o estetoscópio ouve. `ritmo` (`regular`, `irregular` ou `adiantados`), `achados` (cada um com `som`, um dos nomes de `SONS` em `gerador/coracao.py`, e o `grau` do sopro), `b1` e `b2` (volume das bulhas), `volume`, `pulso`, `pulso_no_punho` (quantas batidas chegam ao punho) e `recusa` (`{"agachar": "o motivo"}`). Sem o campo, o coração é normal. A frequência vem de `pressao`. Os corações ficam em `PACIENTES` e `VOLTAS`, no mesmo arquivo, e o texto de `exame["Ausculta cardíaca"]` precisa dizer a mesma coisa, sem dar o nome.
 
 Em `dados/condutas.json`, cada exame tem um `grupo`, que é o título que abre e fecha na aba Plano.
@@ -111,6 +114,7 @@ Em `dados/condutas.json`, cada exame tem um `grupo`, que é o título que abre e
 | `parou` | Largou o tratamento. |
 | `quem_fala` | Outra pessoa responde por ela. |
 | `coracao` | Só os campos do coração que mudaram. |
+| `torax`, `abdome` | A lista inteira daquele dia. Vazia quer dizer que normalizou; ausente, que está como na primeira vez. |
 | `em_uso`, `doses` | Remédios que outro serviço começou desde a última vez. Continuam nas consultas seguintes. |
 | `fechadas` | Respostas de quem não tem confiança para contar. |
 

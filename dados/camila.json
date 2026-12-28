@@ -624,7 +624,15 @@
         "exame": {
           "Abdome": "Útero menor que o esperado para a idade gestacional, sem contrações.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos. Sopro suave e curto no meio da sístole, no segundo espaço à esquerda. FC 84 bpm."
-        }
+        },
+        "abdome": [
+          {
+            "ponto": "hipogastrio",
+            "sente": "Firme e arredondado, e termina antes do umbigo. Não endurece durante o exame.",
+            "percussao": "macico",
+            "dor": 0
+          }
+        ]
       },
       {
         "nome": "liquido_voltou",
@@ -870,6 +878,21 @@
       }
     ]
   },
+  "torax": [],
+  "abdome": [
+    {
+      "ponto": "mesogastrio",
+      "sente": "Firme e arredondado até a altura do umbigo. Ali a batida é surda.",
+      "percussao": "macico",
+      "dor": 0
+    },
+    {
+      "ponto": "hipogastrio",
+      "sente": "Continua firme e surdo até o púbis. Não endurece durante o exame.",
+      "percussao": "macico",
+      "dor": 0
+    }
+  ],
   "andar": {
     "vel": 0.95
   }

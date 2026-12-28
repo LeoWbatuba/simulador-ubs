@@ -1,0 +1,984 @@
+{
+  "id": "janete",
+  "nome": "Janete",
+  "identificacao": "Janete, 35 anos, costureira",
+  "retrato": "res://arte/janete.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Tosse",
+  "falas": [
+    [
+      "neutro",
+      "É só uma tosse. Me passa um xarope?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 108,
+    "diastolica": 68,
+    "frequencia": 96
+  },
+  "balanca": "Balança: peso 49 kg, altura 1,60 m, IMC 19,1 kg/m²",
+  "recepcao": "Recepção: Janete, 35 anos, feminino, costureira. Quer xarope para tosse.",
+  "historico": "Junho de 2025, enfermagem da UBS: preventivo colhido. Peso 54 kg.",
+  "exame": {
+    "Estado geral": "Magra, roupa larga, para no meio da frase. Orientada.",
+    "Garganta e nariz": "Sem alterações.",
+    "Traqueia e pescoço": "Traqueia no meio. Pescoço sem caroços.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 96 bpm.",
+    "Ausculta pulmonar": "Base esquerda: não se ouve o ar, a batida é surda e a voz não chega à mão. Logo acima, a voz sai anasalada. À direita, limpo.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Temperatura e SpO2": "Temperatura 37,8 °C. FR 20 irpm. Saturação 95% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "febre": "febre e peso",
+    "fuma": "contato com tuberculose",
+    "Ausculta pulmonar": "o pulmão, com a batida e a voz"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "O que imagina que seja",
+        "curto": "E o que acha que é?",
+        "pergunta": "O que você acha que é?",
+        "resposta": "Pó de tecido.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Desde quando tosse",
+        "pergunta": "Há quanto tempo? Como começou?",
+        "resposta": "Umas cinco semanas. Foi chegando.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Quando começou? Foi aos poucos ou de uma vez?"
+          ],
+          [
+            "Quantos dias",
+            "Tosse há quantos dias, ou semanas?"
+          ]
+        ]
+      },
+      {
+        "id": "catarro",
+        "rotulo": "Catarro e sangue",
+        "pergunta": "Sai catarro? Já veio sangue?",
+        "resposta": "Nada. É seca.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que sai",
+            "Sai alguma coisa quando tosse? De que cor?"
+          ],
+          [
+            "A cor do catarro",
+            "Tem catarro? Já viu sangue nele?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre, suor e peso",
+        "pergunta": "Teve febre, suor à noite ou emagreceu?",
+        "resposta": "Fico quente no fim da tarde. A saia está caindo.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O corpo",
+            "E no resto do corpo: febre, suor, perda de peso?"
+          ],
+          [
+            "Febre e peso",
+            "Esquentou à noite? A roupa ficou larga?"
+          ]
+        ]
+      },
+      {
+        "id": "ar",
+        "rotulo": "Falta de ar e dor",
+        "pergunta": "Falta ar? Dói para respirar?",
+        "resposta": "Subindo a escada, um pouco. No começo doía deste lado. Depois parou de doer.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fôlego",
+            "E o fôlego? Dói quando puxa o ar?"
+          ],
+          [
+            "Dor no peito",
+            "Sente dor no peito ou falta de ar?"
+          ]
+        ]
+      },
+      {
+        "id": "piora",
+        "rotulo": "O que piora",
+        "pergunta": "Piora à noite, com riso, frio ou correndo?",
+        "resposta": "Tanto faz.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando tosse mais",
+            "Em que hora ou situação tosse mais?"
+          ],
+          [
+            "Noite e riso",
+            "E de madrugada? E quando ri ou corre?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios",
+        "pergunta": "Que remédios usa? Algum é novo?",
+        "resposta": "Um xarope da vizinha. Dois vidros.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que toma",
+            "O que toma, com ou sem receita?"
+          ],
+          [
+            "A sacola",
+            "Trouxe os remédios? Trocaram algum?"
+          ]
+        ]
+      },
+      {
+        "id": "fuma",
+        "rotulo": "Cigarro e contatos",
+        "pergunta": "Fuma? Alguém perto teve tuberculose?",
+        "resposta": "Não fumo. Meu primo, que mora nos fundos, tomou remédio do posto por seis meses.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fumaça e casa",
+            "Tem fumaça em casa? Alguém perto tratou tuberculose?"
+          ],
+          [
+            "Quem está perto",
+            "Alguém da casa ou do trabalho tosse há semanas?"
+          ]
+        ]
+      },
+      {
+        "id": "reacao",
+        "rotulo": "Reação a remédio",
+        "pergunta": "Já passou mal com algum remédio?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Alergia",
+            "Tem alergia a algum remédio?"
+          ],
+          [
+            "Remédio que fez mal",
+            "Algum remédio já fez mal?"
+          ]
+        ]
+      },
+      {
+        "id": "p_dor",
+        "rotulo": "Quando parou de doer",
+        "curto": "Quando parou de doer?",
+        "pergunta": "Quando foi que parou de doer?",
+        "resposta": "Faz dez dias. Achei que era bom sinal.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "ar"
+      },
+      {
+        "id": "p_contato",
+        "rotulo": "Quem foi examinado",
+        "curto": "E a família do primo?",
+        "pergunta": "Alguém da casa foi examinado na época?",
+        "resposta": "Chamaram. Eu estava com encomenda.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "fuma"
+      },
+      {
+        "id": "p_peso",
+        "rotulo": "Quanto emagreceu",
+        "curto": "Quanto emagreceu?",
+        "pergunta": "Quanto emagreceu?",
+        "resposta": "Apertei três saias. As minhas.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "febre"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "tempo",
+      "febre",
+      "ar",
+      "fuma"
+    ],
+    "principal": {
+      "Derrame pleural": {
+        "vale": 1
+      },
+      "Tuberculose": {
+        "vale": 0.8,
+        "nota": "É a causa mais provável. Dizer que há líquido na pleura é o que explica o exame e pede a punção."
+      },
+      "Pneumonia": {
+        "vale": 0.3,
+        "nota": "Batida surda com voz que some não é pulmão cheio. É pulmão afastado da mão."
+      }
+    },
+    "porque": "Cinco semanas de tosse seca, febre no fim da tarde, cinco quilos a menos e um primo que tratou tuberculose. Doía quando as duas folhas da pleura se esfregavam. O líquido separou as duas, e a dor sumiu. Parar de doer não era melhora.",
+    "seguranca": [
+      {
+        "texto": "bater ou sentir a voz, além de ouvir",
+        "porque": "Só com o estetoscópio, silêncio pode ser água ou ar.",
+        "quando": {
+          "examinou": [
+            "Ausculta pulmonar"
+          ]
+        }
+      },
+      {
+        "texto": "punção com prioridade, ou hospital hoje",
+        "porque": "Derrame novo sem causa clara se punciona. É o líquido que diz o que é.",
+        "quando": {
+          "qualquer": [
+            {
+              "cuidado": [
+                "Chamar o SAMU agora",
+                "Enviar ao hospital hoje"
+              ]
+            },
+            {
+              "cuidado": [
+                "Encaminhar ao especialista"
+              ],
+              "qualquer": [
+                {
+                  "cuidado": [
+                    "Pedir com prioridade e acompanhar"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "nenhum antibiótico às cegas",
+        "porque": "Trata uma pneumonia que ela não tem e adia o que ela tem.",
+        "quando": {
+          "sem_remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "radiografia",
+        "porque": "Mostra o tamanho do derrame e se o pulmão também está doente.",
+        "quando": {
+          "exame": [
+            "Radiografia"
+          ]
+        }
+      },
+      {
+        "texto": "teste rápido de HIV",
+        "porque": "Toda suspeita de tuberculose pede um.",
+        "quando": {
+          "exame": [
+            "Teste rápido de HIV"
+          ]
+        }
+      },
+      {
+        "texto": "exame de escarro para tuberculose",
+        "porque": "Se vier catarro, vale tentar. Mas na pleura há poucos bacilos: negativo não afasta nada.",
+        "quando": {
+          "exame": [
+            "Teste molecular para tuberculose"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar e chamar quem mora com ela",
+        "porque": "Alguém passou para ela, e ela pode passar para outros.",
+        "quando": {
+          "cuidado": [
+            "Examinar quem mora junto"
+          ]
+        }
+      },
+      {
+        "texto": "máscara e janela aberta até sair o resultado",
+        "porque": "Sem a radiografia, não se sabe se o pulmão transmite.",
+        "quando": {
+          "cuidado": [
+            "Máscara e janela aberta"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "xarope",
+        "porque": "Seria o terceiro vidro.",
+        "quando": {
+          "remedio": [
+            "Xarope de guaco"
+          ]
+        }
+      },
+      {
+        "texto": "pedir só o escarro e esperar",
+        "porque": "Um resultado negativo aqui não quer dizer que está tudo bem.",
+        "quando": {
+          "exame": [
+            "Teste molecular para tuberculose"
+          ],
+          "sem_exame": [
+            "Radiografia"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje",
+            "Encaminhar ao especialista"
+          ]
+        }
+      },
+      {
+        "texto": "antibiótico para pneumonia",
+        "porque": "A voz some na mão. Não é pneumonia.",
+        "quando": {
+          "remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Tuberculose": {
+        "porque": "É a hipótese que explica o líquido. A pergunta sobre o primo dá a pressa.",
+        "pista": [
+          "fuma",
+          "febre",
+          "tempo"
+        ]
+      },
+      "Pneumonia": {
+        "porque": "Também dá febre e batida surda. A voz chegaria mais forte na mão, e a dela some.",
+        "pista": [
+          "Ausculta pulmonar"
+        ]
+      },
+      "Câncer": {
+        "porque": "Também emagrece e junta líquido. Por isso o líquido precisa ser examinado, e não adivinhado.",
+        "pista": [
+          "febre"
+        ]
+      }
+    },
+    "dados_do_exame": [
+      "Ausculta pulmonar"
+    ],
+    "mapa": {
+      "Derrame pleural": [
+        "+ar",
+        "+Ausculta pulmonar"
+      ],
+      "Tuberculose": [
+        "+fuma",
+        "+febre",
+        "+tempo"
+      ],
+      "Pneumonia": [
+        "+febre",
+        "-Ausculta pulmonar"
+      ],
+      "Câncer": [
+        "+febre"
+      ]
+    }
+  },
+  "exames": {
+    "Radiografia": "líquido até o meio do pulmão esquerdo. Pulmão direito limpo.",
+    "Teste rápido de HIV": "não reagente.",
+    "Teste molecular para tuberculose": "não detectado. Pouco escarro.",
+    "Hemograma": "hemoglobina 11,2 g/dL (referência 12 a 16).",
+    "ECG": "ritmo sinusal, FC 96 bpm."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "febre, falta de ar e peso",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "tratando",
+        "quando": {
+          "qualquer": [
+            {
+              "cuidado": [
+                "Chamar o SAMU agora",
+                "Enviar ao hospital hoje"
+              ]
+            },
+            {
+              "cuidado": [
+                "Encaminhar ao especialista"
+              ],
+              "qualquer": [
+                {
+                  "cuidado": [
+                    "Pedir com prioridade e acompanhar"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Tiraram um litro das minhas costas. E deram nome ao bicho."
+          ]
+        ],
+        "respostas": {
+          "r_tosse": [
+            "Quase não tusso mais.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Os quatro comprimidos juntos, todo dia. A enfermeira olha eu tomar.",
+            "neutro"
+          ],
+          "r_novo": [
+            "A febre passou na segunda semana. Já como.",
+            "sorriso"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_tosse",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "acompanhar as doses de perto",
+              "porque": "São seis meses, e ela vai se sentir bem no segundo.",
+              "quando": {
+                "cuidado": [
+                  "Visita do agente de saúde",
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            },
+            {
+              "texto": "examinar quem mora com ela",
+              "porque": "O primo tratou. Os outros nunca foram vistos.",
+              "quando": {
+                "cuidado": [
+                  "Examinar quem mora junto"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "combinar o que faz voltar antes",
+              "porque": "Pele amarela, enjoo que não passa, vista embaçada: são efeitos dos comprimidos.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes",
+                  "Registrar reação a remédio"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "suspender porque melhorou",
+              "porque": "Parar antes de seis meses cria bacilo resistente.",
+              "quando": {
+                "cuidado": [
+                  "Retirada aos poucos, com plano"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Tuberculose": {
+              "vale": 1
+            },
+            "Derrame pleural": {
+              "vale": 0.6,
+              "nota": "O líquido foi o caminho. O que se trata é a tuberculose."
+            }
+          },
+          "porque": "O líquido tinha muita proteína, linfócitos e adenosina deaminase de 62 U/L. Com cinco semanas de febre e um contato em casa, basta para tratar como tuberculose da pleura."
+        },
+        "demora": 28,
+        "exame": {
+          "Estado geral": "Magra, sorri, fala sem parar para respirar. Orientada.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm.",
+          "Ausculta pulmonar": "Na base esquerda o ar entra um pouco menos. No resto, limpo.",
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 112,
+          "diastolica": 72,
+          "frequencia": 80
+        },
+        "balanca": "Balança: peso 50 kg, altura 1,60 m, IMC 19,7 kg/m²",
+        "torax": [
+          {
+            "ponto": "base_costas_esquerdo",
+            "murmurio": 0.6,
+            "percussao": "submacico",
+            "fremito": 0.6
+          }
+        ]
+      },
+      {
+        "nome": "sentada",
+        "quando": {
+          "remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Agora só durmo sentada."
+          ]
+        ],
+        "respostas": {
+          "r_tosse": [
+            "Igual. O fôlego é que foi embora.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O antibiótico, até o fim. Aí meu primo me levou ao hospital.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Febre toda tarde. Mais dois quilos.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_tosse",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "acompanhar as doses de perto",
+              "porque": "O tratamento de seis meses começou anteontem.",
+              "quando": {
+                "cuidado": [
+                  "Visita do agente de saúde",
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            },
+            {
+              "texto": "examinar quem mora com ela",
+              "porque": "Já são mais três semanas de convívio.",
+              "quando": {
+                "cuidado": [
+                  "Examinar quem mora junto"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "reconhecer o atraso",
+              "porque": "Ela confiou na receita.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "outro antibiótico comum",
+              "porque": "O diagnóstico já está feito.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Derrame pleural": {
+              "vale": 1
+            },
+            "Tuberculose": {
+              "vale": 1
+            }
+          },
+          "porque": "O antibiótico comum não alcança o bacilo, e o líquido continuou a crescer. No hospital foi puncionada no mesmo dia. Está voltando para fazer o tratamento aqui."
+        },
+        "demora": 21,
+        "exame": {
+          "Estado geral": "Muito magra, cansa ao falar. Orientada.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 104 bpm.",
+          "Ausculta pulmonar": "À esquerda, até o meio das costas, não se ouve o ar, a batida é surda e a voz não chega à mão. À direita, limpo.",
+          "Temperatura e SpO2": "Temperatura 37,6 °C. FR 24 irpm. Saturação 93% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 104,
+          "diastolica": 64,
+          "frequencia": 104
+        },
+        "balanca": "Balança: peso 47 kg, altura 1,60 m, IMC 18,4 kg/m²",
+        "andar": {
+          "vel": 0.7,
+          "folego": 2.6
+        },
+        "torax": [
+          {
+            "ponto": "base_costas_esquerdo",
+            "murmurio": 0,
+            "percussao": "macico",
+            "fremito": 0
+          },
+          {
+            "ponto": "meio_costas_esquerdo",
+            "murmurio": 0,
+            "percussao": "macico",
+            "fremito": 0
+          },
+          {
+            "ponto": "lado_esquerdo",
+            "murmurio": 0,
+            "percussao": "macico",
+            "fremito": 0
+          },
+          {
+            "ponto": "apice_costas_esquerdo",
+            "murmurio": 0.9,
+            "voz": "egofonia"
+          }
+        ]
+      },
+      {
+        "nome": "achada",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "A moça da saúde foi me buscar em casa. Eu não vinha."
+          ]
+        ],
+        "respostas": {
+          "r_tosse": [
+            "A mesma. Seca.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Terminei o vidro. Abri outro.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Quente toda tarde. Mais quatro quilos.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_tosse",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "punção com prioridade, ou hospital hoje",
+              "porque": "Agora já não é prioridade, é atraso.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Chamar o SAMU agora",
+                      "Enviar ao hospital hoje"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Encaminhar ao especialista"
+                    ],
+                    "qualquer": [
+                      {
+                        "cuidado": [
+                          "Pedir com prioridade e acompanhar"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "nenhum antibiótico às cegas",
+              "porque": "Continua valendo.",
+              "quando": {
+                "sem_remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "radiografia e teste de HIV",
+              "porque": "Seguem faltando.",
+              "quando": {
+                "exame": [
+                  "Radiografia",
+                  "Teste rápido de HIV"
+                ]
+              }
+            },
+            {
+              "texto": "examinar quem mora com ela",
+              "porque": "O primo e quem divide o quintal.",
+              "quando": {
+                "cuidado": [
+                  "Examinar quem mora junto"
+                ]
+              }
+            },
+            {
+              "texto": "máscara e janela aberta",
+              "porque": "Até saber se o pulmão também está doente.",
+              "quando": {
+                "cuidado": [
+                  "Máscara e janela aberta"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "xarope",
+              "porque": "Seria o quarto.",
+              "quando": {
+                "remedio": [
+                  "Xarope de guaco"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Derrame pleural": {
+              "vale": 1
+            },
+            "Tuberculose": {
+              "vale": 0.8,
+              "nota": "É a causa mais provável. O líquido é o que se encontra e se punciona hoje."
+            }
+          },
+          "porque": "Passou mais um mês, e o que havia no lado esquerdo continua lá. Foi a agente de saúde que estranhou a saia."
+        },
+        "demora": 28,
+        "exame": {
+          "Estado geral": "Muito magra, para no meio da frase. Orientada.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 102 bpm.",
+          "Temperatura e SpO2": "Temperatura 37,9 °C. FR 22 irpm. Saturação 94% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 102,
+          "diastolica": 64,
+          "frequencia": 102
+        },
+        "balanca": "Balança: peso 45 kg, altura 1,60 m, IMC 17,6 kg/m²",
+        "andar": {
+          "vel": 0.75,
+          "folego": 3
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_tosse",
+        "rotulo": "Tosse",
+        "pergunta": "Como está a tosse?",
+        "outras": [
+          [
+            "Tossir",
+            "E a tosse, melhorou ou piorou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Ar, febre e peso",
+        "pergunta": "Teve febre, falta de ar ou emagreceu?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu febre, falta de ar ou outra coisa?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "8a5a6e",
+    "pele": "ecc9b0",
+    "sapato": "6d4a55"
+  },
+  "braco": {
+    "circunferencia": 23
+  },
+  "andar": {
+    "vel": 0.85,
+    "folego": 4.5
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "torax": [
+    {
+      "ponto": "base_costas_esquerdo",
+      "murmurio": 0,
+      "percussao": "macico",
+      "fremito": 0
+    },
+    {
+      "ponto": "lado_esquerdo",
+      "murmurio": 0.4,
+      "percussao": "submacico",
+      "fremito": 0.5
+    },
+    {
+      "ponto": "meio_costas_esquerdo",
+      "murmurio": 0.9,
+      "percussao": "claro",
+      "fremito": 1,
+      "voz": "egofonia"
+    }
+  ],
+  "abdome": []
+}

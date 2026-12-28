@@ -2584,5 +2584,7 @@
   "coracao": {
     "ritmo": "regular",
     "achados": []
-  }
+  },
+  "torax": [],
+  "abdome": []
 }

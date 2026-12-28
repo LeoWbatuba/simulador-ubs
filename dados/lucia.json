@@ -1030,5 +1030,15 @@
   "coracao": {
     "ritmo": "regular",
     "achados": []
-  }
+  },
+  "torax": [],
+  "abdome": [
+    {
+      "ponto": "epigastrio",
+      "sente": "Dói de leve ao apertar. A barriga continua macia.",
+      "dor": 1,
+      "defesa": false,
+      "solta": "não piora"
+    }
+  ]
 }

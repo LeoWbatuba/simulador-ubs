@@ -23,6 +23,7 @@ DIUR=[FURO,HCTZ]
 COMO="Ensinar como tomar ou usar"; CARTA="Carta com o quadro e os horários"; COMPANHIA="Repouso e companhia até o socorro"; PRESSA_EX="Pedir com prioridade e acompanhar"
 ESPORTE="Sem esporte de contato"; CAMISINHA="Camisinha até o resultado"; SAE="Vincular ao serviço de HIV"
 PARAR="Parar o esporte até a avaliação"; LIBERA="Liberar o esporte por escrito"; EVITA="Evitar esforço e direção"; PARENTES="Avaliar pais, irmãos e filhos"; CDENT="Carta para o dentista"; ADIA="Adiar o dentista até o exame"
+MEL="Mel e líquidos mornos"; MASC="Máscara e janela aberta"; CONTATO="Examinar quem mora junto"; FUMO="Apoiar a parada do cigarro"
 JANTAR="Cabeceira alta e jantar cedo"; MEIA="Meia de compressão"; ELEVAR="Elevar as pernas"; PESAR="Pesar-se todo dia"; CANETA="Marcar a borda com caneta"; FRIEIRA="Tratar a micose dos pés"; METODO="Trocar o método contraceptivo"
 def temp(t,fr,sat): return "Temperatura %s °C. FR %d irpm. Saturação %d%% em ar ambiente."%(t,fr,sat)
 def cor(fc,t="Ritmo regular em 2 tempos, sem sopros."): return "%s FC %d bpm."%(t,fc)

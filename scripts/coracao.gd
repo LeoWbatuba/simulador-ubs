@@ -46,9 +46,9 @@ func _init(coracao: Dictionary, frequencia: float, semente := 0) -> void:
 	_sorte.seed = semente
 	_proxima = int(T * 0.25)
 
-static func som(nome: String) -> PackedFloat32Array:
+static func som(nome: String, pasta := "coracao") -> PackedFloat32Array: # a pasta também pode ser "pulmao"
 	if not _banco.has(nome):
-		var bruto: PackedByteArray = (load("res://arte/sons/coracao/%s.wav" % nome) as AudioStreamWAV).data
+		var bruto: PackedByteArray = (load("res://arte/sons/%s/%s.wav" % [pasta, nome]) as AudioStreamWAV).data
 		var x := PackedFloat32Array()
 		x.resize(bruto.size() / 2)
 		for i in x.size():

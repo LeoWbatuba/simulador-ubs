@@ -54,7 +54,7 @@ var jeitos_usados := {} # id: qual das formas deu certo
 var reagidas: Array[String] = []
 var dificuldade := "simples" # a de quando a consulta começou: simples, media ou dificil
 var medidas: Array = [] # cada medida da pressão: {s, d, zero, tecnica}
-var ausculta := {} # o que você descreveu do coração (Descricao) e por onde passou o estetoscópio
+var descritos := {} # exame: o que você descreveu dele (Descricao, Torax) e como o fez
 var vinculo := 0 # confiança da pessoa em você; passa de uma consulta para a outra
 
 func _init(caminho_caso: String, raiz := "user://pacientes", qual := 1, quando := "") -> void:
@@ -130,8 +130,11 @@ func _virar_retorno() -> void: # troca falas, respostas e exame pela versão que
 	caso.pressao = v.get("pressao", caso.pressao)
 	for c: String in ["braco", "andar", "coracao"]:
 		caso[c] = caso.get(c, {}).merged(v.get(c, {}), true)
+	for c: String in ["torax", "abdome"]: # aqui a volta traz a lista inteira, e a vazia quer dizer que normalizou
+		caso[c] = v.get(c, caso.get(c, []))
 	caso.balanca = v.get("balanca", caso.balanca)
 	caso.doses = caso.get("doses", {}).merged(v.get("doses", {}), true)
+	caso.erase("nao_deita") # era daquele dia
 	if v.has("na_cadeira"): # hoje não consegue ir à maca; é também o que ela responde
 		caso.na_cadeira = v.na_cadeira
 	caso.recepcao = "Recepção: %s. Retorno, %d dias depois da última consulta." % [caso.identificacao, Agenda.entre(_data_de(numero - 1), data)]
@@ -399,10 +402,13 @@ func coracao() -> Dictionary: # o da pessoa, com cada som já por extenso
 	c.achados = c.get("achados", []).map(func(a: Dictionary) -> Dictionary: return a.merged(sons[a.som]))
 	return c
 
-func auscultar(d: Dictionary) -> void: # o achado é o que você descreveu, e o último vale
-	ausculta = d
-	achados.assign(achados.filter(func(a: String) -> bool: return not do_exame(a, "Ausculta cardíaca")))
-	achar("Ausculta cardíaca: " + Descricao.em_texto(d, int(caso.pressao.frequencia)))
+func descrever(e: String, d: Dictionary) -> void: # o achado é o que você descreveu, e o último vale
+	descritos[e] = d
+	achados.assign(achados.filter(func(a: String) -> bool: return not do_exame(a, e)))
+	achar("%s: %s" % [e, Descricao.em_texto(d, int(caso.pressao.frequencia)) if e == "Ausculta cardíaca" else Torax.em_texto(d)])
+
+func comparar_descrito(e: String) -> Dictionary: # {vale: 0 a 1, texto}
+	return Descricao.corrigir(descritos[e], coracao()) if e == "Ausculta cardíaca" else Torax.corrigir(descritos[e], caso.get("torax", []))
 
 func pressao_medida() -> String:
 	var n := medidas.size()
@@ -453,7 +459,7 @@ func recomecar() -> bool:
 	jeitos_usados.clear()
 	reagidas.clear()
 	medidas.clear()
-	ausculta = {}
+	descritos = {}
 	vinculo = _vinculo_anterior()
 	anotacoes = ""
 	_limpar()
@@ -475,7 +481,7 @@ func salvar() -> bool:
 	if f == null:
 		return false
 	var d := {"data": data, "achados": achados, "prontuario": prontuario, "anotacoes": anotacoes, "perguntas": perguntas, "verbetes": verbetes,
-		"mal_perguntadas": mal_perguntadas, "jeitos_usados": jeitos_usados, "reagidas": reagidas, "vinculo": vinculo, "dificuldade": dificuldade, "medidas": medidas, "ausculta": ausculta}
+		"mal_perguntadas": mal_perguntadas, "jeitos_usados": jeitos_usados, "reagidas": reagidas, "vinculo": vinculo, "dificuldade": dificuldade, "medidas": medidas, "descritos": descritos}
 	if conduta: # só existe depois de encerrar
 		d.conduta = conduta
 		d.parou = parou
@@ -525,7 +531,7 @@ func _carregar() -> void:
 	jeitos_usados = d.get("jeitos_usados", {})
 	reagidas.assign(d.get("reagidas", []))
 	medidas = d.get("medidas", [])
-	ausculta = d.get("ausculta", {})
+	descritos = d.get("descritos", {"Ausculta cardíaca": d.ausculta} if d.get("ausculta") else {})
 	vinculo = int(d.get("vinculo", vinculo))
 	dificuldade = d.get("dificuldade", dificuldade)
 	var guardado: Dictionary = d.get("prontuario", {})

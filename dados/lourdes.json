@@ -1939,6 +1939,33 @@
           "PHQ-9": "15 de 27.",
           "Mini-Exame": "22 de 30."
         },
+        "abdome": [
+          {
+            "ponto": "mesogastrio",
+            "sente": "A batida soa oca, como um tambor.",
+            "percussao": "timpanico_alto",
+            "dor": 0
+          },
+          {
+            "ponto": "flanco_direito",
+            "sente": "A batida soa oca, como um tambor.",
+            "percussao": "timpanico_alto",
+            "dor": 0
+          },
+          {
+            "ponto": "flanco_esquerdo",
+            "sente": "A batida soa oca, como um tambor.",
+            "percussao": "timpanico_alto",
+            "dor": 0
+          },
+          {
+            "ponto": "hipogastrio",
+            "sente": "Uma bola lisa acima do púbis. A batida ali é surda, e apertar dá vontade de urinar.",
+            "percussao": "macico",
+            "dor": 1,
+            "defesa": false
+          }
+        ],
         "andar": {
           "vel": 0.65,
           "tonteia": 1.8
@@ -3015,6 +3042,27 @@
     "ritmo": "regular",
     "achados": []
   },
+  "torax": [],
+  "abdome": [
+    {
+      "ponto": "mesogastrio",
+      "sente": "A batida soa oca, como um tambor.",
+      "percussao": "timpanico_alto",
+      "dor": 0
+    },
+    {
+      "ponto": "flanco_direito",
+      "sente": "A batida soa oca, como um tambor.",
+      "percussao": "timpanico_alto",
+      "dor": 0
+    },
+    {
+      "ponto": "flanco_esquerdo",
+      "sente": "A batida soa oca, como um tambor.",
+      "percussao": "timpanico_alto",
+      "dor": 0
+    }
+  ],
   "andar": {
     "vel": 0.72,
     "levanta": 1.0,

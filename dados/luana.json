@@ -719,7 +719,8 @@
           "manca": 0.4,
           "folego": 2.6
         },
-        "na_cadeira": "Se eu levantar, me falta o ar."
+        "na_cadeira": "Se eu levantar, me falta o ar.",
+        "torax": []
       },
       {
         "nome": "recuperou",
@@ -886,5 +887,7 @@
   "coracao": {
     "ritmo": "regular",
     "achados": []
-  }
+  },
+  "torax": [],
+  "abdome": []
 }

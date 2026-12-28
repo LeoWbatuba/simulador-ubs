@@ -6,13 +6,14 @@ Jogo de estudo em pixel art sobre a consulta na atenção primária brasileira. 
 ![A consulta](docs/perguntas.png)
 ![A medida da pressão](docs/pressao_nova.png)
 ![A ausculta do coração](docs/ausculta.png)
+![O exame do pulmão](docs/pulmao.png)
 
 ## Antes de usar
 
 - **É material de estudo.** Não serve para decidir a conduta de ninguém.
 - **Os pacientes são fictícios.** Nomes, histórias, exames e desfechos foram inventados. Qualquer semelhança é coincidência.
 - **O conteúdo clínico ainda não foi revisado por médico ou docente.** Pode haver erro. As fontes usadas estão no fim dos verbetes, e nem tudo foi conferido em fonte primária.
-- **Os sons do coração são sintéticos.** Ninguém da área os conferiu ainda. Use-os para treinar a fase, o lugar e as manobras, e procure gravações reais para o ouvido.
+- **Os sons do coração e do pulmão são sintéticos.** Ninguém da área os conferiu ainda. Use-os para treinar a fase, o lugar e as manobras, e procure gravações reais para o ouvido.
 - Alguns casos falam de depressão e de pensamentos de morte. Se isso toca você, o CVV atende de graça, 24 horas, pelo telefone 188.
 
 ## Como abrir

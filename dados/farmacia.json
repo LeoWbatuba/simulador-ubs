@@ -29,6 +29,7 @@
     "Loratadina": "Antialérgico. Comprimido de 10 mg e xarope de 1 mg/mL.",
     "Salbutamol": "Broncodilatador. Aerossol de 100 mcg por dose.",
     "Beclometasona": "Corticoide inalatório. Pó, cápsula ou aerossol, de 50 a 400 mcg por dose.",
+    "Xarope de guaco": "Fitoterápico. Xarope de 117,5 mg/mL. Pouca evidência de que encurte a tosse.",
     "Albendazol": "Antiparasitário. Comprimido mastigável de 400 mg e suspensão oral de 40 mg/mL.",
     "Sais para reidratação oral": "Pó para solução oral.",
     "Sulfato ferroso": "Ferro. Comprimido com 40 mg de ferro elementar e solução oral de 25 mg/mL.",
@@ -47,7 +48,8 @@
     "Diclofenaco": "Anti-inflamatório não esteroide. Não está na Rename 2024.",
     "Tramadol": "Opioide. Não está na Rename 2024.",
     "Polivitamínico": "Mistura de vitaminas. Não está na Rename 2024.",
-    "Naproxeno": "Anti-inflamatório não esteroide. Na Rename 2024 está só no componente especializado, que a UBS não recebe."
+    "Naproxeno": "Anti-inflamatório não esteroide. Na Rename 2024 está só no componente especializado, que a UBS não recebe.",
+    "Budesonida com formoterol": "Corticoide com broncodilatador, em pó para inalar. No SUS sai pelo componente especializado, que a UBS não recebe."
   },
   "estoque": {
     "Fluoxetina": {
@@ -189,6 +191,11 @@
       "tem": 4,
       "cabe": 10,
       "saida": 0.5
+    },
+    "Xarope de guaco": {
+      "tem": 9,
+      "cabe": 20,
+      "saida": 1.5
     },
     "Albendazol": {
       "tem": 8,

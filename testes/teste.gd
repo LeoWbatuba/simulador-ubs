@@ -347,6 +347,7 @@ func _rodar() -> void:
 
 	await _pesar()
 	_o_coracao()
+	_o_pulmao()
 	await _na_maca()
 	await usar("armario")
 	await apertar("Fluoxetina")
@@ -1161,7 +1162,7 @@ func _condicao_integra(onde: String, q: Dictionary, ids: Array, condutas: Dictio
 					_condicao_integra(onde, alternativa, ids, condutas)
 			"remedio", "sem_remedio", "usa", "nao_usa": ok = x.all(func(n: String) -> bool: return n in condutas.remedios)
 			"cuidado", "sem_cuidado": ok = x.all(func(n: String) -> bool: return n in condutas.cuidados)
-			"acao": ok = x.keys().all(func(n: String) -> bool: return n in condutas.remedios and x[n].all(func(y: String) -> bool: return y in ["Aumentar", "Reduzir", "Suspender"]))
+			"acao": ok = x.keys().all(func(n: String) -> bool: return n in condutas.remedios and x[n].all(func(y: String) -> bool: return y in ["Manter", "Aumentar", "Reduzir", "Suspender"]))
 			"examinou": ok = x.all(func(n: String) -> bool: return exames.has(n))
 			"exame", "sem_exame", "exames": ok = x.all(func(n: String) -> bool: return condutas.exames.has(n))
 			"desde_exame": ok = condutas.exames.has(x[0])
@@ -1545,6 +1546,123 @@ func _o_coracao() -> void: # o que se ouve bate com o que está escrito, e o que
 	confere("trocar sístole por diástole volta explicado pelo pulso", trocou.vale < 0.5 and trocou.texto.contains("pulso do pescoço"))
 	confere("inventar sopro custa mais que perder o inocente", Descricao.corrigir({"ritmo": "regular", "extras": [], "sopro": "sistole", "onde": "mitral"}, _coracao_com("").dados).vale < Descricao.corrigir(Descricao.normal(), _coracao_com("vibrante").dados).vale)
 
+func _pulmao_em(torax: Array, ponto: String, segundos := 4.0) -> Array: # quanto se ouve com o ar entrando e com o ar saindo, respirando fundo
+	var p := Pulmao.new(torax, "homem", 3)
+	p.pesos = {ponto: 1.0}
+	p.fundo = true
+	p.ciclos.clear()
+	p._eventos.clear()
+	p._novo_ciclo(0)
+	var soma := [0.0, 0.0]
+	var n := [1, 1]
+	while p.agora < segundos * Pulmao.T:
+		var c := p.ciclo()
+		var qual := 0 if p.agora < c[1] else 1
+		var parado: bool = p.agora >= c[2]
+		var x := p.amostras(300)
+		if parado:
+			continue
+		for v in x:
+			soma[qual] += v * v
+		n[qual] += x.size()
+	return [sqrt(soma[0] / n[0]), sqrt(soma[1] / n[1]), p]
+
+func _o_pulmao() -> void: # o ar, a batida e a voz seguem o que está escrito, e descrever o que há vale tudo
+	var b := "base_costas_direito"
+	var normal := _pulmao_em([], b)
+	confere("no pulmão normal, o ar se ouve mais entrando que saindo", normal[0] > normal[1] * 1.5 and normal[0] > 0.02)
+	confere("onde não há ar, não se ouve nada", _pulmao_em([{"ponto": b, "murmurio": 0.0}], b)[0] < 0.001)
+	var soprado := _pulmao_em([{"ponto": b, "respiracao": "bronquica"}], b)
+	confere("o som soprado é igual nos dois tempos", absf(soprado[0] - soprado[1]) < soprado[0] * 0.4)
+	confere("o assobio aparece quando o ar sai", _pulmao_em([{"ponto": b, "sons": [{"tipo": "sibilos", "fase": "expiracao"}]}], b)[1] > normal[1] * 2.0)
+	confere("o ruído da garganta aparece quando o ar entra", _pulmao_em([{"ponto": "pescoco", "sons": [{"tipo": "estridor", "fase": "inspiracao"}]}], "pescoco")[0] > _pulmao_em([], "pescoco")[0] * 1.2)
+	var estala := Pulmao.new([{"ponto": b, "sons": [{"tipo": "estalos_grossos", "fase": "inspiracao", "inicio": 0.1, "fim": 0.9}]}], "homem", 3)
+	var contar := func() -> int:
+		estala._eventos.clear()
+		estala.ciclos.clear()
+		estala._novo_ciclo(estala.agora)
+		return estala._eventos.size()
+	var antes: int = contar.call()
+	estala.tossir()
+	estala.amostras(300)
+	confere("a tosse tira os estalos grossos do lugar", contar.call() < antes)
+	var mole := Pulmao.new([{"ponto": b, "fremito": 0.0}, {"ponto": "base_costas_esquerdo", "fremito": 1.5}], "homem", 3)
+	mole.falar()
+	mole.amostras(2000)
+	confere("a voz some no líquido e cresce no pulmão endurecido", mole.tremor({b: 1.0}) == 0.0 and mole.tremor({"base_costas_esquerdo": 1.0}) > 1.2)
+	var cansa := Pulmao.new([], "homem", 3)
+	cansa.fundo = true
+	for i in 60 * 60:
+		cansa.amostras(367)
+		if cansa.tonta > 0.0:
+			break
+	confere("respirar fundo sem parar dá tontura", cansa.tonta > 0.0)
+
+	var gente := Ficha.ler("res://dados/pacientes.json")
+	var casos := []
+	for id: String in gente.longos + gente.curtos:
+		var c := Ficha.ler(Agenda.caminho(id))
+		casos.append([id, c.torax])
+		for v: Dictionary in c.retorno.versoes:
+			if v.has("torax"):
+				casos.append([id + "/" + v.nome, v.torax])
+	for g: Dictionary in Ficha.ler("res://dados/coracao.json").treino:
+		for t: Dictionary in g.itens:
+			if t.has("torax"):
+				casos.append([t.nome, t.torax])
+	for c: Array in casos:
+		var v := Torax.verdade(c[1])
+		var d := {"ar": v.ar[0], "ruidos": v.ruidos, "batida": v.batida[0], "voz": v.voz[0]}
+		if v.onde:
+			d.onde = v.onde[0]
+		var r1 := Torax.corrigir(d, c[1])
+		var r2 := Torax.corrigir(Torax.normal(), c[1])
+		if r1.vale < 0.999 or (r2.vale > 0.9) != v.normal or Torax.em_texto(d).contains("<null>"):
+			confere("%s: descrição do pulmão (%s, %s)" % [c[0], r1, r2], false)
+	confere("em todas as pessoas, descrever o pulmão que há vale tudo (%d)" % casos.size(), casos.size() > 40)
+
+func _no_torax(f: Ficha) -> void: # o exame do pulmão, de costas e de frente
+	var s: Sala = jogo.sala
+	jogo._examinar_em("Ausculta pulmonar")
+	await quadros(60)
+	var p: Painel = jogo.painel
+	p._saida = null
+	confere("o exame do pulmão começa pelas costas", p.lado == "costas" and s.maca.posicao == "de_costas")
+	p.registrar(Torax.normal())
+	confere("sem ouvir o pulmão, não dá para dizer que está normal", jogo.painel == p)
+	p.pedir("fundo")
+	for ponto: String in ["base_costas_direito", "base_costas_esquerdo"]:
+		p.por(p.PONTOS.costas[ponto])
+		await quadros(130)
+	await foto("6h_torax_costas")
+	p.pegar("bater")
+	p.por(p.PONTOS.costas.base_costas_direito)
+	await quadros(3)
+	await foto("6h_torax_bater")
+	confere("a base do pulmão bate clara, a do fígado surda", p.batida_em(p.PONTOS.costas.base_costas_direito) == "claro" and p.batida_em(Vector2(162, 200)) == "macico")
+	p.pegar("sentir")
+	p.pedir("falar")
+	await quadros(20)
+	await foto("6h_torax_sentir")
+	p.virar_para("frente")
+	p.pegar("ouvir")
+	p.por(p.PONTOS.frente.alto_frente_direito)
+	await quadros(130)
+	await foto("6h_torax_frente")
+	confere("virar para a frente senta a pessoa na beira", s.maca.posicao == "sentado")
+	p._abrir_pagina("descrever")
+	p._marcar_ruido("assobio")
+	p._escolher("ar", "normal")
+	confere("ruído sem lugar não se anota", p._b.anotar.disabled)
+	p._escolher("onde", "todo")
+	await foto("6h_torax_descrever")
+	confere("com o lugar, anota", not p._b.anotar.disabled)
+	p._marcar_ruido("assobio")
+	p.registrar(p.descricao)
+	await quadros(3)
+	var d: Dictionary = f.descritos.get("Ausculta pulmonar", {})
+	confere("guarda o que ouviu, bateu e sentiu no pulmão", jogo.painel == null and d.ouviu.size() == 3 and d.bateu == ["base_costas_direito"] and d.sentiu.size() == 2 and not d.has("onde"))
+
 func _na_maca() -> void: # a cena inteira uma vez, a ausculta com o estetoscópio na mão, e a volta à cadeira
 	var s: Sala = jogo.sala
 	var f: Ficha = jogo.ficha
@@ -1586,7 +1704,8 @@ func _na_maca() -> void: # a cena inteira uma vez, a ausculta com o estetoscópi
 	p.registrar(Descricao.normal())
 	await quadros(3)
 	confere("a descrição vira achado, com a frequência", jogo.painel == null and f.achados.any(func(a: String) -> bool: return a.begins_with("Ausculta cardíaca: Ritmo regular em 2 tempos, sem sopros. FC")))
-	confere("e guarda como você ouviu", f.ausculta.ouviu == ["mitral"] and "em_pe" in f.ausculta.posicoes and f.ausculta.pulso)
+	confere("e guarda como você ouviu", f.descritos["Ausculta cardíaca"].ouviu == ["mitral"] and "em_pe" in f.descritos["Ausculta cardíaca"].posicoes and f.descritos["Ausculta cardíaca"].pulso)
+	await _no_torax(f)
 	jogo.usar("balanca")
 	confere("quem está na maca não se pesa", s.pesagem == null)
 	if jogo.caixa_fala.visible:

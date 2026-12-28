@@ -66,6 +66,18 @@
       "sim": "Passou na terça. Tomou café e tudo.",
       "nao": "Ninguém apareceu ainda."
     },
+    "Apoiar a parada do cigarro": {
+      "curto": "E o cigarro?",
+      "pergunta": "E o cigarro, como ficou?",
+      "sim": "Três dias sem. Estou insuportável.",
+      "nao": "Diminuí. Parar, ainda não."
+    },
+    "Examinar quem mora junto": {
+      "curto": "Quem mora junto",
+      "pergunta": "Quem mora com você veio ser examinado?",
+      "sim": "Vieram todos. Um reclamou, mas veio.",
+      "nao": "Dizem que vêm na semana que vem."
+    },
     "Combinar o prazo do tratamento": {
       "curto": "O prazo do remédio",
       "pergunta": "Lembra até quando combinamos o remédio?",

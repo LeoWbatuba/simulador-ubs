@@ -714,7 +714,33 @@
               "som": "terceira"
             }
           ]
-        }
+        },
+        "torax": [
+          {
+            "ponto": "base_costas_direito",
+            "sons": [
+              {
+                "tipo": "estalos_finos",
+                "fase": "inspiracao",
+                "inicio": 0.6,
+                "fim": 1,
+                "quantidade": 1
+              }
+            ]
+          },
+          {
+            "ponto": "base_costas_esquerdo",
+            "sons": [
+              {
+                "tipo": "estalos_finos",
+                "fase": "inspiracao",
+                "inicio": 0.6,
+                "fim": 1,
+                "quantidade": 1
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "ladeira",
@@ -864,5 +890,7 @@
   "coracao": {
     "ritmo": "regular",
     "achados": []
-  }
+  },
+  "torax": [],
+  "abdome": []
 }

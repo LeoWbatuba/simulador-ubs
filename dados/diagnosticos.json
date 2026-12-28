@@ -77,8 +77,11 @@
     "Rinite",
     "Sinusite",
     "Pneumonia",
+    "Derrame pleural",
+    "Pneumotórax",
     "Tuberculose",
     "Gripe ou resfriado",
+    "Tosse pós-viral",
     "Faringite viral",
     "Amigdalite estreptocócica",
     "Abscesso peritonsilar",
@@ -161,6 +164,7 @@
     "Tontura a esclarecer",
     "Perda de peso a esclarecer",
     "Pressão a confirmar",
+    "Tosse a esclarecer",
     "Dor a esclarecer",
     "Sopro a esclarecer"
   ]

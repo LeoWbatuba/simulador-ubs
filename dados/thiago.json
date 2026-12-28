@@ -886,5 +886,7 @@
       }
     ],
     "pulso": "sobe rápido"
-  }
+  },
+  "torax": [],
+  "abdome": []
 }

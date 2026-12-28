@@ -6,6 +6,7 @@ const DICAS := {
 	"esfigmo": "Medir a pressão", "estetoscopio": "Examinar", "balanca": "Pesar e medir",
 	"armario": "Ver medicamentos", "cadeira": "Sentar", "maca": "Examinar na maca",
 }
+const EXAMES_NA_MACA := {"Ausculta cardíaca": "ausculta", "Ausculta pulmonar": "torax"} # exame: a tela em que se faz
 const PRECISA_DE_GENTE := ["papel", "esfigmo", "estetoscopio", "balanca", "maca"]
 const TELAS := {"Agenda": "agenda", "Prontuário": "prontuario", "Exames": "exames", "Diagnóstico": "conduta", "Plano": "conduta", "Devolutiva": "devolutiva"}
 const TECLAS := {KEY_W: Vector2(0, -1), KEY_UP: Vector2(0, -1), KEY_S: Vector2(0, 1), KEY_DOWN: Vector2(0, 1),
@@ -662,9 +663,10 @@ func usar(nome: String) -> void:
 # ---------- a maca
 func _examinar() -> void:
 	_abrir_lista("Exame físico e escalas", ficha.caso.exame, "Vai para os achados do prontuário. As escalas demoram mais.", true, ficha.caso.get("exame_depois", {}))
-	painel.telas = {"Ausculta cardíaca": func() -> void: # esta se faz com o ouvido
-		_fechar_painel()
-		_auscultar()}
+	for e: String in EXAMES_NA_MACA: # estes se fazem com as mãos e o ouvido
+		painel.telas[e] = func() -> void:
+			_fechar_painel()
+			_examinar_em(e)
 
 func _deitar(depois := Callable()) -> void:
 	_calar()
@@ -691,20 +693,18 @@ func _voltar_da_maca() -> void: # senta de uma vez, tenha ou não acabado de and
 func _pular_a_maca() -> void:
 	_transicao("", _voltar_da_maca if sala.maca.etapa > Maca.EXAMINA else sala.maca.deitar_ja, 0.3)
 
-func _auscultar() -> void:
-	if ficha.caso.has("na_cadeira"):
-		_abrir_ausculta()
-	elif sala.maca == null:
-		_deitar(_abrir_ausculta)
+func _examinar_em(e: String) -> void:
+	if sala.maca == null and not ficha.caso.has("na_cadeira"):
+		_deitar(_abrir_exame.bind(e))
 	else:
-		_abrir_ausculta()
+		_abrir_exame(e)
 
-func _abrir_ausculta() -> void:
-	var p: Painel = load("res://scripts/painel_ausculta.gd").new()
+func _abrir_exame(e: String) -> void:
+	var p: Painel = load("res://scripts/painel_%s.gd" % EXAMES_NA_MACA[e]).new()
 	p.vista = sala.get_texture()
 	if sala.maca:
 		var m := sala.maca
-		m.ficar("deitado")
+		m.ficar("sentado" if ficha.caso.has("nao_deita") else "deitado")
 		sala.ir_para_a_maca()
 		m.em_exame = true
 		p.posicionar.connect(func(qual: String) -> void:
@@ -717,9 +717,10 @@ func _abrir_ausculta() -> void:
 	_abrir(p)
 
 func treinar_ausculta(qual: String) -> void: # fora de consulta; vazio sorteia sem dizer o nome
-	var p: Painel = load("res://scripts/painel_ausculta.gd").new()
+	var som := TesteRapido.som_de_treino(qual)
+	var p: Painel = load("res://scripts/painel_%s.gd" % ("torax" if som.has("torax") else "ausculta")).new()
 	var f := TesteRapido.coracao_de_treino(agenda.raiz + "/treino")
-	p.treino = TesteRapido.som_de_treino(qual)
+	p.treino = som
 	p.treino.pediu_outro = func() -> void:
 		_fechar_painel()
 		treinar_ausculta(qual if qual == "" else TesteRapido.som_seguinte(qual))

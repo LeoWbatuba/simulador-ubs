@@ -1,0 +1,1093 @@
+{
+  "id": "ismael",
+  "nome": "Ismael",
+  "identificacao": "Ismael, 57 anos, sacristão",
+  "retrato": "res://arte/ismael.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Tosse",
+  "falas": [
+    [
+      "neutro",
+      "É só uma tosse. Me passa um xarope?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 138,
+    "diastolica": 86,
+    "frequencia": 72
+  },
+  "balanca": "Balança: peso 74 kg, altura 1,69 m, IMC 25,9 kg/m²",
+  "recepcao": "Recepção: Ismael, 57 anos, masculino, sacristão. Quer xarope para tosse.",
+  "historico": "Setembro de 2026, outra médica da UBS: pressão de 156 por 96. Trocado anlodipino, que inchava os pés, por enalapril.",
+  "exame": {
+    "Estado geral": "Bom estado geral, pigarreia. Orientado.",
+    "Garganta e nariz": "Sem vermelhidão nem secreção.",
+    "Traqueia e pescoço": "Traqueia no meio. Veias que não aparecem com o tronco a 45 graus.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 72 bpm.",
+    "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos. Batida clara. A voz chega igual nas duas mãos.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "remedios": "os remédios, e desde quando",
+    "febre": "febre e peso"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "O que imagina que seja",
+        "curto": "E o que acha que é?",
+        "pergunta": "O que você acha que é?",
+        "resposta": "Incenso. Trinta anos de incenso.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Desde quando tosse",
+        "pergunta": "Há quanto tempo? Como começou?",
+        "resposta": "Uns dois meses.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Quando começou? Foi aos poucos ou de uma vez?"
+          ],
+          [
+            "Quantos dias",
+            "Tosse há quantos dias, ou semanas?"
+          ]
+        ]
+      },
+      {
+        "id": "catarro",
+        "rotulo": "Catarro e sangue",
+        "pergunta": "Sai catarro? Já veio sangue?",
+        "resposta": "Nada. Coça aqui, na garganta.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que sai",
+            "Sai alguma coisa quando tosse? De que cor?"
+          ],
+          [
+            "A cor do catarro",
+            "Tem catarro? Já viu sangue nele?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre, suor e peso",
+        "pergunta": "Teve febre, suor à noite ou emagreceu?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O corpo",
+            "E no resto do corpo: febre, suor, perda de peso?"
+          ],
+          [
+            "Febre e peso",
+            "Esquentou à noite? A roupa ficou larga?"
+          ]
+        ]
+      },
+      {
+        "id": "ar",
+        "rotulo": "Falta de ar e dor",
+        "pergunta": "Falta ar? Dói para respirar?",
+        "resposta": "Não. Só atrapalha a missa.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fôlego",
+            "E o fôlego? Dói quando puxa o ar?"
+          ],
+          [
+            "Dor no peito",
+            "Sente dor no peito ou falta de ar?"
+          ]
+        ]
+      },
+      {
+        "id": "piora",
+        "rotulo": "O que piora",
+        "pergunta": "Piora à noite, com riso, frio ou correndo?",
+        "resposta": "O dia inteiro. Principalmente se eu falo muito.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando tosse mais",
+            "Em que hora ou situação tosse mais?"
+          ],
+          [
+            "Noite e riso",
+            "E de madrugada? E quando ri ou corre?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios",
+        "pergunta": "Que remédios usa? Algum é novo?",
+        "resposta": "O da pressão. Trocaram faz uns três meses.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que toma",
+            "O que toma, com ou sem receita?"
+          ],
+          [
+            "A sacola",
+            "Trouxe os remédios? Trocaram algum?"
+          ]
+        ]
+      },
+      {
+        "id": "fuma",
+        "rotulo": "Cigarro e contatos",
+        "pergunta": "Fuma? Alguém perto teve tuberculose?",
+        "resposta": "Nunca.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fumaça e casa",
+            "Tem fumaça em casa? Alguém perto tratou tuberculose?"
+          ],
+          [
+            "Quem está perto",
+            "Alguém da casa ou do trabalho tosse há semanas?"
+          ]
+        ]
+      },
+      {
+        "id": "reacao",
+        "rotulo": "Reação a remédio",
+        "pergunta": "Já passou mal com algum remédio?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Alergia",
+            "Tem alergia a algum remédio?"
+          ],
+          [
+            "Remédio que fez mal",
+            "Algum remédio já fez mal?"
+          ]
+        ]
+      },
+      {
+        "id": "p_caixa",
+        "rotulo": "A caixa do remédio",
+        "curto": "Trouxe a caixa?",
+        "pergunta": "Trouxe a caixa do remédio da pressão?",
+        "resposta": "Está aqui. E-na-la-pril.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "remedios"
+      },
+      {
+        "id": "p_azia",
+        "rotulo": "Azia e nariz",
+        "curto": "Azia ou nariz escorrendo?",
+        "pergunta": "Tem azia ou nariz escorrendo?",
+        "resposta": "Nada. Só esta coceira.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "piora"
+      },
+      {
+        "id": "p_antes",
+        "rotulo": "Antes da troca",
+        "curto": "Antes da troca tossia?",
+        "pergunta": "Tossia antes de trocarem o remédio?",
+        "resposta": "Agora que perguntou... não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tempo"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "tempo",
+      "remedios",
+      "febre"
+    ],
+    "principal": {
+      "Efeito adverso de remédio": {
+        "vale": 1
+      },
+      "Tosse a esclarecer": {
+        "vale": 0.4,
+        "nota": "A resposta está na caixa que ele trouxe."
+      }
+    },
+    "porque": "O enalapril entrou há três meses, e a tosse tem dois. A enzima que o remédio bloqueia também desmancha substâncias que irritam a via aérea, entre elas a bradicinina. Elas se acumulam, e a garganta coça. O pulmão está limpo porque não é lá.",
+    "seguranca": [
+      {
+        "texto": "perguntar que remédios usa, e desde quando",
+        "porque": "É a pergunta que resolve o caso.",
+        "quando": {
+          "perguntou": [
+            "remedios"
+          ]
+        }
+      },
+      {
+        "texto": "não somar losartana ao enalapril",
+        "porque": "Os dois agem no mesmo sistema. Juntos, prejudicam o rim e sobem o potássio.",
+        "quando": {
+          "qualquer": [
+            {
+              "sem_remedio": [
+                "Losartana"
+              ]
+            },
+            {
+              "acao": {
+                "Enalapril": [
+                  "Suspender"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "texto": "não deixar a pressão sem tratamento",
+        "porque": "Tirar sem pôr outro devolve o problema de setembro.",
+        "quando": {
+          "qualquer": [
+            {
+              "remedio": [
+                "Losartana",
+                "Hidroclorotiazida",
+                "Anlodipino"
+              ]
+            },
+            {
+              "usa": [
+                "Enalapril"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "suspender o enalapril",
+        "porque": "A melhora depois de parar é o que confirma.",
+        "quando": {
+          "acao": {
+            "Enalapril": [
+              "Suspender"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "losartana no lugar",
+        "porque": "Age no mesmo sistema, um passo adiante, e quase nunca dá tosse.",
+        "quando": {
+          "remedio": [
+            "Losartana"
+          ]
+        }
+      },
+      {
+        "texto": "avisar que a tosse demora a sumir",
+        "porque": "De uma a quatro semanas, às vezes três meses. Sem o aviso, ele conclui que não era o remédio.",
+        "quando": {
+          "cuidado": [
+            "Avisar dos efeitos e da demora",
+            "Explicar a hipótese e o plano",
+            "Combinar o prazo do tratamento"
+          ]
+        }
+      },
+      {
+        "texto": "exame de escarro para tuberculose",
+        "porque": "Três semanas ou mais de tosse, no Brasil, pedem o exame.",
+        "quando": {
+          "exame": [
+            "Teste molecular para tuberculose"
+          ]
+        }
+      },
+      {
+        "texto": "rever a pressão em até quatro semanas",
+        "porque": "A dose nova precisa ser conferida.",
+        "quando": {
+          "retorno_max": 28
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "xarope",
+        "porque": "Um remédio para o efeito de outro: é assim que a sacola cresce.",
+        "quando": {
+          "remedio": [
+            "Xarope de guaco"
+          ]
+        }
+      },
+      {
+        "texto": "baixar a dose do enalapril e esperar",
+        "porque": "O efeito não depende da dose.",
+        "quando": {
+          "acao": {
+            "Enalapril": [
+              "Reduzir"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "antibiótico",
+        "porque": "Não há infecção.",
+        "quando": {
+          "remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Refluxo": {
+        "porque": "Também dá tosse seca e pigarro. Ele nega azia, e a data aponta para o remédio.",
+        "pista": [
+          "p_azia"
+        ]
+      },
+      "Asma": {
+        "porque": "Iria e viria, com chiado ou com a madrugada. A dele é igual o dia todo.",
+        "pista": [
+          "piora",
+          "Ausculta pulmonar"
+        ]
+      },
+      "Tuberculose": {
+        "porque": "Passou de três semanas, então se colhe escarro, mesmo com a causa na mão.",
+        "pista": [
+          "tempo",
+          "febre"
+        ]
+      }
+    },
+    "nota": "Voltar ao anlodipino controla a pressão, e os pés incham de novo. Losartana evita os dois.",
+    "dados_do_exame": [
+      "Ausculta pulmonar"
+    ],
+    "mapa": {
+      "Efeito adverso de remédio": [
+        "+remedios",
+        "+tempo",
+        "+catarro",
+        "+Ausculta pulmonar"
+      ],
+      "Refluxo": [
+        "-p_azia"
+      ],
+      "Asma": [
+        "-piora",
+        "-Ausculta pulmonar"
+      ],
+      "Tuberculose": [
+        "+tempo",
+        "-febre"
+      ]
+    }
+  },
+  "exames": {
+    "Radiografia": "normal.",
+    "Teste molecular para tuberculose": "não detectado.",
+    "Creatinina": "0,9 mg/dL (referência 0,7 a 1,2).",
+    "Potássio": "4,6 mEq/L (referência 3,5 a 5,1)."
+  },
+  "em_uso": [
+    "Enalapril"
+  ],
+  "doses": {
+    "Enalapril": {
+      "Manter": "10 mg de manhã",
+      "Reduzir": "para 5 mg de manhã"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "febre, falta de ar e peso",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "os_dois",
+        "quando": {
+          "remedio": [
+            "Losartana"
+          ],
+          "acao": {
+            "Enalapril": [
+              "Manter",
+              "Aumentar",
+              "Reduzir"
+            ]
+          }
+        },
+        "falas": [
+          [
+            "baixo",
+            "Estou tomando os dois, certo? A vista escurece quando ajoelho."
+          ]
+        ],
+        "respostas": {
+          "r_tosse": [
+            "Igual. O dia inteiro.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O antigo e o novo. Ninguém falou para parar.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Fraqueza nas pernas. E a tontura.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_tosse",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "suspender o enalapril, por escrito",
+              "porque": "É ele que dá a tosse.",
+              "quando": {
+                "acao": {
+                  "Enalapril": [
+                    "Suspender"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "creatinina e potássio hoje",
+              "porque": "É o que os dois juntos estragam.",
+              "quando": {
+                "exames": [
+                  "Creatinina",
+                  "Potássio"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "rever em até duas semanas",
+              "porque": "Potássio alto não avisa.",
+              "quando": {
+                "retorno_max": 14
+              }
+            },
+            {
+              "texto": "explicar o que parar e o que tomar",
+              "porque": "De preferência na própria caixa.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "manter os dois",
+              "porque": "É a combinação que o protocolo contraindica.",
+              "quando": {
+                "acao": {
+                  "Enalapril": [
+                    "Manter"
+                  ]
+                }
+              }
+            }
+          ],
+          "principal": {
+            "Efeito adverso de remédio": {
+              "vale": 1
+            }
+          },
+          "porque": "Faltou escrever que era para parar o primeiro. Os dois juntos baixam a pressão demais, sobem o potássio e não resolvem a tosse."
+        },
+        "exame": {
+          "Estado geral": "Pálido ao levantar, pigarreia. Orientado.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm."
+        },
+        "pressao": {
+          "sistolica": 98,
+          "diastolica": 62,
+          "frequencia": 80
+        },
+        "exames": {
+          "Potássio": "5,9 mEq/L (referência 3,5 a 5,1).",
+          "Creatinina": "1,6 mg/dL (referência 0,7 a 1,2)."
+        },
+        "andar": {
+          "vel": 0.85,
+          "tonteia": 1.2
+        }
+      },
+      {
+        "nome": "silencio",
+        "quando": {
+          "acao": {
+            "Enalapril": [
+              "Suspender"
+            ]
+          },
+          "remedio": [
+            "Losartana",
+            "Anlodipino",
+            "Hidroclorotiazida"
+          ],
+          "cuidado": [
+            "Avisar dos efeitos e da demora",
+            "Explicar a hipótese e o plano",
+            "Combinar o prazo do tratamento"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Domingo o padre parou no meio. Estranhou o silêncio."
+          ]
+        ],
+        "respostas": {
+          "r_tosse": [
+            "Foi sumindo. Na terceira semana, nada.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O novo, todo dia. O outro devolvi na farmácia.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_tosse",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "registrar a reação no prontuário",
+              "porque": "Outro médico pode receitar um da mesma família.",
+              "quando": {
+                "cuidado": [
+                  "Registrar reação a remédio"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter o remédio novo",
+              "porque": "A pressão está boa.",
+              "quando": {
+                "usa": [
+                  "Losartana",
+                  "Anlodipino",
+                  "Hidroclorotiazida"
+                ]
+              }
+            },
+            {
+              "texto": "creatinina e potássio",
+              "porque": "A losartana também pede os dois.",
+              "quando": {
+                "exame": [
+                  "Creatinina",
+                  "Potássio"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "voltar ao enalapril, ou a outro da família",
+              "porque": "A tosse volta.",
+              "quando": {
+                "remedio": [
+                  "Enalapril"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Efeito adverso de remédio": {
+              "vale": 1
+            },
+            "Hipertensão arterial": {
+              "vale": 0.6,
+              "nota": "Está controlada. O que se resolveu foi o efeito do remédio."
+            }
+          },
+          "porque": "Parou o remédio, parou a tosse. É essa sequência que confirma a causa."
+        },
+        "demora": 28,
+        "pressao": {
+          "sistolica": 132,
+          "diastolica": 82,
+          "frequencia": 70
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, voz limpa. Orientado."
+        }
+      },
+      {
+        "nome": "voltou_ao_antigo",
+        "quando": {
+          "acao": {
+            "Enalapril": [
+              "Suspender"
+            ]
+          },
+          "remedio": [
+            "Losartana",
+            "Anlodipino",
+            "Hidroclorotiazida"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Não era o remédio. Troquei, e tossi do mesmo jeito."
+          ]
+        ],
+        "respostas": {
+          "r_tosse": [
+            "A mesma.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Uma semana do novo. Como não adiantou, voltei ao antigo.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_tosse",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "não somar os dois",
+              "porque": "Ele tem os dois em casa.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "sem_remedio": [
+                      "Enalapril"
+                    ]
+                  },
+                  {
+                    "sem_remedio": [
+                      "Losartana"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "trocar de novo, avisando do prazo",
+              "porque": "Quatro semanas é a prova justa.",
+              "quando": {
+                "cuidado": [
+                  "Avisar dos efeitos e da demora",
+                  "Explicar a hipótese e o plano",
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            },
+            {
+              "texto": "losartana no lugar do enalapril",
+              "porque": "Continua sendo a troca.",
+              "quando": {
+                "usa": [
+                  "Losartana"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "xarope",
+              "porque": "O culpado voltou para a sacola.",
+              "quando": {
+                "remedio": [
+                  "Xarope de guaco"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Efeito adverso de remédio": {
+              "vale": 1
+            }
+          },
+          "porque": "A tosse leva de uma a quatro semanas para sumir. Ele esperou uma, e ninguém tinha avisado."
+        },
+        "demora": 10,
+        "em_uso": [
+          "Enalapril"
+        ],
+        "doses": {
+          "Enalapril": {
+            "Manter": "10 mg de manhã"
+          }
+        },
+        "pressao": {
+          "sistolica": 136,
+          "diastolica": 86,
+          "frequencia": 72
+        }
+      },
+      {
+        "nome": "so_parou",
+        "quando": {
+          "acao": {
+            "Enalapril": [
+              "Suspender"
+            ]
+          }
+        },
+        "falas": [
+          [
+            "sorriso",
+            "A tosse acabou. Milagre não digo, por respeito."
+          ]
+        ],
+        "respostas": {
+          "r_tosse": [
+            "Sumiu em três semanas.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Nada. Só parei o da pressão.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Uma dor na nuca, à noitinha.",
+            "neutro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_tosse",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "voltar a tratar a pressão",
+              "porque": "168 por 100, sem remédio nenhum.",
+              "quando": {
+                "remedio": [
+                  "Losartana",
+                  "Anlodipino",
+                  "Hidroclorotiazida"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "registrar a reação ao enalapril",
+              "porque": "Para ninguém o receitar de novo.",
+              "quando": {
+                "cuidado": [
+                  "Registrar reação a remédio"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até quatro semanas",
+              "porque": "A dose nova precisa ser conferida.",
+              "quando": {
+                "retorno_max": 28
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "voltar ao enalapril",
+              "porque": "A tosse volta.",
+              "quando": {
+                "remedio": [
+                  "Enalapril"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Hipertensão arterial": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 0.5,
+              "nota": "Era, e está resolvido. O problema de hoje é a pressão sem remédio."
+            }
+          },
+          "porque": "A tosse sumiu e a pressão voltou. Ele não a sente, e por isso ninguém reclamou."
+        },
+        "demora": 21,
+        "criticas": {
+          "PA": "a pressão"
+        },
+        "pressao": {
+          "sistolica": 168,
+          "diastolica": 100,
+          "frequencia": 76
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, voz limpa. Orientado."
+        }
+      },
+      {
+        "nome": "tossindo",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "O padre mudou o sermão de lugar. Para longe de mim."
+          ]
+        ],
+        "respostas": {
+          "r_tosse": [
+            "Igual. O dia inteiro.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O da pressão, como sempre.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_tosse",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar que remédios usa, e desde quando",
+              "porque": "A resposta estava ali desde a primeira consulta.",
+              "quando": {
+                "perguntou": [
+                  "r_tomou"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "suspender o enalapril",
+              "porque": "É a causa.",
+              "quando": {
+                "acao": {
+                  "Enalapril": [
+                    "Suspender"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "losartana no lugar",
+              "porque": "Para a pressão não subir.",
+              "quando": {
+                "remedio": [
+                  "Losartana"
+                ]
+              }
+            },
+            {
+              "texto": "avisar que a tosse demora a sumir",
+              "porque": "De uma a quatro semanas.",
+              "quando": {
+                "cuidado": [
+                  "Avisar dos efeitos e da demora",
+                  "Explicar a hipótese e o plano",
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "xarope",
+              "porque": "Trata o efeito e deixa a causa.",
+              "quando": {
+                "remedio": [
+                  "Xarope de guaco"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Efeito adverso de remédio": {
+              "vale": 1
+            }
+          },
+          "porque": "O enalapril continua na sacola, e a tosse também."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_tosse",
+        "rotulo": "Tosse",
+        "pergunta": "Como está a tosse?",
+        "outras": [
+          [
+            "Tossir",
+            "E a tosse, melhorou ou piorou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Ar, febre e peso",
+        "pergunta": "Teve febre, falta de ar ou emagreceu?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu febre, falta de ar ou outra coisa?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "3a3f58",
+    "pele": "b8835c",
+    "sapato": "2b2838"
+  },
+  "braco": {
+    "circunferencia": 30
+  },
+  "andar": {
+    "vel": 0.88
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "torax": [],
+  "abdome": []
+}

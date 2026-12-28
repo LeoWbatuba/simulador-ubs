@@ -723,5 +723,7 @@
         "som": "duas_no_ar"
       }
     ]
-  }
+  },
+  "torax": [],
+  "abdome": []
 }

@@ -41,7 +41,13 @@
     "arlindo",
     "norma",
     "ivanilda",
-    "regina"
+    "regina",
+    "breno",
+    "celio",
+    "janete",
+    "ismael",
+    "sueli",
+    "davi"
   ],
   "pares": [
     {
@@ -218,6 +224,48 @@
         "ivanilda"
       ],
       "texto": "Caio tem dez anos e placas na garganta. Ivanilda tem trinta e nove e uma valva cicatrizada. Ela é o que se tenta evitar quando se trata a dele."
+    },
+    {
+      "ids": [
+        "celio",
+        "janete"
+      ],
+      "texto": "Célio e Janete têm tosse, febre e uma base surda. Trinta e três separa os dois. O pulmão dele está cheio, e a voz chega forte na mão. O dela foi empurrado pelo líquido, e a voz some."
+    },
+    {
+      "ids": [
+        "janete",
+        "davi"
+      ],
+      "texto": "Janete e Davi têm um lado do peito em silêncio. O estetoscópio para aí. A batida segue: água é surda, ar é oco."
+    },
+    {
+      "ids": [
+        "breno",
+        "ismael"
+      ],
+      "texto": "Breno e Ismael têm o pulmão limpo. A diferença está no calendário e na sacola de remédios. Exame normal também é informação."
+    },
+    {
+      "ids": [
+        "breno",
+        "celio"
+      ],
+      "texto": "Breno e Célio falaram de febre e catarro. Um melhora devagar há doze dias, o outro piora há quatro. Pulso, respiração e pulmão normais em Breno tornam a pneumonia improvável."
+    },
+    {
+      "ids": [
+        "sueli",
+        "leandro"
+      ],
+      "texto": "Leandro sabe que tem asma. Sueli tosse há três invernos e nunca ouviu essa palavra. Quem pergunta pela madrugada e pelo riso dá o nome."
+    },
+    {
+      "ids": [
+        "davi",
+        "luana"
+      ],
+      "texto": "Davi e Luana ficaram sem ar de repente, com dor ao respirar. Nele, um lado do peito está oco e calado. Nela, os dois lados são iguais, e isso aponta para o vaso, e não para o pulmão."
     }
   ]
 }

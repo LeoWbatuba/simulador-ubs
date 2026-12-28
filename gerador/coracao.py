@@ -3,6 +3,7 @@
 # Os números (quanto chega a cada foco, quanto muda com a posição) são inventados para a síntese. O que vem das fontes é a direção: aumenta, diminui ou não muda.
 # inicio, pico e fim são frações da fase em que o sopro está. Posição sem valor segue o deitado (lado esquerdo) ou o sentado (inclinado, em pé); sem nada, vale 1.
 import json
+import torax
 def sopro(fase,inicio,fim,forma,timbre,altura,grau,focos,posicao=None,manobras=None,irradia=(),pico=None,**k):
     return dict(tipo="sopro",fase=fase,inicio=inicio,fim=fim,forma=forma,**(dict(pico=pico) if pico is not None else {}),timbre=timbre,altura=altura,grau=grau,focos=focos,irradia=list(irradia),posicao=posicao or {},manobras=manobras or {},**k)
 SONS={
@@ -107,4 +108,4 @@ def por(caso):
         if _texto(cor): v.setdefault("exame",{})[n]=f"{_texto(cor)} FC {fc} bpm."
         elif _texto(base) and n not in v.get("exame",{}): v.setdefault("exame",{})[n]=f"Ritmo regular em 2 tempos, sem sopros. FC {fc} bpm."
 def escrever(pasta):
-    assert set(NOMES)|{"reforco_no_fim"}==set(SONS); json.dump(dict(sons=SONS,nomes=NOMES,treino=[dict(grupo=g,itens=l) for g,l in TREINO]),open(pasta+"coracao.json","w",encoding="utf-8",newline="\n"),ensure_ascii=False,indent=1)
+    assert set(NOMES)|{"reforco_no_fim"}==set(SONS); json.dump(dict(sons=SONS,nomes=NOMES,treino=[dict(grupo=g,itens=l) for g,l in TREINO+torax.TREINO]),open(pasta+"coracao.json","w",encoding="utf-8",newline="\n"),ensure_ascii=False,indent=1)

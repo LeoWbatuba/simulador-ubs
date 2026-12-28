@@ -551,7 +551,149 @@
         "braco": {
           "som": 0.45
         },
-        "na_cadeira": "Não consigo... levantar."
+        "na_cadeira": "Não consigo... levantar.",
+        "torax": [
+          {
+            "ponto": "apice_costas_direito",
+            "murmurio": 0.7,
+            "expiracao": 2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda"
+              }
+            ]
+          },
+          {
+            "ponto": "apice_costas_esquerdo",
+            "murmurio": 0.7,
+            "expiracao": 2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda"
+              }
+            ]
+          },
+          {
+            "ponto": "meio_costas_direito",
+            "murmurio": 0.7,
+            "expiracao": 2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda"
+              }
+            ]
+          },
+          {
+            "ponto": "meio_costas_esquerdo",
+            "murmurio": 0.7,
+            "expiracao": 2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda"
+              }
+            ]
+          },
+          {
+            "ponto": "base_costas_direito",
+            "murmurio": 0.7,
+            "expiracao": 2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda"
+              }
+            ]
+          },
+          {
+            "ponto": "base_costas_esquerdo",
+            "murmurio": 0.7,
+            "expiracao": 2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda"
+              }
+            ]
+          },
+          {
+            "ponto": "alto_frente_direito",
+            "murmurio": 0.7,
+            "expiracao": 2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda"
+              }
+            ]
+          },
+          {
+            "ponto": "alto_frente_esquerdo",
+            "murmurio": 0.7,
+            "expiracao": 2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda"
+              }
+            ]
+          },
+          {
+            "ponto": "lado_direito",
+            "murmurio": 0.7,
+            "expiracao": 2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda"
+              }
+            ]
+          },
+          {
+            "ponto": "lado_esquerdo",
+            "murmurio": 0.7,
+            "expiracao": 2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "depois_da_reacao",
@@ -842,5 +984,7 @@
   "coracao": {
     "ritmo": "regular",
     "achados": []
-  }
+  },
+  "torax": [],
+  "abdome": []
 }

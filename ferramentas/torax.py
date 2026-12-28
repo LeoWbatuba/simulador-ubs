@@ -1,5 +1,5 @@
-# O tórax da tela de ausculta, em camadas de 236x236: a pele (cinza-clara, que o jogo tinge com a cor de cada pessoa), o avental aberto na frente e as costelas.
-# Os focos ficam nos mesmos pontos em todos os corpos; o que muda é o contorno e o caimento do pano. Quem lê os pontos é scripts/painel_ausculta.gd.
+# O tórax das telas de exame, em camadas de 236x236: a pele (cinza-clara, que o jogo tinge com a cor de cada pessoa), o avental e as costelas, de frente e de costas.
+# Os focos ficam nos mesmos pontos em todos os corpos; o que muda é o contorno e o caimento do pano. Quem lê os pontos são scripts/painel_ausculta.gd e painel_torax.gd.
 import os
 import numpy as np
 from PIL import Image, ImageDraw
@@ -69,8 +69,61 @@ def costelas(): # referência: o esterno, as costelas e o número de cada espaç
         for s in (-1, 1):
             y = 77 + k * 18.5; p = curva([(CX + s * 8, y), (CX + s * 40, y - 5 + k * 1.2), (CX + s * 74, y + 5 + k * 3), (CX + s * 88, y + 22 + k * 3)]); d.line(p, fill=beira, width=7); d.line(p, fill=cor, width=5)
     return im
+def contorno_do_corpo(c):
+    o, p = c['ombro'], c['pescoco']; return mascara(espelha(curva([(CX - p, 0), (CX - p + 1, 22), (CX - p - 4, 40), (CX - p - 26, 52), (CX - o + 10, 62), (CX - o, 78), (CX - o - 3, 110), (CX - o + 1, 236)])))
+def costas(c): # quem se senta de costas e cruza os braços: as escápulas se afastam
+    o, p = c['ombro'], c['pescoco']; m = contorno_do_corpo(c); q = c['cintura']
+    luz = 0.66 + 0.15 * g(CX - 38, 84, 60, 60) - 0.0012 * np.abs(X - CX) - 0.07 * (X > CX) * np.clip((X - CX) / 60, 0, 1) - 0.0005 * np.maximum(Y - 130, 0)
+    luz -= 0.20 * np.clip((22 - Y) / 22, 0, 1) # sombra do cabelo
+    luz += E(lambda s: 0.12 * risco([(CX + s * 10, 20), (CX + s * 30, 50), (CX + s * 74, 58)], 9)) # trapézio
+    luz -= 0.20 * risco([(CX, 40), (CX, 236)], 4) # o sulco da coluna
+    for k in range(9): luz += 0.10 * g(CX, 50 + k * 20, 3, 4) # as vértebras
+    luz += E(lambda s: 0.07 * risco([(CX + s * 11, 120), (CX + s * 14, 180), (CX + s * 12, 236)], 7)) # os músculos ao lado dela
+    escapula = lambda s: [(CX + s * 40, 72), (CX + s * 38, 100), (CX + s * 50, 132)]
+    luz += E(lambda s: 0.10 * g(CX + s * 58, 98, 22, 30) - 0.20 * risco(escapula(s), 3.2) + 0.12 * risco([(CX + s * 42, 74), (CX + s * 76, 66)], 3)) # a escápula e a espinha dela
+    for k in range(4): luz -= E(lambda s: 0.05 * risco([(CX + s * 24, 128 + k * 17), (CX + s * 52, 136 + k * 17), (CX + s * 80, 132 + k * 16)], 3))
+    luz -= E(lambda s: 0.12 * risco([(CX + s * (o - 20), 96), (CX + s * (o - 17), 150), (CX + s * (q + 6), 236)], 4)) # onde o braço encosta
+    if c.get('musculo'): luz += E(lambda s: 0.07 * risco([(CX + s * 62, 130), (CX + s * 40, 190)], 10))
+    return contorno(pintar(0.62 + (luz - 0.62) * 1.45, CINZAS, m), m), m
+def baixado(c, topo): # o avental descido, cobrindo de topo (no meio e dos lados) para baixo
+    m = contorno_do_corpo(c); o, s_ = c['ombro'], c.get('seio', 0); f = np.zeros((N, N), bool); f[:] = m; f[:, 1:] |= m[:, :-1]; f[:, :-1] |= m[:, 1:]
+    borda = topo[0] + (topo[1] - topo[0]) * (np.abs(X - CX) / (o - 6)) ** 2; pano = f & (Y > borda)
+    luz = 0.60 + 0.12 * g(CX - 50, topo[0] + 30, 50, 60) - 0.10 * np.clip((X - CX) / 90, 0, 1) + 0.06 * np.sin(X * 0.30 + 2.2 * np.sin(Y / 40))
+    luz -= 0.16 * np.exp(-((Y - borda - 8) / 3) ** 2) # a sombra da barra dobrada
+    if s_ and topo[0] < 150: luz += E(lambda s: s_ * (0.17 * g(CX + s * 47 - 5, 140, 24, 22) - 0.20 * risco([(CX + s * 26, 160), (CX + s * 40, 169), (CX + s * 60, 169), (CX + s * 74, 158)], 5)))
+    if c.get('barriga') and topo[0] < 150: luz += 0.22 * g(CX - 16, 220, 50, 32)
+    return contorno(pintar(luz, PANO, pano), pano)
+def costelas_de_costas(): # a coluna, as costelas e o contorno das escápulas
+    im = Image.new('RGBA', (N, N)); d = ImageDraw.Draw(im); cor = (255, 253, 244, 150); beira = (42, 36, 56, 110)
+    for k in range(9):
+        for s in (-1, 1):
+            y = 58 + k * 15.5; p = curva([(CX + s * 6, y), (CX + s * 34, y + 2), (CX + s * 64, y + 16), (CX + s * 84, y + 32)]); d.line(p, fill=beira, width=6); d.line(p, fill=cor, width=4)
+    for k in range(13): d.rounded_rectangle((CX - 6, 44 + k * 15, CX + 6, 55 + k * 15), 3, fill=cor, outline=beira)
+    for s in (-1, 1): d.line([(CX + s * x, y) for x, y in ((40, 70), (80, 60), (74, 92), (52, 134), (40, 104), (40, 70))], fill=(42, 36, 56, 190), width=2)
+    return im
+# ---------- as mãos de quem examina, de luva
+L, S_, B = h('8fb8e6'), h('6a94c8'), h('c3dcf6')
+def dedo(d, a, b, r): # um dedo é uma cápsula
+    for k, cor in ((r + 1.4, INK), (r, L)): d.line([a, b], fill=cor, width=round(2 * k)); [d.ellipse((q[0] - k, q[1] - k, q[0] + k, q[1] + k), fill=cor) for q in (a, b)]
+def mao(nome, tam, palma, dedos, giro=0): # palma: polígono; dedos: (de, até, raio)
+    im = Image.new('RGBA', tam); d = ImageDraw.Draw(im)
+    for a, b, r in dedos: dedo(d, a, b, r)
+    d.polygon(palma, fill=L); d.line(palma + [palma[0]], fill=INK, width=1)
+    for a, b, r in dedos: # emenda sem risco entre o dedo e a palma
+        u = np.subtract(b, a) / (np.hypot(*np.subtract(b, a)) + 1e-6); d.line([tuple(np.subtract(a, u * 5)), tuple(np.add(a, u * 4))], fill=L, width=round(2 * r)); d.line([tuple(np.add(a, u * 5) + (-r + 1, 0)), tuple(np.subtract(b, u * 2) + (-r + 1, 0))], fill=B)
+        d.line([tuple(np.add(b, -u * 9) + (-r + 1.5, 0)), tuple(np.add(b, -u * 9) + (r - 1.5, 0))], fill=S_)
+    q = np.array(im); op = q[..., 3] > 0; sombra = op & (np.arange(tam[0])[None, :] > tam[0] * 0.6) & (np.all(q[..., :3] == L, -1)) & ((np.add.outer(np.arange(tam[1]), np.arange(tam[0])) % 2) == 0); q[sombra, :3] = S_
+    Image.fromarray(q).save(f'{A}/{nome}.png')
+def maos():
+    mao('mao_aberta', (46, 62), [(8, 60), (7, 36), (12, 30), (34, 30), (38, 38), (36, 60)], [((13, 34), (9, 14), 3.6), ((20, 32), (18, 7), 3.8), ((27, 32), (27, 6), 3.8), ((33, 34), (36, 13), 3.4), ((10, 48), (1 + 4, 36), 3.8)])
+    mao('mao_encostada', (74, 44), [(40, 6), (72, 2), (72, 42), (42, 34), (38, 20)], [((46, 11), (16, 7), 3.6), ((44, 19), (8, 18), 4.0), ((46, 28), (15, 30), 3.6), ((50, 35), (28, 40), 3.0)])
+    mao('dedo_que_bate', (46, 60), [(16, 58), (12, 40), (16, 28), (38, 28), (42, 42), (38, 58)], [((20, 32), (15, 4), 4.0), ((28, 30), (28, 17), 3.7), ((35, 32), (37, 20), 3.4)])
 if __name__ == '__main__':
-    os.makedirs(A, exist_ok=True)
+    os.makedirs(A, exist_ok=True); maos()
     for n, c in CORPOS.items():
         pele, m = corpo(c); Image.fromarray(pele).save(f'{A}/{n}_pele.png'); Image.fromarray(avental(c, m)).save(f'{A}/{n}_avental.png')
+        Image.fromarray(baixado(c, (110, 124) if n != 'homem' else (176, 186))).save(f'{A}/{n}_descido.png')
         r = costelas(); r.putalpha(Image.fromarray((np.array(r.getchannel('A')) * m).astype('uint8'))); r.save(f'{A}/{n}_costelas.png')
+        if n == 'gestante': continue # as costas são iguais às das outras mulheres
+        pele, m = costas(c); Image.fromarray(pele).save(f'{A}/{n}_costas.png'); Image.fromarray(baixado(c, (198, 204))).save(f'{A}/{n}_costas_pano.png')
+        r = costelas_de_costas(); r.putalpha(Image.fromarray((np.array(r.getchannel('A')) * m).astype('uint8'))); r.save(f'{A}/{n}_costas_costelas.png')

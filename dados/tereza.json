@@ -648,7 +648,17 @@
         "andar": {
           "vel": 0.72,
           "levanta": 1.3
-        }
+        },
+        "abdome": [
+          {
+            "ponto": "hipocondrio_direito",
+            "sente": "Dói forte. Com a mão ali, a respiração para no meio da subida.",
+            "dor": 3,
+            "defesa": false,
+            "interrompe_a_inspiracao": true,
+            "solta": "alivia"
+          }
+        ]
       },
       {
         "nome": "calculos",
@@ -953,5 +963,7 @@
   "coracao": {
     "ritmo": "regular",
     "achados": []
-  }
+  },
+  "torax": [],
+  "abdome": []
 }

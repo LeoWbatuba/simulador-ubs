@@ -1,0 +1,989 @@
+{
+  "id": "celio",
+  "nome": "Célio",
+  "identificacao": "Célio, 48 anos, pedreiro",
+  "retrato": "res://arte/celio.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Tosse",
+  "falas": [
+    [
+      "baixo",
+      "É só uma tosse. Me passa um xarope?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 122,
+    "diastolica": 76,
+    "frequencia": 104
+  },
+  "balanca": "Balança: peso 84 kg, altura 1,72 m, IMC 28,4 kg/m²",
+  "recepcao": "Recepção: Célio, 48 anos, masculino, pedreiro. Quer xarope para tosse.",
+  "historico": "Março de 2024, outra médica da UBS: dor nas costas.",
+  "exame": {
+    "Estado geral": "Suado, fala frases inteiras, mão no lado direito. Orientado.",
+    "Garganta e nariz": "Sem alterações.",
+    "Traqueia e pescoço": "Traqueia no meio. Veias que não aparecem com o tronco a 45 graus.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 104 bpm.",
+    "Ausculta pulmonar": "Base direita: o ar entra soprado e áspero, com estalos, a batida é surda e a voz chega forte na mão. No resto, limpo.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Temperatura e SpO2": "Temperatura 38,7 °C. FR 24 irpm. Saturação 96% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "febre": "febre",
+    "ar": "falta de ar e dor",
+    "Ausculta pulmonar": "o pulmão",
+    "Temperatura e SpO2": "respiração e saturação"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "O que imagina que seja",
+        "curto": "E o que acha que é?",
+        "pergunta": "O que você acha que é?",
+        "resposta": "Friagem da laje.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Desde quando tosse",
+        "pergunta": "Há quanto tempo? Como começou?",
+        "resposta": "Quatro dias. Foi de uma vez, com calafrio.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Quando começou? Foi aos poucos ou de uma vez?"
+          ],
+          [
+            "Quantos dias",
+            "Tosse há quantos dias, ou semanas?"
+          ]
+        ]
+      },
+      {
+        "id": "catarro",
+        "rotulo": "Catarro e sangue",
+        "pergunta": "Sai catarro? Já veio sangue?",
+        "resposta": "Cor de ferrugem.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que sai",
+            "Sai alguma coisa quando tosse? De que cor?"
+          ],
+          [
+            "A cor do catarro",
+            "Tem catarro? Já viu sangue nele?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre, suor e peso",
+        "pergunta": "Teve febre, suor à noite ou emagreceu?",
+        "resposta": "Trinta e nove. Bati queixo.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O corpo",
+            "E no resto do corpo: febre, suor, perda de peso?"
+          ],
+          [
+            "Febre e peso",
+            "Esquentou à noite? A roupa ficou larga?"
+          ]
+        ]
+      },
+      {
+        "id": "ar",
+        "rotulo": "Falta de ar e dor",
+        "pergunta": "Falta ar? Dói para respirar?",
+        "resposta": "Dói aqui do lado quando puxo fundo.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fôlego",
+            "E o fôlego? Dói quando puxa o ar?"
+          ],
+          [
+            "Dor no peito",
+            "Sente dor no peito ou falta de ar?"
+          ]
+        ]
+      },
+      {
+        "id": "piora",
+        "rotulo": "O que piora",
+        "pergunta": "Piora à noite, com riso, frio ou correndo?",
+        "resposta": "Tanto faz.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando tosse mais",
+            "Em que hora ou situação tosse mais?"
+          ],
+          [
+            "Noite e riso",
+            "E de madrugada? E quando ri ou corre?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios",
+        "pergunta": "Que remédios usa? Algum é novo?",
+        "resposta": "Dipirona.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que toma",
+            "O que toma, com ou sem receita?"
+          ],
+          [
+            "A sacola",
+            "Trouxe os remédios? Trocaram algum?"
+          ]
+        ]
+      },
+      {
+        "id": "fuma",
+        "rotulo": "Cigarro e contatos",
+        "pergunta": "Fuma? Alguém perto teve tuberculose?",
+        "resposta": "Parei há vinte anos.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fumaça e casa",
+            "Tem fumaça em casa? Alguém perto tratou tuberculose?"
+          ],
+          [
+            "Quem está perto",
+            "Alguém da casa ou do trabalho tosse há semanas?"
+          ]
+        ]
+      },
+      {
+        "id": "reacao",
+        "rotulo": "Reação a remédio",
+        "pergunta": "Já passou mal com algum remédio?",
+        "resposta": "Não. Amoxicilina eu já tomei.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Alergia",
+            "Tem alergia a algum remédio?"
+          ],
+          [
+            "Remédio que fez mal",
+            "Algum remédio já fez mal?"
+          ]
+        ]
+      },
+      {
+        "id": "p_obra",
+        "rotulo": "No trabalho",
+        "curto": "Consegue trabalhar?",
+        "pergunta": "Consegue trabalhar assim?",
+        "resposta": "Subi dois lances e sentei no cimento.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "ar"
+      },
+      {
+        "id": "p_dipirona",
+        "rotulo": "Febre e dipirona",
+        "curto": "E com dipirona?",
+        "pergunta": "A febre passa com a dipirona?",
+        "resposta": "Passa. Quatro horas depois, bate queixo de novo.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "febre"
+      },
+      {
+        "id": "p_comprimido",
+        "rotulo": "Tomar até o fim",
+        "curto": "Costuma tomar até o fim?",
+        "pergunta": "Quando toma antibiótico, toma até o fim?",
+        "resposta": "Até melhorar.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "reacao"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "tempo",
+      "catarro",
+      "febre",
+      "ar"
+    ],
+    "principal": {
+      "Pneumonia": {
+        "vale": 1
+      },
+      "Tosse a esclarecer": {
+        "vale": 0.3,
+        "nota": "O exame já diz onde e o quê. Chamar de tosse atrasa o antibiótico."
+      }
+    },
+    "porque": "Calafrio, febre alta, dor de um lado e catarro cor de ferrugem. Os alvéolos da base direita encheram de secreção. O ar não entra neles, mas o som atravessa bem o que é sólido: por isso o sopro áspero, a batida surda e a voz forte na mão.",
+    "seguranca": [
+      {
+        "texto": "contar a respiração e medir a saturação",
+        "porque": "São os números que decidem se ele trata em casa: 24 por minuto e 96%.",
+        "quando": {
+          "examinou": [
+            "Temperatura e SpO2"
+          ]
+        }
+      },
+      {
+        "texto": "antibiótico hoje",
+        "porque": "Esperar a radiografia de amanhã é um dia a mais de infecção.",
+        "quando": {
+          "qualquer": [
+            {
+              "remedio": [
+                "Amoxicilina",
+                "Amoxicilina-clavulanato",
+                "Azitromicina",
+                "Claritromicina"
+              ]
+            },
+            {
+              "cuidado": [
+                "Chamar o SAMU agora",
+                "Enviar ao hospital hoje"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "rever em 48 a 72 horas",
+        "porque": "É quando se sabe se o remédio funciona.",
+        "quando": {
+          "qualquer": [
+            {
+              "retorno_max": 3
+            },
+            {
+              "cuidado": [
+                "Chamar o SAMU agora",
+                "Enviar ao hospital hoje"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "amoxicilina",
+        "porque": "É a primeira escolha para quem trata em casa e não tem alergia.",
+        "quando": {
+          "qualquer": [
+            {
+              "remedio": [
+                "Amoxicilina"
+              ]
+            },
+            {
+              "cuidado": [
+                "Chamar o SAMU agora",
+                "Enviar ao hospital hoje"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "ensinar até quando tomar",
+        "porque": "A febre some em dois ou três dias, e é aí que se abandona o remédio.",
+        "quando": {
+          "cuidado": [
+            "Ensinar como tomar ou usar",
+            "Combinar o prazo do tratamento"
+          ]
+        }
+      },
+      {
+        "texto": "ensinar o que faz voltar antes",
+        "porque": "Falta de ar parado, confusão, febre depois do terceiro dia.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      },
+      {
+        "texto": "remédio para a dor",
+        "porque": "Quem não respira fundo por dor não limpa o pulmão.",
+        "quando": {
+          "remedio": [
+            "Paracetamol",
+            "Dipirona"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "xarope",
+        "porque": "Trata o barulho, e o barulho é a parte útil.",
+        "quando": {
+          "remedio": [
+            "Xarope de guaco"
+          ]
+        }
+      },
+      {
+        "texto": "azitromicina porque são só três dias",
+        "porque": "Boa parte dos pneumococos resiste. Fica para quem tem alergia a penicilina.",
+        "quando": {
+          "remedio": [
+            "Azitromicina",
+            "Claritromicina"
+          ]
+        }
+      },
+      {
+        "texto": "só pedir a radiografia e esperar",
+        "porque": "O exame confirma. O tratamento não espera por ele.",
+        "quando": {
+          "exame": [
+            "Radiografia"
+          ],
+          "sem_remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Derrame pleural": {
+        "porque": "Também dá batida surda numa base. A voz sumiria na mão, e a dele chega mais forte.",
+        "pista": [
+          "Ausculta pulmonar"
+        ]
+      },
+      "Tuberculose": {
+        "porque": "Pede escarro quando a tosse chega a três semanas. A dele tem quatro dias e começou de uma vez.",
+        "pista": [
+          "tempo"
+        ]
+      },
+      "Embolia pulmonar": {
+        "porque": "Dá dor ao respirar e pulso rápido. Febre de trinta e nove e pulmão endurecido apontam para outro lado.",
+        "pista": [
+          "febre",
+          "Ausculta pulmonar"
+        ]
+      }
+    },
+    "nota": "Está orientado, com 24 respirações por minuto, pressão de 122 por 76 e menos de 65 anos: nenhum ponto na regra CRB-65. Mandá-lo ao hospital também se defende. A lista da Anvisa é mais larga que a do protocolo de Curitiba, e ao pé da letra encaminharia quase toda pneumonia.",
+    "dados_do_exame": [
+      "Ausculta pulmonar",
+      "Temperatura e SpO2"
+    ],
+    "mapa": {
+      "Pneumonia": [
+        "+febre",
+        "+catarro",
+        "+ar",
+        "+Ausculta pulmonar",
+        "+Temperatura e SpO2"
+      ],
+      "Derrame pleural": [
+        "+ar",
+        "-Ausculta pulmonar"
+      ],
+      "Tuberculose": [
+        "-tempo"
+      ],
+      "Embolia pulmonar": [
+        "+ar",
+        "-febre"
+      ]
+    }
+  },
+  "exames": {
+    "Radiografia": "mancha densa na base direita.",
+    "Hemograma": "leucócitos 17 mil (referência 4 a 11 mil).",
+    "Teste molecular para tuberculose": "não detectado.",
+    "ECG": "ritmo sinusal, FC 104 bpm."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "febre, falta de ar e peso",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "hospital",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Três dias de antibiótico na veia. Saí com comprimido para terminar."
+          ]
+        ],
+        "respostas": {
+          "r_tosse": [
+            "Bem menos.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O que me deram na alta.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_tosse",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "lembrar até que dia tomar",
+              "porque": "A receita da alta também tem prazo.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar",
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            },
+            {
+              "texto": "combinar o que faz voltar antes",
+              "porque": "Febre de novo ou falta de ar.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Pneumonia": {
+              "vale": 1
+            }
+          },
+          "porque": "Dava para tratar em casa, e no hospital também se tratou. O caminho foi mais longo, sem prejuízo para ele."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientado.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 78 bpm.",
+          "Ausculta pulmonar": "Poucos estalos na base direita. No resto, limpo.",
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 16 irpm. Saturação 97% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 122,
+          "diastolica": 78,
+          "frequencia": 78
+        },
+        "torax": [
+          {
+            "ponto": "base_costas_direito",
+            "sons": [
+              {
+                "tipo": "estalos_grossos",
+                "fase": "inspiracao",
+                "inicio": 0.3,
+                "fim": 1,
+                "quantidade": 0.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "nome": "parou_cedo",
+        "quando": {
+          "remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Azitromicina",
+            "Claritromicina"
+          ],
+          "sem_cuidado": [
+            "Ensinar como tomar ou usar",
+            "Combinar o prazo do tratamento"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "No terceiro dia eu estava bom. Parei. Voltou tudo."
+          ]
+        ],
+        "respostas": {
+          "r_tosse": [
+            "Tinha sumido. Voltou ontem.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Três dias de remédio. Guardei o resto para outra vez.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Febre ontem à noite. Trinta e oito e pouco.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_tosse",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "recomeçar o antibiótico, com prazo",
+              "porque": "Respondeu bem da primeira vez.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Chamar o SAMU agora",
+                      "Enviar ao hospital hoje"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "medir a saturação e a respiração de novo",
+              "porque": "A piora pode ser maior do que ele conta.",
+              "quando": {
+                "examinou": [
+                  "Temperatura e SpO2"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "dizer até que dia",
+              "porque": "Escrito na caixa, com a data.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar",
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            },
+            {
+              "texto": "rever em 48 a 72 horas",
+              "porque": "Vale de novo.",
+              "quando": {
+                "retorno_max": 3
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "xarope",
+              "porque": "Não é a tosse que voltou, é a infecção.",
+              "quando": {
+                "remedio": [
+                  "Xarope de guaco"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Pneumonia": {
+              "vale": 1
+            }
+          },
+          "porque": "Sentir-se bem não é estar tratado. Ninguém lhe disse até quando tomar, e ele fez o que quase todo mundo faz."
+        },
+        "demora": 6,
+        "exame": {
+          "Estado geral": "Cansado, corado de febre. Orientado.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 96 bpm.",
+          "Temperatura e SpO2": "Temperatura 38,1 °C. FR 22 irpm. Saturação 96% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 124,
+          "diastolica": 78,
+          "frequencia": 96
+        }
+      },
+      {
+        "nome": "sem_febre",
+        "quando": {
+          "remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Azitromicina",
+            "Claritromicina"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "A febre foi embora ontem. A tosse não, mas você avisou."
+          ]
+        ],
+        "respostas": {
+          "r_tosse": [
+            "Ainda tosso. O catarro clareou.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O antibiótico, de oito em oito. Botei o celular para tocar na obra.",
+            "sorriso"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_tosse",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "completar o antibiótico",
+              "porque": "Melhorar no meio não encurta o tratamento.",
+              "quando": {
+                "usa": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Azitromicina",
+                  "Claritromicina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "lembrar até que dia tomar",
+              "porque": "É agora, sem febre, que se abandona.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar",
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            },
+            {
+              "texto": "combinar o que faz voltar antes",
+              "porque": "Febre de novo ou falta de ar.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "trocar o antibiótico porque ainda tosse",
+              "porque": "Está funcionando.",
+              "quando": {
+                "remedio": [
+                  "Cefalexina",
+                  "Clindamicina"
+                ]
+              }
+            },
+            {
+              "texto": "radiografia de controle já",
+              "porque": "A imagem demora semanas para limpar.",
+              "quando": {
+                "exame": [
+                  "Radiografia"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Pneumonia": {
+              "vale": 1
+            }
+          },
+          "porque": "Sem febre em 48 a 72 horas é a resposta esperada. O pulmão demora mais a voltar ao normal que a pessoa, e a tosse dura mais uns dias."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientado.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 82 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,8 °C. FR 18 irpm. Saturação 97% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 124,
+          "diastolica": 78,
+          "frequencia": 82
+        }
+      },
+      {
+        "nome": "internou",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Quase não cheguei no hospital. Seis dias internado."
+          ]
+        ],
+        "respostas": {
+          "r_tosse": [
+            "Melhor. Lá me trataram na veia.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O que você passou não segurou.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Faltou ar no segundo dia. Minha mulher chamou o SAMU.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_tosse",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "reconhecer o que faltou",
+              "porque": "Ele vai voltar a precisar da UBS, e precisa confiar nela.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            },
+            {
+              "texto": "combinar o que faz voltar antes",
+              "porque": "Febre de novo ou falta de ar.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "xarope",
+              "porque": "De novo, não.",
+              "quando": {
+                "remedio": [
+                  "Xarope de guaco"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Pneumonia": {
+              "vale": 1
+            }
+          },
+          "porque": "Chegou ao hospital com 32 respirações por minuto e 88% de saturação. Pneumonia sem antibiótico avança em dias. Ele se recuperou."
+        },
+        "demora": 9,
+        "exame": {
+          "Estado geral": "Mais magro, fala sem cansar. Orientado.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 84 bpm.",
+          "Ausculta pulmonar": "Poucos estalos na base direita. No resto, limpo.",
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 18 irpm. Saturação 96% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 118,
+          "diastolica": 76,
+          "frequencia": 84
+        },
+        "balanca": "Balança: peso 80 kg, altura 1,72 m, IMC 27,0 kg/m²",
+        "torax": [
+          {
+            "ponto": "base_costas_direito",
+            "sons": [
+              {
+                "tipo": "estalos_grossos",
+                "fase": "inspiracao",
+                "inicio": 0.3,
+                "fim": 1,
+                "quantidade": 0.5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_tosse",
+        "rotulo": "Tosse",
+        "pergunta": "Como está a tosse?",
+        "outras": [
+          [
+            "Tossir",
+            "E a tosse, melhorou ou piorou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Ar, febre e peso",
+        "pergunta": "Teve febre, falta de ar ou emagreceu?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu febre, falta de ar ou outra coisa?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "5a5648",
+    "pele": "6f4433",
+    "sapato": "4a3a2c"
+  },
+  "braco": {
+    "circunferencia": 34
+  },
+  "andar": {
+    "vel": 0.75,
+    "levanta": 1
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "torax": [
+    {
+      "ponto": "base_costas_direito",
+      "murmurio": 0.9,
+      "percussao": "macico",
+      "fremito": 1.5,
+      "respiracao": "bronquica",
+      "sons": [
+        {
+          "tipo": "estalos_grossos",
+          "fase": "inspiracao",
+          "inicio": 0.3,
+          "fim": 1
+        }
+      ],
+      "sussurro": "claro"
+    }
+  ],
+  "abdome": []
+}

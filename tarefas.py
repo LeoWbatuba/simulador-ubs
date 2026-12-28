@@ -4,7 +4,7 @@
   verificar           procura erros de sintaxe em scripts/ e testes/
   testar [pasta]      os testes jogam sozinhos; com uma pasta, abre a janela e guarda fotos das telas
   dados               roda o gerador e escreve dados/*.json
-  desenhar [ids]      refaz o corpo inteiro dos pacientes (precisa de numpy e Pillow)
+  desenhar [ids]      refaz o corpo inteiro dos pacientes, vestidos e de avental (precisa de numpy e Pillow)
   exportar            cria saida/UBS.exe e saida/UBS_windows.zip
 
 O Godot é procurado na variável GODOT e depois no PATH (godot, godot4).
@@ -87,6 +87,7 @@ def dados():
 
 def desenhar(*ids):
     python("ferramentas/corpos.py", *ids)
+    python("ferramentas/avental.py", *ids)
     importar()
 
 

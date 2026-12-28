@@ -668,7 +668,8 @@
           "Mucosas": "Sangramento na gengiva. Boca seca.",
           "Abdome": "Dor à palpação, fígado a 3 cm do rebordo.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 108 bpm.",
-          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 20 irpm. Saturação 97% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 20 irpm. Saturação 97% em ar ambiente.",
+          "Ausculta pulmonar": "Na base direita quase não se ouve o ar, a batida é surda e a voz mal chega à mão. No resto, limpo."
         },
         "exames": {
           "Hemograma": "hematócrito 51%, plaquetas 48 mil (referência 150 a 450 mil)."
@@ -676,6 +677,29 @@
         "braco": {
           "som": 0.55
         },
+        "torax": [
+          {
+            "ponto": "base_costas_direito",
+            "murmurio": 0.25,
+            "percussao": "macico",
+            "fremito": 0.3
+          }
+        ],
+        "abdome": [
+          {
+            "ponto": "hipocondrio_direito",
+            "sente": "Dói. Uma borda lisa passa três dedos abaixo da costela.",
+            "dor": 2,
+            "defesa": false,
+            "figado_abaixo_cm": 3
+          },
+          {
+            "ponto": "epigastrio",
+            "sente": "Dói ao apertar.",
+            "dor": 2,
+            "defesa": false
+          }
+        ],
         "andar": {
           "vel": 0.6,
           "tonteia": 1.6
@@ -1076,6 +1100,8 @@
     "ritmo": "regular",
     "achados": []
   },
+  "torax": [],
+  "abdome": [],
   "andar": {
     "vel": 0.78,
     "levanta": 1.0

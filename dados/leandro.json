@@ -600,6 +600,148 @@
           "Temperatura e SpO2": "Temperatura 36,6 °C. FR 24 irpm. Saturação 94% em ar ambiente."
         },
         "na_cadeira": "Deitado eu não respiro.",
+        "torax": [
+          {
+            "ponto": "apice_costas_direito",
+            "murmurio": 0.7,
+            "expiracao": 2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda"
+              }
+            ]
+          },
+          {
+            "ponto": "apice_costas_esquerdo",
+            "murmurio": 0.7,
+            "expiracao": 2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda"
+              }
+            ]
+          },
+          {
+            "ponto": "meio_costas_direito",
+            "murmurio": 0.7,
+            "expiracao": 2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda"
+              }
+            ]
+          },
+          {
+            "ponto": "meio_costas_esquerdo",
+            "murmurio": 0.7,
+            "expiracao": 2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda"
+              }
+            ]
+          },
+          {
+            "ponto": "base_costas_direito",
+            "murmurio": 0.7,
+            "expiracao": 2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda"
+              }
+            ]
+          },
+          {
+            "ponto": "base_costas_esquerdo",
+            "murmurio": 0.7,
+            "expiracao": 2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda"
+              }
+            ]
+          },
+          {
+            "ponto": "alto_frente_direito",
+            "murmurio": 0.7,
+            "expiracao": 2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda"
+              }
+            ]
+          },
+          {
+            "ponto": "alto_frente_esquerdo",
+            "murmurio": 0.7,
+            "expiracao": 2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda"
+              }
+            ]
+          },
+          {
+            "ponto": "lado_direito",
+            "murmurio": 0.7,
+            "expiracao": 2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda"
+              }
+            ]
+          },
+          {
+            "ponto": "lado_esquerdo",
+            "murmurio": 0.7,
+            "expiracao": 2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda"
+              }
+            ]
+          }
+        ],
         "andar": {
           "vel": 0.74,
           "folego": 2.6
@@ -870,5 +1012,7 @@
     "ritmo": "regular",
     "achados": []
   },
+  "torax": [],
+  "abdome": [],
   "andar": {}
 }

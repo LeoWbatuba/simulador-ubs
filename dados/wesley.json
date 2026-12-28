@@ -543,7 +543,140 @@
           "vel": 0.6,
           "folego": 2.2
         },
-        "na_cadeira": "Dei... tado... não..."
+        "na_cadeira": "Dei... tado... não...",
+        "torax": [
+          {
+            "ponto": "pescoco",
+            "sons": [
+              {
+                "tipo": "estridor",
+                "fase": "inspiracao",
+                "altura": "aguda",
+                "volume": 1.5
+              }
+            ]
+          },
+          {
+            "ponto": "apice_costas_direito",
+            "murmurio": 0.6,
+            "sons": [
+              {
+                "tipo": "estridor",
+                "fase": "inspiracao",
+                "altura": "aguda",
+                "volume": 0.35
+              }
+            ]
+          },
+          {
+            "ponto": "apice_costas_esquerdo",
+            "murmurio": 0.6,
+            "sons": [
+              {
+                "tipo": "estridor",
+                "fase": "inspiracao",
+                "altura": "aguda",
+                "volume": 0.35
+              }
+            ]
+          },
+          {
+            "ponto": "meio_costas_direito",
+            "murmurio": 0.6,
+            "sons": [
+              {
+                "tipo": "estridor",
+                "fase": "inspiracao",
+                "altura": "aguda",
+                "volume": 0.35
+              }
+            ]
+          },
+          {
+            "ponto": "meio_costas_esquerdo",
+            "murmurio": 0.6,
+            "sons": [
+              {
+                "tipo": "estridor",
+                "fase": "inspiracao",
+                "altura": "aguda",
+                "volume": 0.35
+              }
+            ]
+          },
+          {
+            "ponto": "base_costas_direito",
+            "murmurio": 0.6,
+            "sons": [
+              {
+                "tipo": "estridor",
+                "fase": "inspiracao",
+                "altura": "aguda",
+                "volume": 0.35
+              }
+            ]
+          },
+          {
+            "ponto": "base_costas_esquerdo",
+            "murmurio": 0.6,
+            "sons": [
+              {
+                "tipo": "estridor",
+                "fase": "inspiracao",
+                "altura": "aguda",
+                "volume": 0.35
+              }
+            ]
+          },
+          {
+            "ponto": "alto_frente_direito",
+            "murmurio": 0.6,
+            "sons": [
+              {
+                "tipo": "estridor",
+                "fase": "inspiracao",
+                "altura": "aguda",
+                "volume": 0.35
+              }
+            ]
+          },
+          {
+            "ponto": "alto_frente_esquerdo",
+            "murmurio": 0.6,
+            "sons": [
+              {
+                "tipo": "estridor",
+                "fase": "inspiracao",
+                "altura": "aguda",
+                "volume": 0.35
+              }
+            ]
+          },
+          {
+            "ponto": "lado_direito",
+            "murmurio": 0.6,
+            "sons": [
+              {
+                "tipo": "estridor",
+                "fase": "inspiracao",
+                "altura": "aguda",
+                "volume": 0.35
+              }
+            ]
+          },
+          {
+            "ponto": "lado_esquerdo",
+            "murmurio": 0.6,
+            "sons": [
+              {
+                "tipo": "estridor",
+                "fase": "inspiracao",
+                "altura": "aguda",
+                "volume": 0.35
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "drenado",
@@ -771,5 +904,7 @@
   "coracao": {
     "ritmo": "regular",
     "achados": []
-  }
+  },
+  "torax": [],
+  "abdome": []
 }

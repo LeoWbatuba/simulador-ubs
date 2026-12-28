@@ -1,0 +1,1580 @@
+{
+ "leia": "Só está escrito o que foge do normal. Ponto ausente é normal. Volta ausente repete a chegada; dentro da volta, bloco ausente também repete, e lista vazia quer dizer que normalizou. A exceção é 'posicao': vale só para a visita em que está escrita, e ausente quer dizer livre. Números são inventados para a síntese; a direção (aumenta, diminui, some) vem das fontes em torax-e-abdome.md. O campo 'sente' pode aparecer na tela só depois do gesto naquele ponto, e nunca diz o nome do achado.",
+ "data": "2026-12-28",
+ "pontos_torax": [
+  "apice_costas_direito",
+  "apice_costas_esquerdo",
+  "meio_costas_direito",
+  "meio_costas_esquerdo",
+  "base_costas_direito",
+  "base_costas_esquerdo",
+  "alto_frente_direito",
+  "alto_frente_esquerdo",
+  "lado_direito",
+  "lado_esquerdo",
+  "pescoco"
+ ],
+ "pontos_abdome": [
+  "hipocondrio_direito",
+  "epigastrio",
+  "hipocondrio_esquerdo",
+  "flanco_direito",
+  "mesogastrio",
+  "flanco_esquerdo",
+  "fossa_iliaca_direita",
+  "hipogastrio",
+  "fossa_iliaca_esquerda"
+ ],
+ "pontos_extra": [
+  "traube",
+  "lombar_direito",
+  "lombar_esquerdo"
+ ],
+ "normal": {
+  "torax": {
+   "murmurio": 1,
+   "respiracao": "vesicular",
+   "expiracao": 1,
+   "percussao": "claro",
+   "fremito": 1,
+   "sons": [],
+   "voz": "abafada",
+   "sussurro": "nao_se_entende"
+  },
+  "excecoes_normais": {
+   "alto_frente_esquerdo": "Perto do esterno, o coração deixa a batida mais surda.",
+   "lado_direito": "Embaixo começa o fígado, e a batida fica surda."
+  },
+  "abdome": {
+   "percussao": "timpanico",
+   "dor": 0,
+   "defesa": false,
+   "solta": "não dói",
+   "hipocondrio_direito": "macico até a costela",
+   "figado_cm": 9,
+   "ruidos": "presentes"
+  },
+  "extra": {
+   "traube": "timpanico",
+   "lombar": "sem dor"
+  }
+ },
+ "escala": {
+  "murmurio": "1 = normal; 0 = silêncio",
+  "fremito": "1 = igual ao outro lado",
+  "expiracao": "1 = normal; 2 = dura o dobro",
+  "dor": "0 a 3",
+  "percussao": [
+   "macico",
+   "submacico",
+   "claro",
+   "hipersonoro",
+   "timpanico",
+   "timpanico_alto"
+  ]
+ },
+ "no_jogo": {
+  "marlene": {
+   "torax": [],
+   "abdome": []
+  },
+  "valdir": {
+   "torax": [],
+   "abdome": [
+    {
+     "ponto": "mesogastrio",
+     "sente": "Barriga grande e macia. A batida soa oca. Virando de lado, o som não muda de lugar.",
+     "percussao": "timpanico",
+     "dor": 0
+    }
+   ],
+   "volume_torax": 0.7
+  },
+  "lourdes": {
+   "torax": [],
+   "abdome": [
+    {
+     "ponto": "mesogastrio",
+     "sente": "A batida soa oca, como um tambor.",
+     "percussao": "timpanico_alto",
+     "dor": 0
+    },
+    {
+     "ponto": "flanco_direito",
+     "sente": "A batida soa oca, como um tambor.",
+     "percussao": "timpanico_alto",
+     "dor": 0
+    },
+    {
+     "ponto": "flanco_esquerdo",
+     "sente": "A batida soa oca, como um tambor.",
+     "percussao": "timpanico_alto",
+     "dor": 0
+    }
+   ],
+   "voltas": {
+    "triciclico": {
+     "abdome": [
+      {
+       "ponto": "mesogastrio",
+       "sente": "A batida soa oca, como um tambor.",
+       "percussao": "timpanico_alto",
+       "dor": 0
+      },
+      {
+       "ponto": "flanco_direito",
+       "sente": "A batida soa oca, como um tambor.",
+       "percussao": "timpanico_alto",
+       "dor": 0
+      },
+      {
+       "ponto": "flanco_esquerdo",
+       "sente": "A batida soa oca, como um tambor.",
+       "percussao": "timpanico_alto",
+       "dor": 0
+      },
+      {
+       "ponto": "hipogastrio",
+       "sente": "Uma bola lisa acima do púbis. A batida ali é surda, e apertar dá vontade de urinar.",
+       "percussao": "macico",
+       "dor": 1,
+       "defesa": false
+      }
+     ]
+    }
+   }
+  },
+  "rosa": {
+   "torax": [],
+   "abdome": []
+  },
+  "ivone": {
+   "torax": [],
+   "abdome": []
+  },
+  "edson": {
+   "torax": [],
+   "abdome": []
+  },
+  "claudia": {
+   "torax": [],
+   "abdome": []
+  },
+  "marcio": {
+   "torax": [],
+   "abdome": []
+  },
+  "tais": {
+   "torax": [],
+   "abdome": []
+  },
+  "renato": {
+   "torax": [],
+   "abdome": []
+  },
+  "osvaldo": {
+   "torax": [],
+   "abdome": []
+  },
+  "neide": {
+   "torax": [],
+   "abdome": [
+    {
+     "ponto": "epigastrio",
+     "sente": "Dói de leve ao apertar. A barriga continua macia.",
+     "dor": 1,
+     "defesa": false,
+     "solta": "não piora"
+    }
+   ],
+   "posicao": "deitado",
+   "porque_da_posicao": "Pressão baixa. Não sentar nem levantar para o exame.",
+   "voltas": {
+    "sangrou_de_novo": {
+     "posicao": "deitado",
+     "porque_da_posicao": "Pressão baixa. Não sentar nem levantar para o exame."
+    }
+   }
+  },
+  "fabio": {
+   "torax": [],
+   "abdome": [],
+   "voltas": {
+    "sangrou": {
+     "torax": [
+      {
+       "ponto": "base_costas_direito",
+       "murmurio": 0.25,
+       "percussao": "macico",
+       "fremito": 0.3,
+       "sente": "Quase não se ouve o ar entrar, só deste lado. A batida soa surda, como na coxa. A vibração da voz quase não chega."
+      }
+     ],
+     "abdome": [
+      {
+       "ponto": "hipocondrio_direito",
+       "sente": "Dói. Uma borda lisa passa três dedos abaixo da costela.",
+       "dor": 2,
+       "defesa": false,
+       "figado_abaixo_cm": 3
+      },
+      {
+       "ponto": "epigastrio",
+       "sente": "Dói ao apertar.",
+       "dor": 2,
+       "defesa": false
+      }
+     ]
+    }
+   }
+  },
+  "camila": {
+   "torax": [],
+   "abdome": [
+    {
+     "ponto": "mesogastrio",
+     "sente": "Firme e arredondado até a altura do umbigo. Ali a batida é surda.",
+     "percussao": "macico",
+     "dor": 0
+    },
+    {
+     "ponto": "hipogastrio",
+     "sente": "Continua firme e surdo até o púbis. Não endurece durante o exame.",
+     "percussao": "macico",
+     "dor": 0
+    }
+   ],
+   "posicao": "deitado_de_lado",
+   "porque_da_posicao": "Tronco alto ou inclinada para a esquerda. O útero pode apertar a veia cava.",
+   "voltas": {
+    "pouco_liquido": {
+     "abdome": [
+      {
+       "ponto": "hipogastrio",
+       "sente": "Firme e arredondado, e termina antes do umbigo. Não endurece durante o exame.",
+       "percussao": "macico",
+       "dor": 0
+      }
+     ],
+     "posicao": "deitado_de_lado",
+     "porque_da_posicao": "Tronco alto ou inclinada para a esquerda. O útero pode apertar a veia cava."
+    },
+    "liquido_voltou": {
+     "posicao": "deitado_de_lado",
+     "porque_da_posicao": "Tronco alto ou inclinada para a esquerda. O útero pode apertar a veia cava."
+    },
+    "aliviou": {
+     "posicao": "deitado_de_lado",
+     "porque_da_posicao": "Tronco alto ou inclinada para a esquerda. O útero pode apertar a veia cava."
+    }
+   }
+  },
+  "leandro": {
+   "torax": [],
+   "abdome": [],
+   "voltas": {
+    "crise": {
+     "torax": [
+      {
+       "ponto": "apice_costas_direito",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda"
+        }
+       ],
+       "sente": "Assobio fino ao soltar o ar, que demora a acabar."
+      },
+      {
+       "ponto": "apice_costas_esquerdo",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda"
+        }
+       ],
+       "sente": "Assobio fino ao soltar o ar, que demora a acabar."
+      },
+      {
+       "ponto": "meio_costas_direito",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda"
+        }
+       ],
+       "sente": "Assobio fino ao soltar o ar, que demora a acabar."
+      },
+      {
+       "ponto": "meio_costas_esquerdo",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda"
+        }
+       ],
+       "sente": "Assobio fino ao soltar o ar, que demora a acabar."
+      },
+      {
+       "ponto": "base_costas_direito",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda"
+        }
+       ],
+       "sente": "Assobio fino ao soltar o ar, que demora a acabar."
+      },
+      {
+       "ponto": "base_costas_esquerdo",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda"
+        }
+       ],
+       "sente": "Assobio fino ao soltar o ar, que demora a acabar."
+      },
+      {
+       "ponto": "alto_frente_direito",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda"
+        }
+       ],
+       "sente": "Assobio fino ao soltar o ar, que demora a acabar."
+      },
+      {
+       "ponto": "alto_frente_esquerdo",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda"
+        }
+       ],
+       "sente": "Assobio fino ao soltar o ar, que demora a acabar."
+      },
+      {
+       "ponto": "lado_direito",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda"
+        }
+       ],
+       "sente": "Assobio fino ao soltar o ar, que demora a acabar."
+      },
+      {
+       "ponto": "lado_esquerdo",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda"
+        }
+       ],
+       "sente": "Assobio fino ao soltar o ar, que demora a acabar."
+      }
+     ],
+     "posicao": "sentado",
+     "porque_da_posicao": "Falta de ar."
+    }
+   }
+  },
+  "priscila": {
+   "torax": [],
+   "abdome": []
+  },
+  "caio": {
+   "torax": [],
+   "abdome": []
+  },
+  "julia": {
+   "torax": [],
+   "abdome": [
+    {
+     "ponto": "traube",
+     "percussao": "submacico",
+     "sente": "Onde a batida deveria soar oca, soa mais surda. A mão não alcança nada sob a costela."
+    }
+   ]
+  },
+  "wesley": {
+   "torax": [],
+   "abdome": [],
+   "voltas": {
+    "sufocando": {
+     "torax": [
+      {
+       "ponto": "pescoco",
+       "sons": [
+        {
+         "tipo": "estridor",
+         "fase": "inspiracao",
+         "altura": "aguda",
+         "volume": 1.5
+        }
+       ],
+       "sente": "Ruído agudo ao puxar o ar, mais forte aqui que no peito."
+      },
+      {
+       "ponto": "apice_costas_direito",
+       "murmurio": 0.6,
+       "sons": [
+        {
+         "tipo": "estridor",
+         "fase": "inspiracao",
+         "altura": "aguda",
+         "volume": 0.35
+        }
+       ],
+       "sente": "O mesmo ruído do pescoço, só que longe."
+      },
+      {
+       "ponto": "apice_costas_esquerdo",
+       "murmurio": 0.6,
+       "sons": [
+        {
+         "tipo": "estridor",
+         "fase": "inspiracao",
+         "altura": "aguda",
+         "volume": 0.35
+        }
+       ],
+       "sente": "O mesmo ruído do pescoço, só que longe."
+      },
+      {
+       "ponto": "meio_costas_direito",
+       "murmurio": 0.6,
+       "sons": [
+        {
+         "tipo": "estridor",
+         "fase": "inspiracao",
+         "altura": "aguda",
+         "volume": 0.35
+        }
+       ],
+       "sente": "O mesmo ruído do pescoço, só que longe."
+      },
+      {
+       "ponto": "meio_costas_esquerdo",
+       "murmurio": 0.6,
+       "sons": [
+        {
+         "tipo": "estridor",
+         "fase": "inspiracao",
+         "altura": "aguda",
+         "volume": 0.35
+        }
+       ],
+       "sente": "O mesmo ruído do pescoço, só que longe."
+      },
+      {
+       "ponto": "base_costas_direito",
+       "murmurio": 0.6,
+       "sons": [
+        {
+         "tipo": "estridor",
+         "fase": "inspiracao",
+         "altura": "aguda",
+         "volume": 0.35
+        }
+       ],
+       "sente": "O mesmo ruído do pescoço, só que longe."
+      },
+      {
+       "ponto": "base_costas_esquerdo",
+       "murmurio": 0.6,
+       "sons": [
+        {
+         "tipo": "estridor",
+         "fase": "inspiracao",
+         "altura": "aguda",
+         "volume": 0.35
+        }
+       ],
+       "sente": "O mesmo ruído do pescoço, só que longe."
+      },
+      {
+       "ponto": "alto_frente_direito",
+       "murmurio": 0.6,
+       "sons": [
+        {
+         "tipo": "estridor",
+         "fase": "inspiracao",
+         "altura": "aguda",
+         "volume": 0.35
+        }
+       ],
+       "sente": "O mesmo ruído do pescoço, só que longe."
+      },
+      {
+       "ponto": "alto_frente_esquerdo",
+       "murmurio": 0.6,
+       "sons": [
+        {
+         "tipo": "estridor",
+         "fase": "inspiracao",
+         "altura": "aguda",
+         "volume": 0.35
+        }
+       ],
+       "sente": "O mesmo ruído do pescoço, só que longe."
+      },
+      {
+       "ponto": "lado_direito",
+       "murmurio": 0.6,
+       "sons": [
+        {
+         "tipo": "estridor",
+         "fase": "inspiracao",
+         "altura": "aguda",
+         "volume": 0.35
+        }
+       ],
+       "sente": "O mesmo ruído do pescoço, só que longe."
+      },
+      {
+       "ponto": "lado_esquerdo",
+       "murmurio": 0.6,
+       "sons": [
+        {
+         "tipo": "estridor",
+         "fase": "inspiracao",
+         "altura": "aguda",
+         "volume": 0.35
+        }
+       ],
+       "sente": "O mesmo ruído do pescoço, só que longe."
+      }
+     ],
+     "posicao": "sentado",
+     "porque_da_posicao": "Não deitar: a garganta pode fechar."
+    }
+   }
+  },
+  "rita": {
+   "torax": [],
+   "abdome": [],
+   "voltas": {
+    "reacao": {
+     "torax": [
+      {
+       "ponto": "apice_costas_direito",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda"
+        }
+       ],
+       "sente": "Assobio fino ao soltar o ar, que demora a acabar."
+      },
+      {
+       "ponto": "apice_costas_esquerdo",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda"
+        }
+       ],
+       "sente": "Assobio fino ao soltar o ar, que demora a acabar."
+      },
+      {
+       "ponto": "meio_costas_direito",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda"
+        }
+       ],
+       "sente": "Assobio fino ao soltar o ar, que demora a acabar."
+      },
+      {
+       "ponto": "meio_costas_esquerdo",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda"
+        }
+       ],
+       "sente": "Assobio fino ao soltar o ar, que demora a acabar."
+      },
+      {
+       "ponto": "base_costas_direito",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda"
+        }
+       ],
+       "sente": "Assobio fino ao soltar o ar, que demora a acabar."
+      },
+      {
+       "ponto": "base_costas_esquerdo",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda"
+        }
+       ],
+       "sente": "Assobio fino ao soltar o ar, que demora a acabar."
+      },
+      {
+       "ponto": "alto_frente_direito",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda"
+        }
+       ],
+       "sente": "Assobio fino ao soltar o ar, que demora a acabar."
+      },
+      {
+       "ponto": "alto_frente_esquerdo",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda"
+        }
+       ],
+       "sente": "Assobio fino ao soltar o ar, que demora a acabar."
+      },
+      {
+       "ponto": "lado_direito",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda"
+        }
+       ],
+       "sente": "Assobio fino ao soltar o ar, que demora a acabar."
+      },
+      {
+       "ponto": "lado_esquerdo",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda"
+        }
+       ],
+       "sente": "Assobio fino ao soltar o ar, que demora a acabar."
+      }
+     ],
+     "posicao": "nenhuma",
+     "porque_da_posicao": "Adrenalina primeiro. O exame espera."
+    }
+   }
+  },
+  "diego": {
+   "torax": [],
+   "abdome": []
+  },
+  "lucia": {
+   "torax": [],
+   "abdome": [
+    {
+     "ponto": "epigastrio",
+     "sente": "Dói de leve ao apertar. A barriga continua macia.",
+     "dor": 1,
+     "defesa": false,
+     "solta": "não piora"
+    }
+   ]
+  },
+  "jorge": {
+   "torax": [],
+   "abdome": [
+    {
+     "ponto": "epigastrio",
+     "sente": "Dói de leve ao apertar. A barriga continua macia.",
+     "dor": 1,
+     "defesa": false,
+     "solta": "não piora"
+    }
+   ],
+   "voltas": {
+    "depois_do_hospital": {
+     "abdome": []
+    },
+    "coluna": {
+     "abdome": []
+    },
+    "otimo": {
+     "abdome": []
+    }
+   }
+  },
+  "dalva": {
+   "torax": [],
+   "abdome": [
+    {
+     "ponto": "epigastrio",
+     "sente": "Resistência funda, mal delimitada. A batida é um pouco surda. Incomoda pouco.",
+     "percussao": "submacico",
+     "dor": 1,
+     "defesa": false,
+     "solta": "não piora"
+    }
+   ]
+  },
+  "nilton": {
+   "torax": [],
+   "abdome": [],
+   "posicao": "cabeceira_alta",
+   "porque_da_posicao": "Eletro primeiro. O resto do exame espera.",
+   "voltas": {
+    "fraco": {
+     "torax": [
+      {
+       "ponto": "base_costas_direito",
+       "sons": [
+        {
+         "tipo": "estalos_finos",
+         "fase": "inspiracao",
+         "inicio": 0.6,
+         "fim": 1,
+         "quantidade": 1
+        }
+       ],
+       "sente": "Estalinhos finos no fim da entrada do ar, que não somem com a tosse."
+      },
+      {
+       "ponto": "base_costas_esquerdo",
+       "sons": [
+        {
+         "tipo": "estalos_finos",
+         "fase": "inspiracao",
+         "inicio": 0.6,
+         "fim": 1,
+         "quantidade": 1
+        }
+       ],
+       "sente": "Estalinhos finos no fim da entrada do ar, que não somem com a tosse."
+      }
+     ],
+     "posicao": "cabeceira_alta",
+     "porque_da_posicao": "Cansa deitado reto."
+    }
+   }
+  },
+  "helio": {
+   "torax": [],
+   "abdome": [
+    {
+     "ponto": "mesogastrio",
+     "sente": "Barriga grande e macia. A batida soa oca. Virando de lado, o som não muda de lugar.",
+     "percussao": "timpanico",
+     "dor": 0
+    }
+   ]
+  },
+  "tereza": {
+   "torax": [],
+   "abdome": [],
+   "voltas": {
+    "febre": {
+     "abdome": [
+      {
+       "ponto": "hipocondrio_direito",
+       "sente": "Dói forte. Com a mão ali, a respiração para no meio da subida.",
+       "dor": 3,
+       "defesa": false,
+       "interrompe_a_inspiracao": true,
+       "solta": "alivia"
+      }
+     ]
+    }
+   }
+  },
+  "sonia": {
+   "torax": [],
+   "abdome": []
+  },
+  "geraldo": {
+   "torax": [
+    {
+     "ponto": "base_costas_direito",
+     "sons": [
+      {
+       "tipo": "estalos_finos",
+       "fase": "inspiracao",
+       "inicio": 0.6,
+       "fim": 1,
+       "quantidade": 1
+      }
+     ],
+     "sente": "Estalinhos finos no fim da entrada do ar, que não somem com a tosse."
+    },
+    {
+     "ponto": "base_costas_esquerdo",
+     "sons": [
+      {
+       "tipo": "estalos_finos",
+       "fase": "inspiracao",
+       "inicio": 0.6,
+       "fim": 1,
+       "quantidade": 1
+      }
+     ],
+     "sente": "Estalinhos finos no fim da entrada do ar, que não somem com a tosse."
+    }
+   ],
+   "abdome": [],
+   "posicao": "cabeceira_alta",
+   "porque_da_posicao": "Deitado reto, falta o ar.",
+   "voltas": {
+    "compensado": {
+     "torax": []
+    },
+    "do_hospital": {
+     "torax": []
+    },
+    "melhor": {
+     "torax": [
+      {
+       "ponto": "base_costas_direito",
+       "sons": [
+        {
+         "tipo": "estalos_finos",
+         "fase": "inspiracao",
+         "inicio": 0.6,
+         "fim": 1,
+         "quantidade": 0.3
+        }
+       ],
+       "sente": "Poucos estalinhos, no fim da entrada do ar."
+      },
+      {
+       "ponto": "base_costas_esquerdo",
+       "sons": [
+        {
+         "tipo": "estalos_finos",
+         "fase": "inspiracao",
+         "inicio": 0.6,
+         "fim": 1,
+         "quantidade": 0.3
+        }
+       ],
+       "sente": "Poucos estalinhos, no fim da entrada do ar."
+      }
+     ]
+    },
+    "rim": {
+     "posicao": "cabeceira_alta",
+     "porque_da_posicao": "Deitado reto, falta o ar."
+    },
+    "pior": {
+     "torax": [
+      {
+       "ponto": "base_costas_direito",
+       "sons": [
+        {
+         "tipo": "estalos_finos",
+         "fase": "inspiracao",
+         "inicio": 0.6,
+         "fim": 1
+        }
+       ],
+       "sente": "Estalinhos finos no fim da entrada do ar, que não somem com a tosse."
+      },
+      {
+       "ponto": "base_costas_esquerdo",
+       "sons": [
+        {
+         "tipo": "estalos_finos",
+         "fase": "inspiracao",
+         "inicio": 0.6,
+         "fim": 1
+        }
+       ],
+       "sente": "Estalinhos finos no fim da entrada do ar, que não somem com a tosse."
+      },
+      {
+       "ponto": "meio_costas_direito",
+       "sons": [
+        {
+         "tipo": "estalos_finos",
+         "fase": "inspiracao",
+         "inicio": 0.6,
+         "fim": 1
+        }
+       ],
+       "sente": "Estalinhos finos no fim da entrada do ar, que não somem com a tosse."
+      },
+      {
+       "ponto": "meio_costas_esquerdo",
+       "sons": [
+        {
+         "tipo": "estalos_finos",
+         "fase": "inspiracao",
+         "inicio": 0.6,
+         "fim": 1
+        }
+       ],
+       "sente": "Estalinhos finos no fim da entrada do ar, que não somem com a tosse."
+      }
+     ],
+     "posicao": "sentado",
+     "porque_da_posicao": "Não tolera deitar."
+    }
+   }
+  },
+  "vera": {
+   "torax": [],
+   "abdome": []
+  },
+  "luana": {
+   "torax": [],
+   "abdome": [],
+   "voltas": {
+    "pulmao": {
+     "torax": [],
+     "posicao": "sentado",
+     "porque_da_posicao": "Falta de ar. Não levantar nem andar."
+    }
+   }
+  },
+  "igor": {
+   "torax": [
+    {
+     "ponto": "base_costas_direito",
+     "murmurio": 0.6,
+     "percussao": "submacico",
+     "fremito": 0.6,
+     "sente": "O ar entra baixinho. O som da batida é mais surdo que logo acima, igual do outro lado. A vibração da voz chega fraca."
+    },
+    {
+     "ponto": "base_costas_esquerdo",
+     "murmurio": 0.6,
+     "percussao": "submacico",
+     "fremito": 0.6,
+     "sente": "O ar entra baixinho. O som da batida é mais surdo que logo acima, igual do outro lado. A vibração da voz chega fraca."
+    }
+   ],
+   "abdome": [],
+   "voltas": {
+    "na_nefro": {
+     "torax": []
+    }
+   }
+  },
+  "fatima": {
+   "torax": [],
+   "abdome": []
+  }
+ },
+ "lote_13": {
+  "breno": {
+   "torax": [],
+   "abdome": []
+  },
+  "celio": {
+   "torax": [
+    {
+     "ponto": "base_costas_direito",
+     "murmurio": 0.9,
+     "percussao": "macico",
+     "fremito": 1.5,
+     "sente": "A batida é surda. O ar entra soprado e áspero, como no pescoço. A voz chega forte na mão, e há estalos.",
+     "respiracao": "bronquica",
+     "sons": [
+      {
+       "tipo": "estalos_grossos",
+       "fase": "inspiracao",
+       "inicio": 0.3,
+       "fim": 1
+      }
+     ],
+     "sussurro": "claro"
+    }
+   ],
+   "abdome": []
+  },
+  "janete": {
+   "torax": [
+    {
+     "ponto": "base_costas_esquerdo",
+     "murmurio": 0,
+     "percussao": "macico",
+     "fremito": 0,
+     "sente": "Silêncio. A batida é surda como na coxa. A mão não sente a voz."
+    },
+    {
+     "ponto": "lado_esquerdo",
+     "murmurio": 0.4,
+     "percussao": "submacico",
+     "fremito": 0.5,
+     "sente": "O ar entra pouco. A batida é meio surda."
+    },
+    {
+     "ponto": "meio_costas_esquerdo",
+     "murmurio": 0.9,
+     "percussao": "claro",
+     "fremito": 1,
+     "sente": "Aqui, acima da faixa surda, a voz sai anasalada, como a de uma cabra.",
+     "voz": "egofonia"
+    }
+   ],
+   "abdome": []
+  },
+  "ismael": {
+   "torax": [],
+   "abdome": []
+  },
+  "sueli": {
+   "torax": [
+    {
+     "ponto": "apice_costas_direito",
+     "expiracao": 1.6,
+     "sons": [
+      {
+       "tipo": "sibilos",
+       "fase": "expiracao",
+       "inicio": 0.6,
+       "fim": 1,
+       "altura": "aguda",
+       "volume": 0.35
+      }
+     ],
+     "sente": "Um assobio fino no fim da saída do ar, dos dois lados. Soprando com força, aparece mais.",
+     "manobras": {
+      "soprar_com_forca": 2.2
+     }
+    },
+    {
+     "ponto": "apice_costas_esquerdo",
+     "expiracao": 1.6,
+     "sons": [
+      {
+       "tipo": "sibilos",
+       "fase": "expiracao",
+       "inicio": 0.6,
+       "fim": 1,
+       "altura": "aguda",
+       "volume": 0.35
+      }
+     ],
+     "sente": "Um assobio fino no fim da saída do ar, dos dois lados. Soprando com força, aparece mais.",
+     "manobras": {
+      "soprar_com_forca": 2.2
+     }
+    },
+    {
+     "ponto": "meio_costas_direito",
+     "expiracao": 1.6,
+     "sons": [
+      {
+       "tipo": "sibilos",
+       "fase": "expiracao",
+       "inicio": 0.6,
+       "fim": 1,
+       "altura": "aguda",
+       "volume": 0.35
+      }
+     ],
+     "sente": "Um assobio fino no fim da saída do ar, dos dois lados. Soprando com força, aparece mais.",
+     "manobras": {
+      "soprar_com_forca": 2.2
+     }
+    },
+    {
+     "ponto": "meio_costas_esquerdo",
+     "expiracao": 1.6,
+     "sons": [
+      {
+       "tipo": "sibilos",
+       "fase": "expiracao",
+       "inicio": 0.6,
+       "fim": 1,
+       "altura": "aguda",
+       "volume": 0.35
+      }
+     ],
+     "sente": "Um assobio fino no fim da saída do ar, dos dois lados. Soprando com força, aparece mais.",
+     "manobras": {
+      "soprar_com_forca": 2.2
+     }
+    },
+    {
+     "ponto": "base_costas_direito",
+     "expiracao": 1.6,
+     "sons": [
+      {
+       "tipo": "sibilos",
+       "fase": "expiracao",
+       "inicio": 0.6,
+       "fim": 1,
+       "altura": "aguda",
+       "volume": 0.35
+      }
+     ],
+     "sente": "Um assobio fino no fim da saída do ar, dos dois lados. Soprando com força, aparece mais.",
+     "manobras": {
+      "soprar_com_forca": 2.2
+     }
+    },
+    {
+     "ponto": "base_costas_esquerdo",
+     "expiracao": 1.6,
+     "sons": [
+      {
+       "tipo": "sibilos",
+       "fase": "expiracao",
+       "inicio": 0.6,
+       "fim": 1,
+       "altura": "aguda",
+       "volume": 0.35
+      }
+     ],
+     "sente": "Um assobio fino no fim da saída do ar, dos dois lados. Soprando com força, aparece mais.",
+     "manobras": {
+      "soprar_com_forca": 2.2
+     }
+    },
+    {
+     "ponto": "alto_frente_direito",
+     "expiracao": 1.6,
+     "sons": [
+      {
+       "tipo": "sibilos",
+       "fase": "expiracao",
+       "inicio": 0.6,
+       "fim": 1,
+       "altura": "aguda",
+       "volume": 0.35
+      }
+     ],
+     "sente": "Um assobio fino no fim da saída do ar, dos dois lados. Soprando com força, aparece mais.",
+     "manobras": {
+      "soprar_com_forca": 2.2
+     }
+    },
+    {
+     "ponto": "alto_frente_esquerdo",
+     "expiracao": 1.6,
+     "sons": [
+      {
+       "tipo": "sibilos",
+       "fase": "expiracao",
+       "inicio": 0.6,
+       "fim": 1,
+       "altura": "aguda",
+       "volume": 0.35
+      }
+     ],
+     "sente": "Um assobio fino no fim da saída do ar, dos dois lados. Soprando com força, aparece mais.",
+     "manobras": {
+      "soprar_com_forca": 2.2
+     }
+    },
+    {
+     "ponto": "lado_direito",
+     "expiracao": 1.6,
+     "sons": [
+      {
+       "tipo": "sibilos",
+       "fase": "expiracao",
+       "inicio": 0.6,
+       "fim": 1,
+       "altura": "aguda",
+       "volume": 0.35
+      }
+     ],
+     "sente": "Um assobio fino no fim da saída do ar, dos dois lados. Soprando com força, aparece mais.",
+     "manobras": {
+      "soprar_com_forca": 2.2
+     }
+    },
+    {
+     "ponto": "lado_esquerdo",
+     "expiracao": 1.6,
+     "sons": [
+      {
+       "tipo": "sibilos",
+       "fase": "expiracao",
+       "inicio": 0.6,
+       "fim": 1,
+       "altura": "aguda",
+       "volume": 0.35
+      }
+     ],
+     "sente": "Um assobio fino no fim da saída do ar, dos dois lados. Soprando com força, aparece mais.",
+     "manobras": {
+      "soprar_com_forca": 2.2
+     }
+    }
+   ],
+   "abdome": []
+  },
+  "davi": {
+   "torax": [
+    {
+     "ponto": "apice_costas_direito",
+     "murmurio": 0.15,
+     "percussao": "hipersonoro",
+     "fremito": 0.1,
+     "sente": "Quase não se ouve o ar entrar. A batida é mais oca que do outro lado. A mão não sente a voz."
+    },
+    {
+     "ponto": "meio_costas_direito",
+     "murmurio": 0.15,
+     "percussao": "hipersonoro",
+     "fremito": 0.1,
+     "sente": "Quase não se ouve o ar entrar. A batida é mais oca que do outro lado. A mão não sente a voz."
+    },
+    {
+     "ponto": "base_costas_direito",
+     "murmurio": 0.3,
+     "percussao": "hipersonoro",
+     "fremito": 0.1,
+     "sente": "Quase não se ouve o ar entrar. A batida é mais oca que do outro lado. A mão não sente a voz."
+    },
+    {
+     "ponto": "alto_frente_direito",
+     "murmurio": 0.15,
+     "percussao": "hipersonoro",
+     "fremito": 0.1,
+     "sente": "Quase não se ouve o ar entrar. A batida é mais oca que do outro lado. A mão não sente a voz."
+    },
+    {
+     "ponto": "lado_direito",
+     "murmurio": 0.15,
+     "percussao": "hipersonoro",
+     "fremito": 0.1,
+     "sente": "Quase não se ouve o ar entrar. A batida é mais oca que do outro lado. A mão não sente a voz."
+    }
+   ],
+   "abdome": [],
+   "posicao": "sentado",
+   "porque_da_posicao": "Dói e falta o ar ao deitar.",
+   "traqueia": "no meio"
+  }
+ },
+ "outros_lotes": {
+  "zilda": {
+   "torax": [
+    {
+     "ponto": "base_costas_direito",
+     "sons": [
+      {
+       "tipo": "estalos_finos",
+       "fase": "inspiracao",
+       "inicio": 0.6,
+       "fim": 1,
+       "quantidade": 1
+      }
+     ],
+     "sente": "Estalinhos finos no fim da entrada do ar, que não somem com a tosse."
+    },
+    {
+     "ponto": "base_costas_esquerdo",
+     "sons": [
+      {
+       "tipo": "estalos_finos",
+       "fase": "inspiracao",
+       "inicio": 0.6,
+       "fim": 1,
+       "quantidade": 1
+      }
+     ],
+     "sente": "Estalinhos finos no fim da entrada do ar, que não somem com a tosse."
+    }
+   ],
+   "posicao": "cabeceira_alta",
+   "porque_da_posicao": "Dorme com travesseiros a mais."
+  },
+  "otavio": {
+   "torax": [
+    {
+     "ponto": "apice_costas_direito",
+     "murmurio": 0.4,
+     "percussao": "hipersonoro",
+     "fremito": 0.7,
+     "expiracao": 2,
+     "sons": [
+      {
+       "tipo": "sibilos",
+       "fase": "expiracao",
+       "inicio": 0,
+       "fim": 1,
+       "altura": "aguda",
+       "volume": 0.5
+      }
+     ],
+     "sente": "O ar entra pouco e demora a sair, com assobio fraco. A batida é oca dos dois lados."
+    },
+    {
+     "ponto": "apice_costas_esquerdo",
+     "murmurio": 0.4,
+     "percussao": "hipersonoro",
+     "fremito": 0.7,
+     "expiracao": 2,
+     "sons": [
+      {
+       "tipo": "sibilos",
+       "fase": "expiracao",
+       "inicio": 0,
+       "fim": 1,
+       "altura": "aguda",
+       "volume": 0.5
+      }
+     ],
+     "sente": "O ar entra pouco e demora a sair, com assobio fraco. A batida é oca dos dois lados."
+    },
+    {
+     "ponto": "meio_costas_direito",
+     "murmurio": 0.4,
+     "percussao": "hipersonoro",
+     "fremito": 0.7,
+     "expiracao": 2,
+     "sons": [
+      {
+       "tipo": "sibilos",
+       "fase": "expiracao",
+       "inicio": 0,
+       "fim": 1,
+       "altura": "aguda",
+       "volume": 0.5
+      }
+     ],
+     "sente": "O ar entra pouco e demora a sair, com assobio fraco. A batida é oca dos dois lados."
+    },
+    {
+     "ponto": "meio_costas_esquerdo",
+     "murmurio": 0.4,
+     "percussao": "hipersonoro",
+     "fremito": 0.7,
+     "expiracao": 2,
+     "sons": [
+      {
+       "tipo": "sibilos",
+       "fase": "expiracao",
+       "inicio": 0,
+       "fim": 1,
+       "altura": "aguda",
+       "volume": 0.5
+      }
+     ],
+     "sente": "O ar entra pouco e demora a sair, com assobio fraco. A batida é oca dos dois lados."
+    },
+    {
+     "ponto": "base_costas_direito",
+     "murmurio": 0.4,
+     "percussao": "hipersonoro",
+     "fremito": 0.7,
+     "expiracao": 2,
+     "sons": [
+      {
+       "tipo": "sibilos",
+       "fase": "expiracao",
+       "inicio": 0,
+       "fim": 1,
+       "altura": "aguda",
+       "volume": 0.5
+      }
+     ],
+     "sente": "O ar entra pouco e demora a sair, com assobio fraco. A batida é oca dos dois lados."
+    },
+    {
+     "ponto": "base_costas_esquerdo",
+     "murmurio": 0.4,
+     "percussao": "hipersonoro",
+     "fremito": 0.7,
+     "expiracao": 2,
+     "sons": [
+      {
+       "tipo": "sibilos",
+       "fase": "expiracao",
+       "inicio": 0,
+       "fim": 1,
+       "altura": "aguda",
+       "volume": 0.5
+      }
+     ],
+     "sente": "O ar entra pouco e demora a sair, com assobio fraco. A batida é oca dos dois lados."
+    },
+    {
+     "ponto": "alto_frente_direito",
+     "murmurio": 0.4,
+     "percussao": "hipersonoro",
+     "fremito": 0.7,
+     "expiracao": 2,
+     "sons": [
+      {
+       "tipo": "sibilos",
+       "fase": "expiracao",
+       "inicio": 0,
+       "fim": 1,
+       "altura": "aguda",
+       "volume": 0.5
+      }
+     ],
+     "sente": "O ar entra pouco e demora a sair, com assobio fraco. A batida é oca dos dois lados."
+    },
+    {
+     "ponto": "alto_frente_esquerdo",
+     "murmurio": 0.4,
+     "percussao": "hipersonoro",
+     "fremito": 0.7,
+     "expiracao": 2,
+     "sons": [
+      {
+       "tipo": "sibilos",
+       "fase": "expiracao",
+       "inicio": 0,
+       "fim": 1,
+       "altura": "aguda",
+       "volume": 0.5
+      }
+     ],
+     "sente": "O ar entra pouco e demora a sair, com assobio fraco. A batida é oca dos dois lados."
+    },
+    {
+     "ponto": "lado_direito",
+     "murmurio": 0.4,
+     "percussao": "hipersonoro",
+     "fremito": 0.7,
+     "expiracao": 2,
+     "sons": [
+      {
+       "tipo": "sibilos",
+       "fase": "expiracao",
+       "inicio": 0,
+       "fim": 1,
+       "altura": "aguda",
+       "volume": 0.5
+      }
+     ],
+     "sente": "O ar entra pouco e demora a sair, com assobio fraco. A batida é oca dos dois lados."
+    },
+    {
+     "ponto": "lado_esquerdo",
+     "murmurio": 0.4,
+     "percussao": "hipersonoro",
+     "fremito": 0.7,
+     "expiracao": 2,
+     "sons": [
+      {
+       "tipo": "sibilos",
+       "fase": "expiracao",
+       "inicio": 0,
+       "fim": 1,
+       "altura": "aguda",
+       "volume": 0.5
+      }
+     ],
+     "sente": "O ar entra pouco e demora a sair, com assobio fraco. A batida é oca dos dois lados."
+    }
+   ]
+  },
+  "simone": {
+   "lombar": [
+    {
+     "ponto": "lombar_direito",
+     "dor": 3,
+     "sente": "Pula com a batida leve da mão fechada."
+    }
+   ]
+  }
+ }
+}

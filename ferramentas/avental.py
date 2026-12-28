@@ -28,6 +28,13 @@ def de_lado_esquerdo(p,torso=24,sobe=0): # virou para a parede: o que se vê sã
     for i,a in enumerate(((MEIO+16,CHAO-PE-8),(MEIO-8,CHAO-PE-2))): js.append((K.perna_de_lado(tela,p,q,a,0,i==0),a)) # a de baixo mais dobrada
     K.saia_de_lado(tela,p,q,js,False); T.giro=(90-torso,(50,133),QUADRIL,(LW,LH)); c=K.costas(p,um_braco=True); T.giro=None
     q=Image.new('RGBA',(LW,LH)); q.paste(c,(0,-sobe)); tela.alpha_composite(q); return tela
+def de_costas(p,sobe=0,curva=0): # sentado no meio da maca, de costas para quem examina, com o avental descido e as pernas cruzadas do outro lado
+    tela=Image.new('RGBA',(LW,LH)); t=T((LW,LH)); x,y=QUADRIL[0],QUADRIL[1]+18
+    for s in (-1,1): t.P([(x+s*20,y-14),(x+s*46,y-12),(x+s*50,y-5),(x+s*44,y),(x+s*16,y)],'s' if s<0 else 'sh') # os joelhos
+    t.P([(x-31,y-20),(x-26,y-26),(x+26,y-26),(x+31,y-20),(x+37,y-6),(x+34,y),(x-34,y),(x-37,y-6)],'b'); t.P([(x+20,y-26),(x+31,y-20),(x+37,y-6),(x+34,y),(x+14,y)],'bd'); t.L([(x-28,y-18),(x-20,y-4)],'bl'); t.L([(x-4,y-20),(x-2,y-3)],'bd'); t.em(tela)
+    pele={k:C[k] for k in ('b','bl','bd','bo')}; C.update(b=C['s'],bl=C['sl'],bd=C['sh'],bo=C['sd']); c=K.costas(p,sentado=True); C.update(pele)
+    q=Image.new("RGBA",(LW,LH)); q.paste(c,(x-48,y-20-131+curva-sobe)); q.paste((0,0,0,0),(0,y-19,LW,LH)); tela.alpha_composite(q)
+    d=T((LW,LH)); d.P([(x-29,y-27),(x+29,y-27),(x+32,y-20),(x+18,y-17),(x-4,y-19),(x-32,y-18)],'b'); d.L([(x-27,y-24),(x+27,y-25)],'bl'); d.L([(x-28,y-19),(x-4,y-21),(x+30,y-20)],'bd'); d.em(tela); return tela # o avental dobrado na cintura
 def em_pe_ou_sentado(p):
     f=lambda e='neutro',b=False: K.no_colo(p,e,b); pe=lambda e='neutro',b=False: K.frame(p,e,b,pe=0); reto=[(2,0,0),(-2,0,0)]
     l=[K.de_frente(p,f(),*K.SENTA,c=.4,sentado=True),K.de_frente(p,f('neutro',True),*K.SENTA,c=.4,sentado=True),K.de_frente(p,f('baixo'),*K.SENTA,c=.4,sentado=True),
@@ -38,8 +45,8 @@ def folhas(p,ap):
     p=tira_a_roupa(p,ap); a=em_pe_ou_sentado(p); f=Image.new('RGBA',(K.CW*8,K.CH*2))
     for i,x in enumerate(a):
         for k,q in enumerate(x): f.paste(q,(K.CW*k,K.CH*i))
-    g=Image.new('RGBA',(LW*3,LH*2))
-    for i,x in enumerate(((deitado(p),deitado(p,sobe=1),deitado(p,54)),(de_lado_esquerdo(p),de_lado_esquerdo(p,sobe=1),deitado(p,78)))):
+    g=Image.new('RGBA',(LW*3,LH*3))
+    for i,x in enumerate(((deitado(p),deitado(p,sobe=1),deitado(p,54)),(de_lado_esquerdo(p),de_lado_esquerdo(p,sobe=1),deitado(p,78)),(de_costas(p),de_costas(p,2),de_costas(p,0,5)))):
         for k,q in enumerate(x): g.paste(q,(LW*k,LH*i))
     return f,g
 if __name__=='__main__':

@@ -31,14 +31,14 @@ Leia [Formato e regras dos casos](formato-e-regras.md) antes de escrever ou prog
 | [Lote 10](lote-10-clonazepam.md) | Clonazepam: Marilene, Dirce, Ademir, Rogério, Kelly, Nelson | Não |
 | [Lote 11](lote-11-marcha.md) | Alterações da marcha: Amélia, Benedito, Everaldo, Armando, Judite, Olavo | Não |
 | [Lote 12](lote-12-sopro.md) | Sopro no coração: Lívia, Thiago, Seu Arlindo, Norma, Ivanilda, Regina | Sim |
-| [Lote 13](lote-13-tosse.md) | Tosse, para a ausculta pulmonar | Não |
+| [Lote 13](lote-13-tosse.md) | Tosse: Breno, Célio, Janete, Ismael, Sueli, Davi | Sim |
 | [Ausculta cardíaca](ausculta-cardiaca.md) | O que cada paciente tem no coração, focos, manobras e avaliação | Sim |
-| [Tórax e abdome](torax-e-abdome.md) | O que cada paciente tem no pulmão, no abdome e nas pernas | Não |
+| [Tórax e abdome](torax-e-abdome.md) | O que cada paciente tem no pulmão, no abdome e nas pernas | O pulmão, sim |
 | [Receitas, urgências, família e ausculta](receitas-urgencias-familia-ausculta.md) | Visão geral e lista de fontes dos quatro arquivos abaixo | Referência |
 | [Receitas](receitas.md) | A folha esperada de 15 pacientes e o efeito de cada erro de escrita | Não |
 | [Urgências](urgencias.md) | Anafilaxia e hipoglicemia, cada uma com um caso parecido | Não |
 | [Família](familia.md) | Lourdes, Cláudia, Taís e Vinícius | Não |
-| [Ausculta](ausculta.md) | Quem tem achado, quem é normal e como avaliar | O coração, sim, pelo arquivo próprio. O pulmão, ainda só em texto |
+| [Ausculta](ausculta.md) | Quem tem achado, quem é normal e como avaliar | Sim, pelos arquivos próprios |
 
 “Sim” quer dizer que existe um arquivo do paciente em `dados/`. Não quer dizer que tudo do texto foi programado. A ordem do que falta está em [FILA.md](../FILA.md).
 

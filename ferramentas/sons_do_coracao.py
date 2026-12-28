@@ -8,9 +8,9 @@ T = 22050
 SAIDA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'arte', 'sons', 'coracao')
 rng = np.random.default_rng(12)
 
-def gravar(nome, x, pico):
+def gravar(nome, x, pico, pasta=SAIDA):
     x = x / np.abs(x).max() * pico
-    with wave.open(os.path.join(SAIDA, nome + '.wav'), 'wb') as f:
+    with wave.open(os.path.join(pasta, nome + '.wav'), 'wb') as f:
         f.setnchannels(1); f.setsampwidth(2); f.setframerate(T); f.writeframes((x * 32767).astype('<i2').tobytes())
 
 def filtrar(x, baixo, alto): # passa-faixa no espectro, com bordas suaves

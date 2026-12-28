@@ -775,6 +775,8 @@
       }
     ]
   },
+  "torax": [],
+  "abdome": [],
   "andar": {
     "vel": 0.72,
     "manca": 1

@@ -1072,6 +1072,8 @@
     "ritmo": "regular",
     "achados": []
   },
+  "torax": [],
+  "abdome": [],
   "andar": {
     "vel": 0.92
   }

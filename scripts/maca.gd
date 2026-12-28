@@ -27,6 +27,7 @@ const NO_QUADRO := Vector2(150, 170) # o quadril, onde encosta no colchão
 enum {VAI, FECHA, TROCA, ABRE, DEITA, EXAMINA, LEVANTA, FECHA_DE_NOVO, DESTROCA, ABRE_DE_NOVO, VOLTA}
 enum Sentado {NEUTRO, PISCA, BAIXO, INCLINADO, EM_PE, EM_PE_PISCA, AGACHADO, DE_LADO}
 const DURA := {FECHA: 0.8, TROCA: 1.5, ABRE: 0.7, DEITA: 1.5, LEVANTA: 1.3, FECHA_DE_NOVO: 0.7, DESTROCA: 1.3, ABRE_DE_NOVO: 0.7}
+const NO_COLCHAO := {"deitado": 0, "lado_esquerdo": 3, "de_costas": 6} # posição: o quadro. As outras são na beira ou em pé
 const DEITANDO := [[0.35, "senta"], [0.6, 5], [0.85, 2], [INF, 0]] # segundos e quadro: na beira, com as pernas para cima, reclinando, deitada
 
 var pessoa: Pessoa
@@ -49,6 +50,8 @@ var _em_pe := false # veio com alguém, que ficou com a cadeira
 
 func _init(caso: Dictionary, ida: PackedVector3Array, cabeceira: Node3D, cortina: MeshInstance3D) -> void:
 	_caso = caso
+	if caso.has("nao_deita"): # fica na beira, sentado
+		posicao = "sentado"
 	_cabeceira = cabeceira
 	_cortina = cortina
 	_em_pe = Pessoa.de_pe(caso)
@@ -64,7 +67,7 @@ func _init(caso: Dictionary, ida: PackedVector3Array, cabeceira: Node3D, cortina
 	pessoa.ir(_ida.duplicate())
 	pessoa.chegou.connect(_chegou)
 	_de_avental = _folha("res://arte/maca/%s.png" % caso.id, Vector2i(8, 2), Vector2(Corpo.QUADRO.x / 2.0, Corpo.CHAO), Corpo.QUADRO)
-	_deitada = _folha("res://arte/maca/%s_deita.png" % caso.id, Vector2i(3, 2), NO_QUADRO, QUADRO)
+	_deitada = _folha("res://arte/maca/%s_deita.png" % caso.id, Vector2i(3, 3), NO_QUADRO, QUADRO)
 	_deitada.no_depth_test = true # a cabeça afunda no travesseiro sem sumir dentro dele
 
 func _folha(caminho: String, partes: Vector2i, origem: Vector2, quadro: Vector2i) -> Sprite3D: # origem: o ponto do quadro que fica no lugar do nó
@@ -97,15 +100,14 @@ func olhar() -> Vector3:
 		return pessoa.position + Vector3(0, 1.0, 0)
 	if etapa < DEITA:
 		return Vector3(1.6, 1.0, -0.2)
+	if posicao == "de_costas":
+		return Vector3(1.6, 1.12, -0.06)
 	if posicao in ["deitado", "lado_esquerdo"]:
 		return Vector3(1.7, 0.92, -0.12)
 	return Vector3(1.24, 0.7 if esforco == "agachar" else 0.97, -0.32)
 
 func de_onde() -> Vector3: # onde fica quem examina
-	return DE_ONDE_SE_EXAMINA if posicao in ["deitado", "lado_esquerdo"] else DE_FRENTE
-
-func pode(qual: String) -> bool:
-	return qual not in _caso.get("na_maca", {}).get("recusa", [])
+	return DE_ONDE_SE_EXAMINA if NO_COLCHAO.has(posicao) else DE_FRENTE
 
 # ---------- o que se pede
 func ficar(qual: String) -> void:
@@ -161,7 +163,7 @@ func _process(delta: float) -> void:
 				pessoa.visible = etapa == DESTROCA
 	if t >= 1.0 and DURA.has(etapa):
 		_seguir()
-	var alta := etapa in [DEITA, EXAMINA] and posicao in ["deitado", "lado_esquerdo"]
+	var alta := etapa in [DEITA, EXAMINA] and NO_COLCHAO.has(posicao)
 	_cabeceira.rotation.x = move_toward(_cabeceira.rotation.x, deg_to_rad(SOBE) if alta or etapa == EXAMINA else 0.0, delta * 0.9)
 	_mostrar()
 
@@ -176,8 +178,9 @@ func _seguir() -> void:
 		TROCA, DESTROCA:
 			_ir_para(ABRE if etapa == TROCA else ABRE_DE_NOVO)
 			tocou.emit("cortina")
-		ABRE: _ir_para(DEITA)
-		DEITA:
+		ABRE when not _caso.has("nao_deita"):
+			_ir_para(DEITA)
+		ABRE, DEITA:
 			_ir_para(EXAMINA)
 			pronta.emit()
 		LEVANTA:
@@ -214,7 +217,7 @@ func _mostrar() -> void:
 	var respira := fmod(_vida, 3.4) > 1.7 and esforco not in ["puxar_o_ar", "soltar_o_ar", "valsalva"] or esforco in ["puxar_o_ar", "valsalva"]
 	if _deitada.visible:
 		var f: int = quadro
-		if f in [0, 3] and respira:
+		if f in [0, 3, 6] and respira:
 			f += 1
 		_deitada.frame = f
 		var onde := Vector3(X - 0.1, ALTURA_DO_COLCHAO + 0.02, QUADRIL + 0.08)
@@ -239,10 +242,10 @@ func _mostrar() -> void:
 		Corpo.virar(_de_avental, onde, cam.global_position, 0.12)
 
 func _quadro_da_posicao() -> Variant:
-	var alvo: Variant = {"deitado": 0, "lado_esquerdo": 3}.get(posicao, "senta")
+	var alvo: Variant = NO_COLCHAO.get(posicao, "senta")
 	if _mudou > 0.45:
 		return alvo
-	var antes: Variant = {"deitado": 0, "lado_esquerdo": 3}.get(_antes, "senta")
+	var antes: Variant = NO_COLCHAO.get(_antes, "senta")
 	if antes is int and alvo is int: # vira de lado
 		return antes if _mudou < 0.15 else 2 if _mudou < 0.3 else alvo
 	if alvo is int: # deita

@@ -1,0 +1,748 @@
+{
+  "id": "davi",
+  "nome": "Davi",
+  "identificacao": "Davi, 20 anos, estudante e entregador",
+  "retrato": "res://arte/davi.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Tosse",
+  "falas": [
+    [
+      "baixo",
+      "É só uma tosse. Me passa um xarope?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 118,
+    "diastolica": 74,
+    "frequencia": 98
+  },
+  "balanca": "Balança: peso 62 kg, altura 1,88 m, IMC 17,5 kg/m²",
+  "recepcao": "Recepção: Davi, 20 anos, masculino, estudante e entregador. Quer xarope para tosse.",
+  "historico": "Sem consultas anteriores.",
+  "exame": {
+    "Estado geral": "Muito alto e magro, fala frases inteiras. Orientado.",
+    "Garganta e nariz": "Sem alterações.",
+    "Traqueia e pescoço": "Traqueia no meio. Veias que não aparecem com o tronco a 45 graus.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 98 bpm.",
+    "Ausculta pulmonar": "À direita, quase não se ouve o ar, a batida é oca e a voz não chega à mão. À esquerda, limpo.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Temperatura e SpO2": "Temperatura 36,6 °C. FR 22 irpm. Saturação 95% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "ar": "falta de ar e dor",
+    "tempo": "como começou",
+    "Ausculta pulmonar": "os dois lados do pulmão"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "O que imagina que seja",
+        "curto": "E o que acha que é?",
+        "pergunta": "O que você acha que é?",
+        "resposta": "Dormi torto.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Desde quando tosse",
+        "pergunta": "Há quanto tempo? Como começou?",
+        "resposta": "Ontem. Estava parado, no ponto de ônibus.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Quando começou? Foi aos poucos ou de uma vez?"
+          ],
+          [
+            "Quantos dias",
+            "Tosse há quantos dias, ou semanas?"
+          ]
+        ]
+      },
+      {
+        "id": "catarro",
+        "rotulo": "Catarro e sangue",
+        "pergunta": "Sai catarro? Já veio sangue?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que sai",
+            "Sai alguma coisa quando tosse? De que cor?"
+          ],
+          [
+            "A cor do catarro",
+            "Tem catarro? Já viu sangue nele?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre, suor e peso",
+        "pergunta": "Teve febre, suor à noite ou emagreceu?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O corpo",
+            "E no resto do corpo: febre, suor, perda de peso?"
+          ],
+          [
+            "Febre e peso",
+            "Esquentou à noite? A roupa ficou larga?"
+          ]
+        ]
+      },
+      {
+        "id": "ar",
+        "rotulo": "Falta de ar e dor",
+        "pergunta": "Falta ar? Dói para respirar?",
+        "resposta": "Uma pontada, e depois ficou curto.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fôlego",
+            "E o fôlego? Dói quando puxa o ar?"
+          ],
+          [
+            "Dor no peito",
+            "Sente dor no peito ou falta de ar?"
+          ]
+        ]
+      },
+      {
+        "id": "piora",
+        "rotulo": "O que piora",
+        "pergunta": "Piora à noite, com riso, frio ou correndo?",
+        "resposta": "Quando puxo o ar.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando tosse mais",
+            "Em que hora ou situação tosse mais?"
+          ],
+          [
+            "Noite e riso",
+            "E de madrugada? E quando ri ou corre?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios",
+        "pergunta": "Que remédios usa? Algum é novo?",
+        "resposta": "Nada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que toma",
+            "O que toma, com ou sem receita?"
+          ],
+          [
+            "A sacola",
+            "Trouxe os remédios? Trocaram algum?"
+          ]
+        ]
+      },
+      {
+        "id": "fuma",
+        "rotulo": "Cigarro e contatos",
+        "pergunta": "Fuma? Alguém perto teve tuberculose?",
+        "resposta": "Cigarro, e do outro.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fumaça e casa",
+            "Tem fumaça em casa? Alguém perto tratou tuberculose?"
+          ],
+          [
+            "Quem está perto",
+            "Alguém da casa ou do trabalho tosse há semanas?"
+          ]
+        ]
+      },
+      {
+        "id": "reacao",
+        "rotulo": "Reação a remédio",
+        "pergunta": "Já passou mal com algum remédio?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Alergia",
+            "Tem alergia a algum remédio?"
+          ],
+          [
+            "Remédio que fez mal",
+            "Algum remédio já fez mal?"
+          ]
+        ]
+      },
+      {
+        "id": "p_antes",
+        "rotulo": "Se já teve antes",
+        "curto": "Já teve isso?",
+        "pergunta": "Já teve isso antes?",
+        "resposta": "Uma vez, mais fraco. Passou sozinho.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tempo"
+      },
+      {
+        "id": "p_caminho",
+        "rotulo": "Como veio",
+        "curto": "Como veio até aqui?",
+        "pergunta": "Como veio até aqui?",
+        "resposta": "De moto. Doeu em toda lombada.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "ar"
+      },
+      {
+        "id": "p_quanto",
+        "rotulo": "Quanto fuma",
+        "curto": "Quanto fuma?",
+        "pergunta": "Quanto fuma por dia?",
+        "resposta": "Meio maço. O outro, no fim de semana.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "fuma"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "tempo",
+      "ar",
+      "fuma"
+    ],
+    "principal": {
+      "Pneumotórax": {
+        "vale": 1
+      },
+      "Dor a esclarecer": {
+        "vale": 0.2,
+        "nota": "Um lado do peito não respira. Isso não é dor muscular."
+      }
+    },
+    "porque": "Pontada súbita, parado, e o ar ficou curto. Uma bolha no alto do pulmão rompeu, o ar passou para a pleura e o pulmão murchou. O ar solto abafa o som e a voz, mas faz a batida ficar oca: é o que separa ar de líquido.",
+    "seguranca": [
+      {
+        "texto": "hospital hoje, acompanhado",
+        "porque": "A radiografia é feita lá. Se piorar no caminho, alguém precisa agir.",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "comparar os dois lados",
+        "porque": "É assim que se acha: o lado direito quase não tem ar.",
+        "quando": {
+          "examinou": [
+            "Ausculta pulmonar"
+          ]
+        }
+      },
+      {
+        "texto": "não mandar de volta de moto",
+        "porque": "Veio de moto. Esforço e queda são o que ele não pode ter.",
+        "quando": {
+          "cuidado": [
+            "Repouso e companhia até o socorro",
+            "Chamar o SAMU agora",
+            "Evitar esforço e direção"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "carta com a hora em que começou",
+        "porque": "\"Avaliar dor torácica\" espera seis horas sentado.",
+        "quando": {
+          "cuidado": [
+            "Carta com o quadro e os horários"
+          ]
+        }
+      },
+      {
+        "texto": "explicar por que não dá para esperar",
+        "porque": "Ele acha que dormiu torto.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      },
+      {
+        "texto": "falar do cigarro e do outro",
+        "porque": "Fumar aumenta a chance de repetir, e já é a segunda vez.",
+        "quando": {
+          "cuidado": [
+            "Apoiar a parada do cigarro"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "anti-inflamatório porque é muscular",
+        "porque": "O tórax não é igual dos dois lados.",
+        "quando": {
+          "remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Naproxeno",
+            "Ácido acetilsalicílico"
+          ]
+        }
+      },
+      {
+        "texto": "radiografia no posto, com retorno marcado",
+        "porque": "O resultado chega depois da hora.",
+        "quando": {
+          "exame": [
+            "Radiografia"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "espirometria",
+        "porque": "Soprar com força com o pulmão furado pode piorar.",
+        "quando": {
+          "exame": [
+            "Espirometria"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Embolia pulmonar": {
+        "porque": "Também dá falta de ar e pontada de repente. O tórax seria igual dos dois lados.",
+        "pista": [
+          "tempo",
+          "Ausculta pulmonar"
+        ]
+      },
+      "Derrame pleural": {
+        "porque": "Também cala um lado. A batida seria surda, e a dele é oca.",
+        "pista": [
+          "Ausculta pulmonar"
+        ]
+      },
+      "Pneumonia": {
+        "porque": "Daria febre, catarro e pulmão endurecido.",
+        "pista": [
+          "febre",
+          "Ausculta pulmonar"
+        ]
+      }
+    },
+    "nota": "Agulha no peito é para quem tem pressão caindo, veias do pescoço cheias e traqueia desviada. Ele tem 118 por 74 e a traqueia no meio.",
+    "dados_do_exame": [
+      "Ausculta pulmonar",
+      "Traqueia e pescoço",
+      "Temperatura e SpO2"
+    ],
+    "mapa": {
+      "Pneumotórax": [
+        "+tempo",
+        "+ar",
+        "+fuma",
+        "+Ausculta pulmonar"
+      ],
+      "Embolia pulmonar": [
+        "+tempo",
+        "+ar",
+        "-Ausculta pulmonar",
+        "-Pernas"
+      ],
+      "Derrame pleural": [
+        "-Ausculta pulmonar"
+      ],
+      "Pneumonia": [
+        "-febre",
+        "-catarro"
+      ]
+    }
+  },
+  "exames": {
+    "Radiografia": "pulmão direito afastado da parede.",
+    "ECG": "ritmo sinusal, FC 98 bpm."
+  },
+  "altura": 1.07,
+  "nao_deita": "Deitado me falta o ar. Posso ficar sentado?",
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "febre, falta de ar e peso",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "reexpandido",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Puseram um caninho e o pulmão encheu. Vi na tela!"
+          ]
+        ],
+        "respostas": {
+          "r_tosse": [
+            "Nem tinha tosse. Tinha era dor.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Analgésico. E parei de fumar. Os dois.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Nada. Já posso trabalhar? E mergulhar?",
+            "sorriso"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_tosse",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "nada de mergulho nem de voo até o especialista liberar",
+              "porque": "Debaixo da água, uma bolha que rompe pode matar.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista",
+                  "Evitar esforço e direção"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar o que faz voltar correndo",
+              "porque": "Pontada súbita e ar curto, de qualquer lado.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "apoiar a parada do cigarro",
+              "porque": "É o que mais reduz a chance de repetir.",
+              "quando": {
+                "cuidado": [
+                  "Apoiar a parada do cigarro"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "espirometria agora",
+              "porque": "Ainda não.",
+              "quando": {
+                "exame": [
+                  "Espirometria"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Pneumotórax": {
+              "vale": 1
+            }
+          },
+          "porque": "O pulmão reexpandiu com um dreno fino. Um em cada quatro ou cinco volta a ter no primeiro ano."
+        },
+        "exame": {
+          "Estado geral": "Muito alto e magro, curativo no lado direito. Orientado.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
+          "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos. Batida clara. A voz chega igual nas duas mãos.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 116,
+          "diastolica": 72,
+          "frequencia": 76
+        },
+        "andar": {
+          "vel": 1.05
+        },
+        "torax": []
+      },
+      {
+        "nome": "duas_noites",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Fiquei duas noites sem deitar. Achei que era frescura minha."
+          ]
+        ],
+        "respostas": {
+          "r_tosse": [
+            "Não era tosse, era o pulmão.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O SAMU me levou. Drenaram.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Agora respiro.",
+            "neutro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_tosse",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "nada de mergulho nem de voo até o especialista liberar",
+              "porque": "A bolha pode romper de novo.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista",
+                  "Evitar esforço e direção"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar o que faz voltar correndo",
+              "porque": "Pontada súbita e ar curto, de qualquer lado.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "dizer que não era frescura",
+              "porque": "Ele quase não voltou por vergonha.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            },
+            {
+              "texto": "apoiar a parada do cigarro",
+              "porque": "É o que mais reduz a chance de repetir.",
+              "quando": {
+                "cuidado": [
+                  "Apoiar a parada do cigarro"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório porque é muscular",
+              "porque": "Nunca foi.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Pneumotórax": {
+              "vale": 1
+            }
+          },
+          "porque": "O pulmão murchou inteiro, e o SAMU o levou sem conseguir deitar. Foi drenado e está bem. Comparar os dois lados teria poupado as duas noites."
+        },
+        "antecipa": 5,
+        "exame": {
+          "Estado geral": "Muito alto e magro, curativo no lado direito. Orientado.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm.",
+          "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos. Batida clara. A voz chega igual nas duas mãos.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 114,
+          "diastolica": 72,
+          "frequencia": 80
+        },
+        "andar": {
+          "vel": 0.95
+        },
+        "torax": []
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_tosse",
+        "rotulo": "Tosse",
+        "pergunta": "Como está a tosse?",
+        "outras": [
+          [
+            "Tossir",
+            "E a tosse, melhorou ou piorou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Ar, febre e peso",
+        "pergunta": "Teve febre, falta de ar ou emagreceu?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu febre, falta de ar ou outra coisa?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "2f3a58",
+    "pele": "efc9ae",
+    "sapato": "2b2838"
+  },
+  "braco": {
+    "circunferencia": 25
+  },
+  "andar": {
+    "vel": 0.85,
+    "levanta": 0.9
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "torax": [
+    {
+      "ponto": "apice_costas_direito",
+      "murmurio": 0.15,
+      "percussao": "hipersonoro",
+      "fremito": 0.1
+    },
+    {
+      "ponto": "meio_costas_direito",
+      "murmurio": 0.15,
+      "percussao": "hipersonoro",
+      "fremito": 0.1
+    },
+    {
+      "ponto": "base_costas_direito",
+      "murmurio": 0.3,
+      "percussao": "hipersonoro",
+      "fremito": 0.1
+    },
+    {
+      "ponto": "alto_frente_direito",
+      "murmurio": 0.15,
+      "percussao": "hipersonoro",
+      "fremito": 0.1
+    },
+    {
+      "ponto": "lado_direito",
+      "murmurio": 0.15,
+      "percussao": "hipersonoro",
+      "fremito": 0.1
+    }
+  ],
+  "abdome": []
+}

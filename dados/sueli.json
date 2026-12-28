@@ -1,0 +1,1270 @@
+{
+  "id": "sueli",
+  "nome": "Sueli",
+  "identificacao": "Sueli, 24 anos, atendente de telemarketing",
+  "retrato": "res://arte/sueli.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Tosse",
+  "falas": [
+    [
+      "neutro",
+      "É só uma tosse. Me passa um xarope?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 112,
+    "diastolica": 70,
+    "frequencia": 80
+  },
+  "balanca": "Balança: peso 63 kg, altura 1,65 m, IMC 23,1 kg/m²",
+  "recepcao": "Recepção: Sueli, 24 anos, feminino, atendente de telemarketing. Quer xarope para tosse.",
+  "historico": "Julho de 2025, outra médica da UBS: tosse. Receitado xarope.\nJulho de 2024, outra médica da UBS: tosse. Receitado xarope.",
+  "exame": {
+    "Estado geral": "Bom estado geral, tosse quando ri. Orientada.",
+    "Garganta e nariz": "Mucosa do nariz pálida e inchada.",
+    "Traqueia e pescoço": "Traqueia no meio. Veias que não aparecem com o tronco a 45 graus.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm.",
+    "Ausculta pulmonar": "Assobio fino no fim da saída do ar, dos dois lados. Soprando com força, aumenta. Batida clara.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 18 irpm. Saturação 97% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "piora": "a madrugada e o riso",
+    "remedios": "a bombinha emprestada",
+    "Ausculta pulmonar": "o pulmão, até o fim da saída do ar"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "O que imagina que seja",
+        "curto": "E o que acha que é?",
+        "pergunta": "O que você acha que é?",
+        "resposta": "Alergia. Do ar-condicionado.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Desde quando tosse",
+        "pergunta": "Há quanto tempo? Como começou?",
+        "resposta": "Desde o inverno. Vai e volta.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Quando começou? Foi aos poucos ou de uma vez?"
+          ],
+          [
+            "Quantos dias",
+            "Tosse há quantos dias, ou semanas?"
+          ]
+        ]
+      },
+      {
+        "id": "catarro",
+        "rotulo": "Catarro e sangue",
+        "pergunta": "Sai catarro? Já veio sangue?",
+        "resposta": "Às vezes, clarinho.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que sai",
+            "Sai alguma coisa quando tosse? De que cor?"
+          ],
+          [
+            "A cor do catarro",
+            "Tem catarro? Já viu sangue nele?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre, suor e peso",
+        "pergunta": "Teve febre, suor à noite ou emagreceu?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O corpo",
+            "E no resto do corpo: febre, suor, perda de peso?"
+          ],
+          [
+            "Febre e peso",
+            "Esquentou à noite? A roupa ficou larga?"
+          ]
+        ]
+      },
+      {
+        "id": "ar",
+        "rotulo": "Falta de ar e dor",
+        "pergunta": "Falta ar? Dói para respirar?",
+        "resposta": "À noite, o peito fica pequeno.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fôlego",
+            "E o fôlego? Dói quando puxa o ar?"
+          ],
+          [
+            "Dor no peito",
+            "Sente dor no peito ou falta de ar?"
+          ]
+        ]
+      },
+      {
+        "id": "piora",
+        "rotulo": "O que piora",
+        "pergunta": "Piora à noite, com riso, frio ou correndo?",
+        "resposta": "Acordo às quatro. E não posso rir que começo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando tosse mais",
+            "Em que hora ou situação tosse mais?"
+          ],
+          [
+            "Noite e riso",
+            "E de madrugada? E quando ri ou corre?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios",
+        "pergunta": "Que remédios usa? Algum é novo?",
+        "resposta": "A bombinha da minha prima. Funciona!",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Salbutamol"
+        ],
+        "outras": [
+          [
+            "O que toma",
+            "O que toma, com ou sem receita?"
+          ],
+          [
+            "A sacola",
+            "Trouxe os remédios? Trocaram algum?"
+          ]
+        ]
+      },
+      {
+        "id": "fuma",
+        "rotulo": "Cigarro e contatos",
+        "pergunta": "Fuma? Alguém perto teve tuberculose?",
+        "resposta": "Não. Mas minha mãe fuma na sala.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fumaça e casa",
+            "Tem fumaça em casa? Alguém perto tratou tuberculose?"
+          ],
+          [
+            "Quem está perto",
+            "Alguém da casa ou do trabalho tosse há semanas?"
+          ]
+        ]
+      },
+      {
+        "id": "reacao",
+        "rotulo": "Reação a remédio",
+        "pergunta": "Já passou mal com algum remédio?",
+        "resposta": "Não. Aspirina eu tomo sem problema.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Alergia",
+            "Tem alergia a algum remédio?"
+          ],
+          [
+            "Remédio que fez mal",
+            "Algum remédio já fez mal?"
+          ]
+        ]
+      },
+      {
+        "id": "p_bombinha",
+        "rotulo": "Quantas bombinhas",
+        "curto": "Usa quantas vezes?",
+        "pergunta": "Quantas vezes usa a bombinha?",
+        "resposta": "Toda noite. Já é a terceira da minha prima.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "remedios"
+      },
+      {
+        "id": "p_anos",
+        "rotulo": "Outros invernos",
+        "curto": "E nos outros anos?",
+        "pergunta": "Já foi assim em outros anos?",
+        "resposta": "Todo inverno. Achava que era o meu jeito.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tempo"
+      },
+      {
+        "id": "p_trabalho",
+        "rotulo": "No telefone",
+        "curto": "E no telefone?",
+        "pergunta": "Tosse durante as ligações?",
+        "resposta": "O cliente pergunta se eu estou bem. É o único que pergunta.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "piora"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "tempo",
+      "piora",
+      "remedios",
+      "ar"
+    ],
+    "principal": {
+      "Asma": {
+        "vale": 1
+      },
+      "Tosse a esclarecer": {
+        "vale": 0.4,
+        "nota": "Vai e volta, acorda de madrugada e melhora com a bombinha: isso já tem nome."
+      }
+    },
+    "porque": "Tosse que vai e volta, de madrugada, com riso e no inverno, e que melhora com a bombinha da prima. O brônquio está inflamado e aperta com facilidade. A bombinha afrouxa o músculo por algumas horas e deixa a inflamação como estava.",
+    "seguranca": [
+      {
+        "texto": "não deixar só com o salbutamol",
+        "porque": "Alivia e esconde a inflamação. Sozinho, está ligado a crise grave e morte.",
+        "quando": {
+          "qualquer": [
+            {
+              "remedio": [
+                "Budesonida com formoterol",
+                "Beclometasona"
+              ]
+            },
+            {
+              "nao_usa": [
+                "Salbutamol"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "corticoide inalado desde hoje",
+        "porque": "É o que trata a inflamação. A espirometria confirma, e não precisa vir antes.",
+        "quando": {
+          "remedio": [
+            "Budesonida com formoterol",
+            "Beclometasona"
+          ]
+        }
+      },
+      {
+        "texto": "esperar o fim da saída do ar no exame",
+        "porque": "O assobio dela só aparece ali, e quem troca de ponto cedo não ouve.",
+        "quando": {
+          "examinou": [
+            "Ausculta pulmonar"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "espirometria com broncodilatador",
+        "porque": "Um ganho de 12% e 200 mL apoia o diagnóstico. Normal fora da crise não o exclui.",
+        "quando": {
+          "exame": [
+            "Espirometria"
+          ]
+        }
+      },
+      {
+        "texto": "ensinar a usar e pedir que mostre",
+        "porque": "Jato na língua não chega ao brônquio.",
+        "quando": {
+          "cuidado": [
+            "Ensinar como tomar ou usar"
+          ]
+        }
+      },
+      {
+        "texto": "combinar o que fazer na crise",
+        "porque": "Quando usar mais e quando vir correndo.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      },
+      {
+        "texto": "falar da fumaça em casa",
+        "porque": "Ela não fuma, e respira a fumaça da sala.",
+        "quando": {
+          "cuidado": [
+            "Apoiar a parada do cigarro"
+          ]
+        }
+      },
+      {
+        "texto": "exame de escarro para tuberculose",
+        "porque": "Pela duração, a regra vale também para ela.",
+        "quando": {
+          "exame": [
+            "Teste molecular para tuberculose"
+          ]
+        }
+      },
+      {
+        "texto": "voltar em quatro semanas",
+        "porque": "É quando se vê se o controle veio.",
+        "quando": {
+          "retorno_max": 28
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "xarope",
+        "porque": "Seria o terceiro inverno de xarope.",
+        "quando": {
+          "remedio": [
+            "Xarope de guaco"
+          ]
+        }
+      },
+      {
+        "texto": "salbutamol sozinho",
+        "porque": "É o que ela já faz, com a bombinha dos outros.",
+        "quando": {
+          "remedio": [
+            "Salbutamol"
+          ],
+          "sem_remedio": [
+            "Budesonida com formoterol",
+            "Beclometasona"
+          ]
+        }
+      },
+      {
+        "texto": "antibiótico",
+        "porque": "Não há infecção.",
+        "quando": {
+          "remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Tosse pós-viral": {
+        "porque": "Explica a tosse de um inverno. Não explica a de três.",
+        "pista": [
+          "tempo"
+        ]
+      },
+      "Refluxo": {
+        "porque": "Também acorda quem dorme. Não melhora com bombinha.",
+        "pista": [
+          "piora",
+          "remedios"
+        ]
+      },
+      "Tuberculose": {
+        "porque": "Passou de três semanas: colhe-se escarro. Sem febre nem perda de peso, é menos provável.",
+        "pista": [
+          "febre",
+          "tempo"
+        ]
+      }
+    },
+    "nota": "O protocolo brasileiro de 2026 prefere budesonida com formoterol, uma inalação quando houver sintoma. O posto não a tem: sai pela farmácia do componente especializado. Beclometasona todo dia, com salbutamol para o alívio, trata hoje com o que há aqui.",
+    "dados_do_exame": [
+      "Ausculta pulmonar"
+    ],
+    "mapa": {
+      "Asma": [
+        "+piora",
+        "+tempo",
+        "+remedios",
+        "+Ausculta pulmonar"
+      ],
+      "Tosse pós-viral": [
+        "-tempo"
+      ],
+      "Refluxo": [
+        "+piora",
+        "-remedios"
+      ],
+      "Tuberculose": [
+        "+tempo",
+        "-febre"
+      ]
+    }
+  },
+  "exames": {
+    "Espirometria": "o ar do primeiro segundo sobe 16% e 380 mL depois do broncodilatador.",
+    "Radiografia": "normal.",
+    "Teste molecular para tuberculose": "não detectado."
+  },
+  "doses": {
+    "Salbutamol": {
+      "Manter": "da prima, toda noite"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "febre, falta de ar e peso",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "lingua",
+        "quando": {
+          "remedio": [
+            "Budesonida com formoterol",
+            "Beclometasona"
+          ],
+          "sem_cuidado": [
+            "Ensinar como tomar ou usar"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Não me dei com esse remédio. Tem gosto ruim."
+          ]
+        ],
+        "respostas": {
+          "r_tosse": [
+            "Igual. Quatro da manhã.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O novo, todo dia. Espirro na língua e engulo.",
+            "neutro"
+          ],
+          "r_novo": [
+            "O peito aperta de noite, ainda.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_tosse",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "ver como ela usa, e ensinar de novo",
+              "porque": "É a causa mais comum de asma que não melhora.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            },
+            {
+              "texto": "manter o corticoide inalado",
+              "porque": "Trocar agora seria culpar o remédio pelo jeito.",
+              "quando": {
+                "usa": [
+                  "Budesonida com formoterol",
+                  "Beclometasona"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "enxaguar a boca depois",
+              "porque": "O que fica na língua dá sapinho.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "voltar em quatro semanas",
+              "porque": "Agora sim dá para julgar.",
+              "quando": {
+                "retorno_max": 28
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "salbutamol sozinho",
+              "porque": "Volta ao começo.",
+              "quando": {
+                "remedio": [
+                  "Salbutamol"
+                ],
+                "sem_remedio": [
+                  "Budesonida com formoterol",
+                  "Beclometasona"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Asma": {
+              "vale": 1
+            }
+          },
+          "porque": "O remédio está certo e não chega aonde deveria. Antes de aumentar a dose, vê-se como a pessoa usa."
+        }
+      },
+      {
+        "nome": "dormiu",
+        "quando": {
+          "remedio": [
+            "Budesonida com formoterol",
+            "Beclometasona"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Contei uma piada inteira sem tossir!"
+          ]
+        ],
+        "respostas": {
+          "r_tosse": [
+            "Uma vez na semana, e olhe lá.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Do jeito que você mostrou. Enxáguo a boca depois.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Nada. Durmo até o despertador.",
+            "sorriso"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_tosse",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "manter o corticoide inalado",
+              "porque": "Parar porque melhorou é a volta do inverno.",
+              "quando": {
+                "usa": [
+                  "Budesonida com formoterol",
+                  "Beclometasona"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar por que continuar",
+              "porque": "Ela vai achar que sarou.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            },
+            {
+              "texto": "combinar o que fazer na crise",
+              "porque": "Vai haver uma.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            },
+            {
+              "texto": "falar da fumaça em casa",
+              "porque": "Continua na sala.",
+              "quando": {
+                "cuidado": [
+                  "Apoiar a parada do cigarro"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "salbutamol sozinho",
+              "porque": "A inflamação volta.",
+              "quando": {
+                "remedio": [
+                  "Salbutamol"
+                ],
+                "sem_remedio": [
+                  "Budesonida com formoterol",
+                  "Beclometasona"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Asma": {
+              "vale": 1
+            }
+          },
+          "porque": "Dorme a noite inteira e ri sem tossir: está controlada. Asma controlada continua sendo asma, e o remédio é o que a mantém assim."
+        },
+        "demora": 14,
+        "exame": {
+          "Estado geral": "Ri sem tossir. Orientada.",
+          "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos. Batida clara. A voz chega igual nas duas mãos.",
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "torax": []
+      },
+      {
+        "nome": "um_frasco",
+        "quando": {
+          "usa": [
+            "Salbutamol"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Acabou o frasco. Em três semanas. E fui parar no pronto-socorro."
+          ]
+        ],
+        "respostas": {
+          "r_tosse": [
+            "Pior. Toda noite.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "A bombinha, umas dez vezes por dia.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Uma noite não consegui falar. Minha mãe chamou o vizinho.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_tosse",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "corticoide inalado hoje",
+              "porque": "É o que faltou.",
+              "quando": {
+                "remedio": [
+                  "Budesonida com formoterol",
+                  "Beclometasona"
+                ]
+              }
+            },
+            {
+              "texto": "combinar sinais de alerta",
+              "porque": "A próxima crise pode ser pior.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "ensinar a usar e pedir que mostre",
+              "porque": "Remédio novo, jeito novo.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            },
+            {
+              "texto": "voltar em até duas semanas",
+              "porque": "Quem teve crise se revê cedo.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "mais salbutamol, sozinho",
+              "porque": "Foi o que a levou ao pronto-socorro.",
+              "quando": {
+                "remedio": [
+                  "Salbutamol"
+                ],
+                "sem_remedio": [
+                  "Budesonida com formoterol",
+                  "Beclometasona"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Asma": {
+              "vale": 1
+            }
+          },
+          "porque": "A bombinha de alívio abre o brônquio e esconde que ele continua inflamado. Um frasco em três semanas é sinal de perigo."
+        },
+        "demora": 21,
+        "exame": {
+          "Estado geral": "Olheiras, tosse curta. Orientada.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 92 bpm.",
+          "Ausculta pulmonar": "Assobio dos dois lados em toda a saída do ar, que demora. Batida clara.",
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 22 irpm. Saturação 95% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 116,
+          "diastolica": 74,
+          "frequencia": 92
+        },
+        "andar": {
+          "vel": 1
+        },
+        "torax": [
+          {
+            "ponto": "apice_costas_direito",
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda",
+                "volume": 0.8
+              }
+            ],
+            "expiracao": 1.8,
+            "murmurio": 0.9
+          },
+          {
+            "ponto": "apice_costas_esquerdo",
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda",
+                "volume": 0.8
+              }
+            ],
+            "expiracao": 1.8,
+            "murmurio": 0.9
+          },
+          {
+            "ponto": "meio_costas_direito",
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda",
+                "volume": 0.8
+              }
+            ],
+            "expiracao": 1.8,
+            "murmurio": 0.9
+          },
+          {
+            "ponto": "meio_costas_esquerdo",
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda",
+                "volume": 0.8
+              }
+            ],
+            "expiracao": 1.8,
+            "murmurio": 0.9
+          },
+          {
+            "ponto": "base_costas_direito",
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda",
+                "volume": 0.8
+              }
+            ],
+            "expiracao": 1.8,
+            "murmurio": 0.9
+          },
+          {
+            "ponto": "base_costas_esquerdo",
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda",
+                "volume": 0.8
+              }
+            ],
+            "expiracao": 1.8,
+            "murmurio": 0.9
+          },
+          {
+            "ponto": "alto_frente_direito",
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda",
+                "volume": 0.8
+              }
+            ],
+            "expiracao": 1.8,
+            "murmurio": 0.9
+          },
+          {
+            "ponto": "alto_frente_esquerdo",
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda",
+                "volume": 0.8
+              }
+            ],
+            "expiracao": 1.8,
+            "murmurio": 0.9
+          },
+          {
+            "ponto": "lado_direito",
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda",
+                "volume": 0.8
+              }
+            ],
+            "expiracao": 1.8,
+            "murmurio": 0.9
+          },
+          {
+            "ponto": "lado_esquerdo",
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda",
+                "volume": 0.8
+              }
+            ],
+            "expiracao": 1.8,
+            "murmurio": 0.9
+          }
+        ]
+      },
+      {
+        "nome": "outro_inverno",
+        "quando": {},
+        "falas": [
+          [
+            "neutro",
+            "Voltei. Eu e a tosse."
+          ]
+        ],
+        "respostas": {
+          "r_tosse": [
+            "Vai e volta. Mais volta.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Nada que preste.",
+            "neutro"
+          ],
+          "r_novo": [
+            "De noite o peito fica pequeno.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_tosse",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "corticoide inalado desde hoje",
+              "porque": "Continua sendo o tratamento.",
+              "quando": {
+                "remedio": [
+                  "Budesonida com formoterol",
+                  "Beclometasona"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "espirometria com broncodilatador",
+              "porque": "Apoia o diagnóstico.",
+              "quando": {
+                "exame": [
+                  "Espirometria"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar a usar e pedir que mostre",
+              "porque": "Senão o remédio fica na língua.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "xarope",
+              "porque": "De novo.",
+              "quando": {
+                "remedio": [
+                  "Xarope de guaco"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Asma": {
+              "vale": 1
+            }
+          },
+          "porque": "Sem tratar a inflamação, o brônquio continua apertando nas mesmas horas."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_tosse",
+        "rotulo": "Tosse",
+        "pergunta": "Como está a tosse?",
+        "outras": [
+          [
+            "Tossir",
+            "E a tosse, melhorou ou piorou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Ar, febre e peso",
+        "pergunta": "Teve febre, falta de ar ou emagreceu?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu febre, falta de ar ou outra coisa?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "4d4a63",
+    "pele": "5f3b2c",
+    "sapato": "e8e6df"
+  },
+  "braco": {
+    "circunferencia": 28
+  },
+  "andar": {
+    "vel": 1.2,
+    "levanta": 0.4
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "torax": [
+    {
+      "ponto": "apice_costas_direito",
+      "expiracao": 1.6,
+      "sons": [
+        {
+          "tipo": "sibilos",
+          "fase": "expiracao",
+          "inicio": 0.6,
+          "fim": 1,
+          "altura": "aguda",
+          "volume": 0.35
+        }
+      ],
+      "manobras": {
+        "soprar_com_forca": 2.2
+      }
+    },
+    {
+      "ponto": "apice_costas_esquerdo",
+      "expiracao": 1.6,
+      "sons": [
+        {
+          "tipo": "sibilos",
+          "fase": "expiracao",
+          "inicio": 0.6,
+          "fim": 1,
+          "altura": "aguda",
+          "volume": 0.35
+        }
+      ],
+      "manobras": {
+        "soprar_com_forca": 2.2
+      }
+    },
+    {
+      "ponto": "meio_costas_direito",
+      "expiracao": 1.6,
+      "sons": [
+        {
+          "tipo": "sibilos",
+          "fase": "expiracao",
+          "inicio": 0.6,
+          "fim": 1,
+          "altura": "aguda",
+          "volume": 0.35
+        }
+      ],
+      "manobras": {
+        "soprar_com_forca": 2.2
+      }
+    },
+    {
+      "ponto": "meio_costas_esquerdo",
+      "expiracao": 1.6,
+      "sons": [
+        {
+          "tipo": "sibilos",
+          "fase": "expiracao",
+          "inicio": 0.6,
+          "fim": 1,
+          "altura": "aguda",
+          "volume": 0.35
+        }
+      ],
+      "manobras": {
+        "soprar_com_forca": 2.2
+      }
+    },
+    {
+      "ponto": "base_costas_direito",
+      "expiracao": 1.6,
+      "sons": [
+        {
+          "tipo": "sibilos",
+          "fase": "expiracao",
+          "inicio": 0.6,
+          "fim": 1,
+          "altura": "aguda",
+          "volume": 0.35
+        }
+      ],
+      "manobras": {
+        "soprar_com_forca": 2.2
+      }
+    },
+    {
+      "ponto": "base_costas_esquerdo",
+      "expiracao": 1.6,
+      "sons": [
+        {
+          "tipo": "sibilos",
+          "fase": "expiracao",
+          "inicio": 0.6,
+          "fim": 1,
+          "altura": "aguda",
+          "volume": 0.35
+        }
+      ],
+      "manobras": {
+        "soprar_com_forca": 2.2
+      }
+    },
+    {
+      "ponto": "alto_frente_direito",
+      "expiracao": 1.6,
+      "sons": [
+        {
+          "tipo": "sibilos",
+          "fase": "expiracao",
+          "inicio": 0.6,
+          "fim": 1,
+          "altura": "aguda",
+          "volume": 0.35
+        }
+      ],
+      "manobras": {
+        "soprar_com_forca": 2.2
+      }
+    },
+    {
+      "ponto": "alto_frente_esquerdo",
+      "expiracao": 1.6,
+      "sons": [
+        {
+          "tipo": "sibilos",
+          "fase": "expiracao",
+          "inicio": 0.6,
+          "fim": 1,
+          "altura": "aguda",
+          "volume": 0.35
+        }
+      ],
+      "manobras": {
+        "soprar_com_forca": 2.2
+      }
+    },
+    {
+      "ponto": "lado_direito",
+      "expiracao": 1.6,
+      "sons": [
+        {
+          "tipo": "sibilos",
+          "fase": "expiracao",
+          "inicio": 0.6,
+          "fim": 1,
+          "altura": "aguda",
+          "volume": 0.35
+        }
+      ],
+      "manobras": {
+        "soprar_com_forca": 2.2
+      }
+    },
+    {
+      "ponto": "lado_esquerdo",
+      "expiracao": 1.6,
+      "sons": [
+        {
+          "tipo": "sibilos",
+          "fase": "expiracao",
+          "inicio": 0.6,
+          "fim": 1,
+          "altura": "aguda",
+          "volume": 0.35
+        }
+      ],
+      "manobras": {
+        "soprar_com_forca": 2.2
+      }
+    }
+  ],
+  "abdome": []
+}

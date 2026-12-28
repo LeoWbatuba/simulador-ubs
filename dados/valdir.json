@@ -2627,6 +2627,15 @@
     "achados": [],
     "volume": 0.7
   },
+  "torax": [],
+  "abdome": [
+    {
+      "ponto": "mesogastrio",
+      "sente": "Barriga grande e macia. A batida soa oca. Virando de lado, o som não muda de lugar.",
+      "percussao": "timpanico",
+      "dor": 0
+    }
+  ],
   "andar": {
     "vel": 0.88
   }

@@ -258,6 +258,13 @@ PESSOAS={
  'norma': dict(calcado='tenis',cabelo='raspado',rugas=True,oculos=True,roupa='camiseta',cor=cores('5f3b2c','eceae6','e4574c',ocu='f2c14e')),
  'ivanilda': dict(calcado='tenis',cabelo='lenco',febre=True,roupa='uniforme',cor=cores('a8714e','2a1f22','5f8fa8',lk='3f6f88',lkd='2c5063',fl='f3ece2')),
  'regina': dict(baixo='saia',saia=.5,calcado='sapato',cabelo='solto',maquiagem=True,roupa='social',cor=cores('e4b896','6a2f2a','b03a5a',hx='8a4438',mq='9a6fb0',lip='c8304a',lipd='8c2238')),
+ # consultas curtas: a tosse
+ 'breno': dict(calcado='tenis',cabelo='bone',homem=True,barba=True,roupa='polo',cor=cores('c08a62','33262a','3f6f8a',cap='c9454f',capd='97303c',v='f3ece2')),
+ 'celio': dict(calcado='bota',cabelo='curto',homem=True,largo=True,suor=True,febre=True,manchas=True,roupa='camiseta',cor=cores('6f4433','241a1d','c9b98f',lip='8a5048',lipd='5a332e')),
+ 'janete': dict(baixo='saia',saia=.8,calcado='sapatilha',corpo='magro',cabelo='rabo',sem_joias=True,roupa='cardiga',cor=cores('ecc9b0','6a4a3a','a86a8a',v='f3ece2')),
+ 'ismael': dict(calcado='sapato',cabelo='calvo',homem=True,oculos=True,rugas=True,roupa='social',cor=cores('b8835c','8d8a90','f0ece4',bo='6a7590',ocu='4a3a34')),
+ 'sueli': dict(calcado='tenis',cabelo='trancas',maquiagem=True,roupa='moletom',cor=cores('5f3b2c','241a1f','e0843c',v='4a3f6b',mq='c9709a',lip='a04a5a',lipd='6a2f3a')),
+ 'davi': dict(calcado='tenis',corpo='magro',cabelo='franja',homem=True,mao_no_rosto=False,roupa='camiseta',cor=cores('efc9ae','7a4a30','3a4a6a',ch='e0a08c')),
 }
 QUADROS=[('neutro',0),('neutro',1),('baixo',0),('choro',0),('sorriso',0)]
 ARTE=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','arte')

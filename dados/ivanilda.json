@@ -628,7 +628,8 @@
         },
         "coracao": {
           "pulso_no_punho": 72
-        }
+        },
+        "torax": []
       },
       {
         "nome": "freada",
@@ -770,7 +771,33 @@
         },
         "coracao": {
           "pulso_no_punho": 66
-        }
+        },
+        "torax": [
+          {
+            "ponto": "base_costas_direito",
+            "sons": [
+              {
+                "tipo": "estalos_finos",
+                "fase": "inspiracao",
+                "inicio": 0.6,
+                "fim": 1,
+                "quantidade": 0.3
+              }
+            ]
+          },
+          {
+            "ponto": "base_costas_esquerdo",
+            "sons": [
+              {
+                "tipo": "estalos_finos",
+                "fase": "inspiracao",
+                "inicio": 0.6,
+                "fim": 1,
+                "quantidade": 0.3
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "fala_enrolada",
@@ -979,5 +1006,32 @@
     "b1": {
       "volume": 1.5
     }
-  }
+  },
+  "torax": [
+    {
+      "ponto": "base_costas_direito",
+      "sons": [
+        {
+          "tipo": "estalos_finos",
+          "fase": "inspiracao",
+          "inicio": 0.6,
+          "fim": 1,
+          "quantidade": 0.8
+        }
+      ]
+    },
+    {
+      "ponto": "base_costas_esquerdo",
+      "sons": [
+        {
+          "tipo": "estalos_finos",
+          "fase": "inspiracao",
+          "inicio": 0.6,
+          "fim": 1,
+          "quantidade": 0.8
+        }
+      ]
+    }
+  ],
+  "abdome": []
 }

@@ -159,6 +159,8 @@ COMBINADOS = {
  "Repetir a pressão em outro dia": ("A pressão fora daqui", "Mediu a pressão em outro dia?", "Medi na farmácia. Anotei num papel e deixei em casa.", "Ih, passou. Não medi."),
  "Orientar sobre o álcool": ("E a bebida?", "E a bebida, mudou alguma coisa?", "Diminuí. Fez menos falta do que eu pensava.", "Continuou igual, para falar a verdade."),
  "Visita do agente de saúde": ("A visita em casa", "O agente de saúde passou em casa?", "Passou na terça. Tomou café e tudo.", "Ninguém apareceu ainda."),
+ "Apoiar a parada do cigarro": ("E o cigarro?", "E o cigarro, como ficou?", "Três dias sem. Estou insuportável.", "Diminuí. Parar, ainda não."),
+ "Examinar quem mora junto": ("Quem mora junto", "Quem mora com você veio ser examinado?", "Vieram todos. Um reclamou, mas veio.", "Dizem que vêm na semana que vem."),
  "Combinar o prazo do tratamento": ("O prazo do remédio", "Lembra até quando combinamos o remédio?", "Lembro. Marquei no calendário.", "Não lembro mais. Me explica de novo?"),
 }
 # Quem não cumpriu, e o quê. O padrão é ter cumprido: há quem siga tudo e piore, porque a conduta não bastou, e quem melhore mesmo tendo falhado.

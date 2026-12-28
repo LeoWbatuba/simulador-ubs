@@ -891,6 +891,818 @@
      "porque": "Range como couro, em até três tempos. Vai e volta de uma hora para outra."
     }
    ]
+  },
+  {
+   "grupo": "Pulmão",
+   "itens": [
+    {
+     "nome": "Pulmão normal",
+     "torax": [],
+     "procure": "Um ponto e o mesmo ponto do outro lado, de cima para baixo.",
+     "porque": "O ar entra macio e quase não se ouve sair. A batida é clara, e a voz treme igual nas duas mãos."
+    },
+    {
+     "nome": "Estalos finos nas bases",
+     "torax": [
+      {
+       "ponto": "base_costas_direito",
+       "sons": [
+        {
+         "tipo": "estalos_finos",
+         "fase": "inspiracao",
+         "inicio": 0.6,
+         "fim": 1,
+         "quantidade": 1
+        }
+       ]
+      },
+      {
+       "ponto": "base_costas_esquerdo",
+       "sons": [
+        {
+         "tipo": "estalos_finos",
+         "fase": "inspiracao",
+         "inicio": 0.6,
+         "fim": 1,
+         "quantidade": 1
+        }
+       ]
+      }
+     ],
+     "procure": "Bases, respirando fundo. Depois peça para tossir.",
+     "porque": "Curtos e agudos, no fim da entrada do ar: vias pequenas que se abrem de uma vez. Não mudam com a tosse. Com batida clara, a água está dentro do pulmão, não em volta."
+    },
+    {
+     "nome": "Estalos grossos",
+     "torax": [
+      {
+       "ponto": "base_costas_direito",
+       "sons": [
+        {
+         "tipo": "estalos_grossos",
+         "fase": "inspiracao",
+         "inicio": 0.15,
+         "fim": 1,
+         "quantidade": 1
+        }
+       ]
+      },
+      {
+       "ponto": "meio_costas_direito",
+       "sons": [
+        {
+         "tipo": "estalos_grossos",
+         "fase": "inspiracao",
+         "inicio": 0.15,
+         "fim": 1,
+         "quantidade": 1
+        }
+       ]
+      }
+     ],
+     "procure": "Compare antes e depois da tosse.",
+     "porque": "Mais longos, mais graves e mais cedo na entrada do ar. É secreção em via maior: a tosse a tira do lugar."
+    },
+    {
+     "nome": "Assobio dos dois lados",
+     "torax": [
+      {
+       "ponto": "apice_costas_direito",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 1
+        }
+       ]
+      },
+      {
+       "ponto": "apice_costas_esquerdo",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 1
+        }
+       ]
+      },
+      {
+       "ponto": "meio_costas_direito",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 1
+        }
+       ]
+      },
+      {
+       "ponto": "meio_costas_esquerdo",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 1
+        }
+       ]
+      },
+      {
+       "ponto": "base_costas_direito",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 1
+        }
+       ]
+      },
+      {
+       "ponto": "base_costas_esquerdo",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 1
+        }
+       ]
+      },
+      {
+       "ponto": "alto_frente_direito",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 1
+        }
+       ]
+      },
+      {
+       "ponto": "alto_frente_esquerdo",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 1
+        }
+       ]
+      },
+      {
+       "ponto": "lado_direito",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 1
+        }
+       ]
+      },
+      {
+       "ponto": "lado_esquerdo",
+       "murmurio": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 1
+        }
+       ]
+      }
+     ],
+     "procure": "A saída do ar, até o fim.",
+     "porque": "Brônquios apertados vibram quando o ar sai, e a saída fica longa. Asma, DPOC e reação alérgica soam igual: a história separa."
+    },
+    {
+     "nome": "Assobio só no sopro forte",
+     "torax": [
+      {
+       "ponto": "apice_costas_direito",
+       "expiracao": 1.6,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0.6,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 0.3
+        }
+       ],
+       "manobras": {
+        "soprar_com_forca": 2.2
+       }
+      },
+      {
+       "ponto": "apice_costas_esquerdo",
+       "expiracao": 1.6,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0.6,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 0.3
+        }
+       ],
+       "manobras": {
+        "soprar_com_forca": 2.2
+       }
+      },
+      {
+       "ponto": "meio_costas_direito",
+       "expiracao": 1.6,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0.6,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 0.3
+        }
+       ],
+       "manobras": {
+        "soprar_com_forca": 2.2
+       }
+      },
+      {
+       "ponto": "meio_costas_esquerdo",
+       "expiracao": 1.6,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0.6,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 0.3
+        }
+       ],
+       "manobras": {
+        "soprar_com_forca": 2.2
+       }
+      },
+      {
+       "ponto": "base_costas_direito",
+       "expiracao": 1.6,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0.6,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 0.3
+        }
+       ],
+       "manobras": {
+        "soprar_com_forca": 2.2
+       }
+      },
+      {
+       "ponto": "base_costas_esquerdo",
+       "expiracao": 1.6,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0.6,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 0.3
+        }
+       ],
+       "manobras": {
+        "soprar_com_forca": 2.2
+       }
+      },
+      {
+       "ponto": "alto_frente_direito",
+       "expiracao": 1.6,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0.6,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 0.3
+        }
+       ],
+       "manobras": {
+        "soprar_com_forca": 2.2
+       }
+      },
+      {
+       "ponto": "alto_frente_esquerdo",
+       "expiracao": 1.6,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0.6,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 0.3
+        }
+       ],
+       "manobras": {
+        "soprar_com_forca": 2.2
+       }
+      },
+      {
+       "ponto": "lado_direito",
+       "expiracao": 1.6,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0.6,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 0.3
+        }
+       ],
+       "manobras": {
+        "soprar_com_forca": 2.2
+       }
+      },
+      {
+       "ponto": "lado_esquerdo",
+       "expiracao": 1.6,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0.6,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 0.3
+        }
+       ],
+       "manobras": {
+        "soprar_com_forca": 2.2
+       }
+      }
+     ],
+     "procure": "Peça para soprar com força.",
+     "porque": "Obstrução leve aparece quando se força a saída. Quem troca de ponto antes do fim não ouve."
+    },
+    {
+     "nome": "Ruído ao puxar o ar",
+     "torax": [
+      {
+       "ponto": "pescoco",
+       "sons": [
+        {
+         "tipo": "estridor",
+         "fase": "inspiracao",
+         "altura": "aguda",
+         "volume": 1.5
+        }
+       ]
+      },
+      {
+       "ponto": "apice_costas_direito",
+       "murmurio": 0.6,
+       "sons": [
+        {
+         "tipo": "estridor",
+         "fase": "inspiracao",
+         "altura": "aguda",
+         "volume": 0.35
+        }
+       ]
+      },
+      {
+       "ponto": "apice_costas_esquerdo",
+       "murmurio": 0.6,
+       "sons": [
+        {
+         "tipo": "estridor",
+         "fase": "inspiracao",
+         "altura": "aguda",
+         "volume": 0.35
+        }
+       ]
+      },
+      {
+       "ponto": "meio_costas_direito",
+       "murmurio": 0.6,
+       "sons": [
+        {
+         "tipo": "estridor",
+         "fase": "inspiracao",
+         "altura": "aguda",
+         "volume": 0.35
+        }
+       ]
+      },
+      {
+       "ponto": "meio_costas_esquerdo",
+       "murmurio": 0.6,
+       "sons": [
+        {
+         "tipo": "estridor",
+         "fase": "inspiracao",
+         "altura": "aguda",
+         "volume": 0.35
+        }
+       ]
+      },
+      {
+       "ponto": "base_costas_direito",
+       "murmurio": 0.6,
+       "sons": [
+        {
+         "tipo": "estridor",
+         "fase": "inspiracao",
+         "altura": "aguda",
+         "volume": 0.35
+        }
+       ]
+      },
+      {
+       "ponto": "base_costas_esquerdo",
+       "murmurio": 0.6,
+       "sons": [
+        {
+         "tipo": "estridor",
+         "fase": "inspiracao",
+         "altura": "aguda",
+         "volume": 0.35
+        }
+       ]
+      },
+      {
+       "ponto": "alto_frente_direito",
+       "murmurio": 0.6,
+       "sons": [
+        {
+         "tipo": "estridor",
+         "fase": "inspiracao",
+         "altura": "aguda",
+         "volume": 0.35
+        }
+       ]
+      },
+      {
+       "ponto": "alto_frente_esquerdo",
+       "murmurio": 0.6,
+       "sons": [
+        {
+         "tipo": "estridor",
+         "fase": "inspiracao",
+         "altura": "aguda",
+         "volume": 0.35
+        }
+       ]
+      },
+      {
+       "ponto": "lado_direito",
+       "murmurio": 0.6,
+       "sons": [
+        {
+         "tipo": "estridor",
+         "fase": "inspiracao",
+         "altura": "aguda",
+         "volume": 0.35
+        }
+       ]
+      },
+      {
+       "ponto": "lado_esquerdo",
+       "murmurio": 0.6,
+       "sons": [
+        {
+         "tipo": "estridor",
+         "fase": "inspiracao",
+         "altura": "aguda",
+         "volume": 0.35
+        }
+       ]
+      }
+     ],
+     "procure": "Pescoço e peito: onde é mais alto?",
+     "porque": "Se o ruído é ao puxar e mais alto no pescoço, o aperto está em cima, na laringe ou na traqueia. É urgência."
+    }
+   ]
+  },
+  {
+   "grupo": "Pulmão e batida",
+   "itens": [
+    {
+     "nome": "Pulmão endurecido",
+     "torax": [
+      {
+       "ponto": "base_costas_direito",
+       "murmurio": 0.9,
+       "respiracao": "bronquica",
+       "percussao": "macico",
+       "fremito": 1.5,
+       "sussurro": "claro",
+       "sons": [
+        {
+         "tipo": "estalos_grossos",
+         "fase": "inspiracao",
+         "inicio": 0.3,
+         "fim": 1,
+         "quantidade": 0.6
+        }
+       ]
+      }
+     ],
+     "procure": "Base direita: ouça, bata e sinta a voz.",
+     "porque": "Alvéolo cheio conduz melhor que ar. O som chega soprado, como no pescoço, a batida é surda e a voz fica mais forte."
+    },
+    {
+     "nome": "Líquido em volta do pulmão",
+     "torax": [
+      {
+       "ponto": "base_costas_esquerdo",
+       "murmurio": 0,
+       "percussao": "macico",
+       "fremito": 0
+      },
+      {
+       "ponto": "lado_esquerdo",
+       "murmurio": 0.4,
+       "percussao": "submacico",
+       "fremito": 0.5
+      },
+      {
+       "ponto": "meio_costas_esquerdo",
+       "murmurio": 0.9,
+       "voz": "egofonia"
+      }
+     ],
+     "procure": "Base esquerda: ouça, bata e sinta a voz.",
+     "porque": "O líquido afasta o pulmão da parede. Não se ouve o ar, a batida é surda e a voz some na mão. É a voz que separa do pulmão endurecido."
+    },
+    {
+     "nome": "Ar em volta do pulmão",
+     "torax": [
+      {
+       "ponto": "apice_costas_direito",
+       "murmurio": 0.15,
+       "percussao": "hipersonoro",
+       "fremito": 0.1
+      },
+      {
+       "ponto": "meio_costas_direito",
+       "murmurio": 0.15,
+       "percussao": "hipersonoro",
+       "fremito": 0.1
+      },
+      {
+       "ponto": "base_costas_direito",
+       "murmurio": 0.15,
+       "percussao": "hipersonoro",
+       "fremito": 0.1
+      },
+      {
+       "ponto": "alto_frente_direito",
+       "murmurio": 0.15,
+       "percussao": "hipersonoro",
+       "fremito": 0.1
+      },
+      {
+       "ponto": "lado_direito",
+       "murmurio": 0.15,
+       "percussao": "hipersonoro",
+       "fremito": 0.1
+      }
+     ],
+     "procure": "Compare os dois lados.",
+     "porque": "O ar solto também abafa o som e a voz, mas a batida fica oca. De um lado só e de repente, é urgência."
+    },
+    {
+     "nome": "Pulmão inflado demais",
+     "torax": [
+      {
+       "ponto": "apice_costas_direito",
+       "murmurio": 0.4,
+       "percussao": "hipersonoro",
+       "fremito": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 0.4
+        }
+       ]
+      },
+      {
+       "ponto": "apice_costas_esquerdo",
+       "murmurio": 0.4,
+       "percussao": "hipersonoro",
+       "fremito": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 0.4
+        }
+       ]
+      },
+      {
+       "ponto": "meio_costas_direito",
+       "murmurio": 0.4,
+       "percussao": "hipersonoro",
+       "fremito": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 0.4
+        }
+       ]
+      },
+      {
+       "ponto": "meio_costas_esquerdo",
+       "murmurio": 0.4,
+       "percussao": "hipersonoro",
+       "fremito": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 0.4
+        }
+       ]
+      },
+      {
+       "ponto": "base_costas_direito",
+       "murmurio": 0.4,
+       "percussao": "hipersonoro",
+       "fremito": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 0.4
+        }
+       ]
+      },
+      {
+       "ponto": "base_costas_esquerdo",
+       "murmurio": 0.4,
+       "percussao": "hipersonoro",
+       "fremito": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 0.4
+        }
+       ]
+      },
+      {
+       "ponto": "alto_frente_direito",
+       "murmurio": 0.4,
+       "percussao": "hipersonoro",
+       "fremito": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 0.4
+        }
+       ]
+      },
+      {
+       "ponto": "alto_frente_esquerdo",
+       "murmurio": 0.4,
+       "percussao": "hipersonoro",
+       "fremito": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 0.4
+        }
+       ]
+      },
+      {
+       "ponto": "lado_direito",
+       "murmurio": 0.4,
+       "percussao": "hipersonoro",
+       "fremito": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 0.4
+        }
+       ]
+      },
+      {
+       "ponto": "lado_esquerdo",
+       "murmurio": 0.4,
+       "percussao": "hipersonoro",
+       "fremito": 0.7,
+       "expiracao": 2,
+       "sons": [
+        {
+         "tipo": "sibilos",
+         "fase": "expiracao",
+         "inicio": 0,
+         "fim": 1,
+         "altura": "aguda",
+         "volume": 0.4
+        }
+       ]
+      }
+     ],
+     "procure": "Bata dos dois lados e ouça a saída do ar.",
+     "porque": "Dos dois lados e há anos: enfisema. A batida oca aparece em poucos, mas, quando existe, pesa bastante."
+    }
+   ]
   }
  ]
 }
