@@ -608,7 +608,10 @@
           "PHQ-9": "14 de 27.",
           "Estado geral": "Abatida, fala baixo. Orientada."
         },
-        "parou": true
+        "parou": true,
+        "andar": {
+          "vel": 0.85
+        }
       },
       {
         "nome": "parou_ha_pouco",
@@ -1132,5 +1135,8 @@
   },
   "braco": {
     "circunferencia": 29
+  },
+  "andar": {
+    "vel": 1.08
   }
 }

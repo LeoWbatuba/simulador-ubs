@@ -18,6 +18,45 @@ static func pernas(a: Dictionary) -> Node3D:
 		_bola(tornozelo + Vector3(0, -0.075, 0.055), 0.05, Color(a.sapato), r, Vector3(1.0, 0.8, 2.3))
 	return r
 
+# As mesmas pernas, com quadril e joelho que dobram, para quem anda.
+class Pernas:
+	extends Node3D
+	const DE_PE := 0.82 # altura do quadril
+	const SENTADO := 0.525
+	const COXA := 0.35
+	const CANELA := 0.385
+	var quadris := []
+	var joelhos := []
+
+	func _init(a: Dictionary) -> void:
+		var calca := Color(a.calca)
+		for lado: float in [-1.0, 1.0]:
+			var q := Node3D.new()
+			q.position = Vector3(0.105 * lado, DE_PE, 0.0)
+			add_child(q)
+			Corpo._bola(Vector3.ZERO, 0.08, calca, q)
+			Corpo._membro(Vector3(0, 0, 0), Vector3(0.01 * lado, -COXA, 0), 0.078, 0.064, calca, q)
+			var j := Node3D.new()
+			j.position = Vector3(0.01 * lado, -COXA, 0)
+			q.add_child(j)
+			Corpo._bola(Vector3.ZERO, 0.066, calca, j)
+			Corpo._membro(Vector3.ZERO, Vector3(0, -CANELA, 0), 0.062, 0.05, calca, j)
+			Corpo._bola(Vector3(0, -CANELA - 0.035, 0.05), 0.05, Color(a.sapato), j, Vector3(1.0, 0.9, 2.2))
+			quadris.append(q)
+			joelhos.append(j)
+
+	func sentar(quanto: float) -> void: # 0 em pé, 1 sentado
+		for i in 2:
+			quadris[i].position.y = lerpf(DE_PE, SENTADO, quanto)
+			quadris[i].rotation.x = -deg_to_rad(88.0) * quanto
+			joelhos[i].rotation.x = deg_to_rad(82.0) * quanto
+
+	func passada(fase: float, amplitude: float, dura := 0.0) -> void: # dura: o quanto o joelho da frente dói e não dobra
+		for i in 2:
+			var f := fase + PI * i
+			quadris[i].rotation.x = -sin(f) * amplitude * (1.0 - 0.45 * dura * i)
+			joelhos[i].rotation.x = maxf(cos(f), 0.0) * amplitude * 1.7 * (1.0 - 0.8 * dura * i) + 0.05
+
 static func _membro(de: Vector3, ate: Vector3, r0: float, r1: float, cor: Color, pai: Node3D) -> void:
 	var c := CylinderMesh.new()
 	c.bottom_radius = r0

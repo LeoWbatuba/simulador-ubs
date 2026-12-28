@@ -845,5 +845,8 @@
   "braco": {
     "circunferencia": 29,
     "ate_zero": true
+  },
+  "andar": {
+    "vel": 0.95
   }
 }

@@ -305,9 +305,9 @@ lou['retorno']=dict(temas=["Saúde","Vida"],perguntas=rl,criticas=dict(r_remedio
  v("sem_tratamento",{},[(B,"Vim porque ela mandou. Não adianta.")],dict(remedio=("Os de sempre. Dois pra dormir.",B),efeitos=("A boca seca de sempre.",N),sono=("Quatro da manhã, acordada.",B),humor=("Não saio mais de casa.",C_),memoria=("Cada vez pior.",B),tontura=("Tonteio, como antes.",B),morte=("...Mais do que antes.",C_),energia=NAO),"pior",
   av(QL+["humor"],LP,"O quadro avançou sem tratamento, e a memória piora junto.",None,[MORTE_L,I_GUA,RET14],[I_AMI,it("tratar a depressão","Com ISRS e sódio pedido, ou com psicoterapia.",qualquer=[dict(remedio=ISRS),dict(cuidado=[PSI])])],[E_TRIL,E_CLOL,E_AUM]),**pl(130,76,"108/66 mmHg, com tontura.",52,{"Estado geral":"Olhar baixo, mais magra. Orientada.","PHQ-9":"18 de 27.","Mini-Exame":"23 de 30."}))])
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import mapas, falas, bracos
+import mapas, falas, bracos, passos
 for c in (m,val,lou):
-    limpa(c); falas.por(c); mapas.por(c); bracos.por(c)
+    limpa(c); falas.por(c); mapas.por(c); bracos.por(c); passos.por(c)
     json.dump(c,open(D+c['id']+'.json','w'),ensure_ascii=False,indent=2)
 # pacientes.json é escrito por curtas.py
 CONF=" Falta conferir a apresentação na Rename."

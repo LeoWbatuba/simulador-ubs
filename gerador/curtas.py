@@ -310,7 +310,7 @@ AP_={"rosa":("7a4a63","c48d66","2b2838"),"ivone":("4a5578","e8bfa0","6d4a55"),"e
  "renato":("3a3f58","b07a54","e8e6df"),"osvaldo":("5b4a3f","e3b594","3a2a26"),"neide":("7b8a9a","7b5140","6d4a55"),"fabio":("4d4a3f","edb69b","2b2838"),"camila":("3f5a86","c8926b","8f8fb8"),"leandro":("39405a","e6bd94","e8e6df")}
 for c in CURTAS:
     c['aparencia']=dict(zip(("calca","pele","sapato"),AP_[c['id']]))
-    falas.por(c); mapas.por(c); bracos.por(c)
+    falas.por(c); mapas.por(c); bracos.por(c); passos.por(c)
     json.dump(c,open(D+c['id']+'.json','w'),ensure_ascii=False,indent=2)
 # O sorteio do dia fica em agenda.gd. Os dois de um par nunca caem no mesmo dia, e o texto aparece quando o segundo é atendido.
 PARES=[(("rosa","ivone"),"Rosa e Ivone disseram a mesma frase, e as duas estavam bem. Rosa estava sem sintomas havia dois meses, Ivone havia dez. O que decide a conduta é o tempo de melhora."),

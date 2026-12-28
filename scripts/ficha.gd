@@ -127,7 +127,8 @@ func _virar_retorno() -> void: # troca falas, respostas e exame pela versão que
 	caso.exame.merge(v.get("exame", {}), true)
 	caso.exames = caso.get("exames", {}).merged(v.get("exames", {}), true)
 	caso.pressao = v.get("pressao", caso.pressao)
-	caso.braco = caso.get("braco", {}).merged(v.get("braco", {}), true)
+	for c: String in ["braco", "andar"]:
+		caso[c] = caso.get(c, {}).merged(v.get(c, {}), true)
 	caso.balanca = v.get("balanca", caso.balanca)
 	caso.recepcao = "Recepção: %s. Retorno, %d dias depois da última consulta." % [caso.identificacao, Agenda.entre(_data_de(numero - 1), data)]
 	for e: String in caso.exame_secoes:

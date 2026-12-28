@@ -631,7 +631,11 @@
           "diastolica": 76,
           "frequencia": 80
         },
-        "demora": 7
+        "demora": 7,
+        "andar": {
+          "vel": 0.85,
+          "levanta": 0.6
+        }
       },
       {
         "nome": "so_suspendeu",
@@ -871,6 +875,9 @@
           "sistolica": 142,
           "diastolica": 90,
           "frequencia": 112
+        },
+        "andar": {
+          "vel": 1.45
         }
       },
       {
@@ -988,6 +995,9 @@
           "sistolica": 142,
           "diastolica": 90,
           "frequencia": 112
+        },
+        "andar": {
+          "vel": 1.45
         }
       }
     ],
@@ -1050,5 +1060,9 @@
   },
   "braco": {
     "circunferencia": 25
+  },
+  "andar": {
+    "vel": 1.4,
+    "levanta": 0.3
   }
 }

@@ -6,30 +6,37 @@ BASE=dict(o='2b1b26',s='b47350',sl='cf9068',sh='8f5440',sd='6f3f36',ch='c0705a',
  b='8a6bb0',bl='a98ccb',bd='634a8a',bo='463466',w='f3ece2',i='3b2320',lip='9a4a48',lipd='74333a',ap='e8e4da',apd='c3bdb6',t='8fd0e8',gold='e0b04e')
 C={}
 W,H=96,132
-def frame(p,expr,blink=False,b=0):
+def frame(p,expr,blink=False,b=0,pe=None): # pe: em pé, com os braços soltos; o número é quanto um desce e o outro sobe
     cab=p.get('cabelo','coque'); homem=p.get('homem',False); joias=not homem and not p.get('sem_joias')
     curto=cab in ('curto','cheio','raspado','calvo','bone','franja')
-    im=Image.new('RGBA',(W,H)); d=ImageDraw.Draw(im)
+    im=Image.new('RGBA',(W,H if pe is None else 150)); d=ImageDraw.Draw(im)
     P=lambda pts,c: d.polygon(pts,fill=C[c]); L=lambda pts,c,w=1: d.line(pts,fill=C[c],width=w); E=lambda x0,y0,x1,y1,c: d.ellipse((x0,y0,x1,y1),fill=C[c])
     R=lambda x0,y0,x1,y1,c: d.rectangle((x0,y0,x1,y1),fill=C[c])
     dy=b
     # tronco / ombros
+    if pe is not None: bracos_soltos(d,pe)
     body=[(38,66+dy),(24,71+dy),(14,78+dy),(9,90+dy),(6,112),(5,131),(91,131),(90,112),(87,90+dy),(82,78+dy),(72,71+dy),(58,66+dy)]
-    P(body,'o'); P([(39,67+dy),(25,72+dy),(16,79+dy),(11,91+dy),(8,112),(7,131),(89,131),(88,112),(85,91+dy),(80,79+dy),(71,72+dy),(57,67+dy)],'b')
-    P([(66,70+dy),(71,72+dy),(80,79+dy),(85,91+dy),(88,112),(89,131),(74,131),(75,100),(72,84+dy)],'bd')
-    P([(25,72+dy),(17,79+dy),(12,91+dy),(10,106),(16,100),(20,86+dy),(32,74+dy)],'bl')
-    L([(22,92+dy),(20,112),(21,131)],'bo'); L([(75,92+dy),(77,112),(76,131)],'bo')
+    if pe is None: P(body,'o')
+    else: P([(38,66),(24,71),(16,78),(14,91),(19,108),(20,134),(76,134),(77,108),(82,91),(80,78),(72,71),(58,66)],'o')
+    tronco=[(39,67),(25,72),(17,79),(15,91),(20,108),(21,133),(75,133),(76,108),(81,91),(79,79),(71,72),(57,67)]
+    P(tronco if pe is not None else [(39,67+dy),(25,72+dy),(16,79+dy),(11,91+dy),(8,112),(7,131),(89,131),(88,112),(85,91+dy),(80,79+dy),(71,72+dy),(57,67+dy)],'b')
+    if pe is None:
+        P([(66,70+dy),(71,72+dy),(80,79+dy),(85,91+dy),(88,112),(89,131),(74,131),(75,100),(72,84+dy)],'bd')
+        P([(25,72+dy),(17,79+dy),(12,91+dy),(10,106),(16,100),(20,86+dy),(32,74+dy)],'bl')
+        L([(22,92+dy),(20,112),(21,131)],'bo'); L([(75,92+dy),(77,112),(76,131)],'bo')
+    else: P([(66,70),(71,72),(79,79),(81,91),(76,108),(75,133),(66,133),(68,100),(66,84)],'bd'); P([(25,72),(18,79),(16,90),(22,88),(32,74)],'bl')
     L([(30,96+dy),(34,104),(33,116)],'bd'); L([(62,94+dy),(60,106),(63,118)],'bd')
     # decote e pescoco
     P([(37,67+dy),(48,86+dy),(59,67+dy)],'bo'); P([(39,66+dy),(48,83+dy),(57,66+dy)],'s'); P([(48,83+dy),(57,66+dy),(50,66+dy)],'sh')
     R(40,54+dy,56,69+dy,'sh'); R(40,62+dy,46,69+dy,'s'); L([(40,58+dy),(56,58+dy)],'sd',2)
     if joias: L([(41,68+dy),(48,78+dy),(55,68+dy)],'gold'); R(47,78+dy,49,80+dy,'gold')
-    roupa(p,P,L,R,E,dy,d)
+    roupa(p,P,L,R,E,dy,d,pe)
     # antebracos e maos juntas no colo
-    P([(13,131),(16,118),(30,112),(44,118),(44,131)],'bo'); P([(15,131),(18,120),(30,114),(42,120),(42,131)],'b'); L([(18,120),(30,114),(40,118)],'bl')
-    P([(83,131),(80,118),(66,112),(52,118),(52,131)],'bo'); P([(81,131),(78,120),(66,114),(54,120),(54,131)],'bd')
-    E(37,115,60,130,'o'); E(38,116,59,129,'s'); E(40,117,54,123,'sl')
-    for x in (43,47,51,55): L([(x,120),(x+1,127)],'sh')
+    if pe is None:
+        P([(13,131),(16,118),(30,112),(44,118),(44,131)],'bo'); P([(15,131),(18,120),(30,114),(42,120),(42,131)],'b'); L([(18,120),(30,114),(40,118)],'bl')
+        P([(83,131),(80,118),(66,112),(52,118),(52,131)],'bo'); P([(81,131),(78,120),(66,114),(54,120),(54,131)],'bd')
+        E(37,115,60,130,'o'); E(38,116,59,129,'s'); E(40,117,54,123,'sl')
+        for x in (43,47,51,55): L([(x,120),(x+1,127)],'sh')
     # cabelo atras + coque
     hy=dy+(1 if expr=='baixo' else 0)
     if cab in ('raspado','calvo'): pass
@@ -139,11 +146,19 @@ def frame(p,expr,blink=False,b=0):
         for x in (34,52): d.rounded_rectangle((x-1,ey-4,x+10,ey+5),3,outline=C['ocu'])
         L([(44,ey-1),(51,ey-1)],'ocu'); L([(33,ey-1),(29,ey)],'ocu'); L([(62,ey-1),(66,ey)],'ocu')
     if p.get('mao_no_rosto'):
-        P([(12,131),(14,104),(20,72),(31,74),(30,104),(32,131)],'bo'); P([(14,131),(16,104),(22,74),(29,76),(28,104),(30,131)],'b'); L([(18,104),(23,78)],'bl')
+        z=131 if pe is None else 114
+        P([(12,z),(14,104),(20,72),(31,74),(30,104),(32,z)],'bo'); P([(14,z),(16,104),(22,74),(29,76),(28,104),(30,z)],'b'); L([(18,104),(23,78)],'bl')
         E(21,46+hy,37,66+hy,'o'); P([(20,64+hy),(22,76),(30,77),(35,62+hy)],'o'); E(22,47+hy,36,65+hy,'s'); P([(22,64+hy),(23,75),(29,76),(33,62+hy)],'s')
         for a in range(3): L([(25+a*3,49+hy),(26+a*3,57+hy)],'sh')
     return im
-def roupa(p,P,L,R,E,dy,d):
+def bracos_soltos(d,passo): # vistos de frente ou de costas
+    for lado,desce in ((0,passo),(1,-passo)):
+        X=lambda pts: [((95-x if lado else x),y+(desce if y>100 else 0)) for x,y in pts]
+        d.polygon(X([(20,76),(13,82),(9,94),(6,110),(6,130),(18,130),(20,110),(24,94)]),fill=C['o'])
+        caixa=X([(6,128),(18,143)]); xs=sorted(q[0] for q in caixa); d.ellipse((xs[0],caixa[0][1],xs[1],caixa[1][1]),fill=C['o']); d.ellipse((xs[0]+1,caixa[0][1]+1,xs[1]-1,caixa[1][1]-1),fill=C['sh' if lado else 's'])
+        d.polygon(X([(20,78),(14,83),(10,95),(7,110),(7,130),(17,130),(19,110),(23,94)]),fill=C['bd' if lado else 'b'])
+        d.line(X([(7,130),(17,130)]),fill=C['bo'])
+def roupa(p,P,L,R,E,dy,d,pe=None):
     r=p.get('roupa')
     if r in ('camiseta','time','polo','moletom'): # gola redonda
         P([(37,67+dy),(48,88+dy),(59,67+dy)],'b'); P([(56,67+dy),(48,88+dy),(59,67+dy)],'bd'); E(38,58+dy,58,75+dy,'bo'); E(40,58+dy,56,73+dy,'s'); R(40,58+dy,56,66+dy,'sh'); R(40,62+dy,46,68+dy,'s'); L([(40,58+dy),(56,58+dy)],'sd',2)
@@ -159,7 +174,7 @@ def roupa(p,P,L,R,E,dy,d):
         for x,y,k in ((22,88,4),(34,98,3),(63,90,5),(74,100,3),(46,96,2),(56,108,4),(28,108,2)): E(x,y+dy,x+k,y+k-1+dy,'w')
     if r=='xadrez':
         px=d._image.load(); tecido={C[c] for c in ('b','bl','bd')} # só pinta por cima do pano
-        for y in range(76,120):
+        for y in range(76,120 if pe is None else 134):
             for x in range(4,92):
                 if px[x,y] in tecido and ((x-12)%10<2 or (y-82-dy)%9==0): px[x,y]=C['v']
     if r in ('xadrez','social'):
@@ -167,8 +182,9 @@ def roupa(p,P,L,R,E,dy,d):
         for y in (86,96,106): R(47,y,48,y+1,'w')
     if r=='cardiga': # casaquinho aberto sobre a blusa
         P([(37,67+dy),(48,84+dy),(59,67+dy),(63,80+dy),(62,118),(34,118),(33,80+dy)],'v'); P([(39,66+dy),(48,80+dy),(57,66+dy)],'s'); P([(48,80+dy),(57,66+dy),(50,66+dy)],'sh'); L([(33,72+dy),(34,118)],'bo'); L([(63,72+dy),(62,118)],'bo')
-        E(37,115,60,130,'o'); E(38,116,59,129,'s'); E(40,117,54,123,'sl')
-        for x in (43,47,51,55): L([(x,120),(x+1,127)],'sh')
+        if pe is None:
+            E(37,115,60,130,'o'); E(38,116,59,129,'s'); E(40,117,54,123,'sl')
+            for x in (43,47,51,55): L([(x,120),(x+1,127)],'sh')
     if p.get('roupa')=='uniforme': # camisa de botão com gola e bolso
         P([(38,66+dy),(48,76+dy),(43,84+dy),(33,70+dy)],'bo'); P([(58,66+dy),(48,76+dy),(53,84+dy),(63,70+dy)],'bo'); P([(38,67+dy),(47,76+dy),(43,82+dy),(35,70+dy)],'bl'); P([(58,67+dy),(49,76+dy),(53,82+dy),(61,70+dy)],'b')
         L([(48,78+dy),(48,116)],'bo')
@@ -181,8 +197,9 @@ def roupa(p,P,L,R,E,dy,d):
         for x,y in ((38,88),(47,93),(56,88),(41,100),(53,103),(46,111),(59,97),(37,110)):
             for a,b in ((0,-1),(0,1),(-1,0),(1,0)): d.point((x+a,y+b+dy),fill=C['fl'])
             d.point((x,y+dy),fill=C['gold'])
-        E(37,115,60,130,'o'); E(38,116,59,129,'s'); E(40,117,54,123,'sl')
-        for x in (43,47,51,55): L([(x,120),(x+1,127)],'sh')
+        if pe is None:
+            E(37,115,60,130,'o'); E(38,116,59,129,'s'); E(40,117,54,123,'sl')
+            for x in (43,47,51,55): L([(x,120),(x+1,127)],'sh')
 PESSOAS={
  'marlene': {},
  'valdir': dict(cabelo='curto',homem=True,largo=True,bigode=True,roupa='uniforme',cor=dict(s='c08a62',sl='d6a379',sh='9a6848',sd='7d5139',ch='c47e62',h='5d5a60',hl='8d8a90',hd='45424a',g='b9b6bc',b='7fa9d4',bl='a3c6e6',bd='5f88b5',bo='41618a',lip='a06555',lipd='6f3f39')),
@@ -204,8 +221,9 @@ PESSOAS={
 }
 QUADROS=[('neutro',0),('neutro',1),('baixo',0),('choro',0),('sorriso',0)]
 ARTE=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','arte')
+def pintar(p): C.clear(); C.update({k:h(v) for k,v in {**BASE,**p.get('cor',{})}.items()})
 for nome,p in PESSOAS.items():
-    C.clear(); C.update({k:h(v) for k,v in {**BASE,**p.get('cor',{})}.items()})
+    pintar(p)
     folha=Image.new('RGBA',(W*len(QUADROS),H))
     for k,(e,bl) in enumerate(QUADROS): folha.paste(frame(p,e,bl),(k*W,0))
     folha.save(os.path.join(ARTE,nome+'.png'))

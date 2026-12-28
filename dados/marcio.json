@@ -657,6 +657,10 @@
         },
         "exame": {
           "PHQ-9": "3 de 27."
+        },
+        "andar": {
+          "vel": 0.85,
+          "levanta": 1.2
         }
       },
       {
@@ -801,6 +805,11 @@
           "Neurológico": "Tremor fino. Reflexos exaltados nas pernas, clônus no tornozelo.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 112 bpm.",
           "Temperatura e SpO2": "Temperatura 38,1 °C. FR 20 irpm. Saturação 97% em ar ambiente."
+        },
+        "andar": {
+          "vel": 1.1,
+          "levanta": 0.6,
+          "treme": true
         }
       },
       {
@@ -917,6 +926,10 @@
           "PHQ-9": "3 de 27.",
           "Coluna": "Sem dor à palpação, mobilidade preservada.",
           "Estado geral": "Senta e levanta sem careta. Orientado."
+        },
+        "andar": {
+          "vel": 1,
+          "levanta": 0.5
         }
       },
       {
@@ -1024,7 +1037,11 @@
         "exame": {
           "PHQ-9": "8 de 27."
         },
-        "parou": true
+        "parou": true,
+        "andar": {
+          "vel": 0.95,
+          "levanta": 0.7
+        }
       }
     ],
     "perguntas": [
@@ -1094,5 +1111,9 @@
   },
   "braco": {
     "circunferencia": 31
+  },
+  "andar": {
+    "vel": 0.8,
+    "levanta": 1.7
   }
 }

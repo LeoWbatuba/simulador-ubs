@@ -1307,5 +1307,8 @@
   },
   "braco": {
     "circunferencia": 31
+  },
+  "andar": {
+    "vel": 0.95
   }
 }

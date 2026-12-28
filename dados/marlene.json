@@ -2033,7 +2033,10 @@
         },
         "falhou": [
           "Peso, sono e atividade física"
-        ]
+        ],
+        "andar": {
+          "vel": 1.05
+        }
       },
       {
         "nome": "triciclico",
@@ -2147,6 +2150,9 @@
         "exame": {
           "PA em pé": "98/64 mmHg, com tontura.",
           "Mucosas": "Coradas, boca seca."
+        },
+        "andar": {
+          "tonteia": 0.9
         }
       },
       {
@@ -2563,12 +2569,16 @@
         "exame": {
           "PHQ-9": "17 de 27. Interesse 2, humor 3, sono 3, cansaço 3, apetite 2, culpa 1, concentração 2, lentidão 0, morte 1."
         },
-        "balanca": "Balança: peso 65 kg, altura 1,62 m, IMC 24,8 kg/m²"
+        "balanca": "Balança: peso 65 kg, altura 1,62 m, IMC 24,8 kg/m²",
+        "andar": {
+          "vel": 0.92
+        }
       }
     ]
   },
   "genero": "feminino",
   "braco": {
     "circunferencia": 29
-  }
+  },
+  "andar": {}
 }

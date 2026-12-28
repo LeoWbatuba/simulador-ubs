@@ -1654,7 +1654,11 @@
           "diastolica": 94,
           "frequencia": 78
         },
-        "balanca": "Balança: peso 103 kg, altura 1,72 m, IMC 34,8 kg/m²"
+        "balanca": "Balança: peso 103 kg, altura 1,72 m, IMC 34,8 kg/m²",
+        "andar": {
+          "vel": 0.72,
+          "levanta": 1.2
+        }
       },
       {
         "nome": "isrs_cedo",
@@ -2115,7 +2119,10 @@
         "falhou": [
           "Peso, sono e atividade física",
           "Orientar sobre o álcool"
-        ]
+        ],
+        "andar": {
+          "vel": 1
+        }
       },
       {
         "nome": "exame_pronto",
@@ -2614,5 +2621,8 @@
   "braco": {
     "circunferencia": 37,
     "som": 0.75
+  },
+  "andar": {
+    "vel": 0.88
   }
 }

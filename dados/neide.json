@@ -783,6 +783,11 @@
         },
         "braco": {
           "som": 1
+        },
+        "andar": {
+          "vel": 0.88,
+          "tonteia": 0,
+          "folego": 0
         }
       },
       {
@@ -934,6 +939,11 @@
         },
         "braco": {
           "som": 0.8
+        },
+        "andar": {
+          "vel": 0.72,
+          "tonteia": 0.8,
+          "folego": 4.5
         }
       },
       {
@@ -1029,6 +1039,11 @@
         },
         "braco": {
           "som": 1
+        },
+        "andar": {
+          "vel": 1,
+          "tonteia": 0,
+          "folego": 0
         }
       }
     ],
@@ -1084,5 +1099,10 @@
   "braco": {
     "circunferencia": 32,
     "som": 0.35
+  },
+  "andar": {
+    "vel": 0.62,
+    "tonteia": 1.6,
+    "folego": 2.6
   }
 }

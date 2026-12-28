@@ -638,7 +638,11 @@
         },
         "falhou": [
           "Combinar sinais para voltar antes"
-        ]
+        ],
+        "andar": {
+          "vel": 1.1,
+          "manca": 0
+        }
       },
       {
         "nome": "cedo",
@@ -706,6 +710,10 @@
         },
         "exame": {
           "Local da dor": "Menos inchado. Sem dor óssea."
+        },
+        "andar": {
+          "vel": 0.85,
+          "manca": 0.5
         }
       }
     ],
@@ -757,5 +765,9 @@
   },
   "braco": {
     "circunferencia": 29
+  },
+  "andar": {
+    "vel": 0.72,
+    "manca": 1
   }
 }

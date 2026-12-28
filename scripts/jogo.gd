@@ -4,7 +4,7 @@ extends Node2D
 const DICAS := {
 	"paciente": "Conversar", "papel": "Escrever no papel", "computador": "Abrir prontuário",
 	"esfigmo": "Medir a pressão", "estetoscopio": "Examinar", "balanca": "Pesar e medir",
-	"armario": "Ver medicamentos", "porta": "Sair para a UBS", "cadeira": "Sentar",
+	"armario": "Ver medicamentos", "cadeira": "Sentar",
 }
 const PRECISA_DE_GENTE := ["papel", "esfigmo", "estetoscopio", "balanca"]
 const TELAS := {"Agenda": "agenda", "Prontuário": "prontuario", "Exames": "exames", "Diagnóstico": "conduta", "Plano": "conduta", "Devolutiva": "devolutiva"}
@@ -19,7 +19,8 @@ const CORRENDO := 1.9 # vezes mais rápido que andando
 var agenda: Agenda
 var ficha: Ficha # nula quando não há ninguém no consultório
 var sala: Sala
-var unidade: Unidade # nula enquanto você está no consultório
+var unidade: Unidade # a sala de espera, a recepção e a entrada
+var aguardando := false # alguém foi chamado, e a consulta só começa com os dois sentados
 var tela: TextureRect
 var aviso := 0.0
 var painel: Painel
@@ -30,6 +31,7 @@ var texto_fala: Label
 var nome_fala: Label
 var dica: Label
 var mira: ColorRect
+var atalho: Label
 var recado: Label # alguém bate à porta; aparece por cima de tudo
 var som: AudioStreamPlayer
 var pressao := 0 # a última que já foi avisada
@@ -46,15 +48,20 @@ func _ready() -> void:
 	agenda = Agenda.new(raiz_dos_dados, semente)
 	sala = Sala.new()
 	add_child(sala)
+	unidade = Unidade.new()
+	unidade.agenda = agenda
+	unidade.sala = sala
+	sala.unidade = unidade
+	sala.add_child(unidade)
 	_montar_tela()
 	if agenda.atual != "":
 		_receber(agenda.abrir(agenda.visita_atual()))
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		sentar_os_dois()
 	else:
-		sair()
-		unidade.chegar(not agenda.aberta)
+		ir_para_a_ubs(not agenda.aberta)
 		if not agenda.aberta:
 			avisar("UBS", "Ainda fechada. Abra a porta da frente para começar o dia. Esc abre o menu.")
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if desenvolvedor:
 		var l := _rotulo_solto(Painel.criar_tema(), Vector2(8, 4), HORIZONTAL_ALIGNMENT_LEFT)
 		l.text = "Modo de teste [F2]"
@@ -129,6 +136,9 @@ func _montar_tela() -> void:
 	relogio = Relogio.new()
 	relogio.agenda = agenda
 	add_child(relogio)
+	atalho = _rotulo_solto(tema, Vector2(10, 336), HORIZONTAL_ALIGNMENT_LEFT)
+	atalho.text = "[Shift] Andar mais rápido    [Espaço] Já sentar os dois"
+	atalho.hide()
 	recado = Label.new()
 	recado.theme = tema
 	recado.position = Vector2(110, 4)
@@ -181,31 +191,8 @@ func ritmo() -> float:
 	return CORRENDO if Input.is_physical_key_pressed(KEY_SHIFT) else 1.0
 
 # ---------- lugares
-func sair() -> void:
-	_calar()
-	_salvar()
-	unidade = Unidade.new()
-	unidade.agenda = agenda
-	add_child(unidade)
-	move_child(unidade, tela.get_index() + 1)
-	tela.hide()
-	sala.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-
-func entrar() -> void:
-	caixa_fala.hide()
-	unidade.queue_free()
-	unidade = null
-	tela.show()
-	sala.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	sala.na_porta()
-	sala.cam.position = sala.lugar
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-
 func usar_lugar(nome: String) -> void:
 	match nome:
-		"": return
-		"Consultório 1": entrar()
 		"Recepção": computador("Agenda")
 		"Saída": _porta_da_frente()
 		_:
@@ -214,11 +201,33 @@ func usar_lugar(nome: String) -> void:
 			else:
 				avisar(nome, Unidade.AVISOS[nome])
 
-func dica_do_lugar(nome: String) -> String:
+func dica_de(nome: String) -> String:
 	if nome.begins_with("@"):
-		return "[E] Chamar " + agenda.pacientes[nome.trim_prefix("@")].nome
-	return {"": "", "Consultório 1": "[E] Entrar no consultório 1", "Recepção": "[E] Ver a agenda",
-		"Saída": "[E] Fechar a UBS" if agenda.aberta else "[E] Abrir a UBS"}.get(nome, "[E] " + nome)
+		return "Chamar " + agenda.pacientes[nome.trim_prefix("@")].nome if agenda.atual == "" else agenda.pacientes[nome.trim_prefix("@")].nome
+	match nome:
+		"porta": return "Fechar a porta" if sala.porta_aberta else "Abrir a porta"
+		"cadeira": return "" if sala.sentado else DICAS.cadeira
+		"computador": return "Ver a agenda" if ficha == null else DICAS.computador
+		"Recepção": return "Ver a agenda"
+		"Saída": return "Fechar a UBS" if agenda.aberta else "Abrir a UBS"
+	return DICAS.get(nome, nome)
+
+func ir_para_a_ubs(pela_rua := false) -> void: # de uma vez, sem andar
+	sala.porta_aberta = true
+	if pela_rua:
+		sala.ir_para(Unidade.ENTRADA, Vector2(180, -6))
+	else:
+		sala.ir_para(Vector3(-1.2, 0, -3.5), Vector2(38, -6))
+
+func sentar_os_dois() -> void: # de uma vez, sem andar
+	unidade.recolher()
+	if ficha and sala.paciente == null:
+		sala.sentar(ficha.caso)
+	sala.sentar_se()
+	sala.cam.position = sala.lugar
+	sala.cam.fov = Sala.FOV
+	sala.porta_aberta = false
+	aguardando = false
 
 func avisar(quem: String, texto: String) -> void:
 	nome_fala.text = quem
@@ -226,7 +235,7 @@ func avisar(quem: String, texto: String) -> void:
 	caixa_fala.show()
 	aviso = 5.0
 
-func _transicao(texto: String, acao: Callable) -> void: # a tela escurece, a cena muda, a tela volta
+func _transicao(texto: String, acao: Callable, demora := 1.3) -> void: # a tela escurece, a cena muda, a tela volta
 	em_transicao = true
 	recado.hide()
 	r_cortina.text = texto
@@ -234,7 +243,7 @@ func _transicao(texto: String, acao: Callable) -> void: # a tela escurece, a cen
 	cortina.show()
 	acao.call()
 	var t := create_tween()
-	t.tween_interval(1.3)
+	t.tween_interval(demora)
 	t.tween_property(cortina, "modulate:a", 0.0, 0.4)
 	t.tween_callback(func() -> void:
 		cortina.hide()
@@ -254,19 +263,32 @@ func _porta_da_frente() -> void:
 		var dias := agenda.fechar_ubs()
 		_transicao("%s\n\n%s" % [Agenda.por_extenso(agenda.hoje), "No dia seguinte" if dias == 1 else "Passaram %d dias" % dias], func() -> void:
 			unidade.atualizar()
-			unidade.chegar(true))
+			ir_para_a_ubs(true))
 
 func chamar(id: String) -> void:
 	if agenda.atual != "":
 		avisar("UBS", "%s ainda está no consultório." % ficha.caso.nome)
 		return
+	if unidade.esperando.has(id) and unidade.esperando[id].position.z < Unidade.ENTRADA.z:
+		avisar("UBS", "%s ainda está entrando." % agenda.pacientes[id].nome)
+		return
 	var f := agenda.chamar(id)
 	if f == null:
 		return
-	_transicao("%s acompanha você até o consultório." % f.caso.nome, func() -> void:
-		_receber(f)
-		entrar()
-		sala.sentar_se())
+	_receber(f)
+	recado.hide()
+	aguardando = true
+	sala.porta_aberta = true
+	unidade.chamar(id)
+	avisar("Você", "%s?" % f.caso.nome)
+
+func _esperar_sentar() -> void: # a consulta começa, e a porta se fecha, quando os dois estão sentados
+	if unidade.chamada and unidade.chamada.sentada >= 1.0 and unidade.chamada.fazendo == Pessoa.PARADA and unidade.chamada.position.z > Unidade.Z1:
+		unidade.recolher()
+		sala.sentar(ficha.caso)
+	if sala.paciente and (sala.sentado or painel or fala >= 0): # conversar em pé também conta
+		aguardando = false
+		sala.porta_aberta = false
 
 func _receber(f: Ficha) -> void:
 	ficha = f
@@ -274,7 +296,6 @@ func _receber(f: Ficha) -> void:
 		if v not in agenda.verbetes:
 			agenda.verbetes.append(v)
 	f.gastou.connect(agenda.gastar)
-	sala.sentar(f.caso)
 	fala = -1
 
 func _encerrar(conduta: Dictionary) -> void:
@@ -334,18 +355,15 @@ func _testar(acao: String, valor: Variant) -> void:
 			TesteRapido.montar_volta(agenda, valor[0], valor[1])
 			var f := agenda.chamar(valor[0])
 			_fechar_painel()
+			sala.esvaziar()
 			_receber(f)
-			if unidade:
-				entrar()
-			sala.sentar_se()
+			sentar_os_dois()
 			sala.expressao = "neutro"
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 			return
 		"ir":
 			_fechar_painel()
-			if unidade:
-				entrar()
-			sala.sentar_se()
+			sentar_os_dois()
 			if TELAS.has(valor):
 				computador(valor)
 			elif valor == "Conversa":
@@ -380,23 +398,17 @@ func _testar(acao: String, valor: Variant) -> void:
 				sala.esvaziar()
 				ficha = null
 			agenda.pular(int(valor))
-			if unidade:
-				unidade.atualizar()
+			unidade.atualizar(true)
 	painel.ficha = ficha
 	painel.parado = relogio_parado
 	painel.abrir(painel.parte)
 
 # ---------- quadro a quadro
-func _na_unidade(delta: float) -> void:
-	mira.hide()
-	unidade.mover(Vector2.ZERO if _ocupado() else direcao(), delta * ritmo())
-	dica.text = "" if caixa_fala.visible or painel else dica_do_lugar(unidade.perto)
-
 func _ocupado() -> bool:
 	return painel != null or ajuda_aberta != null or em_transicao
 
 func _physics_process(delta: float) -> void:
-	var parado: bool = ajuda_aberta != null or em_transicao or relogio_parado or (painel != null and not painel.gasta_tempo) # ler, escrever e decidir não gastam consulta
+	var parado: bool = ajuda_aberta != null or em_transicao or aguardando or relogio_parado or (painel != null and not painel.gasta_tempo) # ler, escrever e decidir não gastam consulta
 	if not parado:
 		agenda.correr(delta, ficha.caso.tema if ficha and agenda.atual != "" else "")
 		_pressionar()
@@ -409,9 +421,8 @@ func _physics_process(delta: float) -> void:
 		aviso -= delta
 		if aviso <= 0:
 			caixa_fala.hide()
-	if unidade:
-		_na_unidade(delta)
-		return
+	if aguardando:
+		_esperar_sentar()
 	if not _ocupado():
 		var d := direcao()
 		if d != Vector2.ZERO:
@@ -419,7 +430,9 @@ func _physics_process(delta: float) -> void:
 		sala.andar(d, delta * ritmo())
 	em_vista = "" if _ocupado() else sala.alvo()
 	sala.acender(em_vista)
-	dica.text = "" if em_vista == "cadeira" and sala.sentado else "Ver a agenda" if em_vista == "computador" and ficha == null else DICAS.get(em_vista, "")
+	dica.text = "" if em_vista == "" else dica_de(em_vista)
+	atalho.visible = aguardando and not _ocupado()
+	atalho.position.y = relogio.base - 22
 	mira.visible = not _ocupado() and not caixa_fala.visible
 
 func _pressionar() -> void: # o tempo acabou: a recepção avisa e a sala de espera reclama, mas quem encerra é você
@@ -483,14 +496,8 @@ func _input(ev: InputEvent) -> void:
 	if painel:
 		return
 	var tecla_e: bool = ev is InputEventKey and ev.pressed and not ev.echo and ev.physical_keycode == KEY_E
-	if unidade:
-		if tecla_e:
-			usar_lugar(unidade.perto)
-		elif ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
-			# O clique vale para o que está ao alcance.
-			var onde := unidade.lugar_em(ev.position)
-			if onde != "" and onde == unidade.perto:
-				usar_lugar(onde)
+	if aguardando and ev is InputEventKey and ev.pressed and not ev.echo and ev.physical_keycode == KEY_SPACE:
+		_transicao("", sentar_os_dois, 0.3)
 		return
 	if tecla_e:
 		usar(em_vista)
@@ -506,12 +513,12 @@ func _input(ev: InputEvent) -> void:
 func usar(nome: String) -> void:
 	if nome != "paciente" and nome != "":
 		_calar()
-	if ficha == null and nome in PRECISA_DE_GENTE:
+	if sala.paciente == null and nome in PRECISA_DE_GENTE:
 		avisar("Consultório", "Ninguém na sala. O computador mostra quem chamar.")
 		return
 	match nome:
 		"paciente": _conversar()
-		"porta": sair()
+		"porta": sala.porta_aberta = not sala.porta_aberta or unidade.alguem_passa()
 		"cadeira":
 			if not sala.sentado:
 				sala.sentar_se()
@@ -527,6 +534,8 @@ func usar(nome: String) -> void:
 			ficha.achar(ficha.caso.balanca)
 			_abrir_lista("Balança", {"Resultado": ficha.caso.balanca}, "Já está nos achados do prontuário.", false)
 			painel.escolher("Resultado")
+		"": pass
+		_: usar_lugar(nome)
 
 func abrir_ajuda() -> void: # sem termo com verbete na tela, não acontece nada
 	var a := Ajuda.new()
@@ -547,7 +556,7 @@ func _ao_fechar_ajuda() -> void:
 	_salvar()
 	if painel:
 		painel.process_mode = Node.PROCESS_MODE_INHERIT
-	elif not unidade:
+	else:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _abrir_lista(titulo: String, itens: Dictionary, rodape: String, registra: bool) -> void:
@@ -577,12 +586,19 @@ func _ao_fechar() -> void:
 	painel = null
 	sala.expressao = "neutro"
 	_salvar()
-	if not unidade:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if ficha and agenda.atual == "": # a consulta já foi encerrada: ao sair do computador, a pessoa vai embora
-		_transicao("%s se despede." % ficha.caso.nome, func() -> void:
-			sala.esvaziar()
-			ficha = null)
+		_despedir()
+
+func _despedir() -> void:
+	var caso := ficha.caso
+	if "Chamar o SAMU agora" in ficha.conduta.get("cuidados", []):
+		_transicao("A ambulância leva %s." % caso.nome, sala.esvaziar)
+	elif sala.paciente:
+		sala.esvaziar()
+		sala.porta_aberta = true
+		unidade.despedir(caso)
+	ficha = null
 
 func _conversar() -> void:
 	fala += 1

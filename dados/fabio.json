@@ -555,6 +555,9 @@
         },
         "exames": {
           "Hemograma": "hematócrito 42%, plaquetas 148 mil (referência 150 a 450 mil)."
+        },
+        "andar": {
+          "vel": 0.85
         }
       },
       {
@@ -667,6 +670,10 @@
         },
         "braco": {
           "som": 0.55
+        },
+        "andar": {
+          "vel": 0.6,
+          "tonteia": 1.6
         }
       },
       {
@@ -790,6 +797,10 @@
         },
         "braco": {
           "som": 0.7
+        },
+        "andar": {
+          "vel": 0.7,
+          "tonteia": 2.2
         }
       },
       {
@@ -997,6 +1008,10 @@
         },
         "exames": {
           "Hemograma": "hematócrito 43%, plaquetas 112 mil (referência 150 a 450 mil)."
+        },
+        "andar": {
+          "vel": 0.95,
+          "levanta": 0.6
         }
       }
     ],
@@ -1048,5 +1063,9 @@
   },
   "braco": {
     "circunferencia": 28
+  },
+  "andar": {
+    "vel": 0.78,
+    "levanta": 1.0
   }
 }

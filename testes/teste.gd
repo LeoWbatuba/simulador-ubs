@@ -76,23 +76,30 @@ func limpar(pasta := RAIZ) -> void:
 	for f in DirAccess.get_files_at(pasta):
 		DirAccess.remove_absolute(pasta + "/" + f)
 
-func ir(nome: String) -> void: # na UBS: chega perto de um lugar e usa
+func ir(nome: String) -> void: # na UBS: chega perto de um lugar, olha e usa
 	var u: Unidade = jogo.unidade
+	var s: Sala = jogo.sala
 	await quadros(2)
-	for l: Dictionary in u._lugares():
-		if l.nome == nome:
-			var melhor := Vector2(l.x, l.y)
-			var menor := INF
-			for dx in range(-28, 29, 4):
-				for dy in range(-28, 29, 4):
-					var p := Vector2(l.x + dx, l.y + dy)
-					if u.livre(p) and p.distance_to(Vector2(l.x, l.y)) < menor:
-						menor = p.distance_to(Vector2(l.x, l.y))
-						melhor = p
-			u.pos = melhor
+	for p: Pessoa in u.esperando.values(): # sem esperar que cheguem da rua
+		p.atraso = 0.0
+		p.sentar_ja(u.cadeira(u._cadeiras[p.id]))
 	await quadros(2)
-	confere("perto de " + nome, u.perto == nome)
-	jogo.usar_lugar(u.perto)
+	var alvo: Vector3 = s.objetos[nome].area.global_position
+	var melhor := Vector3(-3, 0, -6)
+	var menor := INF
+	for x in range(-112, 18):
+		for z in range(-106, -31):
+			var p := Vector3(x * 0.1, 0, z * 0.1)
+			var d := p.distance_to(Vector3(alvo.x, 0, alvo.z))
+			if u.livre(p) and d < menor and d > (1.2 if nome.begins_with("@") else 0.4) and (nome != "Recepção" or p.x < -0.4) and (not nome.begins_with("@") or p.x > alvo.x + 0.6):
+				menor = d
+				melhor = p
+	s.ir_para(melhor)
+	await quadros(2)
+	s.olhar_para(nome)
+	await quadros(3)
+	confere("de perto, a mira encontra " + nome, jogo.em_vista == nome)
+	jogo.usar(jogo.em_vista)
 	await quadros(2)
 
 func esperar_cortina() -> void:
@@ -100,17 +107,88 @@ func esperar_cortina() -> void:
 		await process_frame
 	await quadros(2)
 
+func sentar_juntos() -> void: # quando o caminho não interessa
+	if jogo.aguardando:
+		await tecla(KEY_SPACE)
+	await esperar_cortina()
+
+func _caminhar_ate_o_consultorio() -> void: # a primeira pessoa vai a pé, sem pular, e o médico também
+	var u: Unidade = jogo.unidade
+	var s: Sala = jogo.sala
+	confere("quem foi chamado levanta e deixa a cadeira", jogo.aguardando and u.chamada != null and not u.esperando.has("marlene") and s.porta_aberta)
+	jogo.usar("porta")
+	confere("a porta não fecha na cara de quem vem", s.porta_aberta)
+	var hora: float = jogo.agenda.minuto
+	var p := u.chamada
+	var caminho := u.rota(s.lugar * Vector3(1, 0, 1), Vector3(-1.45, 0, 0.75)).slice(1)
+	var n := 0
+	var fora := 0
+	var vi := {}
+	while jogo.aguardando and n < 2400:
+		await physics_frame
+		n += 1
+		if is_instance_valid(p) and p.fazendo == Pessoa.ANDA and p.falta() > 0.6 and not s.livre(p.position, true):
+			fora += 1
+		if not caminho.is_empty(): # anda como o jogador: olha para o ponto e aperta W
+			var d := caminho[0] - s.lugar * Vector3(1, 0, 1)
+			if d.length() < 0.12:
+				caminho.remove_at(0)
+			else:
+				var antes := s.lugar
+				s.giro.x = rad_to_deg(atan2(-d.x, -d.z))
+				s.andar(Vector2(0, -1), 1 / 60.0)
+				if s.lugar == antes:
+					vi.preso = true
+		elif n > 60:
+			s.sentar_se()
+		if n in [40, 200, 330]:
+			await foto("a5_andando_%d" % n)
+	print("caminhada: %.1f s" % (n / 60.0))
+	confere("o médico também chega andando, sem ficar preso", caminho.is_empty() and not vi.has("preso"))
+	confere("a pessoa chega ao consultório andando", s.paciente != null and n > 240 and n < 1500)
+	confere("ninguém atravessa móvel nem parede", fora == 0)
+	confere("com os dois sentados, a porta se fecha", s.sentado and not s.porta_aberta)
+	confere("o relógio não anda no caminho", jogo.agenda.minuto == hora and jogo.agenda.duracao() == 0)
+
+func _passadas() -> void: # cada caso e cada volta: todos chegam de qualquer cadeira, no seu passo
+	var u: Unidade = jogo.unidade
+	var tempos := {}
+	for id: String in jogo.agenda.pacientes:
+		var c: Dictionary = Ficha.ler(Agenda.caminho(id))
+		var jeitos := {"1": c.andar}
+		for v: Dictionary in c.retorno.versoes:
+			jeitos[v.nome] = c.andar.merged(v.get("andar", {}), true)
+		for nome: String in jeitos:
+			c.andar = jeitos[nome]
+			var n := posmod(hash(id + nome), 15)
+			var p := Pessoa.new(c)
+			u.add_child(p)
+			p.sentar_ja(u.cadeira(n))
+			p.ir(u.rota(u.frente_da(n), Sala.AO_LADO), Transform3D(Basis(), Sala.ASSENTO))
+			var t := 0.0
+			var comprido := p.falta()
+			while (p.fazendo != Pessoa.PARADA or t == 0.0) and t < 60.0:
+				p.passar(1 / 30.0)
+				t += 1 / 30.0
+			tempos[id + " " + nome] = t / comprido
+			if t >= 60.0 or p.position.distance_to(Sala.ASSENTO) > 0.01:
+				print("não chegou: ", id, " ", nome)
+				falhas += 1
+			p.free()
+	confere("quem está mal demora mais", tempos["neide 1"] > tempos["rosa 1"] * 1.7 and tempos["renato bem"] < tempos["renato 1"] and tempos.values().max() < 4.0)
+
 func _rodar() -> void:
 	limpar()
 	jogo = load("res://cenas/jogo.tscn").instantiate()
 	jogo.raiz_dos_dados = RAIZ
 	root.add_child(jogo)
 	await quadros(2)
+	_passadas()
 	_sorteio()
 	jogo.agenda.visitas = [["marlene", "07:30"], ["lourdes", "07:50"], ["valdir", "13:30"]].map(func(x: Array) -> Dictionary: # o resto do teste precisa de uma ordem conhecida
 		return {"id": x[0], "data": jogo.agenda.hoje, "hora": Agenda.minutos(x[1]), "consulta": 1, "feita": false})
 	await quadros(30)
-	confere("o jogo começa na UBS fechada", jogo.unidade != null and not jogo.agenda.aberta and jogo.agenda.esperando().is_empty())
+	confere("o jogo começa na UBS fechada", jogo.sala.fora() and not jogo.agenda.aberta and jogo.agenda.esperando().is_empty())
 	await foto("a1_fechada")
 	await esc()
 	confere("Esc fecha o aviso antes de abrir o menu", jogo.painel == null and not jogo.caixa_fala.visible)
@@ -137,10 +215,8 @@ func _rodar() -> void:
 	await foto("a4_agenda")
 	await esc()
 	await ir("@marlene")
-	confere("chamar escurece a tela", jogo.em_transicao)
-	await foto("a5_chamando")
-	await esperar_cortina()
-	confere("Marlene está no consultório", jogo.unidade == null and jogo.ficha.caso.id == "marlene" and jogo.sala.paciente != null and jogo.agenda.atual == "marlene")
+	await _caminhar_ate_o_consultorio()
+	confere("Marlene está no consultório", not jogo.sala.fora() and jogo.ficha.caso.id == "marlene" and jogo.sala.paciente != null and jogo.agenda.atual == "marlene")
 	await quadros(30)
 	await foto("1_inicio")
 	jogo.sala.giro = Vector2(-6, -38)
@@ -567,36 +643,42 @@ func _andar_e_sair() -> void:
 	await esc()
 	await foto("b1_de_lado")
 	await usar("porta")
-	confere("a porta leva à UBS", jogo.unidade != null)
-	await quadros(3)
+	confere("a porta abre", sala.porta_aberta)
+	await quadros(40)
+	confere("com a porta aberta há passagem", sala.livre(Vector3(-1.2, 0, -2.88)))
+	sala.ir_para(Vector3(-1.2, 0, -2.2), Vector2(0, -5))
+	await segurar(KEY_W, true)
+	await quadros(60)
+	await segurar(KEY_W, false)
+	confere("sai para a UBS andando", sala.fora())
+	await foto("b2_na_ubs")
 	var u: Unidade = jogo.unidade
-	confere("a UBS começa num lugar livre", u.livre(u.pos))
+	sala.ir_para(Vector3(-4, 0, -4), Vector2.ZERO)
 	await segurar(KEY_D, true)
-	await quadros(30)
+	await quadros(20)
 	await segurar(KEY_D, false)
-	confere("anda na UBS", u.pos.x > Unidade.PORTA.x + 5)
-	var andou_antes := u.pos.x
-	u.pos = Unidade.PORTA
+	var andando := sala.lugar.x + 4
+	confere("anda na UBS", andando > 0.3)
+	sala.ir_para(Vector3(-4, 0, -4), Vector2.ZERO)
 	await segurar(KEY_SHIFT, true)
 	await segurar(KEY_D, true)
 	await quadros(20)
 	await segurar(KEY_D, false)
 	await segurar(KEY_SHIFT, false)
-	confere("com Shift, corre", u.pos.x - Unidade.PORTA.x > (andou_antes - Unidade.PORTA.x) * 20.0 / 30.0 * 1.5)
-	for l: Dictionary in u.mapa.lugares:
-		var chega := false
-		for dx in range(-24, 25, 4):
-			for dy in range(-24, 25, 4):
-				chega = chega or u.livre(Vector2(l.x + dx, l.y + dy))
-		confere("dá para chegar em " + l.nome, chega and (l.nome in ["Consultório 1", "Recepção", "Saída"] or Unidade.AVISOS.has(l.nome)))
+	confere("com Shift, corre", sala.lugar.x + 4 > andando * 1.6)
+	confere("parede e móveis seguram", not u.livre(Vector3(-5.6, 0, -7)) and not u.livre(Vector3(0.5, 0, -7.6)) and not sala.livre(Vector3(-3, 0, -2.88)))
+	for nome: String in Unidade.AVISOS.keys():
+		await ir(nome)
+		confere(nome + " responde", jogo.caixa_fala.visible)
 	await ir("Saída")
 	confere("não fecha com gente no consultório", jogo.agenda.aberta and jogo.caixa_fala.visible)
-	u.pos = Unidade.PORTA
-	await quadros(2)
-	await segurar(KEY_E, true)
-	await segurar(KEY_E, false)
-	await quadros(3)
-	confere("E volta ao consultório", jogo.unidade == null and jogo.tela.visible and not jogo.caixa_fala.visible)
+	sala.ir_para(Vector3(-1.2, 0, -3.6), Vector2(180, -5))
+	await segurar(KEY_W, true)
+	await quadros(70)
+	await segurar(KEY_W, false)
+	confere("volta ao consultório andando", not sala.fora() and sala.paciente != null)
+	jogo.usar("porta")
+	confere("a porta fecha", not sala.porta_aberta)
 	sala.lugar = Vector3(-0.6, Sala.EM_PE, 0.6)
 	await quadros(60)
 	await usar("cadeira")
@@ -730,11 +812,9 @@ func _consulta_curta() -> void:
 	var a: Agenda = jogo.agenda
 	a.atual = ""
 	a.visitas.append({"id": "neide", "data": a.hoje, "hora": a.minuto, "consulta": 1, "feita": false})
-	if jogo.unidade == null:
-		jogo.sair()
 	await quadros(2)
 	jogo.chamar("neide")
-	await esperar_cortina()
+	await sentar_juntos()
 	await quadros(20)
 	confere("a consulta curta já nasce em SOAP", jogo.ficha.soap() and not jogo.ficha.retorno() and jogo.ficha.prontuario.has("Subjetivo") and jogo.ficha.ja_usa().is_empty())
 	jogo.usar("paciente")
@@ -851,11 +931,10 @@ func _sorteio() -> void:
 
 func _pressao_do_tempo() -> void:
 	var a: Agenda = jogo.agenda
-	jogo.sair()
 	a.minuto = maxf(a.minuto, 7 * 60 + 50)
 	await quadros(2)
 	await ir("@lourdes")
-	await esperar_cortina()
+	await sentar_juntos()
 	confere("Dona Lourdes entra", jogo.ficha.caso.id == "lourdes" and jogo.sala.paciente != null)
 	await quadros(30)
 	await foto("d1_lourdes")
@@ -993,14 +1072,13 @@ func _voltar_outro_dia() -> void:
 	await quadros(2)
 	await esc()
 	await esperar_cortina()
-	jogo.sair()
 	await quadros(2)
 	await ir("Saída")
 	confere("não fecha com gente marcada", a.aberta)
 	while a.proximo_evento() > 0 and a.esperando().is_empty():
 		a.adiantar()
 	await ir("@valdir")
-	await esperar_cortina()
+	await sentar_juntos()
 	confere("Seu Valdir entra depois do intervalo", jogo.ficha.caso.id == "valdir" and a.minuto >= 13.5 * 60)
 	await quadros(30)
 	await foto("e1_valdir")
@@ -1012,7 +1090,6 @@ func _voltar_outro_dia() -> void:
 	await quadros(2)
 	await esc()
 	await esperar_cortina()
-	jogo.sair()
 	await quadros(2)
 	await ir("Saída")
 	await foto("e2_calendario")
@@ -1020,7 +1097,7 @@ func _voltar_outro_dia() -> void:
 	confere("o calendário anda até o próximo dia com gente", a.hoje == "2027-01-18" and not a.aberta and a.de_hoje().size() == 3)
 	await ir("Saída")
 	await ir("@marlene")
-	await esperar_cortina()
+	await sentar_juntos()
 	confere("Marlene volta conforme a conduta", jogo.ficha.versao == "isrs_cedo" and jogo.ficha.retorno())
 	confere("os exames chegaram", jogo.ficha.achados.any(func(x: String) -> bool: return x.begins_with("TSH: 2,3")))
 	await quadros(20)
@@ -1128,7 +1205,7 @@ func _modo_desenvolvedor() -> void:
 	await quadros(2)
 	await apertar("3ª consulta: Depois do especialista")
 	await quadros(3)
-	confere("monta a terceira consulta de Valdir", jogo.ficha.versao == "cpap" and jogo.ficha.numero == 3 and jogo.unidade == null and a.atual == "valdir" and jogo.painel == null)
+	confere("monta a terceira consulta de Valdir", jogo.ficha.versao == "cpap" and jogo.ficha.numero == 3 and not jogo.sala.fora() and a.atual == "valdir" and jogo.painel == null)
 	confere("as anteriores estão encerradas e escritas", jogo.ficha.anteriores().contains("Polissonografia") and Ficha.ler(jogo.ficha._caminho(1)).conduta.devolutiva.has("mapa"))
 	await quadros(20)
 	await foto("j3_valdir")
@@ -1172,6 +1249,7 @@ func _modo_desenvolvedor() -> void:
 func tecla(qual: Key) -> void:
 	var e := InputEventKey.new()
 	e.keycode = qual
+	e.physical_keycode = qual
 	e.pressed = true
 	root.push_input(e)
 	await quadros(2)

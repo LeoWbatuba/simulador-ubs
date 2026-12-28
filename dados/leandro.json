@@ -593,6 +593,10 @@
           "Ausculta pulmonar": "Sibilos nos dois pulmões.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 104 bpm.",
           "Temperatura e SpO2": "Temperatura 36,6 °C. FR 24 irpm. Saturação 94% em ar ambiente."
+        },
+        "andar": {
+          "vel": 0.74,
+          "folego": 2.6
         }
       },
       {
@@ -852,5 +856,6 @@
   },
   "braco": {
     "circunferencia": 29
-  }
+  },
+  "andar": {}
 }
