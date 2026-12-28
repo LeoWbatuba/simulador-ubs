@@ -46,7 +46,7 @@ Depois de cada mudança: `verificar`, `testar` e, se mexeu no que se vê, olhe a
 - `sala.gd` é o consultório em 3D, desenhado em 320x180 e ampliado. `unidade.gd` é o resto da UBS, no mesmo espaço 3D: consultório em z maior que -2,8, sala de espera depois. As luzes do consultório ficam na camada 1, e as da UBS, na 2.
 - `corpo.gd` mostra a folha de desenhos de cada pessoa (`arte/corpos/<id>.png`), virada para a câmera. `pessoa.gd` faz andar, sentar, mancar e parar para respirar. `pesagem.gd` e `visor.gd` cuidam da balança.
 - `rua.gd` é a rua atrás da porta da frente, com carros e pedestres, e `farmacia_central.gd`, a farmácia do outro lado. Cada lugar tem a sua camada de luz (4 e 8).
-- `farmacia.gd` guarda o estoque da UBS, as receitas por entregar, os pedidos e a sacola. `painel_farmacia.gd` são os balcões e a sacola, e `guia_da_farmacia.gd`, o próximo passo no canto da tela. Remédio novo nas condutas precisa entrar em `dados/farmacia.json`, em `itens` e `estoque`, ou em `fora`.
+- `farmacia.gd` guarda o estoque da UBS, as receitas por entregar, os pedidos e a sacola. `painel_farmacia.gd` são os balcões e a sacola, e `guia_da_farmacia.gd`, o próximo passo no canto da tela. Remédio novo nas condutas precisa entrar em `dados/farmacia.json`, em `itens` e `estoque`, ou em `fora`. O que o médico aplica no consultório entra também em `na_hora`.
 - `jornal.gd` e `painel_tv.gd` são a TV da recepção, com notícias inventadas. `bebedouro.gd` é a animação de beber água.
 - `agenda.gd` é o calendário, a fila e o prestígio. `ficha.gd` é uma consulta: achados, texto, conduta e a versão em que a pessoa volta. `regra.gd` avalia as condições escritas nos dados.
 - `corretor.gd` confere o prontuário e `avaliador.gd` monta a devolutiva.

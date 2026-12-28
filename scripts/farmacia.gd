@@ -132,7 +132,9 @@ func receitar(id: String, remedios: Array) -> void:
 	receitas = receitas.filter(func(x: Dictionary) -> bool: return x.id != id)
 	var itens := {}
 	for r: String in remedios:
-		if descricao(r) != "":
+		if r in dados.na_hora: # você mesmo aplica no consultório: sai da prateleira, e a pessoa não vai buscar
+			estoque[r] = maxi(tem(r) - 1, 0)
+		elif descricao(r) != "":
 			itens[r] = ""
 	if itens:
 		receitas.append({"id": id, "itens": itens})

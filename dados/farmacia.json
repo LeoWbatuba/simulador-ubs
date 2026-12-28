@@ -37,7 +37,7 @@
     "Claritromicina": "Macrolídeo. Comprimidos de 250 mg e 500 mg.",
     "Clindamicina": "Lincosamida. Cápsulas de 150 mg e 300 mg.",
     "Isossorbida sublingual": "Nitrato. Comprimido sublingual de 5 mg.",
-    "Adrenalina": "Agonista adrenérgico. Injeção de 1 mg/mL.",
+    "Adrenalina": "Agonista adrenérgico. Injeção de 1 mg/mL. Você aplica na hora.",
     "Pílula combinada": "Anticoncepcional. Comprimido de etinilestradiol 0,03 mg com levonorgestrel 0,15 mg."
   },
   "fora": {
@@ -238,5 +238,8 @@
       "cabe": 20,
       "saida": 1
     }
-  }
+  },
+  "na_hora": [
+    "Adrenalina"
+  ]
 }

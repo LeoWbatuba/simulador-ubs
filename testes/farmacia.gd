@@ -96,6 +96,11 @@ func _tudo_que_se_receita() -> void: # caso novo com remédio novo: ele precisa 
 			if Farmacia.descricao(r) == "" or Farmacia.do_sus(r) != Farmacia.dados.estoque.has(r):
 				orfaos.append(r)
 	confere("todo remédio que se receita existe na farmácia %s" % [orfaos], orfaos.is_empty())
+	confere("cada remédio do SUS tem um vão na estante da UBS", Farmacia.dados.estoque.size() <= Unidade.ESTANTE.x * Unidade.ESTANTE.y)
+	var f := Farmacia.new()
+	var havia := f.tem("Adrenalina")
+	f.receitar("x", ["Adrenalina"])
+	confere("a adrenalina é aplicada na hora: sai da prateleira, e ninguém vai ao balcão por ela", f.receitas.is_empty() and f.tem("Adrenalina") == havia - 1)
 
 func _com_acompanhante() -> void: # a receita é da criança, e quem espera e recebe é a mãe, com ela ao lado
 	var a: Agenda = jogo.agenda

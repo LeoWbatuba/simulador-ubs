@@ -14,6 +14,7 @@ const RUA := Vector3(-3.2, 0, -12.2) # a calçada, logo depois da porta
 const FARMACIA := Rect2(-14.6, -9.5, 3.1, 3.8) # a sala atrás do guichê (x, z)
 const AO_LADO_NO_BALCAO := Vector3(0.55, 0, 0.3) # atrás de quem fala no guichê
 const GUICHE := -7.6 # z do meio
+const ESTANTE := Vector2i(8, 5) # vãos; cada remédio de dados/farmacia.json ocupa um
 const CAIXA_DO_BALCAO := Rect2(-0.25, -9.3, 2.25, 3.2)
 const JANELAS := [-9.3, -6.4, 0.4] # x de cada uma, na parede da rua
 const JANELA := Rect2(-0.85, 0.975, 1.7, 1.15) # em volta desse x: peitoril e tamanho
@@ -510,7 +511,7 @@ func _farmacia() -> void: # uma sala de verdade atrás do guichê; a estante mos
 	sala.parede(Vector3(f.position.x, 0, f.end.y), Vector3(f.position.x, 0, f.position.y), [], self)
 	sala.parede(Vector3(f.position.x, 0, f.position.y), Vector3(X0, 0, f.position.y), [], self)
 	sala.parede(Vector3(X0, 0, f.end.y), Vector3(f.position.x, 0, f.end.y), [], self)
-	_estante = Prateleira.nova(sala, self, Vector3(3.5, 2.1, 0.36), Vector2i(6, 5), Vector3(f.position.x + 0.2, 0.05, GUICHE), 90)
+	_estante = Prateleira.nova(sala, self, Vector3(3.5, 2.1, 0.36), ESTANTE, Vector3(f.position.x + 0.2, 0.05, GUICHE), 90)
 	_estante.camada(CAMADA)
 	sala.caixa(Vector3(0.6, 1.4, 0.6), Vector3(f.position.x + 1.0, 0.7, f.position.y + 0.35), "f7f7f2", self) # geladeira das vacinas e insulinas
 	sala.caixa(Vector3(0.03, 0.4, 0.05), Vector3(f.position.x + 1.31, 0.95, f.position.y + 0.55), "6a7590", self)

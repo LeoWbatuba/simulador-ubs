@@ -4,9 +4,11 @@ Atualizado em 28 de dezembro de 2026. Entregue uma versão jogável depois de ca
 
 ## Onde o trabalho parou
 
-A última versão tem tela cheia em qualquer proporção (F11), Enter que segue pelo prontuário e a pesagem animada. O teste passa inteiro.
+Em 28 de dezembro de 2026 entraram a rua, as duas farmácias com estoque e sacola, a TV da recepção e o bebedouro, feitos por outra pessoa no ramo `feat/rua` e juntados aos 33 pacientes. Os quatro testes passam inteiros, e um jogo salvo de antes da farmácia abre com o estoque inicial.
 
-Os 18 pacientes dos lotes 3, 4 e 5 entraram em 28 de dezembro de 2026: `gerador/garganta.py`, `gerador/queimacao.py` e `gerador/inchaco.py`, todos no molde de `gerador/molde.py`. São 33 pacientes e 154 caminhos de teste. Também entraram os grupos que abrem e fecham nas listas do plano, o armário com rolagem e as apresentações da Rename 2024, o acompanhante e o exame que só se repete depois do primeiro.
+Espaço agora é o pulo, e F senta os dois de uma vez. A adrenalina é aplicada na hora, sai da prateleira e não vai ao balcão.
+
+Ordem pedida por Leonardo em 28/12, à noite: **exame físico primeiro**. Ausculta cardíaca completa, com focos, sopros e o paciente na maca; depois ausculta pulmonar, percussão e o resto do exame. As marchas vêm em seguida.
 
 ## 1. O que sobrou dos 18 pacientes
 
