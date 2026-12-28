@@ -1,1 +1,43 @@
-# simulador-ubs
+# Simulador de UBS
+
+Jogo de estudo em pixel art sobre a consulta na atenção primária brasileira. Você trabalha numa UBS: chama quem está esperando, conversa, examina, escreve o prontuário e decide a conduta. O paciente volta semanas depois, melhor ou pior, conforme o que foi decidido. Ao fim de cada consulta, uma devolutiva mostra o que pesou no raciocínio.
+
+![A consulta](docs/perguntas.png)
+![A medida da pressão](docs/pressao_nova.png)
+
+## Antes de usar
+
+- **É material de estudo.** Não serve para decidir a conduta de ninguém.
+- **Os pacientes são fictícios.** Nomes, histórias, exames e desfechos foram inventados. Qualquer semelhança é coincidência.
+- **O conteúdo clínico ainda não foi revisado por médico ou docente.** Pode haver erro. As fontes usadas estão no fim dos verbetes, e nem tudo foi conferido em fonte primária.
+- Alguns casos falam de depressão e de pensamentos de morte. Se isso toca você, o CVV atende de graça, 24 horas, pelo telefone 188.
+
+## Como abrir
+
+1. Instale o [Godot 4.8](https://godotengine.org/download).
+2. Baixe este repositório e importe o arquivo `project.godot`.
+3. Aperte F5.
+
+Na tela inicial há o Simulador e o Modo desenvolvedor, que deixa escolher o paciente e abre com F2.
+
+## O que há em cada pasta
+
+| Pasta | Conteúdo |
+| --- | --- |
+| `scripts/`, `cenas/` | O jogo, em GDScript |
+| `dados/` | Pacientes, exames, remédios e avaliações, em JSON |
+| `verbetes/` | Os textos que o "?" abre, com as fontes |
+| `gerador/` | Programas em Python que escrevem os pacientes em `dados/` (comece por `curtas.py`) |
+| `ferramentas/` | Programas em Python que desenham as imagens e sintetizam os sons |
+| `arte/` | O resultado de `ferramentas/` |
+| `testes/` | O teste que joga sozinho |
+
+Para rodar o teste:
+
+```
+godot --path . --fixed-fps 60 -s testes/teste.gd
+```
+
+## Créditos
+
+Imagens e sons foram gerados pelos programas de `ferramentas/`. A fonte é a [VT323](https://fonts.google.com/specimen/VT323), de Peter Hull, sob a SIL Open Font License 1.1 (`arte/LICENCA_FONTE.txt`). O código foi escrito com ajuda do Claude.

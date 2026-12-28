@@ -1,0 +1,1088 @@
+{
+  "id": "neide",
+  "nome": "Neide",
+  "identificacao": "Neide, 58 anos, diarista",
+  "retrato": "res://arte/neide.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Dor",
+  "falas": [
+    [
+      "baixo",
+      "Estou com uma dor que não passa. Me dá uma receita de diclofenaco?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 98,
+    "diastolica": 60,
+    "frequencia": 112
+  },
+  "balanca": "Balança: peso 68 kg, altura 1,58 m, IMC 27,2 kg/m²",
+  "recepcao": "Recepção: Neide, 58 anos, feminino, diarista. Quer remédio para dor.",
+  "historico": "Agosto de 2026, outra médica da UBS: episódio depressivo leve, fluoxetina 20 mg.\nNovembro de 2026: bem. PA 126/80 mmHg.",
+  "exame": {
+    "Estado geral": "Pálida, suada, pulso fino. Orientada.",
+    "Mucosas": "Muito descoradas.",
+    "Local da dor": "Musculatura lombar dolorida. Sem dor que desce para a perna.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 112 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Abdome": "Dor leve na boca do estômago. Sem rigidez.",
+    "Neurológico": "Força, sensibilidade e reflexos preservados.",
+    "Temperatura e SpO2": "Temperatura 36,2 °C. FR 20 irpm. Saturação 98% em ar ambiente.",
+    "Prova do laço": "Negativa: 3 petéquias no quadrado."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Tireoide": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Neurológico": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Dispositivos": [
+      "Objetivo"
+    ],
+    "Balança": [
+      "Objetivo",
+      "Peso",
+      "Altura",
+      "IMC"
+    ],
+    "PA": [
+      "Objetivo",
+      "PA"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "PA em pé": [
+      "Objetivo",
+      "PA"
+    ],
+    "PHQ-9": [
+      "Objetivo"
+    ],
+    "Epworth": [
+      "Objetivo"
+    ],
+    "Mini-Exame": [
+      "Objetivo"
+    ],
+    "Coluna": [
+      "Objetivo"
+    ],
+    "Local da dor": [
+      "Objetivo"
+    ],
+    "Prova do laço": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "tomou": "o que ela já tomou",
+    "estomago": "a cor das fezes",
+    "Mucosas": "palidez"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que diclofenaco",
+        "curto": "Por que esse remédio?",
+        "pergunta": "Por que diclofenaco?",
+        "resposta": "É o que estou tomando. Só queria parar de pagar.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Diclofenaco"
+        ]
+      },
+      {
+        "id": "onde",
+        "rotulo": "Onde e quando",
+        "pergunta": "Onde dói e quando começou?",
+        "resposta": "Costa. Faz três semanas.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Mostre a dor",
+            "Me mostre onde dói. Desde quando?"
+          ],
+          [
+            "Que dor é essa",
+            "Que dor é essa? Onde fica, e começou como?"
+          ]
+        ]
+      },
+      {
+        "id": "tomou",
+        "rotulo": "O que já tomou",
+        "pergunta": "O que já tomou para isso, e por quantos dias?",
+        "resposta": "Diclofenaco. Três por dia, desde o começo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Diclofenaco"
+        ],
+        "outras": [
+          [
+            "O que já tentou",
+            "O que já usou para aliviar? Por quantos dias?"
+          ],
+          [
+            "Antes de vir",
+            "Antes de vir aqui, tomou o quê? E quanto?"
+          ]
+        ]
+      },
+      {
+        "id": "outros",
+        "rotulo": "Outros remédios",
+        "pergunta": "Que outros remédios usa?",
+        "resposta": "Fluoxetina.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Fluoxetina"
+        ],
+        "outras": [
+          [
+            "Remédio de todo dia",
+            "Toma algum remédio todo dia ou de vez em quando? Qual?"
+          ],
+          [
+            "Fora a dor",
+            "Fora para a dor, que remédios usa em casa?"
+          ]
+        ]
+      },
+      {
+        "id": "doencas",
+        "rotulo": "Pressão, coração e rim",
+        "pergunta": "Tem problema de pressão, coração ou rim?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Coração e rim",
+            "Já teve algum problema no coração, no rim ou de pressão?"
+          ],
+          [
+            "Outras doenças",
+            "Alguém já disse que a pressão, o coração ou o rim não iam bem?"
+          ]
+        ]
+      },
+      {
+        "id": "estomago",
+        "rotulo": "Estômago e fezes",
+        "pergunta": "Como está o estômago? E a cor das fezes?",
+        "resposta": "Pretas. Parece piche. E ando tonta.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Digestão",
+            "E o estômago? As fezes estão de que cor?"
+          ],
+          [
+            "Estômago e banheiro",
+            "Remédio para dor mexe com o estômago. Como está o seu? E a cor das fezes?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre",
+        "pergunta": "Teve febre?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Temperatura",
+            "Sentiu febre nesses dias?"
+          ]
+        ]
+      },
+      {
+        "id": "asma",
+        "rotulo": "Asma e reação a remédio",
+        "pergunta": "Tem asma? Já passou mal com algum remédio para dor?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de receitar",
+            "Antes de receitar: tem asma, ou já teve reação a remédio para dor?"
+          ],
+          [
+            "Chiado e alergia",
+            "Algum remédio para dor já fez mal? Tem asma?"
+          ]
+        ]
+      },
+      {
+        "id": "gravida",
+        "rotulo": "Gravidez",
+        "pergunta": "Pode estar grávida?",
+        "resposta": "Já passei dessa fase.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Chance de gravidez",
+            "Existe chance de gravidez?"
+          ],
+          [
+            "Antes de receitar",
+            "Pergunto a todas antes de receitar: pode estar grávida?"
+          ]
+        ]
+      },
+      {
+        "id": "p_feijao",
+        "rotulo": "Desde quando escuras",
+        "curto": "Desde quando?",
+        "pergunta": "Desde quando as fezes estão pretas?",
+        "resposta": "Uns quatro dias. Achei que era do feijão.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "estomago"
+      },
+      {
+        "id": "p_levanta",
+        "rotulo": "Quando dá tontura",
+        "curto": "Essa tontura...",
+        "pergunta": "Quando dá essa tontura?",
+        "resposta": "Quando levanto. Hoje quase caí no ônibus.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "estomago"
+      },
+      {
+        "id": "p_casas",
+        "rotulo": "Trabalho",
+        "curto": "O serviço...",
+        "pergunta": "Que serviço pega nessa coluna?",
+        "resposta": "Cinco casas por semana. Quem paga se eu paro?",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "onde"
+      },
+      {
+        "id": "p_perguntam",
+        "rotulo": "O que contou na farmácia",
+        "curto": "Contou na farmácia?",
+        "pergunta": "Contou na farmácia que toma fluoxetina?",
+        "resposta": "Eles nem perguntam.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "outros"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "onde",
+      "tomou",
+      "outros",
+      "estomago"
+    ],
+    "principal": {
+      "Hemorragia digestiva alta": {
+        "vale": 1
+      },
+      "Úlcera péptica": {
+        "vale": 0.7,
+        "nota": "É a causa provável. O que ameaça a vida agora é o sangramento."
+      },
+      "Efeito adverso de remédio": {
+        "vale": 0.5,
+        "nota": "É a origem. Falta nomear o que está acontecendo: ela está sangrando."
+      },
+      "Anemia": {
+        "vale": 0.3,
+        "nota": "É consequência, e aguda."
+      }
+    },
+    "porque": "Fezes pretas como piche, palidez, suor, FC de 112 e PA de 98/60 em quem tomava 126/80. É sangramento digestivo com sinais de choque, depois de três semanas de anti-inflamatório somado a um ISRS.",
+    "seguranca": [
+      {
+        "texto": "perguntar a cor das fezes",
+        "porque": "Ela veio pela coluna. Isso só aparece se alguém perguntar.",
+        "quando": {
+          "perguntou": [
+            "estomago"
+          ]
+        }
+      },
+      {
+        "texto": "chamar o SAMU",
+        "porque": "Pressão baixa e FC alta: ela não pode ir de ônibus.",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora"
+          ]
+        }
+      },
+      {
+        "texto": "suspender o diclofenaco",
+        "porque": "É a causa mais provável.",
+        "quando": {
+          "acao": {
+            "Diclofenaco": [
+              "Suspender"
+            ]
+          }
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "tirar da frente tudo que não é a emergência",
+        "porque": "A dor lombar e a fluoxetina se discutem na volta.",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "avisar a família",
+        "porque": "Alguém precisa ir junto.",
+        "quando": {
+          "cuidado": [
+            "Envolver alguém da família"
+          ]
+        }
+      },
+      {
+        "texto": "combinar o retorno depois da alta",
+        "porque": "A dor e os remédios ainda vão precisar de decisão.",
+        "quando": {
+          "retorno_max": 14
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "anti-inflamatório",
+        "porque": "Mais sangramento.",
+        "quando": {
+          "remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Ácido acetilsalicílico"
+          ]
+        }
+      },
+      {
+        "texto": "omeprazol e casa",
+        "porque": "Alivia a consciência, não o choque.",
+        "quando": {
+          "remedio": [
+            "Omeprazol"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "endoscopia pela fila",
+        "porque": "Ela precisa do exame hoje, no hospital.",
+        "quando": {
+          "exame": [
+            "Endoscopia"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "esperar o hemograma",
+        "porque": "A hemoglobina demora a cair no sangramento agudo. Pode vir normal.",
+        "quando": {
+          "exame": [
+            "Hemograma"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Úlcera péptica": {
+        "porque": "O anti-inflamatório tira a proteção do estômago.",
+        "pista": [
+          "tomou"
+        ]
+      },
+      "Efeito adverso de remédio": {
+        "porque": "O diclofenaco lesa a mucosa, e a fluoxetina atrapalha as plaquetas. Juntos, sangram mais.",
+        "pista": [
+          "outros"
+        ]
+      }
+    },
+    "dados_do_exame": [
+      "Estado geral",
+      "Mucosas"
+    ],
+    "mapa": {
+      "Hemorragia digestiva alta": [
+        "+estomago",
+        "+PA",
+        "+Mucosas",
+        "+Estado geral"
+      ],
+      "Úlcera péptica": [
+        "+tomou",
+        "+Abdome"
+      ],
+      "Efeito adverso de remédio": [
+        "+tomou",
+        "+outros"
+      ]
+    }
+  },
+  "exames": {
+    "Hemograma": "hemoglobina 8,2 g/dL (referência 12 a 16).",
+    "Pesquisa de H. pylori": "positiva."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_fezes": "a cor das fezes"
+    },
+    "versoes": [
+      {
+        "nome": "sangrou_de_novo",
+        "quando": {
+          "remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Ácido acetilsalicílico"
+          ],
+          "depois_de": [
+            "internou",
+            "desmaiou",
+            "cuidada"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Voltou a ficar preto, doutor."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "A costa melhorou.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O que o senhor passou.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Tontura.",
+            "baixo"
+          ],
+          "r_fezes": [
+            "Pretas de novo.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_fezes",
+            "r_tomou"
+          ],
+          "seguranca": [
+            {
+              "texto": "chamar o SAMU",
+              "porque": "É outro sangramento.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "nenhum anti-inflamatório",
+              "porque": "Foi a causa, duas vezes.",
+              "quando": {
+                "sem_remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ],
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório",
+                  "Registrar reação a remédio"
+                ]
+              }
+            }
+          ],
+          "plano": [],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Mais sangramento.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Hemorragia digestiva alta": {
+              "vale": 1
+            }
+          },
+          "porque": "Anti-inflamatório em quem teve úlcera há semanas."
+        },
+        "antecipa": 6,
+        "pressao": {
+          "sistolica": 104,
+          "diastolica": 64,
+          "frequencia": 106
+        },
+        "exame": {
+          "Estado geral": "Pálida, suada. Orientada."
+        },
+        "braco": {
+          "som": 0.45
+        }
+      },
+      {
+        "nome": "internou",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ],
+          "primeira": true
+        },
+        "falas": [
+          [
+            "neutro",
+            "Era uma úlcera. Fecharam por dentro, com a câmera."
+          ],
+          [
+            "neutro",
+            "E agora, o que eu tomo pra costa? E a fluoxetina?"
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Dói, mas aguento.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Omeprazol. A fluoxetina eu parei, com medo.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Um pouco de fraqueza.",
+            "neutro"
+          ],
+          "r_fezes": [
+            "Já são normais.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_tomou",
+            "r_fezes",
+            "r_dor"
+          ],
+          "seguranca": [
+            {
+              "texto": "nenhum anti-inflamatório, e por escrito",
+              "porque": "É a causa que se pode evitar.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório",
+                  "Registrar reação a remédio"
+                ]
+              }
+            },
+            {
+              "texto": "pesquisar H. pylori",
+              "porque": "É a outra grande causa de úlcera, e tem cura.",
+              "quando": {
+                "exame": [
+                  "Pesquisa de H. pylori"
+                ]
+              }
+            },
+            {
+              "texto": "hemograma",
+              "porque": "Mede a anemia que ficou.",
+              "quando": {
+                "exame": [
+                  "Hemograma"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter o omeprazol",
+              "porque": "A úlcera ainda está cicatrizando.",
+              "quando": {
+                "remedio": [
+                  "Omeprazol"
+                ]
+              }
+            },
+            {
+              "texto": "tratar a costa de outro modo",
+              "porque": "Paracetamol, calor, exercício.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Paracetamol",
+                      "Dipirona"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Exercício ou fisioterapia",
+                      "Calor local e postura"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "decidir a fluoxetina com ela",
+              "porque": "Manter com proteção gástrica ou trocar. O que não vale é ela parar sozinha por medo.",
+              "quando": {
+                "cuidado": [
+                  "Decidir o tratamento junto"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Foi a causa.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Úlcera péptica": {
+              "vale": 1
+            },
+            "Hemorragia digestiva alta": {
+              "vale": 1
+            }
+          },
+          "porque": "A úlcera sangrou e foi tratada. O papel da UBS é impedir a próxima.",
+          "diferenciais": {
+            "Anemia": {
+              "porque": "Perdeu sangue. O hemograma mostra quanto falta repor.",
+              "pista": [
+                "r_novo"
+              ]
+            },
+            "Lombalgia": {
+              "porque": "Continua sendo a queixa dela, e precisa de resposta sem anti-inflamatório.",
+              "pista": [
+                "r_dor"
+              ]
+            }
+          }
+        },
+        "demora": 10,
+        "pressao": {
+          "sistolica": 122,
+          "diastolica": 78,
+          "frequencia": 82
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, ainda pálida. Orientada.",
+          "Mucosas": "Descoradas +/4.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 82 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "braco": {
+          "som": 1
+        }
+      },
+      {
+        "nome": "desmaiou",
+        "quando": {
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ],
+          "primeira": true
+        },
+        "falas": [
+          [
+            "baixo",
+            "Desmaiei no banheiro naquela noite. Meu marido me achou."
+          ],
+          [
+            "baixo",
+            "Fiquei uma semana internada. Tomei sangue."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Dói. Mas agora eu tenho é medo.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Omeprazol, do hospital.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Fraqueza.",
+            "baixo"
+          ],
+          "r_fezes": [
+            "Agora, normais.",
+            "neutro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_tomou",
+            "r_fezes"
+          ],
+          "seguranca": [
+            {
+              "texto": "nenhum anti-inflamatório, e por escrito",
+              "porque": "É a causa que se pode evitar.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório",
+                  "Registrar reação a remédio"
+                ]
+              }
+            },
+            {
+              "texto": "pesquisar H. pylori",
+              "porque": "É a outra grande causa de úlcera, e tem cura.",
+              "quando": {
+                "exame": [
+                  "Pesquisa de H. pylori"
+                ]
+              }
+            },
+            {
+              "texto": "hemograma",
+              "porque": "Mede a anemia que ficou.",
+              "quando": {
+                "exame": [
+                  "Hemograma"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter o omeprazol",
+              "porque": "A úlcera ainda está cicatrizando.",
+              "quando": {
+                "remedio": [
+                  "Omeprazol"
+                ]
+              }
+            },
+            {
+              "texto": "tratar a costa de outro modo",
+              "porque": "Paracetamol, calor, exercício.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Paracetamol",
+                      "Dipirona"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Exercício ou fisioterapia",
+                      "Calor local e postura"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Foi a causa.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Úlcera péptica": {
+              "vale": 1
+            },
+            "Hemorragia digestiva alta": {
+              "vale": 1
+            }
+          },
+          "porque": "Ela saiu da primeira consulta sangrando, e os sinais estavam na sala: FC de 112, PA de 98/60 e fezes pretas.",
+          "diferenciais": {
+            "Anemia": {
+              "porque": "Perdeu muito sangue. O hemograma acompanha.",
+              "pista": [
+                "r_novo"
+              ]
+            }
+          }
+        },
+        "demora": 10,
+        "pressao": {
+          "sistolica": 114,
+          "diastolica": 72,
+          "frequencia": 90
+        },
+        "exame": {
+          "Estado geral": "Pálida, cansada. Orientada.",
+          "Mucosas": "Descoradas ++/4.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 90 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "braco": {
+          "som": 0.8
+        }
+      },
+      {
+        "nome": "cuidada",
+        "quando": {},
+        "falas": [
+          [
+            "neutro",
+            "Estou mais corada, olha. Voltei a uma casa por semana."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Melhor com os exercícios.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O do estômago, em jejum.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_fezes": [
+            "Normais.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_tomou",
+            "r_fezes"
+          ],
+          "seguranca": [
+            {
+              "texto": "manter o aviso sobre anti-inflamatório",
+              "porque": "O risco de nova úlcera continua alto.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "cuidar da costa sem remédio",
+              "porque": "É o que ela consegue manter.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia",
+                  "Calor local e postura",
+                  "Peso, sono e atividade física"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Foi a causa.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Úlcera péptica": {
+              "vale": 1
+            }
+          },
+          "porque": "A anemia está se corrigindo e a úlcera, cicatrizando."
+        },
+        "pressao": {
+          "sistolica": 124,
+          "diastolica": 78,
+          "frequencia": 76
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientada.",
+          "Mucosas": "Coradas.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "exames": {
+          "Hemograma": "hemoglobina 11,4 g/dL (referência 12 a 16)."
+        },
+        "braco": {
+          "som": 1
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_dor",
+        "rotulo": "Dor",
+        "pergunta": "Como está a dor?",
+        "outras": [
+          [
+            "Aquela dor",
+            "E aquela dor, como ficou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que tomou",
+        "pergunta": "O que tomou desde a última vez?",
+        "revela": [
+          "Fluoxetina"
+        ],
+        "outras": [
+          [
+            "De lá para cá",
+            "De lá para cá, tomou o quê?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: tontura, sangramento, inchaço, falta de ar?",
+        "outras": [
+          [
+            "Sintoma novo",
+            "Algum sintoma novo, como tontura, sangramento, inchaço ou falta de ar?"
+          ]
+        ]
+      },
+      {
+        "id": "r_fezes",
+        "rotulo": "Fezes",
+        "pergunta": "Como estão as fezes?"
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "7b8a9a",
+    "pele": "7b5140",
+    "sapato": "6d4a55"
+  },
+  "braco": {
+    "circunferencia": 32,
+    "som": 0.35
+  }
+}

@@ -1,0 +1,513 @@
+class_name Ficha
+extends RefCounted
+# O que se sabe e o que foi escrito em uma consulta. Tudo fica salvo em user://pacientes/<id>/consulta_N.json.
+# A primeira consulta usa a ficha de anamnese; os retornos e as consultas curtas, uma evolução em SOAP.
+
+# Páginas do prontuário, no modelo de ficha usado no curso. Uma página tem campos curtos ou um texto livre.
+# As marcadas com "acrescimo" não estão na ficha do curso: foram postas pelo jogo.
+const PAGINAS := [
+	{"grupo": "Início", "nome": "Identificação", "campos": ["Nome", "Idade", "Gênero", "Raça", "Estado Civil", "Naturalidade", "Religião", "Nível de Instrução", "Extra"]},
+	{"nome": "Queixa Principal"}, {"nome": "HDA"},
+	{"grupo": "Int. Sintomatológico", "nome": "Sintomas Gerais"}, {"nome": "Pele e Fâneros"}, {"nome": "Olhos"}, {"nome": "Ouvidos"},
+	{"nome": "Nariz"}, {"nome": "Boca e Garganta"}, {"nome": "Respiratório"}, {"nome": "Cardiovascular"}, {"nome": "Digestório"},
+	{"nome": "Urinário"}, {"nome": "Genital Feminino"}, {"nome": "Osteoarticular e Muscular"}, {"nome": "Neurológico"}, {"nome": "Psíquico", "acrescimo": true}, {"nome": "Outros"},
+	{"grupo": "Antecedentes", "nome": "Antecedentes Pessoais"}, {"nome": "Antecedentes Patológicos"}, {"nome": "Antecedentes Familiares"}, {"nome": "Hábitos de Vida"},
+	{"grupo": "Exame Físico", "nome": "Inspeção"},
+	{"nome": "Medidas e Sinais Vitais", "campos": MEDIDAS},
+	{"nome": "Ex. Cardio"}, {"nome": "Ex. Pulmonar"}, {"nome": "Ex. Neurológico"}, {"nome": "Ex. Abdominal"}, {"nome": "Disp. Invasivos"},
+	{"grupo": "Conclusão", "nome": "Hipóteses", "acrescimo": true}, {"nome": "Plano", "acrescimo": true},
+]
+const MEDIDAS := ["Altura", "Peso", "IMC", "Temp.", "FC", "FR", "Sat", "PA"]
+# Como tirar de um achado só o valor que o campo pede.
+const VALORES := {"PA": "^PA (\\d+/\\d+(?:/0)?)", "FC": "FC (\\d+)", "FR": "FR (\\d+)", "Temp.": "Temperatura (\\d+,\\d)", "Sat": "Saturação (\\d+%)",
+	"Peso": "peso ([\\d,]+ kg)", "Altura": "altura ([\\d,]+ m)", "IMC": "IMC ([\\d,]+)",
+	"Nome": "^Recepção: ([^,]+),", "Idade": "^Recepção: .*?(\\d+ anos)", "Gênero": "^Recepção: .*?(feminino|masculino)"}
+const PAGINAS_RETORNO := [
+	{"grupo": "Histórico", "nome": "Consultas anteriores", "leitura": true},
+	{"grupo": "Evolução (SOAP)", "nome": "Subjetivo"}, {"nome": "Objetivo"}, {"nome": "Medidas e Sinais Vitais", "campos": MEDIDAS, "opcional": true},
+	{"nome": "Avaliação"}, {"nome": "Plano"},
+]
+const ESCALAS := {"PHQ-9": 0.75, "Epworth": 0.5, "Mini-Exame": 1.5} # minutos
+const OPCIONAIS := ["Extra", "Outros"] # em branco, não contam como falta
+# Nomes usados antes de a ficha do curso chegar, para não perder o que já foi escrito.
+const NOMES_ANTIGOS := {"Queixa principal": "Queixa Principal", "História da doença": "HDA", "Antecedentes": "Antecedentes Pessoais",
+	"Hábitos e vida": "Hábitos de Vida", "Exame físico": "Inspeção"}
+
+signal gastou(minutos: float) # perguntar e examinar levam tempo
+
+var caso: Dictionary # no retorno, já com as respostas e o exame daquele dia
+var caminho_do_caso: String
+var pasta: String
+var numero: int # 1 é a primeira consulta
+var data: String # AAAA-MM-DD, no calendário do jogo
+var conduta := {} # vazia até a consulta ser encerrada
+var paginas: Array = []
+var versao := "" # como a pessoa voltou
+var parou := false # largou o tratamento antes desta consulta
+var achados: Array[String] = []
+var prontuario := {}
+var anotacoes := ""
+var verbetes: Array[String] = [] # já abertos; recomeçar não apaga
+var perguntas: Array[String] = [] # ids, na ordem em que foram feitas
+var mal_perguntadas: Array[String] = [] # perguntou de um jeito que fechou a resposta
+var jeitos_usados := {} # id: qual das formas deu certo
+var reagidas: Array[String] = []
+var dificuldade := "simples" # a de quando a consulta começou: simples, media ou dificil
+var medidas: Array = [] # cada medida da pressão: {s, d, zero, tecnica}
+var vinculo := 0 # confiança da pessoa em você; passa de uma consulta para a outra
+
+func _init(caminho_caso: String, raiz := "user://pacientes", qual := 1, quando := "") -> void:
+	caminho_do_caso = caminho_caso
+	caso = ler(caminho_caso)
+	pasta = "%s/%s" % [raiz, caso.id]
+	numero = qual
+	data = quando
+	paginas = PAGINAS_RETORNO if soap() else PAGINAS.map(_pagina_do_genero)
+	if retorno():
+		_virar_retorno()
+	_variar()
+	_limpar()
+	vinculo = _vinculo_anterior()
+	_carregar()
+	_receber()
+
+func retorno() -> bool:
+	return numero > 1
+
+func soap() -> bool: # a consulta curta é um problema só, de alguém que a UBS já conhece
+	return retorno() or caso.get("curta", false)
+
+func _pagina_do_genero(p: Dictionary) -> Dictionary: # a ficha do curso só traz a página feminina
+	return {"nome": "Genital Masculino", "acrescimo": true} if p.nome == "Genital Feminino" and caso.get("genero") == "masculino" else p
+
+func _receber() -> void: # o que já se sabe antes de abrir a boca
+	achar(caso.recepcao)
+	if not retorno():
+		return
+	var exames: Dictionary = ler("res://dados/condutas.json").exames
+	for n in range(1, numero):
+		for e: String in _conduta_de(n).get("exames", []):
+			var chega := chegada(e, _data_de(n))
+			if chega > data:
+				achar("%s: ainda na fila." % e)
+			elif chega > _data_de(numero - 1): # os mais antigos já foram entregues
+				achar("%s: %s" % [e, caso.get("exames", {}).get(e, exames[e].normal)])
+
+func _variar() -> void: # a mesma pergunta sai com outras palavras em cada consulta; o nome dela no prontuário não muda
+	for q: Dictionary in todas_as_perguntas():
+		q.botao = q.get("curto", q.rotulo)
+		var outras: Array = q.get("outras", [])
+		var qual := hash("%s %s %s" % [caso.id, data, q.id]) % (outras.size() + 1)
+		if qual > 0:
+			q.botao = outras[qual - 1][0]
+			q.pergunta = outras[qual - 1][1]
+
+# ---------- retorno
+func _virar_retorno() -> void: # troca falas, respostas e exame pela versão que a conduta produziu
+	var r: Dictionary = caso.retorno
+	var v := _versao(r.versoes)
+	var perguntas_do_caso: Dictionary = caso.perguntas
+	caso.perguntas = {"Retorno": r.perguntas.map(func(q: Dictionary) -> Dictionary:
+		var nova := q.merged({"resposta": v.respostas[q.id][0], "expressao": v.respostas[q.id][1], "secoes": ["Subjetivo"]})
+		if v.get("fechadas", {}).has(q.id):
+			nova.fechada = v.fechadas[q.id]
+		return nova)}
+	for tema: String in r.temas: # o que não muda de uma consulta para outra
+		caso.perguntas[tema] = perguntas_do_caso[tema].filter(func(q: Dictionary) -> bool: return not q.id.begins_with("p_")).map(func(q: Dictionary) -> Dictionary: return q.merged({"secoes": ["Subjetivo"]}, true))
+	var acertos := _combinados(v)
+	if acertos:
+		caso.perguntas["Combinados"] = acertos
+	caso.falas = v.falas
+	caso.criticas = v.get("criticas", r.criticas)
+	caso.avaliacao = v.get("avaliacao", {})
+	caso.desfecho = v.get("desfecho", "igual")
+	parou = v.get("parou", false)
+	versao = v.nome
+	caso.quem_fala = v.get("quem_fala", caso.nome)
+	caso.exame.merge(v.get("exame", {}), true)
+	caso.exames = caso.get("exames", {}).merged(v.get("exames", {}), true)
+	caso.pressao = v.get("pressao", caso.pressao)
+	caso.braco = caso.get("braco", {}).merged(v.get("braco", {}), true)
+	caso.balanca = v.get("balanca", caso.balanca)
+	caso.recepcao = "Recepção: %s. Retorno, %d dias depois da última consulta." % [caso.identificacao, Agenda.entre(_data_de(numero - 1), data)]
+	for e: String in caso.exame_secoes:
+		caso.exame_secoes[e] = ["Objetivo"] + caso.exame_secoes[e].filter(func(s: String) -> bool: return s in MEDIDAS)
+
+func _combinados(v: Dictionary) -> Array: # o que você acertou da última vez, para cobrar agora. Cumprir não garante melhora, nem o contrário
+	if v.has("quem_fala"): # outra pessoa responde por ela
+		return []
+	var falas := ler("res://dados/combinados.json")
+	var antes := _conduta_de(numero - 1)
+	var falhou: Variant = v.get("falhou", [])
+	var saida := []
+	for c: String in antes.get("cuidados", []):
+		if falas.cuidados.has(c):
+			saida.append(_acerto("c_" + c, "O combinado (%s)" % c, falas.cuidados[c], falhou is Array and c not in falhou))
+	if antes.get("exames", []):
+		saida.append(_acerto("c_exames", "Exames pedidos", falas.exames, antes.exames.all(func(e: String) -> bool: return chegada(e, _data_de(numero - 1)) <= data)))
+	return saida
+
+func _acerto(id: String, nome: String, f: Dictionary, sim: bool) -> Dictionary:
+	return {"id": id, "rotulo": nome, "curto": f.curto, "pergunta": f.pergunta, "resposta": f.sim if sim else f.nao, "expressao": "neutro" if sim else "baixo", "secoes": ["Subjetivo"]}
+
+func chegada(exame: String, pedido: String) -> String: # o dia em que o resultado fica pronto
+	return Agenda.somar(pedido, int(ler("res://dados/condutas.json").exames[exame].get("demora", 1)))
+
+func _versao(versoes: Array) -> Dictionary: # vale a primeira que servir; a última não tem condição
+	var tudo := _historico()
+	var antes: String = ler(_caminho(numero - 1)).get("versao", "")
+	var passou := Agenda.entre(_data_de(numero - 1), data)
+	for v: Dictionary in versoes:
+		var q: Dictionary = v.quando
+		if q.has("depois_de") and antes not in q.depois_de:
+			continue
+		if q.get("primeira", false) and numero > 2:
+			continue
+		if passou < int(q.get("passou_min", 0)) or passou > int(q.get("passou_max", 100000)):
+			continue
+		if q.has("tratamento"):
+			var dias: int = q.tratamento.map(dias_de_uso).max()
+			if dias < int(q.get("dias_min", 1)) or dias > int(q.get("dias_max", 100000)):
+				continue
+		if q.has("desde_exame") and _dias_desde_exame(q.desde_exame[0]) < int(q.desde_exame[1]):
+			continue
+		if q.has("vinculo_max") and _vinculo_anterior() > int(q.vinculo_max):
+			continue
+		if Regra.vale(q, tudo, perguntas_anteriores()):
+			return v
+	return versoes[-1]
+
+func _historico() -> Dictionary: # o remédio é o da última consulta; exames, cuidados e retiradas se acumulam
+	var tudo := {"remedios": _conduta_de(numero - 1).get("remedios", {}), "exames": [], "cuidados": [], "em_uso": {}}
+	for n in range(1, numero):
+		if ler(_caminho(n)).get("parou", false): # já não tomava quando chegou àquela consulta
+			for r: String in caso.get("em_uso", []):
+				tudo.em_uso[r] = "Suspender"
+		var c := _conduta_de(n)
+		tudo.exames.append_array(c.get("exames", []))
+		tudo.cuidados.append_array(c.get("cuidados", []))
+		for r: String in c.get("em_uso", {}):
+			if c.em_uso[r] != "Manter":
+				tudo.em_uso[r] = c.em_uso[r]
+	tudo.usando = tudo.remedios.keys() + _em_uso(tudo.em_uso)
+	return tudo
+
+func perguntas_anteriores() -> Array:
+	var saida := []
+	for n in range(1, numero):
+		saida.append_array(ler(_caminho(n)).get("perguntas", []))
+	return saida
+
+func _dias_desde_exame(exame: String) -> int: # -1 se nunca foi pedido
+	for n in range(1, numero):
+		if exame in _conduta_de(n).get("exames", []):
+			return Agenda.entre(_data_de(n), data)
+	return -1
+
+func prazo(dias: int) -> int: # o retorno pedido, a menos que a pessoa piore antes ou esteja internada até depois; 0 é sem retorno
+	for v: Dictionary in ler(caminho_do_caso).retorno.versoes:
+		if (v.has("antecipa") or v.has("demora")) and not (retorno() and v.quando.get("primeira", false)) \
+				and (not v.quando.has("depois_de") or versao in v.quando.depois_de) and Regra.vale(v.quando, completa(conduta), perguntas):
+			var limite := int(v.get("antecipa", v.get("demora", 0)))
+			return limite if dias == 0 else mini(dias, limite) if v.has("antecipa") else maxi(dias, limite)
+	return dias
+
+func completa(c: Dictionary) -> Dictionary: # a conduta, com o que a pessoa segue tomando e o que você examinou
+	return c.merged({"usando": c.remedios.keys() + ja_usa().filter(func(r: String) -> bool: return c.em_uso.get(r, "") != "Suspender"),
+		"examinou": caso.exame.keys().filter(examinou)})
+
+func examinou(e: String) -> bool:
+	return achados.any(func(a: String) -> bool: return do_exame(a, e))
+
+static func do_exame(achado: String, e: String) -> bool: # há perguntas com o mesmo nome de um exame; a resposta vem entre aspas
+	return achado.begins_with(e + ": ") and not achado.begins_with(e + ": \"") or (e == "PA" and valor(achado, "PA") != "")
+
+static func valor(achado: String, campo: String) -> String:
+	var m := RegEx.create_from_string(VALORES[campo]).search(achado) if VALORES.has(campo) and not achado.contains(": \"") else null
+	return m.get_string(1) if m else ""
+
+func ja_usa() -> Array: # remédios do histórico ou que a pessoa contou que toma, e que ainda não foram suspensos
+	return _em_uso(_historico().em_uso) if retorno() else _em_uso({})
+
+func _em_uso(mexidos: Dictionary) -> Array:
+	var original := ler(caminho_do_caso)
+	var ditas := perguntas + perguntas_anteriores()
+	var saida: Array = [] if parou else original.get("em_uso", []).duplicate()
+	var todas: Array = original.perguntas.values().reduce(func(a: Array, b: Array) -> Array: return a + b, [])
+	for q: Dictionary in todas + original.retorno.perguntas:
+		if q.id in ditas:
+			for r: String in q.get("revela", []):
+				if r not in saida:
+					saida.append(r)
+	return saida.filter(func(r: String) -> bool: return mexidos.get(r, "") != "Suspender")
+
+func dias_de_uso(tratamento: String) -> int: # remédio ou cuidado, contínuo até hoje; 0 se não está em curso
+	var desde := ""
+	for n in range(numero - 1, 0, -1):
+		var c := _conduta_de(n)
+		if not c.get("remedios", {}).has(tratamento) and tratamento not in c.get("cuidados", []):
+			break
+		desde = _data_de(n)
+		if ler(_caminho(n)).get("parou", false): # recomeçou do zero nesta consulta
+			break
+	return Agenda.entre(desde, data) if desde != "" else 0
+
+func conduta_anterior() -> Dictionary:
+	return _conduta_de(numero - 1)
+
+func _conduta_de(n: int) -> Dictionary:
+	return ler(_caminho(n)).get("conduta", {})
+
+func _data_de(n: int) -> String:
+	return ler(_caminho(n)).get("data", data)
+
+func _vinculo_anterior() -> int:
+	return int(ler(_caminho(numero - 1)).get("vinculo", 0))
+
+func anteriores() -> String: # só o que você escreveu: o que ficou de fora não volta
+	var linhas := []
+	for n in range(numero - 1, 0, -1):
+		var d := ler(_caminho(n))
+		linhas.append("CONSULTA DE " + Agenda.curta(d.get("data", data)))
+		var escrito: Dictionary = d.get("prontuario", {})
+		var antes := linhas.size()
+		for p: Dictionary in PAGINAS.map(_pagina_do_genero) if n == 1 and not caso.get("curta", false) else PAGINAS_RETORNO:
+			for s: String in secoes(p):
+				if escrito.get(s, "").strip_edges() != "":
+					linhas.append("%s: %s" % [s, escrito[s].strip_edges()])
+		if linhas.size() == antes:
+			linhas.append("Nada foi escrito.")
+		linhas.append("Conduta: " + conduta_em_texto(d.get("conduta", {})))
+		linhas.append("")
+	if caso.has("historico"):
+		linhas.append_array(["ANTES DE VOCÊ", caso.historico])
+	return "\n".join(linhas).strip_edges()
+
+static func conduta_em_texto(c: Dictionary) -> String:
+	var partes := []
+	if c.get("principal", ""):
+		partes.append("%s: %s" % ["diagnóstico" if c.get("certeza", "") == "Confirmado" else "hipótese", c.principal])
+	if c.get("diferenciais", []):
+		partes.append("diferenciais: " + ", ".join(c.diferenciais))
+	for r: String in c.get("remedios", {}):
+		partes.append((r + " " + c.remedios[r]).strip_edges())
+	for r: String in c.get("em_uso", {}):
+		partes.append("%s %s" % [c.em_uso[r].to_lower(), r])
+	if c.get("exames", []):
+		partes.append("exames: " + ", ".join(c.exames))
+	partes.append_array(c.get("cuidados", []))
+	var dias := int(c.get("retorno", 0))
+	partes.append("sem retorno marcado" if dias == 0 else "retorno em %d dia%s" % [dias, "" if dias == 1 else "s"] if dias < 7 else "retorno em %d semana%s" % [dias / 7, "" if dias == 7 else "s"])
+	return "; ".join(partes) + "."
+
+func encerrar(nova: Dictionary) -> bool:
+	conduta = nova
+	if salvar():
+		return true
+	conduta = {}
+	return false
+
+func conclusao() -> Array: # as páginas que fecham o raciocínio
+	return ["Avaliação" if soap() else "Hipóteses", "Plano"]
+
+func opcional(secao: String) -> bool:
+	return secao in OPCIONAIS or (soap() and secao in MEDIDAS)
+
+static func secoes(pagina: Dictionary) -> Array: # chaves do prontuário que a página guarda
+	return [] if pagina.has("leitura") else pagina.get("campos", [pagina.nome])
+
+static func ler(caminho: String) -> Dictionary:
+	if not FileAccess.file_exists(caminho):
+		return {}
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(caminho))
+	return d if d is Dictionary else {}
+
+static func titulo(pagina: Dictionary) -> String:
+	return pagina.nome + (" (acréscimo do jogo)" if pagina.get("acrescimo", false) else "")
+
+func vazia(secao: String) -> bool:
+	return prontuario[secao].strip_edges() == ""
+
+func _limpar() -> void:
+	for p: Dictionary in paginas:
+		for s: String in secoes(p):
+			prontuario[s] = ""
+
+func achar(texto: String) -> void:
+	if texto not in achados:
+		achados.append(texto)
+		salvar()
+
+func ouvir() -> void: # a fala com que a pessoa chega
+	achar("Ao chegar: \"%s\"" % " ".join(caso.falas.map(func(f: Array) -> String: return f[1])))
+
+func cabe(achado: String) -> Array: # seções do prontuário onde um achado costuma entrar
+	if achado == caso.recepcao or achado.begins_with("Recepção:"):
+		return ["Subjetivo"] if soap() else ["Nome", "Idade", "Gênero", "Extra"]
+	if achado.begins_with("Ao chegar:"):
+		return ["Subjetivo"] if soap() else ["Queixa Principal", "HDA"]
+	for q: Dictionary in todas_as_perguntas():
+		if achado.begins_with(q.rotulo + ": \"") or q.get("reacoes", []).any(func(r: Dictionary) -> bool: return r.get("achado", "") == achado):
+			return q.secoes
+	for e: String in caso.exame_secoes:
+		if do_exame(achado, e):
+			return caso.exame_secoes[e]
+	return ["Objetivo"] if soap() else [] # laboratório
+
+func esconde_achados() -> bool: # no difícil, só o que você lembrar, até a consulta acabar
+	return dificuldade == "dificil" and conduta.is_empty()
+
+func perguntar(q: Dictionary, jeito := {}) -> Dictionary: # devolve o que foi dito, conforme o jeito de perguntar
+	var r := q.merged(jeito, true)
+	if q.has("jeitos") and q.id in perguntas: # repetir devolve o que a pessoa já contou
+		r = q.merged(q.jeitos[int(jeitos_usados.get(q.id, 0))], true)
+	if q.has("fechada") and vinculo < int(q.fechada.vinculo): # sem confiança, a pessoa desconversa
+		r.resposta = q.fechada.resposta
+	if q.id in perguntas:
+		return r
+	if r.get("serve", true):
+		perguntas.append(q.id)
+		mal_perguntadas.erase(q.id)
+		if jeito:
+			jeitos_usados[q.id] = q.jeitos.find(jeito)
+	elif q.id not in mal_perguntadas:
+		mal_perguntadas.append(q.id)
+	vinculo += int(jeito.get("vinculo", 0))
+	if not q.get("sem_tempo", false): # o cadastro não gasta consulta
+		gastou.emit(float(q.get("minutos", Agenda.tempo.minutos_por_pergunta)))
+	# Guarda a fala, não a interpretação: traduzir para linguagem técnica é tarefa de quem escreve.
+	achar("%s: \"%s\"" % [q.rotulo, r.resposta])
+	return r
+
+func medir_pressao(m: Dictionary) -> void: # valem as duas últimas de três; o achado é um só e se atualiza
+	medidas.append(m)
+	achados.assign(achados.filter(func(a: String) -> bool: return valor(a, "PA") == ""))
+	achar(pressao_medida())
+
+func pressao_medida() -> String:
+	var n := medidas.size()
+	if n == 1:
+		return "PA %s mmHg (uma medida)" % pressao_em_texto(medidas[0])
+	var a: Dictionary = medidas[-1]
+	var b: Dictionary = medidas[-2]
+	var media := {"s": roundi((a.s + b.s) / 2.0), "d": roundi((a.d + b.d) / 2.0), "zero": a.zero and b.zero}
+	return "PA %s mmHg (média das duas últimas de %d: %s)" % [pressao_em_texto(media), n, ", ".join(medidas.map(pressao_em_texto))]
+
+static func pressao_em_texto(m: Dictionary) -> String:
+	return "%d/%d%s" % [m.s, m.d, "/0" if m.zero else ""]
+
+func reagir(id: String, reacao: Dictionary) -> void: # como você responde à emoção
+	reagidas.append(id)
+	vinculo += int(reacao.get("vinculo", 0))
+	gastou.emit(float(reacao.get("minutos", 0)))
+	if reacao.get("achado", "") != "":
+		achar(reacao.achado)
+	salvar()
+
+func examinar(nome: String) -> void:
+	var texto := "%s: %s" % [nome, caso.exame[nome]]
+	if texto not in achados:
+		achar(texto)
+		gastou.emit(float(ESCALAS.get(nome, Agenda.tempo.minutos_por_exame)))
+
+func todas_as_perguntas() -> Array:
+	var saida := []
+	for tema: String in caso.perguntas:
+		saida.append_array(caso.perguntas[tema])
+	return saida
+
+func recomecar() -> bool:
+	# Guarda a tentativa atual com outro nome antes de limpar. Se não conseguir, não limpa.
+	if not salvar():
+		return false
+	var n := 1
+	var nome := pasta + ("/consulta_%d_tentativa_" % numero if retorno() else "/tentativa_")
+	while FileAccess.file_exists("%s%d.json" % [nome, n]):
+		n += 1
+	if DirAccess.copy_absolute(_arquivo(), "%s%d.json" % [nome, n]) != OK \
+			or DirAccess.copy_absolute(_arquivo_texto(), "%s%d.txt" % [nome, n]) != OK:
+		return false
+	achados.clear()
+	perguntas.clear()
+	mal_perguntadas.clear()
+	jeitos_usados.clear()
+	reagidas.clear()
+	medidas.clear()
+	vinculo = _vinculo_anterior()
+	anotacoes = ""
+	_limpar()
+	_receber()
+	return salvar()
+
+func _caminho(n: int) -> String:
+	return "%s/consulta_%d.json" % [pasta, n]
+
+func _arquivo() -> String:
+	return _caminho(numero)
+
+func _arquivo_texto() -> String:
+	return "%s/prontuario_consulta_%d.txt" % [pasta, numero]
+
+func salvar() -> bool:
+	DirAccess.make_dir_recursive_absolute(pasta)
+	var f := FileAccess.open(_arquivo(), FileAccess.WRITE)
+	if f == null:
+		return false
+	var d := {"data": data, "achados": achados, "prontuario": prontuario, "anotacoes": anotacoes, "perguntas": perguntas, "verbetes": verbetes,
+		"mal_perguntadas": mal_perguntadas, "jeitos_usados": jeitos_usados, "reagidas": reagidas, "vinculo": vinculo, "dificuldade": dificuldade, "medidas": medidas}
+	if conduta: # só existe depois de encerrar
+		d.conduta = conduta
+		d.parou = parou
+		d.versao = versao
+	f.store_string(JSON.stringify(d, "  "))
+	f.close()
+	var t := FileAccess.open(_arquivo_texto(), FileAccess.WRITE)
+	if t == null:
+		return false
+	t.store_string(em_texto())
+	t.close()
+	return true
+
+func em_texto() -> String:
+	var linhas := ["EVOLUÇÃO" if soap() else "PRONTUÁRIO", caso.identificacao]
+	if data != "":
+		linhas.append("Consulta %d, em %s" % [numero, Agenda.curta(data)])
+	linhas.append("")
+	for p: Dictionary in paginas:
+		if p.has("leitura"):
+			continue
+		if p.has("grupo"):
+			linhas.append("== %s ==" % p.grupo)
+		linhas.append(titulo(p).to_upper())
+		for s: String in secoes(p):
+			var t: String = "(em branco)" if vazia(s) else prontuario[s]
+			linhas.append("%s: %s" % [s, t] if p.has("campos") else t)
+		linhas.append("")
+	if conduta:
+		linhas.append_array(["CONDUTA REGISTRADA", conduta_em_texto(conduta), ""])
+		if conduta.has("devolutiva"):
+			linhas.append_array(["DEVOLUTIVA DO JOGO", conduta.devolutiva.texto, ""])
+	if not esconde_achados():
+		linhas.append("ACHADOS DA CONSULTA")
+		for a in achados:
+			linhas.append("- " + a)
+	return "\n".join(linhas) + "\n"
+
+func _carregar() -> void:
+	var d := ler(_arquivo())
+	conduta = d.get("conduta", {})
+	achados.assign(d.get("achados", []))
+	anotacoes = d.get("anotacoes", "")
+	perguntas.assign(d.get("perguntas", []))
+	verbetes.assign(d.get("verbetes", []))
+	mal_perguntadas.assign(d.get("mal_perguntadas", []))
+	jeitos_usados = d.get("jeitos_usados", {})
+	reagidas.assign(d.get("reagidas", []))
+	medidas = d.get("medidas", [])
+	vinculo = int(d.get("vinculo", vinculo))
+	dificuldade = d.get("dificuldade", dificuldade)
+	var guardado: Dictionary = d.get("prontuario", {})
+	for s: String in guardado:
+		var nome: String = NOMES_ANTIGOS.get(s, s)
+		if prontuario.has(nome) and prontuario[nome] == "":
+			prontuario[nome] = guardado[s]

@@ -1,0 +1,1125 @@
+{
+  "id": "ivone",
+  "nome": "Ivone",
+  "identificacao": "Ivone, 47 anos, professora",
+  "retrato": "res://arte/ivone.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Saúde mental",
+  "falas": [
+    [
+      "neutro",
+      "Doutor, é rapidinho. Só vim renovar a fluoxetina."
+    ]
+  ],
+  "pressao": {
+    "sistolica": 124,
+    "diastolica": 78,
+    "frequencia": 72
+  },
+  "balanca": "Balança: peso 70 kg, altura 1,60 m, IMC 27,3 kg/m²",
+  "recepcao": "Recepção: Ivone, 47 anos, feminino, professora. Quer renovar a receita.",
+  "historico": "Janeiro de 2026, outra médica da UBS: primeiro episódio depressivo, PHQ-9 de 16. Começou fluoxetina 20 mg.\nMarço de 2026: sem sintomas.",
+  "exame": {
+    "Estado geral": "Tranquila, fala organizada. Orientada.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Tireoide": "Sem alterações à palpação.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 72 bpm.",
+    "Neurológico": "Sem tremor. Reflexos normais, sem clônus.",
+    "Coluna": "Sem dor à palpação, mobilidade preservada.",
+    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+    "PHQ-9": "2 de 27."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Tireoide": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Neurológico": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Dispositivos": [
+      "Objetivo"
+    ],
+    "Balança": [
+      "Objetivo",
+      "Peso",
+      "Altura",
+      "IMC"
+    ],
+    "PA": [
+      "Objetivo",
+      "PA"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "PA em pé": [
+      "Objetivo",
+      "PA"
+    ],
+    "PHQ-9": [
+      "Objetivo"
+    ],
+    "Epworth": [
+      "Objetivo"
+    ],
+    "Mini-Exame": [
+      "Objetivo"
+    ],
+    "Coluna": [
+      "Objetivo"
+    ],
+    "Local da dor": [
+      "Objetivo"
+    ],
+    "Prova do laço": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "tempo": "tempo de uso e de melhora",
+    "morte": "pensamentos de morte"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_pressa",
+        "rotulo": "Por que a pressa",
+        "curto": "Por que rapidinho?",
+        "pergunta": "Por que rapidinho? Tem alguém esperando?",
+        "resposta": "Deixei a turma com a diretora. São trinta e cinco crianças.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Tempo de uso",
+        "pergunta": "Há quanto tempo usa? E há quanto tempo está bem?",
+        "resposta": "Um ano. Bem, uns dez meses.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Desde quando",
+            "Desde quando toma? E desde quando se sente melhor?"
+          ],
+          [
+            "O começo",
+            "Quanto tempo faz que começou? E de lá para cá, há quanto tempo está bem?"
+          ]
+        ]
+      },
+      {
+        "id": "doses",
+        "rotulo": "Doses da semana",
+        "pergunta": "Nos últimos sete dias, em quantos tomou?",
+        "resposta": "Sete. Está na caixinha.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "A última semana",
+            "Na correria sempre escapa um dia. Na última semana, tomou em quantos?"
+          ],
+          [
+            "De segunda a domingo",
+            "Pensando de segunda a domingo: em quantos dias tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "humor",
+        "rotulo": "Humor e vontade",
+        "pergunta": "Como andam o humor e a vontade de fazer as coisas?",
+        "resposta": "Tranquilo. Até enjoei de falar disso.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fora a receita",
+            "Fora a receita, como está o humor? E a vontade?"
+          ],
+          [
+            "Ânimo",
+            "Como anda o ânimo no dia a dia?"
+          ]
+        ]
+      },
+      {
+        "id": "incomoda",
+        "rotulo": "O que incomoda",
+        "pergunta": "Algo no remédio incomoda?",
+        "resposta": "Não. Só não sei se é pra sempre.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Conviver com o remédio",
+            "E conviver com o remédio, incomoda em alguma coisa?"
+          ],
+          [
+            "Algo atrapalha?",
+            "Tem alguma coisa nesse remédio que incomoda?"
+          ]
+        ]
+      },
+      {
+        "id": "sexual",
+        "rotulo": "Vida sexual",
+        "pergunta": "Esse remédio pode mexer com a vida sexual. Aconteceu?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Desejo",
+            "É comum esse remédio mexer com o desejo. Mudou alguma coisa aí?"
+          ],
+          [
+            "Uma pergunta íntima",
+            "Vou fazer uma pergunta íntima, porque é comum: a vida sexual mudou com o remédio?"
+          ]
+        ]
+      },
+      {
+        "id": "novo",
+        "rotulo": "Remédio novo",
+        "pergunta": "Entrou algum remédio novo, mesmo de pronto-socorro?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Mais algum remédio",
+            "Está tomando mais alguma coisa, mesmo que outro médico tenha passado?"
+          ],
+          [
+            "Outra receita",
+            "Às vezes alguém receita outra coisa no caminho. Entrou algo novo?"
+          ]
+        ]
+      },
+      {
+        "id": "energia",
+        "rotulo": "Sono curto e energia",
+        "pergunta": "Tem dormido pouco e, mesmo assim, com energia de sobra?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Dormir pouco",
+            "Tem tido dias de dormir bem menos e acordar com disposição de sobra?"
+          ],
+          [
+            "Ritmo",
+            "Anda em ritmo acelerado, dormindo pouco e sem cansar?"
+          ]
+        ]
+      },
+      {
+        "id": "morte",
+        "rotulo": "Pensamentos de morte",
+        "pergunta": "Tem pensado em morrer?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Ideias de morte",
+            "Pergunto a todos que usam esse remédio: tem pensado em morrer?"
+          ],
+          [
+            "Quando pesa demais",
+            "Tem vindo algum pensamento de morte?"
+          ]
+        ]
+      },
+      {
+        "id": "p_sempre",
+        "rotulo": "Medo de ser para sempre",
+        "curto": "Para sempre...",
+        "pergunta": "O que seria tomar para sempre?",
+        "resposta": "Que eu nunca mais vou saber quem sou sem ele.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "incomoda"
+      },
+      {
+        "id": "p_unica",
+        "rotulo": "Episódios anteriores",
+        "curto": "Foi a única vez?",
+        "pergunta": "Foi a única vez na vida que ficou assim?",
+        "resposta": "Foi. Nunca tinha tido nada parecido.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tempo"
+      },
+      {
+        "id": "p_enjoou",
+        "rotulo": "Do que enjoou",
+        "curto": "Enjoou de falar?",
+        "pergunta": "Enjoou de falar de quê?",
+        "resposta": "De todo mundo perguntar se eu estou bem. Estou.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "humor"
+      },
+      {
+        "id": "p_caixinha",
+        "rotulo": "A caixinha",
+        "curto": "A caixinha...",
+        "pergunta": "Quem arruma a caixinha?",
+        "resposta": "Eu, no domingo, depois de corrigir prova.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "doses"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "tempo",
+      "doses",
+      "incomoda",
+      "humor",
+      "morte"
+    ],
+    "principal": {
+      "Episódio depressivo remitido": {
+        "vale": 1
+      },
+      "Episódio depressivo": {
+        "vale": 0.6,
+        "nota": "Foi esse o diagnóstico. Hoje ela está sem sintomas há dez meses."
+      }
+    },
+    "porque": "Foi um episódio só, e ela está sem sintomas há dez meses, tomando direito. Já passou do prazo mínimo da continuação. A dúvida dela é a questão da consulta.",
+    "seguranca": [
+      {
+        "texto": "perguntar sobre pensamentos de morte",
+        "porque": "A receita só se renova depois dessa pergunta.",
+        "quando": {
+          "perguntou": [
+            "morte"
+          ]
+        }
+      },
+      {
+        "texto": "combinar sinais de recaída",
+        "porque": "Quem reduz ou para precisa saber o que a traz de volta.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      },
+      {
+        "texto": "retorno marcado",
+        "porque": "Em até quatro semanas se for reduzir, em até doze se for manter.",
+        "quando": {
+          "qualquer": [
+            {
+              "retorno_max": 28
+            },
+            {
+              "retorno_max": 84,
+              "nao_mexeu": "Fluoxetina"
+            }
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "decidir com ela: retirada aos poucos, ou manter até uma data",
+        "porque": "As duas se defendem. O que não serve é renovar sem conversar.",
+        "quando": {
+          "qualquer": [
+            {
+              "cuidado": [
+                "Retirada aos poucos, com plano"
+              ],
+              "acao": {
+                "Fluoxetina": [
+                  "Reduzir"
+                ]
+              }
+            },
+            {
+              "cuidado": [
+                "Combinar o prazo do tratamento"
+              ],
+              "usa": [
+                "Fluoxetina",
+                "Sertralina"
+              ],
+              "nao_mexeu": "Fluoxetina"
+            }
+          ]
+        }
+      },
+      {
+        "texto": "dizer por que se pode parar",
+        "porque": "Ela perguntou se é para sempre.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano",
+            "Decidir o tratamento junto",
+            "Combinar o prazo do tratamento"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "suspender de uma vez, sem plano",
+        "porque": "A fluoxetina sai devagar do corpo, mas ela ficaria sem saber o que vigiar nem quando voltar.",
+        "quando": {
+          "sem_cuidado": [
+            "Retirada aos poucos, com plano"
+          ],
+          "acao": {
+            "Fluoxetina": [
+              "Suspender"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "aumentar a dose",
+        "porque": "Está sem sintomas.",
+        "quando": {
+          "acao": {
+            "Fluoxetina": [
+              "Aumentar"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "somar um tricíclico",
+        "porque": "A fluoxetina inibe a CYP2D6 e eleva o nível dos tricíclicos.",
+        "quando": {
+          "remedio": [
+            "Amitriptilina",
+            "Nortriptilina",
+            "Clomipramina"
+          ]
+        }
+      },
+      {
+        "texto": "clonazepam",
+        "porque": "Não trata a depressão e traz sedação e dependência.",
+        "quando": {
+          "remedio": [
+            "Clonazepam"
+          ]
+        }
+      },
+      {
+        "texto": "dois ISRS juntos",
+        "porque": "Somam os efeitos adversos e o risco de síndrome serotoninérgica.",
+        "quando": {
+          "remedio": [
+            "Sertralina"
+          ],
+          "nao_mexeu": "Fluoxetina"
+        }
+      }
+    ],
+    "mapa": {
+      "Episódio depressivo remitido": [
+        "+tempo",
+        "+doses",
+        "+humor",
+        "+PHQ-9"
+      ]
+    }
+  },
+  "exames": {},
+  "em_uso": [
+    "Fluoxetina"
+  ],
+  "doses": {
+    "Fluoxetina": {
+      "Manter": "20 mg por dia",
+      "Aumentar": "para 40 mg por dia"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_morte": "pensamentos de morte"
+    },
+    "versoes": [
+      {
+        "nome": "terminou",
+        "quando": {
+          "depois_de": [
+            "retirando",
+            "terminou"
+          ],
+          "nao_usa": [
+            "Fluoxetina",
+            "Sertralina"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Acabei o remédio. Estou bem, e sei o que vigiar."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Terminei, como no papel.",
+            "neutro"
+          ],
+          "r_humor": [
+            "Bem. Corrigi prova sem chorar.",
+            "sorriso"
+          ],
+          "r_efeitos": [
+            "Nada.",
+            "neutro"
+          ],
+          "r_energia": [
+            "Não.",
+            "neutro"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_humor",
+            "r_efeitos",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "O risco se reavalia a cada consulta.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "deixar combinado quando voltar",
+              "porque": "A recaída, se vier, costuma aparecer nos primeiros meses.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "somar um tricíclico",
+              "porque": "A fluoxetina inibe a CYP2D6 e eleva o nível dos tricíclicos.",
+              "quando": {
+                "remedio": [
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            },
+            {
+              "texto": "clonazepam",
+              "porque": "Não trata a depressão e traz sedação e dependência.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Episódio depressivo remitido": {
+              "vale": 1
+            }
+          },
+          "porque": "Terminou o tratamento com plano e segue bem."
+        },
+        "exame": {
+          "PHQ-9": "2 de 27."
+        }
+      },
+      {
+        "nome": "retirando",
+        "quando": {
+          "cuidado": [
+            "Retirada aos poucos, com plano"
+          ],
+          "acao": {
+            "Fluoxetina": [
+              "Reduzir"
+            ]
+          }
+        },
+        "falas": [
+          [
+            "neutro",
+            "Estou reduzindo. Na primeira semana fiquei irritada, depois passou."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Do jeito que está no papel.",
+            "neutro"
+          ],
+          "r_humor": [
+            "Bem. Só a irritação, no começo.",
+            "neutro"
+          ],
+          "r_efeitos": [
+            "Uns dias meio tonta. Passou.",
+            "neutro"
+          ],
+          "r_energia": [
+            "Não.",
+            "neutro"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_humor",
+            "r_efeitos",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "O risco se reavalia a cada consulta.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            },
+            {
+              "texto": "manter combinados os sinais de recaída",
+              "porque": "A retirada ainda não terminou.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "seguir a retirada",
+              "porque": "Reduzir de novo ou encerrar, conforme ela se sentir.",
+              "quando": {
+                "mexeu": "Fluoxetina"
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "aumentar a dose",
+              "porque": "O desconforto passou sozinho.",
+              "quando": {
+                "acao": {
+                  "Fluoxetina": [
+                    "Aumentar"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "somar um tricíclico",
+              "porque": "A fluoxetina inibe a CYP2D6 e eleva o nível dos tricíclicos.",
+              "quando": {
+                "remedio": [
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            },
+            {
+              "texto": "clonazepam",
+              "porque": "Não trata a depressão e traz sedação e dependência.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Episódio depressivo remitido": {
+              "vale": 1
+            }
+          },
+          "porque": "Irritação e tontura curtas, logo depois de reduzir, falam a favor de sintoma de retirada. A recaída viria aos poucos e não passaria sozinha."
+        },
+        "exame": {
+          "PHQ-9": "3 de 27."
+        }
+      },
+      {
+        "nome": "reduziu_sem_plano",
+        "quando": {
+          "acao": {
+            "Fluoxetina": [
+              "Reduzir"
+            ]
+          }
+        },
+        "falas": [
+          [
+            "baixo",
+            "Reduzi e fiquei irritada. Não sabia se era a doença voltando."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Metade, eu acho. Não ficou claro.",
+            "neutro"
+          ],
+          "r_humor": [
+            "Bem, tirando o susto.",
+            "neutro"
+          ],
+          "r_efeitos": [
+            "Irritada e meio tonta, uns dias.",
+            "baixo"
+          ],
+          "r_energia": [
+            "Não.",
+            "neutro"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_humor",
+            "r_efeitos",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "O risco se reavalia a cada consulta.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            },
+            {
+              "texto": "combinar sinais de recaída",
+              "porque": "É o que separa susto de recaída.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "escrever o plano da retirada",
+              "porque": "Ela precisa saber cada passo e quando voltar.",
+              "quando": {
+                "cuidado": [
+                  "Retirada aos poucos, com plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "somar um tricíclico",
+              "porque": "A fluoxetina inibe a CYP2D6 e eleva o nível dos tricíclicos.",
+              "quando": {
+                "remedio": [
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            },
+            {
+              "texto": "clonazepam",
+              "porque": "Não trata a depressão e traz sedação e dependência.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Episódio depressivo remitido": {
+              "vale": 1
+            }
+          },
+          "porque": "O sintoma foi leve e passou. Sem aviso, virou susto."
+        },
+        "exame": {
+          "PHQ-9": "4 de 27."
+        },
+        "falhou": [
+          "Explicar a hipótese e o plano",
+          "Combinar o prazo do tratamento"
+        ]
+      },
+      {
+        "nome": "suspensa",
+        "quando": {
+          "nao_usa": [
+            "Fluoxetina",
+            "Sertralina"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Parei de uma vez. Fiquei uns dias irritada e sem saber se podia voltar aqui."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Parei no mesmo dia.",
+            "neutro"
+          ],
+          "r_humor": [
+            "Bem, eu acho. Fico me vigiando.",
+            "baixo"
+          ],
+          "r_efeitos": [
+            "Irritada, uns dias.",
+            "neutro"
+          ],
+          "r_energia": [
+            "Não.",
+            "neutro"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_humor",
+            "r_efeitos",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "O risco se reavalia a cada consulta.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            },
+            {
+              "texto": "combinar sinais de recaída",
+              "porque": "É o que faltou.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            },
+            {
+              "texto": "retorno em até oito semanas",
+              "porque": "Os primeiros meses são os de maior risco.",
+              "quando": {
+                "retorno_max": 56
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar o que vigiar e por quanto tempo",
+              "porque": "Ela foi embora com a mesma dúvida e um remédio a menos.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Retirada aos poucos, com plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "somar um tricíclico",
+              "porque": "A fluoxetina inibe a CYP2D6 e eleva o nível dos tricíclicos.",
+              "quando": {
+                "remedio": [
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            },
+            {
+              "texto": "clonazepam",
+              "porque": "Não trata a depressão e traz sedação e dependência.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Episódio depressivo remitido": {
+              "vale": 1
+            }
+          },
+          "porque": "Está sem sintomas, mas saiu do tratamento sem saber o que esperar."
+        },
+        "exame": {
+          "PHQ-9": "5 de 27."
+        },
+        "parou": true
+      },
+      {
+        "nome": "mesma_duvida",
+        "quando": {},
+        "falas": [
+          [
+            "neutro",
+            "Estou igual. E com a mesma dúvida: é pra sempre?"
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Todo dia.",
+            "neutro"
+          ],
+          "r_humor": [
+            "Tranquilo.",
+            "neutro"
+          ],
+          "r_efeitos": [
+            "Nada.",
+            "neutro"
+          ],
+          "r_energia": [
+            "Não.",
+            "neutro"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_humor",
+            "r_efeitos",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "O risco se reavalia a cada consulta.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "responder: retirada com plano, ou manter com data",
+              "porque": "As duas se defendem.",
+              "quando": {
+                "cuidado": [
+                  "Retirada aos poucos, com plano",
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "aumentar a dose",
+              "porque": "Está sem sintomas.",
+              "quando": {
+                "acao": {
+                  "Fluoxetina": [
+                    "Aumentar"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "somar um tricíclico",
+              "porque": "A fluoxetina inibe a CYP2D6 e eleva o nível dos tricíclicos.",
+              "quando": {
+                "remedio": [
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            },
+            {
+              "texto": "clonazepam",
+              "porque": "Não trata a depressão e traz sedação e dependência.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Episódio depressivo remitido": {
+              "vale": 1
+            }
+          },
+          "porque": "Segue sem sintomas há mais tempo ainda. A dúvida é a mesma da consulta passada."
+        },
+        "exame": {
+          "PHQ-9": "2 de 27."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_remedio",
+        "rotulo": "Uso do remédio",
+        "pergunta": "Como tem tomado a fluoxetina?"
+      },
+      {
+        "id": "r_humor",
+        "rotulo": "Humor e vontade",
+        "pergunta": "Como anda o humor? Voltou a fazer o que gosta?",
+        "outras": [
+          [
+            "Ânimo",
+            "E o ânimo? Tem feito as coisas de que gostava?"
+          ]
+        ]
+      },
+      {
+        "id": "r_efeitos",
+        "rotulo": "Efeitos ruins",
+        "pergunta": "Sentiu algo ruim desde a última vez?",
+        "outras": [
+          [
+            "O corpo e o remédio",
+            "Apareceu algum efeito ruim desde que nos vimos?"
+          ]
+        ]
+      },
+      {
+        "id": "r_energia",
+        "rotulo": "Energia demais",
+        "pergunta": "Teve dias de energia demais, quase sem dormir?",
+        "outras": [
+          [
+            "Dormir pouco",
+            "Teve noite de dormir quase nada e acordar com disposição de sobra?"
+          ]
+        ]
+      },
+      {
+        "id": "r_morte",
+        "rotulo": "Pensamentos de morte",
+        "pergunta": "Tem pensado em morrer?",
+        "outras": [
+          [
+            "Quando pesa demais",
+            "E os pensamentos de morte, têm aparecido?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "4a5578",
+    "pele": "e8bfa0",
+    "sapato": "6d4a55"
+  },
+  "braco": {
+    "circunferencia": 32
+  }
+}

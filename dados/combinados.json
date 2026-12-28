@@ -1,0 +1,82 @@
+{
+  "cuidados": {
+    "Exercício ou fisioterapia": {
+      "curto": "E o exercício?",
+      "pergunta": "E o exercício, saiu do papel?",
+      "sim": "Três vezes na semana. Reclamando, mas fui.",
+      "nao": "Comecei na segunda. Parei na quarta."
+    },
+    "Peso, sono e atividade física": {
+      "curto": "E a caminhada?",
+      "pergunta": "E a caminhada que combinamos?",
+      "sim": "Ando no fim da tarde, quando não chove.",
+      "nao": "Não deu. Chego em casa e só quero sentar."
+    },
+    "Combinar sinais para voltar antes": {
+      "curto": "Os sinais de alerta",
+      "pergunta": "Lembra em que caso devia voltar antes?",
+      "sim": "Lembro. Anotei e pus na geladeira.",
+      "nao": "Ih, o papel sumiu."
+    },
+    "Explicar a hipótese e o plano": {
+      "curto": "Ficou dúvida?",
+      "pergunta": "Ficou alguma dúvida do que conversamos?",
+      "sim": "Não. Até expliquei lá em casa.",
+      "nao": "Na hora entendi. Em casa, já não sabia explicar."
+    },
+    "Envolver alguém da família": {
+      "curto": "E em casa?",
+      "pergunta": "Conseguiu contar a alguém em casa?",
+      "sim": "Contei. Agora tem gente me ajudando.",
+      "nao": "Ainda não. Não achei a hora."
+    },
+    "Plano de segurança": {
+      "curto": "O plano dos dias ruins",
+      "pergunta": "E o plano que fizemos para os dias ruins?",
+      "sim": "Está na carteira.",
+      "nao": "Guardei numa gaveta. Não sei qual."
+    },
+    "Familiar guarda os remédios": {
+      "curto": "Os remédios guardados",
+      "pergunta": "Quem está com os remédios guardados?",
+      "sim": "Está tudo com a minha família.",
+      "nao": "Continuam comigo. Não falei com ninguém."
+    },
+    "Calor local e postura": {
+      "curto": "O calor e a postura",
+      "pergunta": "O calor e a postura ajudaram?",
+      "sim": "A bolsa de água quente virou companheira.",
+      "nao": "Fiz dois dias e esqueci."
+    },
+    "Repetir a pressão em outro dia": {
+      "curto": "A pressão fora daqui",
+      "pergunta": "Mediu a pressão em outro dia?",
+      "sim": "Medi na farmácia. Anotei num papel e deixei em casa.",
+      "nao": "Ih, passou. Não medi."
+    },
+    "Orientar sobre o álcool": {
+      "curto": "E a bebida?",
+      "pergunta": "E a bebida, mudou alguma coisa?",
+      "sim": "Diminuí. Fez menos falta do que eu pensava.",
+      "nao": "Continuou igual, para falar a verdade."
+    },
+    "Visita do agente de saúde": {
+      "curto": "A visita em casa",
+      "pergunta": "O agente de saúde passou em casa?",
+      "sim": "Passou na terça. Tomou café e tudo.",
+      "nao": "Ninguém apareceu ainda."
+    },
+    "Combinar o prazo do tratamento": {
+      "curto": "O prazo do remédio",
+      "pergunta": "Lembra até quando combinamos o remédio?",
+      "sim": "Lembro. Marquei no calendário.",
+      "nao": "Não lembro mais. Me explica de novo?"
+    }
+  },
+  "exames": {
+    "curto": "E os exames?",
+    "pergunta": "Conseguiu fazer o que eu pedi?",
+    "sim": "Fiz. Disseram que o resultado vinha direto para cá.",
+    "nao": "Ainda não me chamaram. Estou na fila."
+  }
+}

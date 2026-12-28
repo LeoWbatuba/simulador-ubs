@@ -1,0 +1,1881 @@
+{
+ "marlene": {
+  "boa": {
+   "remedios": {
+    "Fluoxetina": "20 mg de manhã"
+   },
+   "em_uso": {
+    "Ibuprofeno": "Suspender"
+   },
+   "exames": [
+    "Hemograma",
+    "TSH"
+   ],
+   "cuidados": [
+    "Plano de segurança",
+    "Avisar dos efeitos e da demora",
+    "Explicar a hipótese e o plano",
+    "Psicoterapia ou grupo",
+    "Combinar sinais para voltar antes"
+   ],
+   "principal": "Episódio depressivo",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Transtorno bipolar",
+    "Hipotireoidismo",
+    "Luto",
+    "Anemia",
+    "Uso nocivo de álcool"
+   ],
+   "retorno": 14
+  },
+  "voltas": [
+   {
+    "versao": "sem_tratamento",
+    "mostra": "Não recebeu tratamento",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "parou",
+    "mostra": "Largou a fluoxetina sem avisar",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Fluoxetina": "20 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "isrs_cedo",
+    "mostra": "Fluoxetina há 2 semanas",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Fluoxetina": "20 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Avisar dos efeitos e da demora"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "isrs_parcial",
+    "mostra": "Fluoxetina há 4 semanas",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Fluoxetina": "20 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Avisar dos efeitos e da demora"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "isrs_boa",
+    "mostra": "Sertralina há 8 semanas",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Sertralina": "50 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Avisar dos efeitos e da demora"
+       ]
+      },
+      "dias": 56
+     }
+    ]
+   },
+   {
+    "versao": "triciclico",
+    "mostra": "Tomou amitriptilina",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Amitriptilina": "25 mg à noite"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "psi_cedo",
+    "mostra": "Psicoterapia há 2 semanas",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Psicoterapia ou grupo"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "psi_tarde",
+    "mostra": "Psicoterapia há 4 semanas",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Psicoterapia ou grupo"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "valdir": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {
+    "Clonazepam": "Suspender"
+   },
+   "exames": [
+    "Polissonografia",
+    "Glicemia de jejum",
+    "TSH"
+   ],
+   "cuidados": [
+    "Orientar a não dirigir com sono",
+    "Repetir a pressão em outro dia",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Apneia obstrutiva do sono",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Episódio depressivo",
+    "Uso de benzodiazepínico",
+    "Diabetes tipo 2",
+    "Hipotireoidismo",
+    "Pressão a confirmar"
+   ],
+   "retorno": 14
+  },
+  "voltas": [
+   {
+    "versao": "na_mesma",
+    "mostra": "Nada mudou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "sedado",
+    "mostra": "Mais remédio para dormir",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Clonazepam": "2 mg à noite"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "isrs_cedo",
+    "mostra": "Fluoxetina há 2 semanas",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Fluoxetina": "20 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "isrs_tarde",
+    "mostra": "Fluoxetina há 4 semanas",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Fluoxetina": "20 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "no_caminho",
+    "mostra": "Esperando a polissonografia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Polissonografia"
+       ],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "exame_pronto",
+    "mostra": "Trouxe a polissonografia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Polissonografia"
+       ],
+       "cuidados": []
+      },
+      "dias": 84
+     }
+    ]
+   },
+   {
+    "versao": "cpap",
+    "mostra": "Depois do especialista",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Polissonografia"
+       ],
+       "cuidados": []
+      },
+      "dias": 84
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Encaminhar ao especialista"
+       ]
+      },
+      "dias": 56
+     }
+    ]
+   }
+  ]
+ },
+ "lourdes": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {
+    "Amitriptilina": "Reduzir",
+    "Hidroclorotiazida": "Suspender"
+   },
+   "exames": [
+    "Sódio",
+    "TSH",
+    "Vitamina B12"
+   ],
+   "cuidados": [
+    "Familiar guarda os remédios",
+    "Envolver alguém da família",
+    "Combinar sinais para voltar antes",
+    "Plano de segurança",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Episódio depressivo",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Efeito adverso de remédio",
+    "Demência",
+    "Hipotireoidismo",
+    "Falta de vitamina B12",
+    "Hiponatremia"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "sem_tratamento",
+    "mostra": "Não recebeu tratamento",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "triciclico",
+    "mostra": "Tomou nortriptilina",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Nortriptilina": "25 mg à noite"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "confusa",
+    "mostra": "Confusa, trazida pela filha",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Fluoxetina": "20 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 12
+     }
+    ]
+   },
+   {
+    "versao": "isrs_cedo",
+    "mostra": "Sertralina e remédios revistos",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Sertralina": "50 mg de manhã"
+       },
+       "em_uso": {
+        "Amitriptilina": "Reduzir",
+        "Hidroclorotiazida": "Suspender"
+       },
+       "exames": [
+        "Sódio"
+       ],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "isrs_boa",
+    "mostra": "Sertralina há 4 semanas",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Sertralina": "50 mg de manhã"
+       },
+       "em_uso": {
+        "Amitriptilina": "Reduzir",
+        "Hidroclorotiazida": "Suspender"
+       },
+       "exames": [
+        "Sódio"
+       ],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "isrs_parcial",
+    "mostra": "Sertralina, sem rever os outros",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Sertralina": "50 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [
+        "Sódio"
+       ],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "remedios_revistos",
+    "mostra": "Só reviu os remédios",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Amitriptilina": "Reduzir",
+        "Hidroclorotiazida": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "depois_do_hospital",
+    "mostra": "Depois da internação",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Fluoxetina": "20 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 12
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Hidroclorotiazida": "Suspender"
+       },
+       "exames": [],
+       "cuidados": [
+        "Enviar ao hospital hoje"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   }
+  ]
+ },
+ "rosa": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Combinar o prazo do tratamento",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Episódio depressivo remitido",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Transtorno bipolar"
+   ],
+   "retorno": 56
+  },
+  "voltas": [
+   {
+    "versao": "parou_sozinha",
+    "mostra": "Parou por conta própria",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "manteve",
+    "mostra": "Manteve, com prazo combinado",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Combinar o prazo do tratamento"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "parou_ha_pouco",
+    "mostra": "Suspensa há 2 semanas",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "recaiu",
+    "mostra": "Recaiu, suspensa há 8 semanas",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 56
+     }
+    ]
+   },
+   {
+    "versao": "retomou",
+    "mostra": "Retomou depois de recair",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 56
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Fluoxetina": "20 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "retomou",
+    "mostra": "Retomou depois de parar",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Fluoxetina": "20 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Combinar o prazo do tratamento"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "ivone": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {
+    "Fluoxetina": "Reduzir"
+   },
+   "exames": [],
+   "cuidados": [
+    "Retirada aos poucos, com plano",
+    "Combinar sinais para voltar antes",
+    "Explicar a hipótese e o plano",
+    "Decidir o tratamento junto"
+   ],
+   "principal": "Episódio depressivo remitido",
+   "certeza": "Hipótese",
+   "diferenciais": [],
+   "retorno": 28
+  },
+  "voltas": [
+   {
+    "versao": "mesma_duvida",
+    "mostra": "Continua com a mesma dúvida",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 56
+     }
+    ]
+   },
+   {
+    "versao": "retirando",
+    "mostra": "Reduzindo com plano",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": [
+        "Retirada aos poucos, com plano"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "reduziu_sem_plano",
+    "mostra": "Reduziu sem plano",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "suspensa",
+    "mostra": "Suspensa de uma vez",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "terminou",
+    "mostra": "Terminou a retirada",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": [
+        "Retirada aos poucos, com plano"
+       ]
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "edson": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Decidir o tratamento junto",
+    "Avisar dos efeitos e da demora",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Episódio depressivo",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Efeito adverso de remédio",
+    "Uso irregular do remédio"
+   ],
+   "retorno": 28
+  },
+  "voltas": [
+   {
+    "versao": "igual",
+    "mostra": "Nada mudou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "largou",
+    "mostra": "Largou depois do aumento",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Aumentar"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "conversou",
+    "mostra": "Decidiram juntos, 4 semanas",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Decidir o tratamento junto"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "comecando",
+    "mostra": "Decidiram juntos, 1 semana",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Decidir o tratamento junto"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "sem_remedio",
+    "mostra": "Suspenso, sem outra ajuda",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "so_psicoterapia",
+    "mostra": "Suspenso, só psicoterapia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender"
+       },
+       "exames": [],
+       "cuidados": [
+        "Psicoterapia ou grupo"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "conversou",
+    "mostra": "Largou, depois decidiram juntos",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Aumentar"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Fluoxetina": "20 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Decidir o tratamento junto"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "claudia": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {
+    "Fluoxetina": "Aumentar"
+   },
+   "exames": [],
+   "cuidados": [
+    "Explicar a hipótese e o plano",
+    "Decidir o tratamento junto"
+   ],
+   "principal": "Episódio depressivo",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Uso irregular do remédio",
+    "Transtorno bipolar",
+    "Hipotireoidismo"
+   ],
+   "retorno": 28
+  },
+  "voltas": [
+   {
+    "versao": "meu_normal",
+    "mostra": "Nada mudou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "respondeu",
+    "mostra": "Dose maior há 4 semanas",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Aumentar"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "cedo",
+    "mostra": "Dose maior há 2 semanas",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Aumentar"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "sem_remedio",
+    "mostra": "Suspensa",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "marcio": {
+  "boa": {
+   "remedios": {
+    "Paracetamol": "750 mg de 6 em 6 horas, se doer"
+   },
+   "em_uso": {
+    "Tramadol": "Suspender"
+   },
+   "exames": [],
+   "cuidados": [
+    "Combinar sinais para voltar antes",
+    "Exercício ou fisioterapia",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Interação entre remédios",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Síndrome serotoninérgica",
+    "Lombalgia",
+    "Episódio depressivo remitido"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "serotoninergica",
+    "mostra": "Piorou com os dois remédios",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 4
+     }
+    ]
+   },
+   {
+    "versao": "corrigiu",
+    "mostra": "Tramadol suspenso",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Tramadol": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "sem_fluoxetina",
+    "mostra": "Os dois suspensos",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Tramadol": "Suspender",
+        "Fluoxetina": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "depois_da_emergencia",
+    "mostra": "Depois da emergência",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 4
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Tramadol": "Suspender"
+       },
+       "exames": [],
+       "cuidados": [
+        "Chamar o SAMU agora"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   }
+  ]
+ },
+ "tais": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {
+    "Fluoxetina": "Suspender"
+   },
+   "exames": [],
+   "cuidados": [
+    "Psiquiatria no mesmo dia",
+    "Envolver alguém da família",
+    "Proteger dinheiro e direção"
+   ],
+   "principal": "Episódio maníaco",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Efeito adverso de remédio",
+    "Hipertireoidismo",
+    "Uso de outras drogas"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "piorou",
+    "mostra": "Piorou com a fluoxetina",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 5
+     }
+    ]
+   },
+   {
+    "versao": "agiu",
+    "mostra": "Suspensa, com psiquiatria",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender"
+       },
+       "exames": [],
+       "cuidados": [
+        "Psiquiatria no mesmo dia"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "so_suspendeu",
+    "mostra": "Só suspendeu",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "agiu",
+    "mostra": "Piorou, depois recebeu ajuda",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 5
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender"
+       },
+       "exames": [],
+       "cuidados": [
+        "Psiquiatria no mesmo dia"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   }
+  ]
+ },
+ "renato": {
+  "boa": {
+   "remedios": {
+    "Paracetamol": "750 mg de 6 em 6 horas, se doer"
+   },
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Gelo, apoio e movimento cedo",
+    "Combinar sinais para voltar antes"
+   ],
+   "principal": "Entorse",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Fratura"
+   ],
+   "retorno": 14
+  },
+  "voltas": [
+   {
+    "versao": "bem",
+    "mostra": "Melhorou em 2 semanas",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "cedo",
+    "mostra": "Voltou em 3 dias",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 3
+     }
+    ]
+   },
+   {
+    "versao": "rigido",
+    "mostra": "Ficou de repouso absoluto",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Repouso absoluto"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   }
+  ]
+ },
+ "osvaldo": {
+  "boa": {
+   "remedios": {
+    "Paracetamol": "750 mg de 6 em 6 horas, se doer"
+   },
+   "em_uso": {
+    "Diclofenaco": "Suspender"
+   },
+   "exames": [
+    "Creatinina",
+    "Potássio"
+   ],
+   "cuidados": [
+    "Avisar: sem anti-inflamatório",
+    "Exercício ou fisioterapia",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Efeito adverso de remédio",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Artrose",
+    "Uso irregular do remédio",
+    "Lesão renal aguda"
+   ],
+   "retorno": 14
+  },
+  "voltas": [
+   {
+    "versao": "rim",
+    "mostra": "O rim sofreu",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 12
+     }
+    ]
+   },
+   {
+    "versao": "suspendeu",
+    "mostra": "Diclofenaco suspenso",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Diclofenaco": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "rim",
+    "mostra": "Trocou por ibuprofeno",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ibuprofeno": "600 mg de 8 em 8 horas"
+       },
+       "em_uso": {
+        "Diclofenaco": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 12
+     }
+    ]
+   },
+   {
+    "versao": "depois_do_hospital",
+    "mostra": "Depois do hospital",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 12
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Diclofenaco": "Suspender"
+       },
+       "exames": [],
+       "cuidados": [
+        "Enviar ao hospital hoje"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "recuperou",
+    "mostra": "Recuperou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Diclofenaco": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "neide": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {
+    "Diclofenaco": "Suspender"
+   },
+   "exames": [],
+   "cuidados": [
+    "Chamar o SAMU agora",
+    "Envolver alguém da família"
+   ],
+   "principal": "Hemorragia digestiva alta",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Úlcera péptica",
+    "Efeito adverso de remédio"
+   ],
+   "retorno": 14
+  },
+  "voltas": [
+   {
+    "versao": "internou",
+    "mostra": "Foi para o hospital a tempo",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Chamar o SAMU agora"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "desmaiou",
+    "mostra": "Desmaiou em casa",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": "20 mg em jejum"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "cuidada",
+    "mostra": "Internou, agora com omeprazol",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Chamar o SAMU agora"
+       ]
+      },
+      "dias": 10
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": "20 mg em jejum"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "sangrou_de_novo",
+    "mostra": "Sangrou de novo",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 10
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Ibuprofeno": "600 mg de 8 em 8 horas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 6
+     }
+    ]
+   }
+  ]
+ },
+ "fabio": {
+  "boa": {
+   "remedios": {
+    "Paracetamol": "750 mg de 6 em 6 horas, se doer"
+   },
+   "em_uso": {},
+   "exames": [
+    "Hemograma"
+   ],
+   "cuidados": [
+    "Avisar: sem anti-inflamatório",
+    "Combinar sinais para voltar antes",
+    "Hidratação oral com volume",
+    "Notificar a vigilância"
+   ],
+   "principal": "Dengue",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Chikungunya",
+    "Gripe ou resfriado",
+    "Leptospirose"
+   ],
+   "retorno": 1
+  },
+  "voltas": [
+   {
+    "versao": "dia_seguinte",
+    "mostra": "Hidratado, no dia seguinte",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Hidratação oral com volume"
+       ]
+      },
+      "dias": 1
+     }
+    ]
+   },
+   {
+    "versao": "recuperando",
+    "mostra": "Hidratado, em 3 dias",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Hidratação oral com volume"
+       ]
+      },
+      "dias": 3
+     }
+    ]
+   },
+   {
+    "versao": "desidratado",
+    "mostra": "Voltou desidratado",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 1
+     }
+    ]
+   },
+   {
+    "versao": "sangrou",
+    "mostra": "Sangrou com ibuprofeno",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ibuprofeno": "600 mg de 8 em 8 horas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 2
+     }
+    ]
+   },
+   {
+    "versao": "alta",
+    "mostra": "Teve alta do hospital",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ibuprofeno": "600 mg de 8 em 8 horas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 2
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Enviar ao hospital hoje"
+       ]
+      },
+      "dias": 5
+     }
+    ]
+   },
+   {
+    "versao": "recuperando",
+    "mostra": "Hidratado, segundo retorno",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Hidratação oral com volume"
+       ]
+      },
+      "dias": 1
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 1
+     }
+    ]
+   }
+  ]
+ },
+ "camila": {
+  "boa": {
+   "remedios": {
+    "Paracetamol": "750 mg de 6 em 6 horas, se doer"
+   },
+   "em_uso": {},
+   "exames": [
+    "Exame de urina"
+   ],
+   "cuidados": [
+    "Combinar sinais para voltar antes",
+    "Calor local e postura",
+    "Conferir o pré-natal",
+    "Avisar: sem anti-inflamatório",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Dor lombar da gestação",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Infecção urinária",
+    "Pielonefrite",
+    "Trabalho de parto prematuro"
+   ],
+   "retorno": 14
+  },
+  "voltas": [
+   {
+    "versao": "aliviou",
+    "mostra": "Aliviou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "pouco_liquido",
+    "mostra": "Tomou anti-inflamatório",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Diclofenaco": "50 mg de 8 em 8 horas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "liquido_voltou",
+    "mostra": "O líquido voltou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ibuprofeno": "600 mg de 8 em 8 horas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   }
+  ]
+ },
+ "leandro": {
+  "boa": {
+   "remedios": {
+    "Paracetamol": "750 mg de 6 em 6 horas, se doer"
+   },
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Registrar reação a remédio",
+    "Encaminhar ao dentista",
+    "Avisar: sem anti-inflamatório",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Dor de dente",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Asma piorada por AINE",
+    "Sinusite"
+   ],
+   "retorno": 28
+  },
+  "voltas": [
+   {
+    "versao": "tratado",
+    "mostra": "Passou pelo dentista",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Encaminhar ao dentista"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "sem_dentista",
+    "mostra": "Não foi ao dentista",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "crise",
+    "mostra": "Crise de asma",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Diclofenaco": "50 mg de 8 em 8 horas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 1
+     }
+    ]
+   },
+   {
+    "versao": "tratado",
+    "mostra": "Crise, depois dentista",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ibuprofeno": "600 mg de 8 em 8 horas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 1
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Encaminhar ao dentista"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   }
+  ]
+ }
+}

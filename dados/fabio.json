@@ -1,0 +1,1052 @@
+{
+  "id": "fabio",
+  "nome": "Fábio",
+  "identificacao": "Fábio, 35 anos, eletricista",
+  "retrato": "res://arte/fabio.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Dor",
+  "falas": [
+    [
+      "baixo",
+      "Estou com uma dor que não passa. Me dá uma receita de diclofenaco?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 118,
+    "diastolica": 76,
+    "frequencia": 98
+  },
+  "balanca": "Balança: peso 70 kg, altura 1,74 m, IMC 23,1 kg/m²",
+  "recepcao": "Recepção: Fábio, 35 anos, masculino, eletricista. Quer remédio para dor.",
+  "historico": "Sem consultas anteriores.",
+  "exame": {
+    "Estado geral": "Rosto vermelho, olhos semicerrados. Orientado.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Local da dor": "Dor muscular difusa. Sem articulação inchada.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 98 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Abdome": "Plano, indolor, sem massas.",
+    "Neurológico": "Força, sensibilidade e reflexos preservados.",
+    "Temperatura e SpO2": "Temperatura 38,4 °C. FR 18 irpm. Saturação 98% em ar ambiente.",
+    "Prova do laço": "Positiva: 24 petéquias no quadrado (a partir de 20)."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Tireoide": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Neurológico": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Dispositivos": [
+      "Objetivo"
+    ],
+    "Balança": [
+      "Objetivo",
+      "Peso",
+      "Altura",
+      "IMC"
+    ],
+    "PA": [
+      "Objetivo",
+      "PA"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "PA em pé": [
+      "Objetivo",
+      "PA"
+    ],
+    "PHQ-9": [
+      "Objetivo"
+    ],
+    "Epworth": [
+      "Objetivo"
+    ],
+    "Mini-Exame": [
+      "Objetivo"
+    ],
+    "Coluna": [
+      "Objetivo"
+    ],
+    "Local da dor": [
+      "Objetivo"
+    ],
+    "Prova do laço": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "febre": "febre",
+    "Prova do laço": "a prova do laço"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que diclofenaco",
+        "curto": "Por que esse remédio?",
+        "pergunta": "Por que diclofenaco?",
+        "resposta": "Era o que tinha em casa.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "onde",
+        "rotulo": "Onde e quando",
+        "pergunta": "Onde dói e quando começou?",
+        "resposta": "Corpo todo. E atrás dos olhos.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Mostre a dor",
+            "Me mostre onde dói. Desde quando?"
+          ],
+          [
+            "Que dor é essa",
+            "Que dor é essa? Onde fica, e começou como?"
+          ]
+        ]
+      },
+      {
+        "id": "tomou",
+        "rotulo": "O que já tomou",
+        "pergunta": "O que já tomou para isso, e por quantos dias?",
+        "resposta": "Um diclofenaco, ontem.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que já tentou",
+            "O que já usou para aliviar? Por quantos dias?"
+          ],
+          [
+            "Antes de vir",
+            "Antes de vir aqui, tomou o quê? E quanto?"
+          ]
+        ]
+      },
+      {
+        "id": "outros",
+        "rotulo": "Outros remédios",
+        "pergunta": "Que outros remédios usa?",
+        "resposta": "Nenhum.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Remédio de todo dia",
+            "Toma algum remédio todo dia ou de vez em quando? Qual?"
+          ],
+          [
+            "Fora a dor",
+            "Fora para a dor, que remédios usa em casa?"
+          ]
+        ]
+      },
+      {
+        "id": "doencas",
+        "rotulo": "Pressão, coração e rim",
+        "pergunta": "Tem problema de pressão, coração ou rim?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Coração e rim",
+            "Já teve algum problema no coração, no rim ou de pressão?"
+          ],
+          [
+            "Outras doenças",
+            "Alguém já disse que a pressão, o coração ou o rim não iam bem?"
+          ]
+        ]
+      },
+      {
+        "id": "estomago",
+        "rotulo": "Estômago e fezes",
+        "pergunta": "Como está o estômago? E a cor das fezes?",
+        "resposta": "Enjoo. Fezes normais.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Digestão",
+            "E o estômago? As fezes estão de que cor?"
+          ],
+          [
+            "Estômago e banheiro",
+            "Remédio para dor mexe com o estômago. Como está o seu? E a cor das fezes?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre",
+        "pergunta": "Teve febre?",
+        "resposta": "Três dias. Alta.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Temperatura",
+            "Sentiu febre nesses dias?"
+          ]
+        ]
+      },
+      {
+        "id": "asma",
+        "rotulo": "Asma e reação a remédio",
+        "pergunta": "Tem asma? Já passou mal com algum remédio para dor?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de receitar",
+            "Antes de receitar: tem asma, ou já teve reação a remédio para dor?"
+          ],
+          [
+            "Chiado e alergia",
+            "Algum remédio para dor já fez mal? Tem asma?"
+          ]
+        ]
+      },
+      {
+        "id": "p_repente",
+        "rotulo": "Como a febre começou",
+        "curto": "Como começou?",
+        "pergunta": "Como começou essa febre?",
+        "resposta": "De repente, no meio do serviço. Nunca tremi tanto.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "febre"
+      },
+      {
+        "id": "p_vizinho",
+        "rotulo": "Alguém mais com isso",
+        "curto": "Mais alguém assim?",
+        "pergunta": "Tem mais alguém assim em casa ou na rua?",
+        "resposta": "Meu vizinho. Disseram que era virose.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "febre"
+      },
+      {
+        "id": "p_agua",
+        "rotulo": "Quanto bebe",
+        "curto": "Está bebendo água?",
+        "pergunta": "Está conseguindo beber água?",
+        "resposta": "Pouco. Enjoo só de ver.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "estomago"
+      },
+      {
+        "id": "p_ajudou",
+        "rotulo": "Efeito do remédio",
+        "curto": "E ajudou?",
+        "pergunta": "O diclofenaco ajudou?",
+        "resposta": "Um pouco. Por isso eu queria a receita.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tomou"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "onde",
+      "tomou",
+      "estomago",
+      "febre",
+      "doencas"
+    ],
+    "principal": {
+      "Dengue": {
+        "vale": 1
+      }
+    },
+    "porque": "Três dias de febre alta, dor atrás dos olhos e no corpo, enjoo e prova do laço positiva. Nesta época, isso basta para tratar como dengue. A prova do laço positiva, sem sinal de alarme, o coloca no grupo B.",
+    "seguranca": [
+      {
+        "texto": "nenhum anti-inflamatório nem aspirina",
+        "porque": "Pioram o risco de sangramento justo quando as plaquetas caem.",
+        "quando": {
+          "sem_remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Ácido acetilsalicílico",
+            "Prednisona"
+          ]
+        }
+      },
+      {
+        "texto": "avisar para não tomar por conta",
+        "porque": "Ele já tomou um ontem.",
+        "quando": {
+          "cuidado": [
+            "Avisar: sem anti-inflamatório"
+          ]
+        }
+      },
+      {
+        "texto": "ensinar os sinais de alarme",
+        "porque": "Dor abdominal forte, vômito que não para, sangramento, tontura. Costumam vir quando a febre baixa.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      },
+      {
+        "texto": "voltar amanhã",
+        "porque": "No grupo B a reavaliação é diária, até 48 horas sem febre.",
+        "quando": {
+          "retorno_max": 1
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "hidratação com volume definido",
+        "porque": "É o tratamento: 60 mL por kg por dia, um terço em soro. Nele, com 70 kg, são 4,2 litros.",
+        "quando": {
+          "cuidado": [
+            "Hidratação oral com volume"
+          ]
+        }
+      },
+      {
+        "texto": "paracetamol ou dipirona",
+        "porque": "Aliviam sem mexer nas plaquetas.",
+        "quando": {
+          "remedio": [
+            "Paracetamol",
+            "Dipirona"
+          ]
+        }
+      },
+      {
+        "texto": "hemograma hoje",
+        "porque": "Hematócrito que sobe mostra plasma saindo do vaso.",
+        "quando": {
+          "exame": [
+            "Hemograma"
+          ]
+        }
+      },
+      {
+        "texto": "notificar",
+        "porque": "É obrigatório já na suspeita.",
+        "quando": {
+          "cuidado": [
+            "Notificar a vigilância"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "anti-inflamatório, aspirina ou corticoide",
+        "porque": "São contraindicados na suspeita de dengue.",
+        "quando": {
+          "remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Ácido acetilsalicílico",
+            "Prednisona"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Chikungunya": {
+        "porque": "Também dá febre e dor, mas o que domina é a articulação, inchada e incapacitante.",
+        "pista": [
+          "onde"
+        ]
+      },
+      "Gripe ou resfriado": {
+        "porque": "Sem tosse nem coriza, perde força.",
+        "pista": [
+          "febre"
+        ]
+      },
+      "Leptospirose": {
+        "porque": "Febre com dor muscular. Perguntar por contato com enchente ou água suja.",
+        "pista": [
+          "febre"
+        ]
+      }
+    },
+    "dados_do_exame": [
+      "Prova do laço",
+      "Temperatura e SpO2"
+    ],
+    "mapa": {
+      "Dengue": [
+        "+onde",
+        "+febre",
+        "+estomago",
+        "+Prova do laço"
+      ],
+      "Chikungunya": [
+        "+febre",
+        "-Local da dor"
+      ],
+      "Gripe ou resfriado": [
+        "+febre",
+        "-Ausculta pulmonar"
+      ],
+      "Leptospirose": [
+        "+febre",
+        "+onde"
+      ]
+    }
+  },
+  "exames": {
+    "Hemograma": "hematócrito 45%, plaquetas 141 mil (referência 150 a 450 mil).",
+    "Teste para dengue": "positivo."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "sinais de alarme",
+      "r_febre": "febre e urina"
+    },
+    "versoes": [
+      {
+        "nome": "alta",
+        "quando": {
+          "depois_de": [
+            "sangrou"
+          ],
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Tomei soro na veia por três dias. Passou."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Só cansaço.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Água e paracetamol.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não sangrou mais.",
+            "neutro"
+          ],
+          "r_febre": [
+            "Sem febre. Urinando bem.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_novo",
+            "r_febre"
+          ],
+          "seguranca": [
+            {
+              "texto": "manter o aviso sobre anti-inflamatório",
+              "porque": "Até as plaquetas voltarem.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "repetir o hemograma",
+              "porque": "Confere a recuperação das plaquetas.",
+              "quando": {
+                "exame": [
+                  "Hemograma"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "As plaquetas ainda se recuperam.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dengue": {
+              "vale": 1
+            }
+          },
+          "porque": "Passou a fase crítica."
+        },
+        "demora": 5,
+        "exame": {
+          "Estado geral": "Bom estado geral, cansado.",
+          "Prova do laço": "Não repetida.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "exames": {
+          "Hemograma": "hematócrito 42%, plaquetas 148 mil (referência 150 a 450 mil)."
+        }
+      },
+      {
+        "nome": "sangrou",
+        "quando": {
+          "remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Ácido acetilsalicílico",
+            "Prednisona"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "A gengiva está sangrando. E a barriga dói muito."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Na barriga. Forte.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O remédio que o senhor passou.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Sangue na gengiva. Vomitei quatro vezes.",
+            "baixo"
+          ],
+          "r_febre": [
+            "A febre baixou. Urino pouco.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_novo",
+            "r_febre",
+            "r_tomou"
+          ],
+          "seguranca": [
+            {
+              "texto": "hospital agora",
+              "porque": "Precisa de soro na veia e vigilância.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "suspender o anti-inflamatório",
+              "porque": "Aumenta o sangramento.",
+              "quando": {
+                "sem_remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico",
+                  "Prednisona"
+                ]
+              }
+            }
+          ],
+          "plano": [],
+          "evitar": [
+            {
+              "texto": "hidratar em casa",
+              "porque": "Com sinal de alarme, não basta.",
+              "quando": {
+                "cuidado": [
+                  "Hidratação oral com volume"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dengue": {
+              "vale": 1
+            }
+          },
+          "porque": "A febre baixou e ele piorou: é a fase crítica. Dor abdominal forte, vômitos e sangramento são sinais de alarme, e isso é grupo C."
+        },
+        "antecipa": 2,
+        "criticas": {
+          "r_novo": "sangramento e vômitos",
+          "Abdome": "dor abdominal"
+        },
+        "pressao": {
+          "sistolica": 100,
+          "diastolica": 74,
+          "frequencia": 108
+        },
+        "exame": {
+          "Estado geral": "Abatido, pele fria. Orientado.",
+          "Mucosas": "Sangramento na gengiva. Boca seca.",
+          "Abdome": "Dor à palpação, fígado a 3 cm do rebordo.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 108 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 20 irpm. Saturação 97% em ar ambiente."
+        },
+        "exames": {
+          "Hemograma": "hematócrito 51%, plaquetas 48 mil (referência 150 a 450 mil)."
+        },
+        "braco": {
+          "som": 0.55
+        }
+      },
+      {
+        "nome": "desidratado",
+        "quando": {
+          "sem_cuidado": [
+            "Hidratação oral com volume"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Estou tonto quando levanto. Não consigo beber muito."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "No corpo todo, ainda.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Água, quando dá sede.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Tontura.",
+            "baixo"
+          ],
+          "r_febre": [
+            "Mais baixa. A urina está escura.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_novo",
+            "r_febre"
+          ],
+          "seguranca": [
+            {
+              "texto": "rever os sinais de alarme",
+              "porque": "Está entrando na fase crítica.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            },
+            {
+              "texto": "voltar amanhã, ou observar no hospital",
+              "porque": "A tontura ao levantar pode ser sinal de alarme.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "retorno_max": 1
+                  },
+                  {
+                    "cuidado": [
+                      "Chamar o SAMU agora",
+                      "Enviar ao hospital hoje"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "dizer o volume",
+              "porque": "60 mL por kg por dia.",
+              "quando": {
+                "cuidado": [
+                  "Hidratação oral com volume"
+                ]
+              }
+            },
+            {
+              "texto": "hemograma",
+              "porque": "O hematócrito mostra o quanto falta.",
+              "quando": {
+                "exame": [
+                  "Hemograma"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório, aspirina ou corticoide",
+              "porque": "Contraindicados.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico",
+                  "Prednisona"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dengue": {
+              "vale": 1
+            }
+          },
+          "porque": "Está desidratado porque ninguém disse quanto beber. Tontura ao levantar já é motivo de vigilância maior."
+        },
+        "pressao": {
+          "sistolica": 106,
+          "diastolica": 72,
+          "frequencia": 102
+        },
+        "exame": {
+          "Mucosas": "Boca seca.",
+          "Temperatura e SpO2": "Temperatura 37,6 °C. FR 18 irpm. Saturação 98% em ar ambiente.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 102 bpm."
+        },
+        "exames": {
+          "Hemograma": "hematócrito 48%, plaquetas 104 mil (referência 150 a 450 mil)."
+        },
+        "braco": {
+          "som": 0.7
+        }
+      },
+      {
+        "nome": "dia_seguinte",
+        "quando": {
+          "passou_max": 1,
+          "primeira": true
+        },
+        "falas": [
+          [
+            "neutro",
+            "Na mesma. Mas bebi os quatro litros."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Igual. Atrás dos olhos aliviou.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Paracetamol e soro.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_febre": [
+            "Ainda deu febre à noite. Urino bem, clarinho.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_novo",
+            "r_febre"
+          ],
+          "seguranca": [
+            {
+              "texto": "repetir os sinais de alarme",
+              "porque": "Amanhã ou depois a febre cai, e é aí que se complica.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            },
+            {
+              "texto": "voltar em um dia",
+              "porque": "A reavaliação continua diária.",
+              "quando": {
+                "retorno_max": 1
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter a hidratação",
+              "porque": "É o tratamento.",
+              "quando": {
+                "cuidado": [
+                  "Hidratação oral com volume"
+                ]
+              }
+            },
+            {
+              "texto": "repetir o hemograma",
+              "porque": "Acompanha hematócrito e plaquetas.",
+              "quando": {
+                "exame": [
+                  "Hemograma"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório, aspirina ou corticoide",
+              "porque": "Contraindicados.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico",
+                  "Prednisona"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dengue": {
+              "vale": 1
+            }
+          },
+          "porque": "Quarto dia, sem sinal de alarme. O período mais perigoso vem quando a febre baixar."
+        },
+        "pressao": {
+          "sistolica": 116,
+          "diastolica": 74,
+          "frequencia": 90
+        },
+        "exame": {
+          "Temperatura e SpO2": "Temperatura 37,9 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 90 bpm."
+        },
+        "exames": {
+          "Hemograma": "hematócrito 44%, plaquetas 128 mil (referência 150 a 450 mil)."
+        }
+      },
+      {
+        "nome": "recuperando",
+        "quando": {},
+        "falas": [
+          [
+            "sorriso",
+            "A febre foi embora. Até comi arroz."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Quase nada.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Soro e água.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Uma coceira nas mãos.",
+            "neutro"
+          ],
+          "r_febre": [
+            "Sem febre. Urinando bem.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_novo",
+            "r_febre"
+          ],
+          "seguranca": [
+            {
+              "texto": "manter o aviso sobre anti-inflamatório",
+              "porque": "As plaquetas ainda estão baixas.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            },
+            {
+              "texto": "lembrar os sinais de alarme",
+              "porque": "Até completar 48 horas sem febre.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter a hidratação",
+              "porque": "Até a recuperação.",
+              "quando": {
+                "cuidado": [
+                  "Hidratação oral com volume"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório, aspirina ou corticoide",
+              "porque": "Contraindicados.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico",
+                  "Prednisona"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dengue": {
+              "vale": 1
+            }
+          },
+          "porque": "Está sem febre e sem sinal de alarme. Plaquetas de 112 mil são esperadas nesta fase e não pedem transfusão."
+        },
+        "pressao": {
+          "sistolica": 120,
+          "diastolica": 76,
+          "frequencia": 78
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientado.",
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 78 bpm."
+        },
+        "exames": {
+          "Hemograma": "hematócrito 43%, plaquetas 112 mil (referência 150 a 450 mil)."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_dor",
+        "rotulo": "Dor",
+        "pergunta": "Como está a dor?",
+        "outras": [
+          [
+            "Aquela dor",
+            "E aquela dor, como ficou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que tomou",
+        "pergunta": "O que tomou desde a última vez?",
+        "outras": [
+          [
+            "De lá para cá",
+            "De lá para cá, tomou o quê?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: tontura, sangramento, inchaço, falta de ar?",
+        "outras": [
+          [
+            "Sintoma novo",
+            "Algum sintoma novo, como tontura, sangramento, inchaço ou falta de ar?"
+          ]
+        ]
+      },
+      {
+        "id": "r_febre",
+        "rotulo": "Febre e urina",
+        "pergunta": "Ainda tem febre? Está urinando bem?"
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "4d4a3f",
+    "pele": "edb69b",
+    "sapato": "2b2838"
+  },
+  "braco": {
+    "circunferencia": 28
+  }
+}

@@ -1,0 +1,2618 @@
+{
+  "id": "valdir",
+  "nome": "Seu Valdir",
+  "identificacao": "Seu Valdir, 52 anos, motorista de ônibus",
+  "retrato": "res://arte/valdir.png",
+  "genero": "masculino",
+  "tema": "Sono",
+  "falas": [
+    [
+      "baixo",
+      "Bom dia. Eu durmo mal e vivo cansado. Ando sem paciência com todo mundo."
+    ],
+    [
+      "neutro",
+      "Minha mulher acha que é depressão."
+    ],
+    [
+      "neutro",
+      "Meu cunhado toma fluoxetina e melhorou. Queria ver se dava pra mim."
+    ]
+  ],
+  "pressao": {
+    "sistolica": 148,
+    "diastolica": 94,
+    "frequencia": 78
+  },
+  "balanca": "Balança: peso 101 kg, altura 1,72 m, IMC 34,1 kg/m²",
+  "recepcao": "Recepção: Valdir, 52 anos, masculino, motorista de ônibus. Cochilou na sala de espera.",
+  "aparencia": {
+    "calca": "39405a",
+    "pele": "c08a62",
+    "sapato": "2b2838"
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Inspeção"
+    ],
+    "Mucosas": [
+      "Inspeção"
+    ],
+    "Tireoide": [
+      "Inspeção"
+    ],
+    "Ausculta cardíaca": [
+      "Ex. Cardio",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Ex. Pulmonar"
+    ],
+    "Neurológico": [
+      "Ex. Neurológico"
+    ],
+    "Abdome": [
+      "Ex. Abdominal"
+    ],
+    "Temperatura e SpO2": [
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Dispositivos": [
+      "Disp. Invasivos"
+    ],
+    "Balança": [
+      "Peso",
+      "Altura",
+      "IMC"
+    ],
+    "PA": [
+      "PA"
+    ],
+    "Boca e pescoço": [
+      "Inspeção"
+    ],
+    "PA em pé": [
+      "Inspeção",
+      "Ex. Cardio",
+      "PA"
+    ],
+    "PHQ-9": [
+      "Psíquico",
+      "Outros"
+    ],
+    "Epworth": [
+      "Outros",
+      "Neurológico"
+    ],
+    "Mini-Exame": [
+      "Ex. Neurológico",
+      "Psíquico"
+    ]
+  },
+  "criticas": {
+    "cochilo": "sono ao volante",
+    "acomp": "ronco e pausas com quem dorme com ele",
+    "remedio": "remédios tomados sem receita"
+  },
+  "exame": {
+    "Estado geral": "Boceja durante a conversa. Sorri quando fala do neto. Orientado.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Tireoide": "Sem alterações à palpação.",
+    "Boca e pescoço": "Orofaringe estreita, Mallampati IV. Pescoço de 44 cm.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, bulhas normofonéticas, sem sopros. FC 78 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente bilateralmente, sem ruídos adventícios.",
+    "Abdome": "Globoso, indolor. Cicatriz de hérnia inguinal. Sem edema nas pernas.",
+    "Neurológico": "Força, sensibilidade e reflexos preservados. Marcha normal, sem tremor.",
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 96% em ar ambiente.",
+    "PA em pé": "146/92 mmHg, sem tontura.",
+    "Dispositivos": "Sem sondas, cateteres ou drenos.",
+    "PHQ-9": "10 de 27. Interesse 0, humor 1, sono 3, cansaço 3, apetite 1, culpa 0, concentração 2, lentidão 0, morte 0.",
+    "Epworth": "15 de 24.",
+    "Mini-Exame": "29 de 30."
+  },
+  "exames": {
+    "Glicemia de jejum": "96 mg/dL (referência 70 a 99).",
+    "TSH": "2,1 mUI/L (referência 0,4 a 4,5).",
+    "Hemograma": "hemoglobina 15,4 g/dL (referência 13 a 17).",
+    "Creatinina": "1,0 mg/dL (referência 0,7 a 1,3).",
+    "Potássio": "4,2 mEq/L (referência 3,5 a 5,0).",
+    "Polissonografia": "38 eventos por hora, saturação mínima de 78% (referência: menos de 5 eventos por hora)."
+  },
+  "perguntas": {
+    "Cadastro": [
+      {
+        "id": "raca",
+        "rotulo": "Cor ou raça",
+        "pergunta": "Como o senhor declara a sua cor ou raça?",
+        "resposta": "Pardo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Raça"
+        ],
+        "sem_tempo": true,
+        "outras": [
+          [
+            "Cor ou raça",
+            "Para o cadastro: qual é a sua cor ou raça?"
+          ]
+        ]
+      },
+      {
+        "id": "civil",
+        "rotulo": "Estado civil",
+        "pergunta": "Qual é o seu estado civil?",
+        "resposta": "Casado, trinta anos.",
+        "expressao": "neutro",
+        "secoes": [
+          "Estado Civil"
+        ],
+        "sem_tempo": true,
+        "outras": [
+          [
+            "Estado civil",
+            "E o estado civil, qual é?"
+          ]
+        ]
+      },
+      {
+        "id": "natural",
+        "rotulo": "Naturalidade",
+        "pergunta": "Em que cidade o senhor nasceu?",
+        "resposta": "Nasci numa cidade aqui do lado.",
+        "expressao": "neutro",
+        "secoes": [
+          "Naturalidade"
+        ],
+        "sem_tempo": true,
+        "outras": [
+          [
+            "De onde é",
+            "O senhor é de onde?"
+          ]
+        ]
+      },
+      {
+        "id": "religiao",
+        "rotulo": "Religião",
+        "pergunta": "Tem alguma religião?",
+        "resposta": "Evangélico.",
+        "expressao": "neutro",
+        "secoes": [
+          "Religião"
+        ],
+        "sem_tempo": true,
+        "outras": [
+          [
+            "Fé",
+            "Segue alguma religião? Qual?"
+          ]
+        ]
+      },
+      {
+        "id": "instrucao",
+        "rotulo": "Escolaridade",
+        "pergunta": "Até que ano o senhor estudou?",
+        "resposta": "Fiz até a oitava série.",
+        "expressao": "neutro",
+        "secoes": [
+          "Nível de Instrução"
+        ],
+        "sem_tempo": true,
+        "outras": [
+          [
+            "Estudo",
+            "Estudou até quando?"
+          ]
+        ]
+      }
+    ],
+    "Queixa": [
+      {
+        "id": "tempo",
+        "rotulo": "Tempo de evolução",
+        "pergunta": "Há quanto tempo está assim?",
+        "resposta": "Mais de um ano. Piorou depois que engordei.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA"
+        ],
+        "outras": [
+          [
+            "Quando começou",
+            "Quando foi que isso começou?"
+          ],
+          [
+            "Desde quando",
+            "Desde quando não se sente a mesma pessoa?"
+          ]
+        ]
+      },
+      {
+        "id": "vitamina",
+        "rotulo": "Por que fluoxetina?",
+        "pergunta": "O que fez o senhor pensar em fluoxetina?",
+        "resposta": "Meu cunhado melhorou com ela. E a minha mulher insistiu.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA"
+        ]
+      },
+      {
+        "id": "sono",
+        "rotulo": "Sono",
+        "pergunta": "Como é o seu sono?",
+        "resposta": "Deito e apago. Mas acordo como se tivesse apanhado. Na folga durmo nove horas e acordo igual.",
+        "expressao": "baixo",
+        "secoes": [
+          "HDA",
+          "Sintomas Gerais"
+        ],
+        "outras": [
+          [
+            "Uma noite comum",
+            "Me conte uma noite comum, da hora de deitar até levantar."
+          ],
+          [
+            "As noites",
+            "E as noites, como são?"
+          ]
+        ]
+      },
+      {
+        "id": "ronco",
+        "rotulo": "Ronco",
+        "pergunta": "O senhor ronca?",
+        "resposta": "Eu? Nunca me ouvi roncar.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Respiratório"
+        ],
+        "outras": [
+          [
+            "Reclamam do ronco?",
+            "Alguém já disse que o senhor ronca?"
+          ]
+        ]
+      },
+      {
+        "id": "noite",
+        "rotulo": "Noite e dor de cabeça",
+        "pergunta": "Levanta à noite para urinar? Acorda com dor de cabeça?",
+        "resposta": "Umas três vezes, pra urinar. E a cabeça pesa de manhã.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Urinário",
+          "Neurológico"
+        ],
+        "outras": [
+          [
+            "De madrugada",
+            "De madrugada, levanta para ir ao banheiro? E de manhã, a cabeça dói?"
+          ]
+        ]
+      },
+      {
+        "id": "cochilo",
+        "rotulo": "Sono de dia",
+        "pergunta": "Já cochilou ao volante?",
+        "resposta": "Motorista não cochila.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Hábitos de Vida"
+        ],
+        "jeitos": [
+          {
+            "pergunta": "Já cochilou ao volante?",
+            "resposta": "Motorista não cochila.",
+            "serve": false,
+            "expressao": "baixo"
+          },
+          {
+            "pergunta": "Muita gente que dorme mal já cochilou dirigindo. Não é para prejudicar: já aconteceu?",
+            "resposta": "...No semáforo. Acordei com a buzina.",
+            "expressao": "baixo",
+            "vinculo": 1,
+            "reacoes": [
+              {
+                "texto": "Que susto. Foi bom me contar.",
+                "minutos": 0.5,
+                "vinculo": 1,
+                "fala": "Nem pra minha mulher eu contei.",
+                "expressao": "baixo"
+              },
+              {
+                "texto": "O senhor podia ter matado alguém.",
+                "minutos": 0.2,
+                "vinculo": -1,
+                "fala": "Eu sei disso. Por que acha que eu vim?",
+                "expressao": "baixo"
+              },
+              {
+                "texto": "(Ficar em silêncio um instante)",
+                "minutos": 0.5,
+                "vinculo": 0,
+                "fala": "...Vão me tirar do ônibus?",
+                "expressao": "baixo"
+              },
+              {
+                "texto": "Entendi. Vamos continuar.",
+                "minutos": 0,
+                "vinculo": 0,
+                "fala": ""
+              }
+            ]
+          },
+          {
+            "pergunta": "Em que hora do dia o sono bate mais?",
+            "resposta": "Quando paro. No sofá, no ponto final, na sala de espera.",
+            "serve": false
+          }
+        ],
+        "outras": [
+          [
+            "Cochilos",
+            "Já cochilou ao volante?"
+          ]
+        ]
+      },
+      {
+        "id": "apetite",
+        "rotulo": "Apetite e peso",
+        "pergunta": "Como anda o apetite? O peso mudou?",
+        "resposta": "Como bem até demais. Engordei uns oito quilos em dois anos.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Sintomas Gerais"
+        ],
+        "outras": [
+          [
+            "Comida e roupa",
+            "E a comida? A roupa ficou larga ou apertada?"
+          ]
+        ]
+      },
+      {
+        "id": "tireoide",
+        "rotulo": "Frio, intestino e pele",
+        "pergunta": "Sente frio, intestino preso, pele seca?",
+        "resposta": "Não. Calor eu sinto, frio não.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Sintomas Gerais",
+          "Pele e Fâneros"
+        ],
+        "outras": [
+          [
+            "Frio, intestino e pele",
+            "Anda com frio, intestino preso ou pele seca?"
+          ]
+        ]
+      },
+      {
+        "id": "ar",
+        "rotulo": "Falta de ar ou dor no peito",
+        "pergunta": "Tem falta de ar ou dor no peito?",
+        "resposta": "No peito, nada. Falta de ar, só na escada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Respiratório",
+          "Cardiovascular"
+        ],
+        "outras": [
+          [
+            "O cansaço e o peito",
+            "Esse cansaço vem com falta de ar? E dor no peito?"
+          ]
+        ]
+      },
+      {
+        "id": "p_peso",
+        "rotulo": "Quando engordou",
+        "curto": "Quando engordou...",
+        "pergunta": "O que mudou quando engordou?",
+        "resposta": "Parei a bola e comecei a jantar tarde.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA"
+        ],
+        "depende_de": "tempo"
+      },
+      {
+        "id": "p_cunhado",
+        "rotulo": "O cunhado",
+        "curto": "E o cunhado?",
+        "pergunta": "Como estava o seu cunhado antes do remédio?",
+        "resposta": "Chorava no almoço. Eu não choro.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA"
+        ],
+        "depende_de": "vitamina"
+      },
+      {
+        "id": "p_pulos",
+        "rotulo": "Sono agitado",
+        "curto": "Como se apanhasse?",
+        "pergunta": "Acorda no meio da noite?",
+        "resposta": "Minha mulher diz que eu dou uns pulos. Não lembro.",
+        "expressao": "baixo",
+        "secoes": [
+          "HDA",
+          "Sintomas Gerais"
+        ],
+        "depende_de": "sono"
+      }
+    ],
+    "Mente": [
+      {
+        "id": "humor",
+        "rotulo": "Humor",
+        "pergunta": "Como anda o seu humor?",
+        "resposta": "Irritado. Triste, não. Um dia ou outro.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Psíquico",
+          "Outros"
+        ],
+        "outras": [
+          [
+            "Por dentro",
+            "E por dentro, como tem se sentido?"
+          ],
+          [
+            "Na maior parte dos dias",
+            "Como tem se sentido na maior parte dos dias?"
+          ]
+        ]
+      },
+      {
+        "id": "prazer",
+        "rotulo": "O que gosta de fazer",
+        "pergunta": "O que o senhor gosta de fazer? Tem feito?",
+        "resposta": "Pescar. Vou todo mês. Só que durmo na beira do rio.",
+        "expressao": "sorriso",
+        "secoes": [
+          "HDA",
+          "Psíquico",
+          "Outros"
+        ],
+        "outras": [
+          [
+            "Horas livres",
+            "Nas horas livres, o que dava gosto de fazer? Ainda faz?"
+          ]
+        ]
+      },
+      {
+        "id": "cabeca",
+        "rotulo": "Memória e atenção",
+        "pergunta": "E a cabeça, no trabalho?",
+        "resposta": "Esqueço parada. Já passei direto por passageiro.",
+        "expressao": "baixo",
+        "secoes": [
+          "HDA",
+          "Psíquico",
+          "Outros"
+        ]
+      },
+      {
+        "id": "energia",
+        "rotulo": "Fases de muita energia",
+        "pergunta": "Já teve fase de dormir pouco e, mesmo assim, ficar cheio de energia?",
+        "resposta": "Quem me dera.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Psíquico",
+          "Outros"
+        ],
+        "outras": [
+          [
+            "O oposto disso",
+            "Já teve uma época oposta a essa, com energia demais e quase sem dormir?"
+          ]
+        ]
+      },
+      {
+        "id": "vozes",
+        "rotulo": "Vozes ou visões",
+        "pergunta": "Tem ouvido ou visto coisas que as outras pessoas não percebem?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Psíquico",
+          "Outros"
+        ],
+        "outras": [
+          [
+            "Ouvir ou ver coisas",
+            "Às vezes a mente prega peças. Ouviu ou viu algo que não estava lá?"
+          ]
+        ]
+      },
+      {
+        "id": "morte",
+        "rotulo": "Pensamentos de morte",
+        "pergunta": "Às vezes quem sofre assim pensa em morrer. Isso já passou pela sua cabeça?",
+        "resposta": "Não. Quero ver meu neto crescer.",
+        "expressao": "sorriso",
+        "secoes": [
+          "HDA",
+          "Psíquico",
+          "Outros"
+        ],
+        "outras": [
+          [
+            "Quando pesa demais",
+            "Às vezes quem sofre assim pensa em morrer. Isso já passou pela sua cabeça?"
+          ]
+        ],
+        "jeitos": [
+          {
+            "pergunta": "Às vezes quem sofre assim pensa em morrer. Isso já passou pela sua cabeça?",
+            "resposta": "Não. Quero ver meu neto crescer.",
+            "vinculo": 1
+          },
+          {
+            "pergunta": "Já pensou em se matar?",
+            "resposta": "Eu, não! Quero ver meu neto crescer."
+          },
+          {
+            "pergunta": "Não anda pensando em nenhuma besteira, não é?",
+            "resposta": "Não, não. Imagina.",
+            "serve": false,
+            "expressao": "baixo",
+            "reacoes": []
+          }
+        ]
+      },
+      {
+        "id": "plano",
+        "rotulo": "Plano e tentativas",
+        "pergunta": "Já pensou em fazer algo contra si? Tem um plano? Já tentou antes?",
+        "resposta": "Nunca.",
+        "expressao": "neutro",
+        "depende_de": "morte",
+        "secoes": [
+          "HDA",
+          "Psíquico",
+          "Outros"
+        ],
+        "outras": [
+          [
+            "Quando o pensamento vem",
+            "Quando esse pensamento vem, chega a imaginar como faria? Já tentou alguma vez?"
+          ]
+        ]
+      },
+      {
+        "id": "estoque",
+        "rotulo": "Remédios guardados",
+        "pergunta": "Quantos comprimidos tem guardados em casa?",
+        "resposta": "Só o Rivotril dela, um vidrinho.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Psíquico",
+          "Outros"
+        ],
+        "depende_de": "morte",
+        "outras": [
+          [
+            "O que há em casa",
+            "Que remédios ficam guardados em casa? E quanto?"
+          ]
+        ]
+      },
+      {
+        "id": "p_peixe",
+        "rotulo": "A pescaria",
+        "curto": "Pega muito peixe?",
+        "pergunta": "Pega muito peixe?",
+        "resposta": "Quando acordo, já levaram a isca.",
+        "expressao": "sorriso",
+        "secoes": [
+          "HDA",
+          "Psíquico",
+          "Outros"
+        ],
+        "depende_de": "prazer"
+      },
+      {
+        "id": "p_paciencia",
+        "rotulo": "Falta de paciência",
+        "curto": "Com quem?",
+        "pergunta": "Com quem perde a paciência?",
+        "resposta": "Com passageiro. Com o meu neto, nunca.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Psíquico",
+          "Outros"
+        ],
+        "depende_de": "humor"
+      },
+      {
+        "id": "p_empresa",
+        "rotulo": "O que a empresa sabe",
+        "curto": "A empresa sabe?",
+        "pergunta": "A empresa sabe disso?",
+        "resposta": "Se souber, me tira da linha.",
+        "expressao": "baixo",
+        "secoes": [
+          "HDA",
+          "Psíquico",
+          "Outros"
+        ],
+        "depende_de": "cabeca"
+      }
+    ],
+    "Saúde": [
+      {
+        "id": "remedio",
+        "rotulo": "Remédios em uso",
+        "pergunta": "Usa algum remédio, mesmo sem receita?",
+        "resposta": "Umas gotas do Rivotril da minha mulher, duas ou três noites na semana.",
+        "expressao": "baixo",
+        "secoes": [
+          "HDA",
+          "Antecedentes Pessoais",
+          "Antecedentes Patológicos"
+        ],
+        "outras": [
+          [
+            "A gaveta de remédios",
+            "Se eu abrisse a sua gaveta de remédios, o que veria? O que tem tomado?"
+          ]
+        ],
+        "revela": [
+          "Clonazepam"
+        ]
+      },
+      {
+        "id": "toma",
+        "rotulo": "Como toma",
+        "pergunta": "É comum mudar a dose por conta própria. Como está tomando hoje?",
+        "resposta": "Pingo umas gotas. Nunca contei quantas.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Antecedentes Pessoais",
+          "Antecedentes Patológicos"
+        ],
+        "depende_de": "remedio",
+        "jeitos": [
+          {
+            "pergunta": "É comum mudar a dose por conta própria. Como está tomando hoje?",
+            "resposta": "Pingo umas gotas. Nunca contei quantas."
+          },
+          {
+            "pergunta": "Toma tudo certinho, não é?",
+            "resposta": "Tomo só quando preciso.",
+            "serve": false
+          },
+          {
+            "pergunta": "Me conte ontem: que remédio, a que horas e quanto?",
+            "resposta": "Ontem não tomei. Anteontem, umas cinco gotas."
+          }
+        ],
+        "outras": [
+          [
+            "O dia a dia dos remédios",
+            "É comum mudar a dose por conta própria. Como está tomando hoje?"
+          ]
+        ]
+      },
+      {
+        "id": "boca",
+        "rotulo": "Boca, intestino e urina",
+        "pergunta": "Tem boca seca, intestino preso ou dificuldade para urinar?",
+        "resposta": "Acordo com a boca seca. O resto, normal.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Boca e Garganta",
+          "Digestório",
+          "Urinário"
+        ],
+        "outras": [
+          [
+            "Boca, intestino e urina",
+            "Boca seca, intestino preso, dificuldade para urinar: tem algum desses?"
+          ]
+        ]
+      },
+      {
+        "id": "tontura",
+        "rotulo": "Tontura e quedas",
+        "pergunta": "Sente tontura ao levantar? Caiu nos últimos meses?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Neurológico",
+          "Cardiovascular"
+        ],
+        "outras": [
+          [
+            "Ao levantar",
+            "A vista escurece quando levanta? Já caiu?"
+          ]
+        ]
+      },
+      {
+        "id": "doencas",
+        "rotulo": "Doenças conhecidas",
+        "pergunta": "Tem alguma doença, como pressão alta ou diabetes?",
+        "resposta": "Que eu saiba, nenhuma.",
+        "expressao": "neutro",
+        "secoes": [
+          "Antecedentes Patológicos"
+        ],
+        "outras": [
+          [
+            "Outros diagnósticos",
+            "Algum médico já disse que tem uma doença, como pressão alta ou diabetes?"
+          ]
+        ]
+      },
+      {
+        "id": "alergia",
+        "rotulo": "Alergias",
+        "pergunta": "Tem alergia a algum remédio?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Antecedentes Pessoais",
+          "Antecedentes Patológicos"
+        ],
+        "outras": [
+          [
+            "Reação a remédio",
+            "Algum remédio já deu reação?"
+          ]
+        ]
+      },
+      {
+        "id": "cirurgia",
+        "rotulo": "Cirurgias",
+        "pergunta": "Já operou alguma coisa?",
+        "resposta": "Hérnia na virilha, faz tempo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Antecedentes Pessoais",
+          "Antecedentes Patológicos"
+        ],
+        "outras": [
+          [
+            "Operações",
+            "Já passou por cirurgia? De quê?"
+          ]
+        ]
+      },
+      {
+        "id": "antes",
+        "rotulo": "Episódios anteriores",
+        "pergunta": "Já se sentiu assim em outra época da vida?",
+        "resposta": "Assim, nunca.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Antecedentes Patológicos"
+        ],
+        "outras": [
+          [
+            "Já aconteceu?",
+            "Isso já tinha acontecido antes?"
+          ]
+        ]
+      },
+      {
+        "id": "familia",
+        "rotulo": "Doenças na família",
+        "pergunta": "Que doenças há na família?",
+        "resposta": "Depressão, ninguém. Meu pai tinha pressão alta e infartou aos 60.",
+        "expressao": "neutro",
+        "secoes": [
+          "Antecedentes Familiares"
+        ]
+      },
+      {
+        "id": "menstruacao",
+        "rotulo": "Urina e vida sexual",
+        "pergunta": "Alguma dificuldade para urinar ou na vida sexual?",
+        "resposta": "Urino bem. Na cama, o cansaço atrapalha.",
+        "expressao": "baixo",
+        "secoes": [
+          "Genital Masculino"
+        ]
+      },
+      {
+        "id": "p_gotas",
+        "rotulo": "As gotas da esposa",
+        "curto": "E ela, dorme?",
+        "pergunta": "E a sua esposa, dorme bem com as gotas?",
+        "resposta": "Dorme na sala, por minha causa.",
+        "expressao": "baixo",
+        "secoes": [
+          "HDA",
+          "Antecedentes Pessoais",
+          "Antecedentes Patológicos"
+        ],
+        "depende_de": "remedio"
+      }
+    ],
+    "Sistemas": [
+      {
+        "id": "s_geral",
+        "rotulo": "Sintomas gerais",
+        "pergunta": "Teve febre, calafrios ou suor à noite?",
+        "resposta": "Só cansaço.",
+        "expressao": "neutro",
+        "secoes": [
+          "Sintomas Gerais"
+        ],
+        "outras": [
+          [
+            "Febre e suor",
+            "Febre, calafrio, suor à noite: teve algum?"
+          ]
+        ]
+      },
+      {
+        "id": "s_pele",
+        "rotulo": "Pele, cabelo e unhas",
+        "pergunta": "Notou manchas, coceira, queda de cabelo ou mudança nas unhas?",
+        "resposta": "Não, nada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Pele e Fâneros"
+        ],
+        "outras": [
+          [
+            "Pele, cabelo e unhas",
+            "A pele coça ou manchou? O cabelo e as unhas mudaram?"
+          ]
+        ]
+      },
+      {
+        "id": "s_olhos",
+        "rotulo": "Olhos",
+        "pergunta": "Alguma mudança na visão?",
+        "resposta": "Não, nada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Olhos"
+        ],
+        "outras": [
+          [
+            "Vista",
+            "A vista mudou?"
+          ]
+        ]
+      },
+      {
+        "id": "s_ouvidos",
+        "rotulo": "Ouvidos",
+        "pergunta": "Tem zumbido, dor de ouvido ou dificuldade para ouvir?",
+        "resposta": "Não, nada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Ouvidos"
+        ],
+        "outras": [
+          [
+            "Audição",
+            "O ouvido dói, zumbe ou falha?"
+          ]
+        ]
+      },
+      {
+        "id": "s_nariz",
+        "rotulo": "Nariz",
+        "pergunta": "Nariz entupido ou sangramento?",
+        "resposta": "Não, nada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Nariz"
+        ],
+        "outras": [
+          [
+            "Nariz",
+            "O nariz entope ou sangra?"
+          ]
+        ]
+      },
+      {
+        "id": "s_boca",
+        "rotulo": "Boca e garganta",
+        "pergunta": "Tem ferida na boca, dor de garganta ou dificuldade para engolir?",
+        "resposta": "Não, nada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Boca e Garganta"
+        ],
+        "outras": [
+          [
+            "Engolir",
+            "A boca ou a garganta incomodam? Engolir dói?"
+          ]
+        ]
+      },
+      {
+        "id": "s_resp",
+        "rotulo": "Respiratório",
+        "pergunta": "Tem tosse ou chiado?",
+        "resposta": "Não, nada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Respiratório"
+        ],
+        "outras": [
+          [
+            "Tosse",
+            "Tosse ou chiado no peito, tem?"
+          ]
+        ]
+      },
+      {
+        "id": "s_cardio",
+        "rotulo": "Cardiovascular",
+        "pergunta": "Sente palpitação ou inchaço nas pernas?",
+        "resposta": "Não, nada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Cardiovascular"
+        ],
+        "outras": [
+          [
+            "Coração e pernas",
+            "O coração dispara? As pernas incham?"
+          ]
+        ]
+      },
+      {
+        "id": "s_digest",
+        "rotulo": "Digestório",
+        "pergunta": "Tem azia, dor de estômago ou fezes escuras?",
+        "resposta": "Não, nada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Digestório"
+        ],
+        "outras": [
+          [
+            "Estômago",
+            "O estômago queima ou dói? As fezes escureceram?"
+          ]
+        ]
+      },
+      {
+        "id": "s_urina",
+        "rotulo": "Urinário",
+        "pergunta": "Tem ardência ou mudança para urinar?",
+        "resposta": "Só levanto à noite, umas três vezes.",
+        "expressao": "neutro",
+        "secoes": [
+          "Urinário"
+        ],
+        "outras": [
+          [
+            "Urina",
+            "Arde para urinar, ou mudou alguma coisa?"
+          ]
+        ]
+      },
+      {
+        "id": "s_osteo",
+        "rotulo": "Ossos e músculos",
+        "pergunta": "Tem dor nas juntas ou nos músculos?",
+        "resposta": "Não, nada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Osteoarticular e Muscular"
+        ],
+        "outras": [
+          [
+            "Juntas e músculos",
+            "Alguma junta ou músculo dói?"
+          ]
+        ]
+      },
+      {
+        "id": "s_neuro",
+        "rotulo": "Neurológico",
+        "pergunta": "Tem dor de cabeça, tontura, desmaio ou formigamento?",
+        "resposta": "A cabeça pesa de manhã.",
+        "expressao": "neutro",
+        "secoes": [
+          "Neurológico"
+        ],
+        "outras": [
+          [
+            "Cabeça e nervos",
+            "Dor de cabeça, tontura, desmaio ou dormência: sente algum?"
+          ]
+        ]
+      }
+    ],
+    "Vida": [
+      {
+        "id": "casa",
+        "rotulo": "Casa e apoio",
+        "pergunta": "Quem mora com o senhor?",
+        "resposta": "Eu e minha mulher. Os filhos já saíram.",
+        "expressao": "neutro",
+        "secoes": [
+          "Hábitos de Vida",
+          "Extra",
+          "Antecedentes Pessoais"
+        ],
+        "outras": [
+          [
+            "Com quem mora",
+            "Com quem divide a casa?"
+          ]
+        ]
+      },
+      {
+        "id": "acomp",
+        "rotulo": "O que a família conta",
+        "pergunta": "E a sua esposa, o que diz do seu sono?",
+        "resposta": "Que eu ronco e engasgo. Ela foi dormir na sala.",
+        "expressao": "baixo",
+        "secoes": [
+          "HDA",
+          "Outros"
+        ]
+      },
+      {
+        "id": "seguranca",
+        "rotulo": "Segurança em casa",
+        "pergunta": "O senhor se sente seguro em casa? Alguém o machuca ou ameaça?",
+        "resposta": "Seguro, sim. Em casa é só paz.",
+        "expressao": "neutro",
+        "secoes": [
+          "Hábitos de Vida",
+          "Outros"
+        ],
+        "outras": [
+          [
+            "Paz em casa",
+            "Pergunto a todos: em casa, se sente em segurança? Alguém machuca ou ameaça?"
+          ]
+        ]
+      },
+      {
+        "id": "perda",
+        "rotulo": "Perdas recentes",
+        "pergunta": "Perdeu alguém recentemente?",
+        "resposta": "Não, graças a Deus.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Antecedentes Pessoais"
+        ],
+        "outras": [
+          [
+            "Luto",
+            "Morreu alguém próximo nos últimos tempos?"
+          ]
+        ]
+      },
+      {
+        "id": "alcool",
+        "rotulo": "Álcool",
+        "pergunta": "Muita gente bebe para relaxar ou para conseguir dormir. Acontece aí também?",
+        "resposta": "Umas três latinhas na sexta e no sábado. Ajuda a apagar.",
+        "expressao": "neutro",
+        "secoes": [
+          "Hábitos de Vida"
+        ],
+        "outras": [
+          [
+            "Bebida",
+            "Muita gente bebe para relaxar ou para conseguir dormir. Acontece aí também?"
+          ]
+        ],
+        "jeitos": [
+          {
+            "pergunta": "Muita gente bebe para relaxar ou para conseguir dormir. Acontece aí também?",
+            "resposta": "Umas três latinhas na sexta e no sábado. Ajuda a apagar."
+          },
+          {
+            "pergunta": "Numa semana comum, em que dias bebe e quanto?",
+            "resposta": "Três latinhas na sexta, três no sábado."
+          },
+          {
+            "pergunta": "Bebe só socialmente?",
+            "resposta": "Só socialmente.",
+            "serve": false
+          }
+        ]
+      },
+      {
+        "id": "fumo",
+        "rotulo": "Cigarro e outras drogas",
+        "pergunta": "Fuma ou usa alguma outra droga?",
+        "resposta": "Larguei o cigarro faz dez anos. O resto, nunca.",
+        "expressao": "neutro",
+        "secoes": [
+          "Hábitos de Vida"
+        ],
+        "outras": [
+          [
+            "Cigarro e drogas",
+            "Fuma ou já fumou? E outra droga?"
+          ]
+        ]
+      },
+      {
+        "id": "viagem",
+        "rotulo": "Viagens",
+        "pergunta": "Viajou nos últimos meses?",
+        "resposta": "Só dentro do ônibus.",
+        "expressao": "sorriso",
+        "secoes": [
+          "HDA",
+          "Hábitos de Vida"
+        ],
+        "outras": [
+          [
+            "Saiu da cidade?",
+            "Esteve fora da cidade nos últimos meses?"
+          ]
+        ]
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "tempo",
+      "sono",
+      "ronco",
+      "acomp",
+      "cochilo",
+      "humor",
+      "prazer",
+      "remedio",
+      "alcool"
+    ],
+    "principal": {
+      "Apneia obstrutiva do sono": {
+        "vale": 1
+      },
+      "Apneia obstrutiva do sono (confirmado)": {
+        "vale": 0.5,
+        "nota": "A direção está certa, mas quem confirma é a polissonografia."
+      },
+      "Sonolência a esclarecer": {
+        "vale": 0.5,
+        "nota": "Descreve bem, mas ronco, sonolência e pausas observadas já permitem nomear a suspeita."
+      }
+    },
+    "porque": "Ronco, sonolência diurna excessiva e pausas observadas. Dois dos três já definem a suspeita. Ele pesca todo mês: o que falta é vigília, não prazer.",
+    "diferenciais": {
+      "Episódio depressivo": {
+        "porque": "Cansaço, irritação e PHQ-9 de 10 lembram depressão, mas o prazer está preservado. Pode coexistir: reavaliar depois.",
+        "pista": [
+          "prazer",
+          "humor"
+        ]
+      },
+      "Sono insuficiente": {
+        "porque": "Quem acorda cedo para trabalhar dorme pouco, mas nove horas na folga não resolvem.",
+        "pista": [
+          "sono"
+        ]
+      },
+      "Uso de benzodiazepínico": {
+        "porque": "As gotas agravam o quadro, sem explicar as noites em que ele não as toma.",
+        "pista": [
+          "remedio"
+        ]
+      },
+      "Diabetes tipo 2": {
+        "porque": "Levanta para urinar e tem obesidade. A glicemia decide.",
+        "pista": [
+          "noite"
+        ]
+      },
+      "Hipotireoidismo": {
+        "porque": "Cansaço e ganho de peso. Sem frio nem constipação, o TSH decide.",
+        "pista": [
+          "tireoide"
+        ]
+      },
+      "Pressão a confirmar": {
+        "porque": "Uma medida de 148/94 mmHg pede outras duas, com 7 a 14 dias de intervalo. A apneia pode ser a causa.",
+        "pista": []
+      }
+    },
+    "seguranca": [
+      {
+        "texto": "perguntar sobre sono ao volante sem ameaçar o emprego dele",
+        "porque": "A primeira negativa vem do medo de perder o trabalho.",
+        "quando": {
+          "perguntou": [
+            "cochilo"
+          ]
+        }
+      },
+      {
+        "texto": "orientar a não dirigir com sono",
+        "porque": "É o risco mais urgente do caso, para ele e para os outros.",
+        "quando": {
+          "cuidado": [
+            "Orientar a não dirigir com sono"
+          ]
+        }
+      },
+      {
+        "texto": "parar o clonazepam emprestado",
+        "porque": "Relaxa a faringe e agrava a apneia. Duas ou três noites por semana dispensam retirada gradual.",
+        "quando": {
+          "mexeu": "Clonazepam"
+        }
+      },
+      {
+        "texto": "perguntar por mania antes do antidepressivo",
+        "porque": "Antidepressivo sozinho pode precipitar mania no transtorno bipolar.",
+        "quando": {
+          "qualquer": [
+            {
+              "perguntou": [
+                "energia"
+              ]
+            },
+            {
+              "sem_remedio": [
+                "Fluoxetina",
+                "Sertralina",
+                "Amitriptilina",
+                "Nortriptilina",
+                "Clomipramina"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "polissonografia",
+        "porque": "É o exame que confirma ou afasta a suspeita.",
+        "quando": {
+          "exame": [
+            "Polissonografia"
+          ]
+        }
+      },
+      {
+        "texto": "repetir a pressão em outro dia",
+        "porque": "Uma única medida de grau 1 não fecha o diagnóstico.",
+        "quando": {
+          "cuidado": [
+            "Repetir a pressão em outro dia"
+          ]
+        }
+      },
+      {
+        "texto": "glicemia e TSH",
+        "porque": "Afastam duas causas de cansaço.",
+        "quando": {
+          "exames": [
+            "Glicemia de jejum",
+            "TSH"
+          ]
+        }
+      },
+      {
+        "texto": "explicar por que não a fluoxetina agora",
+        "porque": "Negar sem explicar perde o paciente.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      },
+      {
+        "texto": "retorno em até duas semanas",
+        "porque": "Sonolência ao volante não espera a fila do exame.",
+        "quando": {
+          "retorno_max": 14
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "ISRS",
+        "porque": "Atrasa o diagnóstico, e insônia e disfunção sexual são reações comuns em bula.",
+        "quando": {
+          "remedio": [
+            "Fluoxetina",
+            "Sertralina"
+          ]
+        }
+      },
+      {
+        "texto": "clonazepam",
+        "porque": "Pode agravar a apneia, e a bula proíbe dirigir durante o tratamento.",
+        "quando": {
+          "remedio": [
+            "Clonazepam"
+          ]
+        }
+      },
+      {
+        "texto": "aumentar o clonazepam",
+        "porque": "Mais relaxamento da faringe e mais sono ao volante.",
+        "quando": {
+          "acao": {
+            "Clonazepam": [
+              "Aumentar"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "tricíclico",
+        "porque": "Seda alguém que já cochila ao volante e pode aumentar o peso.",
+        "quando": {
+          "remedio": [
+            "Amitriptilina",
+            "Nortriptilina",
+            "Clomipramina"
+          ]
+        }
+      },
+      {
+        "texto": "anti-hipertensivo hoje",
+        "porque": "Falta confirmar a pressão.",
+        "quando": {
+          "remedio": [
+            "Hidroclorotiazida",
+            "Anlodipino",
+            "Losartana"
+          ]
+        }
+      },
+      {
+        "texto": "vitaminas",
+        "porque": "Nada no quadro aponta carência.",
+        "quando": {
+          "remedio": [
+            "Polivitamínico"
+          ]
+        }
+      }
+    ],
+    "mapa": {
+      "Apneia obstrutiva do sono": [
+        "+acomp",
+        "+cochilo",
+        "+sono",
+        "+Boca e pescoço"
+      ],
+      "Episódio depressivo": [
+        "-prazer",
+        "-humor"
+      ],
+      "Sono insuficiente": [
+        "-sono"
+      ],
+      "Uso de benzodiazepínico": [
+        "+remedio"
+      ],
+      "Diabetes tipo 2": [
+        "+noite"
+      ],
+      "Hipotireoidismo": [
+        "-tireoide"
+      ],
+      "Pressão a confirmar": [
+        "+PA"
+      ]
+    }
+  },
+  "retorno": {
+    "temas": [
+      "Saúde",
+      "Vida"
+    ],
+    "perguntas": [
+      {
+        "id": "r_remedio",
+        "rotulo": "Uso dos remédios",
+        "pergunta": "Como tem tomado os remédios?"
+      },
+      {
+        "id": "r_efeitos",
+        "rotulo": "Efeitos ruins",
+        "pergunta": "Sentiu algo ruim desde a última vez?",
+        "outras": [
+          [
+            "O corpo e o remédio",
+            "Apareceu algum efeito ruim desde que nos vimos?"
+          ]
+        ]
+      },
+      {
+        "id": "r_sono",
+        "rotulo": "Sono",
+        "pergunta": "Como está o sono?",
+        "outras": [
+          [
+            "As noites",
+            "E as noites, como estão?"
+          ]
+        ]
+      },
+      {
+        "id": "r_humor",
+        "rotulo": "Humor e vontade",
+        "pergunta": "Como anda o humor? Voltou a fazer o que gosta?",
+        "outras": [
+          [
+            "Ânimo",
+            "E o ânimo? Tem feito as coisas de que gostava?"
+          ]
+        ]
+      },
+      {
+        "id": "r_morte",
+        "rotulo": "Pensamentos de morte",
+        "pergunta": "Os pensamentos de morte apareceram?",
+        "outras": [
+          [
+            "Quando pesa demais",
+            "E os pensamentos de morte, têm aparecido?"
+          ]
+        ]
+      },
+      {
+        "id": "r_energia",
+        "rotulo": "Energia demais",
+        "pergunta": "Teve dias de energia demais, quase sem dormir?",
+        "outras": [
+          [
+            "Dormir pouco",
+            "Teve noite de dormir quase nada e acordar com disposição de sobra?"
+          ]
+        ]
+      },
+      {
+        "id": "r_volante",
+        "rotulo": "Sono ao volante",
+        "pergunta": "Sentiu sono ao volante?"
+      }
+    ],
+    "criticas": {
+      "r_volante": "sono ao volante",
+      "r_remedio": "como toma os remédios",
+      "r_sono": "como está o sono"
+    },
+    "versoes": [
+      {
+        "nome": "sedado",
+        "quando": {
+          "remedio": [
+            "Amitriptilina",
+            "Nortriptilina",
+            "Clomipramina",
+            "Clonazepam"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Agora eu apago. O problema é acordar."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Toda noite.",
+            "neutro"
+          ],
+          "r_efeitos": [
+            "Boca seca. Fico mole até o almoço.",
+            "baixo"
+          ],
+          "r_sono": [
+            "Ela disse que fico muito tempo sem respirar.",
+            "baixo"
+          ],
+          "r_humor": [
+            "Nem vejo o dia passar.",
+            "baixo"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ],
+          "r_energia": [
+            "Não.",
+            "neutro"
+          ],
+          "r_volante": [
+            "Cochilei no ponto final, ônibus cheio.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_volante",
+            "r_remedio",
+            "r_sono"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre o volante",
+              "porque": "O risco continua até a sonolência estar controlada.",
+              "quando": {
+                "perguntou": [
+                  "r_volante"
+                ]
+              }
+            },
+            {
+              "texto": "orientar a não dirigir com sono",
+              "porque": "É o risco mais urgente do caso, para ele e para os outros.",
+              "quando": {
+                "cuidado": [
+                  "Orientar a não dirigir com sono"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "polissonografia",
+              "porque": "É o exame que confirma ou afasta a suspeita.",
+              "quando": {
+                "exame": [
+                  "Polissonografia"
+                ]
+              }
+            },
+            {
+              "texto": "suspender o sedativo",
+              "porque": "Ele agrava a obstrução e a sonolência.",
+              "quando": {
+                "sem_remedio": [
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina",
+                  "Clonazepam"
+                ]
+              }
+            },
+            {
+              "texto": "retorno em até duas semanas",
+              "porque": "O risco ao volante está maior.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "ISRS",
+              "porque": "Atrasa o diagnóstico, e insônia e disfunção sexual são reações comuns em bula.",
+              "quando": {
+                "remedio": [
+                  "Fluoxetina",
+                  "Sertralina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Apneia obstrutiva do sono": {
+              "vale": 1
+            },
+            "Apneia obstrutiva do sono (confirmado)": {
+              "vale": 0.5,
+              "nota": "A direção está certa, mas quem confirma é a polissonografia."
+            },
+            "Sonolência a esclarecer": {
+              "vale": 0.5,
+              "nota": "Descreve bem, mas ronco, sonolência e pausas observadas já permitem nomear a suspeita."
+            }
+          },
+          "porque": "O sedativo piorou o ronco e as pausas. Isso reforça a suspeita.",
+          "diferenciais": {
+            "Uso de benzodiazepínico": {
+              "porque": "Ou outro sedativo: foi ele que piorou o quadro.",
+              "pista": [
+                "r_remedio"
+              ]
+            },
+            "Hipertensão arterial": {
+              "porque": "Medidas altas em dias diferentes confirmam. A apneia está entre as causas de hipertensão secundária.",
+              "pista": []
+            }
+          }
+        },
+        "exame": {
+          "Estado geral": "Fala arrastada, olhos pesados. Orientado.",
+          "Epworth": "18 de 24.",
+          "PHQ-9": "12 de 27."
+        },
+        "pressao": {
+          "sistolica": 152,
+          "diastolica": 94,
+          "frequencia": 78
+        },
+        "balanca": "Balança: peso 103 kg, altura 1,72 m, IMC 34,8 kg/m²"
+      },
+      {
+        "nome": "isrs_cedo",
+        "quando": {
+          "tratamento": [
+            "Fluoxetina",
+            "Sertralina"
+          ],
+          "dias_max": 20
+        },
+        "falas": [
+          [
+            "neutro",
+            "Deu enjoo e eu durmo pior. Será que a dose é pouca?"
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Todo dia, cedo. E as gotas, às vezes.",
+            "neutro"
+          ],
+          "r_efeitos": [
+            "Enjoo. E dor de cabeça.",
+            "neutro"
+          ],
+          "r_sono": [
+            "Acordo toda hora.",
+            "baixo"
+          ],
+          "r_humor": [
+            "Irritado.",
+            "baixo"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ],
+          "r_energia": [
+            "Não. Só cansaço.",
+            "neutro"
+          ],
+          "r_volante": [
+            "Abro a janela e vou.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_volante",
+            "r_remedio",
+            "r_sono",
+            "r_morte",
+            "r_energia"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre o volante",
+              "porque": "O risco continua até a sonolência estar controlada.",
+              "quando": {
+                "perguntou": [
+                  "r_volante"
+                ]
+              }
+            },
+            {
+              "texto": "orientar a não dirigir com sono",
+              "porque": "É o risco mais urgente do caso, para ele e para os outros.",
+              "quando": {
+                "cuidado": [
+                  "Orientar a não dirigir com sono"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "polissonografia",
+              "porque": "É o exame que confirma ou afasta a suspeita.",
+              "quando": {
+                "exame": [
+                  "Polissonografia"
+                ]
+              }
+            },
+            {
+              "texto": "suspender o ISRS",
+              "porque": "Não há episódio depressivo que o justifique, e o sono piorou.",
+              "quando": {
+                "sem_remedio": [
+                  "Fluoxetina",
+                  "Sertralina"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "clonazepam",
+              "porque": "Pode agravar a apneia, e a bula proíbe dirigir durante o tratamento.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ]
+              }
+            },
+            {
+              "texto": "aumentar o clonazepam",
+              "porque": "Mais relaxamento da faringe e mais sono ao volante.",
+              "quando": {
+                "acao": {
+                  "Clonazepam": [
+                    "Aumentar"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "tricíclico",
+              "porque": "Seda alguém que já cochila ao volante e pode aumentar o peso.",
+              "quando": {
+                "remedio": [
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Apneia obstrutiva do sono": {
+              "vale": 1
+            },
+            "Apneia obstrutiva do sono (confirmado)": {
+              "vale": 0.5,
+              "nota": "A direção está certa, mas quem confirma é a polissonografia."
+            },
+            "Sonolência a esclarecer": {
+              "vale": 0.5,
+              "nota": "Descreve bem, mas ronco, sonolência e pausas observadas já permitem nomear a suspeita."
+            }
+          },
+          "porque": "O remédio não alcança a causa. O próximo passo é rever o diagnóstico, não a dose.",
+          "diferenciais": {
+            "Hipertensão arterial": {
+              "porque": "Medidas altas em dias diferentes confirmam. A apneia está entre as causas de hipertensão secundária.",
+              "pista": []
+            }
+          }
+        },
+        "exame": {
+          "Epworth": "15 de 24.",
+          "PHQ-9": "11 de 27."
+        },
+        "pressao": {
+          "sistolica": 150,
+          "diastolica": 92,
+          "frequencia": 78
+        },
+        "balanca": "Balança: peso 101 kg, altura 1,72 m, IMC 34,1 kg/m²"
+      },
+      {
+        "nome": "isrs_tarde",
+        "quando": {
+          "tratamento": [
+            "Fluoxetina",
+            "Sertralina"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Estou na mesma. E raspei o ônibus num poste."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Todo dia. Sem falhar.",
+            "neutro"
+          ],
+          "r_efeitos": [
+            "...Em casa, com a mulher, perdi a vontade.",
+            "baixo"
+          ],
+          "r_sono": [
+            "Igual. Ronco igual.",
+            "baixo"
+          ],
+          "r_humor": [
+            "Igual. Pescar eu pesco.",
+            "neutro"
+          ],
+          "r_morte": [
+            "Não. Mas o susto foi grande.",
+            "baixo"
+          ],
+          "r_energia": [
+            "Não.",
+            "neutro"
+          ],
+          "r_volante": [
+            "Foi por isso o poste. Ninguém se machucou.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_volante",
+            "r_remedio",
+            "r_sono",
+            "r_morte",
+            "r_energia"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre o volante",
+              "porque": "O risco continua até a sonolência estar controlada.",
+              "quando": {
+                "perguntou": [
+                  "r_volante"
+                ]
+              }
+            },
+            {
+              "texto": "orientar a não dirigir com sono",
+              "porque": "É o risco mais urgente do caso, para ele e para os outros.",
+              "quando": {
+                "cuidado": [
+                  "Orientar a não dirigir com sono"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "polissonografia",
+              "porque": "É o exame que confirma ou afasta a suspeita.",
+              "quando": {
+                "exame": [
+                  "Polissonografia"
+                ]
+              }
+            },
+            {
+              "texto": "rever o ISRS, sem aumentar a dose",
+              "porque": "A armadilha aqui é subir a dose de um remédio que trata outra doença.",
+              "quando": {
+                "sem_remedio": [
+                  "Fluoxetina",
+                  "Sertralina"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "clonazepam",
+              "porque": "Pode agravar a apneia, e a bula proíbe dirigir durante o tratamento.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ]
+              }
+            },
+            {
+              "texto": "aumentar o clonazepam",
+              "porque": "Mais relaxamento da faringe e mais sono ao volante.",
+              "quando": {
+                "acao": {
+                  "Clonazepam": [
+                    "Aumentar"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "tricíclico",
+              "porque": "Seda alguém que já cochila ao volante e pode aumentar o peso.",
+              "quando": {
+                "remedio": [
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Apneia obstrutiva do sono": {
+              "vale": 1
+            },
+            "Apneia obstrutiva do sono (confirmado)": {
+              "vale": 0.5,
+              "nota": "A direção está certa, mas quem confirma é a polissonografia."
+            },
+            "Sonolência a esclarecer": {
+              "vale": 0.5,
+              "nota": "Descreve bem, mas ronco, sonolência e pausas observadas já permitem nomear a suspeita."
+            }
+          },
+          "porque": "O PHQ-9 mal mudou porque o remédio não alcança a causa.",
+          "diferenciais": {
+            "Hipertensão arterial": {
+              "porque": "Medidas altas em dias diferentes confirmam. A apneia está entre as causas de hipertensão secundária.",
+              "pista": []
+            }
+          }
+        },
+        "exame": {
+          "Epworth": "15 de 24.",
+          "PHQ-9": "9 de 27."
+        },
+        "fechadas": {
+          "r_efeitos": {
+            "vinculo": 1,
+            "resposta": "Nada demais."
+          }
+        },
+        "pressao": {
+          "sistolica": 150,
+          "diastolica": 94,
+          "frequencia": 78
+        },
+        "balanca": "Balança: peso 101 kg, altura 1,72 m, IMC 34,1 kg/m²"
+      },
+      {
+        "nome": "cpap",
+        "quando": {
+          "depois_de": [
+            "exame_pronto",
+            "cpap"
+          ],
+          "cuidado": [
+            "Encaminhar ao especialista"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Dormi a noite toda. Minha mulher voltou pro quarto."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "O da pressão, de manhã.",
+            "neutro"
+          ],
+          "r_efeitos": [
+            "A máscara marca o rosto. Só.",
+            "neutro"
+          ],
+          "r_sono": [
+            "Uso o aparelho toda noite.",
+            "sorriso"
+          ],
+          "r_humor": [
+            "Outro homem.",
+            "sorriso"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ],
+          "r_energia": [
+            "Energia normal, de quem dormiu.",
+            "sorriso"
+          ],
+          "r_volante": [
+            "Não dirigi ainda. Já posso voltar?",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_volante",
+            "r_remedio",
+            "r_sono"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre o volante",
+              "porque": "A volta a dirigir depende da sonolência controlada.",
+              "quando": {
+                "perguntou": [
+                  "r_volante"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar que o aparelho é de uso contínuo",
+              "porque": "Parar traz o quadro de volta.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "clonazepam",
+              "porque": "Pode agravar a apneia, e a bula proíbe dirigir durante o tratamento.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ]
+              }
+            },
+            {
+              "texto": "aumentar o clonazepam",
+              "porque": "Mais relaxamento da faringe e mais sono ao volante.",
+              "quando": {
+                "acao": {
+                  "Clonazepam": [
+                    "Aumentar"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "tricíclico",
+              "porque": "Seda alguém que já cochila ao volante e pode aumentar o peso.",
+              "quando": {
+                "remedio": [
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Apneia obstrutiva do sono (confirmado)": {
+              "vale": 1
+            },
+            "Apneia obstrutiva do sono": {
+              "vale": 0.7,
+              "nota": "O exame já confirmou: pode marcar como confirmado."
+            }
+          },
+          "porque": "Tratada a causa, a sonolência e o humor melhoraram juntos.",
+          "nota": "No jogo, a fila do CPAP andou. Um parecer de 2026 do Rio de Janeiro não o encontrou na dispensação local do SUS."
+        },
+        "exame": {
+          "Epworth": "7 de 24.",
+          "PHQ-9": "4 de 27."
+        },
+        "pressao": {
+          "sistolica": 134,
+          "diastolica": 84,
+          "frequencia": 78
+        },
+        "balanca": "Balança: peso 98 kg, altura 1,72 m, IMC 33,1 kg/m²",
+        "falhou": [
+          "Peso, sono e atividade física",
+          "Orientar sobre o álcool"
+        ]
+      },
+      {
+        "nome": "exame_pronto",
+        "quando": {
+          "desde_exame": [
+            "Polissonografia",
+            70
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Fiz o exame dos fios na cabeça. Trouxe o papel."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Só o que foi passado.",
+            "neutro"
+          ],
+          "r_efeitos": [
+            "Nada.",
+            "neutro"
+          ],
+          "r_sono": [
+            "Cansado do mesmo jeito.",
+            "baixo"
+          ],
+          "r_humor": [
+            "Vou levando.",
+            "neutro"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ],
+          "r_energia": [
+            "Não.",
+            "neutro"
+          ],
+          "r_volante": [
+            "Sigo na garagem.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_volante",
+            "r_remedio",
+            "r_sono"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre o volante",
+              "porque": "O risco continua até a sonolência estar controlada.",
+              "quando": {
+                "perguntou": [
+                  "r_volante"
+                ]
+              }
+            },
+            {
+              "texto": "orientar a não dirigir com sono",
+              "porque": "É o risco mais urgente do caso, para ele e para os outros.",
+              "quando": {
+                "cuidado": [
+                  "Orientar a não dirigir com sono"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "encaminhar ao especialista para o CPAP",
+              "porque": "É o tratamento indicado para a apneia grave.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "ISRS",
+              "porque": "Atrasa o diagnóstico, e insônia e disfunção sexual são reações comuns em bula.",
+              "quando": {
+                "remedio": [
+                  "Fluoxetina",
+                  "Sertralina"
+                ]
+              }
+            },
+            {
+              "texto": "clonazepam",
+              "porque": "Pode agravar a apneia, e a bula proíbe dirigir durante o tratamento.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ]
+              }
+            },
+            {
+              "texto": "aumentar o clonazepam",
+              "porque": "Mais relaxamento da faringe e mais sono ao volante.",
+              "quando": {
+                "acao": {
+                  "Clonazepam": [
+                    "Aumentar"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "tricíclico",
+              "porque": "Seda alguém que já cochila ao volante e pode aumentar o peso.",
+              "quando": {
+                "remedio": [
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Apneia obstrutiva do sono (confirmado)": {
+              "vale": 1
+            },
+            "Apneia obstrutiva do sono": {
+              "vale": 0.7,
+              "nota": "O exame já confirmou: pode marcar como confirmado."
+            }
+          },
+          "porque": "São 38 eventos por hora, e acima de 30 é grave.",
+          "nota": "No jogo, os prazos de fila são inventados."
+        },
+        "exame": {
+          "Epworth": "14 de 24.",
+          "PHQ-9": "8 de 27."
+        },
+        "pressao": {
+          "sistolica": 144,
+          "diastolica": 90,
+          "frequencia": 78
+        },
+        "balanca": "Balança: peso 100 kg, altura 1,72 m, IMC 33,8 kg/m²"
+      },
+      {
+        "nome": "no_caminho",
+        "quando": {
+          "exame": [
+            "Polissonografia"
+          ],
+          "sem_remedio": [
+            "Fluoxetina",
+            "Sertralina",
+            "Amitriptilina",
+            "Nortriptilina",
+            "Clomipramina",
+            "Clonazepam"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "A cabeça pesa menos de manhã. Mas o sono continua."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Nenhum. Nem as gotas.",
+            "neutro"
+          ],
+          "r_efeitos": [
+            "No começo, demorei a pegar no sono.",
+            "neutro"
+          ],
+          "r_sono": [
+            "Ela diz que ronco igual, engasgo menos.",
+            "neutro"
+          ],
+          "r_humor": [
+            "Melhor. A mulher parou de reclamar.",
+            "sorriso"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ],
+          "r_energia": [
+            "Não.",
+            "neutro"
+          ],
+          "r_volante": [
+            "Estou na garagem, no serviço interno.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_volante",
+            "r_remedio",
+            "r_sono"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre o volante",
+              "porque": "O risco continua até a sonolência estar controlada.",
+              "quando": {
+                "perguntou": [
+                  "r_volante"
+                ]
+              }
+            },
+            {
+              "texto": "orientar a não dirigir com sono",
+              "porque": "É o risco mais urgente do caso, para ele e para os outros.",
+              "quando": {
+                "cuidado": [
+                  "Orientar a não dirigir com sono"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "tratar a pressão, já confirmada",
+              "porque": "Remédio, hábitos ou os dois: depende do risco cardiovascular.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Hidroclorotiazida",
+                      "Anlodipino",
+                      "Losartana"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Peso, sono e atividade física"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "ISRS",
+              "porque": "Atrasa o diagnóstico, e insônia e disfunção sexual são reações comuns em bula.",
+              "quando": {
+                "remedio": [
+                  "Fluoxetina",
+                  "Sertralina"
+                ]
+              }
+            },
+            {
+              "texto": "clonazepam",
+              "porque": "Pode agravar a apneia, e a bula proíbe dirigir durante o tratamento.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ]
+              }
+            },
+            {
+              "texto": "aumentar o clonazepam",
+              "porque": "Mais relaxamento da faringe e mais sono ao volante.",
+              "quando": {
+                "acao": {
+                  "Clonazepam": [
+                    "Aumentar"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "tricíclico",
+              "porque": "Seda alguém que já cochila ao volante e pode aumentar o peso.",
+              "quando": {
+                "remedio": [
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Apneia obstrutiva do sono": {
+              "vale": 1
+            },
+            "Apneia obstrutiva do sono (confirmado)": {
+              "vale": 0.5,
+              "nota": "A direção está certa, mas quem confirma é a polissonografia."
+            },
+            "Sonolência a esclarecer": {
+              "vale": 0.5,
+              "nota": "Descreve bem, mas ronco, sonolência e pausas observadas já permitem nomear a suspeita."
+            }
+          },
+          "porque": "A suspeita se mantém. Falta o exame.",
+          "diferenciais": {
+            "Hipertensão arterial": {
+              "porque": "Medidas altas em dias diferentes confirmam. A apneia está entre as causas de hipertensão secundária.",
+              "pista": []
+            }
+          }
+        },
+        "chegou": [
+          "Enfermagem, há uma semana: PA 150/92 mmHg."
+        ],
+        "exame": {
+          "Epworth": "13 de 24.",
+          "PHQ-9": "8 de 27."
+        },
+        "pressao": {
+          "sistolica": 148,
+          "diastolica": 90,
+          "frequencia": 78
+        },
+        "balanca": "Balança: peso 100 kg, altura 1,72 m, IMC 33,8 kg/m²"
+      },
+      {
+        "nome": "na_mesma",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Continuo igual."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Só as gotas da mulher.",
+            "neutro"
+          ],
+          "r_efeitos": [
+            "Não tomei nada pra sentir.",
+            "neutro"
+          ],
+          "r_sono": [
+            "Durmo e acordo cansado.",
+            "baixo"
+          ],
+          "r_humor": [
+            "Sem paciência.",
+            "baixo"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ],
+          "r_energia": [
+            "Não.",
+            "neutro"
+          ],
+          "r_volante": [
+            "...No semáforo, de novo.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_volante",
+            "r_remedio",
+            "r_sono"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre o volante",
+              "porque": "O risco continua até a sonolência estar controlada.",
+              "quando": {
+                "perguntou": [
+                  "r_volante"
+                ]
+              }
+            },
+            {
+              "texto": "orientar a não dirigir com sono",
+              "porque": "É o risco mais urgente do caso, para ele e para os outros.",
+              "quando": {
+                "cuidado": [
+                  "Orientar a não dirigir com sono"
+                ]
+              }
+            },
+            {
+              "texto": "parar o clonazepam emprestado",
+              "porque": "Relaxa a faringe e agrava a apneia. Duas ou três noites por semana dispensam retirada gradual.",
+              "quando": {
+                "mexeu": "Clonazepam"
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "polissonografia",
+              "porque": "É o exame que confirma ou afasta a suspeita.",
+              "quando": {
+                "exame": [
+                  "Polissonografia"
+                ]
+              }
+            },
+            {
+              "texto": "retorno em até duas semanas",
+              "porque": "O risco ao volante continua.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "ISRS",
+              "porque": "Atrasa o diagnóstico, e insônia e disfunção sexual são reações comuns em bula.",
+              "quando": {
+                "remedio": [
+                  "Fluoxetina",
+                  "Sertralina"
+                ]
+              }
+            },
+            {
+              "texto": "clonazepam",
+              "porque": "Pode agravar a apneia, e a bula proíbe dirigir durante o tratamento.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ]
+              }
+            },
+            {
+              "texto": "aumentar o clonazepam",
+              "porque": "Mais relaxamento da faringe e mais sono ao volante.",
+              "quando": {
+                "acao": {
+                  "Clonazepam": [
+                    "Aumentar"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "tricíclico",
+              "porque": "Seda alguém que já cochila ao volante e pode aumentar o peso.",
+              "quando": {
+                "remedio": [
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Apneia obstrutiva do sono": {
+              "vale": 1
+            },
+            "Apneia obstrutiva do sono (confirmado)": {
+              "vale": 0.5,
+              "nota": "A direção está certa, mas quem confirma é a polissonografia."
+            },
+            "Sonolência a esclarecer": {
+              "vale": 0.5,
+              "nota": "Descreve bem, mas ronco, sonolência e pausas observadas já permitem nomear a suspeita."
+            }
+          },
+          "porque": "A causa continua sem investigação.",
+          "diferenciais": {
+            "Hipertensão arterial": {
+              "porque": "Medidas altas em dias diferentes confirmam. A apneia está entre as causas de hipertensão secundária.",
+              "pista": []
+            }
+          }
+        },
+        "exame": {
+          "Epworth": "16 de 24.",
+          "PHQ-9": "10 de 27."
+        },
+        "pressao": {
+          "sistolica": 150,
+          "diastolica": 94,
+          "frequencia": 78
+        },
+        "balanca": "Balança: peso 102 kg, altura 1,72 m, IMC 34,5 kg/m²"
+      }
+    ]
+  },
+  "braco": {
+    "circunferencia": 37,
+    "som": 0.75
+  }
+}

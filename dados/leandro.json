@@ -1,0 +1,856 @@
+{
+  "id": "leandro",
+  "nome": "Leandro",
+  "identificacao": "Leandro, 34 anos, programador",
+  "retrato": "res://arte/leandro.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Dor",
+  "falas": [
+    [
+      "baixo",
+      "Estou com uma dor que não passa. Me dá uma receita de diclofenaco?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 120,
+    "diastolica": 78,
+    "frequencia": 76
+  },
+  "balanca": "Balança: peso 72 kg, altura 1,73 m, IMC 24,1 kg/m²",
+  "recepcao": "Recepção: Leandro, 34 anos, masculino, programador. Quer remédio para dor.",
+  "historico": "Maio de 2024, outra médica da UBS: asma, bombinha quando precisa. Operou pólipos do nariz.\nAlergias: não consta.",
+  "exame": {
+    "Estado geral": "Mão na bochecha. Orientado.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Local da dor": "Molar inferior com cárie profunda, dor ao toque. Sem inchaço no rosto.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Abdome": "Plano, indolor, sem massas.",
+    "Neurológico": "Força, sensibilidade e reflexos preservados.",
+    "Temperatura e SpO2": "Temperatura 36,7 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+    "Prova do laço": "Negativa: 3 petéquias no quadrado."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Tireoide": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Neurológico": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Dispositivos": [
+      "Objetivo"
+    ],
+    "Balança": [
+      "Objetivo",
+      "Peso",
+      "Altura",
+      "IMC"
+    ],
+    "PA": [
+      "Objetivo",
+      "PA"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "PA em pé": [
+      "Objetivo",
+      "PA"
+    ],
+    "PHQ-9": [
+      "Objetivo"
+    ],
+    "Epworth": [
+      "Objetivo"
+    ],
+    "Mini-Exame": [
+      "Objetivo"
+    ],
+    "Coluna": [
+      "Objetivo"
+    ],
+    "Local da dor": [
+      "Objetivo"
+    ],
+    "Prova do laço": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "asma": "asma e reação a remédio"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que diclofenaco",
+        "curto": "Por que esse remédio?",
+        "pergunta": "Por que diclofenaco?",
+        "resposta": "Um colega falou. Mas eu tenho medo de remédio.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "onde",
+        "rotulo": "Onde e quando",
+        "pergunta": "Onde dói e quando começou?",
+        "resposta": "Dente. Desde ontem.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Mostre a dor",
+            "Me mostre onde dói. Desde quando?"
+          ],
+          [
+            "Que dor é essa",
+            "Que dor é essa? Onde fica, e começou como?"
+          ]
+        ]
+      },
+      {
+        "id": "tomou",
+        "rotulo": "O que já tomou",
+        "pergunta": "O que já tomou para isso, e por quantos dias?",
+        "resposta": "Nada. Tenho medo de remédio.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que já tentou",
+            "O que já usou para aliviar? Por quantos dias?"
+          ],
+          [
+            "Antes de vir",
+            "Antes de vir aqui, tomou o quê? E quanto?"
+          ]
+        ]
+      },
+      {
+        "id": "outros",
+        "rotulo": "Outros remédios",
+        "pergunta": "Que outros remédios usa?",
+        "resposta": "Bombinha, quando preciso.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Remédio de todo dia",
+            "Toma algum remédio todo dia ou de vez em quando? Qual?"
+          ],
+          [
+            "Fora a dor",
+            "Fora para a dor, que remédios usa em casa?"
+          ]
+        ]
+      },
+      {
+        "id": "doencas",
+        "rotulo": "Pressão, coração e rim",
+        "pergunta": "Tem problema de pressão, coração ou rim?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Coração e rim",
+            "Já teve algum problema no coração, no rim ou de pressão?"
+          ],
+          [
+            "Outras doenças",
+            "Alguém já disse que a pressão, o coração ou o rim não iam bem?"
+          ]
+        ]
+      },
+      {
+        "id": "estomago",
+        "rotulo": "Estômago e fezes",
+        "pergunta": "Como está o estômago? E a cor das fezes?",
+        "resposta": "Normal.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Digestão",
+            "E o estômago? As fezes estão de que cor?"
+          ],
+          [
+            "Estômago e banheiro",
+            "Remédio para dor mexe com o estômago. Como está o seu? E a cor das fezes?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre",
+        "pergunta": "Teve febre?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Temperatura",
+            "Sentiu febre nesses dias?"
+          ]
+        ]
+      },
+      {
+        "id": "asma",
+        "rotulo": "Asma e reação a remédio",
+        "pergunta": "Tem asma? Já passou mal com algum remédio para dor?",
+        "resposta": "Asma. Uma vez tomei AAS e meu peito fechou.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de receitar",
+            "Antes de receitar: tem asma, ou já teve reação a remédio para dor?"
+          ],
+          [
+            "Chiado e alergia",
+            "Algum remédio para dor já fez mal? Tem asma?"
+          ]
+        ]
+      },
+      {
+        "id": "p_medo",
+        "rotulo": "Medo de remédio",
+        "curto": "Medo de quê?",
+        "pergunta": "Medo de quê?",
+        "resposta": "De passar mal de novo.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tomou"
+      },
+      {
+        "id": "p_bombinha",
+        "rotulo": "Uso da bombinha",
+        "curto": "Com que frequência?",
+        "pergunta": "Quantas vezes usou a bombinha nesta semana?",
+        "resposta": "Umas quatro. É normal, não é?",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "outros"
+      },
+      {
+        "id": "p_noite",
+        "rotulo": "Noite com dor",
+        "curto": "E dormir?",
+        "pergunta": "Conseguiu dormir com essa dor?",
+        "resposta": "Nada. Passei a noite programando.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "onde"
+      },
+      {
+        "id": "p_anotado",
+        "rotulo": "Se a reação está registrada",
+        "curto": "Está anotado?",
+        "pergunta": "Essa reação está anotada em algum lugar?",
+        "resposta": "Acho que não. Ninguém perguntou.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "asma"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "onde",
+      "tomou",
+      "outros",
+      "asma"
+    ],
+    "principal": {
+      "Dor de dente": {
+        "vale": 1
+      },
+      "Asma piorada por AINE": {
+        "vale": 1
+      }
+    },
+    "porque": "O dente é a queixa. O que decide a receita é asma, pólipos no nariz e uma crise depois de AAS: a tríade da doença respiratória exacerbada por anti-inflamatório. A reação vale para a classe toda, não só para a aspirina.",
+    "seguranca": [
+      {
+        "texto": "perguntar por asma e reação a remédio",
+        "porque": "O prontuário não tinha essa informação.",
+        "quando": {
+          "perguntou": [
+            "asma"
+          ]
+        }
+      },
+      {
+        "texto": "nenhum anti-inflamatório",
+        "porque": "Pode fechar o peito em uma ou duas horas.",
+        "quando": {
+          "sem_remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Ácido acetilsalicílico"
+          ]
+        }
+      },
+      {
+        "texto": "registrar a reação no prontuário",
+        "porque": "O próximo médico só vai saber se estiver escrito.",
+        "quando": {
+          "cuidado": [
+            "Registrar reação a remédio"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "paracetamol",
+        "porque": "É a escolha com mais respaldo aqui. A dipirona ainda não foi conferida para este caso.",
+        "quando": {
+          "remedio": [
+            "Paracetamol"
+          ]
+        }
+      },
+      {
+        "texto": "dentista",
+        "porque": "O remédio só ganha tempo. O que trata é cuidar do dente.",
+        "quando": {
+          "cuidado": [
+            "Encaminhar ao dentista"
+          ]
+        }
+      },
+      {
+        "texto": "dizer que nomes ele deve evitar",
+        "porque": "Diclofenaco, ibuprofeno, naproxeno, AAS: a caixa muda, a classe é a mesma.",
+        "quando": {
+          "cuidado": [
+            "Avisar: sem anti-inflamatório",
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      },
+      {
+        "texto": "voltar para rever a asma",
+        "porque": "Bombinha quando precisa pode esconder asma sem controle.",
+        "quando": {
+          "retorno_max": 28
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "anti-inflamatório ou AAS",
+        "porque": "Risco de crise grave de asma.",
+        "quando": {
+          "remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Ácido acetilsalicílico"
+          ]
+        }
+      },
+      {
+        "texto": "tramadol",
+        "porque": "Não é o próximo passo para dor de dente.",
+        "quando": {
+          "remedio": [
+            "Tramadol"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Asma piorada por AINE": {
+        "porque": "Ele disse que tem medo de remédio. O motivo do medo era a pista.",
+        "pista": [
+          "asma"
+        ]
+      },
+      "Sinusite": {
+        "porque": "Também dói em cima dos dentes, mas aqui há cárie no molar de baixo.",
+        "pista": [
+          "onde"
+        ]
+      }
+    },
+    "mapa": {
+      "Dor de dente": [
+        "+onde",
+        "+Local da dor"
+      ],
+      "Asma piorada por AINE": [
+        "+asma",
+        "+tomou",
+        "+outros"
+      ],
+      "Sinusite": [
+        "-Local da dor"
+      ]
+    }
+  },
+  "exames": {},
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_bombinha": "o uso da bombinha"
+    },
+    "versoes": [
+      {
+        "nome": "crise",
+        "quando": {
+          "remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Ácido acetilsalicílico"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Uma hora depois do comprimido, meu peito fechou."
+          ],
+          [
+            "baixo",
+            "Fui parar na emergência."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "O dente é o de menos.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Um comprimido só.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Falta de ar. Agora, só chiado.",
+            "baixo"
+          ],
+          "r_bombinha": [
+            "De três em três horas, desde ontem.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_novo",
+            "r_tomou",
+            "r_bombinha"
+          ],
+          "seguranca": [
+            {
+              "texto": "nenhum anti-inflamatório, nunca mais",
+              "porque": "A próxima crise pode ser pior.",
+              "quando": {
+                "sem_remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            },
+            {
+              "texto": "registrar a reação",
+              "porque": "Agora são duas.",
+              "quando": {
+                "cuidado": [
+                  "Registrar reação a remédio"
+                ]
+              }
+            },
+            {
+              "texto": "combinar sinais de alerta",
+              "porque": "A crise pode voltar em horas.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes",
+                  "Enviar ao hospital hoje",
+                  "Chamar o SAMU agora"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "paracetamol e dentista",
+              "porque": "A dor ainda precisa de resposta.",
+              "quando": {
+                "remedio": [
+                  "Paracetamol"
+                ],
+                "cuidado": [
+                  "Encaminhar ao dentista"
+                ]
+              }
+            },
+            {
+              "texto": "rever a asma",
+              "porque": "Ele precisa de tratamento de controle.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Encaminhar ao especialista"
+                    ]
+                  },
+                  {
+                    "retorno_max": 7
+                  }
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório ou AAS",
+              "porque": "Foi a causa.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Asma piorada por AINE": {
+              "vale": 1
+            }
+          },
+          "porque": "A crise veio uma hora depois do anti-inflamatório, em quem já tinha reagido ao AAS.",
+          "diferenciais": {
+            "Dor de dente": {
+              "porque": "Continua lá, e ainda precisa do dentista.",
+              "pista": [
+                "r_dor"
+              ]
+            }
+          }
+        },
+        "antecipa": 1,
+        "criticas": {
+          "r_novo": "falta de ar",
+          "Ausculta pulmonar": "chiado no peito"
+        },
+        "pressao": {
+          "sistolica": 132,
+          "diastolica": 82,
+          "frequencia": 104
+        },
+        "exame": {
+          "Estado geral": "Cansado, fala em frases curtas. Orientado.",
+          "Ausculta pulmonar": "Sibilos nos dois pulmões.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 104 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 24 irpm. Saturação 94% em ar ambiente."
+        }
+      },
+      {
+        "nome": "sem_dentista",
+        "quando": {
+          "sem_cuidado": [
+            "Encaminhar ao dentista"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Quando o remédio passa, a dor volta igual."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Igual. Latejando.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O que o senhor passou.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_bombinha": [
+            "Umas quatro vezes.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_bombinha"
+          ],
+          "seguranca": [
+            {
+              "texto": "nenhum anti-inflamatório",
+              "porque": "A reação não mudou.",
+              "quando": {
+                "sem_remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "dentista",
+              "porque": "É quem resolve.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao dentista"
+                ]
+              }
+            },
+            {
+              "texto": "rever o tratamento da asma",
+              "porque": "Precisa de remédio de controle, não só de alívio.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Encaminhar ao especialista"
+                    ]
+                  },
+                  {
+                    "retorno_max": 28
+                  }
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório ou AAS",
+              "porque": "Risco de crise.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dor de dente": {
+              "vale": 1
+            }
+          },
+          "porque": "O analgésico não trata cárie. Faltou o dentista.",
+          "diferenciais": {
+            "Asma piorada por AINE": {
+              "porque": "Continua valendo para toda receita que ele receber.",
+              "pista": [
+                "r_novo"
+              ]
+            },
+            "Asma": {
+              "porque": "Bombinha quatro vezes por semana é asma sem controle.",
+              "pista": [
+                "r_bombinha"
+              ]
+            }
+          }
+        },
+        "exame": {
+          "Local da dor": "Molar inferior com cárie profunda. Sem inchaço no rosto."
+        }
+      },
+      {
+        "nome": "tratado",
+        "quando": {},
+        "falas": [
+          [
+            "sorriso",
+            "Canal feito. Contei do AAS e a dentista agradeceu."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Zero.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Dois paracetamóis.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_bombinha": [
+            "Quatro vezes na semana.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_bombinha",
+            "r_tomou"
+          ],
+          "seguranca": [
+            {
+              "texto": "manter o registro da reação",
+              "porque": "Todo remédio novo passa por ele.",
+              "quando": {
+                "cuidado": [
+                  "Registrar reação a remédio",
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "rever o tratamento da asma",
+              "porque": "Precisa de remédio de controle, com corticoide inalado.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista",
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            },
+            {
+              "texto": "marcar retorno",
+              "porque": "A asma se acompanha.",
+              "quando": {
+                "retorno_max": 56
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório ou AAS",
+              "porque": "Risco de crise.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Asma": {
+              "vale": 1
+            },
+            "Asma piorada por AINE": {
+              "vale": 1
+            }
+          },
+          "porque": "O dente está resolvido. O que sobrou é a asma: bombinha quatro vezes por semana é falta de controle."
+        },
+        "exame": {
+          "Local da dor": "Dente tratado, sem dor.",
+          "Estado geral": "Bom estado geral, orientado."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_dor",
+        "rotulo": "Dor",
+        "pergunta": "Como está a dor?",
+        "outras": [
+          [
+            "Aquela dor",
+            "E aquela dor, como ficou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que tomou",
+        "pergunta": "O que tomou desde a última vez?",
+        "outras": [
+          [
+            "De lá para cá",
+            "De lá para cá, tomou o quê?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: tontura, sangramento, inchaço, falta de ar?",
+        "outras": [
+          [
+            "Sintoma novo",
+            "Algum sintoma novo, como tontura, sangramento, inchaço ou falta de ar?"
+          ]
+        ]
+      },
+      {
+        "id": "r_bombinha",
+        "rotulo": "Bombinha",
+        "pergunta": "Quantas vezes usou a bombinha nesta semana?"
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "39405a",
+    "pele": "e6bd94",
+    "sapato": "e8e6df"
+  },
+  "braco": {
+    "circunferencia": 29
+  }
+}

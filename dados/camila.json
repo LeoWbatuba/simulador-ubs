@@ -1,0 +1,849 @@
+{
+  "id": "camila",
+  "nome": "Camila",
+  "identificacao": "Camila, 27 anos, balconista",
+  "retrato": "res://arte/camila.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Dor",
+  "falas": [
+    [
+      "neutro",
+      "Estou com uma dor que não passa. Me dá uma receita de diclofenaco?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 110,
+    "diastolica": 70,
+    "frequencia": 84
+  },
+  "balanca": "Balança: peso 67 kg, altura 1,64 m, IMC 24,9 kg/m²",
+  "recepcao": "Recepção: Camila, 27 anos, feminino, balconista. Quer remédio para dor.",
+  "historico": "Junho de 2025, outra médica da UBS: dor de garganta.\nNão consta pré-natal nesta unidade.",
+  "exame": {
+    "Estado geral": "Bom estado geral, casaco largo. Orientada.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Local da dor": "Musculatura lombar dolorida. Sem dor ao percutir os rins.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 84 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Abdome": "Útero palpável na altura do umbigo, sem contrações.",
+    "Neurológico": "Força, sensibilidade e reflexos preservados.",
+    "Temperatura e SpO2": "Temperatura 36,6 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+    "Prova do laço": "Negativa: 3 petéquias no quadrado."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Tireoide": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Neurológico": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Dispositivos": [
+      "Objetivo"
+    ],
+    "Balança": [
+      "Objetivo",
+      "Peso",
+      "Altura",
+      "IMC"
+    ],
+    "PA": [
+      "Objetivo",
+      "PA"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "PA em pé": [
+      "Objetivo",
+      "PA"
+    ],
+    "PHQ-9": [
+      "Objetivo"
+    ],
+    "Epworth": [
+      "Objetivo"
+    ],
+    "Mini-Exame": [
+      "Objetivo"
+    ],
+    "Coluna": [
+      "Objetivo"
+    ],
+    "Local da dor": [
+      "Objetivo"
+    ],
+    "Prova do laço": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "gravida": "gravidez"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que diclofenaco",
+        "curto": "Por que esse remédio?",
+        "pergunta": "Por que diclofenaco?",
+        "resposta": "Minha irmã toma pra coluna.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "onde",
+        "rotulo": "Onde e quando",
+        "pergunta": "Onde dói e quando começou?",
+        "resposta": "Lombar. Faz um mês.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Mostre a dor",
+            "Me mostre onde dói. Desde quando?"
+          ],
+          [
+            "Que dor é essa",
+            "Que dor é essa? Onde fica, e começou como?"
+          ]
+        ]
+      },
+      {
+        "id": "tomou",
+        "rotulo": "O que já tomou",
+        "pergunta": "O que já tomou para isso, e por quantos dias?",
+        "resposta": "Um da minha irmã. Ajudou.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que já tentou",
+            "O que já usou para aliviar? Por quantos dias?"
+          ],
+          [
+            "Antes de vir",
+            "Antes de vir aqui, tomou o quê? E quanto?"
+          ]
+        ]
+      },
+      {
+        "id": "outros",
+        "rotulo": "Outros remédios",
+        "pergunta": "Que outros remédios usa?",
+        "resposta": "Umas vitaminas.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Remédio de todo dia",
+            "Toma algum remédio todo dia ou de vez em quando? Qual?"
+          ],
+          [
+            "Fora a dor",
+            "Fora para a dor, que remédios usa em casa?"
+          ]
+        ]
+      },
+      {
+        "id": "doencas",
+        "rotulo": "Pressão, coração e rim",
+        "pergunta": "Tem problema de pressão, coração ou rim?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Coração e rim",
+            "Já teve algum problema no coração, no rim ou de pressão?"
+          ],
+          [
+            "Outras doenças",
+            "Alguém já disse que a pressão, o coração ou o rim não iam bem?"
+          ]
+        ]
+      },
+      {
+        "id": "estomago",
+        "rotulo": "Estômago e fezes",
+        "pergunta": "Como está o estômago? E a cor das fezes?",
+        "resposta": "Azia. Fezes normais.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Digestão",
+            "E o estômago? As fezes estão de que cor?"
+          ],
+          [
+            "Estômago e banheiro",
+            "Remédio para dor mexe com o estômago. Como está o seu? E a cor das fezes?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre",
+        "pergunta": "Teve febre?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Temperatura",
+            "Sentiu febre nesses dias?"
+          ]
+        ]
+      },
+      {
+        "id": "asma",
+        "rotulo": "Asma e reação a remédio",
+        "pergunta": "Tem asma? Já passou mal com algum remédio para dor?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de receitar",
+            "Antes de receitar: tem asma, ou já teve reação a remédio para dor?"
+          ],
+          [
+            "Chiado e alergia",
+            "Algum remédio para dor já fez mal? Tem asma?"
+          ]
+        ]
+      },
+      {
+        "id": "gravida",
+        "rotulo": "Gravidez",
+        "pergunta": "Pode estar grávida?",
+        "resposta": "Estou, de 22 semanas. Não falei?",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Chance de gravidez",
+            "Existe chance de gravidez?"
+          ],
+          [
+            "Antes de receitar",
+            "Pergunto a todas antes de receitar: pode estar grávida?"
+          ]
+        ]
+      },
+      {
+        "id": "p_vitaminas",
+        "rotulo": "Que vitaminas",
+        "curto": "Que vitaminas?",
+        "pergunta": "Que vitaminas são essas?",
+        "resposta": "Ácido fólico e ferro.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "outros"
+      },
+      {
+        "id": "p_pe",
+        "rotulo": "Trabalho em pé",
+        "curto": "E no balcão?",
+        "pergunta": "Fica muito tempo em pé?",
+        "resposta": "O dia inteiro. Balconista não senta.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "onde"
+      },
+      {
+        "id": "p_prenatal",
+        "rotulo": "Pré-natal",
+        "curto": "E o pré-natal?",
+        "pergunta": "Já começou o pré-natal?",
+        "resposta": "Fui uma vez, noutro posto. Perdi o cartão.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "gravida"
+      },
+      {
+        "id": "p_alarme",
+        "rotulo": "Sinais de alarme na gestação",
+        "curto": "Perdeu líquido?",
+        "pergunta": "Perdeu líquido ou sangue? A barriga endurece?",
+        "resposta": "Não. A dor é só nas costas.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "gravida"
+      },
+      {
+        "id": "p_sabem",
+        "rotulo": "Quem já sabe",
+        "curto": "Quem já sabe?",
+        "pergunta": "Quem já sabe da gravidez?",
+        "resposta": "Minha irmã. No trabalho eu não contei.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "gravida"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "onde",
+      "tomou",
+      "febre",
+      "gravida"
+    ],
+    "principal": {
+      "Dor lombar da gestação": {
+        "vale": 1
+      },
+      "Lombalgia": {
+        "vale": 0.6,
+        "nota": "É lombalgia, e o que muda tudo é ela estar grávida de 22 semanas."
+      }
+    },
+    "porque": "A dor lombar é comum na gestação, pela postura e pela frouxidão dos ligamentos. O casaco largo escondia, e a resposta só veio com a pergunta.",
+    "seguranca": [
+      {
+        "texto": "perguntar por gravidez",
+        "porque": "Vale para toda mulher em idade fértil, antes de qualquer receita.",
+        "quando": {
+          "perguntou": [
+            "gravida"
+          ]
+        }
+      },
+      {
+        "texto": "nenhum anti-inflamatório",
+        "porque": "A partir de 20 semanas pode reduzir a urina do bebê e o líquido em volta dele.",
+        "quando": {
+          "sem_remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Ácido acetilsalicílico"
+          ]
+        }
+      },
+      {
+        "texto": "combinar sinais de alerta",
+        "porque": "Perda de líquido, sangramento, contrações, febre.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "paracetamol, se precisar",
+        "porque": "É o analgésico de escolha na gestação, na menor dose e pelo menor tempo. A dipirona ainda não foi conferida para este caso.",
+        "quando": {
+          "remedio": [
+            "Paracetamol"
+          ]
+        }
+      },
+      {
+        "texto": "calor, postura e exercício",
+        "porque": "É o que mais ajuda.",
+        "quando": {
+          "cuidado": [
+            "Calor local e postura",
+            "Exercício ou fisioterapia"
+          ]
+        }
+      },
+      {
+        "texto": "exame de urina",
+        "porque": "Infecção sem sintoma é comum e perigosa na gestação.",
+        "quando": {
+          "exame": [
+            "Exame de urina"
+          ]
+        }
+      },
+      {
+        "texto": "conferir o pré-natal",
+        "porque": "Não há registro dele aqui.",
+        "quando": {
+          "cuidado": [
+            "Conferir o pré-natal"
+          ]
+        }
+      },
+      {
+        "texto": "explicar sem assustar",
+        "porque": "Um comprimido isolado não costuma causar dano. O importante é não repetir.",
+        "quando": {
+          "cuidado": [
+            "Avisar: sem anti-inflamatório",
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "anti-inflamatório",
+        "porque": "Não se receita a partir de 20 semanas sem indicação e vigilância do obstetra.",
+        "quando": {
+          "remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Ácido acetilsalicílico"
+          ]
+        }
+      },
+      {
+        "texto": "tramadol",
+        "porque": "Não se justifica para esta dor.",
+        "quando": {
+          "remedio": [
+            "Tramadol"
+          ]
+        }
+      },
+      {
+        "texto": "radiografia",
+        "porque": "Radiação sem necessidade.",
+        "quando": {
+          "exame": [
+            "Radiografia"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Infecção urinária": {
+        "porque": "Na gestação pode ser silenciosa e provocar parto prematuro. O exame de urina responde.",
+        "pista": [
+          "febre"
+        ]
+      },
+      "Pielonefrite": {
+        "porque": "Sem febre e sem dor ao percutir os rins, é pouco provável.",
+        "pista": [
+          "febre"
+        ]
+      },
+      "Trabalho de parto prematuro": {
+        "porque": "Dor que vai e volta, com endurecimento da barriga, obriga a pensar nele. O abdome está sem contrações.",
+        "pista": [
+          "onde"
+        ]
+      }
+    },
+    "mapa": {
+      "Dor lombar da gestação": [
+        "+gravida",
+        "+onde",
+        "+Local da dor"
+      ],
+      "Infecção urinária": [
+        "-febre"
+      ],
+      "Pielonefrite": [
+        "-febre",
+        "-Local da dor"
+      ],
+      "Trabalho de parto prematuro": [
+        "+onde",
+        "-Abdome"
+      ]
+    }
+  },
+  "exames": {
+    "Exame de urina": "sem leucócitos nem nitrito.",
+    "Teste de gravidez": "positivo.",
+    "Hemograma": "hemoglobina 11,6 g/dL (na gestação, a partir de 11)."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_bebe": "o bebê"
+    },
+    "versoes": [
+      {
+        "nome": "pouco_liquido",
+        "quando": {
+          "remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Ácido acetilsalicílico"
+          ],
+          "passou_min": 7
+        },
+        "falas": [
+          [
+            "baixo",
+            "No ultrassom deu pouco líquido. Perguntaram o que eu tomei."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "A costa melhorou.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O que o senhor passou, todo dia.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Não perdi líquido.",
+            "neutro"
+          ],
+          "r_bebe": [
+            "Mexe menos. O pré-natal é longe.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_tomou",
+            "r_bebe",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "suspender o anti-inflamatório",
+              "porque": "O líquido costuma voltar em poucos dias.",
+              "quando": {
+                "sem_remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            },
+            {
+              "texto": "alto risco hoje",
+              "porque": "Precisa de avaliação do bebê.",
+              "quando": {
+                "cuidado": [
+                  "Enviar ao hospital hoje",
+                  "Encaminhar ao especialista"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar com clareza, sem culpar",
+              "porque": "Ela tomou o que foi receitado.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "É a causa.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Efeito adverso de remédio": {
+              "vale": 1
+            },
+            "Dor lombar da gestação": {
+              "vale": 0.4,
+              "nota": "É a queixa antiga. O problema de hoje é o líquido reduzido."
+            }
+          },
+          "porque": "O anti-inflamatório reduz o fluxo no rim do bebê. Ele urina menos, e o líquido diminui.",
+          "nota": "No jogo, isto acontece sempre neste caminho, para que possa ser estudado. Na vida real depende de dose e tempo, e costuma ser reversível."
+        },
+        "criticas": {
+          "r_tomou": "se ainda toma o anti-inflamatório",
+          "r_bebe": "os movimentos do bebê"
+        },
+        "exame": {
+          "Abdome": "Útero menor que o esperado para a idade gestacional, sem contrações."
+        }
+      },
+      {
+        "nome": "liquido_voltou",
+        "quando": {
+          "depois_de": [
+            "pouco_liquido"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "O líquido voltou. O médico do alto risco me liberou."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Dói, mas agora faço os exercícios.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Só as vitaminas.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_bebe": [
+            "Mexe que é uma beleza.",
+            "sorriso"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_tomou",
+            "r_bebe"
+          ],
+          "seguranca": [
+            {
+              "texto": "nenhum anti-inflamatório",
+              "porque": "Até o fim da gestação.",
+              "quando": {
+                "sem_remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter o pré-natal junto",
+              "porque": "Ela agora é acompanhada em dois lugares.",
+              "quando": {
+                "cuidado": [
+                  "Conferir o pré-natal"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Foi a causa.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dor lombar da gestação": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 1
+            }
+          },
+          "porque": "Reverteu com a retirada do remédio."
+        }
+      },
+      {
+        "nome": "aliviou",
+        "quando": {},
+        "falas": [
+          [
+            "sorriso",
+            "Melhorou bastante com a bolsa de água quente."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Só no fim do dia.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Um paracetamol ou outro.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_bebe": [
+            "Mexe muito. Marquei o pré-natal.",
+            "sorriso"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_bebe"
+          ],
+          "seguranca": [
+            {
+              "texto": "manter os sinais de alerta combinados",
+              "porque": "A gestação continua.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter exercício e postura",
+              "porque": "A barriga ainda vai crescer.",
+              "quando": {
+                "cuidado": [
+                  "Calor local e postura",
+                  "Exercício ou fisioterapia"
+                ]
+              }
+            },
+            {
+              "texto": "acompanhar o pré-natal",
+              "porque": "É o cuidado que mais importa agora.",
+              "quando": {
+                "cuidado": [
+                  "Conferir o pré-natal"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Continua proibido.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dor lombar da gestação": {
+              "vale": 1
+            }
+          },
+          "porque": "Evolução esperada, sem sinal de infecção nem de parto prematuro."
+        },
+        "falhou": [
+          "Exercício ou fisioterapia"
+        ]
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_dor",
+        "rotulo": "Dor",
+        "pergunta": "Como está a dor?",
+        "outras": [
+          [
+            "Aquela dor",
+            "E aquela dor, como ficou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que tomou",
+        "pergunta": "O que tomou desde a última vez?",
+        "outras": [
+          [
+            "De lá para cá",
+            "De lá para cá, tomou o quê?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: tontura, sangramento, inchaço, falta de ar?",
+        "outras": [
+          [
+            "Sintoma novo",
+            "Algum sintoma novo, como tontura, sangramento, inchaço ou falta de ar?"
+          ]
+        ]
+      },
+      {
+        "id": "r_bebe",
+        "rotulo": "Bebê e pré-natal",
+        "pergunta": "O bebê está mexendo? E o pré-natal?"
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "3f5a86",
+    "pele": "c8926b",
+    "sapato": "8f8fb8"
+  },
+  "braco": {
+    "circunferencia": 29,
+    "ate_zero": true
+  }
+}

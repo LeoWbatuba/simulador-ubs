@@ -1,0 +1,211 @@
+# Retratos de quem é atendido: cinco quadros (neutro, piscando, olhar baixo, choro, sorriso), 96x132, do colo para cima.
+import os
+from PIL import Image, ImageDraw
+def h(s): return tuple(int(s[i:i+2],16) for i in (0,2,4))+(255,)
+BASE=dict(o='2b1b26',s='b47350',sl='cf9068',sh='8f5440',sd='6f3f36',ch='c0705a',h='33222a',hl='5b3d42',hd='22161d',g='8a7f88',
+ b='8a6bb0',bl='a98ccb',bd='634a8a',bo='463466',w='f3ece2',i='3b2320',lip='9a4a48',lipd='74333a',ap='e8e4da',apd='c3bdb6',t='8fd0e8',gold='e0b04e')
+C={}
+W,H=96,132
+def frame(p,expr,blink=False,b=0):
+    cab=p.get('cabelo','coque'); homem=p.get('homem',False); joias=not homem and not p.get('sem_joias')
+    curto=cab in ('curto','cheio','raspado','calvo','bone','franja')
+    im=Image.new('RGBA',(W,H)); d=ImageDraw.Draw(im)
+    P=lambda pts,c: d.polygon(pts,fill=C[c]); L=lambda pts,c,w=1: d.line(pts,fill=C[c],width=w); E=lambda x0,y0,x1,y1,c: d.ellipse((x0,y0,x1,y1),fill=C[c])
+    R=lambda x0,y0,x1,y1,c: d.rectangle((x0,y0,x1,y1),fill=C[c])
+    dy=b
+    # tronco / ombros
+    body=[(38,66+dy),(24,71+dy),(14,78+dy),(9,90+dy),(6,112),(5,131),(91,131),(90,112),(87,90+dy),(82,78+dy),(72,71+dy),(58,66+dy)]
+    P(body,'o'); P([(39,67+dy),(25,72+dy),(16,79+dy),(11,91+dy),(8,112),(7,131),(89,131),(88,112),(85,91+dy),(80,79+dy),(71,72+dy),(57,67+dy)],'b')
+    P([(66,70+dy),(71,72+dy),(80,79+dy),(85,91+dy),(88,112),(89,131),(74,131),(75,100),(72,84+dy)],'bd')
+    P([(25,72+dy),(17,79+dy),(12,91+dy),(10,106),(16,100),(20,86+dy),(32,74+dy)],'bl')
+    L([(22,92+dy),(20,112),(21,131)],'bo'); L([(75,92+dy),(77,112),(76,131)],'bo')
+    L([(30,96+dy),(34,104),(33,116)],'bd'); L([(62,94+dy),(60,106),(63,118)],'bd')
+    # decote e pescoco
+    P([(37,67+dy),(48,86+dy),(59,67+dy)],'bo'); P([(39,66+dy),(48,83+dy),(57,66+dy)],'s'); P([(48,83+dy),(57,66+dy),(50,66+dy)],'sh')
+    R(40,54+dy,56,69+dy,'sh'); R(40,62+dy,46,69+dy,'s'); L([(40,58+dy),(56,58+dy)],'sd',2)
+    if joias: L([(41,68+dy),(48,78+dy),(55,68+dy)],'gold'); R(47,78+dy,49,80+dy,'gold')
+    roupa(p,P,L,R,E,dy,d)
+    # antebracos e maos juntas no colo
+    P([(13,131),(16,118),(30,112),(44,118),(44,131)],'bo'); P([(15,131),(18,120),(30,114),(42,120),(42,131)],'b'); L([(18,120),(30,114),(40,118)],'bl')
+    P([(83,131),(80,118),(66,112),(52,118),(52,131)],'bo'); P([(81,131),(78,120),(66,114),(54,120),(54,131)],'bd')
+    E(37,115,60,130,'o'); E(38,116,59,129,'s'); E(40,117,54,123,'sl')
+    for x in (43,47,51,55): L([(x,120),(x+1,127)],'sh')
+    # cabelo atras + coque
+    hy=dy+(1 if expr=='baixo' else 0)
+    if cab in ('raspado','calvo'): pass
+    elif curto: E(27,9+hy,69,46+hy,'o'); E(28,10+hy,68,45+hy,'h')
+    elif cab=='chanel':
+        P([(24,30+hy),(30,14+hy),(48,7+hy),(66,14+hy),(72,30+hy),(73,54+hy),(66,60+hy),(30,60+hy),(23,54+hy)],'o'); P([(25,30+hy),(31,15+hy),(48,8+hy),(65,15+hy),(71,30+hy),(72,53+hy),(65,59+hy),(31,59+hy),(24,53+hy)],'h'); P([(60,14+hy),(65,15+hy),(71,30+hy),(72,53+hy),(65,59+hy),(61,59+hy)],'hd')
+    elif cab=='solto':
+        P([(23,32+hy),(29,14+hy),(48,6+hy),(67,14+hy),(73,32+hy),(78,70+dy),(80,96+dy),(68,98+dy),(62,60+hy),(34,60+hy),(28,98+dy),(16,96+dy),(18,70+dy)],'o'); P([(24,32+hy),(30,15+hy),(48,7+hy),(66,15+hy),(72,32+hy),(77,70+dy),(78,94+dy),(69,96+dy),(62,58+hy),(34,58+hy),(27,96+dy),(18,94+dy),(19,70+dy)],'h')
+        P([(66,40+hy),(72,40+hy),(77,70+dy),(78,94+dy),(72,95+dy)],'hd')
+        for x in (20,24): L([(x+5,44+hy),(x+1,70+dy),(x,92+dy)],'hl')
+        P([(18,80+dy),(27,82+dy),(27,96+dy),(18,94+dy)],'hx'); P([(77,80+dy),(68,82+dy),(69,96+dy),(78,94+dy)],'hx')
+    elif cab=='trancas':
+        E(25,8+hy,71,54+hy,'o'); E(26,9+hy,70,53+hy,'h')
+        for x0,x1 in ((25,20),(29,26),(67,72),(63,68)):
+            for k in range(9):
+                x=x0+(x1-x0)*k/8; y=34+hy+k*7; E(x-3,y,x+3,y+8,'o'); E(x-2,y+1,x+2,y+7,'h'); L([(x-1,y+3),(x+1,y+5)],'hl')
+            E(x1-2,96+dy,x1+2,100+dy,'gold')
+    elif cab=='rabo':
+        P([(66,16+hy),(78,22+hy),(82,42+hy),(78,66+dy),(70,72+dy),(73,46+hy),(68,30+hy)],'o'); P([(67,18+hy),(77,23+hy),(80,42+hy),(77,64+dy),(72,68+dy),(75,46+hy),(69,30+hy)],'h'); L([(76,26+hy),(78,44+hy),(76,60+dy)],'hl'); E(65,17+hy,71,25+hy,'lip')
+        E(26,9+hy,70,50+hy,'o'); E(27,10+hy,69,49+hy,'h')
+    elif cab=='lenco':
+        P([(66,34+hy),(78,30+hy),(80,38+hy),(70,42+hy)],'o'); P([(68,35+hy),(77,31+hy),(78,37+hy),(70,40+hy)],'lk'); P([(66,40+hy),(76,46+hy),(72,54+hy),(66,46+hy)],'o'); P([(67,42+hy),(74,47+hy),(71,51+hy)],'lkd')
+        E(25,8+hy,71,54+hy,'o'); E(26,9+hy,70,53+hy,'h')
+    else:
+        E(38,0+hy,58,14+hy,'o'); E(39,1+hy,57,13+hy,'h'); L([(43,4+hy),(48,2+hy),(53,4+hy)],'hl'); L([(42,8+hy),(48,6+hy),(54,8+hy)],'hl')
+        E(25,8+hy,71,54+hy,'o'); E(26,9+hy,70,53+hy,'h')
+        if p.get('cachos'):
+            for x,y in ((37,6),(41,1),(48,-1),(55,1),(59,6),(28,18),(25,27),(26,36),(68,18),(71,27),(70,36),(33,12),(63,12)): E(x-4,y-1+hy,x+4,y+7+hy,'o'); E(x-3,y+hy,x+3,y+6+hy,'h'); d.arc((x-2,y+1+hy,x+2,y+5+hy),180,330,fill=C['hl'])
+    # orelhas
+    for x in (26,66): E(x,33+hy,x+5,42+hy,'o'); E(x+1,34+hy,x+4,41+hy,'sh' if x>50 else 's')
+    if joias: R(28,43+hy,29,44+hy,'gold'); R(68,43+hy,69,44+hy,'gold')
+    # rosto
+    f=[(31,24+hy),(35,18+hy),(48,16+hy),(61,18+hy),(65,24+hy),(66,38+hy),(63,49+hy),(56,57+hy),(48,60+hy),(40,57+hy),(33,49+hy),(30,38+hy)]
+    if p.get('largo'): f=[(x+(-2 if x<40 else 2 if x>56 else 0) if y>30+hy else x,y+(1 if y>50+hy else 0)) for x,y in f]
+    P(f,'o'); g=[(32,24+hy),(36,19+hy),(48,17+hy),(60,19+hy),(64,24+hy),(65,38+hy),(62,48+hy),(55,56+hy),(48,58+hy),(41,56+hy),(34,48+hy),(31,38+hy)]
+    if p.get('largo'): g=[(x+(-2 if x<40 else 2 if x>56 else 0) if y>30+hy else x,y+(1 if y>50+hy else 0)) for x,y in g]
+    P(g,'s'); P([(60,22+hy),(64,24+hy),(65,38+hy),(62,48+hy),(55,56+hy),(49,58+hy),(56,50+hy),(60,40+hy)],'sh')
+    P([(35,24+hy),(45,21+hy),(46,27+hy),(36,29+hy)],'sl'); E(34,40+hy,42,46+hy,'sl'); E(35,43+hy,41,46+hy,'ch'); E(54,43+hy,60,46+hy,'ch')
+    # cabelo frente (repartido)
+    if cab=='calvo':
+        for a,b_ in ((-1,29),(1,67)): P([(b_-1,26+hy),(b_+a*2,28+hy),(b_+a*2,40+hy),(b_-a*1,40+hy)],'h')
+        L([(38,20+hy),(46,18+hy)],'sl',2)
+    elif cab=='raspado':
+        P([(29,33+hy),(30,21+hy),(37,14+hy),(48,12+hy),(59,14+hy),(66,21+hy),(67,33+hy),(65,33+hy),(63,24+hy),(56,20+hy),(40,20+hy),(33,24+hy),(31,33+hy)],'o'); P([(30,32+hy),(31,21+hy),(38,15+hy),(48,13+hy),(58,15+hy),(65,21+hy),(66,32+hy),(62,23+hy),(56,19+hy),(40,19+hy),(34,23+hy)],'h')
+        for a in range(5): d.point((37+a*5,16+hy+(a%2)),fill=C['hl'])
+    elif cab in ('cheio','franja'):
+        base=26 if cab=='franja' else 21
+        P([(28,34+hy),(28,20+hy),(35,10+hy),(48,7+hy),(61,10+hy),(68,20+hy),(68,34+hy),(65,33+hy),(64,base-1+hy),(58,base-2+hy),(52,base+1+hy),(46,base-2+hy),(40,base+1+hy),(34,base-1+hy),(31,33+hy)],'h'); P([(60,10+hy),(68,20+hy),(68,34+hy),(65,33+hy),(64,base-1+hy),(59,base-2+hy)],'hd')
+        for a in range(4): L([(36+a*7,11+hy-(a in (1,2))*2),(34+a*8,17+hy)],'hl')
+    elif cab=='bone':
+        P([(28,34+hy),(29,24+hy),(67,24+hy),(68,34+hy),(65,33+hy),(64,26+hy),(32,26+hy),(31,33+hy)],'h')
+        P([(28,25+hy),(29,14+hy),(38,6+hy),(58,6+hy),(67,14+hy),(68,25+hy)],'o'); P([(29,23+hy),(30,15+hy),(39,7+hy),(57,7+hy),(66,15+hy),(67,23+hy)],'cap'); P([(56,7+hy),(66,15+hy),(67,23+hy),(60,23+hy)],'capd'); L([(48,7+hy),(48,21+hy)],'capd'); R(43,12+hy,53,18+hy,'w'); L([(45,15+hy),(51,15+hy)],'capd')
+        P([(26,27+hy),(32,21+hy),(64,21+hy),(70,27+hy),(60,26+hy),(36,26+hy)],'o'); P([(28,26+hy),(33,22+hy),(63,22+hy),(68,26+hy),(60,24+hy),(36,24+hy)],'capd')
+    elif cab=='chanel':
+        P([(27,44+hy),(26,24+hy),(36,12+hy),(52,10+hy),(48,17+hy),(38,23+hy),(33,32+hy),(32,48+hy)],'h'); P([(69,46+hy),(70,24+hy),(62,13+hy),(50,10+hy),(52,17+hy),(60,22+hy),(64,30+hy),(65,48+hy)],'hd')
+        for a in range(3): L([(47-a*4,12+hy+a),(36-a*3,20+hy+a*2),(29,34+hy+a)],'hl')
+    elif cab=='lenco':
+        P([(27,31+hy),(28,18+hy),(37,9+hy),(48,7+hy),(59,9+hy),(68,18+hy),(69,31+hy),(58,23+hy),(48,21+hy),(38,23+hy)],'o'); P([(28,28+hy),(29,18+hy),(38,10+hy),(48,8+hy),(58,10+hy),(67,18+hy),(68,28+hy),(58,21+hy),(48,19+hy),(38,21+hy)],'lk'); P([(59,10+hy),(67,18+hy),(68,28+hy),(61,23+hy)],'lkd')
+        for x,y in ((36,14),(44,11),(53,13),(61,17),(33,21),(48,15)): R(x,y+hy,x+1,y+1+hy,'fl')
+    elif cab=='rabo':
+        P([(27,34+hy),(28,20+hy),(37,11+hy),(48,9+hy),(59,11+hy),(68,20+hy),(69,34+hy),(65,30+hy),(61,21+hy),(48,16+hy),(35,21+hy),(31,30+hy)],'h'); P([(59,11+hy),(68,20+hy),(69,34+hy),(65,30+hy),(61,21+hy)],'hd')
+        for a in range(4): L([(34+a*7,19+hy-(a in (1,2))*2),(40+a*6,12+hy)],'hl')
+    elif curto: # curto, com entradas
+        P([(28,34+hy),(29,20+hy),(36,12+hy),(48,9+hy),(60,12+hy),(67,20+hy),(68,34+hy),(65,32+hy),(64,24+hy),(58,19+hy),(53,22+hy),(48,18+hy),(43,22+hy),(38,19+hy),(32,24+hy),(31,32+hy)],'h')
+        P([(60,12+hy),(67,20+hy),(68,34+hy),(65,32+hy),(64,24+hy),(58,19+hy)],'hd')
+        for a in range(3): L([(35+a*9,14+hy-(a==1)*2),(34+a*10,18+hy)],'hl')
+        L([(30,24+hy),(30,32+hy)],'g'); L([(66,24+hy),(66,32+hy)],'g'); L([(40,12+hy),(44,11+hy)],'g')
+    else:
+        P([(27,34+hy),(28,20+hy),(37,11+hy),(48,10+hy),(47,16+hy),(39,20+hy),(33,27+hy),(31,36+hy)],'h'); P([(69,34+hy),(68,20+hy),(59,11+hy),(47,10+hy),(48,16+hy),(57,20+hy),(63,27+hy),(65,36+hy)],'hd')
+        for a in range(3): L([(45-a*4,12+hy+a),(35-a*2,18+hy+a*2),(30-a//2,27+hy+a)],'hl')
+        L([(50,12+hy),(60,17+hy),(66,27+hy)],'hl'); L([(46,12+hy),(37,18+hy)],'g'); L([(51,13+hy),(57,16+hy)],'g')
+    if p.get('barba'):
+        P([(31,38+hy),(34,48+hy),(41,56+hy),(48,58+hy),(55,56+hy),(62,48+hy),(65,38+hy),(62,40+hy),(58,45+hy),(48,44+hy),(38,45+hy),(34,40+hy)],'h'); P([(55,56+hy),(62,48+hy),(65,38+hy),(62,40+hy),(58,45+hy),(53,46+hy),(52,57+hy)],'hd')
+        P([(42,48+hy),(54,48+hy),(53,53+hy),(43,53+hy)],'s')
+        for a in range(4): L([(37+a*7,50+hy+(a in (1,2))*4),(38+a*7,53+hy+(a in (1,2))*3)],'hl')
+    if p.get('febre'): E(33,39+hy,43,47+hy,'ch'); E(53,39+hy,63,47+hy,'ch'); L([(46,40+hy),(50,40+hy)],'ch',2)
+    # sobrancelhas
+    ey=34+hy
+    if expr=='neutro': L([(35,ey-5),(39,ey-6),(43,ey-5)],'h'); L([(53,ey-5),(57,ey-6),(61,ey-5)],'h')
+    elif expr=='sorriso': L([(35,ey-5),(39,ey-7),(43,ey-6)],'h'); L([(53,ey-6),(57,ey-7),(61,ey-5)],'h')
+    else: L([(35,ey-4),(39,ey-6),(43,ey-7)],'h'); L([(53,ey-7),(57,ey-6),(61,ey-4)],'h')
+    # olhos
+    for x,m in((35,0),(53,1)):
+        if blink or expr=='baixo':
+            R(x,ey-1,x+8,ey+2,'sh' if m else 's'); L([(x,ey+1),(x+3,ey+3),(x+5,ey+3),(x+8,ey+1)],'o'); L([(x+1,ey-2),(x+7,ey-2)],'sh')
+        else:
+            t0=ey-1 if expr!='sorriso' and not p.get('febre') else ey
+            if p.get('maquiagem'): P([(x-1,ey),(x+1,ey-4),(x+7,ey-4),(x+9,ey)],'mq')
+            R(x+1,t0,x+7,ey+2,'w'); R(x+3,t0,x+5,ey+2,'i'); d.point((x+3,t0),fill=C['w']); L([(x,ey),(x+1,ey-2),(x+7,ey-2),(x+8,ey)],'o'); L([(x+2,ey+3),(x+6,ey+3)],'sh'); 
+        L([(x+1,ey+6),(x+4,ey+7),(x+7,ey+6)],'sh')  # olheiras
+    if expr=='choro':
+        R(36,ey+3,42,ey+3,'t'); R(54,ey+3,60,ey+3,'t'); L([(37,ey+4),(37,ey+11)],'t'); d.point((37,ey+12),fill=C['w'])
+    # nariz e boca
+    L([(49,ey+2),(50,ey+9)],'sh'); L([(46,ey+11),(48,ey+12),(51,ey+11)],'sd'); d.point((47,ey+9),fill=C['sl'])
+    my=50+hy
+    if expr=='sorriso': L([(42,my-1),(44,my+1),(52,my+1),(54,my-1)],'lipd'); L([(45,my+2),(51,my+2)],'lip')
+    elif expr=='neutro': L([(43,my),(53,my)],'lipd'); L([(45,my+1),(51,my+1)],'lip'); L([(45,my-1),(51,my-1)],'lip')
+    else: L([(43,my+1),(45,my),(51,my),(53,my+1)],'lipd'); L([(45,my+1),(51,my+1)],'lip')
+    L([(41,my-4),(40,my-1)],'sh'); L([(55,my-4),(56,my-1)],'sd'); L([(46,my+4),(50,my+4)],'sh')
+    if p.get('bigode'):
+        P([(40,my-4),(44,my-6),(48,my-5),(52,my-6),(56,my-4),(57,my-1),(52,my-2),(48,my-3),(44,my-2),(39,my-1)],'h'); L([(43,my-4),(47,my-4)],'g'); L([(50,my-4),(54,my-4)],'hl')
+    if p.get('suor'):
+        for x,y in ((36,24),(58,26),(62,44),(35,48)): L([(x,y+hy),(x,y+2+hy)],'t'); d.point((x,y+3+hy),fill=C['w'])
+    if p.get('rugas'):
+        L([(37,20+hy),(44,19+hy)],'sh'); L([(52,19+hy),(59,20+hy)],'sh'); L([(38,23+hy),(43,22+hy)],'sh'); L([(38,ey+9),(41,my-3)],'sh'); L([(58,ey+9),(55,my-3)],'sd'); L([(33,ey+2),(31,ey+4)],'sh'); L([(63,ey+2),(65,ey+4)],'sd')
+    if p.get('oculos'):
+        for x in (34,52): d.rounded_rectangle((x-1,ey-4,x+10,ey+5),3,outline=C['ocu'])
+        L([(44,ey-1),(51,ey-1)],'ocu'); L([(33,ey-1),(29,ey)],'ocu'); L([(62,ey-1),(66,ey)],'ocu')
+    if p.get('mao_no_rosto'):
+        P([(12,131),(14,104),(20,72),(31,74),(30,104),(32,131)],'bo'); P([(14,131),(16,104),(22,74),(29,76),(28,104),(30,131)],'b'); L([(18,104),(23,78)],'bl')
+        E(21,46+hy,37,66+hy,'o'); P([(20,64+hy),(22,76),(30,77),(35,62+hy)],'o'); E(22,47+hy,36,65+hy,'s'); P([(22,64+hy),(23,75),(29,76),(33,62+hy)],'s')
+        for a in range(3): L([(25+a*3,49+hy),(26+a*3,57+hy)],'sh')
+    return im
+def roupa(p,P,L,R,E,dy,d):
+    r=p.get('roupa')
+    if r in ('camiseta','time','polo','moletom'): # gola redonda
+        P([(37,67+dy),(48,88+dy),(59,67+dy)],'b'); P([(56,67+dy),(48,88+dy),(59,67+dy)],'bd'); E(38,58+dy,58,75+dy,'bo'); E(40,58+dy,56,73+dy,'s'); R(40,58+dy,56,66+dy,'sh'); R(40,62+dy,46,68+dy,'s'); L([(40,58+dy),(56,58+dy)],'sd',2)
+    if r=='time':
+        for x in (18,32,46,60,74): P([(x,76+dy+(x in (18,74))*4),(x+6,76+dy+(x in (18,74))*4),(x+6,118),(x,118)],'v')
+        R(52,86+dy,60,95+dy,'bo'); R(53,87+dy,59,94+dy,'gold')
+    if r=='polo':
+        P([(38,66+dy),(47,77+dy),(41,83+dy),(32,71+dy)],'bo'); P([(58,66+dy),(49,77+dy),(55,83+dy),(64,71+dy)],'bo'); P([(38,68+dy),(46,77+dy),(41,81+dy),(34,71+dy)],'v'); P([(58,68+dy),(50,77+dy),(55,81+dy),(62,71+dy)],'v'); L([(48,78+dy),(48,92+dy)],'bo')
+        R(58,92+dy,74,99+dy,'bo'); R(59,93+dy,73,98+dy,'w'); L([(61,95+dy),(70,95+dy)],'bo')
+    if r=='moletom':
+        P([(34,66+dy),(30,74+dy),(40,80+dy),(48,84+dy),(56,80+dy),(66,74+dy),(62,66+dy),(57,72+dy),(48,76+dy),(39,72+dy)],'bo'); P([(35,68+dy),(32,73+dy),(41,78+dy),(48,82+dy),(55,78+dy),(64,73+dy),(61,68+dy),(57,73+dy),(48,77+dy),(39,73+dy)],'bl'); L([(43,81+dy),(43,94+dy)],'w'); L([(53,81+dy),(53,94+dy)],'w')
+    if p.get('manchas'):
+        for x,y,k in ((22,88,4),(34,98,3),(63,90,5),(74,100,3),(46,96,2),(56,108,4),(28,108,2)): E(x,y+dy,x+k,y+k-1+dy,'w')
+    if r=='xadrez':
+        px=d._image.load(); tecido={C[c] for c in ('b','bl','bd')} # só pinta por cima do pano
+        for y in range(76,120):
+            for x in range(4,92):
+                if px[x,y] in tecido and ((x-12)%10<2 or (y-82-dy)%9==0): px[x,y]=C['v']
+    if r in ('xadrez','social'):
+        P([(38,66+dy),(48,76+dy),(43,84+dy),(33,70+dy)],'bo'); P([(58,66+dy),(48,76+dy),(53,84+dy),(63,70+dy)],'bo'); P([(38,67+dy),(47,76+dy),(43,82+dy),(35,70+dy)],'bl'); P([(58,67+dy),(49,76+dy),(53,82+dy),(61,70+dy)],'b'); L([(48,78+dy),(48,116)],'bo')
+        for y in (86,96,106): R(47,y,48,y+1,'w')
+    if r=='cardiga': # casaquinho aberto sobre a blusa
+        P([(37,67+dy),(48,84+dy),(59,67+dy),(63,80+dy),(62,118),(34,118),(33,80+dy)],'v'); P([(39,66+dy),(48,80+dy),(57,66+dy)],'s'); P([(48,80+dy),(57,66+dy),(50,66+dy)],'sh'); L([(33,72+dy),(34,118)],'bo'); L([(63,72+dy),(62,118)],'bo')
+        E(37,115,60,130,'o'); E(38,116,59,129,'s'); E(40,117,54,123,'sl')
+        for x in (43,47,51,55): L([(x,120),(x+1,127)],'sh')
+    if p.get('roupa')=='uniforme': # camisa de botão com gola e bolso
+        P([(38,66+dy),(48,76+dy),(43,84+dy),(33,70+dy)],'bo'); P([(58,66+dy),(48,76+dy),(53,84+dy),(63,70+dy)],'bo'); P([(38,67+dy),(47,76+dy),(43,82+dy),(35,70+dy)],'bl'); P([(58,67+dy),(49,76+dy),(53,82+dy),(61,70+dy)],'b')
+        L([(48,78+dy),(48,116)],'bo')
+        for y in (86,96,106): R(47,y,48,y+1,'w')
+        R(60,90+dy,72,103+dy,'bo'); R(61,91+dy,71,102+dy,'b'); L([(61,94+dy),(71,94+dy)],'bo')
+        R(24,90+dy,35,94+dy,'w'); L([(25,92+dy),(33,92+dy)],'bo')
+    if p.get('roupa')=='florido': # vestido florido sob o casaco de lã
+        P([(37,67+dy),(48,84+dy),(59,67+dy),(63,80+dy),(62,118),(34,118),(33,80+dy)],'v'); P([(39,66+dy),(48,82+dy),(57,66+dy)],'s'); P([(48,82+dy),(57,66+dy),(50,66+dy)],'sh')
+        L([(33,72+dy),(34,118)],'bo'); L([(63,72+dy),(62,118)],'bo')
+        for x,y in ((38,88),(47,93),(56,88),(41,100),(53,103),(46,111),(59,97),(37,110)):
+            for a,b in ((0,-1),(0,1),(-1,0),(1,0)): d.point((x+a,y+b+dy),fill=C['fl'])
+            d.point((x,y+dy),fill=C['gold'])
+        E(37,115,60,130,'o'); E(38,116,59,129,'s'); E(40,117,54,123,'sl')
+        for x in (43,47,51,55): L([(x,120),(x+1,127)],'sh')
+PESSOAS={
+ 'marlene': {},
+ 'valdir': dict(cabelo='curto',homem=True,largo=True,bigode=True,roupa='uniforme',cor=dict(s='c08a62',sl='d6a379',sh='9a6848',sd='7d5139',ch='c47e62',h='5d5a60',hl='8d8a90',hd='45424a',g='b9b6bc',b='7fa9d4',bl='a3c6e6',bd='5f88b5',bo='41618a',lip='a06555',lipd='6f3f39')),
+ 'lourdes': dict(rugas=True,oculos=True,roupa='florido',cor=dict(s='7f4f38',sl='99664a',sh='63392a',sd='4b291f',ch='8f5140',h='d9d6d2',hl='f3f1ee',hd='b3afae',g='ffffff',b='9a5a5f',bl='b87a7c',bd='7a4349',bo='54292f',lip='7a3d3c',lipd='54272a',v='3f6f73',fl='f0c9c4',ocu='3a3038')),
+ # consultas curtas: renovar a receita
+ 'rosa': dict(cachos=True,cor=dict(s='c48d66',sl='daa880',sh='9c6a4b',sd='7c4f3a',ch='cc7a66',h='4a2f28',hl='79503f',hd='33201c',g='6a463a',b='e8b83f',bl='f5d676',bd='bf8d2b',bo='7d5a1d',lip='a8504c',lipd='7a3534')),
+ 'ivone': dict(cabelo='chanel',oculos=True,rugas=True,roupa='cardiga',cor=dict(s='e8bfa0',sl='f5d6bc',sh='c4937a',sd='9f6f5c',ch='dd9384',h='a9a5ab',hl='cfccd0',hd='7d7982',g='e2dfe3',b='5f9a72',bl='84bb92',bd='44765a',bo='2c5040',lip='b5615c',lipd='854441',v='f3ece2',ocu='6a2f3a')),
+ 'edson': dict(cabelo='cheio',homem=True,barba=True,roupa='social',cor=dict(s='b8835c',sl='cf9d75',sh='936347',sd='754c38',ch='bb765c',h='33262a',hl='57434a',hd='231a1e',g='57434a',b='e4e8ee',bl='f8f9fb',bd='b7bfcc',bo='6a7590',w='f3ece2',lip='99594a',lipd='6b3a33')),
+ 'claudia': dict(cabelo='trancas',roupa='polo',cor=dict(s='6f4433',sl='8a5a44',sh='54322a',sd='3f2520',ch='85493c',h='2c2027',hl='54404b',hd='1f161b',g='54404b',b='c9454f',bl='e06a70',bd='97303c',bo='5f1d28',lip='8a3f43',lipd='5a2629',v='f2c14e')),
+ 'marcio': dict(cabelo='bone',homem=True,roupa='camiseta',manchas=True,cor=dict(s='d9946c',sl='eab48c',sh='b3704f',sd='8d5440',ch='d8705a',h='6b4a35',hl='8d6a4c',hd='4d3526',g='8d6a4c',b='6a7590',bl='8d98b2',bd='4e5872',bo='343b52',cap='3a639f',capd='28497a',lip='a8604f',lipd='7a4338')),
+ 'tais': dict(cabelo='solto',maquiagem=True,cor=dict(s='c9936c',sl='dfb088',sh='a2704f',sd='82553e',ch='e0707a',h='4a2f3a',hl='6f4a5c',hd='33202a',g='6f4a5c',hx='d9549a',mq='5f7fd0',b='d95f8e',bl='ef8db1',bd='ae3f6d',bo='702347',lip='d0305a',lipd='931c40')),
+ # consultas curtas: pedido de diclofenaco
+ 'renato': dict(cabelo='raspado',homem=True,roupa='time',cor=dict(s='b07a54',sl='c8946b',sh='8b5b40',sd='6d4532',ch='b26d54',h='3d2d2c',hl='5c4744',hd='2c2020',g='5c4744',b='f3f1ea',bl='ffffff',bd='cfcbc2',bo='4a3f66',v='6f57a8',lip='96544a',lipd='683832')),
+ 'osvaldo': dict(cabelo='calvo',homem=True,largo=True,bigode=True,rugas=True,roupa='xadrez',cor=dict(s='e3b594',sl='f2cfb2',sh='c08a6e',sd='9b6a55',ch='d98672',h='dedbd6',hl='f5f3f0',hd='b8b4ae',g='ffffff',b='a5644a',bl='c4846a',bd='7f4835',bo='532c22',v='e0c08a',lip='ad6456',lipd='7c443c')),
+ 'neide': dict(cabelo='lenco',suor=True,roupa='camiseta',cor=dict(s='7b5140',sl='946655',sh='5f3d32',sd='482d26',ch='80564a',h='2c2027',hl='4a3a42',hd='1f161b',g='4a3a42',b='6fb3a8',bl='93cdc3',bd='4f8d84',bo='2f5f5a',lk='e08a3c',lkd='b3652a',fl='f7e3a0',lip='a88a80',lipd='6f5249')),
+ 'fabio': dict(cabelo='cheio',homem=True,barba=True,febre=True,roupa='uniforme',cor=dict(s='edb69b',sl='f7cfb8',sh='cc8a72',sd='a5675a',ch='e0665c',h='7a5236',hl='a0744f',hd='583a26',g='a0744f',b='b9a06a',bl='d5c08d',bd='947d4d',bo='5d4d2d',lip='b85c52',lipd='863f3a')),
+ 'camila': dict(cabelo='rabo',sem_joias=True,roupa='moletom',cor=dict(s='c8926b',sl='deb088',sh='a16f50',sd='80533e',ch='cf7f68',h='5a3a2c',hl='85594a',hd='3f281f',g='85594a',b='8f8fb8',bl='b0b0d2',bd='6d6d96',bo='454568',lip='b0605a',lipd='7f403d')),
+ 'leandro': dict(cabelo='franja',homem=True,oculos=True,mao_no_rosto=True,roupa='camiseta',cor=dict(s='e6bd94',sl='f4d6b3',sh='c4936e',sd='9e7056',ch='d98e76',h='2a2630',hl='4d4757',hd='1c1920',g='4d4757',b='4f8f6a',bl='74b08a',bd='3a6e52',bo='234836',ocu='2a2630',lip='b0675a',lipd='7e463e')),
+}
+QUADROS=[('neutro',0),('neutro',1),('baixo',0),('choro',0),('sorriso',0)]
+ARTE=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','arte')
+for nome,p in PESSOAS.items():
+    C.clear(); C.update({k:h(v) for k,v in {**BASE,**p.get('cor',{})}.items()})
+    folha=Image.new('RGBA',(W*len(QUADROS),H))
+    for k,(e,bl) in enumerate(QUADROS): folha.paste(frame(p,e,bl),(k*W,0))
+    folha.save(os.path.join(ARTE,nome+'.png'))

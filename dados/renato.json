@@ -1,0 +1,761 @@
+{
+  "id": "renato",
+  "nome": "Renato",
+  "identificacao": "Renato, 29 anos, entregador",
+  "retrato": "res://arte/renato.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Dor",
+  "falas": [
+    [
+      "neutro",
+      "Estou com uma dor que não passa. Me dá uma receita de diclofenaco?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 122,
+    "diastolica": 76,
+    "frequencia": 74
+  },
+  "balanca": "Balança: peso 75 kg, altura 1,78 m, IMC 23,7 kg/m²",
+  "recepcao": "Recepção: Renato, 29 anos, masculino, entregador. Quer remédio para dor.",
+  "historico": "Sem consultas anteriores.",
+  "exame": {
+    "Estado geral": "Bom estado geral. Manca, mas apoia o pé.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Local da dor": "Tornozelo direito inchado por fora. Sem dor ao apertar os ossos. Dá quatro passos.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 74 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Abdome": "Plano, indolor, sem massas.",
+    "Neurológico": "Força, sensibilidade e reflexos preservados.",
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+    "Prova do laço": "Negativa: 3 petéquias no quadrado."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Tireoide": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Neurológico": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Dispositivos": [
+      "Objetivo"
+    ],
+    "Balança": [
+      "Objetivo",
+      "Peso",
+      "Altura",
+      "IMC"
+    ],
+    "PA": [
+      "Objetivo",
+      "PA"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "PA em pé": [
+      "Objetivo",
+      "PA"
+    ],
+    "PHQ-9": [
+      "Objetivo"
+    ],
+    "Epworth": [
+      "Objetivo"
+    ],
+    "Mini-Exame": [
+      "Objetivo"
+    ],
+    "Coluna": [
+      "Objetivo"
+    ],
+    "Local da dor": [
+      "Objetivo"
+    ],
+    "Prova do laço": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "tomou": "o que ele já tomou",
+    "outros": "outros remédios",
+    "Local da dor": "o tornozelo"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que diclofenaco",
+        "curto": "Por que esse remédio?",
+        "pergunta": "Por que diclofenaco?",
+        "resposta": "Um amigo do futebol toma. Diz que é tiro e queda.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "onde",
+        "rotulo": "Onde e quando",
+        "pergunta": "Onde dói e quando começou?",
+        "resposta": "Tornozelo. Torci ontem, no futebol.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Mostre a dor",
+            "Me mostre onde dói. Desde quando?"
+          ],
+          [
+            "Que dor é essa",
+            "Que dor é essa? Onde fica, e começou como?"
+          ]
+        ]
+      },
+      {
+        "id": "tomou",
+        "rotulo": "O que já tomou",
+        "pergunta": "O que já tomou para isso, e por quantos dias?",
+        "resposta": "Só gelo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que já tentou",
+            "O que já usou para aliviar? Por quantos dias?"
+          ],
+          [
+            "Antes de vir",
+            "Antes de vir aqui, tomou o quê? E quanto?"
+          ]
+        ]
+      },
+      {
+        "id": "outros",
+        "rotulo": "Outros remédios",
+        "pergunta": "Que outros remédios usa?",
+        "resposta": "Nenhum.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Remédio de todo dia",
+            "Toma algum remédio todo dia ou de vez em quando? Qual?"
+          ],
+          [
+            "Fora a dor",
+            "Fora para a dor, que remédios usa em casa?"
+          ]
+        ]
+      },
+      {
+        "id": "doencas",
+        "rotulo": "Pressão, coração e rim",
+        "pergunta": "Tem problema de pressão, coração ou rim?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Coração e rim",
+            "Já teve algum problema no coração, no rim ou de pressão?"
+          ],
+          [
+            "Outras doenças",
+            "Alguém já disse que a pressão, o coração ou o rim não iam bem?"
+          ]
+        ]
+      },
+      {
+        "id": "estomago",
+        "rotulo": "Estômago e fezes",
+        "pergunta": "Como está o estômago? E a cor das fezes?",
+        "resposta": "Normal.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Digestão",
+            "E o estômago? As fezes estão de que cor?"
+          ],
+          [
+            "Estômago e banheiro",
+            "Remédio para dor mexe com o estômago. Como está o seu? E a cor das fezes?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre",
+        "pergunta": "Teve febre?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Temperatura",
+            "Sentiu febre nesses dias?"
+          ]
+        ]
+      },
+      {
+        "id": "asma",
+        "rotulo": "Asma e reação a remédio",
+        "pergunta": "Tem asma? Já passou mal com algum remédio para dor?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de receitar",
+            "Antes de receitar: tem asma, ou já teve reação a remédio para dor?"
+          ],
+          [
+            "Chiado e alergia",
+            "Algum remédio para dor já fez mal? Tem asma?"
+          ]
+        ]
+      },
+      {
+        "id": "p_lance",
+        "rotulo": "Como torceu",
+        "curto": "Como foi o lance?",
+        "pergunta": "Como foi? Conseguiu andar na hora?",
+        "resposta": "Pisei no pé do zagueiro. Saí mancando, mas saí andando.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "onde"
+      },
+      {
+        "id": "p_bicicleta",
+        "rotulo": "Trabalho",
+        "curto": "E o trabalho?",
+        "pergunta": "Como fica o trabalho?",
+        "resposta": "Faço entrega de bicicleta. Parado, não ganho.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "onde"
+      },
+      {
+        "id": "p_gelo",
+        "rotulo": "Efeito do gelo",
+        "curto": "O gelo ajudou?",
+        "pergunta": "O gelo ajudou?",
+        "resposta": "Ajuda na hora. Depois volta.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tomou"
+      },
+      {
+        "id": "p_placar",
+        "rotulo": "O placar",
+        "curto": "Pelo menos ganhou?",
+        "pergunta": "Pelo menos ganhou o jogo?",
+        "resposta": "Três a dois. Valeu a pena.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "onde"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "onde",
+      "tomou",
+      "outros",
+      "asma"
+    ],
+    "principal": {
+      "Entorse": {
+        "vale": 1
+      }
+    },
+    "porque": "Torceu ontem, o inchaço está nos ligamentos de fora, não há dor nos pontos ósseos e ele dá quatro passos.",
+    "seguranca": [
+      {
+        "texto": "perguntar que remédios usa",
+        "porque": "É o que decide se o anti-inflamatório é seguro.",
+        "quando": {
+          "perguntou": [
+            "outros"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar por pressão, coração e rim",
+        "porque": "São as contraindicações que ele não vai lembrar de contar.",
+        "quando": {
+          "perguntou": [
+            "doencas"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar por asma e reação",
+        "porque": "Leva dez segundos.",
+        "quando": {
+          "perguntou": [
+            "asma"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "um analgésico por poucos dias",
+        "porque": "Paracetamol, dipirona ou anti-inflamatório por pouco tempo: nele, todos são razoáveis.",
+        "quando": {
+          "remedio": [
+            "Paracetamol",
+            "Dipirona",
+            "Ibuprofeno",
+            "Diclofenaco"
+          ]
+        }
+      },
+      {
+        "texto": "apoio e movimento cedo",
+        "porque": "Mexer logo recupera melhor do que imobilizar.",
+        "quando": {
+          "cuidado": [
+            "Gelo, apoio e movimento cedo",
+            "Exercício ou fisioterapia"
+          ]
+        }
+      },
+      {
+        "texto": "combinar quando voltar",
+        "porque": "Se não melhorar em 7 a 10 dias, a história muda.",
+        "quando": {
+          "qualquer": [
+            {
+              "cuidado": [
+                "Combinar sinais para voltar antes"
+              ]
+            },
+            {
+              "retorno_max": 14
+            }
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "radiografia",
+        "porque": "Não muda a conduta quando as regras de Ottawa são negativas.",
+        "quando": {
+          "exame": [
+            "Radiografia"
+          ]
+        }
+      },
+      {
+        "texto": "omeprazol",
+        "porque": "Jovem, sem úlcera nem outro risco, por poucos dias: não precisa.",
+        "quando": {
+          "remedio": [
+            "Omeprazol"
+          ]
+        }
+      },
+      {
+        "texto": "repouso absoluto",
+        "porque": "Atrasa a volta e deixa a articulação rígida.",
+        "quando": {
+          "cuidado": [
+            "Repouso absoluto"
+          ]
+        }
+      },
+      {
+        "texto": "tramadol",
+        "porque": "É forte demais para uma entorse leve.",
+        "quando": {
+          "remedio": [
+            "Tramadol"
+          ]
+        }
+      },
+      {
+        "texto": "prednisona",
+        "porque": "Não tem papel aqui.",
+        "quando": {
+          "remedio": [
+            "Prednisona"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Fratura": {
+        "porque": "Pelas regras de Ottawa, sem dor óssea nos pontos certos e com quatro passos, a chance de fratura é muito baixa.",
+        "pista": [
+          "onde"
+        ]
+      }
+    },
+    "dados_do_exame": [
+      "Local da dor"
+    ],
+    "mapa": {
+      "Entorse": [
+        "+onde",
+        "+Local da dor"
+      ],
+      "Fratura": [
+        "-Local da dor"
+      ]
+    }
+  },
+  "exames": {
+    "Radiografia": "sem fratura."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "sintomas novos"
+    },
+    "versoes": [
+      {
+        "nome": "rigido",
+        "quando": {
+          "cuidado": [
+            "Repouso absoluto"
+          ],
+          "passou_min": 5
+        },
+        "falas": [
+          [
+            "baixo",
+            "Fiquei de cama, como mandou. Agora o pé não dobra."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Dói quando tento dobrar.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O que o senhor passou.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_andar": [
+            "Ainda manco. Perdi uma semana de entrega.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_andar"
+          ],
+          "seguranca": [
+            {
+              "texto": "examinar o tornozelo de novo",
+              "porque": "A dor que muda pede novo exame.",
+              "quando": {
+                "examinou": [
+                  "Local da dor"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "pôr para mexer",
+              "porque": "Exercício e apoio progressivo.",
+              "quando": {
+                "cuidado": [
+                  "Gelo, apoio e movimento cedo",
+                  "Exercício ou fisioterapia"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "mais repouso",
+              "porque": "Foi a causa.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Repouso absoluto"
+                    ],
+                    "sem_cuidado": [
+                      "Gelo, apoio e movimento cedo",
+                      "Exercício ou fisioterapia"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Entorse": {
+              "vale": 1
+            }
+          },
+          "porque": "A dor da torção passou. A rigidez veio da imobilidade."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Manca.",
+          "Local da dor": "Sem inchaço. Pouca mobilidade, sem dor óssea."
+        }
+      },
+      {
+        "nome": "bem",
+        "quando": {
+          "passou_min": 5
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Já voltei a pedalar."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Só se piso torto.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Tomei uns três dias e parei.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_andar": [
+            "Trabalhando normal.",
+            "sorriso"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "orientar exercício para não torcer de novo",
+              "porque": "Quem torceu uma vez torce mais.",
+              "quando": {
+                "cuidado": [
+                  "Gelo, apoio e movimento cedo",
+                  "Exercício ou fisioterapia",
+                  "Peso, sono e atividade física"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "radiografia",
+              "porque": "Está bem.",
+              "quando": {
+                "exame": [
+                  "Radiografia"
+                ]
+              }
+            },
+            {
+              "texto": "manter o anti-inflamatório",
+              "porque": "A dor já passou.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Entorse": {
+              "vale": 1
+            }
+          },
+          "porque": "Evoluiu como a maioria das entorses leves."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Anda sem mancar.",
+          "Local da dor": "Sem inchaço nem dor óssea."
+        },
+        "falhou": [
+          "Combinar sinais para voltar antes"
+        ]
+      },
+      {
+        "nome": "cedo",
+        "quando": {},
+        "falas": [
+          [
+            "neutro",
+            "Desinchou um pouco. Ainda incomoda."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Menos que no primeiro dia.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O que o senhor passou.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_andar": [
+            "Ando devagar.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "seguir com apoio e movimento",
+              "porque": "Está melhorando.",
+              "quando": {
+                "cuidado": [
+                  "Gelo, apoio e movimento cedo",
+                  "Exercício ou fisioterapia"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "radiografia",
+              "porque": "Continua dando quatro passos, sem dor óssea.",
+              "quando": {
+                "exame": [
+                  "Radiografia"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Entorse": {
+              "vale": 1
+            }
+          },
+          "porque": "Poucos dias depois, é o esperado."
+        },
+        "exame": {
+          "Local da dor": "Menos inchado. Sem dor óssea."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_dor",
+        "rotulo": "Dor",
+        "pergunta": "Como está a dor?",
+        "outras": [
+          [
+            "Aquela dor",
+            "E aquela dor, como ficou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que tomou",
+        "pergunta": "O que tomou desde a última vez?",
+        "outras": [
+          [
+            "De lá para cá",
+            "De lá para cá, tomou o quê?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: tontura, sangramento, inchaço, falta de ar?",
+        "outras": [
+          [
+            "Sintoma novo",
+            "Algum sintoma novo, como tontura, sangramento, inchaço ou falta de ar?"
+          ]
+        ]
+      },
+      {
+        "id": "r_andar",
+        "rotulo": "Andar e trabalho",
+        "pergunta": "Está andando e trabalhando?"
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "3a3f58",
+    "pele": "b07a54",
+    "sapato": "e8e6df"
+  },
+  "braco": {
+    "circunferencia": 29
+  }
+}

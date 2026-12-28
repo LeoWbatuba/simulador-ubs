@@ -1,0 +1,158 @@
+{
+  "remedios": {
+    "Humor e sono": [
+      "Fluoxetina",
+      "Sertralina",
+      "Amitriptilina",
+      "Nortriptilina",
+      "Clomipramina",
+      "Carbonato de lítio",
+      "Clonazepam"
+    ],
+    "Dor e febre": [
+      "Paracetamol",
+      "Dipirona",
+      "Ibuprofeno",
+      "Diclofenaco",
+      "Ácido acetilsalicílico",
+      "Tramadol",
+      "Prednisona"
+    ],
+    "Pressão": [
+      "Hidroclorotiazida",
+      "Anlodipino",
+      "Losartana",
+      "Enalapril"
+    ],
+    "Outros": [
+      "Omeprazol",
+      "Levotiroxina",
+      "Polivitamínico"
+    ]
+  },
+  "exames": {
+    "Hemograma": {
+      "normal": "Sem alterações."
+    },
+    "Glicemia de jejum": {
+      "normal": "Sem alterações."
+    },
+    "Creatinina": {
+      "normal": "Sem alterações."
+    },
+    "Sódio": {
+      "normal": "Sem alterações."
+    },
+    "Potássio": {
+      "normal": "Sem alterações."
+    },
+    "TSH": {
+      "normal": "Sem alterações."
+    },
+    "Vitamina B12": {
+      "normal": "Sem alterações."
+    },
+    "Perfil lipídico": {
+      "normal": "Sem alterações."
+    },
+    "Exame de urina": {
+      "normal": "Sem alterações."
+    },
+    "ECG": {
+      "normal": "Sem alterações."
+    },
+    "Radiografia": {
+      "normal": "Sem alterações."
+    },
+    "Endoscopia": {
+      "normal": "Sem alterações."
+    },
+    "Pesquisa de H. pylori": {
+      "normal": "Sem alterações."
+    },
+    "Teste para dengue": {
+      "normal": "Sem alterações."
+    },
+    "Teste de gravidez": {
+      "normal": "Sem alterações."
+    },
+    "Polissonografia": {
+      "normal": "menos de 5 eventos por hora.",
+      "demora": 70
+    }
+  },
+  "cuidados": {
+    "Conversa": [
+      "Explicar a hipótese e o plano",
+      "Decidir o tratamento junto",
+      "Combinar o prazo do tratamento",
+      "Retirada aos poucos, com plano",
+      "Avisar dos efeitos e da demora",
+      "Combinar sinais para voltar antes",
+      "Avisar: sem anti-inflamatório"
+    ],
+    "Segurança": [
+      "Plano de segurança",
+      "Familiar guarda os remédios",
+      "Envolver alguém da família",
+      "Proteger dinheiro e direção",
+      "Orientar a não dirigir com sono",
+      "Registrar reação a remédio"
+    ],
+    "Corpo e rotina": [
+      "Psicoterapia ou grupo",
+      "Peso, sono e atividade física",
+      "Orientar sobre o álcool",
+      "Repetir a pressão em outro dia",
+      "Gelo, apoio e movimento cedo",
+      "Repouso absoluto",
+      "Exercício ou fisioterapia",
+      "Calor local e postura",
+      "Hidratação oral com volume"
+    ],
+    "Rede": [
+      "Visita do agente de saúde",
+      "Encaminhar ao dentista",
+      "Conferir o pré-natal",
+      "Notificar a vigilância",
+      "Encaminhar ao especialista",
+      "Psiquiatria no mesmo dia",
+      "Enviar ao hospital hoje",
+      "Chamar o SAMU agora"
+    ]
+  },
+  "retornos": [
+    [
+      "1 dia",
+      1
+    ],
+    [
+      "3 dias",
+      3
+    ],
+    [
+      "1 sem.",
+      7
+    ],
+    [
+      "2 sem.",
+      14
+    ],
+    [
+      "4 sem.",
+      28
+    ],
+    [
+      "8 sem.",
+      56
+    ],
+    [
+      "12 sem.",
+      84
+    ],
+    [
+      "Sem retorno",
+      0
+    ]
+  ]
+}

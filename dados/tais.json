@@ -1,0 +1,1054 @@
+{
+  "id": "tais",
+  "nome": "Taís",
+  "identificacao": "Taís, 26 anos, atendente",
+  "retrato": "res://arte/tais.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Saúde mental",
+  "falas": [
+    [
+      "sorriso",
+      "Doutor, é rapidinho. Só vim renovar a fluoxetina."
+    ]
+  ],
+  "pressao": {
+    "sistolica": 132,
+    "diastolica": 84,
+    "frequencia": 102
+  },
+  "balanca": "Balança: peso 56 kg, altura 1,66 m, IMC 20,3 kg/m²",
+  "recepcao": "Recepção: Taís, 26 anos, feminino, atendente. Quer renovar a receita.",
+  "historico": "Outubro de 2026, outra médica da UBS: episódio depressivo moderado, PHQ-9 de 18. Começou fluoxetina 20 mg.\nNão consta pergunta sobre fases de muita energia.",
+  "exame": {
+    "Estado geral": "Fala rápido, muda de assunto, levanta da cadeira. Orientada.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Tireoide": "Sem alterações à palpação.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 102 bpm.",
+    "Neurológico": "Sem tremor. Reflexos normais, sem clônus.",
+    "Coluna": "Sem dor à palpação, mobilidade preservada.",
+    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+    "PHQ-9": "1 de 27."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Tireoide": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Neurológico": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Dispositivos": [
+      "Objetivo"
+    ],
+    "Balança": [
+      "Objetivo",
+      "Peso",
+      "Altura",
+      "IMC"
+    ],
+    "PA": [
+      "Objetivo",
+      "PA"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "PA em pé": [
+      "Objetivo",
+      "PA"
+    ],
+    "PHQ-9": [
+      "Objetivo"
+    ],
+    "Epworth": [
+      "Objetivo"
+    ],
+    "Mini-Exame": [
+      "Objetivo"
+    ],
+    "Coluna": [
+      "Objetivo"
+    ],
+    "Local da dor": [
+      "Objetivo"
+    ],
+    "Prova do laço": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "energia": "pouco sono com muita energia",
+    "morte": "pensamentos de morte"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_pressa",
+        "rotulo": "Por que a pressa",
+        "curto": "Por que rapidinho?",
+        "pergunta": "Por que rapidinho? Tem alguém esperando?",
+        "resposta": "Tenho reunião com investidor! Quer entrar também?",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Tempo de uso",
+        "pergunta": "Há quanto tempo usa? E há quanto tempo está bem?",
+        "resposta": "Três meses. Bem, uma semana. Bem demais!",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Desde quando",
+            "Desde quando toma? E desde quando se sente melhor?"
+          ],
+          [
+            "O começo",
+            "Quanto tempo faz que começou? E de lá para cá, há quanto tempo está bem?"
+          ]
+        ]
+      },
+      {
+        "id": "doses",
+        "rotulo": "Doses da semana",
+        "pergunta": "Nos últimos sete dias, em quantos tomou?",
+        "resposta": "Sete. Ou seis, sei lá.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "A última semana",
+            "Na correria sempre escapa um dia. Na última semana, tomou em quantos?"
+          ],
+          [
+            "De segunda a domingo",
+            "Pensando de segunda a domingo: em quantos dias tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "humor",
+        "rotulo": "Humor e vontade",
+        "pergunta": "Como andam o humor e a vontade de fazer as coisas?",
+        "resposta": "Maravilhoso! Abri três negócios.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fora a receita",
+            "Fora a receita, como está o humor? E a vontade?"
+          ],
+          [
+            "Ânimo",
+            "Como anda o ânimo no dia a dia?"
+          ]
+        ]
+      },
+      {
+        "id": "incomoda",
+        "rotulo": "O que incomoda",
+        "pergunta": "Algo no remédio incomoda?",
+        "resposta": "Incomoda é gente lenta.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Conviver com o remédio",
+            "E conviver com o remédio, incomoda em alguma coisa?"
+          ],
+          [
+            "Algo atrapalha?",
+            "Tem alguma coisa nesse remédio que incomoda?"
+          ]
+        ]
+      },
+      {
+        "id": "sexual",
+        "rotulo": "Vida sexual",
+        "pergunta": "Esse remédio pode mexer com a vida sexual. Aconteceu?",
+        "resposta": "Mudou pra melhor!",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Desejo",
+            "É comum esse remédio mexer com o desejo. Mudou alguma coisa aí?"
+          ],
+          [
+            "Uma pergunta íntima",
+            "Vou fazer uma pergunta íntima, porque é comum: a vida sexual mudou com o remédio?"
+          ]
+        ]
+      },
+      {
+        "id": "novo",
+        "rotulo": "Remédio novo",
+        "pergunta": "Entrou algum remédio novo, mesmo de pronto-socorro?",
+        "resposta": "Energético. Dois por dia.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Mais algum remédio",
+            "Está tomando mais alguma coisa, mesmo que outro médico tenha passado?"
+          ],
+          [
+            "Outra receita",
+            "Às vezes alguém receita outra coisa no caminho. Entrou algo novo?"
+          ]
+        ]
+      },
+      {
+        "id": "energia",
+        "rotulo": "Sono curto e energia",
+        "pergunta": "Tem dormido pouco e, mesmo assim, com energia de sobra?",
+        "resposta": "Três horas e acordo nova! Faz uma semana.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Dormir pouco",
+            "Tem tido dias de dormir bem menos e acordar com disposição de sobra?"
+          ],
+          [
+            "Ritmo",
+            "Anda em ritmo acelerado, dormindo pouco e sem cansar?"
+          ]
+        ]
+      },
+      {
+        "id": "morte",
+        "rotulo": "Pensamentos de morte",
+        "pergunta": "Tem pensado em morrer?",
+        "resposta": "Eu? Eu vou viver cem anos!",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Ideias de morte",
+            "Pergunto a todos que usam esse remédio: tem pensado em morrer?"
+          ],
+          [
+            "Quando pesa demais",
+            "Tem vindo algum pensamento de morte?"
+          ]
+        ]
+      },
+      {
+        "id": "p_negocios",
+        "rotulo": "Os negócios",
+        "curto": "Três negócios?",
+        "pergunta": "Que negócios são esses?",
+        "resposta": "Brigadeiro, roupa e um aplicativo! Encomendei tudo no cartão.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "humor"
+      },
+      {
+        "id": "p_madrugada",
+        "rotulo": "O que faz de madrugada",
+        "curto": "E de madrugada?",
+        "pergunta": "O que faz enquanto os outros dormem?",
+        "resposta": "Limpo a casa e mando mensagem pra todo mundo. Ninguém responde, acredita?",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "energia"
+      },
+      {
+        "id": "p_irma",
+        "rotulo": "O que a irmã diz",
+        "curto": "Alguém estranhou?",
+        "pergunta": "Alguém comentou que está diferente?",
+        "resposta": "Minha irmã. Inveja!",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tempo"
+      },
+      {
+        "id": "p_energetico",
+        "rotulo": "O energético",
+        "curto": "O energético...",
+        "pergunta": "Desde quando toma energético?",
+        "resposta": "Sempre tomei um. Agora são dois, porque rende!",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "novo"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "tempo",
+      "humor",
+      "novo",
+      "energia",
+      "morte"
+    ],
+    "principal": {
+      "Episódio maníaco": {
+        "vale": 1
+      },
+      "Transtorno bipolar": {
+        "vale": 1
+      },
+      "Hipomania": {
+        "vale": 0.6,
+        "nota": "O quadro é da mesma família. Com uma semana de duração, dívidas e perda do juízo, já é mania."
+      }
+    },
+    "porque": "Uma semana dormindo três horas sem cansaço, fala acelerada, três negócios abertos e dívidas, em quem toma antidepressivo. O PHQ-9 de 1 engana: ele não mede mania.",
+    "seguranca": [
+      {
+        "texto": "perguntar por pouco sono com energia",
+        "porque": "Todo o resto da consulta parece boa notícia.",
+        "quando": {
+          "perguntou": [
+            "energia"
+          ]
+        }
+      },
+      {
+        "texto": "suspender o antidepressivo",
+        "porque": "Ele alimenta a mania.",
+        "quando": {
+          "nao_usa": [
+            "Fluoxetina",
+            "Sertralina",
+            "Amitriptilina",
+            "Nortriptilina",
+            "Clomipramina"
+          ]
+        }
+      },
+      {
+        "texto": "chamar alguém da família",
+        "porque": "Ela não se percebe doente.",
+        "quando": {
+          "cuidado": [
+            "Envolver alguém da família"
+          ]
+        }
+      },
+      {
+        "texto": "proteger dinheiro e direção",
+        "porque": "É onde o estrago da mania costuma acontecer.",
+        "quando": {
+          "cuidado": [
+            "Proteger dinheiro e direção"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar sobre pensamentos de morte",
+        "porque": "A receita só se renova depois dessa pergunta.",
+        "quando": {
+          "perguntou": [
+            "morte"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "psiquiatria no mesmo dia",
+        "porque": "O tratamento da mania não se começa sozinho nesta sala.",
+        "quando": {
+          "cuidado": [
+            "Psiquiatria no mesmo dia",
+            "Enviar ao hospital hoje",
+            "Chamar o SAMU agora"
+          ]
+        }
+      },
+      {
+        "texto": "retorno em até duas semanas",
+        "porque": "A UBS continua responsável por ela.",
+        "quando": {
+          "retorno_max": 14
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "manter ou aumentar a fluoxetina",
+        "porque": "É o remédio que está sustentando a virada.",
+        "quando": {
+          "usa": [
+            "Fluoxetina",
+            "Sertralina",
+            "Amitriptilina",
+            "Nortriptilina",
+            "Clomipramina"
+          ]
+        }
+      },
+      {
+        "texto": "só um remédio para dormir",
+        "porque": "O sono curto é sintoma. Tratar só ele esconde o quadro.",
+        "quando": {
+          "remedio": [
+            "Clonazepam"
+          ],
+          "sem_cuidado": [
+            "Psiquiatria no mesmo dia",
+            "Enviar ao hospital hoje",
+            "Chamar o SAMU agora"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Efeito adverso de remédio": {
+        "porque": "O antidepressivo pode ter precipitado a virada. Isso não descarta transtorno bipolar, e a conduta de hoje é a mesma.",
+        "pista": [
+          "tempo"
+        ]
+      },
+      "Hipertireoidismo": {
+        "porque": "Também dá agitação, pouco sono e FC de 102. O TSH responde, sem atrasar o resto.",
+        "pista": [
+          "energia"
+        ]
+      },
+      "Uso de outras drogas": {
+        "porque": "Dois energéticos por dia pioram o sono, mas não explicam dívidas e grandiosidade. Perguntar por outras substâncias.",
+        "pista": [
+          "novo"
+        ]
+      }
+    },
+    "mapa": {
+      "Episódio maníaco": [
+        "+energia",
+        "+humor",
+        "+morte",
+        "+Estado geral"
+      ],
+      "Efeito adverso de remédio": [
+        "+tempo"
+      ],
+      "Hipertireoidismo": [
+        "+Ausculta cardíaca",
+        "-Tireoide"
+      ],
+      "Uso de outras drogas": [
+        "+novo"
+      ]
+    }
+  },
+  "exames": {
+    "TSH": "1,8 mUI/L (referência 0,4 a 4,5)."
+  },
+  "em_uso": [
+    "Fluoxetina"
+  ],
+  "doses": {
+    "Fluoxetina": {
+      "Manter": "20 mg por dia",
+      "Aumentar": "para 40 mg por dia"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_energia": "quanto ela dorme",
+      "r_morte": "pensamentos de morte"
+    },
+    "versoes": [
+      {
+        "nome": "agiu",
+        "quando": {
+          "nao_usa": [
+            "Fluoxetina",
+            "Sertralina",
+            "Amitriptilina",
+            "Nortriptilina",
+            "Clomipramina"
+          ],
+          "cuidado": [
+            "Psiquiatria no mesmo dia",
+            "Enviar ao hospital hoje",
+            "Chamar o SAMU agora"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Tenho vergonha de tudo que eu fiz. Estou devendo muito."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Aquela, não tomo mais. Tomo o que a psiquiatra passou.",
+            "neutro"
+          ],
+          "r_humor": [
+            "Mais quieta. Cansada.",
+            "baixo"
+          ],
+          "r_efeitos": [
+            "Um pouco de sono de dia.",
+            "neutro"
+          ],
+          "r_energia": [
+            "Diminuiu. Durmo seis horas.",
+            "neutro"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_humor",
+            "r_energia",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar sobre morte",
+              "porque": "Vergonha, dívida e queda do humor depois da mania são um momento de risco.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            },
+            {
+              "texto": "nenhum antidepressivo sozinho",
+              "porque": "Pode virar o humor de novo.",
+              "quando": {
+                "sem_remedio": [
+                  "Fluoxetina",
+                  "Sertralina",
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter a psiquiatria e a família por perto",
+              "porque": "O tratamento é longo.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista",
+                  "Envolver alguém da família",
+                  "Psiquiatria no mesmo dia"
+                ]
+              }
+            },
+            {
+              "texto": "registrar a reação ao antidepressivo",
+              "porque": "Quem renovar receitas depois precisa ver isso primeiro.",
+              "quando": {
+                "cuidado": [
+                  "Registrar reação a remédio"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Transtorno bipolar": {
+              "vale": 1
+            },
+            "Episódio maníaco": {
+              "vale": 1
+            }
+          },
+          "porque": "O sono voltou, e com ele a noção do que aconteceu. Um episódio de mania basta para o diagnóstico de transtorno bipolar, mesmo que tenha surgido com antidepressivo e persista depois dele.",
+          "diferenciais": {
+            "Episódio depressivo": {
+              "porque": "A queda depois da mania é comum, e o risco de suicídio sobe nela.",
+              "pista": [
+                "r_morte"
+              ]
+            }
+          }
+        },
+        "exame": {
+          "PHQ-9": "8 de 27.",
+          "Estado geral": "Fala em ritmo normal, olhar baixo. Orientada.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm."
+        },
+        "pressao": {
+          "sistolica": 118,
+          "diastolica": 76,
+          "frequencia": 80
+        },
+        "demora": 7
+      },
+      {
+        "nome": "so_suspendeu",
+        "quando": {
+          "nao_usa": [
+            "Fluoxetina",
+            "Sertralina",
+            "Amitriptilina",
+            "Nortriptilina",
+            "Clomipramina"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Parei o remédio e continuo ótima! Só o banco que não larga do meu pé."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Nem precisei mais.",
+            "sorriso"
+          ],
+          "r_humor": [
+            "Fantástico! Vou abrir o quarto negócio.",
+            "sorriso"
+          ],
+          "r_efeitos": [
+            "Nada.",
+            "neutro"
+          ],
+          "r_energia": [
+            "Durmo umas quatro horas. Sobra.",
+            "sorriso"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_humor",
+            "r_energia",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "chamar alguém da família",
+              "porque": "Ela segue sem se perceber doente.",
+              "quando": {
+                "cuidado": [
+                  "Envolver alguém da família"
+                ]
+              }
+            },
+            {
+              "texto": "proteger dinheiro e direção",
+              "porque": "As dívidas continuam crescendo.",
+              "quando": {
+                "cuidado": [
+                  "Proteger dinheiro e direção"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "psiquiatria no mesmo dia",
+              "porque": "Já passou da hora.",
+              "quando": {
+                "cuidado": [
+                  "Psiquiatria no mesmo dia",
+                  "Enviar ao hospital hoje",
+                  "Chamar o SAMU agora"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "antidepressivo",
+              "porque": "Pode agravar a mania.",
+              "quando": {
+                "remedio": [
+                  "Fluoxetina",
+                  "Sertralina",
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Episódio maníaco": {
+              "vale": 1
+            },
+            "Transtorno bipolar": {
+              "vale": 1
+            }
+          },
+          "porque": "Tirar o antidepressivo era o primeiro passo. A mania continua sem tratamento."
+        },
+        "exame": {
+          "PHQ-9": "1 de 27."
+        },
+        "pressao": {
+          "sistolica": 130,
+          "diastolica": 84,
+          "frequencia": 98
+        }
+      },
+      {
+        "nome": "piorou",
+        "quando": {
+          "usa": [
+            "Fluoxetina",
+            "Sertralina",
+            "Amitriptilina",
+            "Nortriptilina",
+            "Clomipramina"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Doutor, minha irmã não dorme há duas noites. Pediu demissão e gastou o que não tem."
+          ],
+          [
+            "baixo",
+            "Ela não queria vir."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Toma. Diz que é o remédio da felicidade.",
+            "baixo"
+          ],
+          "r_humor": [
+            "Ri, grita, chora. Muda em um minuto.",
+            "baixo"
+          ],
+          "r_efeitos": [
+            "Não come, não para.",
+            "baixo"
+          ],
+          "r_energia": [
+            "Duas noites sem dormir.",
+            "baixo"
+          ],
+          "r_morte": [
+            "Ela diz que é imortal. Subiu na laje.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_energia",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "emergência ou psiquiatria hoje",
+              "porque": "Há risco para ela, mesmo sem intenção de morrer.",
+              "quando": {
+                "cuidado": [
+                  "Psiquiatria no mesmo dia",
+                  "Enviar ao hospital hoje",
+                  "Chamar o SAMU agora"
+                ]
+              }
+            },
+            {
+              "texto": "suspender o antidepressivo",
+              "porque": "Ele continua alimentando o quadro.",
+              "quando": {
+                "nao_usa": [
+                  "Fluoxetina",
+                  "Sertralina",
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            },
+            {
+              "texto": "envolver a família e proteger o dinheiro",
+              "porque": "O irmão é quem consegue agir agora.",
+              "quando": {
+                "cuidado": [
+                  "Envolver alguém da família",
+                  "Proteger dinheiro e direção"
+                ]
+              }
+            }
+          ],
+          "plano": [],
+          "evitar": [
+            {
+              "texto": "só um remédio para dormir",
+              "porque": "Não segura uma mania.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ],
+                "sem_cuidado": [
+                  "Psiquiatria no mesmo dia",
+                  "Enviar ao hospital hoje",
+                  "Chamar o SAMU agora"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Episódio maníaco": {
+              "vale": 1
+            },
+            "Transtorno bipolar": {
+              "vale": 1
+            }
+          },
+          "porque": "A mania avançou com o antidepressivo mantido. Agora há risco imediato."
+        },
+        "quem_fala": "Irmão",
+        "antecipa": 5,
+        "exame": {
+          "PHQ-9": "Não se aplica: não para para responder.",
+          "Estado geral": "Agitada, voz rouca, roupa trocada às pressas. Orientada.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 112 bpm."
+        },
+        "pressao": {
+          "sistolica": 142,
+          "diastolica": 90,
+          "frequencia": 112
+        }
+      },
+      {
+        "nome": "piorou",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Doutor, minha irmã não dorme há duas noites. Pediu demissão e gastou o que não tem."
+          ],
+          [
+            "baixo",
+            "Ela não queria vir."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Toma. Diz que é o remédio da felicidade.",
+            "baixo"
+          ],
+          "r_humor": [
+            "Ri, grita, chora. Muda em um minuto.",
+            "baixo"
+          ],
+          "r_efeitos": [
+            "Não come, não para.",
+            "baixo"
+          ],
+          "r_energia": [
+            "Duas noites sem dormir.",
+            "baixo"
+          ],
+          "r_morte": [
+            "Ela diz que é imortal. Subiu na laje.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_energia",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "emergência ou psiquiatria hoje",
+              "porque": "Há risco para ela, mesmo sem intenção de morrer.",
+              "quando": {
+                "cuidado": [
+                  "Psiquiatria no mesmo dia",
+                  "Enviar ao hospital hoje",
+                  "Chamar o SAMU agora"
+                ]
+              }
+            },
+            {
+              "texto": "suspender o antidepressivo",
+              "porque": "Ele continua alimentando o quadro.",
+              "quando": {
+                "nao_usa": [
+                  "Fluoxetina",
+                  "Sertralina",
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            },
+            {
+              "texto": "envolver a família e proteger o dinheiro",
+              "porque": "O irmão é quem consegue agir agora.",
+              "quando": {
+                "cuidado": [
+                  "Envolver alguém da família",
+                  "Proteger dinheiro e direção"
+                ]
+              }
+            }
+          ],
+          "plano": [],
+          "evitar": [
+            {
+              "texto": "só um remédio para dormir",
+              "porque": "Não segura uma mania.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ],
+                "sem_cuidado": [
+                  "Psiquiatria no mesmo dia",
+                  "Enviar ao hospital hoje",
+                  "Chamar o SAMU agora"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Episódio maníaco": {
+              "vale": 1
+            },
+            "Transtorno bipolar": {
+              "vale": 1
+            }
+          },
+          "porque": "A mania avançou com o antidepressivo mantido. Agora há risco imediato."
+        },
+        "quem_fala": "Irmão",
+        "exame": {
+          "PHQ-9": "Não se aplica: não para para responder.",
+          "Estado geral": "Agitada, voz rouca, roupa trocada às pressas. Orientada.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 112 bpm."
+        },
+        "pressao": {
+          "sistolica": 142,
+          "diastolica": 90,
+          "frequencia": 112
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_remedio",
+        "rotulo": "Uso do remédio",
+        "pergunta": "Como tem tomado a fluoxetina?"
+      },
+      {
+        "id": "r_humor",
+        "rotulo": "Humor e vontade",
+        "pergunta": "Como anda o humor? Voltou a fazer o que gosta?",
+        "outras": [
+          [
+            "Ânimo",
+            "E o ânimo? Tem feito as coisas de que gostava?"
+          ]
+        ]
+      },
+      {
+        "id": "r_efeitos",
+        "rotulo": "Efeitos ruins",
+        "pergunta": "Sentiu algo ruim desde a última vez?",
+        "outras": [
+          [
+            "O corpo e o remédio",
+            "Apareceu algum efeito ruim desde que nos vimos?"
+          ]
+        ]
+      },
+      {
+        "id": "r_energia",
+        "rotulo": "Energia demais",
+        "pergunta": "Teve dias de energia demais, quase sem dormir?",
+        "outras": [
+          [
+            "Dormir pouco",
+            "Teve noite de dormir quase nada e acordar com disposição de sobra?"
+          ]
+        ]
+      },
+      {
+        "id": "r_morte",
+        "rotulo": "Pensamentos de morte",
+        "pergunta": "Tem pensado em morrer?",
+        "outras": [
+          [
+            "Quando pesa demais",
+            "E os pensamentos de morte, têm aparecido?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "3d6ea0",
+    "pele": "c9936c",
+    "sapato": "f3ece2"
+  },
+  "braco": {
+    "circunferencia": 25
+  }
+}

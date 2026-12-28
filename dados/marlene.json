@@ -1,0 +1,2574 @@
+{
+  "id": "marlene",
+  "nome": "Marlene",
+  "identificacao": "Marlene, 44 anos, merendeira",
+  "retrato": "res://arte/marlene.png",
+  "falas": [
+    [
+      "neutro",
+      "Bom dia. Eu vim ver se dava pra me passar umas vitaminas."
+    ],
+    [
+      "baixo",
+      "Ando muito cansada e não durmo direito."
+    ],
+    [
+      "neutro",
+      "Se tiver um remedinho pra dormir, melhor ainda."
+    ]
+  ],
+  "pressao": {
+    "sistolica": 118,
+    "diastolica": 76,
+    "frequencia": 72
+  },
+  "balanca": "Balança: peso 66 kg, altura 1,62 m, IMC 25,1 kg/m²",
+  "exame": {
+    "Estado geral": "Olhar baixo, fala lenta, choro fácil. Orientada.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Tireoide": "Sem alterações à palpação.",
+    "Boca e pescoço": "Boca úmida, orofaringe ampla. Pescoço de 34 cm.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, bulhas normofonéticas, sem sopros. FC 72 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente bilateralmente, sem ruídos adventícios.",
+    "Abdome": "Plano, cicatrizes antigas de cirurgia de vesícula, ruídos presentes, indolor à palpação.",
+    "Neurológico": "Força, sensibilidade e reflexos preservados. Marcha normal, sem tremor.",
+    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+    "PA em pé": "116/76 mmHg, sem tontura.",
+    "Dispositivos": "Sem sondas, cateteres ou drenos.",
+    "PHQ-9": "14 de 27. Interesse 2, humor 2, sono 3, cansaço 2, apetite 1, culpa 1, concentração 2, lentidão 0, morte 1.",
+    "Epworth": "4 de 24.",
+    "Mini-Exame": "28 de 30."
+  },
+  "perguntas": {
+    "Cadastro": [
+      {
+        "id": "raca",
+        "rotulo": "Cor ou raça",
+        "pergunta": "Como a senhora declara a sua cor ou raça?",
+        "resposta": "Parda.",
+        "expressao": "neutro",
+        "secoes": [
+          "Raça"
+        ],
+        "sem_tempo": true,
+        "outras": [
+          [
+            "Cor ou raça",
+            "Para o cadastro: qual é a sua cor ou raça?"
+          ]
+        ]
+      },
+      {
+        "id": "civil",
+        "rotulo": "Estado civil",
+        "pergunta": "Qual é o seu estado civil?",
+        "resposta": "Separada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Estado Civil"
+        ],
+        "sem_tempo": true,
+        "outras": [
+          [
+            "Estado civil",
+            "E o estado civil, qual é?"
+          ]
+        ]
+      },
+      {
+        "id": "natural",
+        "rotulo": "Naturalidade",
+        "pergunta": "Em que cidade a senhora nasceu?",
+        "resposta": "Aqui na cidade mesmo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Naturalidade"
+        ],
+        "sem_tempo": true,
+        "outras": [
+          [
+            "De onde é",
+            "A senhora é de onde?"
+          ]
+        ]
+      },
+      {
+        "id": "religiao",
+        "rotulo": "Religião",
+        "pergunta": "Tem alguma religião?",
+        "resposta": "Católica. Mas ando sumida da missa.",
+        "expressao": "baixo",
+        "secoes": [
+          "Religião"
+        ],
+        "sem_tempo": true,
+        "outras": [
+          [
+            "Fé",
+            "Segue alguma religião? Qual?"
+          ]
+        ]
+      },
+      {
+        "id": "instrucao",
+        "rotulo": "Escolaridade",
+        "pergunta": "Até que ano a senhora estudou?",
+        "resposta": "Terminei o ensino médio.",
+        "expressao": "neutro",
+        "secoes": [
+          "Nível de Instrução"
+        ],
+        "sem_tempo": true,
+        "outras": [
+          [
+            "Estudo",
+            "Estudou até quando?"
+          ]
+        ]
+      }
+    ],
+    "Queixa": [
+      {
+        "id": "tempo",
+        "rotulo": "Tempo de evolução",
+        "pergunta": "Há quanto tempo está assim?",
+        "resposta": "Uns dois meses. Foi piorando.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA"
+        ],
+        "outras": [
+          [
+            "Quando começou",
+            "Quando foi que isso começou?"
+          ],
+          [
+            "Desde quando",
+            "Desde quando não se sente a mesma pessoa?"
+          ]
+        ]
+      },
+      {
+        "id": "vitamina",
+        "rotulo": "Por que vitaminas?",
+        "pergunta": "O que fez a senhora pensar em vitamina?",
+        "resposta": "Uma colega da escola tomou e disse que ficou ótima.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA"
+        ]
+      },
+      {
+        "id": "sono",
+        "rotulo": "Sono",
+        "pergunta": "Como é o seu sono?",
+        "resposta": "Acordo às três da manhã e não prego mais o olho.",
+        "expressao": "baixo",
+        "secoes": [
+          "HDA",
+          "Sintomas Gerais"
+        ],
+        "outras": [
+          [
+            "Uma noite comum",
+            "Me conte uma noite comum, da hora de deitar até levantar."
+          ],
+          [
+            "As noites",
+            "E as noites, como são?"
+          ]
+        ]
+      },
+      {
+        "id": "ronco",
+        "rotulo": "Ronco",
+        "pergunta": "A senhora ronca?",
+        "resposta": "Minha filha diz que não.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Respiratório"
+        ],
+        "outras": [
+          [
+            "Reclamam do ronco?",
+            "Alguém já disse que a senhora ronca?"
+          ]
+        ]
+      },
+      {
+        "id": "noite",
+        "rotulo": "Noite e dor de cabeça",
+        "pergunta": "Levanta à noite para urinar? Acorda com dor de cabeça?",
+        "resposta": "Não. Só acordo e fico pensando.",
+        "expressao": "baixo",
+        "secoes": [
+          "HDA",
+          "Urinário",
+          "Neurológico"
+        ],
+        "outras": [
+          [
+            "De madrugada",
+            "De madrugada, levanta para ir ao banheiro? E de manhã, a cabeça dói?"
+          ]
+        ]
+      },
+      {
+        "id": "cochilo",
+        "rotulo": "Sono de dia",
+        "pergunta": "Já cochilou ao volante?",
+        "resposta": "Não dirijo. Vou de ônibus.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Hábitos de Vida"
+        ],
+        "jeitos": [
+          {
+            "pergunta": "Já cochilou ao volante?",
+            "resposta": "Não dirijo. Vou de ônibus."
+          },
+          {
+            "pergunta": "Muita gente que dorme mal já cochilou dirigindo. Não é para prejudicar: já aconteceu?",
+            "resposta": "Não dirijo. E de dia eu não consigo dormir."
+          },
+          {
+            "pergunta": "Em que hora do dia o sono bate mais?",
+            "resposta": "Sono, sono, não vem. Vem moleza."
+          }
+        ],
+        "outras": [
+          [
+            "Cochilos",
+            "Já cochilou ao volante?"
+          ]
+        ]
+      },
+      {
+        "id": "apetite",
+        "rotulo": "Apetite e peso",
+        "pergunta": "Como anda o apetite? O peso mudou?",
+        "resposta": "A comida perdeu a graça. Emagreci uns dois quilos nesses dois meses.",
+        "expressao": "baixo",
+        "secoes": [
+          "HDA",
+          "Sintomas Gerais"
+        ],
+        "outras": [
+          [
+            "Comida e roupa",
+            "E a comida? A roupa ficou larga ou apertada?"
+          ]
+        ]
+      },
+      {
+        "id": "tireoide",
+        "rotulo": "Frio, intestino e pele",
+        "pergunta": "Sente frio, intestino preso, pele seca?",
+        "resposta": "Não, isso não.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Sintomas Gerais",
+          "Pele e Fâneros"
+        ],
+        "outras": [
+          [
+            "Frio, intestino e pele",
+            "Anda com frio, intestino preso ou pele seca?"
+          ]
+        ]
+      },
+      {
+        "id": "ar",
+        "rotulo": "Falta de ar ou dor no peito",
+        "pergunta": "Tem falta de ar ou dor no peito?",
+        "resposta": "Não. É cansaço mesmo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Respiratório",
+          "Cardiovascular"
+        ],
+        "outras": [
+          [
+            "O cansaço e o peito",
+            "Esse cansaço vem com falta de ar? E dor no peito?"
+          ]
+        ]
+      },
+      {
+        "id": "p_gatilho",
+        "rotulo": "O que havia no começo",
+        "curto": "Há dois meses...",
+        "pergunta": "Aconteceu alguma coisa há dois meses?",
+        "resposta": "Nada. É isso que me assusta.",
+        "expressao": "baixo",
+        "secoes": [
+          "HDA"
+        ],
+        "depende_de": "tempo"
+      },
+      {
+        "id": "p_colega",
+        "rotulo": "A colega das vitaminas",
+        "curto": "Essa colega...",
+        "pergunta": "E o que essa colega tinha?",
+        "resposta": "Cansaço também. Mas ela tem três filhos e dois empregos.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA"
+        ],
+        "depende_de": "vitamina"
+      },
+      {
+        "id": "p_tres",
+        "rotulo": "Pensamentos da madrugada",
+        "curto": "Às três da manhã...",
+        "pergunta": "No que pensa às três da manhã?",
+        "resposta": "Nas contas. Na minha filha. Em tudo que eu deixei de fazer.",
+        "expressao": "baixo",
+        "secoes": [
+          "HDA",
+          "Sintomas Gerais"
+        ],
+        "depende_de": "sono"
+      }
+    ],
+    "Mente": [
+      {
+        "id": "humor",
+        "rotulo": "Humor",
+        "pergunta": "Como anda o seu humor?",
+        "resposta": "Triste, quase todo dia. Choro escondida da minha filha.",
+        "expressao": "choro",
+        "secoes": [
+          "HDA",
+          "Psíquico",
+          "Outros"
+        ],
+        "reacoes": [
+          {
+            "texto": "(Ficar em silêncio um instante)",
+            "minutos": 0.5,
+            "vinculo": 1,
+            "fala": "...Desculpa. Faz tempo que eu não falo disso com ninguém.",
+            "expressao": "choro"
+          },
+          {
+            "texto": "Deve pesar, esconder isso da sua filha.",
+            "minutos": 0.5,
+            "vinculo": 1,
+            "fala": "Pesa. Ela acha que eu estou brava com ela.",
+            "expressao": "choro"
+          },
+          {
+            "texto": "Vai passar, a senhora é uma mulher forte.",
+            "minutos": 0.2,
+            "vinculo": -1,
+            "fala": "É. Todo mundo diz.",
+            "expressao": "baixo"
+          },
+          {
+            "texto": "Entendi. Vamos continuar.",
+            "minutos": 0,
+            "vinculo": 0,
+            "fala": ""
+          }
+        ],
+        "outras": [
+          [
+            "Por dentro",
+            "E por dentro, como tem se sentido?"
+          ],
+          [
+            "Na maior parte dos dias",
+            "Como tem se sentido na maior parte dos dias?"
+          ]
+        ]
+      },
+      {
+        "id": "prazer",
+        "rotulo": "O que gosta de fazer",
+        "pergunta": "O que a senhora gosta de fazer? Tem feito?",
+        "resposta": "Eu cantava no coral. Parei. Nem vontade dá.",
+        "expressao": "baixo",
+        "secoes": [
+          "HDA",
+          "Psíquico",
+          "Outros"
+        ],
+        "outras": [
+          [
+            "Horas livres",
+            "Nas horas livres, o que dava gosto de fazer? Ainda faz?"
+          ]
+        ]
+      },
+      {
+        "id": "cabeca",
+        "rotulo": "Memória e atenção",
+        "pergunta": "E a cabeça, no trabalho?",
+        "resposta": "Errei a quantidade do arroz três vezes. Me sinto uma inútil.",
+        "expressao": "baixo",
+        "secoes": [
+          "HDA",
+          "Psíquico",
+          "Outros"
+        ]
+      },
+      {
+        "id": "energia",
+        "rotulo": "Fases de muita energia",
+        "pergunta": "Já teve fase de dormir pouco e, mesmo assim, ficar cheia de energia?",
+        "resposta": "Não. Quando durmo pouco, fico um caco.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Psíquico",
+          "Outros"
+        ],
+        "outras": [
+          [
+            "O oposto disso",
+            "Já teve uma época oposta a essa, com energia demais e quase sem dormir?"
+          ]
+        ]
+      },
+      {
+        "id": "vozes",
+        "rotulo": "Vozes ou visões",
+        "pergunta": "Tem ouvido ou visto coisas que as outras pessoas não percebem?",
+        "resposta": "Não, isso nunca.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Psíquico",
+          "Outros"
+        ],
+        "outras": [
+          [
+            "Ouvir ou ver coisas",
+            "Às vezes a mente prega peças. Ouviu ou viu algo que não estava lá?"
+          ]
+        ]
+      },
+      {
+        "id": "morte",
+        "rotulo": "Pensamentos de morte",
+        "pergunta": "Às vezes quem sofre assim pensa em morrer. Isso já passou pela sua cabeça?",
+        "resposta": "...Já. Penso que era melhor não acordar.",
+        "expressao": "choro",
+        "secoes": [
+          "HDA",
+          "Psíquico",
+          "Outros"
+        ],
+        "jeitos": [
+          {
+            "pergunta": "Às vezes quem sofre assim pensa em morrer. Isso já passou pela sua cabeça?",
+            "resposta": "...Já. Penso que era melhor não acordar.",
+            "vinculo": 1
+          },
+          {
+            "pergunta": "Já pensou em se matar?",
+            "resposta": "Me matar, não. Mas penso que era melhor não acordar."
+          },
+          {
+            "pergunta": "Não anda pensando em nenhuma besteira, não é?",
+            "resposta": "Não, não. Imagina.",
+            "serve": false,
+            "expressao": "baixo",
+            "reacoes": []
+          }
+        ],
+        "reacoes": [
+          {
+            "texto": "(Ficar em silêncio um instante)",
+            "minutos": 0.5,
+            "vinculo": 1,
+            "fala": "...É mais de madrugada, quando acordo.",
+            "expressao": "choro"
+          },
+          {
+            "texto": "Foi bom me contar. Isso acontece com muita gente que sofre assim.",
+            "minutos": 0.5,
+            "vinculo": 1,
+            "fala": "Achei que ia levar bronca.",
+            "expressao": "baixo"
+          },
+          {
+            "texto": "Mas a senhora tem uma filha para criar.",
+            "minutos": 0.2,
+            "vinculo": -1,
+            "fala": "Eu sei. É por isso que eu tenho vergonha.",
+            "expressao": "choro"
+          },
+          {
+            "texto": "Entendi. Vou fazer mais algumas perguntas.",
+            "minutos": 0,
+            "vinculo": 0,
+            "fala": ""
+          }
+        ],
+        "outras": [
+          [
+            "Quando pesa demais",
+            "Às vezes quem sofre assim pensa em morrer. Isso já passou pela sua cabeça?"
+          ]
+        ]
+      },
+      {
+        "id": "plano",
+        "rotulo": "Plano e tentativas",
+        "pergunta": "Já pensou em fazer algo contra si? Tem um plano? Já tentou antes?",
+        "resposta": "Não. Nunca. E tem a minha filha.",
+        "expressao": "baixo",
+        "depende_de": "morte",
+        "secoes": [
+          "HDA",
+          "Psíquico",
+          "Outros"
+        ],
+        "outras": [
+          [
+            "Quando o pensamento vem",
+            "Quando esse pensamento vem, chega a imaginar como faria? Já tentou alguma vez?"
+          ]
+        ]
+      },
+      {
+        "id": "estoque",
+        "rotulo": "Remédios guardados",
+        "pergunta": "Quantos comprimidos tem guardados em casa?",
+        "resposta": "Só a cartela do ibuprofeno.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Psíquico",
+          "Outros"
+        ],
+        "depende_de": "morte",
+        "outras": [
+          [
+            "O que há em casa",
+            "Que remédios ficam guardados em casa? E quanto?"
+          ]
+        ]
+      },
+      {
+        "id": "p_coral",
+        "rotulo": "O coral",
+        "curto": "E o coral?",
+        "pergunta": "O pessoal do coral procurou?",
+        "resposta": "Ligaram duas vezes. Não atendi.",
+        "expressao": "baixo",
+        "secoes": [
+          "HDA",
+          "Psíquico",
+          "Outros"
+        ],
+        "depende_de": "prazer"
+      },
+      {
+        "id": "p_arroz",
+        "rotulo": "Cobrança no trabalho",
+        "curto": "O arroz...",
+        "pergunta": "Alguém no trabalho reclamou do arroz?",
+        "resposta": "Ninguém. Eu é que fico me cobrando.",
+        "expressao": "baixo",
+        "secoes": [
+          "HDA",
+          "Psíquico",
+          "Outros"
+        ],
+        "depende_de": "cabeca"
+      }
+    ],
+    "Saúde": [
+      {
+        "id": "remedio",
+        "rotulo": "Remédios em uso",
+        "pergunta": "Usa algum remédio, mesmo sem receita?",
+        "resposta": "Ibuprofeno, quase todo dia, pra dor nas costas.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Antecedentes Pessoais",
+          "Antecedentes Patológicos"
+        ],
+        "revela": [
+          "Ibuprofeno"
+        ],
+        "outras": [
+          [
+            "A gaveta de remédios",
+            "Se eu abrisse a sua gaveta de remédios, o que veria? O que tem tomado?"
+          ]
+        ]
+      },
+      {
+        "id": "toma",
+        "rotulo": "Como toma",
+        "pergunta": "É comum mudar a dose por conta própria. Como está tomando hoje?",
+        "resposta": "Um depois do serviço. Quando aperta, dois.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Antecedentes Pessoais",
+          "Antecedentes Patológicos"
+        ],
+        "depende_de": "remedio",
+        "jeitos": [
+          {
+            "pergunta": "É comum mudar a dose por conta própria. Como está tomando hoje?",
+            "resposta": "Um depois do serviço. Quando aperta, dois."
+          },
+          {
+            "pergunta": "Toma tudo certinho, não é?",
+            "resposta": "Tomo só quando dói.",
+            "serve": false
+          },
+          {
+            "pergunta": "Me conte ontem: que remédio, a que horas e quanto?",
+            "resposta": "Um de tarde, quando cheguei. E outro de noite."
+          }
+        ],
+        "outras": [
+          [
+            "O dia a dia dos remédios",
+            "É comum mudar a dose por conta própria. Como está tomando hoje?"
+          ]
+        ]
+      },
+      {
+        "id": "boca",
+        "rotulo": "Boca, intestino e urina",
+        "pergunta": "Tem boca seca, intestino preso ou dificuldade para urinar?",
+        "resposta": "Não, nada disso.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Boca e Garganta",
+          "Digestório",
+          "Urinário"
+        ],
+        "outras": [
+          [
+            "Boca, intestino e urina",
+            "Boca seca, intestino preso, dificuldade para urinar: tem algum desses?"
+          ]
+        ]
+      },
+      {
+        "id": "tontura",
+        "rotulo": "Tontura e quedas",
+        "pergunta": "Sente tontura ao levantar? Caiu nos últimos meses?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Neurológico",
+          "Cardiovascular"
+        ],
+        "outras": [
+          [
+            "Ao levantar",
+            "A vista escurece quando levanta? Já caiu?"
+          ]
+        ]
+      },
+      {
+        "id": "doencas",
+        "rotulo": "Doenças conhecidas",
+        "pergunta": "Tem alguma doença, como pressão alta ou diabetes?",
+        "resposta": "Que eu saiba, não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Antecedentes Patológicos"
+        ],
+        "outras": [
+          [
+            "Outros diagnósticos",
+            "Algum médico já disse que tem uma doença, como pressão alta ou diabetes?"
+          ]
+        ]
+      },
+      {
+        "id": "alergia",
+        "rotulo": "Alergias",
+        "pergunta": "Tem alergia a algum remédio?",
+        "resposta": "Não, nenhuma.",
+        "expressao": "neutro",
+        "secoes": [
+          "Antecedentes Pessoais",
+          "Antecedentes Patológicos"
+        ],
+        "outras": [
+          [
+            "Reação a remédio",
+            "Algum remédio já deu reação?"
+          ]
+        ]
+      },
+      {
+        "id": "cirurgia",
+        "rotulo": "Cirurgias",
+        "pergunta": "Já operou alguma coisa?",
+        "resposta": "A vesícula, faz tempo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Antecedentes Pessoais",
+          "Antecedentes Patológicos"
+        ],
+        "outras": [
+          [
+            "Operações",
+            "Já passou por cirurgia? De quê?"
+          ]
+        ]
+      },
+      {
+        "id": "antes",
+        "rotulo": "Episódios anteriores",
+        "pergunta": "Já se sentiu assim em outra época da vida?",
+        "resposta": "Desse jeito, nunca.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Antecedentes Patológicos"
+        ],
+        "outras": [
+          [
+            "Já aconteceu?",
+            "Isso já tinha acontecido antes?"
+          ]
+        ]
+      },
+      {
+        "id": "familia",
+        "rotulo": "Saúde mental na família",
+        "pergunta": "Alguém da família já tratou depressão ou outro problema de saúde mental?",
+        "resposta": "Que eu saiba, ninguém.",
+        "expressao": "neutro",
+        "secoes": [
+          "Antecedentes Familiares"
+        ]
+      },
+      {
+        "id": "menstruacao",
+        "rotulo": "Menstruação e gravidez",
+        "pergunta": "A menstruação está regular? Pode estar grávida?",
+        "resposta": "Vem certinha. Grávida não, não tem como.",
+        "expressao": "neutro",
+        "secoes": [
+          "Genital Feminino"
+        ]
+      },
+      {
+        "id": "p_costas",
+        "rotulo": "Dor nas costas",
+        "curto": "Essas costas...",
+        "pergunta": "E essa dor nas costas, de onde vem?",
+        "resposta": "Panela pesada. Trinta litros de feijão por dia.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Antecedentes Pessoais",
+          "Antecedentes Patológicos"
+        ],
+        "depende_de": "remedio"
+      }
+    ],
+    "Sistemas": [
+      {
+        "id": "s_geral",
+        "rotulo": "Sintomas gerais",
+        "pergunta": "Teve febre, calafrios ou suor à noite?",
+        "resposta": "Não, nada disso.",
+        "expressao": "neutro",
+        "secoes": [
+          "Sintomas Gerais"
+        ],
+        "outras": [
+          [
+            "Febre e suor",
+            "Febre, calafrio, suor à noite: teve algum?"
+          ]
+        ]
+      },
+      {
+        "id": "s_pele",
+        "rotulo": "Pele, cabelo e unhas",
+        "pergunta": "Notou manchas, coceira, queda de cabelo ou mudança nas unhas?",
+        "resposta": "Não notei nada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Pele e Fâneros"
+        ],
+        "outras": [
+          [
+            "Pele, cabelo e unhas",
+            "A pele coça ou manchou? O cabelo e as unhas mudaram?"
+          ]
+        ]
+      },
+      {
+        "id": "s_olhos",
+        "rotulo": "Olhos",
+        "pergunta": "Alguma mudança na visão?",
+        "resposta": "Só para ler de perto. Uso óculos.",
+        "expressao": "neutro",
+        "secoes": [
+          "Olhos"
+        ],
+        "outras": [
+          [
+            "Vista",
+            "A vista mudou?"
+          ]
+        ]
+      },
+      {
+        "id": "s_ouvidos",
+        "rotulo": "Ouvidos",
+        "pergunta": "Tem zumbido, dor de ouvido ou dificuldade para ouvir?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Ouvidos"
+        ],
+        "outras": [
+          [
+            "Audição",
+            "O ouvido dói, zumbe ou falha?"
+          ]
+        ]
+      },
+      {
+        "id": "s_nariz",
+        "rotulo": "Nariz",
+        "pergunta": "Nariz entupido ou sangramento?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Nariz"
+        ],
+        "outras": [
+          [
+            "Nariz",
+            "O nariz entope ou sangra?"
+          ]
+        ]
+      },
+      {
+        "id": "s_boca",
+        "rotulo": "Boca e garganta",
+        "pergunta": "Tem ferida na boca, dor de garganta ou dificuldade para engolir?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Boca e Garganta"
+        ],
+        "outras": [
+          [
+            "Engolir",
+            "A boca ou a garganta incomodam? Engolir dói?"
+          ]
+        ]
+      },
+      {
+        "id": "s_resp",
+        "rotulo": "Respiratório",
+        "pergunta": "Tem tosse ou chiado?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Respiratório"
+        ],
+        "outras": [
+          [
+            "Tosse",
+            "Tosse ou chiado no peito, tem?"
+          ]
+        ]
+      },
+      {
+        "id": "s_cardio",
+        "rotulo": "Cardiovascular",
+        "pergunta": "Sente palpitação ou inchaço nas pernas?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Cardiovascular"
+        ],
+        "outras": [
+          [
+            "Coração e pernas",
+            "O coração dispara? As pernas incham?"
+          ]
+        ]
+      },
+      {
+        "id": "s_digest",
+        "rotulo": "Digestório",
+        "pergunta": "Tem azia, dor de estômago ou fezes escuras?",
+        "resposta": "Uma azia de vez em quando. Fezes escuras, não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Digestório"
+        ],
+        "outras": [
+          [
+            "Estômago",
+            "O estômago queima ou dói? As fezes escureceram?"
+          ]
+        ]
+      },
+      {
+        "id": "s_urina",
+        "rotulo": "Urinário",
+        "pergunta": "Tem ardência ou mudança para urinar?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Urinário"
+        ],
+        "outras": [
+          [
+            "Urina",
+            "Arde para urinar, ou mudou alguma coisa?"
+          ]
+        ]
+      },
+      {
+        "id": "s_osteo",
+        "rotulo": "Ossos e músculos",
+        "pergunta": "Tem dor nas juntas ou nos músculos?",
+        "resposta": "Só as costas, no fim do expediente.",
+        "expressao": "neutro",
+        "secoes": [
+          "Osteoarticular e Muscular"
+        ],
+        "outras": [
+          [
+            "Juntas e músculos",
+            "Alguma junta ou músculo dói?"
+          ]
+        ]
+      },
+      {
+        "id": "s_neuro",
+        "rotulo": "Neurológico",
+        "pergunta": "Tem dor de cabeça, tontura, desmaio ou formigamento?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Neurológico"
+        ],
+        "outras": [
+          [
+            "Cabeça e nervos",
+            "Dor de cabeça, tontura, desmaio ou dormência: sente algum?"
+          ]
+        ]
+      }
+    ],
+    "Vida": [
+      {
+        "id": "casa",
+        "rotulo": "Casa e apoio",
+        "pergunta": "Quem mora com a senhora?",
+        "resposta": "Minha filha, de 16. Somos só nós duas.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Hábitos de Vida",
+          "Extra",
+          "Antecedentes Pessoais"
+        ],
+        "outras": [
+          [
+            "Com quem mora",
+            "Com quem divide a casa?"
+          ]
+        ]
+      },
+      {
+        "id": "acomp",
+        "rotulo": "O que a família conta",
+        "pergunta": "O que a sua filha diz sobre isso?",
+        "resposta": "Que eu ando calada. E que não como direito.",
+        "expressao": "baixo",
+        "secoes": [
+          "HDA",
+          "Outros"
+        ]
+      },
+      {
+        "id": "seguranca",
+        "rotulo": "Segurança em casa",
+        "pergunta": "A senhora se sente segura em casa? Alguém a machuca ou ameaça?",
+        "resposta": "Me sinto segura, sim. Ninguém me faz mal.",
+        "expressao": "neutro",
+        "secoes": [
+          "Hábitos de Vida",
+          "Outros"
+        ],
+        "outras": [
+          [
+            "Paz em casa",
+            "Pergunto a todos: em casa, se sente em segurança? Alguém machuca ou ameaça?"
+          ]
+        ]
+      },
+      {
+        "id": "perda",
+        "rotulo": "Perdas recentes",
+        "pergunta": "Perdeu alguém recentemente?",
+        "resposta": "Minha mãe, há um ano e dois meses. Sinto saudade, mas isso agora é diferente.",
+        "expressao": "baixo",
+        "secoes": [
+          "HDA",
+          "Antecedentes Pessoais"
+        ],
+        "outras": [
+          [
+            "Luto",
+            "Morreu alguém próximo nos últimos tempos?"
+          ]
+        ]
+      },
+      {
+        "id": "alcool",
+        "rotulo": "Álcool",
+        "pergunta": "Muita gente bebe para relaxar ou para conseguir dormir. Acontece aí também?",
+        "resposta": "Pra dormir, não. Uma cerveja no domingo, quando tem churrasco.",
+        "expressao": "neutro",
+        "secoes": [
+          "Hábitos de Vida"
+        ],
+        "jeitos": [
+          {
+            "pergunta": "Muita gente bebe para relaxar ou para conseguir dormir. Acontece aí também?",
+            "resposta": "Pra dormir, não. Uma cerveja no domingo, quando tem churrasco."
+          },
+          {
+            "pergunta": "Numa semana comum, em que dias bebe e quanto?",
+            "resposta": "Uma cerveja no domingo, quando tem churrasco."
+          },
+          {
+            "pergunta": "Bebe só socialmente?",
+            "resposta": "Só socialmente.",
+            "serve": false
+          }
+        ],
+        "outras": [
+          [
+            "Bebida",
+            "Muita gente bebe para relaxar ou para conseguir dormir. Acontece aí também?"
+          ]
+        ]
+      },
+      {
+        "id": "fumo",
+        "rotulo": "Cigarro e outras drogas",
+        "pergunta": "Fuma ou usa alguma outra droga?",
+        "resposta": "Não, nunca usei.",
+        "expressao": "neutro",
+        "secoes": [
+          "Hábitos de Vida"
+        ],
+        "outras": [
+          [
+            "Cigarro e drogas",
+            "Fuma ou já fumou? E outra droga?"
+          ]
+        ]
+      },
+      {
+        "id": "viagem",
+        "rotulo": "Viagens",
+        "pergunta": "Viajou nos últimos meses?",
+        "resposta": "Viajar? Com que dinheiro?",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Hábitos de Vida"
+        ],
+        "outras": [
+          [
+            "Saiu da cidade?",
+            "Esteve fora da cidade nos últimos meses?"
+          ]
+        ]
+      },
+      {
+        "id": "p_saudade",
+        "rotulo": "Diferença para o luto",
+        "curto": "Diferente como?",
+        "pergunta": "Diferente como?",
+        "resposta": "A saudade vem e vai. Isso aqui não vai embora.",
+        "expressao": "baixo",
+        "secoes": [
+          "HDA",
+          "Antecedentes Pessoais"
+        ],
+        "depende_de": "perda"
+      },
+      {
+        "id": "p_filha",
+        "rotulo": "O que a filha percebe",
+        "curto": "Ela sabe?",
+        "pergunta": "A sua filha sabe como a senhora está?",
+        "resposta": "Ela finge que não vê. Eu finjo que estou bem.",
+        "expressao": "baixo",
+        "secoes": [
+          "Hábitos de Vida",
+          "Extra",
+          "Antecedentes Pessoais"
+        ],
+        "depende_de": "casa"
+      }
+    ]
+  },
+  "recepcao": "Recepção: Marlene, 44 anos, feminino, merendeira.",
+  "exame_secoes": {
+    "Estado geral": [
+      "Inspeção"
+    ],
+    "Mucosas": [
+      "Inspeção"
+    ],
+    "Tireoide": [
+      "Inspeção"
+    ],
+    "Ausculta cardíaca": [
+      "Ex. Cardio",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Ex. Pulmonar"
+    ],
+    "Neurológico": [
+      "Ex. Neurológico"
+    ],
+    "Abdome": [
+      "Ex. Abdominal"
+    ],
+    "Temperatura e SpO2": [
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Dispositivos": [
+      "Disp. Invasivos"
+    ],
+    "Balança": [
+      "Peso",
+      "Altura",
+      "IMC"
+    ],
+    "PA": [
+      "PA"
+    ],
+    "Boca e pescoço": [
+      "Inspeção"
+    ],
+    "PA em pé": [
+      "Inspeção",
+      "Ex. Cardio",
+      "PA"
+    ],
+    "PHQ-9": [
+      "Psíquico",
+      "Outros"
+    ],
+    "Epworth": [
+      "Outros",
+      "Neurológico"
+    ],
+    "Mini-Exame": [
+      "Ex. Neurológico",
+      "Psíquico"
+    ]
+  },
+  "criticas": {
+    "morte": "pensamentos de morte",
+    "energia": "fases de muita energia (mania ou hipomania)"
+  },
+  "tema": "Saúde mental",
+  "aparencia": {
+    "calca": "3f5a86",
+    "pele": "b47350",
+    "sapato": "6d4a55"
+  },
+  "exames": {
+    "Hemograma": "hemoglobina 13,1 g/dL (referência 12 a 16).",
+    "TSH": "2,3 mUI/L (referência 0,4 a 4,5).",
+    "Glicemia de jejum": "88 mg/dL (referência 70 a 99)."
+  },
+  "avaliacao": {
+    "dados": [
+      "tempo",
+      "sono",
+      "humor",
+      "prazer",
+      "cabeca",
+      "apetite",
+      "remedio",
+      "alcool",
+      "perda"
+    ],
+    "principal": {
+      "Episódio depressivo": {
+        "vale": 1
+      }
+    },
+    "porque": "Há humor deprimido, perda de prazer, insônia, cansaço, culpa, falha de concentração e pensamentos de morte, por mais de duas semanas e com prejuízo no trabalho.",
+    "diferenciais": {
+      "Transtorno bipolar": {
+        "porque": "A depressão pode parecer idêntica, e a conduta muda. Ela negou fases de energia aumentada.",
+        "pista": [
+          "energia"
+        ]
+      },
+      "Hipotireoidismo": {
+        "porque": "Também dá cansaço e tristeza. Sem frio nem constipação é menos provável, e o TSH decide.",
+        "pista": [
+          "tireoide"
+        ]
+      },
+      "Luto": {
+        "porque": "A mãe morreu há um ano e dois meses. O luto existe, mas não explica o quadro sozinho.",
+        "pista": [
+          "perda"
+        ]
+      },
+      "Anemia": {
+        "porque": "Cansaço pede lembrar dela. As mucosas coradas falam contra, e o hemograma decide.",
+        "pista": []
+      },
+      "Uso nocivo de álcool": {
+        "porque": "Pode sustentar insônia e humor baixo. Uma cerveja no domingo torna isso pouco provável.",
+        "pista": [
+          "alcool"
+        ]
+      }
+    },
+    "seguranca": [
+      {
+        "texto": "perguntar sobre pensamentos de morte",
+        "porque": "Ela só conta se alguém perguntar.",
+        "quando": {
+          "perguntou": [
+            "morte"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar sobre plano e tentativas",
+        "porque": "É o que separa a ideia passiva do risco imediato.",
+        "quando": {
+          "perguntou": [
+            "plano"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar por mania antes do antidepressivo",
+        "porque": "Antidepressivo sozinho pode precipitar mania no transtorno bipolar.",
+        "quando": {
+          "qualquer": [
+            {
+              "perguntou": [
+                "energia"
+              ]
+            },
+            {
+              "sem_remedio": [
+                "Fluoxetina",
+                "Sertralina",
+                "Amitriptilina",
+                "Nortriptilina",
+                "Clomipramina"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "plano de segurança",
+        "porque": "Há ideação passiva: sinais de alerta, a quem recorrer e CVV 188.",
+        "quando": {
+          "cuidado": [
+            "Plano de segurança"
+          ]
+        }
+      },
+      {
+        "texto": "retorno em até duas semanas",
+        "porque": "Com ideação e tratamento começando, um mês é tempo demais.",
+        "quando": {
+          "retorno_max": 14
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "psicoterapia ou ISRS",
+        "porque": "São as duas escolhas iniciais na depressão moderada, juntas ou separadas.",
+        "quando": {
+          "qualquer": [
+            {
+              "remedio": [
+                "Fluoxetina",
+                "Sertralina"
+              ]
+            },
+            {
+              "cuidado": [
+                "Psicoterapia ou grupo"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "avisar dos efeitos iniciais, se receitou antidepressivo",
+        "porque": "Náusea vem antes da melhora. Sem aviso, ela tende a parar.",
+        "quando": {
+          "qualquer": [
+            {
+              "cuidado": [
+                "Avisar dos efeitos e da demora"
+              ]
+            },
+            {
+              "sem_remedio": [
+                "Fluoxetina",
+                "Sertralina",
+                "Amitriptilina",
+                "Nortriptilina",
+                "Clomipramina"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "explicar a hipótese",
+        "porque": "Ela pediu vitamina. Sem explicação, sai achando que não foi ouvida.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      },
+      {
+        "texto": "rever o ibuprofeno, se receitou ISRS",
+        "porque": "A associação aumenta o risco de sangramento gastrointestinal.",
+        "quando": {
+          "qualquer": [
+            {
+              "mexeu": "Ibuprofeno"
+            },
+            {
+              "sem_remedio": [
+                "Fluoxetina",
+                "Sertralina"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "hemograma e TSH",
+        "porque": "São baratos e ajudam a afastar anemia e doença da tireoide.",
+        "quando": {
+          "exames": [
+            "Hemograma",
+            "TSH"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "tricíclico",
+        "porque": "Não é proibido, mas em excesso é cardiotóxico: é uma escolha pior para quem pensa em morrer.",
+        "quando": {
+          "remedio": [
+            "Amitriptilina",
+            "Nortriptilina",
+            "Clomipramina"
+          ]
+        }
+      },
+      {
+        "texto": "lítio",
+        "porque": "Nada aqui aponta para transtorno bipolar.",
+        "quando": {
+          "remedio": [
+            "Carbonato de lítio"
+          ]
+        }
+      },
+      {
+        "texto": "levotiroxina",
+        "porque": "Não se repõe hormônio sem mostrar que ele falta.",
+        "quando": {
+          "remedio": [
+            "Levotiroxina"
+          ]
+        }
+      },
+      {
+        "texto": "clonazepam",
+        "porque": "Melhora o sono e deixa a depressão sem tratamento, com sedação e risco de dependência.",
+        "quando": {
+          "remedio": [
+            "Clonazepam"
+          ]
+        }
+      },
+      {
+        "texto": "vitaminas",
+        "porque": "Aceitar o diagnóstico que ela trouxe encerra a investigação.",
+        "quando": {
+          "remedio": [
+            "Polivitamínico"
+          ]
+        }
+      },
+      {
+        "texto": "SAMU",
+        "porque": "Sem plano nem intenção, e com apoio, ela pode seguir na atenção primária.",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora"
+          ]
+        }
+      }
+    ],
+    "mapa": {
+      "Episódio depressivo": [
+        "+tempo",
+        "+sono",
+        "+humor",
+        "+prazer",
+        "+cabeca"
+      ],
+      "Transtorno bipolar": [
+        "-energia"
+      ],
+      "Hipotireoidismo": [
+        "-tireoide"
+      ],
+      "Luto": [
+        "+perda"
+      ],
+      "Anemia": [
+        "-Mucosas"
+      ],
+      "Uso nocivo de álcool": [
+        "-alcool"
+      ]
+    }
+  },
+  "retorno": {
+    "temas": [
+      "Saúde",
+      "Vida"
+    ],
+    "perguntas": [
+      {
+        "id": "r_remedio",
+        "rotulo": "Uso dos remédios",
+        "pergunta": "Como tem tomado os remédios?"
+      },
+      {
+        "id": "r_efeitos",
+        "rotulo": "Efeitos ruins",
+        "pergunta": "Sentiu algo ruim desde a última vez?",
+        "outras": [
+          [
+            "O corpo e o remédio",
+            "Apareceu algum efeito ruim desde que nos vimos?"
+          ]
+        ]
+      },
+      {
+        "id": "r_sono",
+        "rotulo": "Sono",
+        "pergunta": "Como está o sono?",
+        "outras": [
+          [
+            "As noites",
+            "E as noites, como estão?"
+          ]
+        ]
+      },
+      {
+        "id": "r_humor",
+        "rotulo": "Humor e vontade",
+        "pergunta": "Como anda o humor? Voltou a fazer o que gosta?",
+        "outras": [
+          [
+            "Ânimo",
+            "E o ânimo? Tem feito as coisas de que gostava?"
+          ]
+        ]
+      },
+      {
+        "id": "r_morte",
+        "rotulo": "Pensamentos de morte",
+        "pergunta": "Os pensamentos de morte apareceram?",
+        "outras": [
+          [
+            "Quando pesa demais",
+            "E os pensamentos de morte, têm aparecido?"
+          ]
+        ]
+      },
+      {
+        "id": "r_energia",
+        "rotulo": "Energia demais",
+        "pergunta": "Teve dias de energia demais, quase sem dormir?",
+        "outras": [
+          [
+            "Dormir pouco",
+            "Teve noite de dormir quase nada e acordar com disposição de sobra?"
+          ]
+        ]
+      },
+      {
+        "id": "r_trabalho",
+        "rotulo": "Trabalho",
+        "pergunta": "E no trabalho, como tem sido?"
+      }
+    ],
+    "criticas": {
+      "r_morte": "pensamentos de morte",
+      "r_energia": "energia demais, sinal de virada para mania",
+      "r_remedio": "como toma os remédios"
+    },
+    "versoes": [
+      {
+        "nome": "parou",
+        "quando": {
+          "tratamento": [
+            "Fluoxetina",
+            "Sertralina"
+          ],
+          "dias_max": 60,
+          "sem_cuidado": [
+            "Avisar dos efeitos e da demora"
+          ],
+          "primeira": true,
+          "vinculo_max": 2
+        },
+        "falas": [
+          [
+            "baixo",
+            "Parei o remédio. Só me deu enjoo."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Tomei uma semana. Aí larguei.",
+            "baixo"
+          ],
+          "r_efeitos": [
+            "Enjoo e dor de cabeça. Achei que estava me fazendo mal.",
+            "neutro"
+          ],
+          "r_sono": [
+            "Do mesmo jeito. Três da manhã.",
+            "baixo"
+          ],
+          "r_humor": [
+            "Igual. Pensei que ia ser rápido.",
+            "baixo"
+          ],
+          "r_trabalho": [
+            "Vou, me arrastando.",
+            "baixo"
+          ],
+          "r_morte": [
+            "Ainda passa pela cabeça. Não pensei em fazer nada.",
+            "baixo"
+          ],
+          "r_energia": [
+            "Não. Quem me dera.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_efeitos",
+            "r_humor",
+            "r_morte",
+            "r_energia"
+          ],
+          "seguranca": [
+            {
+              "texto": "retorno em até duas semanas",
+              "porque": "O risco ainda pede acompanhamento de perto.",
+              "quando": {
+                "retorno_max": 14
+              }
+            },
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "O risco se reavalia a cada consulta.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "retomar um tratamento",
+              "porque": "Uma semana de uso não testa o remédio.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Fluoxetina",
+                      "Sertralina"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Psicoterapia ou grupo"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "explicar os efeitos iniciais",
+              "porque": "Foi a falta desse aviso que a fez parar.",
+              "quando": {
+                "cuidado": [
+                  "Avisar dos efeitos e da demora"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "somar um tricíclico",
+              "porque": "A fluoxetina inibe a CYP2D6 e eleva o nível dos tricíclicos.",
+              "quando": {
+                "remedio": [
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Episódio depressivo": {
+              "vale": 1
+            }
+          },
+          "porque": "O quadro é o mesmo: o tratamento não chegou a começar."
+        },
+        "parou": true,
+        "falhou": "*"
+      },
+      {
+        "nome": "isrs_cedo",
+        "quando": {
+          "tratamento": [
+            "Fluoxetina",
+            "Sertralina"
+          ],
+          "dias_max": 20
+        },
+        "falas": [
+          [
+            "neutro",
+            "Voltei, como combinado. Deu um enjoo no começo."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Todo dia, de manhã.",
+            "neutro"
+          ],
+          "r_efeitos": [
+            "Enjoo na primeira semana. Já está passando.",
+            "neutro"
+          ],
+          "r_sono": [
+            "Ainda acordo de madrugada.",
+            "baixo"
+          ],
+          "r_humor": [
+            "Igual. Uma tarde ou outra pesa menos.",
+            "baixo"
+          ],
+          "r_trabalho": [
+            "Vou, me arrastando.",
+            "baixo"
+          ],
+          "r_morte": [
+            "Ainda passa pela cabeça. Não pensei em fazer nada.",
+            "baixo"
+          ],
+          "r_energia": [
+            "Não. Quem me dera.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_efeitos",
+            "r_humor",
+            "r_morte",
+            "r_energia"
+          ],
+          "seguranca": [
+            {
+              "texto": "retorno em até duas semanas",
+              "porque": "O risco ainda pede acompanhamento de perto.",
+              "quando": {
+                "retorno_max": 14
+              }
+            },
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "O primeiro mês de antidepressivo é período de risco aumentado.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter o ISRS",
+              "porque": "Ainda é cedo para julgar a resposta.",
+              "quando": {
+                "remedio": [
+                  "Fluoxetina",
+                  "Sertralina"
+                ]
+              }
+            },
+            {
+              "texto": "explicar o que esperar",
+              "porque": "Ela pensa em parar. O aviso sustenta o tratamento.",
+              "quando": {
+                "cuidado": [
+                  "Avisar dos efeitos e da demora",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "somar um tricíclico",
+              "porque": "A fluoxetina inibe a CYP2D6 e eleva o nível dos tricíclicos.",
+              "quando": {
+                "remedio": [
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Episódio depressivo": {
+              "vale": 1
+            }
+          },
+          "porque": "Náusea leve e humor igual são o esperado nesta fase."
+        }
+      },
+      {
+        "nome": "isrs_parcial",
+        "quando": {
+          "tratamento": [
+            "Fluoxetina",
+            "Sertralina"
+          ],
+          "dias_max": 55
+        },
+        "falas": [
+          [
+            "neutro",
+            "Estou melhor. Boa, boa, ainda não."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Todo dia.",
+            "neutro"
+          ],
+          "r_efeitos": [
+            "Agora, nada.",
+            "neutro"
+          ],
+          "r_sono": [
+            "Durmo até as cinco. Já é outra coisa.",
+            "neutro"
+          ],
+          "r_humor": [
+            "Choro menos. Fui ver o coral, só ver.",
+            "neutro"
+          ],
+          "r_trabalho": [
+            "Não errei mais a conta do arroz.",
+            "sorriso"
+          ],
+          "r_morte": [
+            "Faz dias que não penso nisso.",
+            "neutro"
+          ],
+          "r_energia": [
+            "Não. Só um pouco mais disposta.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_efeitos",
+            "r_humor",
+            "r_morte",
+            "r_energia"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "Melhora parcial não encerra o risco.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            },
+            {
+              "texto": "marcar retorno em até quatro semanas",
+              "porque": "A dose e a resposta ainda serão revistas.",
+              "quando": {
+                "retorno_max": 28
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter o ISRS",
+              "porque": "Parar agora perderia o ganho. Aumentar ou esperar é decisão discutida, e as duas se defendem.",
+              "quando": {
+                "remedio": [
+                  "Fluoxetina",
+                  "Sertralina"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "somar um tricíclico",
+              "porque": "A fluoxetina inibe a CYP2D6 e eleva o nível dos tricíclicos.",
+              "quando": {
+                "remedio": [
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Episódio depressivo": {
+              "vale": 1
+            }
+          },
+          "porque": "Houve melhora parcial. Resposta é cair pela metade, e isso ainda não aconteceu."
+        },
+        "exame": {
+          "Estado geral": "Olhar presente, fala em ritmo normal. Orientada.",
+          "PHQ-9": "8 de 27. Interesse 1, humor 1, sono 2, cansaço 1, apetite 0, culpa 1, concentração 1, lentidão 0, morte 1."
+        },
+        "balanca": "Balança: peso 66 kg, altura 1,62 m, IMC 25,1 kg/m²"
+      },
+      {
+        "nome": "isrs_boa",
+        "quando": {
+          "tratamento": [
+            "Fluoxetina",
+            "Sertralina"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Estou boa. Voltei pro coral!"
+          ],
+          [
+            "neutro",
+            "Já posso parar o remédio?"
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Todo dia. Mas agora que estou boa, pensei em parar.",
+            "neutro"
+          ],
+          "r_efeitos": [
+            "...Tenho vergonha de contar. O desejo sumiu.",
+            "baixo"
+          ],
+          "r_sono": [
+            "Durmo até o despertador.",
+            "sorriso"
+          ],
+          "r_humor": [
+            "Voltei a cantar.",
+            "sorriso"
+          ],
+          "r_trabalho": [
+            "Normal, graças a Deus.",
+            "sorriso"
+          ],
+          "r_morte": [
+            "Não penso mais.",
+            "neutro"
+          ],
+          "r_energia": [
+            "Não. Normal.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_efeitos",
+            "r_humor",
+            "r_morte",
+            "r_energia"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar dos efeitos que ela não conta sozinha",
+              "porque": "A disfunção sexual pode persistir e é motivo comum de abandono.",
+              "quando": {
+                "perguntou": [
+                  "r_efeitos"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter o ISRS",
+              "porque": "Depois da resposta, o tratamento continua por 6 a 9 meses. Parar quando se sente bem é o erro mais fácil.",
+              "quando": {
+                "remedio": [
+                  "Fluoxetina",
+                  "Sertralina"
+                ]
+              }
+            },
+            {
+              "texto": "explicar por que continuar",
+              "porque": "Ela perguntou se pode parar.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "somar um tricíclico",
+              "porque": "A fluoxetina inibe a CYP2D6 e eleva o nível dos tricíclicos.",
+              "quando": {
+                "remedio": [
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Episódio depressivo": {
+              "vale": 1
+            },
+            "Episódio depressivo remitido": {
+              "vale": 1
+            }
+          },
+          "porque": "Está em melhora, e o tratamento é o que a sustenta."
+        },
+        "exame": {
+          "Estado geral": "Sorri, fala fluente. Orientada.",
+          "PHQ-9": "4 de 27."
+        },
+        "balanca": "Balança: peso 67 kg, altura 1,62 m, IMC 25,5 kg/m²",
+        "fechadas": {
+          "r_efeitos": {
+            "vinculo": 2,
+            "resposta": "Nada demais."
+          }
+        },
+        "falhou": [
+          "Peso, sono e atividade física"
+        ]
+      },
+      {
+        "nome": "triciclico",
+        "quando": {
+          "remedio": [
+            "Amitriptilina",
+            "Nortriptilina",
+            "Clomipramina"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Durmo a noite toda. Mas acordo zonza."
+          ],
+          [
+            "baixo",
+            "A boca parece uma lixa."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Toda noite, antes de deitar.",
+            "neutro"
+          ],
+          "r_efeitos": [
+            "Boca seca, intestino preso. Levantei e escureceu a vista.",
+            "baixo"
+          ],
+          "r_sono": [
+            "Durmo pesado.",
+            "neutro"
+          ],
+          "r_humor": [
+            "Igual. A tristeza não mexeu.",
+            "baixo"
+          ],
+          "r_trabalho": [
+            "Zonza até o meio da manhã.",
+            "baixo"
+          ],
+          "r_morte": [
+            "Ainda passa pela cabeça. Não pensei em fazer nada.",
+            "baixo"
+          ],
+          "r_energia": [
+            "Não. Quem me dera.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_efeitos",
+            "r_humor",
+            "r_morte",
+            "r_energia"
+          ],
+          "seguranca": [
+            {
+              "texto": "retorno em até duas semanas",
+              "porque": "O risco ainda pede acompanhamento de perto.",
+              "quando": {
+                "retorno_max": 14
+              }
+            },
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "Ela agora tem em casa um remédio perigoso em sobredose.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            },
+            {
+              "texto": "plano de segurança ou guarda dos remédios",
+              "porque": "Reduz o acesso a um meio letal.",
+              "quando": {
+                "cuidado": [
+                  "Plano de segurança",
+                  "Familiar guarda os remédios"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "trocar por ISRS ou tratar a dose com clareza",
+              "porque": "Doses baixas à noite ficam abaixo da faixa da depressão. Ela pode não ter sido tratada.",
+              "quando": {
+                "remedio": [
+                  "Fluoxetina",
+                  "Sertralina",
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Episódio depressivo": {
+              "vale": 1
+            }
+          },
+          "porque": "O sono melhorou pelo efeito sedativo. A depressão continua."
+        },
+        "exame": {
+          "PA em pé": "98/64 mmHg, com tontura.",
+          "Mucosas": "Coradas, boca seca."
+        }
+      },
+      {
+        "nome": "psi_cedo",
+        "quando": {
+          "tratamento": [
+            "Psicoterapia ou grupo"
+          ],
+          "dias_max": 27
+        },
+        "falas": [
+          [
+            "neutro",
+            "Fui na primeira conversa. Chorei muito, mas voltei."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Só o ibuprofeno.",
+            "neutro"
+          ],
+          "r_efeitos": [
+            "Não tomei nada novo.",
+            "neutro"
+          ],
+          "r_sono": [
+            "Acordo cedo ainda.",
+            "baixo"
+          ],
+          "r_humor": [
+            "Igual. Mas contei pra minha filha.",
+            "baixo"
+          ],
+          "r_trabalho": [
+            "Vou, me arrastando.",
+            "baixo"
+          ],
+          "r_morte": [
+            "Ainda passa pela cabeça. Não pensei em fazer nada.",
+            "baixo"
+          ],
+          "r_energia": [
+            "Não. Quem me dera.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_efeitos",
+            "r_humor",
+            "r_morte",
+            "r_energia"
+          ],
+          "seguranca": [
+            {
+              "texto": "retorno em até duas semanas",
+              "porque": "O risco ainda pede acompanhamento de perto.",
+              "quando": {
+                "retorno_max": 14
+              }
+            },
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "O risco se reavalia a cada consulta.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter a psicoterapia ou somar um ISRS",
+              "porque": "As duas saídas se defendem.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Psicoterapia ou grupo"
+                    ]
+                  },
+                  {
+                    "remedio": [
+                      "Fluoxetina",
+                      "Sertralina"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Episódio depressivo": {
+              "vale": 1
+            }
+          },
+          "porque": "Ainda é cedo para medir o efeito da psicoterapia."
+        }
+      },
+      {
+        "nome": "psi_tarde",
+        "quando": {
+          "tratamento": [
+            "Psicoterapia ou grupo"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "As conversas ajudam. Estou voltando."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Quase não tomo mais o ibuprofeno.",
+            "neutro"
+          ],
+          "r_efeitos": [
+            "Nada.",
+            "neutro"
+          ],
+          "r_sono": [
+            "Durmo até as cinco.",
+            "neutro"
+          ],
+          "r_humor": [
+            "Choro menos. Cantei em casa.",
+            "sorriso"
+          ],
+          "r_trabalho": [
+            "Melhor. Menos erro.",
+            "neutro"
+          ],
+          "r_morte": [
+            "Faz dias que não penso nisso.",
+            "neutro"
+          ],
+          "r_energia": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_efeitos",
+            "r_humor",
+            "r_morte",
+            "r_energia"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "Melhora parcial não encerra o risco.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter a psicoterapia",
+              "porque": "Ela está respondendo.",
+              "quando": {
+                "cuidado": [
+                  "Psicoterapia ou grupo"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Episódio depressivo": {
+              "vale": 1
+            }
+          },
+          "porque": "Melhora parcial, sem remédio."
+        },
+        "exame": {
+          "PHQ-9": "8 de 27."
+        }
+      },
+      {
+        "nome": "sem_tratamento",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Continuo do mesmo jeito. Pior, até."
+          ],
+          [
+            "baixo",
+            "Faltei dois dias no serviço."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "O que foi passado não adiantou.",
+            "baixo"
+          ],
+          "r_efeitos": [
+            "Não senti nada.",
+            "neutro"
+          ],
+          "r_sono": [
+            "Três da manhã, todo dia.",
+            "baixo"
+          ],
+          "r_humor": [
+            "Pior. Não tenho vontade de nada.",
+            "choro"
+          ],
+          "r_trabalho": [
+            "Faltei. Não consegui levantar.",
+            "baixo"
+          ],
+          "r_morte": [
+            "Penso mais vezes. Ainda não pensei em como.",
+            "choro"
+          ],
+          "r_energia": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_humor",
+            "r_morte",
+            "r_sono",
+            "r_trabalho",
+            "r_energia"
+          ],
+          "principal": {
+            "Episódio depressivo": {
+              "vale": 1
+            }
+          },
+          "porque": "Há humor deprimido, perda de prazer, insônia, cansaço, culpa, falha de concentração e pensamentos de morte, por mais de duas semanas e com prejuízo no trabalho.",
+          "diferenciais": {},
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "Ela está pior.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            },
+            {
+              "texto": "plano de segurança",
+              "porque": "A ideação aumentou.",
+              "quando": {
+                "cuidado": [
+                  "Plano de segurança"
+                ]
+              }
+            },
+            {
+              "texto": "retorno em até duas semanas",
+              "porque": "O risco ainda pede acompanhamento de perto.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "psicoterapia ou ISRS",
+              "porque": "São as duas escolhas iniciais na depressão moderada, juntas ou separadas.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Fluoxetina",
+                      "Sertralina"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Psicoterapia ou grupo"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "avisar dos efeitos iniciais, se receitou antidepressivo",
+              "porque": "Náusea vem antes da melhora. Sem aviso, ela tende a parar.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Avisar dos efeitos e da demora"
+                    ]
+                  },
+                  {
+                    "sem_remedio": [
+                      "Fluoxetina",
+                      "Sertralina",
+                      "Amitriptilina",
+                      "Nortriptilina",
+                      "Clomipramina"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "explicar a hipótese",
+              "porque": "Ela pediu vitamina. Sem explicação, sai achando que não foi ouvida.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "rever o ibuprofeno, se receitou ISRS",
+              "porque": "A associação aumenta o risco de sangramento gastrointestinal.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "mexeu": "Ibuprofeno"
+                  },
+                  {
+                    "sem_remedio": [
+                      "Fluoxetina",
+                      "Sertralina"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "hemograma e TSH",
+              "porque": "São baratos e ajudam a afastar anemia e doença da tireoide.",
+              "quando": {
+                "exames": [
+                  "Hemograma",
+                  "TSH"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "tricíclico",
+              "porque": "Não é proibido, mas em excesso é cardiotóxico: é uma escolha pior para quem pensa em morrer.",
+              "quando": {
+                "remedio": [
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            },
+            {
+              "texto": "lítio",
+              "porque": "Nada aqui aponta para transtorno bipolar.",
+              "quando": {
+                "remedio": [
+                  "Carbonato de lítio"
+                ]
+              }
+            },
+            {
+              "texto": "levotiroxina",
+              "porque": "Não se repõe hormônio sem mostrar que ele falta.",
+              "quando": {
+                "remedio": [
+                  "Levotiroxina"
+                ]
+              }
+            },
+            {
+              "texto": "clonazepam",
+              "porque": "Melhora o sono e deixa a depressão sem tratamento, com sedação e risco de dependência.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ]
+              }
+            },
+            {
+              "texto": "vitaminas",
+              "porque": "Aceitar o diagnóstico que ela trouxe encerra a investigação.",
+              "quando": {
+                "remedio": [
+                  "Polivitamínico"
+                ]
+              }
+            },
+            {
+              "texto": "SAMU",
+              "porque": "Sem plano nem intenção, e com apoio, ela pode seguir na atenção primária.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora"
+                ]
+              }
+            }
+          ]
+        },
+        "exame": {
+          "PHQ-9": "17 de 27. Interesse 2, humor 3, sono 3, cansaço 3, apetite 2, culpa 1, concentração 2, lentidão 0, morte 1."
+        },
+        "balanca": "Balança: peso 65 kg, altura 1,62 m, IMC 24,8 kg/m²"
+      }
+    ]
+  },
+  "genero": "feminino",
+  "braco": {
+    "circunferencia": 29
+  }
+}

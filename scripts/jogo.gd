@@ -1,0 +1,606 @@
+extends Node2D
+# Liga o dia na UBS, vista de cima, à consulta em primeira pessoa.
+
+const DICAS := {
+	"paciente": "Conversar", "papel": "Escrever no papel", "computador": "Abrir prontuário",
+	"esfigmo": "Medir a pressão", "estetoscopio": "Examinar", "balanca": "Pesar e medir",
+	"armario": "Ver medicamentos", "porta": "Sair para a UBS", "cadeira": "Sentar",
+}
+const PRECISA_DE_GENTE := ["papel", "esfigmo", "estetoscopio", "balanca"]
+const TELAS := {"Agenda": "agenda", "Prontuário": "prontuario", "Exames": "exames", "Diagnóstico": "conduta", "Plano": "conduta", "Devolutiva": "devolutiva"}
+const TECLAS := {KEY_W: Vector2(0, -1), KEY_UP: Vector2(0, -1), KEY_S: Vector2(0, 1), KEY_DOWN: Vector2(0, 1),
+	KEY_A: Vector2(-1, 0), KEY_LEFT: Vector2(-1, 0), KEY_D: Vector2(1, 0), KEY_RIGHT: Vector2(1, 0)}
+const SENSIBILIDADE := 0.09
+const CORRENDO := 1.9 # vezes mais rápido que andando
+
+@export var raiz_dos_dados := "user://pacientes"
+@export var semente := 0
+@export var desenvolvedor := false
+var agenda: Agenda
+var ficha: Ficha # nula quando não há ninguém no consultório
+var sala: Sala
+var unidade: Unidade # nula enquanto você está no consultório
+var tela: TextureRect
+var aviso := 0.0
+var painel: Painel
+var ajuda_aberta: Ajuda
+var fala := -1
+var caixa_fala: Panel
+var texto_fala: Label
+var nome_fala: Label
+var dica: Label
+var mira: ColorRect
+var recado: Label # alguém bate à porta; aparece por cima de tudo
+var som: AudioStreamPlayer
+var pressao := 0 # a última que já foi avisada
+var relogio: Relogio
+var cortina: Panel
+var r_cortina: Label
+var em_transicao := false
+var em_vista := ""
+var relogio_parado := false # só no modo desenvolvedor
+
+func _ready() -> void:
+	for t in ["conduta", "prontuario"]:
+		load("res://scripts/painel_%s.gd" % t).esquecer()
+	agenda = Agenda.new(raiz_dos_dados, semente)
+	sala = Sala.new()
+	add_child(sala)
+	_montar_tela()
+	if agenda.atual != "":
+		_receber(agenda.abrir(agenda.visita_atual()))
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	else:
+		sair()
+		unidade.chegar(not agenda.aberta)
+		if not agenda.aberta:
+			avisar("UBS", "Ainda fechada. Abra a porta da frente para começar o dia. Esc abre o menu.")
+	if desenvolvedor:
+		var l := _rotulo_solto(Painel.criar_tema(), Vector2(8, 4), HORIZONTAL_ALIGNMENT_LEFT)
+		l.text = "Modo de teste [F2]"
+		abrir_teste.call_deferred()
+
+func _notification(o_que: int) -> void:
+	if o_que == NOTIFICATION_WM_CLOSE_REQUEST and agenda:
+		_salvar()
+
+func _salvar() -> bool:
+	if (ficha and not ficha.salvar()) or not agenda.salvar():
+		avisar("Atenção", "Não consegui salvar.")
+		push_error("Falha ao salvar em " + raiz_dos_dados)
+		return false
+	return true
+
+func _novo_jogo() -> void:
+	_salvar()
+	if not Agenda.arquivar(raiz_dos_dados):
+		painel.aviso.text = "Não consegui guardar o jogo de agora. Nada mudou."
+		return
+	var nova := Agenda.new(raiz_dos_dados, semente)
+	nova.dificuldade = agenda.dificuldade
+	nova.salvar()
+	set_physics_process(false)
+	agenda = null # o que estava aberto já foi guardado
+	Inicio.abrir_jogo(get_tree(), raiz_dos_dados, desenvolvedor)
+
+func _sair_do_jogo(para_o_inicio: bool) -> void:
+	if not _salvar():
+		painel.aviso.text = "Não consegui salvar, então não saí."
+	elif para_o_inicio:
+		agenda = null
+		set_physics_process(false)
+		get_tree().change_scene_to_file("res://cenas/inicio.tscn")
+	else:
+		get_tree().quit()
+
+func _montar_tela() -> void:
+	tela = TextureRect.new()
+	tela.texture = sala.get_texture()
+	tela.size = Vector2(640, 360)
+	tela.stretch_mode = TextureRect.STRETCH_SCALE
+	tela.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var m := ShaderMaterial.new()
+	m.shader = load("res://arte/pixel.gdshader")
+	tela.material = m
+	add_child(tela)
+	var tema := Painel.criar_tema()
+	mira = ColorRect.new()
+	mira.size = Vector2(4, 4)
+	mira.position = Vector2(318, 178)
+	mira.color = Painel.PAPEL
+	mira.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(mira)
+	dica = _rotulo_solto(tema, Vector2(0, 196), HORIZONTAL_ALIGNMENT_CENTER)
+	caixa_fala = Panel.new()
+	caixa_fala.theme = tema
+	caixa_fala.position = Vector2(0, 300)
+	caixa_fala.size = Vector2(640, 60)
+	caixa_fala.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(caixa_fala)
+	var nome := Label.new()
+	nome_fala = nome
+	nome.position = Vector2(14, 8)
+	nome.add_theme_color_override("font_color", Color("5d4180"))
+	caixa_fala.add_child(nome)
+	texto_fala = Label.new()
+	texto_fala.position = Vector2(14, 29)
+	caixa_fala.add_child(texto_fala)
+	caixa_fala.hide()
+	relogio = Relogio.new()
+	relogio.agenda = agenda
+	add_child(relogio)
+	recado = Label.new()
+	recado.theme = tema
+	recado.position = Vector2(110, 4)
+	recado.size = Vector2(420, 28)
+	recado.z_index = 5
+	recado.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	recado.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	recado.add_theme_stylebox_override("normal", Painel.caixa(Color("ffe2ad"), 2))
+	recado.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(recado)
+	recado.hide()
+	som = AudioStreamPlayer.new()
+	add_child(som)
+	cortina = Panel.new()
+	cortina.theme = tema
+	cortina.add_theme_stylebox_override("panel", Painel.caixa(Painel.TINTA, 0))
+	cortina.size = Vector2(640, 360)
+	cortina.z_index = 10
+	cortina.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(cortina)
+	r_cortina = Label.new()
+	r_cortina.size = Vector2(640, 360)
+	r_cortina.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	r_cortina.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	r_cortina.add_theme_color_override("font_color", Painel.PAPEL)
+	cortina.add_child(r_cortina)
+	cortina.hide()
+
+func _rotulo_solto(tema: Theme, onde: Vector2, alinhar: HorizontalAlignment) -> Label:
+	var l := Label.new()
+	l.theme = tema
+	l.position = onde
+	l.size = Vector2(640, 20)
+	l.horizontal_alignment = alinhar
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.add_theme_color_override("font_color", Painel.PAPEL)
+	l.add_theme_color_override("font_outline_color", Painel.TINTA)
+	l.add_theme_constant_override("outline_size", 6)
+	add_child(l)
+	return l
+
+func direcao() -> Vector2: # teclas físicas, para valer em qualquer teclado
+	var d := Vector2.ZERO
+	for t: Key in TECLAS:
+		if Input.is_physical_key_pressed(t):
+			d += TECLAS[t]
+	return d.sign().normalized()
+
+func ritmo() -> float:
+	return CORRENDO if Input.is_physical_key_pressed(KEY_SHIFT) else 1.0
+
+# ---------- lugares
+func sair() -> void:
+	_calar()
+	_salvar()
+	unidade = Unidade.new()
+	unidade.agenda = agenda
+	add_child(unidade)
+	move_child(unidade, tela.get_index() + 1)
+	tela.hide()
+	sala.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func entrar() -> void:
+	caixa_fala.hide()
+	unidade.queue_free()
+	unidade = null
+	tela.show()
+	sala.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	sala.na_porta()
+	sala.cam.position = sala.lugar
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func usar_lugar(nome: String) -> void:
+	match nome:
+		"": return
+		"Consultório 1": entrar()
+		"Recepção": computador("Agenda")
+		"Saída": _porta_da_frente()
+		_:
+			if nome.begins_with("@"):
+				chamar(nome.trim_prefix("@"))
+			else:
+				avisar(nome, Unidade.AVISOS[nome])
+
+func dica_do_lugar(nome: String) -> String:
+	if nome.begins_with("@"):
+		return "[E] Chamar " + agenda.pacientes[nome.trim_prefix("@")].nome
+	return {"": "", "Consultório 1": "[E] Entrar no consultório 1", "Recepção": "[E] Ver a agenda",
+		"Saída": "[E] Fechar a UBS" if agenda.aberta else "[E] Abrir a UBS"}.get(nome, "[E] " + nome)
+
+func avisar(quem: String, texto: String) -> void:
+	nome_fala.text = quem
+	texto_fala.text = texto
+	caixa_fala.show()
+	aviso = 5.0
+
+func _transicao(texto: String, acao: Callable) -> void: # a tela escurece, a cena muda, a tela volta
+	em_transicao = true
+	recado.hide()
+	r_cortina.text = texto
+	cortina.modulate.a = 1.0
+	cortina.show()
+	acao.call()
+	var t := create_tween()
+	t.tween_interval(1.3)
+	t.tween_property(cortina, "modulate:a", 0.0, 0.4)
+	t.tween_callback(func() -> void:
+		cortina.hide()
+		em_transicao = false)
+
+# ---------- o dia
+func _porta_da_frente() -> void:
+	if not agenda.aberta:
+		agenda.abrir_ubs()
+		unidade.atualizar()
+		avisar("UBS", "Bom dia! Já está aberta. O computador do consultório 1 mostra quem chamar.")
+	elif agenda.atual != "":
+		avisar("UBS", "%s está no consultório. Encerre a consulta antes de fechar." % ficha.caso.nome)
+	elif not agenda.pode_fechar():
+		avisar("UBS", "Ainda há gente marcada para hoje. O computador e a recepção adiantam o relógio.")
+	else:
+		var dias := agenda.fechar_ubs()
+		_transicao("%s\n\n%s" % [Agenda.por_extenso(agenda.hoje), "No dia seguinte" if dias == 1 else "Passaram %d dias" % dias], func() -> void:
+			unidade.atualizar()
+			unidade.chegar(true))
+
+func chamar(id: String) -> void:
+	if agenda.atual != "":
+		avisar("UBS", "%s ainda está no consultório." % ficha.caso.nome)
+		return
+	var f := agenda.chamar(id)
+	if f == null:
+		return
+	_transicao("%s acompanha você até o consultório." % f.caso.nome, func() -> void:
+		_receber(f)
+		entrar()
+		sala.sentar_se())
+
+func _receber(f: Ficha) -> void:
+	ficha = f
+	for v in f.verbetes: # de antes de o caderno ser um só
+		if v not in agenda.verbetes:
+			agenda.verbetes.append(v)
+	f.gastou.connect(agenda.gastar)
+	sala.sentar(f.caso)
+	fala = -1
+
+func _encerrar(conduta: Dictionary) -> void:
+	var c := Avaliador.avaliar(ficha, conduta)
+	if c:
+		conduta.devolutiva = c
+	if not agenda.encerrar_consulta(ficha, conduta):
+		avisar("Atenção", "Não consegui salvar, então a consulta continua aberta.")
+		return
+	computador("Devolutiva")
+
+func computador(aba: String, f := ficha) -> void: # abre o computador numa aba, ou troca a que está aberta
+	if painel:
+		if painel.has_method("guardar"):
+			painel.guardar()
+		if painel.ficha:
+			painel.ficha.salvar()
+		_fechar_painel()
+	var p: Computador = load("res://scripts/painel_%s.gd" % TELAS[aba]).new()
+	p.aba = aba
+	p.agenda = agenda
+	p.pediu_aba.connect(func(nome: String) -> void: computador(nome, ficha if nome == "Agenda" else f))
+	match aba:
+		"Agenda":
+			p.escolheu.connect(func(v: Dictionary) -> void:
+				computador("Prontuário", ficha if ficha and v.id == ficha.caso.id and int(v.consulta) == ficha.numero else agenda.abrir(v)))
+		"Prontuário":
+			p.recomecou.connect(func() -> void:
+				_fechar_painel()
+				_calar()
+				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED)
+		"Diagnóstico", "Plano": p.confirmou.connect(_encerrar)
+		"Devolutiva": p.devolutiva = f.conduta.get("devolutiva", {})
+	_abrir(p, f)
+	if f and f != ficha:
+		p.fechado.connect(f.salvar)
+
+# ---------- modo desenvolvedor
+func abrir_teste() -> void:
+	if painel:
+		painel.fechar()
+	if em_transicao: # fechar a devolutiva faz a pessoa ir embora
+		return
+	var p: Painel = load("res://scripts/painel_teste.gd").new()
+	p.agenda = agenda
+	p.parado = relogio_parado
+	p.pediu.connect(func(acao: String, valor: Variant) -> void: _testar.call_deferred(acao, valor))
+	_abrir(p)
+
+func _testar(acao: String, valor: Variant) -> void:
+	match acao:
+		"atender":
+			agenda.atual = ""
+			var pasta := "%s/%s" % [agenda.raiz, valor[0]]
+			for a in DirAccess.get_files_at(pasta) if DirAccess.dir_exists_absolute(pasta) else []:
+				DirAccess.remove_absolute(pasta + "/" + a)
+			TesteRapido.montar_volta(agenda, valor[0], valor[1])
+			var f := agenda.chamar(valor[0])
+			_fechar_painel()
+			_receber(f)
+			if unidade:
+				entrar()
+			sala.sentar_se()
+			sala.expressao = "neutro"
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			return
+		"ir":
+			_fechar_painel()
+			if unidade:
+				entrar()
+			sala.sentar_se()
+			if TELAS.has(valor):
+				computador(valor)
+			elif valor == "Conversa":
+				fala = 99
+				_conversar()
+			else:
+				usar({"Exame físico": "estetoscopio", "Pressão": "esfigmo", "Balança": "balanca", "Papel": "papel", "Armário": "armario"}[valor])
+			return
+		"treinar": # um braço inventado, fora de qualquer consulta
+			_fechar_painel()
+			var f := TesteRapido.braco_de_treino(valor, agenda.raiz + "/treino")
+			var p: Painel = load("res://scripts/painel_pressao.gd").new()
+			p.treino = true
+			_abrir(p, f)
+			return
+		"encerrar_boa", "encerrar_vazia":
+			var c := TesteRapido.conduta_boa(ficha)
+			if acao == "encerrar_vazia":
+				c = {"principal": "A esclarecer", "certeza": "Hipótese", "diferenciais": [], "remedios": {}, "em_uso": {}, "exames": [], "cuidados": [], "retorno": 14}
+			_encerrar(c)
+			return
+		"perguntar": TesteRapido.perguntar_tudo(ficha)
+		"examinar": TesteRapido.examinar_tudo(ficha)
+		"escrever": TesteRapido.escrever_tudo(ficha)
+		"relogio": relogio_parado = not relogio_parado
+		"prestigio": agenda.prestigio = clampi(agenda.prestigio + int(valor), 0, 100)
+		"vinculo": ficha.vinculo += int(valor)
+		"dominio": agenda.experiencia[valor[0]] = clampi(int(agenda.experiencia.get(valor[0], 0)) + int(valor[1]), 0, int(Agenda.tempo.consultas_boas_para_dominar))
+		"pular":
+			agenda.atual = ""
+			if ficha:
+				sala.esvaziar()
+				ficha = null
+			agenda.pular(int(valor))
+			if unidade:
+				unidade.atualizar()
+	painel.ficha = ficha
+	painel.parado = relogio_parado
+	painel.abrir(painel.parte)
+
+# ---------- quadro a quadro
+func _na_unidade(delta: float) -> void:
+	mira.hide()
+	unidade.mover(Vector2.ZERO if _ocupado() else direcao(), delta * ritmo())
+	dica.text = "" if caixa_fala.visible or painel else dica_do_lugar(unidade.perto)
+
+func _ocupado() -> bool:
+	return painel != null or ajuda_aberta != null or em_transicao
+
+func _physics_process(delta: float) -> void:
+	var parado: bool = ajuda_aberta != null or em_transicao or relogio_parado or (painel != null and not painel.gasta_tempo) # ler, escrever e decidir não gastam consulta
+	if not parado:
+		agenda.correr(delta, ficha.caso.tema if ficha and agenda.atual != "" else "")
+		_pressionar()
+	relogio.visible = painel == null
+	relogio.base = 296.0 if caixa_fala.visible else 352.0
+	if painel and painel.r_hora:
+		painel.r_hora.text = Agenda.hora(agenda.minuto) if agenda.atual == "" else "%s%d/%d min" % ["|| " if parado else "", agenda.duracao(), Agenda.tempo.minutos_por_consulta]
+		painel.r_hora.modulate = [Color.WHITE, Color("ffb84d"), Color("ff6b6b"), Color("ff6b6b")][agenda.pressao()]
+	if aviso > 0:
+		aviso -= delta
+		if aviso <= 0:
+			caixa_fala.hide()
+	if unidade:
+		_na_unidade(delta)
+		return
+	if not _ocupado():
+		var d := direcao()
+		if d != Vector2.ZERO:
+			_calar()
+		sala.andar(d, delta * ritmo())
+	em_vista = "" if _ocupado() else sala.alvo()
+	sala.acender(em_vista)
+	dica.text = "" if em_vista == "cadeira" and sala.sentado else "Ver a agenda" if em_vista == "computador" and ficha == null else DICAS.get(em_vista, "")
+	mira.visible = not _ocupado() and not caixa_fala.visible
+
+func _pressionar() -> void: # o tempo acabou: a recepção avisa e a sala de espera reclama, mas quem encerra é você
+	if agenda.pressao() == pressao:
+		return
+	pressao = agenda.pressao()
+	if pressao < 2:
+		return
+	var fila := agenda.esperando().size()
+	var quantos := "Tudo bem aí? Já passou da hora" if fila == 0 else "Já tem 1 pessoa esperando" if fila == 1 else "Já são %d pessoas esperando" % fila
+	if pressao == 2:
+		_chamar_atencao("Batem à porta: \"%s.\"" % quantos, "batida")
+	elif fila > 0:
+		_chamar_atencao("Vozes na sala de espera: \"Ainda vai demorar?\"", "murmurio")
+
+func _chamar_atencao(texto: String, qual: String) -> void:
+	recado.text = texto
+	recado.modulate.a = 1.0
+	recado.show()
+	som.stream = load("res://arte/sons/%s.wav" % qual)
+	som.play()
+	var t := create_tween()
+	t.tween_interval(5.0)
+	t.tween_property(recado, "modulate:a", 0.0, 0.5)
+	t.tween_callback(recado.hide)
+
+func _input(ev: InputEvent) -> void:
+	if em_transicao:
+		get_viewport().set_input_as_handled()
+		return
+	if ajuda_aberta:
+		if ev.is_action_pressed("ui_cancel"):
+			get_viewport().set_input_as_handled()
+			ajuda_aberta.voltar()
+		return
+	# Num campo de texto, "?" é só um caractere: ali valem o botão e a tecla F1.
+	var foco := get_viewport().gui_get_focus_owner()
+	var digitando := foco is TextEdit or foco is LineEdit
+	if ev is InputEventKey and ev.pressed and (ev.keycode == KEY_F1 or (ev.unicode == 63 and not digitando)):
+		get_viewport().set_input_as_handled()
+		abrir_ajuda()
+		return
+	if desenvolvedor and ev is InputEventKey and ev.pressed and ev.keycode == KEY_F2:
+		get_viewport().set_input_as_handled()
+		abrir_teste()
+		return
+	if ev.is_action_pressed("ui_cancel"): # fecha o que estiver aberto; sem nada aberto, mostra o menu
+		get_viewport().set_input_as_handled()
+		if painel:
+			painel.fechar()
+		elif caixa_fala.visible:
+			_calar()
+		else:
+			var p := PainelMenu.new()
+			p.agenda = agenda
+			p.novo_jogo.connect(_novo_jogo)
+			p.sair_do_jogo.connect(_sair_do_jogo.bind(false))
+			p.tela_inicial.connect(_sair_do_jogo.bind(true))
+			_abrir(p)
+		return
+	if painel:
+		return
+	var tecla_e: bool = ev is InputEventKey and ev.pressed and not ev.echo and ev.physical_keycode == KEY_E
+	if unidade:
+		if tecla_e:
+			usar_lugar(unidade.perto)
+		elif ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+			# O clique vale para o que está ao alcance.
+			var onde := unidade.lugar_em(ev.position)
+			if onde != "" and onde == unidade.perto:
+				usar_lugar(onde)
+		return
+	if tecla_e:
+		usar(em_vista)
+	elif ev is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		sala.girar(ev.relative * SENSIBILIDADE)
+	elif ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+		get_viewport().set_input_as_handled()
+		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		else:
+			usar(em_vista)
+
+func usar(nome: String) -> void:
+	if nome != "paciente" and nome != "":
+		_calar()
+	if ficha == null and nome in PRECISA_DE_GENTE:
+		avisar("Consultório", "Ninguém na sala. O computador mostra quem chamar.")
+		return
+	match nome:
+		"paciente": _conversar()
+		"porta": sair()
+		"cadeira":
+			if not sala.sentado:
+				sala.sentar_se()
+		"papel": _abrir(load("res://scripts/painel_papel.gd").new())
+		"computador":
+			computador("Prontuário" if ficha else "Agenda")
+		"esfigmo": _abrir(load("res://scripts/painel_pressao.gd").new())
+		"estetoscopio": _abrir_lista("Exame físico e escalas", ficha.caso.exame, "Vai para os achados do prontuário. As escalas demoram mais.", true)
+		"armario":
+			var f: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://dados/farmacia.json"))
+			_abrir_lista("Armário de medicamentos", f.itens, f.fonte, false)
+		"balanca":
+			ficha.achar(ficha.caso.balanca)
+			_abrir_lista("Balança", {"Resultado": ficha.caso.balanca}, "Já está nos achados do prontuário.", false)
+			painel.escolher("Resultado")
+
+func abrir_ajuda() -> void: # sem termo com verbete na tela, não acontece nada
+	var a := Ajuda.new()
+	a.verbetes = agenda.verbetes
+	a.theme = Painel.criar_tema()
+	add_child(a)
+	if not a.acender(painel if painel else (caixa_fala if caixa_fala.visible else null)):
+		a.free()
+		return
+	ajuda_aberta = a
+	a.fechado.connect(_ao_fechar_ajuda)
+	if painel: # a consulta para enquanto você lê
+		painel.process_mode = Node.PROCESS_MODE_DISABLED
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func _ao_fechar_ajuda() -> void:
+	ajuda_aberta = null
+	_salvar()
+	if painel:
+		painel.process_mode = Node.PROCESS_MODE_INHERIT
+	elif not unidade:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _abrir_lista(titulo: String, itens: Dictionary, rodape: String, registra: bool) -> void:
+	var p: Painel = load("res://scripts/painel_lista.gd").new()
+	p.titulo = titulo
+	p.itens = itens
+	p.rodape = rodape
+	p.registra = registra
+	_abrir(p)
+
+func _abrir(p: Painel, f := ficha) -> void:
+	painel = p
+	p.ficha = f
+	p.theme = Painel.criar_tema()
+	p.fechado.connect(_ao_fechar)
+	p.pediu_ajuda.connect(abrir_ajuda)
+	caixa_fala.hide()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	add_child(p)
+
+func _fechar_painel() -> void: # troca de painel, sem voltar à sala
+	painel.queue_free()
+	remove_child(painel)
+	painel = null
+
+func _ao_fechar() -> void:
+	painel = null
+	sala.expressao = "neutro"
+	_salvar()
+	if not unidade:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if ficha and agenda.atual == "": # a consulta já foi encerrada: ao sair do computador, a pessoa vai embora
+		_transicao("%s se despede." % ficha.caso.nome, func() -> void:
+			sala.esvaziar()
+			ficha = null)
+
+func _conversar() -> void:
+	fala += 1
+	ficha.ouvir()
+	if fala >= ficha.caso.falas.size() or not ficha.perguntas.is_empty():
+		_calar()
+		sala.olhar_para("paciente")
+		sala.giro.y += 1.0 # o rosto fica acima da caixa de fala
+		var p: Painel = load("res://scripts/painel_conversa.gd").new()
+		p.expressao.connect(func(cara: String) -> void: sala.expressao = cara)
+		_abrir(p)
+		return
+	sala.expressao = ficha.caso.falas[fala][0]
+	texto_fala.text = ficha.caso.falas[fala][1]
+	nome_fala.text = ficha.caso.get("quem_fala", ficha.caso.nome)
+	caixa_fala.show()
+
+func _calar() -> void:
+	fala = -1
+	sala.expressao = "neutro"
+	caixa_fala.hide()

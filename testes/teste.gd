@@ -1,0 +1,1177 @@
+extends SceneTree
+# Joga um dia na UBS por cliques simulados. Rodar com: godot --path . -s testes/teste.gd
+const RAIZ := "user://teste_pacientes"
+var jogo: Node2D
+var falhas := 0
+var fotos := ""
+
+func _initialize() -> void:
+	RenderingServer.render_loop_enabled = false
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--fotos="):
+			fotos = a.trim_prefix("--fotos=")
+	_rodar()
+
+func confere(nome: String, ok: bool) -> void:
+	print(("ok     " if ok else "FALHOU ") + nome)
+	if not ok:
+		falhas += 1
+
+func quadros(n := 4) -> void:
+	for i in n:
+		await physics_frame
+		await process_frame
+
+func clique(onde: Vector2, apertar := true, soltar := true) -> void:
+	var escala := Vector2(root.size) / Vector2(640, 360)
+	for ap: bool in [true, false]:
+		if (ap and not apertar) or (not ap and not soltar):
+			continue
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.pressed = ap
+		e.position = onde * escala
+		e.global_position = e.position
+		root.push_input(e)
+		await process_frame
+
+func esc() -> void:
+	var e := InputEventKey.new()
+	e.keycode = KEY_ESCAPE
+	e.physical_keycode = KEY_ESCAPE
+	e.pressed = true
+	root.push_input(e)
+	await quadros(2)
+
+func botao(texto: String) -> Button:
+	for b: Button in jogo.painel.find_children("*", "Button", true, false):
+		if b.text.strip_edges().trim_prefix("* ") == texto:
+			return b
+	return null
+
+func apertar(texto: String) -> void:
+	await clique(botao(texto).get_global_rect().get_center())
+
+func foto(nome: String) -> void:
+	if fotos != "": # só desenha na hora da foto; por isso o teste precisa de --fixed-fps 60
+		RenderingServer.render_loop_enabled = true
+		await quadros(5)
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("%s/%s.png" % [fotos, nome])
+		RenderingServer.render_loop_enabled = false
+
+func usar(nome: String) -> void:
+	jogo.sala.olhar_para(nome)
+	await quadros()
+	confere("mira encontra " + nome, jogo.em_vista == nome)
+	jogo.usar(jogo.em_vista)
+	await quadros(2)
+
+func limpar(pasta := RAIZ) -> void:
+	if not DirAccess.dir_exists_absolute(pasta):
+		return
+	for d in DirAccess.get_directories_at(pasta):
+		limpar(pasta + "/" + d)
+		DirAccess.remove_absolute(pasta + "/" + d)
+	for f in DirAccess.get_files_at(pasta):
+		DirAccess.remove_absolute(pasta + "/" + f)
+
+func ir(nome: String) -> void: # na UBS: chega perto de um lugar e usa
+	var u: Unidade = jogo.unidade
+	await quadros(2)
+	for l: Dictionary in u._lugares():
+		if l.nome == nome:
+			var melhor := Vector2(l.x, l.y)
+			var menor := INF
+			for dx in range(-28, 29, 4):
+				for dy in range(-28, 29, 4):
+					var p := Vector2(l.x + dx, l.y + dy)
+					if u.livre(p) and p.distance_to(Vector2(l.x, l.y)) < menor:
+						menor = p.distance_to(Vector2(l.x, l.y))
+						melhor = p
+			u.pos = melhor
+	await quadros(2)
+	confere("perto de " + nome, u.perto == nome)
+	jogo.usar_lugar(u.perto)
+	await quadros(2)
+
+func esperar_cortina() -> void:
+	while jogo.em_transicao:
+		await process_frame
+	await quadros(2)
+
+func _rodar() -> void:
+	limpar()
+	jogo = load("res://cenas/jogo.tscn").instantiate()
+	jogo.raiz_dos_dados = RAIZ
+	root.add_child(jogo)
+	await quadros(2)
+	_sorteio()
+	jogo.agenda.visitas = [["marlene", "07:30"], ["lourdes", "07:50"], ["valdir", "13:30"]].map(func(x: Array) -> Dictionary: # o resto do teste precisa de uma ordem conhecida
+		return {"id": x[0], "data": jogo.agenda.hoje, "hora": Agenda.minutos(x[1]), "consulta": 1, "feita": false})
+	await quadros(30)
+	confere("o jogo começa na UBS fechada", jogo.unidade != null and not jogo.agenda.aberta and jogo.agenda.esperando().is_empty())
+	await foto("a1_fechada")
+	await esc()
+	confere("Esc fecha o aviso antes de abrir o menu", jogo.painel == null and not jogo.caixa_fala.visible)
+	await esc()
+	confere("Esc sem nada aberto mostra o menu", jogo.painel is PainelMenu)
+	await foto("a2_menu")
+	for t in ["Controles", "Dificuldade: simples", "Novo jogo"]:
+		await apertar(t)
+		await quadros(1)
+		await foto("a2_" + t.left(5).to_lower())
+		await esc()
+		confere("Esc volta de %s ao menu" % t, jogo.painel is PainelMenu and botao("Continuar") != null)
+	await apertar("Continuar")
+	confere("Continuar fecha o menu", jogo.painel == null)
+	await esc()
+	await esc()
+	confere("Esc sai do menu", jogo.painel == null)
+	await ir("Saída")
+	confere("a porta da frente abre o dia", jogo.agenda.aberta and jogo.agenda.esperando().size() == 1)
+	await quadros(50)
+	await foto("a3_aberta")
+	await ir("Recepção")
+	confere("a recepção mostra a agenda", jogo.painel != null)
+	await foto("a4_agenda")
+	await esc()
+	await ir("@marlene")
+	confere("chamar escurece a tela", jogo.em_transicao)
+	await foto("a5_chamando")
+	await esperar_cortina()
+	confere("Marlene está no consultório", jogo.unidade == null and jogo.ficha.caso.id == "marlene" and jogo.sala.paciente != null and jogo.agenda.atual == "marlene")
+	await quadros(30)
+	await foto("1_inicio")
+	jogo.sala.giro = Vector2(-6, -38)
+	await foto("2_mesa")
+	jogo.sala.giro = Vector2(-42, -10)
+	await foto("3_direita")
+	await tecla_interrogacao()
+	confere("? sem nada na tela não faz nada", jogo.ajuda_aberta == null and not jogo.em_transicao)
+
+	await usar("paciente")
+	confere("Marlene fala", jogo.caixa_fala.visible)
+	await foto("4_fala")
+	await _anamnese()
+
+	await usar("papel")
+	confere("papel abre sem caneta", jogo.painel != null)
+	jogo.painel.campo.insert_text_at_caret("tireoide? mania? risco?")
+	await foto("5_papel")
+	await tecla_interrogacao()
+	confere("? no papel é só um caractere", jogo.ajuda_aberta == null)
+	await apertar("?")
+	confere("papel acende o que foi escrito", ids_acesos().has("hipotireoidismo") and ids_acesos().has("transtorno_bipolar"))
+	await foto("5a_ajuda")
+	await esc()
+	await esc()
+	confere("Esc fecha o papel", jogo.painel == null)
+
+	await usar("estetoscopio")
+	await apertar("Tireoide")
+	confere("exame vira achado", jogo.ficha.achados.any(func(a: String) -> bool: return a.begins_with("Tireoide")))
+	await foto("6_exame")
+	await esc()
+
+	await usar("balanca")
+	confere("balança vira achado", jogo.ficha.caso.balanca in jogo.ficha.achados)
+	await esc()
+	await usar("armario")
+	await apertar("Fluoxetina")
+	await foto("7_armario")
+	await apertar("?")
+	confere("armário acende medicamentos", ids_acesos().has("fluoxetina") and ids_acesos().has("triciclicos") and ids_acesos().has("isrs"))
+	await foto("7a_ajuda")
+	await esc()
+	await esc()
+	await _pressao()
+
+	await usar("computador")
+	var antes: float = jogo.agenda.minuto
+	await quadros(120)
+	confere("o relógio para no prontuário", jogo.agenda.minuto == antes and jogo.painel.r_hora.text.begins_with("|| "))
+	await _prontuario()
+	await foto("9_prontuario")
+	await esc()
+
+	await tecla_interrogacao()
+	confere("na sala, ? abre o caderno", jogo.ajuda_aberta != null and jogo.ajuda_aberta.caderno)
+	await foto("9c_caderno")
+	await esc()
+	confere("Esc fecha o caderno", jogo.ajuda_aberta == null)
+	_conferir_verbetes()
+	_migracao()
+	await _andar_e_sair()
+
+	jogo._salvar()
+	var relida := Ficha.new("res://dados/marlene.json", RAIZ, 1, jogo.ficha.data)
+	confere("prontuário volta do disco", relida.prontuario["Queixa Principal"] == "Cansaço e insônia há dois meses.")
+	confere("papel volta do disco", relida.anotacoes == "tireoide? mania? risco??")
+	confere("arquivo de texto legível", FileAccess.get_file_as_string(RAIZ + "/marlene/prontuario_consulta_1.txt").contains("Cansaço e insônia"))
+	confere("perguntas voltam do disco", relida.perguntas.size() == jogo.ficha.perguntas.size())
+	confere("verbetes abertos ficam na agenda", Agenda.new(RAIZ).verbetes.size() == 2)
+	DirAccess.make_dir_recursive_absolute(RAIZ + "/copia/marlene")
+	DirAccess.copy_absolute(RAIZ + "/marlene/consulta_1.json", RAIZ + "/copia/marlene/consulta_1.json")
+	relida = Ficha.new("res://dados/marlene.json", RAIZ + "/copia", 1, jogo.ficha.data)
+	confere("recomeçar limpa", relida.recomecar() and relida.perguntas.is_empty() and relida.prontuario["Queixa Principal"] == "")
+	confere("recomeçar guarda a tentativa", FileAccess.get_file_as_string(RAIZ + "/copia/marlene/tentativa_1.txt").contains("Cansaço e insônia"))
+	await _encerrar()
+	await _pressao_do_tempo()
+	await _voltar_outro_dia()
+	await _consulta_curta()
+	await _dificuldades()
+	_dados_dos_casos()
+	await _devolutivas()
+	_guardar_jogo()
+	_versoes()
+	await _modo_desenvolvedor()
+	limpar()
+	print("falhas: ", falhas)
+	quit(1 if falhas else 0)
+
+func medir(insuflar_ate: float, acao: String, ate := 40.0) -> void:
+	var p: Painel = jogo.painel
+	p._recomecar()
+	await apertar("Estetoscópio no braço")
+	var centro := botao("Insuflar (segure)").get_global_rect().get_center()
+	await clique(centro, true, false)
+	while p.pressao < insuflar_ate:
+		p._process(0.05)
+	await clique(centro, false, true)
+	await apertar(acao)
+	# Marca quando ouve, como quem joga: só reage às batidas.
+	var ouviu := false
+	var ultima := 0
+	while p.pressao > ate:
+		p._process(0.02)
+		if p.tum > 0.21:
+			if not ouviu:
+				ouviu = true
+				p.marcar("Primeiro som")
+			elif p.batida.fase == 4 and p.abafou < 0:
+				p.marcar("Abafou")
+			p.marcar("Último som")
+
+func palpar() -> int: # insufla com os dedos no pulso até ele sumir
+	var p: Painel = jogo.painel
+	p._recomecar()
+	await apertar("Dedos no pulso")
+	p.pressao = 60.0
+	var sentiu := true
+	while sentiu: # sobe de 4 em 4 e espera uma batida
+		p.pressao += 4.0
+		p.maxima = p.pressao
+		sentiu = false
+		for i in 45:
+			p._process(0.02)
+			sentiu = sentiu or p.tum > 0.21
+	await apertar("O pulso sumiu aqui")
+	return p.estimada
+
+func _pressao() -> void:
+	await usar("esfigmo")
+	var p: Painel = jogo.painel
+	await foto("8a_pulso")
+	var pulso := await palpar()
+	confere("o pulso some perto da máxima (%d)" % pulso, absi(pulso - 122) <= 6)
+	await medir(150, "Devagar", 100.0)
+	await foto("8_pressao")
+	p.vazao = 2.0
+	while p.pressao > 60:
+		p._process(0.02)
+		if p.tum > 0.21:
+			p.marcar("Último som")
+	var lida := [p.primeiro, p.ultimo]
+	await apertar("Anotar medida")
+	confere("devagar acerta em até 4 mmHg (%d/%d; a primeira medida vem mais alta)" % lida, absi(lida[0] - 122) <= 4 and absi(lida[1] - 78) <= 4)
+	confere("sem aviso de técnica", jogo.ficha.medidas[-1].tecnica.is_empty())
+	await foto("8b_anotada")
+	await medir(150, "Rápido")
+	confere("rápido entra como falha de técnica", p._falhas().any(func(t: String) -> bool: return t.contains("soltou rápido")))
+	confere("repetir sem esperar também", p._falhas().any(func(t: String) -> bool: return t.contains("esperar um minuto")))
+	p._recomecar()
+	var hora: float = jogo.agenda.minuto
+	await apertar("+1 min")
+	confere("esperar custa um minuto", jogo.agenda.minuto - hora > 0.95 and p.descanso >= 1.0)
+	await medir(100, "Devagar")
+	confere("insuflar pouco subestima e avisa", p.primeiro < 110 and p._falhas().any(func(t: String) -> bool: return t.contains("Insufle mais")))
+	await esc()
+	confere("a pressão é um achado só", jogo.ficha.achados.filter(func(a: String) -> bool: return a.begins_with("PA ")).size() == 1)
+	await _bracos()
+
+func medir_em(id: String, topo: float, mudar := {}, manguito := "") -> Painel: # sem cliques: só o braço e a escuta
+	var f := Ficha.new(Agenda.caminho(id), RAIZ + "/bracos", 1, "2027-01-04")
+	f.medidas.clear()
+	f.caso.braco.merge(mudar, true)
+	var p: Painel = load("res://scripts/painel_pressao.gd").new()
+	p.ficha = f
+	jogo.add_child(p)
+	p.set_process(false)
+	p.vestir(manguito if manguito else p.manguito_certo(p.circunferencia()))
+	p.ouvir(true)
+	p.pressao = topo
+	p.maxima = topo
+	p.soltar(2.0)
+	var calada := 0.0
+	while p.pressao > 0 and calada < (100.0 if mudar.has("ate_o_fim") else 6.0): # quem ouve com pressa desiste depois de 6 segundos de silêncio
+		p._process(0.02)
+		calada = 0.0 if p.tum > 0.21 or p.primeiro < 0 else calada + 0.02
+		if p.tum > 0.21:
+			if p.primeiro < 0:
+				p.marcar("Primeiro som")
+			elif p.batida.fase == 4 and p.abafou < 0:
+				p.marcar("Abafou")
+			p.marcar("Último som")
+	if p.pressao <= 0 and f.caso.braco.get("ate_zero", false):
+		p.marcar("Último som")
+	return p
+
+func _bracos() -> void:
+	var p := medir_em("osvaldo", 200, {"ate_o_fim": true})
+	print("       Osvaldo inteiro: ", p.primeiro, "/", p.ultimo)
+	confere("com paciência, o hiato não engana", absi(p.primeiro - 162) <= 4 and absi(p.ultimo - 98) <= 4)
+	p.free()
+	p = medir_em("osvaldo", 200)
+	print("       Osvaldo com pressa: ", p.primeiro, "/", p.ultimo)
+	confere("parar no hiato sobe a mínima e avisa", p.ultimo > 130 and p._falhas().any(func(t: String) -> bool: return t.contains("sumiram e voltaram")))
+	p.free()
+	p = medir_em("osvaldo", 140, {"ate_o_fim": true})
+	print("       Osvaldo insuflado até 140: ", p.primeiro, "/", p.ultimo)
+	confere("insuflar só até o hiato esconde a hipertensão e avisa", p.primeiro < 132 and p._falhas().any(func(t: String) -> bool: return t.contains("hiato auscultatório")))
+	p.free()
+	p = medir_em("camila", 150)
+	p.registrar()
+	print("       Camila: ", p.ficha.pressao_medida())
+	confere("na Camila o som vai até zero e a mínima é o abafamento", p.ficha.medidas[0].zero and absi(p.ficha.medidas[0].d - 72) <= 8 and Ficha.valor(p.ficha.pressao_medida(), "PA").ends_with("/0"))
+	p.free()
+	p = medir_em("neide", 140)
+	var fraco: float = p.batida.forca
+	p.abrir_e_fechar_a_mao()
+	confere("na Neide os sons são fracos, e abrir e fechar a mão ajuda", fraco < 0.36 and p._fraqueza() > 0.6)
+	p.free()
+	p = medir_em("valdir", 200, {}, "adulto")
+	print("       Valdir com manguito adulto: ", p.primeiro, "/", p.ultimo)
+	confere("manguito pequeno demais dá pressão mais alta e avisa", p.primeiro >= 154 and p._falhas()[0].contains("falsamente alta"))
+	p.free()
+	p = medir_em("tais", 170, {"ritmo": "irregular", "ate_o_fim": true}, "pequeno")
+	print("       Ritmo irregular: ", p.primeiro, "/", p.ultimo)
+	confere("no ritmo irregular dá para medir", p.primeiro > 120 and p.ultimo < 100)
+	p.free()
+
+func _anamnese() -> void:
+	var ids := {}
+	for tema: String in jogo.ficha.caso.perguntas:
+		for q: Dictionary in jogo.ficha.caso.perguntas[tema]:
+			confere("pergunta completa: " + q.id, not ids.has(q.id) and q.pergunta != "" and q.resposta != "" and Sala.QUADRO.has(q.expressao))
+			ids[q.id] = true
+	for i in 3:
+		jogo.usar("paciente")
+		await quadros(2)
+	confere("depois das falas, abre as perguntas", jogo.painel != null)
+	await foto("4a_perguntas")
+	var na_conversa: float = jogo.agenda.minuto
+	await quadros(64)
+	confere("na conversa, um minuto leva 64 segundos", absf(jogo.agenda.minuto - na_conversa - 64.0 / 60.0 / 64.0) < 0.003)
+	confere("no máximo 4 perguntas e a página", jogo.painel.escolhas.size() <= 5)
+	await perguntar("Queixa", "Tempo de evolução")
+	var gasto: float = jogo.agenda.minuto
+	await perguntar("Queixa", "Tempo de evolução")
+	confere("repetir não gasta tempo", jogo.ficha.perguntas.size() == 1 and jogo.agenda.minuto - gasto < 0.15)
+	for r in ["Por que vitaminas?", "Sono", "Apetite e peso", "Frio, intestino e pele"]:
+		await perguntar("Queixa", r)
+	await apertar("Mente")
+	confere("plano só aparece depois de morte", not rotulos_do_tema().has("Plano e tentativas"))
+	await achar_e_apertar("Pensamentos de morte")
+	confere("uma pergunta delicada tem três jeitos", jogo.painel.escolhas.size() == 4)
+	await foto("4b_jeitos")
+	await clique(jogo.painel.escolhas[2].get_global_rect().get_center())
+	confere("o jeito que fecha a porta não conta", "morte" not in jogo.ficha.perguntas and "morte" in jogo.ficha.mal_perguntadas)
+	await achar_e_apertar("Pensamentos de morte")
+	await clique(jogo.painel.escolhas[0].get_global_rect().get_center())
+	confere("o jeito que acolhe traz a resposta", "morte" in jogo.ficha.perguntas and jogo.ficha.vinculo == 1)
+	await quadros(2)
+	confere("Marlene chora", jogo.sala.expressao == "choro")
+	await foto("4c_reacoes")
+	await clique(jogo.painel.escolhas[0].get_global_rect().get_center())
+	confere("o silêncio dá tempo a ela", jogo.ficha.vinculo == 2 and jogo.painel.r_resposta.text.contains("madrugada"))
+	confere("a resposta puxa o aprofundamento", rotulos_do_tema()[0] == "Plano e tentativas")
+	await foto("4d_puxada")
+	await _ajuda_na_conversa()
+	for r in ["Plano e tentativas", "Humor", "Fases de muita energia", "O que gosta de fazer"]:
+		await perguntar("Mente", r)
+	await perguntar("Cadastro", "Naturalidade")
+	await perguntar("Sistemas", "Olhos")
+	await foto("4g_sistemas")
+	await perguntar("Saúde", "Remédios em uso")
+	await foto("4h_saude")
+	await esc()
+	confere("expressão volta ao fechar", jogo.sala.expressao == "neutro")
+
+func rotulos_do_tema() -> Array: # percorre as páginas do assunto aberto
+	var nomes := []
+	var nome_de := {}
+	for q: Dictionary in jogo.ficha.todas_as_perguntas():
+		nome_de[q.botao] = q.rotulo
+	for i in 8:
+		for b: Button in jogo.painel.escolhas:
+			var t: String = b.text.trim_prefix("* ")
+			nomes.append(nome_de.get(t, t))
+		if not jogo.painel.escolhas[-1].text.begins_with("Outras"):
+			break
+		jogo.painel._virar()
+	return nomes
+
+func achar_e_apertar(rotulo: String) -> void: # vira as páginas até achar; o botão pode trazer outra redação
+	for q: Dictionary in jogo.ficha.todas_as_perguntas():
+		if q.rotulo == rotulo:
+			rotulo = q.botao
+	for i in 8:
+		if botao(rotulo):
+			await apertar(rotulo)
+			return
+		await clique(jogo.painel.escolhas[-1].get_global_rect().get_center())
+	confere("existe a pergunta " + rotulo, false)
+
+func perguntar(tema: String, rotulo: String) -> void:
+	await apertar(tema)
+	await achar_e_apertar(rotulo)
+	for q: Dictionary in jogo.ficha.todas_as_perguntas():
+		if q.rotulo == rotulo and q.has("jeitos") and jogo.painel.escolhas[-1].text == "Voltar":
+			await clique(jogo.painel.escolhas[0].get_global_rect().get_center())
+	if jogo.painel.escolhas[-1].text == "Entendi. Vamos continuar.":
+		await clique(jogo.painel.escolhas[-1].get_global_rect().get_center())
+
+func tecla_interrogacao() -> void:
+	var e := InputEventKey.new()
+	e.keycode = KEY_QUESTION
+	e.unicode = 63
+	e.pressed = true
+	root.push_input(e)
+	await quadros(2)
+
+func ids_acesos() -> Array:
+	return jogo.ajuda_aberta.acesos.map(func(b: Button) -> String: return b.get_meta("id"))
+
+func _ajuda_na_conversa() -> void:
+	await tecla_interrogacao()
+	confere("? acende termos da conversa", ids_acesos().has("risco_de_suicidio"))
+	await foto("4e_acesos")
+	for b: Button in jogo.ajuda_aberta.acesos:
+		if b.get_meta("id") == "risco_de_suicidio":
+			await clique(b.get_global_rect().get_center())
+			break
+	confere("clique abre o verbete", jogo.ajuda_aberta.folha.visible and jogo.ajuda_aberta.titulo.text == Verbetes.todos().risco_de_suicidio.nome)
+	await foto("4f_verbete")
+	jogo.ajuda_aberta._clicou("verbete:isrs")
+	confere("link leva a outro verbete", jogo.ajuda_aberta.titulo.text == "ISRS")
+	await esc()
+	confere("Esc volta ao verbete anterior", jogo.ajuda_aberta.titulo.text == Verbetes.todos().risco_de_suicidio.nome)
+	await esc()
+	await esc()
+	confere("fecha e devolve ao mesmo ponto", jogo.ajuda_aberta == null and jogo.painel.r_resposta.text.contains("madrugada"))
+
+func _conferir_verbetes() -> void:
+	for id: String in Verbetes.todos():
+		var t := Verbetes.em_bbcode(id)
+		confere("verbete íntegro: " + id, not t.contains("[[") and not t.contains("verbete:]") and not t.contains("**") and t.contains("https://"))
+
+func _prontuario() -> void:
+	var p: Painel = jogo.painel
+	p.linhas["Nome"].grab_focus()
+	p.linhas["Nome"].insert_text_at_caret("Marlene")
+	p._escrever("Nome", p.linhas["Nome"].text)
+	await foto("9_identificacao")
+	p.abrir(p._pagina("Queixa Principal"))
+	p.campo.insert_text_at_caret("Cansaço e insônia há dois meses.")
+	p.abrir(p._pagina("Ouvidos"))
+	p.campo.insert_text_at_caret("Nega zumbido.")
+	p.abrir(p._pagina("Inspeção"))
+	var tireoide: String = jogo.ficha.achados.filter(func(a: String) -> bool: return a.begins_with("Tireoide"))[0]
+	p.inserir(tireoide)
+	confere("achado entra no texto", jogo.ficha.prontuario["Inspeção"] == tireoide)
+	await foto("9a_prontuario")
+	p.abrir(p._pagina("Medidas e Sinais Vitais"))
+	p.linhas["PA"].text = "140/90"
+	p._escrever("PA", "140/90")
+	p.linhas["Peso"].text = "66 kg"
+	p._escrever("Peso", "66 kg")
+	await foto("9d_sinais")
+	var c := Corretor.corrigir(jogo.ficha)
+	var brancas: Array = c.em_branco.map(func(x: Array) -> String: return x[0])
+	confere("corretor aponta etapa em branco", "HDA" in brancas and "Queixa Principal" not in brancas and "Ouvidos" not in brancas and "Outros" not in brancas)
+	confere("Psíquico em branco aparece como acréscimo", "Psíquico" in brancas and Corretor.em_bbcode(jogo.ficha).contains("Psíquico (acréscimo do jogo)"))
+	confere("arquivo marca o acréscimo", jogo.ficha.em_texto().contains("PSÍQUICO (ACRÉSCIMO DO JOGO)"))
+	p.abrir(p._pagina("Psíquico"))
+	await foto("9f_psiquico")
+	p._escrever("Psíquico", "Humor triste quase todo dia. Pensa que era melhor não acordar.")
+	var depois := Corretor.corrigir(jogo.ficha)
+	confere("Psíquico preenchido sai das faltas", depois.em_branco.all(func(x: Array) -> bool: return x[0] != "Psíquico"))
+	confere("humor e risco têm origem nas perguntas", "Psíquico" not in depois.sem_origem)
+	confere("Psíquico recebe o que foi perguntado", depois.nao_registrado.all(func(x: Array) -> bool: return "Psíquico" not in x[1]))
+	p.campo.text = ""
+	p._escrever("Psíquico", "")
+	confere("corretor aponta o que não foi escrito", c.nao_registrado.any(func(x: Array) -> bool: return x[0] == "Olhos"))
+	confere("corretor aponta o que não foi perguntado", c.sem_origem == ["Ouvidos"])
+	confere("corretor compara a pressão", c.numeros == ["PA"])
+	confere("críticas só no fim", not c.terminou and not Corretor.em_bbcode(jogo.ficha).contains("mania"))
+	await apertar("Corrigir")
+	await foto("9e_corretor")
+	p.correcao.meta_clicked.emit("HDA")
+	confere("clicar na falta abre a página", p.pagina.nome == "HDA" and p.campo.visible)
+	for q: Dictionary in jogo.ficha.todas_as_perguntas():
+		for s: String in q.secoes:
+			if not jogo.ficha.prontuario.has(s):
+				confere("seção existe: " + s, false)
+	for e: String in jogo.ficha.caso.exame:
+		confere("exame tem seção: " + e, jogo.ficha.caso.exame_secoes.has(e) and jogo.ficha.caso.exame_secoes[e].all(func(s: String) -> bool: return jogo.ficha.prontuario.has(s)))
+
+func _migracao() -> void:
+	DirAccess.make_dir_recursive_absolute(RAIZ + "/antigo/marlene")
+	var f := FileAccess.open(RAIZ + "/antigo/marlene/consulta_1.json", FileAccess.WRITE)
+	f.store_string(JSON.stringify({"prontuario": {"História da doença": "texto antigo"}, "anotacoes": "x"}))
+	f.close()
+	var velha := Ficha.new("res://dados/marlene.json", RAIZ + "/antigo")
+	confere("prontuário antigo não se perde", velha.prontuario["HDA"] == "texto antigo")
+
+func segurar(tecla: Key, apertada: bool) -> void:
+	var e := InputEventKey.new()
+	e.physical_keycode = tecla
+	e.keycode = tecla
+	e.pressed = apertada
+	Input.parse_input_event(e)
+	await process_frame
+
+func _andar_e_sair() -> void:
+	var sala: Sala = jogo.sala
+	sala.giro = Vector2(0, -10)
+	await segurar(KEY_S, true)
+	await quadros(10)
+	await segurar(KEY_S, false)
+	confere("andar levanta da cadeira", not sala.sentado)
+	confere("mesa bloqueia", not sala.livre(Vector3(0, 1.5, -0.5)))
+	# Caminho a pé da cadeira até a porta, com folga para o corpo.
+	var ponto := sala.lugar
+	var andou := true
+	for alvo: Vector3 in [Vector3(-1.4, 0, 0.68), Vector3(-1.4, 0, -2.3), Vector3(1.35, 0, -2.0)]:
+		for i in 60:
+			ponto = ponto.move_toward(Vector3(alvo.x, ponto.y, alvo.z), 0.06)
+			andou = andou and (sala.livre(ponto) or alvo.x > 0)
+	confere("há caminho até a porta", andou)
+	sala.lugar = Vector3(-1.3, Sala.EM_PE, -0.9)
+	await quadros(60)
+	var frente := sala.assento.global_transform.basis.z
+	var para_mim := (sala.cam.position - sala.assento.position) * Vector3(1, 0, 1)
+	confere("Marlene vira para o médico", frente.dot(para_mim.normalized()) > 0.99)
+	await usar("paciente")
+	await esc()
+	await foto("b1_de_lado")
+	await usar("porta")
+	confere("a porta leva à UBS", jogo.unidade != null)
+	await quadros(3)
+	var u: Unidade = jogo.unidade
+	confere("a UBS começa num lugar livre", u.livre(u.pos))
+	await segurar(KEY_D, true)
+	await quadros(30)
+	await segurar(KEY_D, false)
+	confere("anda na UBS", u.pos.x > Unidade.PORTA.x + 5)
+	var andou_antes := u.pos.x
+	u.pos = Unidade.PORTA
+	await segurar(KEY_SHIFT, true)
+	await segurar(KEY_D, true)
+	await quadros(20)
+	await segurar(KEY_D, false)
+	await segurar(KEY_SHIFT, false)
+	confere("com Shift, corre", u.pos.x - Unidade.PORTA.x > (andou_antes - Unidade.PORTA.x) * 20.0 / 30.0 * 1.5)
+	for l: Dictionary in u.mapa.lugares:
+		var chega := false
+		for dx in range(-24, 25, 4):
+			for dy in range(-24, 25, 4):
+				chega = chega or u.livre(Vector2(l.x + dx, l.y + dy))
+		confere("dá para chegar em " + l.nome, chega and (l.nome in ["Consultório 1", "Recepção", "Saída"] or Unidade.AVISOS.has(l.nome)))
+	await ir("Saída")
+	confere("não fecha com gente no consultório", jogo.agenda.aberta and jogo.caixa_fala.visible)
+	u.pos = Unidade.PORTA
+	await quadros(2)
+	await segurar(KEY_E, true)
+	await segurar(KEY_E, false)
+	await quadros(3)
+	confere("E volta ao consultório", jogo.unidade == null and jogo.tela.visible and not jogo.caixa_fala.visible)
+	sala.lugar = Vector3(-0.6, Sala.EM_PE, 0.6)
+	await quadros(60)
+	await usar("cadeira")
+	confere("sentar de novo", sala.sentado)
+	await quadros(40)
+	await foto("b5_sentado")
+
+func _encerrar() -> void:
+	await usar("computador")
+	await foto("c1_grupos")
+	jogo.painel.abrir(jogo.painel._pagina("Digestório"))
+	for nome in ["Agenda", "Exames", "Prontuário"]:
+		await apertar(nome)
+		await quadros(2)
+		confere("um clique leva à aba " + nome, jogo.painel.aba == nome)
+		await foto("c1_" + nome.left(4).to_lower())
+	confere("a aba volta à página em que você estava", jogo.painel.pagina.nome == "Digestório")
+	await apertar("Diagnóstico")
+	await quadros(2)
+	confere("abre o diagnóstico", botao("Seguir para o plano") != null)
+	await foto("c2_diagnostico")
+	await apertar("Seguir para o plano")
+	confere("sem principal não segue", botao("Encerrar consulta") == null)
+	await apertar("Plano")
+	await quadros(1)
+	await apertar("Encerrar consulta")
+	confere("sem principal não encerra", jogo.ficha.conduta.is_empty() and jogo.painel.aviso.text.contains("principal"))
+	await apertar("Diagnóstico")
+	await quadros(1)
+	var c: Painel = jogo.painel
+	c.escolher("Episódio depressivo", true)
+	c.abrir_area("Endócrino e nutrição")
+	c.escolher("Hipotireoidismo", false)
+	await quadros(2)
+	await foto("c3_escolhidos")
+	await apertar("Seguir para o plano")
+	await quadros(2)
+	c = jogo.painel
+	c.rascunho.remedios["Fluoxetina"] = "20 mg de manhã"
+	c.rascunho.em_uso["Ibuprofeno"] = "Suspender"
+	c.rascunho.exames.assign(["Hemograma", "TSH"])
+	c.rascunho.cuidados.assign(["Explicar a hipótese e o plano", "Plano de segurança", "Avisar dos efeitos e da demora"])
+	for parte in ["Remédios", "Exames", "Cuidados", "Retorno"]:
+		c.abrir_parte(parte)
+		await quadros(2)
+		await foto("c4_" + parte.left(4).to_lower())
+	c.abrir_parte("Remédios")
+	await quadros(1)
+	await apertar("Encerrar consulta")
+	confere("exige o retorno", jogo.ficha.conduta.is_empty())
+	confere("sem retorno, mostra as datas", botao("2 sem.") != null)
+	await apertar("2 sem.")
+	await quadros(1)
+	await apertar("Encerrar consulta")
+	await quadros(2)
+	var d: Dictionary = jogo.ficha.conduta.get("devolutiva", {})
+	confere("a devolutiva aparece", d.has("texto") and jogo.agenda.atual == "")
+	print(d.texto)
+	await foto("c5_devolutiva")
+	var m: Dictionary = d.mapa
+	confere("o mapa liga achados e hipóteses", m.ligas.size() >= 8 and m.achados.any(func(x: Dictionary) -> bool: return x.estado == "faltou") and m.hipoteses[0].estado == "certa")
+	await clique(jogo.painel.cartoes["achado:energia"].get_global_rect().get_center())
+	confere("clicar num achado explica o que ele pesa", jogo.painel.r_texto.get_parsed_text().contains("Afasta: transtorno bipolar"))
+	await foto("c5a_achado")
+	await clique(jogo.painel.cartoes["hipotese:Anemia"].get_global_rect().get_center())
+	await foto("c5b_hipotese")
+	await clique(jogo.painel.abas["Conduta"].get_global_rect().get_center())
+	await quadros(2)
+	await foto("c5c_conduta")
+	confere("a conduta vira cartões", jogo.painel.cartoes.size() == m.itens.size())
+	confere("o prestígio sobe", jogo.agenda.prestigio > 10)
+	await esc()
+	await esperar_cortina()
+	confere("Marlene se despede", jogo.sala.paciente == null and jogo.ficha == null)
+	await usar("papel")
+	confere("sem ninguém, o papel não abre", jogo.painel == null and jogo.caixa_fala.visible)
+	jogo.sala.giro = Vector2(-20, -20)
+	await usar("computador")
+	confere("sem ninguém, o computador mostra a agenda", botao("Abrir") != null and botao("Prontuário") == null)
+	await foto("c6_agenda")
+	await apertar("Abrir")
+	await quadros(2)
+	confere("dá para completar o prontuário depois", jogo.painel.campo != null and botao("Plano") == null)
+	await foto("c7_depois")
+	await apertar("Devolutiva")
+	await quadros(2)
+	confere("a devolutiva pode ser relida", jogo.painel.cartoes.size() > 5)
+	await esc()
+
+func _devolutivas() -> void: # cada caso, na primeira e na segunda consulta, monta o mapa sem erro
+	var base := {"principal": "Lombalgia", "certeza": "Hipótese", "diferenciais": ["Anemia", "Asma"], "remedios": {}, "em_uso": {}, "exames": [], "cuidados": ["Explicar a hipótese e o plano"], "retorno": 14}
+	jogo._fechar_painel() if jogo.painel else null
+	for id: String in jogo.agenda.pacientes:
+		limpar(RAIZ + "/d")
+		var f := Ficha.new(Agenda.caminho(id), RAIZ + "/d", 1, "2027-01-04")
+		for n in 2:
+			var metade := f.todas_as_perguntas()
+			for i in range(0, metade.size(), 2 if metade.size() < 20 else 3):
+				f.perguntar(metade[i])
+			for e: String in f.caso.exame.keys().slice(0, 4):
+				f.examinar(e)
+			var c := base.duplicate(true)
+			if n == 1:
+				c.principal = f.caso.avaliacao.principal.keys()[0]
+			var d := Avaliador.avaliar(f, c)
+			var p: Painel = load("res://scripts/painel_devolutiva.gd").new()
+			p.devolutiva = d
+			p.aba = "Devolutiva"
+			jogo._abrir(p, f)
+			await quadros(1)
+			for x: Cartao in p.cartoes.values():
+				if x._linhas(x.size.x).size() > 1:
+					confere("%s: cabe em uma linha: %s" % [id, x.texto], false)
+			confere("%s: mapa da consulta %d" % [id, n + 1], p.cartoes.size() == d.mapa.achados.size() + d.mapa.hipoteses.size() and d.mapa.achados.size() >= 1)
+			await foto("g_%s_%d" % [id, n + 1])
+			await clique(p.abas["Conduta"].get_global_rect().get_center())
+			await quadros(1)
+			if id in ["marlene", "lourdes", "fabio"]:
+				await foto("g_%s_%dc" % [id, n + 1])
+			jogo._fechar_painel()
+			if n == 0:
+				f.encerrar(c)
+				f = Ficha.new(Agenda.caminho(id), RAIZ + "/d", 2, "2027-01-18")
+
+func _guardar_jogo() -> void:
+	var a := Agenda.new(RAIZ + "/velho", 3)
+	a.salvar()
+	confere("novo jogo guarda o anterior", Agenda.arquivar(RAIZ + "/velho") and FileAccess.file_exists(RAIZ + "/velho_guardado_1/agenda.json") and not DirAccess.dir_exists_absolute(RAIZ + "/velho"))
+
+func _consulta_curta() -> void:
+	var a: Agenda = jogo.agenda
+	a.atual = ""
+	a.visitas.append({"id": "neide", "data": a.hoje, "hora": a.minuto, "consulta": 1, "feita": false})
+	if jogo.unidade == null:
+		jogo.sair()
+	await quadros(2)
+	jogo.chamar("neide")
+	await esperar_cortina()
+	await quadros(20)
+	confere("a consulta curta já nasce em SOAP", jogo.ficha.soap() and not jogo.ficha.retorno() and jogo.ficha.prontuario.has("Subjetivo") and jogo.ficha.ja_usa().is_empty())
+	jogo.usar("paciente")
+	await quadros(2)
+	await foto("h1_neide")
+	jogo.usar("paciente")
+	await quadros(2)
+	confere("ela abre pela única aba", botao("Consulta") != null)
+	for r in ["O que já tomou", "Outros remédios", "Estômago e fezes"]:
+		await perguntar("Consulta", r)
+	await foto("h2_perguntas")
+	confere("os remédios aparecem conforme ela conta", jogo.ficha.ja_usa() == ["Diclofenaco", "Fluoxetina"])
+	await esc()
+	jogo.usar("estetoscopio")
+	await quadros(2)
+	await apertar("Estado geral")
+	await foto("h3_exame")
+	await esc()
+	jogo.usar("computador")
+	await quadros(2)
+	confere("o histórico de outra médica aparece", jogo.painel.campo.text.contains("Agosto de 2026"))
+	await foto("h4_historico")
+	await apertar("Exames")
+	await quadros(2)
+	await foto("h4_exames")
+	await apertar("Diagnóstico")
+	await quadros(2)
+	jogo.painel.escolher("Hemorragia digestiva alta", true)
+	await apertar("Seguir para o plano")
+	await quadros(2)
+	await foto("h5_plano")
+	await esc()
+
+func textos_dos_achados() -> Array:
+	return jogo.painel.achados.get_children().filter(func(b: Node) -> bool: return b is Button and not b.is_queued_for_deletion()).map(func(b: Button) -> String: return b.text)
+
+func _dificuldades() -> void:
+	var a := Agenda.new(RAIZ + "/dif", 5)
+	a.visitas = [{"id": "marlene", "data": a.hoje, "hora": 450.0, "consulta": 1, "feita": false}]
+	a.dificuldade = "media"
+	a.abrir_ubs()
+	confere("a dificuldade fica na agenda", Agenda.new(RAIZ + "/dif", 5).dificuldade == "media")
+	var f := a.chamar("marlene")
+	f.ouvir()
+	for q: Dictionary in f.todas_as_perguntas():
+		f.perguntar(q)
+	for e: String in f.caso.exame:
+		f.examinar(e)
+	a.dificuldade = "dificil"
+	confere("a consulta em curso não muda de dificuldade", a.abrir(a.visita_atual()).dificuldade == "media")
+	jogo.agenda.dificuldade = "simples"
+	for d in ["simples", "media", "dificil"]:
+		f.dificuldade = d
+		jogo.computador("Prontuário", f)
+		jogo.painel.abrir(jogo.painel._pagina("Identificação"))
+		await quadros(2)
+		var vistos := textos_dos_achados()
+		if d == "simples":
+			confere("no simples, a identificação só mostra o cadastro", vistos.size() >= 6 and vistos.size() < 9 and vistos.any(func(t: String) -> bool: return t.begins_with("Naturalidade")))
+			jogo.painel.linhas["Naturalidade"].grab_focus()
+			await quadros(1)
+			confere("o achado do campo vem primeiro", textos_dos_achados()[0].begins_with("Naturalidade"))
+			jogo.painel.inserir(textos_dos_achados().filter(func(t: String) -> bool: return t.begins_with("Religião"))[0])
+			confere("achado de um campo só vai para ele", f.prontuario["Religião"] == "Católica. Mas ando sumida da missa." and f.prontuario["Naturalidade"] == "")
+			jogo.painel.linhas["Nome"].grab_focus()
+			jogo.painel.inserir(f.caso.recepcao)
+			jogo.painel.linhas["Idade"].grab_focus()
+			jogo.painel.inserir(f.caso.recepcao)
+			confere("o campo recebe só o valor dele", f.prontuario["Nome"] == "Marlene" and f.prontuario["Idade"] == "44 anos")
+			await foto("i1_simples")
+			f.achar(f.caso.balanca)
+			jogo.painel.abrir(jogo.painel._pagina("Medidas e Sinais Vitais"))
+			for i in 3:
+				jogo.painel.inserir(f.caso.balanca)
+			confere("a balança preenche os três campos", [f.prontuario["Altura"], f.prontuario["Peso"], f.prontuario["IMC"]] == ["1,62 m", "66 kg", "25,1"])
+			await foto("i1_medidas")
+			jogo.painel.abrir(jogo.painel._pagina("Antecedentes Familiares"))
+			confere("os antecedentes puxam os antecedentes", textos_dos_achados().size() == 1)
+			await foto("i1_antecedentes")
+			jogo.painel.abrir(jogo.painel._pagina("Hipóteses"))
+			confere("na conclusão aparece tudo", textos_dos_achados().size() == f.achados.size())
+		elif d == "media":
+			confere("no médio, tudo fora de ordem", vistos.size() == f.achados.size() and vistos != Array(f.achados))
+			jogo.painel.abrir(jogo.painel._pagina("HDA"))
+			confere("a desordem não muda de página para página", textos_dos_achados() == vistos)
+		else:
+			confere("no difícil, nenhum achado", vistos.is_empty() and botao("Corrigir no fim").disabled and not jogo.painel.r_achados.visible)
+			f.salvar()
+			confere("nem no arquivo de texto", not FileAccess.get_file_as_string(f._arquivo_texto()).contains("ACHADOS"))
+			jogo.painel.abrir(jogo.painel._pagina("Psíquico"))
+			await quadros(1)
+		await foto("i2_" + d)
+		jogo.computador("Exames", f)
+		await quadros(1)
+		await foto("i3_" + d)
+	jogo._fechar_painel()
+
+func _sorteio() -> void:
+	var primeiros := {}
+	var d := Ficha.ler("res://dados/pacientes.json")
+	var ok := true
+	for s in range(1, 41):
+		var a := Agenda.new(RAIZ + "/sorteio", s)
+		var dias := {}
+		for v: Dictionary in a.visitas:
+			dias[v.data] = dias.get(v.data, []) + [v.id]
+		primeiros[a.de_hoje()[0].id] = true
+		ok = ok and a.visitas.size() == a.pacientes.size() and a.de_hoje().size() == 4
+		for ids: Array in dias.values():
+			ok = ok and ids.size() <= 4 and ids.filter(func(x: String) -> bool: return x in d.longos).size() <= 1 \
+				and ids.all(func(x: String) -> bool: return not Agenda._tem_par(x, ids, d.pares))
+	confere("o sorteio dá até 4 novos por dia, um caso longo e nenhum par junto", ok)
+	confere("quem abre o dia varia (%d pessoas em 40 sorteios)" % primeiros.size(), primeiros.size() >= 8)
+
+func _pressao_do_tempo() -> void:
+	var a: Agenda = jogo.agenda
+	jogo.sair()
+	a.minuto = maxf(a.minuto, 7 * 60 + 50)
+	await quadros(2)
+	await ir("@lourdes")
+	await esperar_cortina()
+	confere("Dona Lourdes entra", jogo.ficha.caso.id == "lourdes" and jogo.sala.paciente != null)
+	await quadros(30)
+	await foto("d1_lourdes")
+	for passo: Array in [[12.2, 1], [15.1, 2], [20.1, 3]]:
+		a.minuto = a.chamado_as + passo[0]
+		await quadros(3)
+		confere("pressão %d aos %d minutos" % [passo[1], passo[0]], a.pressao() == passo[1] and jogo.ficha != null)
+		if passo[1] == 2:
+			confere("batem à porta", jogo.recado.visible and jogo.recado.text.begins_with("Batem"))
+			await foto("d2_batida")
+	jogo.usar("computador")
+	await quadros(3)
+	confere("o tempo esgotado não encerra a consulta", a.atual == "lourdes" and botao("Plano") != null)
+	await esc()
+
+func _dados_dos_casos() -> void:
+	var condutas := Ficha.ler("res://dados/condutas.json")
+	for lista in ["remedios", "cuidados"]: # os grupos só importam na tela
+		condutas[lista] = condutas[lista].values().reduce(func(a: Array, b: Array) -> Array: return a + b, [])
+	var nomes := []
+	for area: Array in Ficha.ler("res://dados/diagnosticos.json").values():
+		nomes.append_array(area)
+	for id: String in jogo.agenda.pacientes:
+		var f := Ficha.new(Agenda.caminho(id), RAIZ + "/dados")
+		var ids := f.todas_as_perguntas().map(func(q: Dictionary) -> String: return q.id)
+		for q: Dictionary in f.todas_as_perguntas():
+			var ok: bool = q.pergunta != "" and q.resposta != "" and Sala.QUADRO.has(q.expressao) and q.secoes.all(func(s: String) -> bool: return f.prontuario.has(s))
+			if not ok or (q.has("depende_de") and q.depende_de not in ids):
+				confere("%s: pergunta %s" % [id, q.id], false)
+		for e: String in f.caso.exame:
+			if not f.caso.exame_secoes.has(e) or not f.caso.exame_secoes[e].all(func(s: String) -> bool: return f.prontuario.has(s)):
+				confere("%s: exame %s" % [id, e], false)
+		for e: String in f.caso.exames:
+			confere("%s: %s existe na lista de exames" % [id, e], condutas.exames.has(e)) if not condutas.exames.has(e) else null
+		condutas.do_corpo = f.caso.exame
+		for c: String in f.caso.criticas:
+			if c not in ids and not f.caso.exame.has(c):
+				confere("%s: crítica %s" % [id, c], false)
+		if f.caso.get("curta", false) != f.caso.has("historico"):
+			confere("%s: toda consulta curta tem histórico" % id, false)
+		_avaliacao_integra(id, f.caso.avaliacao, ids, nomes, condutas)
+		var r: Dictionary = f.caso.retorno
+		var ids_r: Array = r.perguntas.map(func(q: Dictionary) -> String: return q.id)
+		var visto := {}
+		for v: Dictionary in r.versoes:
+			visto[v.nome] = true
+			for q: String in ids_r:
+				if not v.respostas.has(q) or not Sala.QUADRO.has(v.respostas[q][1]):
+					confere("%s/%s responde %s" % [id, v.nome, q], false)
+			for fala: Array in v.falas:
+				if not Sala.QUADRO.has(fala[0]):
+					confere("%s/%s fala" % [id, v.nome], false)
+			_avaliacao_integra(id + "/" + v.nome, v.avaliacao, ids + ids_r, nomes, condutas)
+			_condicao_integra(id + "/" + v.nome, v.quando, ids, condutas)
+		confere("%s: a última versão vale sempre" % id, r.versoes[-1].quando.is_empty())
+		for q: Dictionary in f.todas_as_perguntas(): # a resposta curta e as redações cabem na tela
+			for dito: Array in q.get("outras", []) + [[q.botao, q.pergunta]]:
+				if dito[0] == "" or dito[1] == "" or dito[1].contains("{") or Painel.criar_tema().get_font("font", "Label").get_string_size("Você: " + dito[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x > 1190:
+					confere("%s: redação de %s" % [id, q.id], false)
+		var proprias := f.todas_as_perguntas().filter(func(q: Dictionary) -> bool: return q.id.begins_with("p_"))
+		if proprias.size() < 4:
+			confere("%s: tem perguntas próprias" % id, false)
+	_redacoes()
+	confere("casos íntegros", true)
+
+func _redacoes() -> void:
+	var caminho := Agenda.caminho("rosa")
+	var textos := {}
+	var respostas := {}
+	for dia in 12:
+		var f := Ficha.new(caminho, RAIZ + "/redacoes%d" % dia, 1, Agenda.somar("2027-01-04", dia))
+		for q: Dictionary in f.todas_as_perguntas():
+			if q.id == "humor":
+				textos[q.pergunta] = true
+				respostas[q.rotulo + q.resposta] = true
+	confere("a mesma pergunta sai com outras palavras, e a resposta e o nome não mudam", textos.size() == 3 and respostas.size() == 1)
+	var um := Ficha.new(caminho, RAIZ + "/redacoes0", 1, "2027-01-04").todas_as_perguntas().map(func(q: Dictionary) -> String: return q.pergunta)
+	confere("reabrir a consulta não troca as palavras", um == Ficha.new(caminho, RAIZ + "/redacoes0", 1, "2027-01-04").todas_as_perguntas().map(func(q: Dictionary) -> String: return q.pergunta))
+	var falas := Ficha.ler("res://dados/combinados.json")
+	var antes := Ficha.new(caminho, RAIZ + "/combinados", 1, "2027-01-04")
+	antes.encerrar({"principal": "Episódio depressivo remitido", "remedios": {}, "em_uso": {"Fluoxetina": "Manter"}, "exames": ["TSH"], "cuidados": ["Combinar o prazo do tratamento", "Decidir o tratamento junto"], "retorno": 28})
+	var volta := Ficha.new(caminho, RAIZ + "/combinados", 2, "2027-02-01")
+	confere("no retorno, dá para cobrar o combinado e os exames", volta.caso.perguntas.has("Combinados") and volta.caso.perguntas.Combinados.size() == 2)
+	confere("quem manteve o tratamento cumpriu o prazo", volta.caso.perguntas.Combinados[0].resposta == falas.cuidados["Combinar o prazo do tratamento"].sim)
+	for par: Array in [["marlene", 0, false], ["marlene", 7, true], ["marlene", 3, true]]: # largou; piorou sem culpa; melhorou
+		var f := Ficha.new(Agenda.caminho(par[0]), RAIZ + "/combinados", 1, "2027-01-04")
+		f.encerrar({"remedios": {}, "em_uso": {}, "exames": [], "cuidados": ["Envolver alguém da família"], "retorno": 28})
+		f = Ficha.new(Agenda.caminho(par[0]), RAIZ + "/combinados", 2, "2027-02-01")
+		var ditos := f._combinados(f.caso.retorno.versoes[par[1]])
+		confere("cumprir não depende de ter melhorado: " + f.caso.retorno.versoes[par[1]].nome, (ditos[0].resposta == falas.cuidados["Envolver alguém da família"].sim) == par[2])
+	confere("a resposta do combinado cabe na evolução", volta.cabe("%s: \"x\"" % volta.caso.perguntas.Combinados[0].rotulo) == ["Subjetivo"])
+
+func _avaliacao_integra(onde: String, a: Dictionary, ids: Array, nomes: Array, condutas: Dictionary) -> void:
+	for id: String in a.get("dados", []):
+		if id not in ids:
+			confere("%s: dado %s" % [onde, id], false)
+	for d: String in a.get("principal", {}).keys() + a.get("diferenciais", {}).keys():
+		if d.trim_suffix(" (confirmado)") not in nomes:
+			confere("%s: diagnóstico %s" % [onde, d], false)
+	for d: Dictionary in a.get("diferenciais", {}).values():
+		for p: String in d.pista:
+			if p not in ids:
+				confere("%s: pista %s" % [onde, p], false)
+	for bloco in ["seguranca", "plano", "evitar"]:
+		for i: Dictionary in a.get(bloco, []):
+			_condicao_integra(onde + ": " + i.texto, i.quando, ids, condutas)
+
+func _condicao_integra(onde: String, q: Dictionary, ids: Array, condutas: Dictionary) -> void:
+	var exames: Dictionary = condutas.do_corpo
+	for chave: String in q:
+		var x: Variant = q[chave]
+		var ok := true
+		match chave:
+			"qualquer":
+				for alternativa: Dictionary in x:
+					_condicao_integra(onde, alternativa, ids, condutas)
+			"remedio", "sem_remedio", "usa", "nao_usa": ok = x.all(func(n: String) -> bool: return n in condutas.remedios)
+			"cuidado", "sem_cuidado": ok = x.all(func(n: String) -> bool: return n in condutas.cuidados)
+			"acao": ok = x.keys().all(func(n: String) -> bool: return n in condutas.remedios and x[n].all(func(y: String) -> bool: return y in ["Aumentar", "Reduzir", "Suspender"]))
+			"examinou": ok = x.all(func(n: String) -> bool: return exames.has(n))
+			"exame", "sem_exame", "exames": ok = x.all(func(n: String) -> bool: return condutas.exames.has(n))
+			"desde_exame": ok = condutas.exames.has(x[0])
+			"perguntou": ok = x.all(func(n: String) -> bool: return n in ids)
+			"tratamento": ok = x.all(func(n: String) -> bool: return n in condutas.remedios or n in condutas.cuidados)
+			"retorno_max", "mexeu", "nao_mexeu", "depois_de", "dias_min", "dias_max", "vinculo_max", "primeira", "passou_min", "passou_max": pass
+			_: ok = false
+		if not ok:
+			confere("%s: condição %s %s" % [onde, chave, x], false)
+
+func _voltar_outro_dia() -> void:
+	var a: Agenda = jogo.agenda
+	jogo.usar("computador")
+	await quadros(2)
+	jogo._encerrar({"principal": "Episódio depressivo", "certeza": "Hipótese", "diferenciais": [], "remedios": {}, "em_uso": {"Amitriptilina": "Reduzir"}, "exames": ["Sódio"], "cuidados": [], "retorno": 14})
+	await quadros(2)
+	await esc()
+	await esperar_cortina()
+	jogo.sair()
+	await quadros(2)
+	await ir("Saída")
+	confere("não fecha com gente marcada", a.aberta)
+	while a.proximo_evento() > 0 and a.esperando().is_empty():
+		a.adiantar()
+	await ir("@valdir")
+	await esperar_cortina()
+	confere("Seu Valdir entra depois do intervalo", jogo.ficha.caso.id == "valdir" and a.minuto >= 13.5 * 60)
+	await quadros(30)
+	await foto("e1_valdir")
+	jogo.ficha.perguntar(jogo.ficha.caso.perguntas["Saúde"][0])
+	confere("Valdir conta das gotas", jogo.ficha.ja_usa() == ["Clonazepam"])
+	jogo.usar("computador")
+	await quadros(2)
+	jogo._encerrar({"principal": "Apneia obstrutiva do sono", "certeza": "Hipótese", "diferenciais": [], "remedios": {}, "em_uso": {"Clonazepam": "Suspender"}, "exames": ["Polissonografia"], "cuidados": ["Orientar a não dirigir com sono"], "retorno": 14})
+	await quadros(2)
+	await esc()
+	await esperar_cortina()
+	jogo.sair()
+	await quadros(2)
+	await ir("Saída")
+	await foto("e2_calendario")
+	await esperar_cortina()
+	confere("o calendário anda até o próximo dia com gente", a.hoje == "2027-01-18" and not a.aberta and a.de_hoje().size() == 3)
+	await ir("Saída")
+	await ir("@marlene")
+	await esperar_cortina()
+	confere("Marlene volta conforme a conduta", jogo.ficha.versao == "isrs_cedo" and jogo.ficha.retorno())
+	confere("os exames chegaram", jogo.ficha.achados.any(func(x: String) -> bool: return x.begins_with("TSH: 2,3")))
+	await quadros(20)
+	while jogo.painel == null:
+		jogo.usar("paciente")
+		await quadros(2)
+	await perguntar("Retorno", "Efeitos ruins")
+	await foto("e3_retorno")
+	await esc()
+	jogo.usar("computador")
+	await quadros(2)
+	confere("o histórico segue a ordem da ficha", jogo.painel.campo.text.find("Nome:") < jogo.painel.campo.text.find("Queixa Principal:"))
+	await foto("e4_soap")
+	jogo.painel.abrir(jogo.painel._pagina("Subjetivo"))
+	await quadros(2)
+	await foto("e5_subjetivo")
+	await esc()
+
+func _versoes() -> void: # cada conduta leva à volta esperada, inclusive na terceira consulta
+	var base := {"principal": "x", "certeza": "Hipótese", "diferenciais": [], "remedios": {}, "em_uso": {}, "exames": [], "cuidados": [], "retorno": 14}
+	for id: String in jogo.agenda.pacientes:
+		var vistas := []
+		for v: Dictionary in TesteRapido.caminhos(id).voltas:
+			limpar(RAIZ + "/v")
+			var data := "2027-01-04"
+			var n := 1
+			for p: Dictionary in v.passos:
+				Ficha.new(Agenda.caminho(id), RAIZ + "/v", n, data).encerrar(base.merged(p.conduta, true))
+				data = Agenda.somar(data, int(p.dias))
+				n += 1
+			var volta := Ficha.new(Agenda.caminho(id), RAIZ + "/v", n, data)
+			vistas.append(volta.versao)
+			confere("%s, %dª consulta, %s: %s" % [id, n, v.mostra, v.versao], volta.versao == v.versao)
+			if volta.versao != v.versao:
+				print("       veio ", volta.versao)
+		for v: Dictionary in Ficha.ler(Agenda.caminho(id)).retorno.versoes:
+			if v.nome not in vistas:
+				confere("%s: %s tem um caminho de exemplo" % [id, v.nome], false)
+		limpar(RAIZ + "/v")
+		var f := Ficha.new(Agenda.caminho(id), RAIZ + "/v", 1, "2027-01-04")
+		TesteRapido.perguntar_tudo(f)
+		TesteRapido.examinar_tudo(f)
+		var d := Avaliador.avaliar(f, TesteRapido.conduta_boa(f))
+		confere("%s: a conduta boa tira %d" % [id, d.total], d.total >= 90)
+	for c: Array in [["lourdes", {"remedios": {"Fluoxetina": ""}}, 14, 12], ["marcio", {}, 14, 4], ["tais", {}, 28, 5], ["tais", {"em_uso": {"Fluoxetina": "Suspender"}}, 28, 28], ["osvaldo", {}, 28, 12], ["osvaldo", {"em_uso": {"Diclofenaco": "Suspender"}}, 28, 28], ["leandro", {"remedios": {"Diclofenaco": ""}}, 0, 1],
+		["fabio", {"remedios": {"Diclofenaco": ""}}, 7, 2], ["neide", {"cuidados": ["Chamar o SAMU agora"]}, 1, 10], ["rosa", {}, 28, 28], ["rosa", {}, 0, 0]]:
+		limpar(RAIZ + "/v")
+		var f := Ficha.new(Agenda.caminho(c[0]), RAIZ + "/v", 1, "2027-01-04")
+		f.encerrar(base.merged(c[1], true))
+		confere("%s pede %d dias e volta em %d" % [c[0], c[2], c[3]], f.prazo(c[2]) == c[3])
+
+func _modo_desenvolvedor() -> void:
+	var a: Agenda = jogo.agenda
+	confere("sem o modo, F2 não faz nada", not jogo.desenvolvedor)
+	jogo.queue_free()
+	await quadros(2)
+	var inicio: Node = load("res://cenas/inicio.tscn").instantiate()
+	root.add_child(inicio)
+	await quadros(3)
+	await foto("j1_inicio")
+	inicio.queue_free()
+	jogo = load("res://cenas/jogo.tscn").instantiate()
+	jogo.raiz_dos_dados = RAIZ + "/dev"
+	jogo.desenvolvedor = true
+	root.add_child(jogo)
+	await quadros(3)
+	confere("o modo de teste abre o painel", jogo.painel != null and botao("Primeira consulta") != null)
+	a = jogo.agenda
+	var gente := func() -> Array: return jogo.painel.lista_de_gente.get_children().filter(func(b: Control) -> bool: return b.has_meta("id")).map(func(b: Control) -> String: return b.get_meta("id"))
+	await clique(jogo.painel.lista_de_gente.get_children().filter(func(b: Control) -> bool: return b is Button and b.text.contains("fluoxetina"))[0].get_global_rect().get_center())
+	await quadros(2)
+	confere("abrir um grupo mostra as seis pessoas da mesma queixa", gente.call().has("rosa") and gente.call().has("tais"))
+	await foto("j2a_grupos")
+	jogo.painel.procurado = "lea"
+	jogo.painel._listar()
+	confere("a busca acha pelo nome", gente.call() == ["leandro"])
+	jogo.painel.procurado = ""
+	jogo.painel._outra_area()
+	await quadros(2)
+	confere("a área filtra", gente.call().all(func(id: String) -> bool: return a.pacientes[id].tema == jogo.painel.area))
+	jogo.painel.area = ""
+	jogo.painel._escolher("valdir")
+	await quadros(2)
+	await foto("j2_pacientes")
+	await apertar("Pressão")
+	await quadros(2)
+	await foto("j2c_treino")
+	await apertar("Hiato auscultatório")
+	await quadros(2)
+	confere("treina a pressão fora de consulta", jogo.painel.treino and jogo.painel.braco.has("hiato") and jogo.ficha == null)
+	await medir(200, "Devagar")
+	await apertar("Anotar medida")
+	confere("o treino conta a verdade", jogo.painel.r_aviso.text.contains("172/98"))
+	await foto("j2d_medida")
+	await esc()
+	await tecla(KEY_F2)
+	await apertar("Paciente")
+	await quadros(2)
+	confere("os desfechos ficam escondidos até você pedir", botao("3ª consulta: Depois do especialista") == null)
+	await apertar("Revelar diagnóstico e desfechos")
+	await quadros(2)
+	await foto("j2b_revelado")
+	var volta := botao("3ª consulta: Depois do especialista")
+	volta.get_parent().get_parent().ensure_control_visible(volta)
+	await quadros(2)
+	await apertar("3ª consulta: Depois do especialista")
+	await quadros(3)
+	confere("monta a terceira consulta de Valdir", jogo.ficha.versao == "cpap" and jogo.ficha.numero == 3 and jogo.unidade == null and a.atual == "valdir" and jogo.painel == null)
+	confere("as anteriores estão encerradas e escritas", jogo.ficha.anteriores().contains("Polissonografia") and Ficha.ler(jogo.ficha._caminho(1)).conduta.devolutiva.has("mapa"))
+	await quadros(20)
+	await foto("j3_valdir")
+	await tecla(KEY_F2)
+	await apertar("Consulta")
+	await quadros(2)
+	await foto("j4_consulta")
+	for t in ["Perguntar tudo", "Examinar tudo", "Preencher o prontuário"]:
+		await apertar(t)
+		await quadros(2)
+	confere("preenche a consulta de uma vez", jogo.ficha.prontuario["Subjetivo"].length() > 40 and jogo.ficha.prontuario["PA"].contains("/"))
+	for t: String in ["Conversa", "Exame físico", "Pressão", "Balança", "Papel", "Armário", "Prontuário", "Exames", "Diagnóstico", "Plano"]:
+		await tecla(KEY_F2)
+		await clique(jogo.painel.folha.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == t)[0].get_global_rect().get_center())
+		await quadros(2)
+		confere("vai direto para " + t, jogo.painel != null and jogo.painel.get_script() != load("res://scripts/painel_teste.gd"))
+	await tecla(KEY_F2)
+	await apertar("Encerrar com conduta boa")
+	await quadros(2)
+	confere("encerra e mostra a devolutiva", jogo.painel.cartoes.size() > 3 and a.atual == "")
+	await foto("j5_devolutiva")
+	await esc()
+	await esperar_cortina()
+	await tecla(KEY_F2)
+	await apertar("Dia e números")
+	await quadros(2)
+	var antes := a.hoje
+	await apertar("Pular 1 semana")
+	await quadros(2)
+	confere("pula uma semana sem perder ninguém", Agenda.entre(antes, a.hoje) >= 7 and a.visitas.filter(func(v: Dictionary) -> bool: return not v.feita and v.data < a.hoje).is_empty())
+	await apertar("Relógio: andando")
+	await quadros(2)
+	confere("para o relógio", jogo.relogio_parado)
+	await foto("j6_dia")
+	jogo.painel.pediu.emit("dominio", ["Sono", 1])
+	jogo.painel.pediu.emit("prestigio", 10)
+	await quadros(2)
+	confere("mexe nos números", a.dominio("Sono") > 0 and a.prestigio >= 20)
+	await esc()
+
+func tecla(qual: Key) -> void:
+	var e := InputEventKey.new()
+	e.keycode = qual
+	e.pressed = true
+	root.push_input(e)
+	await quadros(2)

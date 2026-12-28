@@ -1,0 +1,14 @@
+{
+  "turnos": [["07:30", "11:00"], ["13:30", "17:00"]],
+  "horarios": ["07:30", "13:30", "07:50", "13:50", "08:10"],
+  "minutos_por_consulta": 15,
+  "aviso_antes_do_fim": 3,
+  "murmurio_depois_do_fim": 5,
+  "segundos_por_minuto_tema_novo": 64,
+  "segundos_por_minuto_tema_dominado": 120,
+  "consultas_boas_para_dominar": 5,
+  "segundos_por_minuto_fora_da_consulta": 24,
+  "espera_que_irrita": 15,
+  "minutos_por_pergunta": 0.1,
+  "minutos_por_exame": 0.15
+}

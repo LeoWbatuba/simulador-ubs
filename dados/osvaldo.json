@@ -1,0 +1,1071 @@
+{
+  "id": "osvaldo",
+  "nome": "Seu Osvaldo",
+  "identificacao": "Seu Osvaldo, 63 anos, porteiro",
+  "retrato": "res://arte/osvaldo.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Dor",
+  "falas": [
+    [
+      "baixo",
+      "Estou com uma dor que não passa. Me dá uma receita de diclofenaco?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 158,
+    "diastolica": 96,
+    "frequencia": 78
+  },
+  "balanca": "Balança: peso 86 kg, altura 1,70 m, IMC 29,8 kg/m²",
+  "recepcao": "Recepção: Seu Osvaldo, 63 anos, masculino, porteiro. Quer remédio para dor.",
+  "historico": "Outubro de 2026, outra médica da UBS: hipertensão controlada, PA 132/82 mmHg com enalapril e hidroclorotiazida. Artrose no joelho direito.",
+  "exame": {
+    "Estado geral": "Bom estado geral. Edema leve nos dois pés.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Local da dor": "Joelho direito com crepitação e dor ao dobrar. Sem calor, sem líquido.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 78 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Abdome": "Plano, indolor, sem massas.",
+    "Neurológico": "Força, sensibilidade e reflexos preservados.",
+    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+    "Prova do laço": "Negativa: 3 petéquias no quadrado."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Tireoide": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Neurológico": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Dispositivos": [
+      "Objetivo"
+    ],
+    "Balança": [
+      "Objetivo",
+      "Peso",
+      "Altura",
+      "IMC"
+    ],
+    "PA": [
+      "Objetivo",
+      "PA"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "PA em pé": [
+      "Objetivo",
+      "PA"
+    ],
+    "PHQ-9": [
+      "Objetivo"
+    ],
+    "Epworth": [
+      "Objetivo"
+    ],
+    "Mini-Exame": [
+      "Objetivo"
+    ],
+    "Coluna": [
+      "Objetivo"
+    ],
+    "Local da dor": [
+      "Objetivo"
+    ],
+    "Prova do laço": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "tomou": "o que ele já tomou",
+    "outros": "outros remédios",
+    "doencas": "pressão, coração e rim"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que diclofenaco",
+        "curto": "Por que esse remédio?",
+        "pergunta": "Por que diclofenaco?",
+        "resposta": "Foi o que me indicaram na farmácia. Tira a dor.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Diclofenaco"
+        ]
+      },
+      {
+        "id": "onde",
+        "rotulo": "Onde e quando",
+        "pergunta": "Onde dói e quando começou?",
+        "resposta": "Joelho. Faz anos, piorou este mês.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Mostre a dor",
+            "Me mostre onde dói. Desde quando?"
+          ],
+          [
+            "Que dor é essa",
+            "Que dor é essa? Onde fica, e começou como?"
+          ]
+        ]
+      },
+      {
+        "id": "tomou",
+        "rotulo": "O que já tomou",
+        "pergunta": "O que já tomou para isso, e por quantos dias?",
+        "resposta": "Diclofenaco da farmácia. Vinte dias.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Diclofenaco"
+        ],
+        "outras": [
+          [
+            "O que já tentou",
+            "O que já usou para aliviar? Por quantos dias?"
+          ],
+          [
+            "Antes de vir",
+            "Antes de vir aqui, tomou o quê? E quanto?"
+          ]
+        ]
+      },
+      {
+        "id": "outros",
+        "rotulo": "Outros remédios",
+        "pergunta": "Que outros remédios usa?",
+        "resposta": "Enalapril e hidroclorotiazida.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Hidroclorotiazida",
+          "Enalapril"
+        ],
+        "outras": [
+          [
+            "Remédio de todo dia",
+            "Toma algum remédio todo dia ou de vez em quando? Qual?"
+          ],
+          [
+            "Fora a dor",
+            "Fora para a dor, que remédios usa em casa?"
+          ]
+        ]
+      },
+      {
+        "id": "doencas",
+        "rotulo": "Pressão, coração e rim",
+        "pergunta": "Tem problema de pressão, coração ou rim?",
+        "resposta": "Pressão. Estava boa, não sei o que deu.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Coração e rim",
+            "Já teve algum problema no coração, no rim ou de pressão?"
+          ],
+          [
+            "Outras doenças",
+            "Alguém já disse que a pressão, o coração ou o rim não iam bem?"
+          ]
+        ]
+      },
+      {
+        "id": "estomago",
+        "rotulo": "Estômago e fezes",
+        "pergunta": "Como está o estômago? E a cor das fezes?",
+        "resposta": "Normal.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Digestão",
+            "E o estômago? As fezes estão de que cor?"
+          ],
+          [
+            "Estômago e banheiro",
+            "Remédio para dor mexe com o estômago. Como está o seu? E a cor das fezes?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre",
+        "pergunta": "Teve febre?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Temperatura",
+            "Sentiu febre nesses dias?"
+          ]
+        ]
+      },
+      {
+        "id": "asma",
+        "rotulo": "Asma e reação a remédio",
+        "pergunta": "Tem asma? Já passou mal com algum remédio para dor?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de receitar",
+            "Antes de receitar: tem asma, ou já teve reação a remédio para dor?"
+          ],
+          [
+            "Chiado e alergia",
+            "Algum remédio para dor já fez mal? Tem asma?"
+          ]
+        ]
+      },
+      {
+        "id": "p_onibus",
+        "rotulo": "O que o joelho impede",
+        "curto": "O que não faz mais?",
+        "pergunta": "O que o joelho não deixa mais fazer?",
+        "resposta": "Subir no ônibus. E ajoelhar pra rezar.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "onde"
+      },
+      {
+        "id": "p_mediu",
+        "rotulo": "Pressão medida fora",
+        "curto": "Mediu fora daqui?",
+        "pergunta": "Alguém mediu a pressão nos últimos dias?",
+        "resposta": "A farmácia, semana passada. Disseram que estava alta.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "doencas"
+      },
+      {
+        "id": "p_balcao",
+        "rotulo": "Quem indicou",
+        "curto": "Quem indicou?",
+        "pergunta": "Quem indicou o diclofenaco?",
+        "resposta": "O balconista. Disse que era fraquinho.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tomou"
+      },
+      {
+        "id": "p_cafe",
+        "rotulo": "Uso dos remédios da pressão",
+        "curto": "Falha algum dia?",
+        "pergunta": "Falha algum dia nos remédios da pressão?",
+        "resposta": "Nunca. Minha mulher põe do lado do café.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "outros"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "onde",
+      "tomou",
+      "outros",
+      "doencas"
+    ],
+    "principal": {
+      "Efeito adverso de remédio": {
+        "vale": 1
+      },
+      "Hipertensão arterial": {
+        "vale": 0.6,
+        "nota": "Ele tem hipertensão, e estava controlada. O que mudou foi o anti-inflamatório."
+      },
+      "Artrose": {
+        "vale": 0.5,
+        "nota": "Explica o joelho. A pressão e o edema vêm do que ele toma para o joelho."
+      }
+    },
+    "porque": "A pressão estava em 132/82 em outubro. Depois de vinte dias de diclofenaco, está em 158/96, com edema. O anti-inflamatório retém sódio e água, anula parte do efeito do enalapril e do diurético, e os três juntos ameaçam o rim.",
+    "seguranca": [
+      {
+        "texto": "suspender o diclofenaco",
+        "porque": "É a causa mais provável, e a mais fácil de tirar.",
+        "quando": {
+          "acao": {
+            "Diclofenaco": [
+              "Suspender"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "creatinina e potássio",
+        "porque": "O rim está sob três remédios que mexem no seu fluxo.",
+        "quando": {
+          "exames": [
+            "Creatinina",
+            "Potássio"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar o que ele já tomou",
+        "porque": "Remédio de farmácia não aparece se ninguém perguntar.",
+        "quando": {
+          "perguntou": [
+            "tomou"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "não mexer nos remédios da pressão",
+        "porque": "Eles funcionavam. Primeiro se retira o que atrapalha.",
+        "quando": {
+          "nao_mexeu": [
+            "Hidroclorotiazida",
+            "Enalapril"
+          ],
+          "sem_remedio": [
+            "Anlodipino",
+            "Losartana"
+          ]
+        }
+      },
+      {
+        "texto": "tratar o joelho de outro modo",
+        "porque": "Paracetamol ou dipirona, exercício e fisioterapia.",
+        "quando": {
+          "qualquer": [
+            {
+              "remedio": [
+                "Paracetamol",
+                "Dipirona"
+              ]
+            },
+            {
+              "cuidado": [
+                "Exercício ou fisioterapia",
+                "Peso, sono e atividade física"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "medir a pressão de novo em até duas semanas",
+        "porque": "É o que confirma a causa.",
+        "quando": {
+          "retorno_max": 14
+        }
+      },
+      {
+        "texto": "explicar o motivo",
+        "porque": "Se ninguém explicar, ele compra outra caixa.",
+        "quando": {
+          "cuidado": [
+            "Avisar: sem anti-inflamatório",
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "anti-inflamatório",
+        "porque": "Qualquer um deles repete o problema.",
+        "quando": {
+          "remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Ácido acetilsalicílico"
+          ]
+        }
+      },
+      {
+        "texto": "subir ou somar anti-hipertensivo",
+        "porque": "Trata com mais remédio o efeito de um remédio.",
+        "quando": {
+          "qualquer": [
+            {
+              "acao": {
+                "Enalapril": [
+                  "Aumentar"
+                ]
+              }
+            },
+            {
+              "acao": {
+                "Hidroclorotiazida": [
+                  "Aumentar"
+                ]
+              }
+            },
+            {
+              "remedio": [
+                "Anlodipino",
+                "Losartana"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Artrose": {
+        "porque": "É a causa da dor, crônica e mecânica. Não pede anti-inflamatório contínuo.",
+        "pista": [
+          "onde"
+        ]
+      },
+      "Uso irregular do remédio": {
+        "porque": "É a causa mais comum de pressão que descontrola. Sempre conferir se toma.",
+        "pista": [
+          "outros"
+        ]
+      },
+      "Lesão renal aguda": {
+        "porque": "Anti-inflamatório, inibidor da ECA e diurético juntos são o cenário clássico. A creatinina responde.",
+        "pista": [
+          "outros"
+        ]
+      }
+    },
+    "mapa": {
+      "Efeito adverso de remédio": [
+        "+tomou",
+        "+PA",
+        "+Estado geral"
+      ],
+      "Artrose": [
+        "+onde",
+        "+Local da dor"
+      ],
+      "Uso irregular do remédio": [
+        "+PA",
+        "-outros"
+      ],
+      "Lesão renal aguda": [
+        "+tomou",
+        "+outros"
+      ]
+    }
+  },
+  "exames": {
+    "Creatinina": "1,5 mg/dL (referência 0,7 a 1,3).",
+    "Potássio": "5,1 mEq/L (referência 3,5 a 5,0).",
+    "Glicemia de jejum": "97 mg/dL (referência 70 a 99)."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "sintomas novos"
+    },
+    "versoes": [
+      {
+        "nome": "recuperou",
+        "quando": {
+          "sem_remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Ácido acetilsalicílico"
+          ],
+          "depois_de": [
+            "suspendeu",
+            "recuperou",
+            "depois_do_hospital"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "A pressão está uma beleza. O joelho, a gente vai levando."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Vai e volta. A fisioterapia ajuda.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Só os da pressão.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_urina": [
+            "Normal. O pé desinchou.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_tomou",
+            "r_dor",
+            "r_urina"
+          ],
+          "seguranca": [
+            {
+              "texto": "manter a orientação sobre anti-inflamatório",
+              "porque": "Ele vai passar na farmácia de novo.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter o cuidado do joelho",
+              "porque": "Exercício é o que mais muda a artrose.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia",
+                  "Peso, sono e atividade física"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Foi a causa.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Artrose": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 1
+            },
+            "Hipertensão arterial": {
+              "vale": 1
+            }
+          },
+          "porque": "Sem o anti-inflamatório, a pressão e a creatinina voltaram. Isso reforça a causa."
+        },
+        "pressao": {
+          "sistolica": 134,
+          "diastolica": 82,
+          "frequencia": 74
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, sem edema."
+        },
+        "exames": {
+          "Creatinina": "1,1 mg/dL (referência 0,7 a 1,3).",
+          "Potássio": "4,4 mEq/L (referência 3,5 a 5,0)."
+        },
+        "falhou": [
+          "Exercício ou fisioterapia"
+        ]
+      },
+      {
+        "nome": "depois_do_hospital",
+        "quando": {
+          "depois_de": [
+            "rim"
+          ],
+          "cuidado": [
+            "Enviar ao hospital hoje",
+            "Chamar o SAMU agora"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Fiquei quatro dias internado. O rim voltou, graças a Deus."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Dói. Mas remédio de farmácia, nunca mais.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O que o hospital mandou.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_urina": [
+            "Voltou ao normal.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_tomou",
+            "r_urina"
+          ],
+          "seguranca": [
+            {
+              "texto": "repetir creatinina e potássio",
+              "porque": "A recuperação se acompanha.",
+              "quando": {
+                "exames": [
+                  "Creatinina",
+                  "Potássio"
+                ]
+              }
+            },
+            {
+              "texto": "registrar no prontuário",
+              "porque": "Evita o próximo diclofenaco.",
+              "quando": {
+                "cuidado": [
+                  "Registrar reação a remédio",
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "tratar o joelho de outro modo",
+              "porque": "A dor continua lá.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Paracetamol",
+                      "Dipirona"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Exercício ou fisioterapia"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Foi a causa.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Lesão renal aguda": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 1
+            }
+          },
+          "porque": "O rim se recuperou depois de retirado o anti-inflamatório."
+        },
+        "pressao": {
+          "sistolica": 138,
+          "diastolica": 84,
+          "frequencia": 76
+        },
+        "demora": 7,
+        "exame": {
+          "Estado geral": "Bom estado geral, sem edema."
+        },
+        "exames": {
+          "Creatinina": "1,3 mg/dL (referência 0,7 a 1,3).",
+          "Potássio": "4,8 mEq/L (referência 3,5 a 5,0)."
+        }
+      },
+      {
+        "nome": "rim",
+        "quando": {
+          "qualquer": [
+            {
+              "nao_mexeu": "Diclofenaco"
+            },
+            {
+              "remedio": [
+                "Ibuprofeno",
+                "Diclofenaco",
+                "Ácido acetilsalicílico"
+              ]
+            }
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Estou tonto, inchado, e quase não urino."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "O joelho melhorou.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O diclofenaco e os da pressão, todo dia.",
+            "neutro"
+          ],
+          "r_novo": [
+            "O inchaço subiu. E enjoo.",
+            "baixo"
+          ],
+          "r_urina": [
+            "Desde ontem, quase nada.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_tomou",
+            "r_urina",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "mandar ao hospital hoje",
+              "porque": "Potássio alto mata sem avisar, e a UBS não o corrige.",
+              "quando": {
+                "cuidado": [
+                  "Enviar ao hospital hoje",
+                  "Chamar o SAMU agora"
+                ]
+              }
+            },
+            {
+              "texto": "suspender o anti-inflamatório",
+              "porque": "É a causa.",
+              "quando": {
+                "mexeu": "Diclofenaco",
+                "sem_remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "plano": [],
+          "evitar": [
+            {
+              "texto": "esperar exames da UBS",
+              "porque": "O resultado chegaria tarde.",
+              "quando": {
+                "exame": [
+                  "Creatinina",
+                  "Potássio"
+                ],
+                "sem_cuidado": [
+                  "Enviar ao hospital hoje",
+                  "Chamar o SAMU agora"
+                ]
+              }
+            },
+            {
+              "texto": "anti-inflamatório",
+              "porque": "É a causa.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Lesão renal aguda": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 0.7,
+              "nota": "É a causa. O quadro de hoje é lesão renal aguda."
+            }
+          },
+          "porque": "Urina pouca, edema e pressão alta em quem juntou anti-inflamatório, inibidor da ECA e diurético.",
+          "diferenciais": {
+            "Insuficiência cardíaca": {
+              "porque": "Também dá edema, e o anti-inflamatório pode descompensá-la. O exame e o hospital separam.",
+              "pista": [
+                "r_novo"
+              ]
+            }
+          }
+        },
+        "antecipa": 12,
+        "criticas": {
+          "r_urina": "quanto ele urina",
+          "r_tomou": "se ainda toma o diclofenaco"
+        },
+        "pressao": {
+          "sistolica": 168,
+          "diastolica": 102,
+          "frequencia": 88
+        },
+        "exame": {
+          "Estado geral": "Abatido. Edema até os joelhos.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 88 bpm."
+        },
+        "exames": {
+          "Creatinina": "2,3 mg/dL (referência 0,7 a 1,3).",
+          "Potássio": "5,8 mEq/L (referência 3,5 a 5,0)."
+        }
+      },
+      {
+        "nome": "suspendeu",
+        "quando": {},
+        "falas": [
+          [
+            "neutro",
+            "O pé desinchou. O joelho é que reclama."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Dói no fim do plantão.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Só os da pressão. E o que o senhor passou.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_urina": [
+            "Normal.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_tomou",
+            "r_dor",
+            "r_urina"
+          ],
+          "seguranca": [
+            {
+              "texto": "repetir a creatinina",
+              "porque": "Estava um pouco alta. Precisa provar que voltou.",
+              "quando": {
+                "exame": [
+                  "Creatinina"
+                ]
+              }
+            },
+            {
+              "texto": "manter o aviso sobre anti-inflamatório",
+              "porque": "A dor continua, e a farmácia fica na esquina.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "cuidar do joelho",
+              "porque": "Exercício, fisioterapia, peso.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia",
+                  "Peso, sono e atividade física"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Foi a causa.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            },
+            {
+              "texto": "subir anti-hipertensivo",
+              "porque": "A pressão já voltou.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "acao": {
+                      "Enalapril": [
+                        "Aumentar"
+                      ]
+                    }
+                  },
+                  {
+                    "acao": {
+                      "Hidroclorotiazida": [
+                        "Aumentar"
+                      ]
+                    }
+                  },
+                  {
+                    "remedio": [
+                      "Anlodipino",
+                      "Losartana"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Efeito adverso de remédio": {
+              "vale": 1
+            },
+            "Hipertensão arterial": {
+              "vale": 1
+            },
+            "Artrose": {
+              "vale": 1
+            }
+          },
+          "porque": "A pressão caiu só com a retirada do diclofenaco: era ele."
+        },
+        "pressao": {
+          "sistolica": 136,
+          "diastolica": 84,
+          "frequencia": 74
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, sem edema."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_dor",
+        "rotulo": "Dor",
+        "pergunta": "Como está a dor?",
+        "outras": [
+          [
+            "Aquela dor",
+            "E aquela dor, como ficou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que tomou",
+        "pergunta": "O que tomou desde a última vez?",
+        "revela": [
+          "Diclofenaco",
+          "Hidroclorotiazida",
+          "Enalapril"
+        ],
+        "outras": [
+          [
+            "De lá para cá",
+            "De lá para cá, tomou o quê?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: tontura, sangramento, inchaço, falta de ar?",
+        "outras": [
+          [
+            "Sintoma novo",
+            "Algum sintoma novo, como tontura, sangramento, inchaço ou falta de ar?"
+          ]
+        ]
+      },
+      {
+        "id": "r_urina",
+        "rotulo": "Urina e inchaço",
+        "pergunta": "Está urinando bem? E o inchaço?"
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "5b4a3f",
+    "pele": "e3b594",
+    "sapato": "3a2a26"
+  },
+  "braco": {
+    "circunferencia": 33,
+    "hiato": [
+      0.24,
+      0.56
+    ]
+  }
+}

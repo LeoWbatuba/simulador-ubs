@@ -1,0 +1,73 @@
+{
+  "inicio": "2027-01-04",
+  "longos": [
+    "marlene",
+    "valdir",
+    "lourdes"
+  ],
+  "curtos": [
+    "rosa",
+    "ivone",
+    "edson",
+    "claudia",
+    "marcio",
+    "tais",
+    "renato",
+    "osvaldo",
+    "neide",
+    "fabio",
+    "camila",
+    "leandro"
+  ],
+  "pares": [
+    {
+      "ids": [
+        "rosa",
+        "ivone"
+      ],
+      "texto": "Rosa e Ivone disseram a mesma frase, e as duas estavam bem. Rosa estava sem sintomas havia dois meses, Ivone havia dez. O que decide a conduta é o tempo de melhora."
+    },
+    {
+      "ids": [
+        "rosa",
+        "tais"
+      ],
+      "texto": "Rosa e Taís disseram que estavam ótimas, as duas com PHQ-9 baixo. Rosa dormia oito horas. Taís dormia três e acordava nova. A pergunta sobre o sono separa a remissão da mania."
+    },
+    {
+      "ids": [
+        "edson",
+        "claudia"
+      ],
+      "texto": "Edson e Cláudia continuavam deprimidos com 20 mg. Ele tomava três dias em sete, ela tomava os sete. Só se fala em dose insuficiente depois de saber se a dose foi tomada."
+    },
+    {
+      "ids": [
+        "ivone",
+        "marcio"
+      ],
+      "texto": "Ivone e Márcio chegaram com a depressão controlada e a mesma frase. O que muda a consulta dele é uma pergunta: entrou algum remédio novo?"
+    },
+    {
+      "ids": [
+        "renato",
+        "fabio"
+      ],
+      "texto": "Renato e Fábio pediram o mesmo remédio. Um podia tomar anti-inflamatório por alguns dias, para o outro ele é perigoso. A febre foi o que separou os dois."
+    },
+    {
+      "ids": [
+        "osvaldo",
+        "neide"
+      ],
+      "texto": "Seu Osvaldo e Neide tomavam diclofenaco da farmácia havia semanas. Nele o alvo foi o rim e a pressão. Nela, o estômago. A pergunta que achou os dois foi a mesma: o que já tomou, e por quantos dias?"
+    },
+    {
+      "ids": [
+        "neide",
+        "marcio"
+      ],
+      "texto": "Neide usava fluoxetina com anti-inflamatório, e Márcio, fluoxetina com tramadol. Trocar o tramadol dele por ibuprofeno levaria ao problema dela."
+    }
+  ]
+}

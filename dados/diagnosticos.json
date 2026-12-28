@@ -1,0 +1,130 @@
+{
+  "Saúde mental": [
+    "Episódio depressivo",
+    "Episódio depressivo remitido",
+    "Distimia",
+    "Transtorno bipolar",
+    "Episódio maníaco",
+    "Hipomania",
+    "Ansiedade generalizada",
+    "Transtorno de pânico",
+    "Reação ao estresse",
+    "Transtorno de adaptação",
+    "Luto",
+    "Esgotamento profissional",
+    "Psicose",
+    "Transtorno alimentar",
+    "Violência em casa"
+  ],
+  "Sono e neurologia": [
+    "Apneia obstrutiva do sono",
+    "Insônia primária",
+    "Sono insuficiente",
+    "Pernas inquietas",
+    "Narcolepsia",
+    "Enxaqueca",
+    "Cefaleia tensional",
+    "Demência",
+    "Delirium",
+    "Doença de Parkinson",
+    "AVC",
+    "Epilepsia"
+  ],
+  "Endócrino e nutrição": [
+    "Hipotireoidismo",
+    "Hipertireoidismo",
+    "Diabetes tipo 2",
+    "Hipoglicemia",
+    "Obesidade",
+    "Dislipidemia",
+    "Hiponatremia",
+    "Falta de vitamina B12",
+    "Falta de vitamina D",
+    "Climatério",
+    "Insuficiência adrenal"
+  ],
+  "Coração e vasos": [
+    "Hipertensão arterial",
+    "Hipotensão postural",
+    "Insuficiência cardíaca",
+    "Doença coronariana",
+    "Arritmia",
+    "Varizes e má circulação"
+  ],
+  "Respiratório": [
+    "Asma",
+    "Asma piorada por AINE",
+    "DPOC",
+    "Rinite",
+    "Sinusite",
+    "Pneumonia",
+    "Tuberculose",
+    "Gripe ou resfriado"
+  ],
+  "Digestivo e urinário": [
+    "Refluxo",
+    "Gastrite",
+    "Úlcera péptica",
+    "Hemorragia digestiva alta",
+    "Constipação funcional",
+    "Intestino irritável",
+    "Doença do fígado",
+    "Infecção urinária",
+    "Pielonefrite",
+    "Cálculo renal",
+    "Lesão renal aguda",
+    "Aumento da próstata",
+    "Doença renal crônica",
+    "Bexiga hiperativa"
+  ],
+  "Gestação": [
+    "Dor lombar da gestação",
+    "Trabalho de parto prematuro",
+    "Pré-eclâmpsia",
+    "Diabetes gestacional"
+  ],
+  "Geral e infecções": [
+    "Anemia",
+    "Dengue",
+    "Chikungunya",
+    "COVID-19",
+    "Leptospirose",
+    "Dor de dente",
+    "HIV",
+    "Sífilis",
+    "Hepatite viral",
+    "Câncer"
+  ],
+  "Ossos e músculos": [
+    "Lombalgia",
+    "Entorse",
+    "Fratura",
+    "Hérnia de disco",
+    "Fibromialgia",
+    "Artrose",
+    "Artrite reumatoide",
+    "Osteoporose",
+    "Tendinite"
+  ],
+  "Remédios e drogas": [
+    "Efeito adverso de remédio",
+    "Interação entre remédios",
+    "Uso irregular do remédio",
+    "Síndrome serotoninérgica",
+    "Uso de benzodiazepínico",
+    "Uso nocivo de álcool",
+    "Dependência de álcool",
+    "Tabagismo",
+    "Uso de outras drogas"
+  ],
+  "A esclarecer": [
+    "Cansaço a esclarecer",
+    "Insônia a esclarecer",
+    "Sonolência a esclarecer",
+    "Memória a esclarecer",
+    "Tontura a esclarecer",
+    "Perda de peso a esclarecer",
+    "Pressão a confirmar",
+    "Dor a esclarecer"
+  ]
+}
