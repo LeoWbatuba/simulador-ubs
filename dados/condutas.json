@@ -34,11 +34,25 @@
       "Anlodipino",
       "Losartana",
       "Enalapril",
+      "Atenolol",
       "Isossorbida sublingual"
+    ],
+    "Diabetes e colesterol": [
+      "Metformina",
+      "Sinvastatina"
+    ],
+    "Alergia, pulmão e vermes": [
+      "Loratadina",
+      "Salbutamol",
+      "Beclometasona",
+      "Albendazol"
     ],
     "Outros": [
       "Omeprazol",
       "Levotiroxina",
+      "Sulfato ferroso",
+      "Ácido fólico",
+      "Sais para reidratação oral",
       "Polivitamínico",
       "Pílula combinada",
       "Adrenalina"

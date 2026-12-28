@@ -8,6 +8,9 @@ signal tela_inicial
 const CONTROLES := [
 	["Andar", "W A S D ou setas"],
 	["Correr", "Segure Shift"],
+	["Pular", "Espaço"],
+	["Ver a sacola de remédios", "I"],
+	["Sentar os dois de uma vez", "F, depois de chamar alguém"],
 	["Olhar em volta", "Mouse, no consultório"],
 	["Usar, conversar, abrir portas", "Clique ou E"],
 	["Sentar", "Clique ou E na sua cadeira"],
@@ -64,14 +67,14 @@ func fechar() -> void:
 
 func controles() -> void:
 	no_inicio = false
-	_limpar("Controles", Rect2(100, 8, 440, 344))
-	var y := 42
+	_limpar("Controles", Rect2(100, 4, 440, 352))
+	var y := 38
 	for c: Array in CONTROLES:
 		rotulo(c[0], Vector2(16, y))
 		rotulo(c[1], Vector2(250, y)).add_theme_color_override("font_color", Color("3a639f"))
-		y += 22
-	rotulo("O relógio para enquanto você lê e escreve.", Vector2(16, 312)).add_theme_color_override("font_color", APAGADO)
-	botao("Voltar", Rect2(340, 306, 88, 28), fechar)
+		y += 18
+	rotulo("O relógio para enquanto você lê e escreve.", Vector2(16, 316)).add_theme_color_override("font_color", APAGADO)
+	botao("Voltar", Rect2(340, 312, 88, 28), fechar)
 
 func dificuldade() -> void:
 	no_inicio = false

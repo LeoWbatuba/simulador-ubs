@@ -15,6 +15,7 @@ var expressao := "neutro"
 var fazendo := PARADA
 var sentada := 0.0
 var atraso := 0.0
+var esperando := false # parada no meio do caminho, até o carro ou o médico sair da frente
 var paradas := 0 # vezes em que parou para respirar
 var desenho: Sprite3D
 var _passo := {} # a caminhada desenhada para o jeito desta pessoa
@@ -65,6 +66,8 @@ func passar(delta: float) -> void:
 		atraso -= delta
 		return
 	_vida += delta
+	if esperando:
+		return
 	_tempo += delta
 	match fazendo:
 		LEVANTA:
@@ -132,7 +135,7 @@ func mostrar(cam: Camera3D) -> void:
 	var pisca := fmod(_vida, 3.6) > 3.45
 	var linha := 0
 	var coluna := 0
-	if fazendo == ANDA:
+	if fazendo == ANDA and not esperando:
 		linha = int(_passo.linha) + (0 if vista == "frente" else 1 if vista == "costas" else 2)
 		coluna = int(fposmod(_fase, 1.0) * 8.0 + 0.5) % 8
 		if desenho.flip_h: # do outro lado, a perna de cá é a esquerda
@@ -154,7 +157,7 @@ func mostrar(cam: Camera3D) -> void:
 		coluna = (Corpo.DESCANSA if fazendo == DESCANSA else Corpo.EM_PE)[vista]
 		if vista == "frente" and fazendo == TONTEIA:
 			coluna = Corpo.OLHOS_FECHADOS
-		elif vista == "frente" and fazendo == PARADA and pisca:
+		elif vista == "frente" and (fazendo == PARADA or esperando) and pisca:
 			linha = Corpo.Linha.SENTADO
 			coluna = Corpo.PISCA_EM_PE
 	desenho.frame = linha * Corpo.COLUNAS + coluna

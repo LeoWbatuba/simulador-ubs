@@ -7,6 +7,8 @@ const SEMANA := ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "s
 const MESES := ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
 const FAMA := [[80, "Nome respeitado na cidade"], [60, "Referência da região"], [40, "Confiança do bairro"], [20, "Rosto conhecido"], [0, "Novidade no bairro"]]
 
+const HOSPITAL := ["Chamar o SAMU agora", "Enviar ao hospital hoje", "Psiquiatria no mesmo dia"]
+
 static var tempo: Dictionary = Ficha.ler("res://dados/tempo.json") # todos os números do relógio; os horários enchem na ordem da lista
 
 var raiz: String
@@ -21,6 +23,7 @@ var experiencia := {} # tema: consultas boas
 var dificuldade := "simples" # como os achados aparecem no prontuário; vale para as próximas consultas
 var verbetes: Array[String] = [] # já abertos, em qualquer consulta
 var pacientes := {} # id: {nome, identificacao, retrato, queixa}
+var farmacia := Farmacia.new()
 var sorte := RandomNumberGenerator.new() # decide quem vem e em que ordem; nunca mexe nos dados clínicos
 
 func _init(raiz_dos_dados := "user://pacientes", semente := 0, lista := "res://dados/pacientes.json") -> void:
@@ -127,8 +130,11 @@ func visita_atual() -> Dictionary:
 
 func encerrar_consulta(f: Ficha, conduta: Dictionary) -> bool: # a devolutiva já vem dentro da conduta
 	var v := visita_atual()
+	var toma: Array = f.completa(conduta).usando
 	if v.is_empty() or not f.encerrar(conduta):
 		return false
+	if HOSPITAL.all(func(c: String) -> bool: return c not in conduta.get("cuidados", [])): # quem vai para o hospital não passa na farmácia
+		farmacia.receitar(v.id, toma)
 	v.feita = true
 	atual = ""
 	if conduta.has("devolutiva"):
@@ -146,11 +152,13 @@ func receber_ja(id: String, consulta: int) -> void: # modo desenvolvedor: a pess
 	visitas.append({"id": id, "data": hoje, "hora": floorf(minuto), "consulta": consulta, "feita": false})
 
 func pular(dias: int) -> void: # modo desenvolvedor: 0 vai até o próximo dia com gente; quem ficou para trás vem junto
+	farmacia.fechar_dia(hoje)
 	var futuras := proximas()
 	hoje = util(somar(hoje, dias)) if dias else futuras[0].data if futuras else util(somar(hoje, 1))
 	for v: Dictionary in visitas.filter(func(x: Dictionary) -> bool: return not x.feita and x.data < hoje):
 		visitas.erase(v)
 		_marcar(v.id, hoje, int(v.consulta))
+	farmacia.receber(hoje)
 	aberta = false
 	minuto = turnos()[0][0]
 	salvar()
@@ -171,6 +179,11 @@ func _marcar(id: String, data: String, consulta: int) -> void: # no primeiro hor
 				return
 		data = util(somar(data, 1))
 
+# ---------- farmácia
+func mandar_para_central(id: String, r: String) -> void: # pagar pelo que devia ser de graça pega mal; o que o SUS não tem, não
+	if farmacia.enviar(id, r) and Farmacia.do_sus(r):
+		prestigio = maxi(prestigio - 1, 0)
+
 # ---------- o dia
 func abrir_ubs() -> void:
 	aberta = true
@@ -187,8 +200,10 @@ func fechar_ubs() -> int: # devolve quantos dias passaram até o próximo com ge
 		visitas.erase(v)
 		_marcar(v.id, amanha, int(v.consulta))
 		prestigio = maxi(prestigio - 1, 0) # veio e voltou para casa sem atendimento
+	prestigio = maxi(prestigio - farmacia.fechar_dia(hoje), 0) # foi para casa sem o remédio
 	var futuras := proximas()
 	hoje = futuras[0].data if futuras else amanha
+	farmacia.receber(hoje)
 	aberta = false
 	minuto = turnos()[0][0]
 	salvar()
@@ -263,7 +278,7 @@ func salvar() -> bool:
 	if f == null:
 		return false
 	f.store_string(JSON.stringify({"hoje": hoje, "aberta": aberta, "minuto": minuto, "atual": atual, "chamado_as": chamado_as,
-		"visitas": visitas, "prestigio": prestigio, "experiencia": experiencia, "verbetes": verbetes, "dificuldade": dificuldade}, "  "))
+		"visitas": visitas, "prestigio": prestigio, "experiencia": experiencia, "verbetes": verbetes, "dificuldade": dificuldade, "farmacia": farmacia.guardar()}, "  "))
 	return true
 
 func _carregar() -> void:
@@ -283,6 +298,8 @@ func _carregar() -> void:
 	experiencia = d.experiencia
 	verbetes.assign(d.verbetes)
 	dificuldade = d.get("dificuldade", dificuldade)
+	farmacia.carregar(d.get("farmacia", {}))
+	farmacia.receitas = farmacia.receitas.filter(func(x: Dictionary) -> bool: return pacientes.has(x.id))
 
 # ---------- horas e datas
 static func minutos(h: String) -> float:

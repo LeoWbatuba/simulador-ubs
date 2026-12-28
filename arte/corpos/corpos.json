@@ -494,5 +494,97 @@
    "linha": 16,
    "volta": 0.808
   }
+ ],
+ "farmaceutica": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "farmaceutico": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "rua_1": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  },
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.97
+  }
+ ],
+ "rua_2": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  },
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.97
+  }
+ ],
+ "rua_3": [
+  {
+   "passo": 42,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.132
+  },
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 1.051
+  },
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 12,
+   "volta": 0.97
+  }
+ ],
+ "rua_4": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  },
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.97
+  }
+ ],
+ "rua_5": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  },
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.889
+  }
  ]
 }

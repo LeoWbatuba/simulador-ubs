@@ -109,7 +109,7 @@ func esperar_cortina() -> void:
 
 func sentar_juntos() -> void: # quando o caminho não interessa
 	if jogo.aguardando:
-		await tecla(KEY_SPACE)
+		await tecla(KEY_F)
 	await esperar_cortina()
 
 func _caminhar_ate_o_consultorio() -> void: # a primeira pessoa vai a pé, sem pular, e o médico também
@@ -261,6 +261,7 @@ func _rodar() -> void:
 		return {"id": x[0], "data": jogo.agenda.hoje, "hora": Agenda.minutos(x[1]), "consulta": 1, "feita": false})
 	await quadros(30)
 	confere("o jogo começa na UBS fechada", jogo.sala.fora() and not jogo.agenda.aberta and jogo.agenda.esperando().is_empty())
+	jogo.aviso = 60.0 # a foto pode demorar, e o aviso não pode sumir antes do Esc
 	await foto("a1_fechada")
 	await esc()
 	confere("Esc fecha o aviso antes de abrir o menu", jogo.painel == null and not jogo.caixa_fala.visible)
@@ -1176,6 +1177,11 @@ func _voltar_outro_dia() -> void:
 	await esc()
 	await esperar_cortina()
 	await quadros(2)
+	confere("quem tem receita espera na farmácia", a.farmacia.receitas.map(func(x: Dictionary) -> String: return x.id) == ["marlene"])
+	for r: String in a.farmacia.receita_de("marlene").itens:
+		a.farmacia.entregar("marlene", r)
+		a.farmacia.enviar("marlene", r)
+	jogo.unidade.liberar("marlene", a.farmacia.concluir("marlene") == Farmacia.CENTRAL)
 	await ir("Saída")
 	await foto("e2_calendario")
 	await esperar_cortina()
@@ -1370,6 +1376,8 @@ func _tamanhos_de_janela() -> void: # com a UBS à vista e nada aberto
 		var tela: Rect2 = jogo.tela.get_global_rect()
 		var ok := tela.is_equal_approx(visivel) and absf(jogo.sala.size.x / float(jogo.sala.size.y) - t.x / float(t.y)) < 0.02
 		ok = ok and visivel.encloses(jogo.relogio.get_global_rect()) and visivel.end.y - jogo.relogio.get_global_rect().end.y < 70
+		var sacola: Rect2 = jogo.guia.sacola.get_global_rect()
+		ok = ok and jogo.guia.sacola.is_visible_in_tree() and visivel.encloses(sacola) and sacola.position.x - visivel.position.x < 12 and not sacola.intersects(jogo.relogio.get_global_rect())
 		await esc()
 		ok = ok and jogo.painel is PainelMenu and visivel.encloses(jogo.painel.get_global_rect())
 		await clique(botao("Continuar").get_global_rect().get_center())
@@ -1399,6 +1407,8 @@ func _pesar() -> void: # uma vez até o fim, com o clique, e as outras saltando
 	await foto("6b_balanca")
 	jogo.usar("esfigmo")
 	confere("ninguém mede a pressão de quem está na balança", jogo.painel == null)
+	await tecla(KEY_I)
+	confere("a sacola espera a leitura, e o guia da farmácia sai da frente", jogo.painel == null and not jogo.guia.visible)
 	await clique(root.get_visible_rect().size / 2.0 - Janela.sobra)
 	confere("o clique manda descer", s.pesagem.etapa == Pesagem.VOLTA and not jogo._na_balanca())
 	n = 0
@@ -1407,6 +1417,17 @@ func _pesar() -> void: # uma vez até o fim, com o clique, e as outras saltando
 		n += 1
 	await quadros(3)
 	confere("volta e se senta", s.pesagem == null and s.paciente != null and s.objetos.has("paciente"))
+	await tecla(KEY_I)
+	confere("depois da balança, I abre a sacola", jogo.painel != null and jogo.painel.onde == "sacola")
+	await esc()
+	s.levantar()
+	await quadros(30)
+	await tecla(KEY_SPACE)
+	confere("Espaço pula quando ninguém está se pesando", s.pulo > 0.0)
+	await quadros(90)
+	confere("e volta ao chão", s.pulo == 0.0)
+	s.sentar_se()
+	await quadros(30)
 	confere("pesar não gasta a consulta", absf(jogo.agenda.minuto - hora) < 0.1)
 	await usar("balanca")
 	confere("de novo, só mostra o resultado", jogo.painel != null and s.pesagem == null)

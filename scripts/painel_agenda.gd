@@ -21,6 +21,8 @@ func _recado() -> String:
 		return "%s está no consultório." % agenda.pacientes[agenda.atual].nome
 	if agenda.intervalo() and agenda.minuto < Agenda.turnos()[-1][0]:
 		return "Intervalo até as %s. Dá para completar prontuários." % Agenda.hora(Agenda.turnos()[-1][0])
+	if agenda.farmacia.receitas and agenda.esperando().is_empty():
+		return "%s espera remédio na farmácia." % agenda.pacientes[agenda.farmacia.receitas[0].id].nome
 	if agenda.pode_fechar():
 		return "Acabou por hoje. Feche a UBS na porta da frente."
 	if agenda.esperando():

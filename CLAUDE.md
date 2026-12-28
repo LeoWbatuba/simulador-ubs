@@ -17,7 +17,7 @@ Jogo de estudo em pixel art, em Godot 4.8, sobre a consulta na atenção primár
 | --- | --- |
 | `python tarefas.py importar` | Prepara as imagens. Rode na primeira vez e sempre que mudar `arte/`. |
 | `python tarefas.py verificar` | Erros de sintaxe |
-| `python tarefas.py testar` | O teste joga sozinho, sem abrir janela, em menos de um minuto. Termina com `falhas: 0`. |
+| `python tarefas.py testar` | Os quatro testes jogam sozinhos e ao mesmo tempo, sem abrir janela. Cada um termina com `falhas: 0`. |
 | `python tarefas.py testar fotos` | O mesmo, com janela, e guarda uma foto de cada tela em `fotos/` |
 | `python tarefas.py dados` | Roda o gerador e reescreve `dados/` |
 | `python tarefas.py desenhar marlene` | Refaz o corpo inteiro de alguém. Precisa de `pip install -r requirements.txt`. |
@@ -30,21 +30,24 @@ Depois de cada mudança: `verificar`, `testar` e, se mexeu no que se vê, olhe a
 | Pasta | O que é | Quem escreve |
 | --- | --- | --- |
 | `scripts/`, `cenas/` | O jogo | À mão |
-| `dados/` | Pacientes, remédios, exames, diagnósticos, horários | O gerador, com três exceções abaixo |
+| `dados/` | Pacientes, remédios, exames, diagnósticos, horários | O gerador, com as exceções abaixo |
 | `gerador/` | Python que escreve `dados/` | À mão |
 | `ferramentas/` | Python que desenha as imagens e sintetiza os sons | À mão |
 | `arte/` | Imagens e sons | `ferramentas/`. Nunca edite à mão. |
 | `verbetes/` | Textos que o "?" abre, em Markdown com links `[[assim]]` | À mão |
-| `testes/teste.gd` | O teste que joga | À mão |
+| `testes/` | Os testes que jogam: `teste.gd` (o jogo todo), `rua.gd`, `farmacia.gd` e `recepcao.gd` | À mão |
 | `docs/` | Plano, fila, casos e imagens do README. O Godot ignora a pasta. | À mão |
 
-`dados/marlene.json` e `dados/farmacia.json` são lidos **e** reescritos pelo gerador, e `dados/tempo.json` é só à mão. Em todos os outros JSON, a edição manual se perde na próxima geração.
+`dados/marlene.json` é lido **e** reescrito pelo gerador. `dados/farmacia.json` (armário, estoque e o que não é do SUS) e `dados/tempo.json` são só à mão. Em todos os outros JSON, a edição manual se perde na próxima geração.
 
 ### O jogo por dentro
 
 - `jogo.gd` junta tudo: entrada, painéis, relógio, abrir e encerrar a consulta. Começa por `inicio.gd`, a tela inicial.
 - `sala.gd` é o consultório em 3D, desenhado em 320x180 e ampliado. `unidade.gd` é o resto da UBS, no mesmo espaço 3D: consultório em z maior que -2,8, sala de espera depois. As luzes do consultório ficam na camada 1, e as da UBS, na 2.
 - `corpo.gd` mostra a folha de desenhos de cada pessoa (`arte/corpos/<id>.png`), virada para a câmera. `pessoa.gd` faz andar, sentar, mancar e parar para respirar. `pesagem.gd` e `visor.gd` cuidam da balança.
+- `rua.gd` é a rua atrás da porta da frente, com carros e pedestres, e `farmacia_central.gd`, a farmácia do outro lado. Cada lugar tem a sua camada de luz (4 e 8).
+- `farmacia.gd` guarda o estoque da UBS, as receitas por entregar, os pedidos e a sacola. `painel_farmacia.gd` são os balcões e a sacola, e `guia_da_farmacia.gd`, o próximo passo no canto da tela. Remédio novo nas condutas precisa entrar em `dados/farmacia.json`, em `itens` e `estoque`, ou em `fora`.
+- `jornal.gd` e `painel_tv.gd` são a TV da recepção, com notícias inventadas. `bebedouro.gd` é a animação de beber água.
 - `agenda.gd` é o calendário, a fila e o prestígio. `ficha.gd` é uma consulta: achados, texto, conduta e a versão em que a pessoa volta. `regra.gd` avalia as condições escritas nos dados.
 - `corretor.gd` confere o prontuário e `avaliador.gd` monta a devolutiva.
 - `painel_*.gd` são as telas. As abas do computador herdam de `computador.gd`, e as demais, de `painel.gd`.
@@ -87,7 +90,7 @@ Depois de cada mudança: `verificar`, `testar` e, se mexeu no que se vê, olhe a
 **Interface**
 
 - Tela limpa, com pouco texto. A devolutiva é visual. Os comandos ficam em Esc, Controles: toda tecla nova entra ali.
-- Animação pode ser pulada com Espaço, sem mudar o tempo gasto.
+- Animação pode ser pulada com Espaço, sem mudar o tempo gasto. Fora de uma animação, Espaço é o pulo, e F senta os dois de uma vez.
 - Não supor o gênero de quem joga.
 
 **Arte e licenças**

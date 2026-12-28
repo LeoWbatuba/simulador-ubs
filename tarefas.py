@@ -2,7 +2,7 @@
 
   importar            prepara as imagens novas (na primeira vez e depois de mudar arte/)
   verificar           procura erros de sintaxe em scripts/ e testes/
-  testar [pasta]      o teste joga sozinho; com uma pasta, abre a janela e guarda fotos das telas
+  testar [pasta]      os testes jogam sozinhos; com uma pasta, abre a janela e guarda fotos das telas
   dados               roda o gerador e escreve dados/*.json
   desenhar [ids]      refaz o corpo inteiro dos pacientes (precisa de numpy e Pillow)
   exportar            cria saida/UBS.exe e saida/UBS_windows.zip
@@ -16,6 +16,7 @@ import shutil
 import subprocess
 import sys
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 SAIDA = os.path.join(RAIZ, "saida")
@@ -59,15 +60,24 @@ def testar(pasta=None):
     if pasta:
         os.makedirs(pasta, exist_ok=True)
     modo = [] if pasta else ["--headless"] # sem fotos não precisa de janela
-    codigo, texto = godot(*modo, "--fixed-fps", "60", "-s", "testes/teste.gd", *extra)
-    linhas = texto.splitlines()
-    for i, l in enumerate(linhas):
-        if re.search(r"FALHOU|SCRIPT ERROR|sem caminhada|não chegou", l):
-            print("\n".join(linhas[i:i + 4] if "SCRIPT ERROR" in l else [l]))
-    fim = [l for l in linhas if l.startswith("falhas:")]
-    certos = sum(l.startswith("ok") for l in linhas)
-    print("%d conferências certas, %s" % (certos, fim[0] if fim else "e o teste NÃO chegou ao fim (código %d)" % codigo))
-    return 0 if fim == ["falhas: 0"] and "SCRIPT ERROR" not in texto else 1
+    testes = sorted(glob.glob(os.path.join(RAIZ, "testes", "*.gd")))
+
+    def rodar(script):
+        return godot(*modo, "--fixed-fps", "60", "-s", "testes/" + os.path.basename(script), *extra)
+
+    ruins = 0
+    # Cada teste guarda seus dados numa pasta própria, então rodam juntos. Com janela, um de cada vez, para não disputarem o mouse.
+    with ThreadPoolExecutor(1 if pasta else len(testes)) as juntos:
+        for script, (codigo, texto) in zip(testes, juntos.map(rodar, testes)):
+            linhas = texto.splitlines()
+            for i, l in enumerate(linhas):
+                if re.search(r"FALHOU|SCRIPT ERROR|sem caminhada|não chegou", l):
+                    print("\n".join(linhas[i:i + 4] if "SCRIPT ERROR" in l else [l]))
+            fim = [l for l in linhas if l.startswith("falhas:")]
+            certos = sum(l.startswith("ok") for l in linhas)
+            print("%s: %d conferências certas, %s" % (os.path.basename(script), certos, fim[0] if fim else "e o teste NÃO chegou ao fim (código %d)" % codigo))
+            ruins += fim != ["falhas: 0"] or "SCRIPT ERROR" in texto
+    return 1 if ruins else 0
 
 
 def dados():

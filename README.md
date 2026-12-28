@@ -33,7 +33,7 @@ Depois de baixar uma versão nova, o Godot importa as imagens sozinho ao abrir o
 | `gerador/` | Programas em Python que escrevem os pacientes em `dados/` |
 | `ferramentas/` | Programas em Python que desenham as imagens e sintetizam os sons |
 | `arte/` | O resultado de `ferramentas/` |
-| `testes/` | O teste que joga sozinho |
+| `testes/` | Os testes que jogam sozinhos: o jogo todo, a rua, as farmácias e a recepção |
 | `docs/` | O [plano](docs/PLANO.md), a [fila do que falta](docs/FILA.md) e os [casos escritos](docs/casos/README.md), com as fontes |
 
 **Os arquivos de `docs/casos/` e `gerador/` revelam as respostas.** Quem quer jogar às cegas não deve abri-los.
@@ -43,7 +43,7 @@ Depois de baixar uma versão nova, o Godot importa as imagens sozinho ao abrir o
 `CLAUDE.md` explica a estrutura, as regras e as armadilhas, para pessoas e para o Claude Code. Os passos para Windows estão em [docs/COMECAR-NO-WINDOWS.md](docs/COMECAR-NO-WINDOWS.md). Com Python 3 e o Godot 4.8:
 
 ```
-python tarefas.py testar      # o teste joga sozinho, sem abrir janela
+python tarefas.py testar      # os testes jogam sozinhos, sem abrir janela
 python tarefas.py dados       # reescreve dados/ a partir de gerador/
 python tarefas.py exportar    # cria o executável de Windows
 ```

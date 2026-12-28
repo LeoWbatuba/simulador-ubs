@@ -310,11 +310,7 @@ for c in (m,val,lou):
     limpa(c); falas.por(c); mapas.por(c); bracos.por(c); passos.por(c)
     json.dump(c,open(D+c['id']+'.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)
 # pacientes.json é escrito por curtas.py
-farm=json.load(open(D+'farmacia.json',encoding='utf-8')); farm['itens'].update({"Hidroclorotiazida":"Diurético tiazídico. Comprimidos de 12,5 mg e 25 mg.","Anlodipino":"Bloqueador do canal de cálcio. Comprimidos de 5 mg e 10 mg.","Losartana":"Bloqueador do receptor AT1. Comprimido de 50 mg.","Clonazepam":"Benzodiazepínico. Solução oral de 2,5 mg/mL.",
- "Enalapril":"Inibidor da ECA. Comprimidos de 5, 10 e 20 mg.","Ibuprofeno":"Anti-inflamatório não esteroide. Comprimidos de 200, 300 e 600 mg. Suspensão de 50 mg/mL.","Paracetamol":"Analgésico e antitérmico. Comprimido de 500 mg. Gotas de 200 mg/mL.","Dipirona":"Analgésico e antitérmico. Comprimido de 500 mg. Gotas e injeção de 500 mg/mL.","Omeprazol":"Inibidor da bomba de prótons. Cápsulas de 10 mg e 20 mg.",
- "Amoxicilina":"Penicilina. Cápsula ou comprimido de 500 mg. Suspensão de 50 mg/mL.","Amoxicilina-clavulanato":"Penicilina com inibidor de betalactamase. Comprimido de 500 mg com 125 mg.","Penicilina benzatina":"Penicilina de ação longa. Injeção de 600.000 e 1.200.000 UI.","Cefalexina":"Cefalosporina de primeira geração. Cápsula ou comprimido de 500 mg.","Azitromicina":"Macrolídeo. Comprimidos de 250 mg e 500 mg.","Claritromicina":"Macrolídeo. Comprimidos de 250 mg e 500 mg.","Clindamicina":"Lincosamida. Cápsulas de 150 mg e 300 mg.",
- "Ácido acetilsalicílico":"Antiagregante. Comprimido de 100 mg.","Isossorbida sublingual":"Nitrato. Comprimido sublingual de 5 mg.","Furosemida":"Diurético de alça. Comprimido de 40 mg.","Adrenalina":"Agonista adrenérgico. Injeção de 1 mg/mL."})
-json.dump(farm,open(D+'farmacia.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)
+# farmacia.json é escrito à mão, conferido na Rename
 S0="Sem alterações."
 EXAMES={"Sangue":["Hemograma","Glicemia de jejum","Creatinina","Sódio","Potássio","TSH","Vitamina B12","Perfil lipídico","Albumina","Dímero-D"],"Urina":["Exame de urina","Proteína e creatinina na urina"],
  "Infecções e gravidez":["Teste para dengue","Teste rápido de HIV","Carga viral do HIV","Teste rápido de sífilis","Testes de hepatite B e C","Pesquisa de H. pylori","Teste de gravidez"],
@@ -325,7 +321,9 @@ JANTAR="Cabeceira alta e jantar cedo"; MEIA="Meia de compressão"; ELEVAR="Eleva
 json.dump(dict(remedios={"Humor e sono":["Fluoxetina","Sertralina","Amitriptilina","Nortriptilina","Clomipramina","Carbonato de lítio","Clonazepam"],
   "Dor e febre":["Paracetamol","Dipirona","Ibuprofeno","Diclofenaco","Naproxeno","Ácido acetilsalicílico","Tramadol","Prednisona"],
   "Antibióticos":["Amoxicilina","Amoxicilina-clavulanato","Penicilina benzatina","Cefalexina","Azitromicina","Claritromicina","Clindamicina"],
-  "Pressão e coração":["Hidroclorotiazida","Furosemida","Anlodipino","Losartana","Enalapril","Isossorbida sublingual"],"Outros":["Omeprazol","Levotiroxina","Polivitamínico","Pílula combinada","Adrenalina"]},
+  "Pressão e coração":["Hidroclorotiazida","Furosemida","Anlodipino","Losartana","Enalapril","Atenolol","Isossorbida sublingual"],
+   "Diabetes e colesterol":["Metformina","Sinvastatina"],"Alergia, pulmão e vermes":["Loratadina","Salbutamol","Beclometasona","Albendazol"],
+   "Outros":["Omeprazol","Levotiroxina","Sulfato ferroso","Ácido fólico","Sais para reidratação oral","Polivitamínico","Pílula combinada","Adrenalina"]},
  exames={x:dict(normal=NORMAL.get(x,S0),grupo=g,**({"demora":70} if x=="Polissonografia" else {})) for g,l in EXAMES.items() for x in l},
  cuidados={"Conversa":[EXPL,COMO,JUNTO,PRAZO,RETIRA,AV,ALERTA,SEM_AINE],"Segurança":[SEG,GUARDA,FAM,PROT,VOL,REACAO,CAMISINHA,ESPORTE],"Corpo e rotina":[PSI,HAB,ALC,REPA,GELO,REPOUSO,FISIO,CALOR,HIDRA,JANTAR,MEIA,ELEVAR,PESAR,CANETA,FRIEIRA,METODO],
   "Rede":[ACS,DENT,PRENATAL,NOTIF,ESP,PSIQ,SAE,PRESSA_EX],"Hoje mesmo":[HOSP,SAMU,COMPANHIA,CARTA]},
