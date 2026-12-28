@@ -54,6 +54,7 @@ var jeitos_usados := {} # id: qual das formas deu certo
 var reagidas: Array[String] = []
 var dificuldade := "simples" # a de quando a consulta começou: simples, media ou dificil
 var medidas: Array = [] # cada medida da pressão: {s, d, zero, tecnica}
+var ausculta := {} # o que você descreveu do coração (Descricao) e por onde passou o estetoscópio
 var vinculo := 0 # confiança da pessoa em você; passa de uma consulta para a outra
 
 func _init(caminho_caso: String, raiz := "user://pacientes", qual := 1, quando := "") -> void:
@@ -127,9 +128,12 @@ func _virar_retorno() -> void: # troca falas, respostas e exame pela versão que
 	caso.exame.merge(v.get("exame", {}), true)
 	caso.exames = caso.get("exames", {}).merged(v.get("exames", {}), true)
 	caso.pressao = v.get("pressao", caso.pressao)
-	for c: String in ["braco", "andar"]:
+	for c: String in ["braco", "andar", "coracao"]:
 		caso[c] = caso.get(c, {}).merged(v.get(c, {}), true)
 	caso.balanca = v.get("balanca", caso.balanca)
+	caso.doses = caso.get("doses", {}).merged(v.get("doses", {}), true)
+	if v.has("na_cadeira"): # hoje não consegue ir à maca; é também o que ela responde
+		caso.na_cadeira = v.na_cadeira
 	caso.recepcao = "Recepção: %s. Retorno, %d dias depois da última consulta." % [caso.identificacao, Agenda.entre(_data_de(numero - 1), data)]
 	for e: String in caso.exame_secoes:
 		caso.exame_secoes[e] = ["Objetivo"] + caso.exame_secoes[e].filter(func(s: String) -> bool: return s in MEDIDAS)
@@ -234,6 +238,10 @@ func _em_uso(mexidos: Dictionary) -> Array:
 	var original := ler(caminho_do_caso)
 	var ditas := perguntas + perguntas_anteriores()
 	var saida: Array = [] if parou else original.get("em_uso", []).duplicate()
+	var versoes := range(1, numero).map(func(n: int) -> String: return ler(_caminho(n)).get("versao", "")) + [versao]
+	for v: Dictionary in original.retorno.versoes: # o que outro serviço começou, e ela segue tomando
+		if v.nome in versoes:
+			saida.append_array(v.get("em_uso", []).filter(func(r: String) -> bool: return r not in saida))
 	var todas: Array = original.perguntas.values().reduce(func(a: Array, b: Array) -> Array: return a + b, [])
 	for q: Dictionary in todas + original.retorno.perguntas:
 		if q.id in ditas:
@@ -385,6 +393,17 @@ func medir_pressao(m: Dictionary) -> void: # valem as duas últimas de três; o 
 	achados.assign(achados.filter(func(a: String) -> bool: return valor(a, "PA") == ""))
 	achar(pressao_medida())
 
+func coracao() -> Dictionary: # o da pessoa, com cada som já por extenso
+	var c: Dictionary = caso.get("coracao", {}).duplicate(true)
+	var sons: Dictionary = ler("res://dados/coracao.json").sons
+	c.achados = c.get("achados", []).map(func(a: Dictionary) -> Dictionary: return a.merged(sons[a.som]))
+	return c
+
+func auscultar(d: Dictionary) -> void: # o achado é o que você descreveu, e o último vale
+	ausculta = d
+	achados.assign(achados.filter(func(a: String) -> bool: return not do_exame(a, "Ausculta cardíaca")))
+	achar("Ausculta cardíaca: " + Descricao.em_texto(d, int(caso.pressao.frequencia)))
+
 func pressao_medida() -> String:
 	var n := medidas.size()
 	if n == 1:
@@ -434,6 +453,7 @@ func recomecar() -> bool:
 	jeitos_usados.clear()
 	reagidas.clear()
 	medidas.clear()
+	ausculta = {}
 	vinculo = _vinculo_anterior()
 	anotacoes = ""
 	_limpar()
@@ -455,7 +475,7 @@ func salvar() -> bool:
 	if f == null:
 		return false
 	var d := {"data": data, "achados": achados, "prontuario": prontuario, "anotacoes": anotacoes, "perguntas": perguntas, "verbetes": verbetes,
-		"mal_perguntadas": mal_perguntadas, "jeitos_usados": jeitos_usados, "reagidas": reagidas, "vinculo": vinculo, "dificuldade": dificuldade, "medidas": medidas}
+		"mal_perguntadas": mal_perguntadas, "jeitos_usados": jeitos_usados, "reagidas": reagidas, "vinculo": vinculo, "dificuldade": dificuldade, "medidas": medidas, "ausculta": ausculta}
 	if conduta: # só existe depois de encerrar
 		d.conduta = conduta
 		d.parou = parou
@@ -505,6 +525,7 @@ func _carregar() -> void:
 	jeitos_usados = d.get("jeitos_usados", {})
 	reagidas.assign(d.get("reagidas", []))
 	medidas = d.get("medidas", [])
+	ausculta = d.get("ausculta", {})
 	vinculo = int(d.get("vinculo", vinculo))
 	dificuldade = d.get("dificuldade", dificuldade)
 	var guardado: Dictionary = d.get("prontuario", {})

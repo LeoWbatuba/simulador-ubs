@@ -24,7 +24,7 @@
     "Estado geral": "Bom estado geral, casaco largo. Orientada.",
     "Mucosas": "Coradas e hidratadas.",
     "Local da dor": "Musculatura lombar dolorida. Sem dor ao percutir os rins.",
-    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 84 bpm.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos. Sopro suave e curto no meio da sístole, no segundo espaço à esquerda. FC 84 bpm.",
     "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
     "Abdome": "Útero palpável na altura do umbigo, sem contrações.",
     "Neurológico": "Força, sensibilidade e reflexos preservados.",
@@ -622,7 +622,8 @@
           "r_bebe": "os movimentos do bebê"
         },
         "exame": {
-          "Abdome": "Útero menor que o esperado para a idade gestacional, sem contrações."
+          "Abdome": "Útero menor que o esperado para a idade gestacional, sem contrações.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos. Sopro suave e curto no meio da sístole, no segundo espaço à esquerda. FC 84 bpm."
         }
       },
       {
@@ -710,6 +711,9 @@
             }
           },
           "porque": "Reverteu com a retirada do remédio."
+        },
+        "exame": {
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos. Sopro suave e curto no meio da sístole, no segundo espaço à esquerda. FC 84 bpm."
         }
       },
       {
@@ -801,7 +805,10 @@
         },
         "falhou": [
           "Exercício ou fisioterapia"
-        ]
+        ],
+        "exame": {
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos. Sopro suave e curto no meio da sístole, no segundo espaço à esquerda. FC 84 bpm."
+        }
       }
     ],
     "perguntas": [
@@ -853,6 +860,15 @@
   "braco": {
     "circunferencia": 29,
     "ate_zero": true
+  },
+  "gestante": true,
+  "coracao": {
+    "ritmo": "regular",
+    "achados": [
+      {
+        "som": "fluxo"
+      }
+    ]
   },
   "andar": {
     "vel": 0.95

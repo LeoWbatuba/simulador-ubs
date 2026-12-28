@@ -232,6 +232,14 @@ func _quem_vem_junto() -> void: # a mãe ocupa a cadeira ao lado, senta e respon
 	confere("a criança volta a ficar ao lado da mãe", voltou[0] and s.pesagem.pessoa.position.distance_to(Sala.JUNTO) < 0.05)
 	s.esvaziar()
 	confere("ninguém fica para trás", ninguem and s.ao_lado == null and s.paciente == null)
+	var livia: Dictionary = Ficha.ler(Agenda.caminho("livia"))
+	s.sentar(livia)
+	confere("adolescente responde por si: fica com a cadeira, e a mãe em pé ao lado", s.paciente.texture == load("res://arte/corpos/livia.png") and s.ao_lado.id == "mae_da_livia" and s.ao_lado.sentada == 0.0)
+	await quadros(30)
+	await foto("a6_adolescente")
+	s.pesar(livia)
+	confere("e é ela que se levanta para a balança", s.pesagem.pessoa.id == "livia" and s.ao_lado.id == "mae_da_livia" and s.ao_lado.position.distance_to(Sala.JUNTO) < 0.05)
+	s.esvaziar()
 	u.despedir(caio)
 	confere("os dois vão embora", u.saindo.size() >= 2)
 	for p: Pessoa in u.saindo:
@@ -274,6 +282,18 @@ func _rodar() -> void:
 		await foto("a2_" + t.left(5).to_lower())
 		await esc()
 		confere("Esc volta de %s ao menu" % t, jogo.painel is PainelMenu and botao("Continuar") != null)
+	await apertar("Treinar a ausculta")
+	await quadros(2)
+	await foto("a2_treinar")
+	await apertar("Estenose aórtica")
+	await quadros(3)
+	confere("dá para treinar um som sem consulta", jogo.painel != null and jogo.painel.treino.nome == "Estenose aórtica")
+	await foto("a2_treino_som")
+	await apertar("Outro som")
+	await quadros(3)
+	confere("e passar ao próximo", jogo.painel.treino.nome != "Estenose aórtica")
+	await esc()
+	await esc()
 	await apertar("Continuar")
 	confere("Continuar fecha o menu", jogo.painel == null)
 	await esc()
@@ -326,6 +346,8 @@ func _rodar() -> void:
 	await esc()
 
 	await _pesar()
+	_o_coracao()
+	await _na_maca()
 	await usar("armario")
 	await apertar("Fluoxetina")
 	await foto("7_armario")
@@ -1061,7 +1083,7 @@ func _dados_dos_casos() -> void:
 				confere("%s: crítica %s" % [id, c], false)
 		if f.caso.get("curta", false) != f.caso.has("historico"):
 			confere("%s: toda consulta curta tem histórico" % id, false)
-		_avaliacao_integra(id, f.caso.avaliacao, ids, nomes, condutas)
+		_avaliacao_integra(id, f.caso.avaliacao, ids + f.caso.exame.keys(), nomes, condutas)
 		var r: Dictionary = f.caso.retorno
 		var ids_r: Array = r.perguntas.map(func(q: Dictionary) -> String: return q.id)
 		var visto := {}
@@ -1073,7 +1095,7 @@ func _dados_dos_casos() -> void:
 			for fala: Array in v.falas:
 				if not Corpo.EXPRESSAO.has(fala[0]):
 					confere("%s/%s fala" % [id, v.nome], false)
-			_avaliacao_integra(id + "/" + v.nome, v.avaliacao, ids + ids_r, nomes, condutas)
+			_avaliacao_integra(id + "/" + v.nome, v.avaliacao, ids + ids_r + f.caso.exame.keys(), nomes, condutas)
 			_condicao_integra(id + "/" + v.nome, v.quando, ids, condutas)
 		confere("%s: a última versão vale sempre" % id, r.versoes[-1].quando.is_empty())
 		for q: Dictionary in f.todas_as_perguntas(): # a resposta curta e as redações cabem na tela
@@ -1439,6 +1461,157 @@ func _pesar() -> void: # uma vez até o fim, com o clique, e as outras saltando
 	await esperar_cortina()
 	confere("quem pula vê o resultado e a pessoa já está sentada", jogo.painel != null and s.pesagem == null and s.paciente != null and f.caso.balanca in f.achados)
 	await esc()
+
+func _ouvir(c: Coracao, segundos: int) -> PackedFloat32Array: # aos pedaços, como na tela
+	var x := PackedFloat32Array()
+	for i in segundos * 60:
+		x.append_array(c.amostras(Coracao.T / 60))
+	return x
+
+func _energia(c: Coracao, foco: String, peca: String, posicao: String, manobra := "") -> Dictionary: # quanto som há em cada fase, longe das bulhas
+	c.pesos = {foco: 1.0}
+	c.peca = peca
+	c.posicao = posicao
+	_ouvir(c, 1)
+	if manobra != "":
+		c.fazer(manobra)
+		_ouvir(c, 3)
+	var de := c.agora
+	var x := _ouvir(c, 5)
+	var soma := {"sistole": 0.0, "diastole": 0.0}
+	var n := {"sistole": 1, "diastole": 1}
+	for b: Array in c.batidas:
+		for fase: Array in [["sistole", b[0], b[1]], ["diastole", b[1], b[2]]]:
+			for i in range(int(lerpf(fase[1], fase[2], 0.3)) - de, int(lerpf(fase[1], fase[2], 0.75 if fase[0] == "sistole" else 0.95)) - de):
+				if i >= 0 and i < x.size():
+					soma[fase[0]] += x[i] * x[i]
+					n[fase[0]] += 1
+	return {"sistole": sqrt(soma.sistole / n.sistole), "diastole": sqrt(soma.diastole / n.diastole)}
+
+func _coracao_com(som: String, resto := {}) -> Coracao:
+	var c := {"ritmo": "regular", "achados": []}
+	if som != "":
+		c.achados.append({"som": som}.merged(Ficha.ler("res://dados/coracao.json").sons[som]))
+	return Coracao.new(c.merged(resto, true), 72, 5)
+
+func _o_coracao() -> void: # o que se ouve bate com o que está escrito, e o que você descreve é comparado com isso
+	var sons: Dictionary = Ficha.ler("res://dados/coracao.json").sons
+	var silencio := _energia(_coracao_com(""), "aortico", "diafragma", "deitado")
+	confere("coração normal é quieto entre as bulhas", silencio.sistole < 0.03 and silencio.diastole < 0.03)
+	for nome: String in sons:
+		var a: Dictionary = sons[nome]
+		if a.tipo != "sopro":
+			continue
+		var foco: String = a.focos.keys()[0]
+		for f: String in a.focos:
+			if a.focos[f] > a.focos[foco]:
+				foco = f
+		var melhor: Array = ["deitado", 0.0]
+		for p: String in a.posicao:
+			if a.posicao[p] > melhor[1]:
+				melhor = [p, a.posicao[p]]
+		var e := _energia(_coracao_com(nome), foco, "campanula" if a.get("altura") == "grave" else "diafragma", melhor[0])
+		var certo: bool = e.sistole > e.diastole * 2.0 if a.fase == "sistole" else e.diastole > e.sistole * 2.0 if a.fase == "diastole" else minf(e.sistole, e.diastole) > 0.03
+		if not certo or maxf(e.sistole, e.diastole) < silencio.sistole * 1.5:
+			confere("%s soa na fase certa (%.3f na sístole, %.3f na diástole)" % [nome, e.sistole, e.diastole], false)
+	confere("todo sopro soa na sua fase", true)
+	var deitado: float = _energia(_coracao_com("musculo"), "tricuspide", "diafragma", "deitado").sistole
+	confere("em pé, o sopro do músculo cresce e o inocente some", _energia(_coracao_com("musculo"), "tricuspide", "diafragma", "em_pe").sistole > deitado * 1.15 \
+		and _energia(_coracao_com("vibrante"), "tricuspide", "diafragma", "em_pe").sistole < _energia(_coracao_com("vibrante"), "tricuspide", "diafragma", "deitado").sistole * 0.8)
+	confere("agachar faz o contrário", _energia(_coracao_com("musculo"), "tricuspide", "diafragma", "em_pe", "agachar").sistole < deitado)
+	confere("o ruflar só aparece na campânula encostada", _energia(_coracao_com("mitral_estreita"), "mitral", "campanula", "lado_esquerdo").diastole > 3.0 * _energia(_coracao_com("mitral_estreita"), "mitral", "apertada", "lado_esquerdo").diastole)
+	var irregular := _coracao_com("", {"ritmo": "irregular"})
+	irregular.fc = 110.0
+	irregular.dados.pulso_no_punho = 86
+	_ouvir(irregular, 20)
+	confere("no ritmo irregular, nem toda batida chega ao punho", irregular.batidas.any(func(b: Array) -> bool: return not b[3]) and irregular.batidas.any(func(b: Array) -> bool: return b[3]))
+
+	var gente := Ficha.ler("res://dados/pacientes.json")
+	for id: String in gente.longos + gente.curtos: # descrever o que há vale tudo; dizer que é normal, só quando é
+		var c := Ficha.new(Agenda.caminho(id), RAIZ + "/coracoes").coracao()
+		var v := Descricao.verdade(c)
+		var d := {"ritmo": v.ritmo, "extras": v.extras.duplicate(), "sopro": v.sopro}
+		if v.sopro != "nao":
+			d.onde = v.onde[0]
+			for campo: String in Descricao.CAMPOS:
+				if v[campo]:
+					d[campo] = v[campo][0]
+		var r1 := Descricao.corrigir(d, c)
+		var r2 := Descricao.corrigir(Descricao.normal(), c)
+		if r1.vale < 0.999 or (r2.vale > 0.9) != (v.sopro == "nao" and v.ritmo == "regular" and v.extras.is_empty()) or Descricao.em_texto(d).contains("<null>"):
+			confere("%s: descrição do coração (%s, %s)" % [id, r1, r2], false)
+	confere("em todos os pacientes, descrever o que há vale tudo", true)
+	var trocou := Descricao.corrigir({"ritmo": "regular", "extras": [], "sopro": "diastole", "onde": "tricuspide"}, _coracao_com("vibrante").dados)
+	confere("trocar sístole por diástole volta explicado pelo pulso", trocou.vale < 0.5 and trocou.texto.contains("pulso do pescoço"))
+	confere("inventar sopro custa mais que perder o inocente", Descricao.corrigir({"ritmo": "regular", "extras": [], "sopro": "sistole", "onde": "mitral"}, _coracao_com("").dados).vale < Descricao.corrigir(Descricao.normal(), _coracao_com("vibrante").dados).vale)
+
+func _na_maca() -> void: # a cena inteira uma vez, a ausculta com o estetoscópio na mão, e a volta à cadeira
+	var s: Sala = jogo.sala
+	var f: Ficha = jogo.ficha
+	var hora: float = jogo.agenda.minuto
+	await usar("estetoscopio")
+	await apertar("Ausculta cardíaca")
+	confere("a ausculta leva à maca", s.maca != null and s.paciente == null and jogo.painel == null)
+	var n := 0
+	var fora := 0
+	var fotos := {Maca.VAI: "6c_maca_vai", Maca.TROCA: "6d_maca_cortina", Maca.DEITA: "6e_maca_deita"}
+	while jogo.painel == null and n < 1800:
+		await physics_frame
+		n += 1
+		if s.maca.etapa == Maca.VAI and s.maca.pessoa.fazendo == Pessoa.ANDA and s.maca.pessoa.position.x < Maca.AO_PE.x and not s.livre(s.maca.pessoa.position, true): # junto do colchão é onde se encosta
+			fora += 1
+		if fotos.has(s.maca.etapa) and n % 40 == 20:
+			await foto(fotos[s.maca.etapa])
+			fotos.erase(s.maca.etapa)
+	confere("troca de roupa atrás da cortina e se deita (%d quadros, %d fora do chão livre)" % [n, fora], n < 1800 and fora < 3 and s.maca.examinando())
+	confere("ir até a maca gasta meio minuto, não a caminhada", absf(jogo.agenda.minuto - hora - jogo.MINUTOS_DA_MACA) < 0.1)
+	var p: Painel = jogo.painel
+	p._saida = null # o teste corre mais que o alto-falante
+	p.registrar(Descricao.normal())
+	confere("sem ouvir, não dá para dizer que está normal", jogo.painel == p and not f.achados.any(func(a: String) -> bool: return a.begins_with("Ausculta cardíaca")))
+	p.por(p.PONTOS.mitral)
+	p.palpar("pescoco")
+	await quadros(300)
+	await foto("6f_ausculta")
+	confere("o estetoscópio na ponta ouve o coração", p.ouviu.get("mitral", 0.0) > 1.5 and p.coracao.batidas.size() > 3 and p._traco.size() > 50)
+	for qual: String in Coracao.POSICOES:
+		p.ficar(qual)
+		await quadros(50)
+		confere("na maca: " + qual, s.maca.posicao == qual)
+		await foto("6g_maca_" + qual)
+	p.pedir("agachar")
+	await quadros(60)
+	confere("agacha quando você pede", s.maca.esforco == "agachar" and p.coracao.manobra == "agachar")
+	await foto("6g_maca_agachar")
+	p.registrar(Descricao.normal())
+	await quadros(3)
+	confere("a descrição vira achado, com a frequência", jogo.painel == null and f.achados.any(func(a: String) -> bool: return a.begins_with("Ausculta cardíaca: Ritmo regular em 2 tempos, sem sopros. FC")))
+	confere("e guarda como você ouviu", f.ausculta.ouviu == ["mitral"] and "em_pe" in f.ausculta.posicoes and f.ausculta.pulso)
+	jogo.usar("balanca")
+	confere("quem está na maca não se pesa", s.pesagem == null)
+	if jogo.caixa_fala.visible:
+		jogo._calar()
+	await tecla(KEY_V)
+	confere("V deixa a pessoa se vestir", s.maca.etapa != Maca.EXAMINA)
+	n = 0
+	while s.maca and n < 1800:
+		await physics_frame
+		n += 1
+	await quadros(3)
+	confere("volta vestida e se senta", s.maca == null and s.paciente != null and s.objetos.has("paciente"))
+	await usar("maca")
+	await quadros(20)
+	await tecla(KEY_SPACE)
+	await esperar_cortina()
+	await quadros(3)
+	confere("Espaço pula até a maca", s.maca != null and s.maca.examinando())
+	await tecla(KEY_V)
+	await quadros(20)
+	await tecla(KEY_SPACE)
+	await esperar_cortina()
+	await quadros(3)
+	confere("e pula a volta", s.maca == null and s.paciente != null)
+	jogo._calar()
 
 func tecla(qual: Key, com_shift := false) -> void:
 	var e := InputEventKey.new()

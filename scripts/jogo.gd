@@ -4,13 +4,14 @@ extends Node2D
 const DICAS := {
 	"paciente": "Conversar", "papel": "Escrever no papel", "computador": "Abrir prontuário",
 	"esfigmo": "Medir a pressão", "estetoscopio": "Examinar", "balanca": "Pesar e medir",
-	"armario": "Ver medicamentos", "cadeira": "Sentar",
+	"armario": "Ver medicamentos", "cadeira": "Sentar", "maca": "Examinar na maca",
 }
-const PRECISA_DE_GENTE := ["papel", "esfigmo", "estetoscopio", "balanca"]
+const PRECISA_DE_GENTE := ["papel", "esfigmo", "estetoscopio", "balanca", "maca"]
 const TELAS := {"Agenda": "agenda", "Prontuário": "prontuario", "Exames": "exames", "Diagnóstico": "conduta", "Plano": "conduta", "Devolutiva": "devolutiva"}
 const TECLAS := {KEY_W: Vector2(0, -1), KEY_UP: Vector2(0, -1), KEY_S: Vector2(0, 1), KEY_DOWN: Vector2(0, 1),
 	KEY_A: Vector2(-1, 0), KEY_LEFT: Vector2(-1, 0), KEY_D: Vector2(1, 0), KEY_RIGHT: Vector2(1, 0)}
 const SENSIBILIDADE := 0.045 # graus por ponto que o mouse andou na mesa, igual em qualquer tamanho de janela
+const MINUTOS_DA_MACA := 0.5 # ir, trocar de roupa e deitar; o relógio não anda durante a cena
 const CORRENDO := 2.8 # vezes mais rápido que andando
 
 @export var raiz_dos_dados := "user://pacientes"
@@ -236,6 +237,7 @@ func dica_de(nome: String) -> String:
 	match nome:
 		"porta": return "Fechar a porta" if sala.porta_aberta else "Abrir a porta"
 		"cadeira": return "" if sala.sentado else DICAS.cadeira
+		"maca": return "Continuar o exame" if sala.maca else DICAS.maca
 		"computador": return "Ver a agenda" if ficha == null else DICAS.computador
 		"Recepção": return "Ver a agenda"
 		"Farmácia": return {"entregar": "Entregar remédio", "guardar": "Guardar a sacola na prateleira", "faltou": "Atender no balcão", "mandar": "Atender no balcão"}.get(agenda.farmacia.proximo()[0], "Pedir remédio por telefone")
@@ -421,7 +423,7 @@ func _testar(acao: String, valor: Variant) -> void:
 				fala = 99
 				_conversar()
 			else:
-				usar({"Exame físico": "estetoscopio", "Pressão": "esfigmo", "Balança": "balanca", "Papel": "papel", "Armário": "armario"}[valor])
+				usar({"Exame físico": "estetoscopio", "Pressão": "esfigmo", "Balança": "balanca", "Papel": "papel", "Armário": "armario", "Maca": "maca"}[valor])
 			return
 		"treinar": # um braço inventado, fora de qualquer consulta
 			_fechar_painel()
@@ -429,6 +431,10 @@ func _testar(acao: String, valor: Variant) -> void:
 			var p: Painel = load("res://scripts/painel_pressao.gd").new()
 			p.treino = true
 			_abrir(p, f)
+			return
+		"ausculta":
+			_fechar_painel()
+			treinar_ausculta(valor)
 			return
 		"encerrar_boa", "encerrar_vazia":
 			var c := TesteRapido.conduta_boa(ficha)
@@ -456,18 +462,24 @@ func _testar(acao: String, valor: Variant) -> void:
 
 # ---------- quadro a quadro
 func _ocupado() -> bool:
-	return painel != null or ajuda_aberta != null or em_transicao or unidade.bebedouro.bebendo or _na_balanca()
+	return painel != null or ajuda_aberta != null or em_transicao or unidade.bebedouro.bebendo or _na_balanca() or _indo_para_a_maca()
+
+func _indo_para_a_maca() -> bool: # a câmera acompanha a pessoa até ela se deitar
+	return sala.maca != null and sala.maca.mostrando()
+
+func _fora_da_cadeira() -> bool: # na balança, na maca ou entre uma e outra
+	return sala.pesagem != null or sala.maca != null
 
 func _na_balanca() -> bool: # a câmera acompanha a pessoa até você ler o visor
 	return sala.pesagem != null and sala.pesagem.mostrando()
 
 func _physics_process(delta: float) -> void:
-	var parado: bool = ajuda_aberta != null or em_transicao or aguardando or sala.pesagem != null or relogio_parado or (painel != null and not painel.gasta_tempo) # ler, escrever e decidir não gastam consulta
+	var parado: bool = ajuda_aberta != null or em_transicao or aguardando or sala.pesagem != null or (sala.maca != null and not sala.maca.examinando()) or relogio_parado or (painel != null and not painel.gasta_tempo) # ler, escrever e decidir não gastam consulta
 	if not parado:
 		agenda.correr(delta, ficha.caso.tema if ficha and agenda.atual != "" else "")
 		_pressionar()
 	relogio.visible = painel == null
-	guia.visible = not _ocupado() and not aguardando and sala.pesagem == null # ali embaixo já há um atalho
+	guia.visible = not _ocupado() and not aguardando and not _fora_da_cadeira() # ali embaixo já há um atalho
 	guia.ocupado = recado.visible
 	guia.base = 296.0 if caixa_fala.visible else 352.0
 	relogio.base = 296.0 if caixa_fala.visible else 352.0
@@ -488,11 +500,16 @@ func _physics_process(delta: float) -> void:
 	em_vista = "" if _ocupado() else sala.alvo()
 	sala.acender(em_vista)
 	dica.text = "" if em_vista == "" else dica_de(em_vista)
-	atalho.visible = (aguardando or sala.pesagem != null) and painel == null and ajuda_aberta == null and not em_transicao
+	atalho.visible = (aguardando or _fora_da_cadeira()) and painel == null and ajuda_aberta == null and not em_transicao
 	if atalho.visible:
-		atalho.text = "[Shift] Andar mais rápido    [F] Já sentar os dois" if aguardando else "[Clique] Pronto, pode descer    [Espaço] Já sentar" if sala.pesagem.etapa == Pesagem.LE else "[Espaço] Pular"
+		atalho.text = "[Shift] Andar mais rápido    [F] Já sentar os dois" if aguardando else _atalho_do_exame()
 	atalho.position = Vector2(10 - Janela.sobra.x, relogio.base - 22 + Janela.sobra.y)
 	mira.visible = not _ocupado() and not caixa_fala.visible
+
+func _atalho_do_exame() -> String:
+	if sala.pesagem:
+		return "[Clique] Pronto, pode descer    [Espaço] Já sentar" if sala.pesagem.etapa == Pesagem.LE else "[Espaço] Pular"
+	return "[E] Examinar    [V] Pode se vestir" if sala.maca.examinando() else "[Espaço] Pular"
 
 func _pressionar() -> void: # o tempo acabou: a recepção avisa e a sala de espera reclama, mas quem encerra é você
 	if agenda.pressao() == pressao:
@@ -553,6 +570,9 @@ func _input(ev: InputEvent) -> void:
 			p.agenda = agenda
 			p.novo_jogo.connect(_novo_jogo)
 			p.sair_do_jogo.connect(_sair_do_jogo.bind(false))
+			p.treinar_ausculta.connect(func(som: String) -> void:
+				_fechar_painel()
+				treinar_ausculta(som))
 			p.tela_inicial.connect(_sair_do_jogo.bind(true))
 			_abrir(p)
 		return
@@ -564,6 +584,15 @@ func _input(ev: InputEvent) -> void:
 		return
 	if sala.pesagem and ev is InputEventKey and ev.pressed and not ev.echo and ev.physical_keycode == KEY_SPACE:
 		_pular_pesagem()
+		return
+	if sala.maca and ev is InputEventKey and ev.pressed and not ev.echo:
+		if ev.physical_keycode == KEY_SPACE and not sala.maca.examinando():
+			_pular_a_maca()
+			return
+		if ev.physical_keycode == KEY_V and sala.maca.examinando():
+			sala.maca.vestir()
+			return
+	if _indo_para_a_maca():
 		return
 	if _na_balanca():
 		if tecla_e or (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT):
@@ -592,7 +621,13 @@ func usar(nome: String) -> void:
 		_calar()
 	if sala.pesagem and nome in PRECISA_DE_GENTE and nome != "papel":
 		return # ainda está voltando para a cadeira
-	if sala.paciente == null and sala.pesagem == null and nome in PRECISA_DE_GENTE:
+	if sala.maca and nome in PRECISA_DE_GENTE and nome != "papel":
+		if not sala.maca.examinando():
+			return
+		if nome == "balanca":
+			avisar("Você", "Primeiro a pessoa precisa se vestir.")
+			return
+	if sala.paciente == null and not _fora_da_cadeira() and nome in PRECISA_DE_GENTE:
 		avisar("Consultório", "Ninguém na sala. O computador mostra quem chamar.")
 		return
 	match nome:
@@ -605,7 +640,14 @@ func usar(nome: String) -> void:
 		"computador":
 			computador("Prontuário" if ficha else "Agenda")
 		"esfigmo": _abrir(load("res://scripts/painel_pressao.gd").new())
-		"estetoscopio": _abrir_lista("Exame físico e escalas", ficha.caso.exame, "Vai para os achados do prontuário. As escalas demoram mais.", true, ficha.caso.get("exame_depois", {}))
+		"estetoscopio": _examinar()
+		"maca":
+			if sala.maca:
+				_examinar()
+			elif ficha.caso.has("na_cadeira"):
+				avisar(ficha.caso.nome, ficha.caso.na_cadeira)
+			else:
+				_deitar()
 		"armario":
 			var f: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://dados/farmacia.json"))
 			_abrir_lista("Armário de medicamentos", f.itens, f.fonte, false)
@@ -616,6 +658,72 @@ func usar(nome: String) -> void:
 				_pesar()
 		"": pass
 		_: usar_lugar(nome)
+
+# ---------- a maca
+func _examinar() -> void:
+	_abrir_lista("Exame físico e escalas", ficha.caso.exame, "Vai para os achados do prontuário. As escalas demoram mais.", true, ficha.caso.get("exame_depois", {}))
+	painel.telas = {"Ausculta cardíaca": func() -> void: # esta se faz com o ouvido
+		_fechar_painel()
+		_auscultar()}
+
+func _deitar(depois := Callable()) -> void:
+	_calar()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	sala.deitar(ficha.caso)
+	sala.maca.tocou.connect(_tocar)
+	sala.maca.mudou.connect(func(etapa: int) -> void:
+		if etapa == Maca.DEITA:
+			sala.ir_para_a_maca())
+	sala.maca.pronta.connect(func() -> void:
+		ficha.gastou.emit(MINUTOS_DA_MACA)
+		sala.ir_para_a_maca()
+		if depois.is_valid():
+			depois.call())
+	sala.maca.sentou.connect(_voltar_da_maca, CONNECT_DEFERRED)
+	avisar("Você", "Vou examinar você na maca. Tem um avental ali; pode trocar atrás da cortina.")
+
+func _voltar_da_maca() -> void: # senta de uma vez, tenha ou não acabado de andar
+	if sala.maca:
+		var cara := sala.expressao
+		sala.sentar(ficha.caso)
+		sala.expressao = cara
+
+func _pular_a_maca() -> void:
+	_transicao("", _voltar_da_maca if sala.maca.etapa > Maca.EXAMINA else sala.maca.deitar_ja, 0.3)
+
+func _auscultar() -> void:
+	if ficha.caso.has("na_cadeira"):
+		_abrir_ausculta()
+	elif sala.maca == null:
+		_deitar(_abrir_ausculta)
+	else:
+		_abrir_ausculta()
+
+func _abrir_ausculta() -> void:
+	var p: Painel = load("res://scripts/painel_ausculta.gd").new()
+	p.vista = sala.get_texture()
+	if sala.maca:
+		var m := sala.maca
+		m.ficar("deitado")
+		sala.ir_para_a_maca()
+		m.em_exame = true
+		p.posicionar.connect(func(qual: String) -> void:
+			m.ficar(qual)
+			sala.ir_para_a_maca())
+		p.esforcar.connect(func(qual: String) -> void: m.esforco = qual)
+		p.fechado.connect(func() -> void: m.em_exame = false)
+	else:
+		p.na_cadeira = ficha.caso.na_cadeira
+	_abrir(p)
+
+func treinar_ausculta(qual: String) -> void: # fora de consulta; vazio sorteia sem dizer o nome
+	var p: Painel = load("res://scripts/painel_ausculta.gd").new()
+	var f := TesteRapido.coracao_de_treino(agenda.raiz + "/treino")
+	p.treino = TesteRapido.som_de_treino(qual)
+	p.treino.pediu_outro = func() -> void:
+		_fechar_painel()
+		treinar_ausculta(qual if qual == "" else TesteRapido.som_seguinte(qual))
+	_abrir(p, f)
 
 # ---------- a balança
 func _pesar() -> void:
@@ -701,7 +809,7 @@ func _despedir() -> void:
 	var caso := ficha.caso
 	if "Chamar o SAMU agora" in ficha.conduta.get("cuidados", []):
 		_transicao("A ambulância leva %s." % caso.nome, sala.esvaziar)
-	elif sala.paciente:
+	elif sala.paciente or sala.maca:
 		sala.esvaziar()
 		sala.porta_aberta = true
 		unidade.despedir(caso)

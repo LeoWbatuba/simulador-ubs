@@ -1,5 +1,5 @@
 # O que as famílias de consulta curta têm em comum. Uma família são seis pessoas com a mesma frase de entrada e condutas diferentes.
-# Cada arquivo de família (garganta.py, queimacao.py, inchaco.py) traz as perguntas, o exame, as seis pessoas e os caminhos de teste.
+# Cada arquivo de família (garganta.py, queimacao.py, inchaco.py, sopro.py) traz as perguntas, o exame, as seis pessoas e os caminhos de teste.
 from dados import *
 import falas
 def imc(kg,m): return "Balança: peso %d kg, altura %s m, IMC %s kg/m²"%(kg,('%.2f'%m).replace('.',','),('%.1f'%(kg/m**2)).replace('.',','))
@@ -22,6 +22,7 @@ OME="Omeprazol"; NAP="Naproxeno"; IBU="Ibuprofeno"; AAS="Ácido acetilsalicílic
 DIUR=[FURO,HCTZ]
 COMO="Ensinar como tomar ou usar"; CARTA="Carta com o quadro e os horários"; COMPANHIA="Repouso e companhia até o socorro"; PRESSA_EX="Pedir com prioridade e acompanhar"
 ESPORTE="Sem esporte de contato"; CAMISINHA="Camisinha até o resultado"; SAE="Vincular ao serviço de HIV"
+PARAR="Parar o esporte até a avaliação"; LIBERA="Liberar o esporte por escrito"; EVITA="Evitar esforço e direção"; PARENTES="Avaliar pais, irmãos e filhos"; CDENT="Carta para o dentista"; ADIA="Adiar o dentista até o exame"
 JANTAR="Cabeceira alta e jantar cedo"; MEIA="Meia de compressão"; ELEVAR="Elevar as pernas"; PESAR="Pesar-se todo dia"; CANETA="Marcar a borda com caneta"; FRIEIRA="Tratar a micose dos pés"; METODO="Trocar o método contraceptivo"
 def temp(t,fr,sat): return "Temperatura %s °C. FR %d irpm. Saturação %d%% em ar ambiente."%(t,fr,sat)
 def cor(fc,t="Ritmo regular em 2 tempos, sem sopros."): return "%s FC %d bpm."%(t,fc)

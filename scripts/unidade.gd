@@ -153,10 +153,12 @@ func chamar(id: String) -> void: # levanta e vai para a cadeira do consultório
 	_cadeiras.erase(id)
 	sala.tirar_util("@" + id)
 	if _acompanhantes.has(id):
-		com_ela = quem
+		com_ela = _acompanhantes[id]
+		if Pessoa.de_pe(Ficha.ler(Agenda.caminho(id))):
+			com_ela = quem
+			quem = _acompanhantes[id]
 		com_ela.ir(rota(_de_pe(com_ela), Sala.JUNTO))
 		com_ela.atraso = 0.8
-		quem = _acompanhantes[id]
 		_acompanhantes.erase(id)
 		_cadeiras.erase(id + "+")
 	chamada = quem
@@ -179,23 +181,32 @@ func recolher() -> void: # já está sentada: daqui em diante quem a mostra é a
 
 func despedir(caso: Dictionary) -> void: # levanta da cadeira do consultório e vai para a rua
 	var p := _nova(caso.get("acompanhante", caso))
-	p.sentar_ja(Transform3D(Basis(), Sala.ASSENTO))
 	var junto: Pessoa = null # a criança que veio com alguém, e que espera ao lado no balcão
+	var de_p := Sala.AO_LADO
+	var de_junto := Sala.JUNTO
 	if caso.has("acompanhante"):
 		junto = _nova(caso)
-		junto.position = Sala.JUNTO
+		if Pessoa.de_pe(caso):
+			junto.position = Sala.JUNTO
+		else: # quem se consultou estava na cadeira
+			junto.sentar_ja(Transform3D(Basis(), Sala.ASSENTO))
+			p.position = Sala.JUNTO
+			de_p = Sala.JUNTO
+			de_junto = Sala.AO_LADO
+	if junto == null or Pessoa.de_pe(caso):
+		p.sentar_ja(Transform3D(Basis(), Sala.ASSENTO))
 	if agenda.farmacia.receita_de(caso.id).is_empty():
-		_ir_embora(p, Sala.AO_LADO, false)
+		_ir_embora(p, de_p, false)
 		if junto:
-			_ir_embora(junto, Sala.JUNTO, false)
+			_ir_embora(junto, de_junto, false)
 	else:
 		var onde := _lugar_no_balcao()
 		_no_balcao(p, junto, caso.id, onde)
 		p.set_meta("rumo", "balcao")
-		p.ir(rota(Sala.AO_LADO, onde))
+		p.ir(rota(de_p, onde))
 		if junto:
 			junto.set_meta("rumo", "ao_lado")
-			junto.ir(rota(Sala.JUNTO, onde + AO_LADO_NO_BALCAO))
+			junto.ir(rota(de_junto, onde + AO_LADO_NO_BALCAO))
 
 func _no_balcao(p: Pessoa, junto: Pessoa, id: String, onde: Vector3) -> void: # a receita é de quem se consultou, e quem fala no balcão é o adulto
 	na_farmacia[id] = p

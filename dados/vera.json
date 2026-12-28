@@ -836,5 +836,9 @@
   },
   "andar": {
     "vel": 0.92
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
   }
 }

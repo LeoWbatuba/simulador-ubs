@@ -841,5 +841,13 @@
   "andar": {
     "vel": 0.82,
     "levanta": 0.9
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": [
+      {
+        "som": "duas_no_ar"
+      }
+    ]
   }
 }

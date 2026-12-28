@@ -29,6 +29,9 @@ var _fase := 0.0 # voltas da caminhada: em cada uma, os dois pés dão um passo
 var _desde_a_parada := 0.0
 var _desvio := Vector3.ZERO
 
+static func de_pe(caso: Dictionary) -> bool: # quem veio com alguém costuma deixar a cadeira para quem responde; há quem responda por si e fique com ela
+	return caso.has("acompanhante") and not caso.get("senta", false)
+
 func _init(caso: Dictionary) -> void:
 	id = caso.id
 	jeito = caso.get("andar", {})

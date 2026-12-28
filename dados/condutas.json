@@ -35,6 +35,8 @@
       "Losartana",
       "Enalapril",
       "Atenolol",
+      "Metoprolol",
+      "Varfarina",
       "Isossorbida sublingual"
     ],
     "Diabetes e colesterol": [
@@ -96,6 +98,10 @@
       "grupo": "Sangue"
     },
     "Dímero-D": {
+      "normal": "Sem alterações.",
+      "grupo": "Sangue"
+    },
+    "INR": {
       "normal": "Sem alterações.",
       "grupo": "Sangue"
     },
@@ -184,7 +190,11 @@
       "Orientar a não dirigir com sono",
       "Registrar reação a remédio",
       "Camisinha até o resultado",
-      "Sem esporte de contato"
+      "Sem esporte de contato",
+      "Parar o esporte até a avaliação",
+      "Evitar esforço e direção",
+      "Liberar o esporte por escrito",
+      "Avaliar pais, irmãos e filhos"
     ],
     "Corpo e rotina": [
       "Psicoterapia ou grupo",
@@ -207,6 +217,8 @@
     "Rede": [
       "Visita do agente de saúde",
       "Encaminhar ao dentista",
+      "Carta para o dentista",
+      "Adiar o dentista até o exame",
       "Conferir o pré-natal",
       "Notificar a vigilância",
       "Encaminhar ao especialista",

@@ -1,0 +1,764 @@
+{
+  "id": "livia",
+  "nome": "Lívia",
+  "identificacao": "Lívia, 14 anos, estudante",
+  "retrato": "res://arte/livia.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Coração",
+  "falas": [
+    [
+      "baixo",
+      "Escutaram um sopro no meu coração. É grave?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 104,
+    "diastolica": 64,
+    "frequencia": 74
+  },
+  "balanca": "Balança: peso 52 kg, altura 1,66 m, IMC 18,9 kg/m²",
+  "recepcao": "Recepção: Lívia, 14 anos, feminino, estudante. Veio com a mãe. Ouviram um sopro no coração.",
+  "historico": "Maio de 2025, enfermagem da UBS: vacinas em dia.",
+  "exame": {
+    "Estado geral": "Bom estado geral. Joelheira no joelho direito. Orientada.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Pulso do pescoço": "Cheio, dos dois lados.",
+    "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos. Sopro curto e musical no começo da sístole, no quarto espaço à esquerda, que não vai a lugar nenhum e quase some em pé. FC 74 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Pernas": "Sem inchaço.",
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 99% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "desmaio": "desmaio, e o que fazia na hora",
+    "familia": "morte súbita na família",
+    "Ausculta cardíaca": "o coração"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "O que passou pela cabeça",
+        "curto": "E o que pensou?",
+        "pergunta": "O que passou pela sua cabeça quando ouviu isso?",
+        "resposta": "Que eu ia ter que parar o vôlei.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "quem",
+        "rotulo": "Quem ouviu o sopro",
+        "pergunta": "Quem escutou, e em que situação?",
+        "resposta": "A médica do time da escola.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Como descobriram",
+            "Como foi que descobriram?"
+          ],
+          [
+            "Onde foi",
+            "Onde foi isso, e por que estavam examinando?"
+          ]
+        ]
+      },
+      {
+        "id": "cansa",
+        "rotulo": "Cansaço no esforço",
+        "pergunta": "Tem cansado mais que antes? Em quê?",
+        "resposta": "Não. Canso é na aula de matemática.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fôlego",
+            "E o fôlego: algo que fazia fácil agora custa?"
+          ],
+          [
+            "Esforço",
+            "Que esforço cansa hoje e não cansava antes?"
+          ]
+        ]
+      },
+      {
+        "id": "desmaio",
+        "rotulo": "Desmaio",
+        "pergunta": "Já desmaiou ou quase? O que estava fazendo?",
+        "resposta": "Uma vez, tirando sangue. Nem vi a agulha.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Vista escura",
+            "A vista já escureceu? Fazendo o quê?"
+          ],
+          [
+            "Quedas",
+            "Já apagou ou caiu? Conte como foi."
+          ]
+        ]
+      },
+      {
+        "id": "peito",
+        "rotulo": "Aperto e batimentos",
+        "pergunta": "Sente aperto no peito ou o coração disparar?",
+        "resposta": "Só em dia de jogo.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O peito",
+            "E o peito: aperta, dispara, falha?"
+          ],
+          [
+            "Batimentos",
+            "Percebe o coração bater diferente? Aperta?"
+          ]
+        ]
+      },
+      {
+        "id": "dormir",
+        "rotulo": "Sono e travesseiros",
+        "pergunta": "Como dorme? Precisa de travesseiro a mais?",
+        "resposta": "Durmo até de cabeça para baixo.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Na cama",
+            "Na cama, falta ar? Quantos travesseiros usa?"
+          ],
+          [
+            "À noite",
+            "E à noite, consegue dormir sem travesseiro alto?"
+          ]
+        ]
+      },
+      {
+        "id": "familia",
+        "rotulo": "Coração na família",
+        "pergunta": "Alguém da família morreu de repente ou cedo?",
+        "resposta": "Não. Minha bisavó tem noventa e oito.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Pais, tios, irmãos",
+            "Pais, tios, irmãos: alguém morreu cedo ou de repente?"
+          ],
+          [
+            "A família",
+            "E na família, alguma morte sem explicação?"
+          ]
+        ]
+      },
+      {
+        "id": "infancia",
+        "rotulo": "Febre reumática",
+        "pergunta": "Teve febre reumática ou dor nas juntas quando criança?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando criança",
+            "Quando criança, teve febre com dor nas juntas?"
+          ],
+          [
+            "Na infância",
+            "Alguma doença na infância? Reumatismo no sangue?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios e procedimentos",
+        "pergunta": "Que remédios usa? Vai fazer algum procedimento?",
+        "resposta": "Nada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que toma",
+            "O que toma, com ou sem receita? Tem cirurgia ou dentista marcado?"
+          ],
+          [
+            "Dentista e remédios",
+            "Está usando algum remédio? Vai ao dentista ou operar?"
+          ]
+        ]
+      },
+      {
+        "id": "p_agulha",
+        "rotulo": "O desmaio da agulha",
+        "curto": "Como foi?",
+        "pergunta": "Como foi o desmaio?",
+        "resposta": "Vi o algodão, fiquei verde e sentei no chão.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "desmaio"
+      },
+      {
+        "id": "p_volei",
+        "rotulo": "Vôlei",
+        "curto": "E o vôlei?",
+        "pergunta": "Quantas vezes por semana joga?",
+        "resposta": "Três. Quatro, se a professora deixar.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "cansa"
+      },
+      {
+        "id": "p_mae",
+        "rotulo": "O medo da mãe",
+        "curto": "E sua mãe?",
+        "pergunta": "Sua mãe está com medo de quê?",
+        "resposta": "A mãe responde antes: \"Eu li cada coisa.\"",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "familia"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "cansa",
+      "desmaio",
+      "familia"
+    ],
+    "principal": {
+      "Sopro inocente": {
+        "vale": 1
+      },
+      "Sopro a esclarecer": {
+        "vale": 0.6,
+        "nota": "É prudente, mas ela sai daqui com a mesma pergunta. A história e o exame já respondem."
+      }
+    },
+    "porque": "Joga vôlei sem cansar, desmaiou uma vez ao ver a agulha e não tem morte cedo na família. O sopro é curto, musical, não vai a lugar nenhum e quase some quando ela levanta. A segunda bulha é normal. Coração são também faz barulho, e na infância isso é comum.",
+    "seguranca": [
+      {
+        "texto": "perguntar por desmaio, e o que fazia na hora",
+        "porque": "Ver agulha e cair é uma coisa. Cair correndo é outra.",
+        "quando": {
+          "perguntou": [
+            "desmaio"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar por morte súbita na família",
+        "porque": "Um tio morto aos trinta mudaria esta consulta.",
+        "quando": {
+          "perguntou": [
+            "familia"
+          ]
+        }
+      },
+      {
+        "texto": "não proibir o esporte",
+        "porque": "O dano aqui é o rótulo: uma menina sã que se acredita cardíaca adoeceu na consulta.",
+        "quando": {
+          "sem_cuidado": [
+            "Parar o esporte até a avaliação",
+            "Evitar esforço e direção"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "explicar para as duas, com palavras simples",
+        "porque": "Dizer só que não é nada não responde ao que elas ouviram no ginásio.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano",
+            "Decidir o tratamento junto"
+          ]
+        }
+      },
+      {
+        "texto": "liberar o esporte por escrito",
+        "porque": "A escola só vai deixar jogar com um papel que diga isso.",
+        "quando": {
+          "cuidado": [
+            "Liberar o esporte por escrito"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "ecocardiograma por garantia",
+        "porque": "Com este sopro e sem sintoma, o exame não muda nada e confirma para ela que há motivo de medo.",
+        "quando": {
+          "exame": [
+            "Ecocardiograma"
+          ]
+        }
+      },
+      {
+        "texto": "mandar ao hospital",
+        "porque": "Não há urgência nenhuma.",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "remédio para o coração",
+        "porque": "Não há o que tratar.",
+        "quando": {
+          "remedio": [
+            "Atenolol",
+            "Metoprolol",
+            "Isossorbida sublingual",
+            "Enalapril",
+            "Losartana",
+            "Anlodipino",
+            "Furosemida",
+            "Hidroclorotiazida"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Cardiomiopatia hipertrófica": {
+        "porque": "É a que não se pode perder em quem joga. O sopro aumentaria em pé, e o dela quase some.",
+        "pista": [
+          "Ausculta cardíaca",
+          "familia",
+          "desmaio"
+        ]
+      },
+      "Comunicação interventricular": {
+        "porque": "Daria um sopro rude, em toda a sístole, forte a ponto de a mão sentir.",
+        "pista": [
+          "Ausculta cardíaca"
+        ]
+      },
+      "Comunicação interatrial": {
+        "porque": "A segunda bulha seria dupla o tempo todo. A dela só se divide ao puxar o ar.",
+        "pista": [
+          "Ausculta cardíaca"
+        ]
+      }
+    },
+    "nota": "Pedir um eletrocardiograma antes de assinar o papel, ou encaminhar sem pressa se a dúvida continuar, também se defende, desde que ela não pare de jogar.",
+    "dados_do_exame": [
+      "Ausculta cardíaca"
+    ],
+    "mapa": {
+      "Sopro inocente": [
+        "+cansa",
+        "+quem",
+        "+Ausculta cardíaca"
+      ],
+      "Cardiomiopatia hipertrófica": [
+        "-familia",
+        "-desmaio",
+        "-Ausculta cardíaca"
+      ],
+      "Comunicação interventricular": [
+        "-Ausculta cardíaca"
+      ],
+      "Comunicação interatrial": [
+        "-Ausculta cardíaca"
+      ]
+    }
+  },
+  "exames": {
+    "ECG": "normal, ritmo sinusal, FC 74 bpm.",
+    "Ecocardiograma": "normal."
+  },
+  "acompanhante": {
+    "id": "mae_da_livia",
+    "nome": "Mãe da Lívia",
+    "retrato": "res://arte/mae_da_livia.png",
+    "aparencia": {
+      "calca": "5a4a63",
+      "pele": "b98560",
+      "sapato": "6d4a55"
+    },
+    "andar": {}
+  },
+  "senta": true,
+  "altura": 0.98,
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "desmaio, aperto e falta de ar",
+      "r_esforco": "como está no esforço"
+    },
+    "versoes": [
+      {
+        "nome": "proibida",
+        "quando": {
+          "cuidado": [
+            "Parar o esporte até a avaliação",
+            "Evitar esforço e direção"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Não jogo mais. Eu tenho problema de coração."
+          ]
+        ],
+        "respostas": {
+          "r_passou": [
+            "Faz dois meses que não saio. As meninas me puseram na torcida.",
+            "baixo"
+          ],
+          "r_esforco": [
+            "Nem tento. Tenho medo.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_passou",
+            "r_esforco",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "devolver o esporte, por escrito",
+              "porque": "Só o papel desfaz o que o papel fez.",
+              "quando": {
+                "cuidado": [
+                  "Liberar o esporte por escrito"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar que o coração é normal, e pedir desculpa pelo susto",
+              "porque": "Ela precisa ouvir de quem proibiu.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "manter a proibição",
+              "porque": "Não há doença que a justifique.",
+              "quando": {
+                "cuidado": [
+                  "Parar o esporte até a avaliação",
+                  "Evitar esforço e direção"
+                ]
+              }
+            },
+            {
+              "texto": "ecocardiograma por garantia",
+              "porque": "O exame confirma o medo, e não o coração.",
+              "quando": {
+                "exame": [
+                  "Ecocardiograma"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Sopro inocente": {
+              "vale": 1
+            }
+          },
+          "porque": "O coração é o mesmo de antes, e ela é outra. Quem ouviu que não podia correr concluiu que está doente."
+        },
+        "exame": {
+          "Estado geral": "Desanimada, responde baixo. Orientada."
+        },
+        "balanca": "Balança: peso 54 kg, altura 1,66 m, IMC 19,6 kg/m²"
+      },
+      {
+        "nome": "sem_explicacao",
+        "quando": {
+          "sem_cuidado": [
+            "Explicar a hipótese e o plano",
+            "Decidir o tratamento junto",
+            "Liberar o esporte por escrito"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Fui em mais dois médicos. Os dois ouviram a mesma coisa."
+          ]
+        ],
+        "respostas": {
+          "r_passou": [
+            "Minha mãe procura na internet. Toda noite.",
+            "baixo"
+          ],
+          "r_esforco": [
+            "Normal. Mas ela não me deixa ir ao treino.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_passou",
+            "r_esforco",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "não proibir o esporte",
+              "porque": "Ela já está perdendo treino sem motivo.",
+              "quando": {
+                "sem_cuidado": [
+                  "Parar o esporte até a avaliação",
+                  "Evitar esforço e direção"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar para as duas",
+              "porque": "É o que faltou desde a primeira vez.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            },
+            {
+              "texto": "liberar o esporte por escrito",
+              "porque": "A escola e a mãe precisam ler.",
+              "quando": {
+                "cuidado": [
+                  "Liberar o esporte por escrito"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "ecocardiograma por garantia",
+              "porque": "Um exame normal não responde à pergunta que ninguém respondeu.",
+              "quando": {
+                "exame": [
+                  "Ecocardiograma"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Sopro inocente": {
+              "vale": 1
+            }
+          },
+          "porque": "O sopro continua igual, e a mãe também. Ninguém explicou o que era, e o silêncio virou suspeita."
+        }
+      },
+      {
+        "nome": "titular",
+        "quando": {},
+        "falas": [
+          [
+            "sorriso",
+            "Entrei no time titular! E o sopro continua aqui, né?"
+          ]
+        ],
+        "respostas": {
+          "r_passou": [
+            "Jogo toda quinta. Minha mãe parou de procurar na internet.",
+            "sorriso"
+          ],
+          "r_esforco": [
+            "Canso do jeito bom.",
+            "sorriso"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_passou",
+            "r_esforco",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "repetir a explicação em uma frase",
+              "porque": "Outro médico vai ouvir o sopro. É melhor que ela mesma saiba contar.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "ecocardiograma por garantia",
+              "porque": "Nada mudou.",
+              "quando": {
+                "exame": [
+                  "Ecocardiograma"
+                ]
+              }
+            },
+            {
+              "texto": "parar o esporte",
+              "porque": "Nada mudou.",
+              "quando": {
+                "cuidado": [
+                  "Parar o esporte até a avaliação"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Sopro inocente": {
+              "vale": 1
+            }
+          },
+          "porque": "O sopro pode durar anos ou sumir sozinho. Ela sabe o que ele é, e por isso ele não atrapalha."
+        },
+        "andar": {
+          "vel": 1.3
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_passou",
+        "rotulo": "Desde a última vez",
+        "pergunta": "O que aconteceu desde a última vez?",
+        "outras": [
+          [
+            "As semanas",
+            "E de lá para cá, como foi?"
+          ]
+        ]
+      },
+      {
+        "id": "r_esforco",
+        "rotulo": "Esforço",
+        "pergunta": "E no esforço, como está?",
+        "outras": [
+          [
+            "Fôlego",
+            "E o fôlego, para subir e andar?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: desmaio, aperto, falta de ar?",
+        "outras": [
+          [
+            "Outra coisa",
+            "Surgiu desmaio, aperto ou falta de ar?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "3a4a7a",
+    "pele": "b98560",
+    "sapato": "f0ece4"
+  },
+  "braco": {
+    "circunferencia": 24
+  },
+  "andar": {
+    "vel": 1.2,
+    "levanta": 0.4
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": [
+      {
+        "som": "vibrante"
+      },
+      {
+        "som": "duas_no_ar"
+      }
+    ]
+  }
+}

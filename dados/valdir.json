@@ -2622,6 +2622,11 @@
     "circunferencia": 37,
     "som": 0.75
   },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": [],
+    "volume": 0.7
+  },
   "andar": {
     "vel": 0.88
   }

@@ -45,6 +45,8 @@ Depois de cada mudança: `verificar`, `testar` e, se mexeu no que se vê, olhe a
 - `jogo.gd` junta tudo: entrada, painéis, relógio, abrir e encerrar a consulta. Começa por `inicio.gd`, a tela inicial.
 - `sala.gd` é o consultório em 3D, desenhado em 320x180 e ampliado. `unidade.gd` é o resto da UBS, no mesmo espaço 3D: consultório em z maior que -2,8, sala de espera depois. As luzes do consultório ficam na camada 1, e as da UBS, na 2.
 - `corpo.gd` mostra a folha de desenhos de cada pessoa (`arte/corpos/<id>.png`), virada para a câmera. `pessoa.gd` faz andar, sentar, mancar e parar para respirar. `pesagem.gd` e `visor.gd` cuidam da balança.
+- `maca.gd` leva a pessoa à maca: cortina, avental, deitar, virar, sentar, ficar em pé e voltar. Os desenhos saem de `ferramentas/maca.py` e `avental.py`, uma folha por paciente, em `arte/maca/`.
+- `coracao.gd` é o som: monta cada batida com peças curtas de `arte/sons/coracao/`, conforme o foco, a peça, a posição e a manobra. `painel_ausculta.gd` é a tela, e `descricao.gd` compara o que você descreveu com o que havia. Os `.import` desses sons precisam de `compress/mode=0`, porque o jogo lê as amostras.
 - `rua.gd` é a rua atrás da porta da frente, com carros e pedestres, e `farmacia_central.gd`, a farmácia do outro lado. Cada lugar tem a sua camada de luz (4 e 8).
 - `farmacia.gd` guarda o estoque da UBS, as receitas por entregar, os pedidos e a sacola. `painel_farmacia.gd` são os balcões e a sacola, e `guia_da_farmacia.gd`, o próximo passo no canto da tela. Remédio novo nas condutas precisa entrar em `dados/farmacia.json`, em `itens` e `estoque`, ou em `fora`. O que o médico aplica no consultório entra também em `na_hora`.
 - `jornal.gd` e `painel_tv.gd` são a TV da recepção, com notícias inventadas. `bebedouro.gd` é a animação de beber água.
@@ -58,7 +60,7 @@ Depois de cada mudança: `verificar`, `testar` e, se mexeu no que se vê, olhe a
 
 1. Escreva o caso em `docs/casos/`, pelo guia `docs/casos/formato-e-regras.md`.
 2. Ponha-o no gerador. O lote 3 (`gerador/garganta.py`, com os ajudantes de `gerador/molde.py`) é o modelo mais novo.
-3. Acrescente a aparência em `PESSOAS`, em `ferramentas/retratos.py`. Depois rode `retratos.py`, `corpos.py` e `importar`.
+3. Acrescente a aparência em `PESSOAS`, em `ferramentas/retratos.py`. Depois rode `retratos.py`, `corpos.py`, `avental.py` e `importar`.
 4. `corpos.py` lê o campo `andar` de `dados/`. **Se mudar o jeito de andar de alguém, redesenhe essa pessoa.** O teste avisa com "sem caminhada desenhada".
 5. Rode o teste. Ele joga todos os caminhos de cada caso e confere nomes, concordância de gênero, largura dos textos e se a conduta boa passa de 90 pontos.
 
@@ -70,11 +72,12 @@ Depois de cada mudança: `verificar`, `testar` e, se mexeu no que se vê, olhe a
 - O que foi inventado ou não foi conferido fica marcado. Nada aqui foi revisado por médico ou docente: não escreva o contrário.
 - Nunca use dados de paciente real, nem disfarçados. Se aparecer algum num arquivo, não copie e avise.
 - Suicídio e acidente com vítima nunca são castigo por erro. **Nádia, do lote 8, só entra depois da leitura de um docente ou profissional de saúde mental.** Quando entrar: sem piada, sem cronômetro, sem perder pontos por tempo e sem outro caso pesado no mesmo dia.
+- Os sons do coração são sintéticos e ninguém da área os conferiu. O jogo diz isso no treino e no verbete. Não tire o aviso antes da conferência.
 - Condutas defensáveis valem as duas, com a diferença explicada.
 
 **Não entregar a resposta**
 
-- O jogo mostra e não comenta. Se alguém manca, ninguém diz. A ausculta descreve o som, não dá o nome. Exame alterado não vem destacado.
+- O jogo mostra e não comenta. Se alguém manca, ninguém diz. Na ausculta, quem joga ouve e descreve; o nome só aparece na devolutiva. Exame alterado não vem destacado.
 - Listas de perguntas, exames e diagnósticos são iguais para pacientes parecidos.
 - O "?" explica um assunto que já está na tela. Ele não diz o que fazer com aquele paciente.
 - Na sala de espera não se vê o que só o exame mostraria.
@@ -82,7 +85,7 @@ Depois de cada mudança: `verificar`, `testar` e, se mexeu no que se vê, olhe a
 **Tempo e avaliação**
 
 - Consulta de 15 minutos que pressiona e nunca encerra sozinha. São 4 a 5 por dia, das 7h30 às 11h e das 13h30 às 17h.
-- O relógio para enquanto se lê, se escreve, se espera alguém andar ou se usa a balança.
+- O relógio para enquanto se lê, se escreve, se espera alguém andar ou se usa a balança. Ir à maca gasta meio minuto, e a ausculta corre no tempo real.
 - Papel é pensamento e não vale nota. Prontuário é registro e passa pelo corretor.
 - O prestígio valoriza a consulta humanizada: vínculo, jeito de perguntar e escutar.
 - Três dificuldades: simples, média e difícil.

@@ -599,6 +599,7 @@
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 104 bpm.",
           "Temperatura e SpO2": "Temperatura 36,6 °C. FR 24 irpm. Saturação 94% em ar ambiente."
         },
+        "na_cadeira": "Deitado eu não respiro.",
         "andar": {
           "vel": 0.74,
           "folego": 2.6
@@ -864,6 +865,10 @@
   },
   "braco": {
     "circunferencia": 29
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
   },
   "andar": {}
 }

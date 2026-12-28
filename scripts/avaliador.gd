@@ -71,6 +71,8 @@ static func _mapa(a: Dictionary, f: Ficha, c: Dictionary, notas: Dictionary, t: 
 		if l[0] not in vistos:
 			vistos.append(l[0])
 			m.achados.append(_achado(l[0], f))
+	if f.ausculta and "Ausculta cardíaca" not in vistos and m.achados: # o que você descreveu volta comentado, mesmo quando não decidia o caso
+		m.achados.append(_achado("Ausculta cardíaca", f))
 	for bloco: String in ["seguranca", "plano"]:
 		for i: Dictionary in a.get(bloco, []):
 			m.itens.append({"tipo": "feito" if Regra.vale(i.quando, c, f.perguntas) else "faltou", "bloco": bloco, "texto": i.texto, "porque": i.porque})
@@ -116,7 +118,7 @@ static func _achado(id: String, f: Ficha) -> Dictionary: # {id, nome, estado, te
 			return {"id": id, "nome": q.rotulo, "estado": "fechado" if fechou else "faltou",
 				"texto": "Você perguntou de um jeito que fechou a resposta. Havia outro jeito de chegar lá." if fechou else "Você não perguntou: \"%s\"" % (q.pergunta if q.pergunta != "" else q.jeitos[0].pergunta)}
 	if f.examinou(id):
-		return {"id": id, "nome": id, "estado": "feito", "texto": " ".join(f.achados.filter(func(x: String) -> bool: return x.begins_with(id + ":") or x.begins_with(id + " ")).map(func(x: String) -> String: return x.trim_prefix(id + ": "))) + (_tecnica_da_pressao(f) if id == "PA" else "")}
+		return {"id": id, "nome": id, "estado": "feito", "texto": " ".join(f.achados.filter(func(x: String) -> bool: return x.begins_with(id + ":") or x.begins_with(id + " ")).map(func(x: String) -> String: return x.trim_prefix(id + ": "))) + (_tecnica_da_pressao(f) if id == "PA" else " " + Descricao.corrigir(f.ausculta, f.coracao()).texto if id == "Ausculta cardíaca" and f.ausculta else "")}
 	return {"id": id, "nome": id, "estado": "faltou", "texto": "Você não mediu." if id == "PA" else "Você não examinou."}
 
 static func _tecnica_da_pressao(f: Ficha) -> String:
@@ -141,7 +143,11 @@ static func _dados(a: Dictionary, f: Ficha, notas: Dictionary, t: Array) -> void
 		return
 	var faltam := chave.filter(func(id: String) -> bool: return id not in f.perguntas)
 	var sem_exame := exames.filter(func(e: String) -> bool: return not f.examinou(e))
-	notas.dados = 1.0 - float(faltam.size() + sem_exame.size()) / (chave.size() + exames.size())
+	var faltou := float(faltam.size() + sem_exame.size())
+	if f.ausculta: # descrever errado pesa quando a ausculta decide o caso, e um pouco quando não decide
+		var ouvido: Dictionary = Descricao.corrigir(f.ausculta, f.coracao())
+		faltou += (1.0 - ouvido.vale) * (1.0 if "Ausculta cardíaca" in exames else 0.5)
+	notas.dados = 1.0 - faltou / (chave.size() + exames.size())
 	var fechadas := faltam.filter(func(id: String) -> bool: return id in f.mal_perguntadas)
 	if fechadas:
 		t.append("Perguntou de um jeito que não deixou a pessoa contar: %s." % ", ".join(fechadas.map(func(id: String) -> String: return rotulo(f, id).to_lower())))
@@ -176,12 +182,12 @@ static func _diagnostico(a: Dictionary, f: Ficha, c: Dictionary, notas: Dictiona
 			acertos += 1
 			t.append("Considerado: %s. %s" % [d, e.porque])
 		else:
-			var viu: Array = e.get("pista", []).filter(func(id: String) -> bool: return id in f.perguntas)
+			var viu: Array = e.get("pista", []).filter(func(id: String) -> bool: return id in f.perguntas or f.examinou(id))
 			var pista := ""
 			if viu:
 				pista = " Você tinha a pista em \"%s\"." % rotulo(f, viu[0])
 			elif e.get("pista", []):
-				pista = " A pista estava em \"%s\", que você não perguntou." % rotulo(f, e.pista[0])
+				pista = " A pista estava em \"%s\", que você não %s." % [rotulo(f, e.pista[0]), "examinou" if f.caso.exame.has(e.pista[0]) else "perguntou"]
 			t.append("Faltou considerar: %s. %s%s" % [d, e.porque, pista])
 	notas.diagnostico = 0.5 * valor + 0.5 * minf(acertos / minf(esperados.size(), 3.0), 1.0)
 

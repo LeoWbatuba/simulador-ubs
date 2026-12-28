@@ -694,7 +694,7 @@
           "Mucosas": "Coradas e hidratadas.",
           "Eletro na hora": "Ritmo sinusal. Onda Q em D2, D3 e aVF.",
           "Eletro repetido": "Igual ao primeiro.",
-          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 84 bpm.",
+          "Ausculta cardíaca": "Ritmo regular em 3 tempos. Um som grave logo depois da segunda bulha, na ponta. Sem sopros. FC 84 bpm.",
           "Ausculta pulmonar": "Estalos finos nas bases ao puxar o ar.",
           "Temperatura e SpO2": "Temperatura 36,4 °C. FR 20 irpm. Saturação 95% em ar ambiente."
         },
@@ -706,6 +706,14 @@
         "andar": {
           "vel": 0.68,
           "folego": 2.8
+        },
+        "coracao": {
+          "ritmo": "regular",
+          "achados": [
+            {
+              "som": "terceira"
+            }
+          ]
         }
       },
       {
@@ -852,5 +860,9 @@
     "vel": 0.7,
     "folego": 3.0,
     "levanta": 1.1
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
   }
 }

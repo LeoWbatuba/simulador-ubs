@@ -31,7 +31,7 @@ func _init(caso: Dictionary, ida: PackedVector3Array, regua: Node3D, visor: Viso
 	_regua = regua
 	_visor = visor
 	_topo = EM_CIMA.y + Corpo.altura(caso.id) * caso.get("altura", 1.0)
-	_em_pe = caso.has("acompanhante")
+	_em_pe = Pessoa.de_pe(caso)
 	pessoa = Pessoa.new(caso)
 	add_child(pessoa)
 	if _em_pe:

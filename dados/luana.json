@@ -718,7 +718,8 @@
           "vel": 0.65,
           "manca": 0.4,
           "folego": 2.6
-        }
+        },
+        "na_cadeira": "Se eu levantar, me falta o ar."
       },
       {
         "nome": "recuperou",
@@ -881,5 +882,9 @@
   "andar": {
     "vel": 0.85,
     "manca": 0.4
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
   }
 }

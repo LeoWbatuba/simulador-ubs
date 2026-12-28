@@ -35,7 +35,13 @@
     "vera",
     "luana",
     "igor",
-    "fatima"
+    "fatima",
+    "livia",
+    "thiago",
+    "arlindo",
+    "norma",
+    "ivanilda",
+    "regina"
   ],
   "pares": [
     {
@@ -177,6 +183,41 @@
         "luana"
       ],
       "texto": "Vera e Luana tinham a perna esquerda pior. A de Vera levou anos e sumia de noite. A de Luana tinha dois dias."
+    },
+    {
+      "ids": [
+        "livia",
+        "thiago"
+      ],
+      "texto": "Lívia e Thiago são jovens, jogam bola e têm um sopro no mesmo lugar do peito. O dela quase some quando levanta. O dele aumenta. A pergunta sobre a família separa os dois antes do estetoscópio."
+    },
+    {
+      "ids": [
+        "arlindo",
+        "norma"
+      ],
+      "texto": "Seu Arlindo e Norma passaram dos setenta e têm sopro no mesmo foco. O dele sobe para o pescoço e apaga a segunda bulha; o dela é curto e deixa tudo no lugar. Mas quem dá a pressa é a ladeira: ele cai, ela caminha cinco quilômetros."
+    },
+    {
+      "ids": [
+        "arlindo",
+        "regina"
+      ],
+      "texto": "Seu Arlindo e Regina têm sopros fortes na sístole. O dele tem começo, pico e fim, e vai para o pescoço. O dela é igual do começo ao fim, e vai para a axila. Um é valva que não abre, o outro, valva que não fecha."
+    },
+    {
+      "ids": [
+        "ivanilda",
+        "regina"
+      ],
+      "texto": "Ivanilda e Regina têm a mesma valva doente. Na sístole, a mitral de Regina deixa vazar. Na diástole, a de Ivanilda custa a deixar passar. Achar a fase é achar a doença."
+    },
+    {
+      "ids": [
+        "caio",
+        "ivanilda"
+      ],
+      "texto": "Caio tem dez anos e placas na garganta. Ivanilda tem trinta e nove e uma valva cicatrizada. Ela é o que se tenta evitar quando se trata a dele."
     }
   ]
 }

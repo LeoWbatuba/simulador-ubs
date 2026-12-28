@@ -542,7 +542,8 @@
         "andar": {
           "vel": 0.6,
           "folego": 2.2
-        }
+        },
+        "na_cadeira": "Dei... tado... não..."
       },
       {
         "nome": "drenado",
@@ -766,5 +767,9 @@
   "andar": {
     "vel": 0.85,
     "levanta": 0.9
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
   }
 }

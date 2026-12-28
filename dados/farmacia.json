@@ -13,6 +13,8 @@
     "Losartana": "Bloqueador do receptor AT1. Comprimido de 50 mg.",
     "Enalapril": "Inibidor da ECA. Comprimidos de 5, 10 e 20 mg.",
     "Atenolol": "Betabloqueador. Comprimidos de 50 mg e 100 mg.",
+    "Metoprolol": "Betabloqueador. Comprimidos de liberação prolongada de 25, 50 e 100 mg.",
+    "Varfarina": "Anticoagulante. Comprimidos de 1 mg e 5 mg. Precisa de INR.",
     "Furosemida": "Diurético de alça. Comprimido de 40 mg.",
     "Paracetamol": "Analgésico e antitérmico. Comprimido de 500 mg e solução oral de 200 mg/mL.",
     "Dipirona": "Analgésico e antitérmico. Comprimido de 500 mg. Solução oral e injeção de 500 mg/mL.",
@@ -107,6 +109,16 @@
       "tem": 6,
       "cabe": 20,
       "saida": 1
+    },
+    "Metoprolol": {
+      "tem": 5,
+      "cabe": 15,
+      "saida": 0.5
+    },
+    "Varfarina": {
+      "tem": 4,
+      "cabe": 10,
+      "saida": 0.3
     },
     "Furosemida": {
       "tem": 6,

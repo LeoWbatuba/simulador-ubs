@@ -1,0 +1,983 @@
+{
+  "id": "ivanilda",
+  "nome": "Ivanilda",
+  "identificacao": "Ivanilda, 39 anos, auxiliar de limpeza",
+  "retrato": "res://arte/ivanilda.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Coração",
+  "falas": [
+    [
+      "baixo",
+      "Escutaram um sopro no meu coração. É grave?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 108,
+    "diastolica": 70,
+    "frequencia": 104
+  },
+  "balanca": "Balança: peso 57 kg, altura 1,58 m, IMC 22,8 kg/m²",
+  "recepcao": "Recepção: Ivanilda, 39 anos, feminino, auxiliar de limpeza. Ouviram um sopro no coração.",
+  "historico": "Dezembro de 2026, pronto-socorro: tosse. Xarope. \"Sopro, seguir na UBS\".",
+  "exame": {
+    "Estado geral": "Cansada, bochechas avermelhadas, tosse curta. Orientada.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Pulso do pescoço": "Irregular, umas batidas mais fracas que as outras.",
+    "Veias do pescoço": "Pouco visíveis com o tronco a 45 graus.",
+    "Ausculta cardíaca": "Ritmo irregular, sem padrão. Primeira bulha forte. Um estalo logo depois da segunda e um sopro grave na diástole, na ponta, só com a campânula. FC 104 bpm.",
+    "Ausculta pulmonar": "Estalos finos nas bases ao puxar o ar.",
+    "Pernas": "Marca leve nos tornozelos.",
+    "Temperatura e SpO2": "Temperatura 36,6 °C. FR 22 irpm. Saturação 94% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "infancia": "doença na infância",
+    "dormir": "falta de ar ao deitar",
+    "peito": "batimentos",
+    "Ausculta cardíaca": "o coração"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "O que passou pela cabeça",
+        "curto": "E o que pensou?",
+        "pergunta": "O que passou pela sua cabeça quando ouviu isso?",
+        "resposta": "Quem ia ficar com meus meninos.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "quem",
+        "rotulo": "Quem ouviu o sopro",
+        "pergunta": "Quem escutou, e em que situação?",
+        "resposta": "O pronto-socorro, quando fui por causa da tosse.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Como descobriram",
+            "Como foi que descobriram?"
+          ],
+          [
+            "Onde foi",
+            "Onde foi isso, e por que estavam examinando?"
+          ]
+        ]
+      },
+      {
+        "id": "cansa",
+        "rotulo": "Cansaço no esforço",
+        "pergunta": "Tem cansado mais que antes? Em quê?",
+        "resposta": "Muito. Uns três meses. Varrer já cansa.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fôlego",
+            "E o fôlego: algo que fazia fácil agora custa?"
+          ],
+          [
+            "Esforço",
+            "Que esforço cansa hoje e não cansava antes?"
+          ]
+        ]
+      },
+      {
+        "id": "desmaio",
+        "rotulo": "Desmaio",
+        "pergunta": "Já desmaiou ou quase? O que estava fazendo?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Vista escura",
+            "A vista já escureceu? Fazendo o quê?"
+          ],
+          [
+            "Quedas",
+            "Já apagou ou caiu? Conte como foi."
+          ]
+        ]
+      },
+      {
+        "id": "peito",
+        "rotulo": "Aperto e batimentos",
+        "pergunta": "Sente aperto no peito ou o coração disparar?",
+        "resposta": "Parece um passarinho preso. Bate todo errado.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O peito",
+            "E o peito: aperta, dispara, falha?"
+          ],
+          [
+            "Batimentos",
+            "Percebe o coração bater diferente? Aperta?"
+          ]
+        ]
+      },
+      {
+        "id": "dormir",
+        "rotulo": "Sono e travesseiros",
+        "pergunta": "Como dorme? Precisa de travesseiro a mais?",
+        "resposta": "Três travesseiros. Deito e tusso.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Na cama",
+            "Na cama, falta ar? Quantos travesseiros usa?"
+          ],
+          [
+            "À noite",
+            "E à noite, consegue dormir sem travesseiro alto?"
+          ]
+        ]
+      },
+      {
+        "id": "familia",
+        "rotulo": "Coração na família",
+        "pergunta": "Alguém da família morreu de repente ou cedo?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Pais, tios, irmãos",
+            "Pais, tios, irmãos: alguém morreu cedo ou de repente?"
+          ],
+          [
+            "A família",
+            "E na família, alguma morte sem explicação?"
+          ]
+        ]
+      },
+      {
+        "id": "infancia",
+        "rotulo": "Febre reumática",
+        "pergunta": "Teve febre reumática ou dor nas juntas quando criança?",
+        "resposta": "Reumatismo no sangue. Tomava uma injeção que doía a alma. Parei com quinze.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando criança",
+            "Quando criança, teve febre com dor nas juntas?"
+          ],
+          [
+            "Na infância",
+            "Alguma doença na infância? Reumatismo no sangue?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios e procedimentos",
+        "pergunta": "Que remédios usa? Vai fazer algum procedimento?",
+        "resposta": "Xarope.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que toma",
+            "O que toma, com ou sem receita? Tem cirurgia ou dentista marcado?"
+          ],
+          [
+            "Dentista e remédios",
+            "Está usando algum remédio? Vai ao dentista ou operar?"
+          ]
+        ]
+      },
+      {
+        "id": "p_injecao",
+        "rotulo": "Por que parou a injeção",
+        "curto": "Por que parou?",
+        "pergunta": "Por que parou a injeção?",
+        "resposta": "Doía, e eu estava boa.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "infancia"
+      },
+      {
+        "id": "p_acordou",
+        "rotulo": "Acordar sem ar",
+        "curto": "Já acordou sem ar?",
+        "pergunta": "Já acordou sem ar no meio da noite?",
+        "resposta": "Duas vezes. Fui para a janela.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "dormir"
+      },
+      {
+        "id": "p_gravida",
+        "rotulo": "Gravidez",
+        "curto": "Pode estar grávida?",
+        "pergunta": "Pode estar grávida?",
+        "resposta": "Não. Fiz a cirurgia depois do terceiro.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "remedios"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "cansa",
+      "peito",
+      "dormir",
+      "infancia"
+    ],
+    "principal": {
+      "Estenose mitral": {
+        "vale": 1
+      },
+      "Fibrilação atrial": {
+        "vale": 0.7,
+        "nota": "Está ali, no compasso perdido. O que a causou é a valva, e é a valva que muda o anticoagulante."
+      },
+      "Insuficiência cardíaca": {
+        "vale": 0.4,
+        "nota": "Há congestão no pulmão. O ventrículo dela funciona: quem segura o sangue é a mitral."
+      },
+      "Arritmia": {
+        "vale": 0.4,
+        "nota": "É uma arritmia, e o nome dela é fibrilação atrial. A valva por trás muda tudo."
+      }
+    },
+    "porque": "Febre reumática na infância, penicilina interrompida e, trinta anos depois, sopro na diástole com ritmo irregular. A mitral cicatrizou e estreitou. O sangue represa no átrio e no pulmão, e ela tosse ao deitar. O átrio esticado perdeu o compasso, e o sangue parado ali coagula. Sopro na diástole nunca é inocente.",
+    "seguranca": [
+      {
+        "texto": "emergência hoje",
+        "porque": "Arritmia de início provavelmente recente, com congestão no pulmão.",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar pela infância",
+        "porque": "É a resposta que liga a tosse ao coração.",
+        "quando": {
+          "perguntou": [
+            "infancia"
+          ]
+        }
+      },
+      {
+        "texto": "não deixar só com um calmante do coração",
+        "porque": "Baixar a frequência sem anticoagular deixa o coágulo onde está.",
+        "quando": {
+          "qualquer": [
+            {
+              "sem_remedio": [
+                "Atenolol",
+                "Metoprolol"
+              ]
+            },
+            {
+              "cuidado": [
+                "Chamar o SAMU agora",
+                "Enviar ao hospital hoje"
+              ]
+            },
+            {
+              "remedio": [
+                "Varfarina"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "carta com três coisas: ritmo irregular, sopro na diástole, febre reumática",
+        "porque": "\"Avaliação cardiológica\" vai para a fila.",
+        "quando": {
+          "cuidado": [
+            "Carta com o quadro e os horários"
+          ]
+        }
+      },
+      {
+        "texto": "eletrocardiograma",
+        "porque": "Confirma o ritmo.",
+        "quando": {
+          "exame": [
+            "ECG"
+          ]
+        }
+      },
+      {
+        "texto": "alguém ir junto",
+        "porque": "Ela não deve ir sozinha.",
+        "quando": {
+          "cuidado": [
+            "Envolver alguém da família"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "xarope, antibiótico ou bombinha",
+        "porque": "A tosse é do coração.",
+        "quando": {
+          "remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina",
+            "Salbutamol",
+            "Beclometasona",
+            "Prednisona",
+            "Loratadina"
+          ]
+        }
+      },
+      {
+        "texto": "radiografia e volta em um mês",
+        "porque": "Um mês é tempo de um coágulo.",
+        "quando": {
+          "exame": [
+            "Radiografia"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "esperar o ecocardiograma",
+        "porque": "Ele vem depois do hospital, e não antes.",
+        "quando": {
+          "exame": [
+            "Ecocardiograma"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Fibrilação atrial": {
+        "porque": "É a segunda metade do diagnóstico. No estetoscópio, 104. No punho, 86: parte das batidas não enche o ventrículo.",
+        "pista": [
+          "peito",
+          "Ausculta cardíaca"
+        ]
+      },
+      "Insuficiência cardíaca": {
+        "porque": "Também dá estalos no pulmão e travesseiros a mais. O sopro na diástole e a infância apontam a valva.",
+        "pista": [
+          "dormir"
+        ]
+      },
+      "Asma": {
+        "porque": "Tosse à noite engana. Não há chiado, e a tosse vem com a posição, não com a poeira.",
+        "pista": [
+          "dormir"
+        ]
+      },
+      "Hipertireoidismo": {
+        "porque": "Também tira o coração do compasso. O TSH responde, sem atrasar o hospital.",
+        "pista": [
+          "peito"
+        ]
+      }
+    },
+    "nota": "O escore CHA₂DS₂-VASc não foi feito para quem tem estenose mitral reumática. Aqui se anticoagula com varfarina, e não com os remédios novos: num estudo com 4.565 pessoas com doença reumática e fibrilação, houve mais mortes com a rivaroxabana.",
+    "dados_do_exame": [
+      "Ausculta cardíaca",
+      "Ausculta pulmonar"
+    ],
+    "mapa": {
+      "Estenose mitral": [
+        "+infancia",
+        "+dormir",
+        "+cansa",
+        "+Ausculta cardíaca",
+        "+Ausculta pulmonar"
+      ],
+      "Fibrilação atrial": [
+        "+peito",
+        "+Pulso do pescoço",
+        "+Ausculta cardíaca"
+      ],
+      "Insuficiência cardíaca": [
+        "+dormir",
+        "+Ausculta pulmonar"
+      ],
+      "Asma": [
+        "-Ausculta pulmonar"
+      ],
+      "Hipertireoidismo": [
+        "+peito"
+      ]
+    }
+  },
+  "exames": {
+    "ECG": "sem ondas P, ritmo irregular, FC 104 bpm.",
+    "Ecocardiograma": "valva mitral com área de 1,1 cm², átrio esquerdo grande."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "desmaio, aperto e falta de ar",
+      "r_esforco": "como está no esforço"
+    },
+    "versoes": [
+      {
+        "nome": "anticoagulada",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Voltei a tomar a injeção que dói a alma."
+          ]
+        ],
+        "respostas": {
+          "r_passou": [
+            "Vão abrir a valva com um balão. Já tem data.",
+            "neutro"
+          ],
+          "r_esforco": [
+            "Varro a casa toda. Paro uma vez.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_passou",
+            "r_esforco",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "manter a varfarina e conferir o INR",
+              "porque": "O alvo é de 2 a 3. Abaixo disso, coagula; acima, sangra.",
+              "quando": {
+                "exame": [
+                  "INR"
+                ]
+              }
+            },
+            {
+              "texto": "nenhum anti-inflamatório",
+              "porque": "Com varfarina, sangra.",
+              "quando": {
+                "sem_remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter a penicilina a cada 21 dias",
+              "porque": "Uma infecção nova machuca de novo a mesma valva. O anticoagulante não a contraindica.",
+              "quando": {
+                "remedio": [
+                  "Penicilina benzatina"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar os sinais de alarme",
+              "porque": "Fala enrolada, fraqueza de um lado, sangramento que não para.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "suspender a varfarina porque o ritmo melhorou",
+              "porque": "O átrio continua grande e o coágulo, possível.",
+              "quando": {
+                "acao": {
+                  "Varfarina": [
+                    "Suspender"
+                  ]
+                }
+              }
+            }
+          ],
+          "principal": {
+            "Estenose mitral": {
+              "vale": 1
+            },
+            "Fibrilação atrial": {
+              "vale": 0.7,
+              "nota": "É metade. A valva é o motivo dela."
+            }
+          },
+          "porque": "Frequência de 76, varfarina e penicilina de volta. O balão abre a valva por dentro."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientada.",
+          "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+          "Pernas": "Sem inchaço.",
+          "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 97% em ar ambiente.",
+          "Ausculta cardíaca": "Ritmo irregular, sem padrão. Primeira bulha forte. Um estalo logo depois da segunda e um sopro grave na diástole, na ponta, só com a campânula. FC 76 bpm."
+        },
+        "pressao": {
+          "sistolica": 110,
+          "diastolica": 70,
+          "frequencia": 76
+        },
+        "em_uso": [
+          "Varfarina",
+          "Metoprolol"
+        ],
+        "doses": {
+          "Varfarina": {
+            "Manter": "5 mg por dia"
+          },
+          "Metoprolol": {
+            "Manter": "50 mg por dia"
+          }
+        },
+        "exames": {
+          "INR": "2,4 (alvo de 2 a 3)."
+        },
+        "andar": {
+          "vel": 0.95,
+          "folego": 0
+        },
+        "coracao": {
+          "pulso_no_punho": 72
+        }
+      },
+      {
+        "nome": "freada",
+        "quando": {
+          "remedio": [
+            "Atenolol",
+            "Metoprolol"
+          ],
+          "sem_remedio": [
+            "Varfarina"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "O passarinho sossegou. Respiro melhor."
+          ]
+        ],
+        "respostas": {
+          "r_passou": [
+            "O remédio do coração, todo dia.",
+            "neutro"
+          ],
+          "r_esforco": [
+            "Já varro a sala sem parar.",
+            "neutro"
+          ],
+          "r_novo": [
+            "A tosse ainda vem, deitada.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_passou",
+            "r_esforco",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "emergência ou cardiologia nesta consulta",
+              "porque": "É a segunda chance antes de um coágulo.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Chamar o SAMU agora",
+                      "Enviar ao hospital hoje"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Encaminhar ao especialista"
+                    ],
+                    "qualquer": [
+                      {
+                        "cuidado": [
+                          "Pedir com prioridade e acompanhar"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "anticoagular com varfarina, combinada com quem vai recebê-la",
+              "porque": "É a indicada na estenose mitral reumática.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Varfarina"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Chamar o SAMU agora",
+                      "Enviar ao hospital hoje"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "explicar o risco que não se sente",
+              "porque": "Ela melhorou e pode achar que acabou.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "renovar e marcar para daqui a três meses",
+              "porque": "O que falta é o anticoagulante.",
+              "quando": {
+                "remedio": [
+                  "Atenolol",
+                  "Metoprolol"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje",
+                  "Encaminhar ao especialista"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Estenose mitral": {
+              "vale": 1
+            },
+            "Fibrilação atrial": {
+              "vale": 0.7,
+              "nota": "É metade. A valva é o motivo dela."
+            }
+          },
+          "porque": "Ela se sente melhor, e o perigo que restou não se sente. O ritmo continua irregular, o átrio continua cheio, e ninguém anticoagulou."
+        },
+        "exame": {
+          "Ausculta pulmonar": "Estalos finos e poucos nas bases.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 18 irpm. Saturação 96% em ar ambiente.",
+          "Ausculta cardíaca": "Ritmo irregular, sem padrão. Primeira bulha forte. Um estalo logo depois da segunda e um sopro grave na diástole, na ponta, só com a campânula. FC 80 bpm."
+        },
+        "pressao": {
+          "sistolica": 106,
+          "diastolica": 68,
+          "frequencia": 80
+        },
+        "andar": {
+          "vel": 0.85,
+          "folego": 5
+        },
+        "coracao": {
+          "pulso_no_punho": 66
+        }
+      },
+      {
+        "nome": "fala_enrolada",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Minha fala enrolou. Vinte minutos. Depois voltou."
+          ]
+        ],
+        "respostas": {
+          "r_passou": [
+            "Uma colega ligou para o SAMU. Me deram um anticoagulante.",
+            "baixo"
+          ],
+          "r_esforco": [
+            "A mesma coisa. Varrer cansa.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Só a fala. A boca parecia de outra pessoa.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_passou",
+            "r_esforco",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "manter a varfarina e conferir o INR",
+              "porque": "É o que evita o próximo.",
+              "quando": {
+                "exame": [
+                  "INR"
+                ]
+              }
+            },
+            {
+              "texto": "cardiologia com urgência",
+              "porque": "A valva precisa de tratamento.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Chamar o SAMU agora",
+                      "Enviar ao hospital hoje"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Encaminhar ao especialista"
+                    ],
+                    "qualquer": [
+                      {
+                        "cuidado": [
+                          "Pedir com prioridade e acompanhar"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "voltar com a penicilina benzatina",
+              "porque": "Evita que a febre reumática volte e piore a valva.",
+              "quando": {
+                "remedio": [
+                  "Penicilina benzatina"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar os sinais de alarme",
+              "porque": "Boca torta, fala enrolada, fraqueza de um lado: 192 na hora.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório ou ácido acetilsalicílico junto",
+              "porque": "Somado à varfarina, sangra.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Estenose mitral": {
+              "vale": 1
+            },
+            "Fibrilação atrial": {
+              "vale": 0.7,
+              "nota": "Foi do átrio parado que saiu o coágulo. O motivo é a valva."
+            },
+            "AVC": {
+              "vale": 0.5,
+              "nota": "Foi um aviso, sem sequela. A causa está no coração."
+            }
+          },
+          "porque": "Um coágulo saiu do átrio e entupiu, por vinte minutos, uma artéria do cérebro. Voltou sozinho. Tratou-se a tosse, e a tosse era do coração."
+        },
+        "pressao": {
+          "sistolica": 110,
+          "diastolica": 70,
+          "frequencia": 96
+        },
+        "em_uso": [
+          "Varfarina",
+          "Metoprolol"
+        ],
+        "doses": {
+          "Varfarina": {
+            "Manter": "5 mg por dia"
+          },
+          "Metoprolol": {
+            "Manter": "50 mg por dia"
+          }
+        },
+        "exames": {
+          "INR": "1,6 (alvo de 2 a 3)."
+        },
+        "exame": {
+          "Ausculta cardíaca": "Ritmo irregular, sem padrão. Primeira bulha forte. Um estalo logo depois da segunda e um sopro grave na diástole, na ponta, só com a campânula. FC 96 bpm."
+        },
+        "coracao": {
+          "pulso_no_punho": 82
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_passou",
+        "rotulo": "Desde a última vez",
+        "pergunta": "O que aconteceu desde a última vez?",
+        "outras": [
+          [
+            "As semanas",
+            "E de lá para cá, como foi?"
+          ]
+        ]
+      },
+      {
+        "id": "r_esforco",
+        "rotulo": "Esforço",
+        "pergunta": "E no esforço, como está?",
+        "outras": [
+          [
+            "Fôlego",
+            "E o fôlego, para subir e andar?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: desmaio, aperto, falta de ar?",
+        "outras": [
+          [
+            "Outra coisa",
+            "Surgiu desmaio, aperto ou falta de ar?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "4a6478",
+    "pele": "a8714e",
+    "sapato": "2f2a35"
+  },
+  "braco": {
+    "circunferencia": 26,
+    "som": 0.8
+  },
+  "andar": {
+    "vel": 0.7,
+    "folego": 3.2
+  },
+  "coracao": {
+    "ritmo": "irregular sem padrão",
+    "achados": [
+      {
+        "som": "estalido"
+      },
+      {
+        "som": "mitral_estreita"
+      }
+    ],
+    "pulso_no_punho": 86,
+    "b1": {
+      "volume": 1.5
+    }
+  }
+}

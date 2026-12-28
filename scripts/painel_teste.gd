@@ -2,8 +2,8 @@ extends Painel
 # O painel do modo desenvolvedor (F2): escolher quem atender e em que ponto da história, mexer no dia e nos números, e ir direto a um recurso.
 signal pediu(acao: String, valor: Variant)
 
-const PARTES := {"Paciente": "pessoais", "Consulta": "prontuario", "Pressão": "medidas", "Dia e números": "relogio"}
-const IR := [["Conversa", "queixa"], ["Exame físico", "fisico"], ["Pressão", "medidas"], ["Balança", "medidas"], ["Papel", "nota"], ["Armário", "plano"],
+const PARTES := {"Paciente": "pessoais", "Consulta": "prontuario", "Pressão": "medidas", "Coração": "fisico", "Dia e números": "relogio"}
+const IR := [["Conversa", "queixa"], ["Exame físico", "fisico"], ["Maca", "fisico"], ["Pressão", "medidas"], ["Balança", "medidas"], ["Papel", "nota"], ["Armário", "plano"],
 	["Prontuário", "prontuario"], ["Exames", "exames"], ["Diagnóstico", "diagnostico"], ["Plano", "plano"]]
 const COR := Color("f0b665")
 const APAGADO := Color("5a6478")
@@ -25,10 +25,10 @@ func _ready() -> void:
 	r_hora.hide()
 	var x := 12.0
 	for p: String in PARTES:
-		var b := botao(p, Rect2(x, 34, 130, 28), abrir.bind(p))
+		var b := botao(p, Rect2(x, 34, 116, 28), abrir.bind(p))
 		b.icon = load("res://arte/icones/%s.png" % PARTES[p])
 		b.set_meta("parte", p)
-		x += 134
+		x += 121
 	abrir(parte)
 
 func abrir(p: String) -> void:
@@ -48,6 +48,7 @@ func abrir(p: String) -> void:
 		"Paciente": _pacientes()
 		"Consulta": _consulta()
 		"Pressão": _treino()
+		"Coração": _coracoes()
 		"Dia e números": _dia()
 	corpo = null
 
@@ -168,6 +169,10 @@ func _treino() -> void:
 		y += 32
 	_acao("Sortear sem me dizer qual", Rect2(362, 94, 250, 28), "treinar", -1)
 	rotulo("Depois de anotar, o jogo compara a sua leitura com a verdadeira e diz o que a técnica estragou. Nada disso gasta o dia nem entra em prontuário.", Vector2(362, 132), 250).add_theme_color_override("font_color", APAGADO)
+
+# ---------- treinar a ausculta
+func _coracoes() -> void:
+	TesteRapido.lista_de_sons(self, 68, func(nome: String) -> void: pediu.emit("ausculta", nome))
 
 # ---------- a consulta em curso
 func _consulta() -> void:

@@ -21,20 +21,24 @@ Leia [Formato e regras dos casos](formato-e-regras.md) antes de escrever ou prog
 | [Casos 2 e 3](casos-02-e-03.md) | Valdir e Lourdes, consultas longas | Sim |
 | [Lote 1](lote-01-renovar-receita.md) | Renovar a fluoxetina: Rosa, Ivone, Edson, Cláudia, Márcio, Taís | Sim |
 | [Lote 2](lote-02-diclofenaco.md) | Pedido de diclofenaco: Renato, Osvaldo, Neide, Fábio, Camila, Leandro | Sim |
-| [Lote 3](lote-03-garganta.md) | Garganta: Priscila, Caio, Júlia, Wesley, Rita, Diego | Textos prontos em `gerador/garganta.py`, ainda fora do jogo |
-| [Lote 4](lote-04-omeprazol.md) | Queimação e omeprazol: Lúcia, Jorge, Dalva, Nilton, Hélio, Tereza | Não |
-| [Lote 5](lote-05-inchaco.md) | Inchaço: Sônia, Geraldo, Vera, Luana, Igor, Fátima | Não |
+| [Lote 3](lote-03-garganta.md) | Garganta: Priscila, Caio, Júlia, Wesley, Rita, Diego | Sim |
+| [Lote 4](lote-04-omeprazol.md) | Queimação e omeprazol: Lúcia, Jorge, Dalva, Nilton, Hélio, Tereza | Sim |
+| [Lote 5](lote-05-inchaco.md) | Inchaço: Sônia, Geraldo, Vera, Luana, Igor, Fátima | Sim |
 | [Lote 6](lote-06-pressao-alta.md) | Pressão que não baixa: Cida, Roberto, Iracema, Sandra, Joel, Marta | Não |
 | [Lote 7](lote-07-falta-de-ar.md) | Falta de ar: Zilda, Otávio, Elza, Gilberto, Patrícia, Bete | Não |
 | [Lote 8](lote-08-inicio-da-fluoxetina.md) | Primeiras semanas de fluoxetina: Helena, Sérgio, Odete, Wagner, Nádia, Murilo | Não |
 | [Lote 9](lote-09-ardencia.md) | Ardência para urinar: Larissa, Simone, Débora, Rafael, Conceição, Tânia | Não |
 | [Lote 10](lote-10-clonazepam.md) | Clonazepam: Marilene, Dirce, Ademir, Rogério, Kelly, Nelson | Não |
 | [Lote 11](lote-11-marcha.md) | Alterações da marcha: Amélia, Benedito, Everaldo, Armando, Judite, Olavo | Não |
+| [Lote 12](lote-12-sopro.md) | Sopro no coração: Lívia, Thiago, Seu Arlindo, Norma, Ivanilda, Regina | Sim |
+| [Lote 13](lote-13-tosse.md) | Tosse, para a ausculta pulmonar | Não |
+| [Ausculta cardíaca](ausculta-cardiaca.md) | O que cada paciente tem no coração, focos, manobras e avaliação | Sim |
+| [Tórax e abdome](torax-e-abdome.md) | O que cada paciente tem no pulmão, no abdome e nas pernas | Não |
 | [Receitas, urgências, família e ausculta](receitas-urgencias-familia-ausculta.md) | Visão geral e lista de fontes dos quatro arquivos abaixo | Referência |
 | [Receitas](receitas.md) | A folha esperada de 15 pacientes e o efeito de cada erro de escrita | Não |
 | [Urgências](urgencias.md) | Anafilaxia e hipoglicemia, cada uma com um caso parecido | Não |
 | [Família](familia.md) | Lourdes, Cláudia, Taís e Vinícius | Não |
-| [Ausculta](ausculta.md) | Quem tem achado, quem é normal e como avaliar | Não. O jogo só mostra a ausculta em texto |
+| [Ausculta](ausculta.md) | Quem tem achado, quem é normal e como avaliar | O coração, sim, pelo arquivo próprio. O pulmão, ainda só em texto |
 
 “Sim” quer dizer que existe um arquivo do paciente em `dados/`. Não quer dizer que tudo do texto foi programado. A ordem do que falta está em [FILA.md](../FILA.md).
 

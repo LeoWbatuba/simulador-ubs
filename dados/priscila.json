@@ -715,5 +715,13 @@
   "braco": {
     "circunferencia": 27
   },
-  "andar": {}
+  "andar": {},
+  "coracao": {
+    "ritmo": "regular",
+    "achados": [
+      {
+        "som": "duas_no_ar"
+      }
+    ]
+  }
 }

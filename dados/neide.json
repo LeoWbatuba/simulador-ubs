@@ -24,7 +24,7 @@
     "Estado geral": "Pálida, suada, pulso fino. Orientada.",
     "Mucosas": "Muito descoradas.",
     "Local da dor": "Musculatura lombar dolorida. Sem dor que desce para a perna.",
-    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 112 bpm.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos. Sopro suave e curto no meio da sístole, no segundo espaço à esquerda. FC 112 bpm.",
     "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
     "Abdome": "Dor leve na boca do estômago. Sem rigidez.",
     "Neurológico": "Força, sensibilidade e reflexos preservados.",
@@ -616,10 +616,20 @@
           "frequencia": 106
         },
         "exame": {
-          "Estado geral": "Pálida, suada. Orientada."
+          "Estado geral": "Pálida, suada. Orientada.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos. Sopro suave e curto no meio da sístole, no segundo espaço à esquerda. FC 106 bpm."
         },
         "braco": {
           "som": 0.45
+        },
+        "coracao": {
+          "ritmo": "regular",
+          "achados": [
+            {
+              "som": "fluxo",
+              "grau": 1
+            }
+          ]
         }
       },
       {
@@ -789,6 +799,10 @@
         "braco": {
           "som": 1
         },
+        "coracao": {
+          "ritmo": "regular",
+          "achados": []
+        },
         "andar": {
           "vel": 0.88,
           "tonteia": 0,
@@ -940,11 +954,20 @@
         "exame": {
           "Estado geral": "Pálida, cansada. Orientada.",
           "Mucosas": "Descoradas ++/4.",
-          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 90 bpm.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos. Sopro suave e curto no meio da sístole, no segundo espaço à esquerda. FC 90 bpm.",
           "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente."
         },
         "braco": {
           "som": 0.8
+        },
+        "coracao": {
+          "ritmo": "regular",
+          "achados": [
+            {
+              "som": "fluxo",
+              "grau": 1
+            }
+          ]
         },
         "andar": {
           "vel": 0.72,
@@ -1047,6 +1070,10 @@
         "braco": {
           "som": 1
         },
+        "coracao": {
+          "ritmo": "regular",
+          "achados": []
+        },
         "andar": {
           "vel": 1,
           "tonteia": 0,
@@ -1106,6 +1133,14 @@
   "braco": {
     "circunferencia": 32,
     "som": 0.35
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": [
+      {
+        "som": "fluxo"
+      }
+    ]
   },
   "andar": {
     "vel": 0.62,

@@ -305,39 +305,42 @@ lou['retorno']=dict(temas=["Saúde","Vida"],perguntas=rl,criticas=dict(r_remedio
  v("sem_tratamento",{},[(B,"Vim porque ela mandou. Não adianta.")],dict(remedio=("Os de sempre. Dois pra dormir.",B),efeitos=("A boca seca de sempre.",N),sono=("Quatro da manhã, acordada.",B),humor=("Não saio mais de casa.",C_),memoria=("Cada vez pior.",B),tontura=("Tonteio, como antes.",B),morte=("...Mais do que antes.",C_),energia=NAO),"pior",
   av(QL+["humor"],LP,"O quadro avançou sem tratamento, e a memória piora junto.",None,[MORTE_L,I_GUA,RET14],[I_AMI,it("tratar a depressão","Com ISRS e sódio pedido, ou com psicoterapia.",qualquer=[dict(remedio=ISRS),dict(cuidado=[PSI])])],[E_TRIL,E_CLOL,E_AUM]),**pl(130,76,"108/66 mmHg, com tontura.",52,{"Estado geral":"Olhar baixo, mais magra. Orientada.","PHQ-9":"18 de 27.","Mini-Exame":"23 de 30."}))])
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import mapas, falas, bracos, passos
+import mapas, falas, bracos, coracao, passos
 for c in (m,val,lou):
-    limpa(c); falas.por(c); mapas.por(c); bracos.por(c); passos.por(c)
+    limpa(c); falas.por(c); mapas.por(c); bracos.por(c); coracao.por(c); passos.por(c)
     json.dump(c,open(D+c['id']+'.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)
+coracao.escrever(D)
 # pacientes.json é escrito por curtas.py
 # farmacia.json é escrito à mão, conferido na Rename
 S0="Sem alterações."
-EXAMES={"Sangue":["Hemograma","Glicemia de jejum","Creatinina","Sódio","Potássio","TSH","Vitamina B12","Perfil lipídico","Albumina","Dímero-D"],"Urina":["Exame de urina","Proteína e creatinina na urina"],
+EXAMES={"Sangue":["Hemograma","Glicemia de jejum","Creatinina","Sódio","Potássio","TSH","Vitamina B12","Perfil lipídico","Albumina","Dímero-D","INR"],"Urina":["Exame de urina","Proteína e creatinina na urina"],
  "Infecções e gravidez":["Teste para dengue","Teste rápido de HIV","Carga viral do HIV","Teste rápido de sífilis","Testes de hepatite B e C","Pesquisa de H. pylori","Teste de gravidez"],
  "Imagem, coração e sono":["ECG","Ecocardiograma","Radiografia","Ultrassom de abdome","Doppler das pernas","Endoscopia","Polissonografia"]}
 NORMAL={"Polissonografia":"menos de 5 eventos por hora.","Teste rápido de HIV":"não reagente.","Teste rápido de sífilis":"não reagente.","Testes de hepatite B e C":"não reagentes.","Carga viral do HIV":"não detectada."}
 COMO="Ensinar como tomar ou usar"; CARTA="Carta com o quadro e os horários"; COMPANHIA="Repouso e companhia até o socorro"; PRESSA_EX="Pedir com prioridade e acompanhar"; ESPORTE="Sem esporte de contato"; CAMISINHA="Camisinha até o resultado"; SAE="Vincular ao serviço de HIV"
+PARAR="Parar o esporte até a avaliação"; LIBERA="Liberar o esporte por escrito"; EVITA="Evitar esforço e direção"; PARENTES="Avaliar pais, irmãos e filhos"; CDENT="Carta para o dentista"; ADIA="Adiar o dentista até o exame"
 JANTAR="Cabeceira alta e jantar cedo"; MEIA="Meia de compressão"; ELEVAR="Elevar as pernas"; PESAR="Pesar-se todo dia"; CANETA="Marcar a borda com caneta"; FRIEIRA="Tratar a micose dos pés"; METODO="Trocar o método contraceptivo"
 json.dump(dict(remedios={"Humor e sono":["Fluoxetina","Sertralina","Amitriptilina","Nortriptilina","Clomipramina","Carbonato de lítio","Clonazepam"],
   "Dor e febre":["Paracetamol","Dipirona","Ibuprofeno","Diclofenaco","Naproxeno","Ácido acetilsalicílico","Tramadol","Prednisona"],
   "Antibióticos":["Amoxicilina","Amoxicilina-clavulanato","Penicilina benzatina","Cefalexina","Azitromicina","Claritromicina","Clindamicina"],
-  "Pressão e coração":["Hidroclorotiazida","Furosemida","Anlodipino","Losartana","Enalapril","Atenolol","Isossorbida sublingual"],
+  "Pressão e coração":["Hidroclorotiazida","Furosemida","Anlodipino","Losartana","Enalapril","Atenolol","Metoprolol","Varfarina","Isossorbida sublingual"],
    "Diabetes e colesterol":["Metformina","Sinvastatina"],"Alergia, pulmão e vermes":["Loratadina","Salbutamol","Beclometasona","Albendazol"],
    "Outros":["Omeprazol","Levotiroxina","Sulfato ferroso","Ácido fólico","Sais para reidratação oral","Polivitamínico","Pílula combinada","Adrenalina"]},
  exames={x:dict(normal=NORMAL.get(x,S0),grupo=g,**({"demora":70} if x=="Polissonografia" else {})) for g,l in EXAMES.items() for x in l},
- cuidados={"Conversa":[EXPL,COMO,JUNTO,PRAZO,RETIRA,AV,ALERTA,SEM_AINE],"Segurança":[SEG,GUARDA,FAM,PROT,VOL,REACAO,CAMISINHA,ESPORTE],"Corpo e rotina":[PSI,HAB,ALC,REPA,GELO,REPOUSO,FISIO,CALOR,HIDRA,JANTAR,MEIA,ELEVAR,PESAR,CANETA,FRIEIRA,METODO],
-  "Rede":[ACS,DENT,PRENATAL,NOTIF,ESP,PSIQ,SAE,PRESSA_EX],"Hoje mesmo":[HOSP,SAMU,COMPANHIA,CARTA]},
+ cuidados={"Conversa":[EXPL,COMO,JUNTO,PRAZO,RETIRA,AV,ALERTA,SEM_AINE],"Segurança":[SEG,GUARDA,FAM,PROT,VOL,REACAO,CAMISINHA,ESPORTE,PARAR,EVITA,LIBERA,PARENTES],"Corpo e rotina":[PSI,HAB,ALC,REPA,GELO,REPOUSO,FISIO,CALOR,HIDRA,JANTAR,MEIA,ELEVAR,PESAR,CANETA,FRIEIRA,METODO],
+  "Rede":[ACS,DENT,CDENT,ADIA,PRENATAL,NOTIF,ESP,PSIQ,SAE,PRESSA_EX],"Hoje mesmo":[HOSP,SAMU,COMPANHIA,CARTA]},
  retornos=[["1 dia",1],["3 dias",3],["1 sem.",7],["2 sem.",14],["4 sem.",28],["8 sem.",56],["12 sem.",84],["Sem retorno",0]]),open(D+'condutas.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)
 json.dump({
  "Saúde mental":["Episódio depressivo","Episódio depressivo remitido","Distimia","Transtorno bipolar","Episódio maníaco","Hipomania","Ansiedade generalizada","Transtorno de pânico","Reação ao estresse","Transtorno de adaptação","Luto","Esgotamento profissional","Psicose","Transtorno alimentar","Violência em casa"],
  "Sono e neurologia":["Apneia obstrutiva do sono","Insônia primária","Sono insuficiente","Pernas inquietas","Narcolepsia","Enxaqueca","Cefaleia tensional","Demência","Delirium","Doença de Parkinson","AVC","Epilepsia"],
  "Endócrino e nutrição":["Hipotireoidismo","Hipertireoidismo","Diabetes tipo 2","Hipoglicemia","Obesidade","Dislipidemia","Hiponatremia","Falta de vitamina B12","Falta de vitamina D","Climatério","Insuficiência adrenal"],
- "Coração e vasos":["Hipertensão arterial","Hipotensão postural","Insuficiência cardíaca","Doença coronariana","Síndrome coronariana aguda","Arritmia","Varizes e má circulação","Trombose venosa profunda","Embolia pulmonar"],
+ "Coração e vasos":["Hipertensão arterial","Hipotensão postural","Insuficiência cardíaca","Doença coronariana","Síndrome coronariana aguda","Arritmia","Fibrilação atrial","Varizes e má circulação","Trombose venosa profunda","Embolia pulmonar"],
+ "Valvas e sopros":["Sopro inocente","Cardiomiopatia hipertrófica","Estenose aórtica","Esclerose aórtica","Insuficiência aórtica","Estenose mitral","Insuficiência mitral","Prolapso da mitral","Insuficiência tricúspide","Comunicação interventricular","Comunicação interatrial","Febre reumática","Coração de atleta"],
  "Respiratório":["Asma","Asma piorada por AINE","DPOC","Rinite","Sinusite","Pneumonia","Tuberculose","Gripe ou resfriado","Faringite viral","Amigdalite estreptocócica","Abscesso peritonsilar","Laringite"],
  "Digestivo e urinário":["Refluxo","Dispepsia não investigada","Dispepsia por anti-inflamatório","Dispepsia com sinais de alarme","Gastrite","Úlcera péptica","Hemorragia digestiva alta","Cólica biliar","Colecistite","Constipação funcional","Intestino irritável","Doença do fígado","Infecção urinária","Pielonefrite","Cálculo renal","Lesão renal aguda","Aumento da próstata","Doença renal crônica","Síndrome nefrótica","Bexiga hiperativa"],
  "Gestação":["Dor lombar da gestação","Trabalho de parto prematuro","Pré-eclâmpsia","Diabetes gestacional"],
  "Geral e infecções":["Anemia","Dengue","Chikungunya","COVID-19","Leptospirose","Dor de dente","HIV","Infecção aguda pelo HIV","Sífilis","Hepatite viral","Mononucleose","Toxoplasmose","Erisipela","Celulite","Câncer"],
  "Ossos e músculos":["Lombalgia","Entorse","Fratura","Hérnia de disco","Fibromialgia","Artrose","Artrite reumatoide","Osteoporose","Tendinite"],
  "Remédios e drogas":["Efeito adverso de remédio","Anafilaxia","Edema por medicamento","Interação entre remédios","Uso irregular do remédio","Síndrome serotoninérgica","Uso de benzodiazepínico","Uso nocivo de álcool","Dependência de álcool","Tabagismo","Uso de outras drogas"],
- "A esclarecer":["Cansaço a esclarecer","Insônia a esclarecer","Sonolência a esclarecer","Memória a esclarecer","Tontura a esclarecer","Perda de peso a esclarecer","Pressão a confirmar","Dor a esclarecer"]},
+ "A esclarecer":["Cansaço a esclarecer","Insônia a esclarecer","Sonolência a esclarecer","Memória a esclarecer","Tontura a esclarecer","Perda de peso a esclarecer","Pressão a confirmar","Dor a esclarecer","Sopro a esclarecer"]},
  open(D+'diagnosticos.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)

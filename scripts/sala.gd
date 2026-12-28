@@ -14,7 +14,7 @@ const JUNTO := Vector3(-0.62, 0, -1.5) # onde fica de pé quem veio com alguém
 const VAO := Rect2(-1.65, -3.2, 0.9, 0.7) # a passagem da porta
 const DE_LONGE := 6.0 # até onde o olhar alcança um objeto do consultório
 # Onde não se pisa: mesa, cadeiras, maca, armário e balança (x, z, largura, profundidade).
-const OBSTACULOS := [Rect2(-0.95, -0.91, 1.9, 0.72), Rect2(-0.3, -1.6, 0.6, 0.6), Rect2(1.25, -1.15, 0.7, 1.5),
+const OBSTACULOS := [Rect2(-0.95, -0.91, 1.9, 0.72), Rect2(-0.3, -1.6, 0.6, 0.6), Rect2(1.3, -0.95, 0.7, 1.95),
 	Rect2(1.6, -2.25, 0.4, 1.0), Rect2(0.88, -2.75, 0.4, 0.5), Rect2(-0.24, -0.02, 0.48, 0.44)]
 const ATRAS_DA_MESA := Vector3(0.0, EM_PE, 0.68)
 const DIST := 1.3
@@ -40,6 +40,9 @@ var pulo := 0.0 # altura acima do chão
 var _subindo := 0.0
 var regua: Node3D # da balança, desce até a cabeça
 var visor: Visor
+var cabeceira: Node3D # da maca
+var cortina: MeshInstance3D
+var maca: Maca # enquanto a pessoa está na maca, ou a caminho dela
 var pesagem: Pesagem # enquanto a pessoa vai à balança, se pesa e volta
 var _aceso := ""
 var _tempo := 0.0
@@ -61,6 +64,10 @@ func esvaziar() -> void:
 		pesagem.desfazer()
 		pesagem.free()
 		pesagem = null
+	if maca:
+		maca.desfazer()
+		maca.free()
+		maca = null
 	if paciente == null:
 		return
 	acender("")
@@ -73,9 +80,9 @@ func esvaziar() -> void:
 func sentar(caso: Dictionary) -> void:
 	esvaziar()
 	expressao = "neutro"
-	var senta: Dictionary = caso.get("acompanhante", caso) # quem veio com alguém fica de pé, ao lado
+	var senta: Dictionary = caso.acompanhante if Pessoa.de_pe(caso) else caso
 	if caso.has("acompanhante"):
-		ao_lado = Pessoa.new(caso)
+		ao_lado = Pessoa.new(caso if Pessoa.de_pe(caso) else caso.acompanhante)
 		add_child(ao_lado)
 		ao_lado.position = JUNTO
 	paciente = Corpo.folha(senta.id)
@@ -91,12 +98,33 @@ func pesar(caso: Dictionary) -> void: # a pessoa deixa a cadeira; quem a mostra 
 		if fora():
 			ir_para(ATRAS_DA_MESA)
 		lugar = ATRAS_DA_MESA
-	if caso.has("acompanhante"):
-		ao_lado = Pessoa.new(caso.acompanhante)
-		add_child(ao_lado)
-		ao_lado.sentar_ja(Transform3D(Basis(), ASSENTO))
-	pesagem = Pesagem.new(caso, unidade.rota(JUNTO if ao_lado else AO_LADO, Pesagem.FRENTE), regua, visor)
+	_fica_na_cadeira(caso)
+	pesagem = Pesagem.new(caso, unidade.rota(JUNTO if Pessoa.de_pe(caso) else AO_LADO, Pesagem.FRENTE), regua, visor)
 	add_child(pesagem)
+
+func deitar(caso: Dictionary) -> void: # quem a mostra até ela voltar para a cadeira é a maca
+	esvaziar()
+	if lugar.z < -0.95 or lugar.x > 0.7: # sai da frente dela
+		if fora():
+			ir_para(ATRAS_DA_MESA)
+		lugar = ATRAS_DA_MESA
+	_fica_na_cadeira(caso)
+	maca = Maca.new(caso, unidade.rota(JUNTO if Pessoa.de_pe(caso) else AO_LADO, Maca.CHEGADA), cabeceira, cortina)
+	add_child(maca)
+
+func _fica_na_cadeira(caso: Dictionary) -> void: # quem veio junto, enquanto a pessoa se pesa ou se deita
+	if not caso.has("acompanhante"):
+		return
+	ao_lado = Pessoa.new(caso.acompanhante)
+	add_child(ao_lado)
+	if Pessoa.de_pe(caso):
+		ao_lado.sentar_ja(Transform3D(Basis(), ASSENTO))
+	else:
+		ao_lado.position = JUNTO
+
+func ir_para_a_maca() -> void: # você, ao lado direito de quem está deitado
+	sentado = false
+	lugar = maca.de_onde()
 
 func levantar() -> void:
 	sentado = false
@@ -187,12 +215,14 @@ func _process(delta: float) -> void:
 		pulo = maxf(pulo + _subindo * delta, 0.0)
 	if sentado:
 		pulo = 0.0
-	cam.position = cam.position.move_toward(lugar + Vector3(0, pulo, 0), delta * (6.0 if sentado else 9.0))
+	cam.position = cam.position.move_toward(lugar + Vector3(0, pulo, 0), delta * (1.6 if maca and maca.mostrando() else 6.0 if sentado else 9.0))
 	var quer := FOV if sentado else FOV_EM_PE
 	if pesagem and pesagem.mostrando():
 		_acompanhar(pesagem.olhar(), delta)
 		var perto := pesagem.zoom(cam.position)
 		quer = perto if perto > 0.0 else quer
+	if maca and (maca.mostrando() or maca.em_exame):
+		_acompanhar(maca.olhar(), delta)
 	abertura = move_toward(abertura, quer, delta * 40.0)
 	cam.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(abertura / 2.0)) * size.y / 180.0))
 	folha.rotation.y = move_toward(folha.rotation.y, deg_to_rad(100.0) if porta_aberta else 0.0, delta * 4.0)
@@ -314,12 +344,23 @@ func _moveis() -> void:
 	minha.rotation_degrees.y = 180
 	util("cadeira", Vector3(0.46, 0.95, 0.46), Vector3(0, 0.5, 0.2), minha.get_children())
 	# maca
-	caixa(Vector3(0.7, 0.14, 1.5), Vector3(1.6, 0.72, -0.4), "4f86c6")
-	caixa(Vector3(0.6, 0.02, 1.0), Vector3(1.6, 0.8, -0.3), "fffdf4")
-	caixa(Vector3(0.5, 0.1, 0.3), Vector3(1.6, 0.84, -0.95), "f7f7f2")
-	for z: float in [-1.05, 0.25]:
-		for x: float in [1.3, 1.9]:
-			caixa(Vector3(0.05, 0.65, 0.05), Vector3(x, 0.33, z), "98a3b3")
+	var partes := [caixa(Vector3(0.62, 0.12, 1.08), Vector3(Maca.X, 0.7, 0.42), "4f86c6"), quadro("lencol", Vector2(0.54, 1.08), Vector3(Maca.X, 0.765, 0.42), Vector3(-90, 0, 0))]
+	cabeceira = Node3D.new() # sobe com quem se deita
+	cabeceira.position = Vector3(Maca.X, 0.7, Maca.QUADRIL)
+	add_child(cabeceira)
+	partes.append_array([caixa(Vector3(0.62, 0.12, 0.84), Vector3(0, 0, -0.42), "4f86c6", cabeceira), quadro("lencol", Vector2(0.54, 0.84), Vector3(0, 0.065, -0.42), Vector3(-90, 0, 0), Vector2.ONE, cabeceira),
+		caixa(Vector3(0.34, 0.07, 0.26), Vector3(0.1, 0.095, -0.68), "f7f7f2", cabeceira)])
+	caixa(Vector3(0.6, 0.05, 1.84), Vector3(Maca.X, 0.615, 0.02), "98a3b3")
+	for z: float in [-0.82, 0.86]:
+		for x: float in [1.38, 1.9]:
+			caixa(Vector3(0.05, 0.6, 0.05), Vector3(x, 0.3, z), "98a3b3")
+	caixa(Vector3(0.36, 0.2, 0.3), Vector3(1.5, 0.1, 0.5), "b9784a") # escadinha
+	util("maca", Vector3(0.66, 0.5, 1.92), Vector3(Maca.X, 0.7, 0.02), partes)
+	# cortina: aberta, fica recolhida na cabeceira
+	caixa(Vector3(0.03, 0.03, Maca.TRILHO + 0.1), Vector3(Maca.CORTINA, 2.2, Maca.CABECEIRA + Maca.TRILHO / 2.0), "c9d0d6")
+	cortina = quadro("cortina", Vector2(1, 1.86), Vector3.ZERO, Vector3(0, -90, 0))
+	(cortina.material_override as StandardMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
+	Maca.puxar(cortina, 0.0)
 	# mesa, com laterais e painel de fundo
 	for x: float in [-0.92, 0.92]:
 		caixa(Vector3(0.05, 0.7, 0.66), Vector3(x, 0.35, -0.55), "955a3b")

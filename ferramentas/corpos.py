@@ -24,13 +24,31 @@ def contorno(im,cor): # um ponto em volta do que está pintado
     a=im.getchannel('A').point(lambda v: 255 if v else 0); w,h=im.size; m=Image.new('L',(w,h))
     for dx,dy in ((0,1),(1,0),(0,-1),(-1,0)): q=Image.new('L',(w,h)); q.paste(a,(dx,dy)); m=ImageChops.lighter(m,q)
     o=Image.new('RGBA',(w,h)); o.paste(cor,(0,0),ImageChops.subtract(m,a)); return o
+def girado(q): # a mesma peça, deitada: cada ponto roda em torno de um lugar do corpo antes de virar desenho
+    if not T.giro: return tuple(q)
+    a,(px,py),(dx,dy),_=T.giro; c,s=math.cos(math.radians(a)),math.sin(math.radians(a)); x,y=q[0]-px,q[1]-py; return (dx+x*c+y*s,dy-x*s+y*c)
+def nova(tam=None): return Image.new('RGBA',T.giro[3] if T.giro else tam or (W,H))
 class T: # uma peça: pinta sem contorno e depois ganha um, de um ponto
-    def __init__(s,tam=None): s.i=Image.new('RGBA',tam or (W,H)); s.d=ImageDraw.Draw(s.i)
-    def P(s,pts,c): s.d.polygon([tuple(q) for q in pts],fill=C[c])
-    def L(s,pts,c,w=1): s.d.line([tuple(q) for q in pts],fill=C[c],width=w)
-    def E(s,x0,y0,x1,y1,c): s.d.ellipse((x0,y0,x1,y1),fill=C[c])
-    def R(s,x0,y0,x1,y1,c): s.d.rectangle((x0,y0,x1,y1),fill=C[c])
+    giro=None # (graus contra o relógio, ponto do corpo, onde ele fica, tamanho do quadro)
+    def __init__(s,tam=None): s.i=nova(tam); s.d=ImageDraw.Draw(s.i)
+    def P(s,pts,c): s.d.polygon([girado(q) for q in pts],fill=C[c])
+    def L(s,pts,c,w=1): s.d.line([girado(q) for q in pts],fill=C[c],width=w)
+    def E(s,x0,y0,x1,y1,c):
+        if T.giro: s.d.polygon([girado(((x0+x1)/2+(x1-x0)/2*math.cos(k*math.pi/12),(y0+y1)/2+(y1-y0)/2*math.sin(k*math.pi/12))) for k in range(24)],fill=C[c])
+        else: s.d.ellipse((x0,y0,x1,y1),fill=C[c])
+    def R(s,x0,y0,x1,y1,c):
+        if T.giro: s.d.polygon([girado(q) for q in ((x0,y0),(x1,y0),(x1,y1),(x0,y1))],fill=C[c])
+        else: s.d.rectangle((x0,y0,x1,y1),fill=C[c])
     def em(s,tela,borda='o'): tela.alpha_composite(contorno(s.i,C[borda])); tela.alpha_composite(s.i)
+class Risco: # os detalhes que vão direto na tela (óculos, brinco, suor), também girados
+    def __init__(s,tela): s.d=ImageDraw.Draw(tela)
+    def line(s,pts,fill,width=1): s.d.line([girado(q) for q in pts],fill=fill,width=width)
+    def polygon(s,pts,fill): s.d.polygon([girado(q) for q in pts],fill=fill)
+    def ellipse(s,b,fill): s.polygon([((b[0]+b[2])/2+(b[2]-b[0])/2*math.cos(k*math.pi/12),(b[1]+b[3])/2+(b[3]-b[1])/2*math.sin(k*math.pi/12)) for k in range(24)],fill) if T.giro else s.d.ellipse(b,fill=fill)
+    def rectangle(s,b,fill): s.polygon([(b[0],b[1]),(b[2],b[1]),(b[2],b[3]),(b[0],b[3])],fill) if T.giro else s.d.rectangle(b,fill=fill)
+    def rounded_rectangle(s,b,r,outline):
+        if T.giro: s.line([(b[0]+1,b[1]),(b[2]-1,b[1]),(b[2],b[1]+1),(b[2],b[3]-1),(b[2]-1,b[3]),(b[0]+1,b[3]),(b[0],b[3]-1),(b[0],b[1]+1),(b[0]+1,b[1])],outline)
+        else: s.d.rounded_rectangle(b,r,outline=outline)
 def estampa(p,t):
     r=p.get('roupa'); px=t.i.load(); pano={C[c] for c in ('b','bl','bd')}
     for y in range(74,134):
@@ -40,11 +58,11 @@ def estampa(p,t):
                 if r=='time' and (x-18)%14<6 and y>76: px[x,y]=C['v']
     if p.get('manchas'):
         for x,y,k in ((34,88,4),(58,98,3),(44,112,4),(62,120,3)): t.E(x,y,x+k,y+k-1,'w')
-def costas(p,passo=0,sentado=False):
-    tela=Image.new('RGBA',(W,H)); d=ImageDraw.Draw(tela); cab=p.get('cabelo','coque')
+def costas(p,passo=0,sentado=False,um_braco=False): # um_braco: deitado de lado, o de baixo não se vê
+    tela=nova(); d=Risco(tela); cab=p.get('cabelo','coque')
     bracos_soltos(d,0 if sentado else passo)
-    if sentado: # os antebraços estão no colo
-        for x in (0,1): d.polygon([(95-a if x else a,b) for a,b in ((0,108),(9,116),(21,121),(21,150),(0,150))],fill=(0,0,0,0))
+    if sentado or um_braco: # os antebraços estão no colo
+        for x in (0,1)[:1 if um_braco else 2]: d.polygon([(95-a if x else a,b) for a,b in (((0,96),(9,104),(21,109)) if um_braco else ((0,108),(9,116),(21,121)))+((21,150),(0,150))],fill=(0,0,0,0))
         tela.alpha_composite(contorno(tela,C['o']))
     t=T(); t.P([(40,65),(25,71),(17,78),(15,91),(20,108),(21,133),(75,133),(76,108),(81,91),(79,78),(71,71),(56,65)],'b')
     t.P([(66,70),(71,71),(79,78),(81,91),(76,108),(75,133),(66,133),(68,100)],'bd'); t.P([(25,71),(18,78),(16,90),(22,88),(32,73)],'bl')
@@ -87,18 +105,21 @@ def costas(p,passo=0,sentado=False):
 def braco(p,angulo): # de lado, preso no ombro; o cotovelo dobra um pouco e mais quando o braço vai à frente
     a=math.radians(angulo); f=a+math.radians(10+max(angulo,0)*.7); o=(46,80); c=(o[0]+27*math.sin(a),o[1]+27*math.cos(a)); m=(c[0]+26*math.sin(f),c[1]+26*math.cos(f))
     t=T(); mao=(m[0]+5*math.sin(f),m[1]+5*math.cos(f)); t.E(mao[0]-5,mao[1]-6,mao[0]+5,mao[1]+6,'s')
-    membro(t,o,c,7.5,6.8,'b','bd','bl'); t.E(o[0]-7,o[1]-8,o[0]+7,o[1]+6,'b'); t.E(c[0]-6.5,c[1]-6.5,c[0]+6.5,c[1]+6.5,'b'); membro(t,c,m,6.6,5.4,'b','bd','bl')
+    membro(t,o,c,7.5,6.8,'b','bd','bl'); t.E(o[0]-7,o[1]-8,o[0]+7,o[1]+6,'b'); t.E(c[0]-6.5,c[1]-6.5,c[0]+6.5,c[1]+6.5,'b'); membro(t,c,m,6.6,5.4,*(('s','sh','sl') if p.get('roupa')=='avental' else ('b','bd','bl')))
+    if p.get('roupa')=='avental': membro(t,o,corta(o,c,1.02),7.6,7.6,'b','bd','bl'); return t
     n=(math.cos(f),-math.sin(f)); t.L([(m[0]-5*n[0],m[1]-5*n[1]),(m[0]+5*n[0],m[1]+5*n[1])],'bo'); return t
 def membro(t,a,b,ra,rb,cor,sombra,luz=None): # uma peça comprida que afina: sombra atrás, luz na frente
     d=math.hypot(b[0]-a[0],b[1]-a[1]) or 1; n=((b[1]-a[1])/d,-(b[0]-a[0])/d); g=lambda q,r: (q[0]+n[0]*r,q[1]+n[1]*r)
     t.P([g(a,-ra),g(a,ra),g(b,rb),g(b,-rb)],cor); t.P([g(a,-ra),g(a,-ra*.35),g(b,-rb*.3),g(b,-rb)],sombra)
     if luz: t.L([g(a,ra*.62),g(b,rb*.62)],luz)
 def braco_no_colo(p):
-    t=T(); t.E(66,110,78,120,'s'); t.P([(39,78),(46,72),(53,79),(54,98),(68,109),(68,119),(46,114),(39,100)],'b'); t.P([(39,78),(42,76),(43,102),(50,114),(44,112),(38,100)],'bd'); t.L([(51,82),(51,98),(66,110)],'bl'); return t
+    t=T(); t.E(66,110,78,120,'s'); t.P([(39,78),(46,72),(53,79),(54,98),(68,109),(68,119),(46,114),(39,100)],'b'); t.P([(39,78),(42,76),(43,102),(50,114),(44,112),(38,100)],'bd'); t.L([(51,82),(51,98),(66,110)],'bl')
+    if p.get('roupa')=='avental': t.P([(47,97),(55,97),(69,109),(69,119),(50,116),(44,108)],'s'); t.P([(44,108),(50,116),(69,119),(60,119),(46,115)],'sh'); t.L([(43,99),(55,96)],'bo')
+    return t
 def braco_no_rosto(p):
     t=T(); t.P([(39,78),(46,72),(53,80),(56,98),(60,72),(67,74),(64,108),(54,112),(42,104)],'b'); t.P([(39,78),(42,76),(45,102),(54,112),(42,104)],'bd'); t.P([(60,72),(58,52),(63,46),(68,50),(68,74)],'s'); t.L([(61,52),(62,60)],'sh'); return t
 def lado(p,angulo=0,sentado=False,de_la=None): # olhando para a direita; devolve o braço de lá e o resto
-    atras=Image.new('RGBA',(W,H)); tela=Image.new('RGBA',(W,H)); cab=p.get('cabelo','coque'); r=p.get('roupa'); homem=p.get('homem',False)
+    atras=nova(); tela=nova(); cab=p.get('cabelo','coque'); r=p.get('roupa'); homem=p.get('homem',False)
     if not sentado and not p.get('mao_no_rosto'): braco(p,-angulo if de_la is None else de_la).em(atras)
     b=5 if p.get('largo') else 0
     t=T(); t.P([(41,64),(34,70),(28,80),(26,96),(29,112),(29,133),(66+b//2,133),(68+b,114),(68+b,100),(66,84),(60,71),(54,65)],'b')
@@ -123,9 +144,9 @@ def lado(p,angulo=0,sentado=False,de_la=None): # olhando para a direita; devolve
     t.R(59,33,63,36,'w'); t.R(61,33,63,36,'i'); t.L([(57,33),(59,31),(64,31)],'o'); t.L([(58,37),(62,37)],'sh'); t.L([(56,28),(60,27),(64,28)],'h'); t.L([(57,40),(60,41)],'sh')
     if p.get('rugas'): t.L([(56,22),(62,23)],'sh'); t.L([(54,34),(52,36)],'sh'); t.L([(59,45),(60,49)],'sh')
     t.em(tela)
-    if p.get('barba'): t=T(); t.P([(45,42),(50,45),(58,46),(63,47),(66,48),(62,51),(67,53),(66,59),(57,61),(48,56),(43,48)],'h'); t.L([(52,50),(54,54)],'hl'); t.L([(58,53),(60,57)],'hl'); tela.alpha_composite(t.i); q=ImageDraw.Draw(tela); q.line([(63,51),(67,51)],fill=C['lip'],width=1)
+    if p.get('barba'): t=T(); t.P([(45,42),(50,45),(58,46),(63,47),(66,48),(62,51),(67,53),(66,59),(57,61),(48,56),(43,48)],'h'); t.L([(52,50),(54,54)],'hl'); t.L([(58,53),(60,57)],'hl'); tela.alpha_composite(t.i); q=Risco(tela); q.line([(63,51),(67,51)],fill=C['lip'],width=1)
     if p.get('bigode'): t=T(); t.P([(58,48),(62,46),(68,46),(69,49),(62,50)],'h'); tela.alpha_composite(t.i)
-    q=ImageDraw.Draw(tela)
+    q=Risco(tela)
     if p.get('suor'): [q.line([(x,y),(x,y+3)],fill=C['t']) for x,y in ((58,24),(53,44),(62,40))]
     # cabelo
     t=T()
@@ -154,7 +175,7 @@ def lado(p,angulo=0,sentado=False,de_la=None): # olhando para a direita; devolve
     if cab=='bone':
         t=T(); t.P([(65,24),(63,13),(54,7),(42,6),(32,11),(27,24),(46,27)],'cap'); t.P([(32,11),(27,24),(36,26),(37,9)],'capd'); t.P([(60,21),(80,25),(80,28),(62,27)],'capd'); t.em(tela)
     if cab=='lenco': t=T(); t.P([(28,28),(16,24),(14,32),(27,36)],'lk'); t.P([(27,34),(17,42),(20,50),(29,38)],'lkd'); t.em(tela)
-    q=ImageDraw.Draw(tela)
+    q=Risco(tela)
     if p.get('oculos'): q.rounded_rectangle((57,30,66,39),2,outline=C['ocu']); q.line([(56,33),(46,34)],fill=C['ocu'])
     if not homem and not p.get('sem_joias') and cab not in ('chanel','solto','trancas'): q.rectangle((46,43,47,44),fill=C['gold'])
     (braco_no_rosto(p) if p.get('mao_no_rosto') else braco_no_colo(p) if sentado else braco(p,angulo)).em(tela)
@@ -172,6 +193,7 @@ def dobra(q,a): # quadril e tornozelo dados, onde fica o joelho (sempre para a f
     return (q[0]+COXA*math.sin(f),q[1]+COXA*math.cos(f))
 def sapato(t,p,a,giro,longe): # de lado; giro positivo levanta a ponta
     r=math.radians(-giro); g=lambda x,y:(a[0]+x*math.cos(r)-y*math.sin(r),a[1]+x*math.sin(r)+y*math.cos(r)); c,e=('zd','zd') if longe else ('z','zd'); tipo=p.get('calcado','tenis')
+    if tipo=='descalco': k='sh' if longe else 's'; t.P([g(-6,-4),g(5,-4),g(9,3),g(17,7),g(20,10),g(19,13),g(-7,13),g(-8,7)],k); t.L([g(-6,12),g(18,12)],'sh'); t.L([g(16,9),g(19,10)],'sd'); return
     if tipo=='chinelo': t.P([g(-6,-4),g(5,-4),g(10,5),g(18,8),g(18,11),g(-7,11)],'sh' if longe else 's'); t.P([g(-8,11),g(20,11),g(20,13),g(-8,13)],c); t.L([g(5,3),g(12,10)],c,3); return
     t.P([g(-7,-3),g(6,-3),g(10,3),g(18,6),g(21,10),g(20,13),g(-8,13)],c); t.P([g(-7,-3),g(-3,-3),g(-3,13),g(-8,13)],e)
     if tipo=='tenis': t.P([g(-8,10.5),g(21,10.5),g(20,13),g(-8,13)],'sola'); t.L([g(8,1),g(12,4)],'sola')
@@ -249,6 +271,7 @@ def de_frente(p,tronco,h,pes,c=.2,encurta=0,inclina=0,costas=False,abre=0,sentad
         else:
             t.P([(a[0]-6,a[1]-3),(a[0]+6,a[1]-3),(a[0]+8,a[1]+comp-6),(a[0]+8,a[1]+comp),(a[0]-8,a[1]+comp),(a[0]-8,a[1]+comp-6)],z1); t.P([(a[0]+2,a[1]-3),(a[0]+6,a[1]-3),(a[0]+8,a[1]+comp-6),(a[0]+8,a[1]+comp),(a[0]+3,a[1]+comp)],'zd')
             if tipo=='tenis': t.R(a[0]-8,a[1]+comp-2,a[0]+8,a[1]+comp,'sola'); (not costas) and [t.L([(a[0]-3,a[1]+y),(a[0]+3,a[1]+y)],'sola') for y in (1,4)]
+            elif tipo=='descalco' and not costas: [t.L([(a[0]+x,a[1]+comp-3),(a[0]+x,a[1]+comp)],'zd') for x in (-4,-1,2,5)]
             elif tipo=='sapatilha' and not costas: t.P([(a[0]-5,a[1]-4),(a[0]+5,a[1]-4),(a[0]+4,a[1]+comp-9),(a[0]-4,a[1]+comp-9)],s1)
         if sola: t.P([(a[0]-7,a[1]+comp-sola),(a[0]+7,a[1]+comp-sola),(a[0]+7,a[1]+comp),(a[0]-7,a[1]+comp)],'zd')
         t.em(tela)

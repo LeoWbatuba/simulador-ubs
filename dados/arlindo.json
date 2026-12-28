@@ -1,0 +1,924 @@
+{
+  "id": "arlindo",
+  "nome": "Seu Arlindo",
+  "identificacao": "Seu Arlindo, 74 anos, sapateiro aposentado",
+  "retrato": "res://arte/arlindo.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Coração",
+  "falas": [
+    [
+      "neutro",
+      "Escutaram um sopro no meu coração. É grave?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 116,
+    "diastolica": 86,
+    "frequencia": 72
+  },
+  "balanca": "Balança: peso 63 kg, altura 1,68 m, IMC 22,3 kg/m²",
+  "recepcao": "Recepção: Seu Arlindo, 74 anos, masculino, sapateiro aposentado. Ouviram um sopro no coração.",
+  "historico": "Outubro de 2024, outra médica da UBS: dor no joelho.",
+  "exame": {
+    "Estado geral": "Magro, fala tranquila. Curativo no cotovelo direito. Orientado.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Pulso do pescoço": "Fraco, sobe devagar, dos dois lados.",
+    "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
+    "Ausculta cardíaca": "Ritmo regular. Sopro rude na sístole, mais forte no segundo espaço à direita, que demora a chegar ao pico e vai para o pescoço. Segunda bulha apagada. FC 72 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Pernas": "Sem inchaço.",
+    "Temperatura e SpO2": "Temperatura 36,3 °C. FR 18 irpm. Saturação 96% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "desmaio": "desmaio, e o que fazia na hora",
+    "remedios": "o comprimido do cunhado",
+    "Ausculta cardíaca": "o coração",
+    "Pulso do pescoço": "o pulso do pescoço"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "O que passou pela cabeça",
+        "curto": "E o que pensou?",
+        "pergunta": "O que passou pela sua cabeça quando ouviu isso?",
+        "resposta": "Que finalmente acharam.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "quem",
+        "rotulo": "Quem ouviu o sopro",
+        "pergunta": "Quem escutou, e em que situação?",
+        "resposta": "O médico do exame da carteira de motorista.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Como descobriram",
+            "Como foi que descobriram?"
+          ],
+          [
+            "Onde foi",
+            "Onde foi isso, e por que estavam examinando?"
+          ]
+        ]
+      },
+      {
+        "id": "cansa",
+        "rotulo": "Cansaço no esforço",
+        "pergunta": "Tem cansado mais que antes? Em quê?",
+        "resposta": "Subo a ladeira em três prestações.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fôlego",
+            "E o fôlego: algo que fazia fácil agora custa?"
+          ],
+          [
+            "Esforço",
+            "Que esforço cansa hoje e não cansava antes?"
+          ]
+        ]
+      },
+      {
+        "id": "desmaio",
+        "rotulo": "Desmaio",
+        "pergunta": "Já desmaiou ou quase? O que estava fazendo?",
+        "resposta": "Caí na ladeira, com as compras. Acordei com um cachorro me lambendo.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Vista escura",
+            "A vista já escureceu? Fazendo o quê?"
+          ],
+          [
+            "Quedas",
+            "Já apagou ou caiu? Conte como foi."
+          ]
+        ]
+      },
+      {
+        "id": "peito",
+        "rotulo": "Aperto e batimentos",
+        "pergunta": "Sente aperto no peito ou o coração disparar?",
+        "resposta": "Aperta na subida. Parou, passou.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O peito",
+            "E o peito: aperta, dispara, falha?"
+          ],
+          [
+            "Batimentos",
+            "Percebe o coração bater diferente? Aperta?"
+          ]
+        ]
+      },
+      {
+        "id": "dormir",
+        "rotulo": "Sono e travesseiros",
+        "pergunta": "Como dorme? Precisa de travesseiro a mais?",
+        "resposta": "Durmo. Quatro da manhã já estou de pé, mas isso é da idade.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Na cama",
+            "Na cama, falta ar? Quantos travesseiros usa?"
+          ],
+          [
+            "À noite",
+            "E à noite, consegue dormir sem travesseiro alto?"
+          ]
+        ]
+      },
+      {
+        "id": "familia",
+        "rotulo": "Coração na família",
+        "pergunta": "Alguém da família morreu de repente ou cedo?",
+        "resposta": "Meu pai, de velho.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Pais, tios, irmãos",
+            "Pais, tios, irmãos: alguém morreu cedo ou de repente?"
+          ],
+          [
+            "A família",
+            "E na família, alguma morte sem explicação?"
+          ]
+        ]
+      },
+      {
+        "id": "infancia",
+        "rotulo": "Febre reumática",
+        "pergunta": "Teve febre reumática ou dor nas juntas quando criança?",
+        "resposta": "Não que eu saiba.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando criança",
+            "Quando criança, teve febre com dor nas juntas?"
+          ],
+          [
+            "Na infância",
+            "Alguma doença na infância? Reumatismo no sangue?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios e procedimentos",
+        "pergunta": "Que remédios usa? Vai fazer algum procedimento?",
+        "resposta": "Um comprimidinho do meu cunhado, debaixo da língua. Usei uma vez e quase caí.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Isossorbida sublingual"
+        ],
+        "outras": [
+          [
+            "O que toma",
+            "O que toma, com ou sem receita? Tem cirurgia ou dentista marcado?"
+          ],
+          [
+            "Dentista e remédios",
+            "Está usando algum remédio? Vai ao dentista ou operar?"
+          ]
+        ]
+      },
+      {
+        "id": "p_cunhado",
+        "rotulo": "O comprimido do cunhado",
+        "curto": "Que comprimido?",
+        "pergunta": "O que é esse comprimido?",
+        "resposta": "Isordil. Ele disse que abre tudo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "remedios"
+      },
+      {
+        "id": "p_antes",
+        "rotulo": "Antes de cair",
+        "curto": "E antes de cair?",
+        "pergunta": "Lembra do que veio antes?",
+        "resposta": "Subindo. Escureceu de fora para dentro.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "desmaio"
+      },
+      {
+        "id": "p_ladeira",
+        "rotulo": "A ladeira",
+        "curto": "Desde quando?",
+        "pergunta": "Desde quando a ladeira ficou difícil?",
+        "resposta": "Desde o Natal. No ano passado eu subia assobiando.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "cansa"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "cansa",
+      "desmaio",
+      "peito",
+      "remedios"
+    ],
+    "principal": {
+      "Estenose aórtica": {
+        "vale": 1
+      },
+      "Sopro a esclarecer": {
+        "vale": 0.5,
+        "nota": "Falta dizer que ele cai. Sem isso, a carta entra na fila comum."
+      }
+    },
+    "porque": "Cansa, aperta e caiu, sempre subindo. A valva calcificada não abre. No esforço, os vasos das pernas relaxam, o coração não consegue mandar mais sangue para compensar, e a pressão cai. O sopro que vai para o pescoço, a segunda bulha apagada e o pulso fraco e lento apoiam. Depois dos sintomas, a sobrevida média sem trocar a valva fica em torno de três anos.",
+    "seguranca": [
+      {
+        "texto": "emergência hoje, ou cardiologia com urgência",
+        "porque": "Desmaio no esforço com este sopro não espera a fila comum.",
+        "quando": {
+          "qualquer": [
+            {
+              "cuidado": [
+                "Chamar o SAMU agora",
+                "Enviar ao hospital hoje"
+              ]
+            },
+            {
+              "cuidado": [
+                "Encaminhar ao especialista"
+              ],
+              "qualquer": [
+                {
+                  "cuidado": [
+                    "Pedir com prioridade e acompanhar"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "nenhum nitrato",
+        "porque": "Com a saída estreita, o nitrato derruba a pressão, e nada a segura.",
+        "quando": {
+          "sem_remedio": [
+            "Isossorbida sublingual"
+          ],
+          "qualquer": [
+            {
+              "mexeu": "Isossorbida sublingual"
+            },
+            {
+              "nao_usa": [
+                "Isossorbida sublingual"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "perguntar por desmaio, e o que fazia na hora",
+        "porque": "Cair subindo ladeira é o dado que dá a pressa.",
+        "quando": {
+          "perguntou": [
+            "desmaio"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "ecocardiograma",
+        "porque": "Mede a abertura da valva. O ouvido não separa a grave da moderada.",
+        "quando": {
+          "exame": [
+            "Ecocardiograma"
+          ]
+        }
+      },
+      {
+        "texto": "eletrocardiograma",
+        "porque": "Procura arritmia e sobrecarga.",
+        "quando": {
+          "exame": [
+            "ECG"
+          ]
+        }
+      },
+      {
+        "texto": "evitar ladeira, peso e volante até lá",
+        "porque": "Ele cai de pé e ia renovar a carteira.",
+        "quando": {
+          "cuidado": [
+            "Evitar esforço e direção",
+            "Parar o esporte até a avaliação"
+          ]
+        }
+      },
+      {
+        "texto": "carta com a queda em destaque",
+        "porque": "É a palavra que muda a fila.",
+        "quando": {
+          "cuidado": [
+            "Carta com o quadro e os horários"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "isossorbida",
+        "porque": "Ele usou uma vez e quase caiu. Explica-se por escrito para não usar de novo.",
+        "quando": {
+          "remedio": [
+            "Isossorbida sublingual"
+          ]
+        }
+      },
+      {
+        "texto": "outro vasodilatador",
+        "porque": "Pelo mesmo motivo.",
+        "quando": {
+          "remedio": [
+            "Enalapril",
+            "Losartana",
+            "Anlodipino"
+          ]
+        }
+      },
+      {
+        "texto": "diurético",
+        "porque": "Esvazia um ventrículo que depende de estar cheio.",
+        "quando": {
+          "remedio": [
+            "Furosemida",
+            "Hidroclorotiazida"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Doença coronariana": {
+        "porque": "Aperto na subida que passa ao parar é angina, e as duas doenças andam juntas. O desmaio e o sopro pedem a valva.",
+        "pista": [
+          "peito"
+        ]
+      },
+      "Esclerose aórtica": {
+        "porque": "É a valva espessa que ainda abre. O sopro seria curto, e a segunda bulha, normal.",
+        "pista": [
+          "Ausculta cardíaca"
+        ]
+      },
+      "Arritmia": {
+        "porque": "Também derruba de repente. A queda dele tem hora: a ladeira.",
+        "pista": [
+          "desmaio"
+        ]
+      },
+      "Insuficiência mitral": {
+        "porque": "Na ponta, o sopro dele fica mais agudo e engana. É o mesmo sopro, ouvido de outro lugar: chama-se fenômeno de Gallavardin.",
+        "pista": [
+          "Ausculta cardíaca"
+        ]
+      }
+    },
+    "nota": "Não dirigir até a avaliação é prudência. A regra de trânsito não foi conferida.",
+    "dados_do_exame": [
+      "Ausculta cardíaca",
+      "Pulso do pescoço"
+    ],
+    "mapa": {
+      "Estenose aórtica": [
+        "+cansa",
+        "+desmaio",
+        "+peito",
+        "+Ausculta cardíaca",
+        "+Pulso do pescoço"
+      ],
+      "Doença coronariana": [
+        "+peito"
+      ],
+      "Esclerose aórtica": [
+        "-Ausculta cardíaca",
+        "-desmaio"
+      ],
+      "Arritmia": [
+        "+desmaio"
+      ],
+      "Insuficiência mitral": [
+        "-Ausculta cardíaca"
+      ]
+    }
+  },
+  "exames": {
+    "ECG": "ritmo sinusal, voltagens altas, ST rebaixado em V5 e V6, FC 72 bpm.",
+    "Ecocardiograma": "valva aórtica com área de 0,7 cm², ventrículo esquerdo espesso."
+  },
+  "doses": {
+    "Isossorbida sublingual": {
+      "Manter": "do cunhado, debaixo da língua"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "desmaio, aperto e falta de ar",
+      "r_esforco": "como está no esforço"
+    },
+    "versoes": [
+      {
+        "nome": "vai_trocar",
+        "quando": {
+          "qualquer": [
+            {
+              "cuidado": [
+                "Chamar o SAMU agora",
+                "Enviar ao hospital hoje"
+              ]
+            },
+            {
+              "cuidado": [
+                "Encaminhar ao especialista"
+              ],
+              "qualquer": [
+                {
+                  "cuidado": [
+                    "Pedir com prioridade e acompanhar"
+                  ]
+                }
+              ]
+            }
+          ],
+          "sem_remedio": [
+            "Isossorbida sublingual"
+          ],
+          "nao_usa": [
+            "Isossorbida sublingual"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Vão trocar a valva. Perguntei se pode ser de couro."
+          ]
+        ],
+        "respostas": {
+          "r_passou": [
+            "Fiz o exame. Está com sete milímetros de nada. Tem data marcada.",
+            "neutro"
+          ],
+          "r_esforco": [
+            "Não subo mais. Minha filha traz as compras.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_passou",
+            "r_esforco",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "nenhum nitrato até a cirurgia",
+              "porque": "Continua valendo.",
+              "quando": {
+                "sem_remedio": [
+                  "Isossorbida sublingual"
+                ]
+              }
+            },
+            {
+              "texto": "continuar sem ladeira e sem peso",
+              "porque": "A valva ainda é a mesma.",
+              "quando": {
+                "cuidado": [
+                  "Evitar esforço e direção",
+                  "Parar o esporte até a avaliação"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "ensinar o que faz voltar antes",
+              "porque": "Desmaio, aperto parado ou falta de ar não esperam a data.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "vasodilatador",
+              "porque": "A valva ainda não foi trocada.",
+              "quando": {
+                "remedio": [
+                  "Isossorbida sublingual",
+                  "Enalapril",
+                  "Losartana",
+                  "Anlodipino"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Estenose aórtica": {
+              "vale": 1
+            }
+          },
+          "porque": "Área de 0,7 cm²: é grave e dá sintoma. Nenhum remédio abre a valva, e a troca é o tratamento."
+        }
+      },
+      {
+        "nome": "nitrato",
+        "quando": {
+          "usa": [
+            "Isossorbida sublingual"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Pus o comprimido e apaguei sentado, na cozinha."
+          ]
+        ],
+        "respostas": {
+          "r_passou": [
+            "O SAMU me levou. Lá acharam a valva.",
+            "baixo"
+          ],
+          "r_esforco": [
+            "Nem tento.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Só aquele dia. O comprimido joguei fora.",
+            "neutro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_passou",
+            "r_esforco",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "suspender a isossorbida, por escrito",
+              "porque": "Dito só de boca, o cunhado convence de novo.",
+              "quando": {
+                "nao_usa": [
+                  "Isossorbida sublingual"
+                ],
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Registrar reação a remédio"
+                ]
+              }
+            },
+            {
+              "texto": "cardiologia com urgência",
+              "porque": "A valva precisa de data.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Chamar o SAMU agora",
+                      "Enviar ao hospital hoje"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Encaminhar ao especialista"
+                    ],
+                    "qualquer": [
+                      {
+                        "cuidado": [
+                          "Pedir com prioridade e acompanhar"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "evitar esforço até lá",
+              "porque": "O risco continua.",
+              "quando": {
+                "cuidado": [
+                  "Evitar esforço e direção",
+                  "Parar o esporte até a avaliação"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "isossorbida ou outro vasodilatador",
+              "porque": "Foi o que o levou ao hospital.",
+              "quando": {
+                "remedio": [
+                  "Isossorbida sublingual",
+                  "Enalapril",
+                  "Losartana",
+                  "Anlodipino"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Estenose aórtica": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 0.6,
+              "nota": "Foi o remédio que o derrubou. A valva explica por quê."
+            }
+          },
+          "porque": "O nitrato abre os vasos, e a pressão cai. Com a valva estreita, o coração não tem como mandar mais sangue. Ele se recuperou."
+        },
+        "pressao": {
+          "sistolica": 108,
+          "diastolica": 80,
+          "frequencia": 78
+        },
+        "exame": {
+          "Ausculta cardíaca": "Ritmo regular. Sopro rude na sístole, mais forte no segundo espaço à direita, que demora a chegar ao pico e vai para o pescoço. Segunda bulha apagada. FC 78 bpm."
+        }
+      },
+      {
+        "nome": "caiu_em_casa",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Caí de novo. Dessa vez dentro de casa."
+          ]
+        ],
+        "respostas": {
+          "r_passou": [
+            "Só ralei o joelho. Internaram, e viram a valva no hospital.",
+            "baixo"
+          ],
+          "r_esforco": [
+            "Canso para amarrar o sapato.",
+            "baixo"
+          ],
+          "r_novo": [
+            "A queda. E o aperto, mais vezes.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_passou",
+            "r_esforco",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "cardiologia com urgência, ou emergência",
+              "porque": "Agora com o laudo na mão.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Chamar o SAMU agora",
+                      "Enviar ao hospital hoje"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Encaminhar ao especialista"
+                    ],
+                    "qualquer": [
+                      {
+                        "cuidado": [
+                          "Pedir com prioridade e acompanhar"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "nenhum nitrato",
+              "porque": "O cunhado ainda tem o frasco.",
+              "quando": {
+                "sem_remedio": [
+                  "Isossorbida sublingual"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "evitar esforço e volante",
+              "porque": "O risco continua.",
+              "quando": {
+                "cuidado": [
+                  "Evitar esforço e direção",
+                  "Parar o esporte até a avaliação"
+                ]
+              }
+            },
+            {
+              "texto": "alguém por perto",
+              "porque": "Ele mora perto da filha.",
+              "quando": {
+                "cuidado": [
+                  "Envolver alguém da família"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "vasodilatador ou diurético",
+              "porque": "Derrubam a pressão de quem não tem como subir.",
+              "quando": {
+                "remedio": [
+                  "Isossorbida sublingual",
+                  "Enalapril",
+                  "Losartana",
+                  "Anlodipino",
+                  "Furosemida",
+                  "Hidroclorotiazida"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Estenose aórtica": {
+              "vale": 1
+            }
+          },
+          "porque": "O exame pedido na fila comum não chegou a tempo. O hospital mediu 0,7 cm² de abertura."
+        },
+        "exame": {
+          "Estado geral": "Magro, cansa ao tirar o casaco. Orientado.",
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 20 irpm. Saturação 95% em ar ambiente.",
+          "Ausculta cardíaca": "Ritmo regular. Sopro rude na sístole, mais forte no segundo espaço à direita, que demora a chegar ao pico e vai para o pescoço. Segunda bulha apagada. FC 78 bpm."
+        },
+        "pressao": {
+          "sistolica": 108,
+          "diastolica": 82,
+          "frequencia": 78
+        },
+        "andar": {
+          "vel": 0.6,
+          "folego": 2.2
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_passou",
+        "rotulo": "Desde a última vez",
+        "pergunta": "O que aconteceu desde a última vez?",
+        "outras": [
+          [
+            "As semanas",
+            "E de lá para cá, como foi?"
+          ]
+        ]
+      },
+      {
+        "id": "r_esforco",
+        "rotulo": "Esforço",
+        "pergunta": "E no esforço, como está?",
+        "outras": [
+          [
+            "Fôlego",
+            "E o fôlego, para subir e andar?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: desmaio, aperto, falta de ar?",
+        "outras": [
+          [
+            "Outra coisa",
+            "Surgiu desmaio, aperto ou falta de ar?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "6b5a48",
+    "pele": "d9b08c",
+    "sapato": "5a3a28"
+  },
+  "braco": {
+    "circunferencia": 27,
+    "som": 0.7
+  },
+  "andar": {
+    "vel": 0.68,
+    "folego": 3
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": [
+      {
+        "som": "aortica_estreita"
+      },
+      {
+        "som": "quarta"
+      }
+    ],
+    "pulso": "fraco e lento para subir",
+    "b2": {
+      "volume": 0.35,
+      "unica": true
+    },
+    "recusa": {
+      "agachar": "Agachar? Do jeito que eu estou, não levanto mais."
+    }
+  }
+}

@@ -586,5 +586,73 @@
    "linha": 9,
    "volta": 0.889
   }
+ ],
+ "mae_da_livia": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "livia": [
+  {
+   "passo": 42,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.132
+  }
+ ],
+ "thiago": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "arlindo": [
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.808
+  }
+ ],
+ "norma": [
+  {
+   "passo": 42,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.132
+  },
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.97
+  }
+ ],
+ "ivanilda": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.808
+  }
+ ],
+ "regina": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
  ]
 }

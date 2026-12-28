@@ -4,17 +4,23 @@ Atualizado em 28 de dezembro de 2026. Entregue uma versão jogável depois de ca
 
 ## Onde o trabalho parou
 
-Em 28 de dezembro de 2026 entraram a rua, as duas farmácias com estoque e sacola, a TV da recepção e o bebedouro, feitos por outra pessoa no ramo `feat/rua` e juntados aos 33 pacientes. Os quatro testes passam inteiros, e um jogo salvo de antes da farmácia abre com o estoque inicial.
+Ordem pedida por Leonardo em 28/12, à noite: **exame físico primeiro**, depois as marchas.
 
-Espaço agora é o pulo, e F senta os dois de uma vez. A adrenalina é aplicada na hora, sai da prateleira e não vai ao balcão.
+Pronto em 28/12: a **ausculta cardíaca**. A pessoa vai à maca, troca de roupa atrás da cortina, deita, vira de lado, senta, inclina e fica em pé. Você põe o estetoscópio em sete lugares, troca de peça, pede manobras, sente o pulso e descreve o que ouviu. Todos os pacientes têm um coração próprio, e entraram os seis do lote 12.
 
-Ordem pedida por Leonardo em 28/12, à noite: **exame físico primeiro**. Ausculta cardíaca completa, com focos, sopros e o paciente na maca; depois ausculta pulmonar, percussão e o resto do exame. As marchas vêm em seguida.
+Falta do exame físico, nesta ordem, com os textos prontos em `docs/casos/torax-e-abdome.md` e `lote-13-tosse.md`:
+
+1. **Ausculta pulmonar**, com lugares na frente e nas costas, comparando os lados.
+2. **Percussão** do tórax e **frêmito**.
+3. **Abdome**: olhar, ouvir, percutir e palpar.
+4. **Pernas**: inchaço, panturrilhas e pulsos.
+5. **Lote 13**, que pede itens novos no catálogo. O armário está cheio, com 40 remédios: `ESTANTE`, em `unidade.gd`, precisa crescer.
 
 ## 1. O que sobrou dos 18 pacientes
 
 - **Conferência clínica.** Os textos novos dos lotes 4 e 5 seguem `docs/casos/`, mas falas, exames e retornos foram escritos sem leitura de médico ou docente. A parte "O que falta conferir" de cada lote continua valendo.
 - **Receita ao pé da letra.** A tabela de cada lote está em `docs/casos/`, e o jogo ainda não lê a dose escrita. Entra com a "Receita escrita", no item 4.
-- **Acompanhante fora de Caio.** O sistema existe (`acompanhante`, `quem_fala` e `altura` no caso) e hoje só Caio usa. No retorno em que outra pessoa responde pelo paciente, ela ainda não aparece na cena.
+- **Acompanhante fora de Caio.** O sistema existe (`acompanhante`, `quem_fala` e `altura` no caso) e hoje só Caio e Lívia usam. No retorno em que outra pessoa responde pelo paciente, ela ainda não aparece na cena.
 - **Jogar os 18.** O teste atende todos sozinho; ninguém jogou os 18 com calma.
 
 ## 2. Alterações da marcha
@@ -44,19 +50,18 @@ Os textos estão em `docs/casos/`, nos arquivos `receitas.md`, `ausculta.md`, `u
 
 - **Receita escrita**, com dose, horário e duração. A pessoa segue ao pé da letra.
 - **Exames que demoram dias**, com resultado sem destaque do que está alterado, e a opção de repetir.
-- **Ausculta com som.** O texto descreve, e não dá o nome.
 - **Pacientes que voltam por causa de um erro**, inclusive meses depois.
 - **Urgência na sala de espera.**
 - **Famílias**, em que uma pessoa muda a história da outra.
 
 ## 5. Verbetes
 
-O "?" tem onze textos, todos do primeiro caso. Os pacientes seguintes quase não têm verbete.
+O "?" tem doze textos: onze do primeiro caso e a ausculta do coração. Os pacientes seguintes quase não têm verbete.
 
 ## 6. O que nunca foi conferido
 
 - Conteúdo clínico lido por médico ou docente.
-- Som: quem programou não ouve os arquivos.
+- Som: quem programou não ouve os arquivos. Os do coração são sintéticos, conferidos só pelo desenho da onda. Falta comparar com gravações reais, como as do [CirCor DigiScope](https://physionet.org/content/circor-heart-sound/1.0.3/) (licença ODC-BY), e com o ouvido de um professor.
 - Fluidez numa placa de vídeo de verdade e a passagem para tela cheia pelo F11 no Windows.
 - Rename 2026, lista detalhada.
 - "Doutor, é rapidinho", no lote 1, supõe o gênero de quem joga.

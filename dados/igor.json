@@ -951,5 +951,13 @@
   },
   "andar": {
     "vel": 0.97
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": [
+      {
+        "som": "duas_no_ar"
+      }
+    ]
   }
 }

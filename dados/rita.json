@@ -550,7 +550,8 @@
         },
         "braco": {
           "som": 0.45
-        }
+        },
+        "na_cadeira": "Não consigo... levantar."
       },
       {
         "nome": "depois_da_reacao",
@@ -837,5 +838,9 @@
   },
   "andar": {
     "vel": 0.88
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
   }
 }

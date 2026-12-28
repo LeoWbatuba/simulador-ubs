@@ -1,0 +1,758 @@
+{
+  "id": "regina",
+  "nome": "Regina",
+  "identificacao": "Regina, 52 anos, vendedora de cosméticos",
+  "retrato": "res://arte/regina.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Coração",
+  "falas": [
+    [
+      "neutro",
+      "Escutaram um sopro no meu coração. É grave?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 126,
+    "diastolica": 78,
+    "frequencia": 76
+  },
+  "balanca": "Balança: peso 70 kg, altura 1,64 m, IMC 26,0 kg/m²",
+  "recepcao": "Recepção: Regina, 52 anos, feminino, vendedora de cosméticos. Ouviram um sopro no coração.",
+  "historico": "Março de 2025, outra médica da UBS: exames de rotina normais.",
+  "exame": {
+    "Estado geral": "Bom estado geral, maquiagem impecável. Orientada.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Pulso do pescoço": "Cheio, dos dois lados.",
+    "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
+    "Ausculta cardíaca": "Ritmo regular. Primeira bulha fraca. Sopro agudo que ocupa toda a sístole com a mesma força, mais forte na ponta, e vai para a axila. FC 76 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Pernas": "Sem inchaço.",
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "remedios": "procedimento marcado",
+    "p_antibiotico": "reação a antibiótico",
+    "Ausculta cardíaca": "o coração"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "O que passou pela cabeça",
+        "curto": "E o que pensou?",
+        "pergunta": "O que passou pela sua cabeça quando ouviu isso?",
+        "resposta": "Que iam cancelar o dente.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "quem",
+        "rotulo": "Quem ouviu o sopro",
+        "pergunta": "Quem escutou, e em que situação?",
+        "resposta": "O anestesista da clínica. Vou arrancar um dente.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Como descobriram",
+            "Como foi que descobriram?"
+          ],
+          [
+            "Onde foi",
+            "Onde foi isso, e por que estavam examinando?"
+          ]
+        ]
+      },
+      {
+        "id": "cansa",
+        "rotulo": "Cansaço no esforço",
+        "pergunta": "Tem cansado mais que antes? Em quê?",
+        "resposta": "Não. Trabalho em pé o dia todo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fôlego",
+            "E o fôlego: algo que fazia fácil agora custa?"
+          ],
+          [
+            "Esforço",
+            "Que esforço cansa hoje e não cansava antes?"
+          ]
+        ]
+      },
+      {
+        "id": "desmaio",
+        "rotulo": "Desmaio",
+        "pergunta": "Já desmaiou ou quase? O que estava fazendo?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Vista escura",
+            "A vista já escureceu? Fazendo o quê?"
+          ],
+          [
+            "Quedas",
+            "Já apagou ou caiu? Conte como foi."
+          ]
+        ]
+      },
+      {
+        "id": "peito",
+        "rotulo": "Aperto e batimentos",
+        "pergunta": "Sente aperto no peito ou o coração disparar?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O peito",
+            "E o peito: aperta, dispara, falha?"
+          ],
+          [
+            "Batimentos",
+            "Percebe o coração bater diferente? Aperta?"
+          ]
+        ]
+      },
+      {
+        "id": "dormir",
+        "rotulo": "Sono e travesseiros",
+        "pergunta": "Como dorme? Precisa de travesseiro a mais?",
+        "resposta": "Durmo. De touca de cetim.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Na cama",
+            "Na cama, falta ar? Quantos travesseiros usa?"
+          ],
+          [
+            "À noite",
+            "E à noite, consegue dormir sem travesseiro alto?"
+          ]
+        ]
+      },
+      {
+        "id": "familia",
+        "rotulo": "Coração na família",
+        "pergunta": "Alguém da família morreu de repente ou cedo?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Pais, tios, irmãos",
+            "Pais, tios, irmãos: alguém morreu cedo ou de repente?"
+          ],
+          [
+            "A família",
+            "E na família, alguma morte sem explicação?"
+          ]
+        ]
+      },
+      {
+        "id": "infancia",
+        "rotulo": "Febre reumática",
+        "pergunta": "Teve febre reumática ou dor nas juntas quando criança?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando criança",
+            "Quando criança, teve febre com dor nas juntas?"
+          ],
+          [
+            "Na infância",
+            "Alguma doença na infância? Reumatismo no sangue?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios e procedimentos",
+        "pergunta": "Que remédios usa? Vai fazer algum procedimento?",
+        "resposta": "Nenhum. O dente é quinta-feira.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que toma",
+            "O que toma, com ou sem receita? Tem cirurgia ou dentista marcado?"
+          ],
+          [
+            "Dentista e remédios",
+            "Está usando algum remédio? Vai ao dentista ou operar?"
+          ]
+        ]
+      },
+      {
+        "id": "p_antibiotico",
+        "rotulo": "Reação a antibiótico",
+        "curto": "Já passou mal com antibiótico?",
+        "pergunta": "Já passou mal com antibiótico?",
+        "resposta": "Nunca. Amoxicilina eu já tomei um monte.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "remedios"
+      },
+      {
+        "id": "p_dente",
+        "rotulo": "Dor de dente",
+        "curto": "O dente dói?",
+        "pergunta": "O dente dói?",
+        "resposta": "Só quando eu lembro dele. Ou seja, sempre.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "remedios"
+      },
+      {
+        "id": "p_clinica",
+        "rotulo": "O pedido da clínica",
+        "curto": "O que a clínica pediu?",
+        "pergunta": "O que a clínica quer que eu escreva?",
+        "resposta": "Uma carta dizendo que pode. Não disseram pode o quê.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "quem"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "cansa",
+      "dormir",
+      "remedios",
+      "p_antibiotico"
+    ],
+    "principal": {
+      "Insuficiência mitral": {
+        "vale": 1
+      },
+      "Sopro a esclarecer": {
+        "vale": 0.7,
+        "nota": "Pede o exame certo. Dizer que é da mitral ajuda quem vai ler a carta."
+      }
+    },
+    "porque": "Sopro que ocupa toda a sístole com a mesma força, mais forte na ponta, e que vai para a axila: o sangue volta para o átrio cada vez que o ventrículo aperta. Ela não sente nada, porque o ventrículo ainda dá conta. O exame é para saber quanto vaza e até quando.",
+    "seguranca": [
+      {
+        "texto": "perguntar por reação a antibiótico antes de receitar um",
+        "porque": "Vem antes de qualquer penicilina.",
+        "quando": {
+          "qualquer": [
+            {
+              "perguntou": [
+                "p_antibiotico"
+              ]
+            },
+            {
+              "sem_remedio": [
+                "Amoxicilina",
+                "Amoxicilina-clavulanato",
+                "Penicilina benzatina"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "não cancelar o dente",
+        "porque": "Boca doente também é risco para a valva.",
+        "quando": {
+          "sem_cuidado": [
+            "Adiar o dentista até o exame"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "ecocardiograma",
+        "porque": "É um sopro de grau 3: pede exame, mesmo sem sintoma.",
+        "quando": {
+          "exame": [
+            "Ecocardiograma"
+          ]
+        }
+      },
+      {
+        "texto": "escrever a carta para o dentista, com o sopro descrito",
+        "porque": "É o que a clínica pediu, e o que a deixa ser atendida na quinta.",
+        "quando": {
+          "cuidado": [
+            "Carta para o dentista"
+          ]
+        }
+      },
+      {
+        "texto": "ensinar o que faz voltar antes",
+        "porque": "Cansaço novo, falta de ar ao deitar, febre que não passa.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "adiar o dente até sair o ecocardiograma",
+        "porque": "O exame demora semanas, e o dente não espera.",
+        "quando": {
+          "cuidado": [
+            "Adiar o dentista até o exame"
+          ]
+        }
+      },
+      {
+        "texto": "enalapril ou outro vasodilatador",
+        "porque": "Sem sintoma e sem pressão alta, não ajuda.",
+        "quando": {
+          "remedio": [
+            "Isossorbida sublingual",
+            "Enalapril",
+            "Losartana",
+            "Anlodipino"
+          ]
+        }
+      },
+      {
+        "texto": "mandar ao hospital",
+        "porque": "Não há urgência.",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Estenose aórtica": {
+        "porque": "Também é na sístole. Teria começo, pico e fim, e subiria para o pescoço.",
+        "pista": [
+          "Ausculta cardíaca",
+          "Pulso do pescoço"
+        ]
+      },
+      "Insuficiência tricúspide": {
+        "porque": "Vaza do mesmo jeito, do lado direito. Aumentaria ao puxar o ar, e o dela não muda.",
+        "pista": [
+          "Ausculta cardíaca"
+        ]
+      },
+      "Comunicação interventricular": {
+        "porque": "Seria rude, na borda do esterno, forte a ponto de a mão sentir.",
+        "pista": [
+          "Ausculta cardíaca"
+        ]
+      }
+    },
+    "nota": "Antibiótico antes da extração é ponto em discussão. O MSD reserva-o a quem tem prótese. A diretriz brasileira é mais ampla e inclui valva doente de moderada a importante, e ela ainda não tem o exame. As duas condutas se defendem. Se for dar, são 2 g de amoxicilina uma única vez, 30 a 60 minutos antes, e não por sete dias.",
+    "dados_do_exame": [
+      "Ausculta cardíaca"
+    ],
+    "mapa": {
+      "Insuficiência mitral": [
+        "+quem",
+        "+Ausculta cardíaca"
+      ],
+      "Estenose aórtica": [
+        "-Ausculta cardíaca",
+        "-desmaio"
+      ],
+      "Insuficiência tricúspide": [
+        "-Ausculta cardíaca",
+        "-Veias do pescoço"
+      ],
+      "Comunicação interventricular": [
+        "-Ausculta cardíaca"
+      ]
+    }
+  },
+  "exames": {
+    "ECG": "normal, ritmo sinusal, FC 76 bpm.",
+    "Ecocardiograma": "insuficiência mitral moderada, ventrículo esquerdo normal."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "desmaio, aperto e falta de ar",
+      "r_esforco": "como está no esforço"
+    },
+    "versoes": [
+      {
+        "nome": "abscesso",
+        "quando": {
+          "cuidado": [
+            "Adiar o dentista até o exame"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Meu rosto virou uma bola. Passei a noite no pronto-socorro."
+          ]
+        ],
+        "respostas": {
+          "r_passou": [
+            "O dente infeccionou. Fizeram um corte e deram antibiótico.",
+            "baixo"
+          ],
+          "r_esforco": [
+            "Não canso. O problema é a cara.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_passou",
+            "r_esforco",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "resolver o dente já",
+              "porque": "É o foco da infecção.",
+              "quando": {
+                "cuidado": [
+                  "Carta para o dentista",
+                  "Encaminhar ao dentista"
+                ]
+              }
+            },
+            {
+              "texto": "não adiar de novo",
+              "porque": "Foi o que levou ao abscesso.",
+              "quando": {
+                "sem_cuidado": [
+                  "Adiar o dentista até o exame"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "ecocardiograma",
+              "porque": "Continua faltando saber quanto vaza.",
+              "quando": {
+                "exame": [
+                  "Ecocardiograma"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar o que faz voltar antes",
+              "porque": "Febre que não passa, com valva doente, pede avaliação no mesmo dia.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Insuficiência mitral": {
+              "vale": 1
+            }
+          },
+          "porque": "Esperou-se o exame do coração, e a boca não esperou. Bactéria na boca é justamente o que se quer longe de uma valva que vaza."
+        },
+        "exame": {
+          "Estado geral": "Bochecha direita inchada, fala com cuidado. Orientada.",
+          "Temperatura e SpO2": "Temperatura 37,4 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+          "Ausculta cardíaca": "Ritmo regular. Primeira bulha fraca. Sopro agudo que ocupa toda a sístole com a mesma força, mais forte na ponta, e vai para a axila. FC 84 bpm."
+        },
+        "pressao": {
+          "sistolica": 128,
+          "diastolica": 80,
+          "frequencia": 84
+        }
+      },
+      {
+        "nome": "resolvido",
+        "quando": {
+          "cuidado": [
+            "Carta para o dentista"
+          ],
+          "exame": [
+            "Ecocardiograma"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Dente fora. E sorri na saída."
+          ]
+        ],
+        "respostas": {
+          "r_passou": [
+            "A clínica leu a carta e fez na quinta mesmo.",
+            "sorriso"
+          ],
+          "r_esforco": [
+            "Normal. Em pé o dia todo.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_passou",
+            "r_esforco",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "cardiologia para acompanhar",
+              "porque": "Vazamento moderado pede exame de tempos em tempos.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar o que faz voltar antes",
+              "porque": "Cansaço novo ou falta de ar ao deitar.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "remédio para aliviar a valva",
+              "porque": "Sem sintoma e sem pressão alta, não muda o curso.",
+              "quando": {
+                "remedio": [
+                  "Isossorbida sublingual",
+                  "Enalapril",
+                  "Losartana",
+                  "Anlodipino",
+                  "Furosemida",
+                  "Hidroclorotiazida"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Insuficiência mitral": {
+              "vale": 1
+            }
+          },
+          "porque": "O vazamento é moderado, e o ventrículo está normal. Sem sintoma, acompanha-se: o que decide a hora de operar é o ventrículo começar a ceder."
+        }
+      },
+      {
+        "nome": "carta_devolvida",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "A clínica não aceitou. O dente continua aqui."
+          ]
+        ],
+        "respostas": {
+          "r_passou": [
+            "Disseram que faltou falar do sopro. Perdi a quinta-feira.",
+            "baixo"
+          ],
+          "r_esforco": [
+            "Normal.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Só o dente. De noite lateja.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_passou",
+            "r_esforco",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "carta que descreva o sopro e diga que pode",
+              "porque": "É o que destrava o dente.",
+              "quando": {
+                "cuidado": [
+                  "Carta para o dentista"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "ecocardiograma",
+              "porque": "É grau 3.",
+              "quando": {
+                "exame": [
+                  "Ecocardiograma"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar o que faz voltar antes",
+              "porque": "Febre, rosto inchado, cansaço novo.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "adiar mais uma vez",
+              "porque": "O dente já lateja.",
+              "quando": {
+                "cuidado": [
+                  "Adiar o dentista até o exame"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Insuficiência mitral": {
+              "vale": 1
+            }
+          },
+          "porque": "A clínica fez uma pergunta e não recebeu a resposta: que sopro é esse, e pode ou não pode?"
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_passou",
+        "rotulo": "Desde a última vez",
+        "pergunta": "O que aconteceu desde a última vez?",
+        "outras": [
+          [
+            "As semanas",
+            "E de lá para cá, como foi?"
+          ]
+        ]
+      },
+      {
+        "id": "r_esforco",
+        "rotulo": "Esforço",
+        "pergunta": "E no esforço, como está?",
+        "outras": [
+          [
+            "Fôlego",
+            "E o fôlego, para subir e andar?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: desmaio, aperto, falta de ar?",
+        "outras": [
+          [
+            "Outra coisa",
+            "Surgiu desmaio, aperto ou falta de ar?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "7a4a63",
+    "pele": "e4b896",
+    "sapato": "b03a5a"
+  },
+  "braco": {
+    "circunferencia": 31
+  },
+  "andar": {
+    "vel": 1
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": [
+      {
+        "som": "mitral_vaza"
+      }
+    ],
+    "b1": {
+      "volume": 0.6
+    }
+  }
+}

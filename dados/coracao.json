@@ -1,0 +1,896 @@
+{
+ "sons": {
+  "duas_no_ar": {
+   "tipo": "desdobramento",
+   "quando": "puxar_o_ar",
+   "focos": {
+    "pulmonar": 1,
+    "aortico_acessorio": 0.3
+   },
+   "normal": true
+  },
+  "duas_sempre": {
+   "tipo": "desdobramento",
+   "quando": "sempre",
+   "focos": {
+    "pulmonar": 1,
+    "aortico_acessorio": 0.4
+   }
+  },
+  "duas_sem_ar": {
+   "tipo": "desdobramento",
+   "quando": "soltar_o_ar",
+   "focos": {
+    "pulmonar": 1,
+    "aortico_acessorio": 0.4
+   }
+  },
+  "terceira": {
+   "tipo": "bulha",
+   "qual": "terceira",
+   "altura": "grave",
+   "focos": {
+    "mitral": 1,
+    "tricuspide": 0.35
+   },
+   "posicao": {
+    "lado_esquerdo": 1,
+    "deitado": 0.6,
+    "sentado": 0.35
+   },
+   "manobras": {
+    "soltar_o_ar": 1.2
+   }
+  },
+  "quarta": {
+   "tipo": "bulha",
+   "qual": "quarta",
+   "altura": "grave",
+   "focos": {
+    "mitral": 1,
+    "tricuspide": 0.25
+   },
+   "posicao": {
+    "lado_esquerdo": 1,
+    "deitado": 0.4,
+    "sentado": 0.1,
+    "em_pe": 0
+   }
+  },
+  "clique": {
+   "tipo": "clique",
+   "altura": "aguda",
+   "focos": {
+    "mitral": 1,
+    "tricuspide": 0.5
+   }
+  },
+  "estalido": {
+   "tipo": "estalido",
+   "altura": "aguda",
+   "focos": {
+    "tricuspide": 1,
+    "mitral": 0.8
+   }
+  },
+  "atrito": {
+   "tipo": "atrito",
+   "altura": "aguda",
+   "focos": {
+    "tricuspide": 1,
+    "aortico_acessorio": 0.8,
+    "mitral": 0.6,
+    "pulmonar": 0.4
+   },
+   "posicao": {
+    "deitado": 0.45,
+    "lado_esquerdo": 0.4,
+    "sentado": 0.6,
+    "inclinado_a_frente": 1
+   },
+   "manobras": {
+    "soltar_o_ar": 1.3
+   }
+  },
+  "fluxo": {
+   "tipo": "sopro",
+   "fase": "sistole",
+   "inicio": 0.15,
+   "fim": 0.6,
+   "forma": "cresce_diminui",
+   "pico": 0.35,
+   "timbre": "suave",
+   "altura": "media",
+   "grau": 2,
+   "focos": {
+    "pulmonar": 1,
+    "aortico_acessorio": 0.5,
+    "aortico": 0.3,
+    "tricuspide": 0.3,
+    "mitral": 0.15
+   },
+   "irradia": [],
+   "posicao": {
+    "deitado": 1,
+    "sentado": 0.6,
+    "em_pe": 0.25
+   },
+   "manobras": {
+    "valsalva": 0.4
+   }
+  },
+  "vibrante": {
+   "tipo": "sopro",
+   "fase": "sistole",
+   "inicio": 0.05,
+   "fim": 0.5,
+   "forma": "cresce_diminui",
+   "pico": 0.25,
+   "timbre": "musical",
+   "altura": "media",
+   "grau": 2,
+   "focos": {
+    "tricuspide": 1,
+    "aortico_acessorio": 0.5,
+    "mitral": 0.4,
+    "pulmonar": 0.3
+   },
+   "irradia": [],
+   "posicao": {
+    "deitado": 1,
+    "sentado": 0.5,
+    "em_pe": 0.2
+   },
+   "manobras": {
+    "valsalva": 0.4
+   }
+  },
+  "aortica_estreita": {
+   "tipo": "sopro",
+   "fase": "sistole",
+   "inicio": 0.1,
+   "fim": 0.95,
+   "forma": "cresce_diminui",
+   "pico": 0.7,
+   "timbre": "rude",
+   "altura": "media",
+   "grau": 3,
+   "focos": {
+    "aortico": 1,
+    "aortico_acessorio": 0.7,
+    "pulmonar": 0.7,
+    "mitral": 0.5,
+    "tricuspide": 0.4,
+    "pescoco": 0.7
+   },
+   "irradia": [
+    "pescoco"
+   ],
+   "posicao": {
+    "inclinado_a_frente": 1.2,
+    "sentado": 1,
+    "deitado": 0.9
+   },
+   "manobras": {
+    "valsalva": 0.6,
+    "apertar_as_maos": 0.7
+   }
+  },
+  "aortica_espessa": {
+   "tipo": "sopro",
+   "fase": "sistole",
+   "inicio": 0.1,
+   "fim": 0.55,
+   "forma": "cresce_diminui",
+   "pico": 0.25,
+   "timbre": "suave",
+   "altura": "media",
+   "grau": 2,
+   "focos": {
+    "aortico": 1,
+    "pulmonar": 0.5,
+    "aortico_acessorio": 0.5,
+    "mitral": 0.2
+   },
+   "irradia": [],
+   "posicao": {
+    "inclinado_a_frente": 1.1,
+    "sentado": 1,
+    "deitado": 0.9
+   },
+   "manobras": {
+    "valsalva": 0.6
+   }
+  },
+  "musculo": {
+   "tipo": "sopro",
+   "fase": "sistole",
+   "inicio": 0.15,
+   "fim": 0.85,
+   "forma": "cresce_diminui",
+   "pico": 0.5,
+   "timbre": "rude",
+   "altura": "media",
+   "grau": 3,
+   "focos": {
+    "aortico_acessorio": 1,
+    "tricuspide": 1,
+    "mitral": 0.6,
+    "pulmonar": 0.4,
+    "aortico": 0.3
+   },
+   "irradia": [],
+   "posicao": {
+    "deitado": 1,
+    "sentado": 1.1,
+    "em_pe": 1.5
+   },
+   "manobras": {
+    "valsalva": 1.5,
+    "agachar": 0.5,
+    "apertar_as_maos": 0.6
+   }
+  },
+  "pulmonar_estreita": {
+   "tipo": "sopro",
+   "fase": "sistole",
+   "inicio": 0.1,
+   "fim": 0.9,
+   "forma": "cresce_diminui",
+   "pico": 0.6,
+   "timbre": "rude",
+   "altura": "media",
+   "grau": 3,
+   "focos": {
+    "pulmonar": 1,
+    "aortico_acessorio": 0.5,
+    "aortico": 0.35,
+    "tricuspide": 0.35,
+    "mitral": 0.15
+   },
+   "irradia": [],
+   "posicao": {
+    "sentado": 0.9,
+    "em_pe": 0.7
+   },
+   "manobras": {
+    "puxar_o_ar": 1.5,
+    "valsalva": 0.6
+   }
+  },
+  "mitral_vaza": {
+   "tipo": "sopro",
+   "fase": "sistole",
+   "inicio": 0,
+   "fim": 1,
+   "forma": "reto",
+   "timbre": "soprado",
+   "altura": "aguda",
+   "grau": 3,
+   "focos": {
+    "mitral": 1,
+    "tricuspide": 0.5,
+    "aortico_acessorio": 0.3,
+    "axila": 0.7
+   },
+   "irradia": [
+    "axila"
+   ],
+   "posicao": {
+    "lado_esquerdo": 1.2,
+    "deitado": 1,
+    "sentado": 0.8,
+    "em_pe": 0.7
+   },
+   "manobras": {
+    "apertar_as_maos": 1.4,
+    "valsalva": 0.6,
+    "puxar_o_ar": 1
+   }
+  },
+  "depois_do_clique": {
+   "tipo": "sopro",
+   "fase": "sistole",
+   "inicio": 0.55,
+   "fim": 1,
+   "forma": "cresce",
+   "timbre": "soprado",
+   "altura": "aguda",
+   "grau": 2,
+   "focos": {
+    "mitral": 1,
+    "tricuspide": 0.4,
+    "axila": 0.5
+   },
+   "irradia": [
+    "axila"
+   ],
+   "posicao": {
+    "em_pe": 1.2,
+    "sentado": 1.1,
+    "lado_esquerdo": 1.1
+   },
+   "manobras": {
+    "valsalva": 1.2,
+    "agachar": 0.7
+   },
+   "depois_do_clique": true
+  },
+  "tricuspide_vaza": {
+   "tipo": "sopro",
+   "fase": "sistole",
+   "inicio": 0,
+   "fim": 1,
+   "forma": "reto",
+   "timbre": "soprado",
+   "altura": "aguda",
+   "grau": 3,
+   "focos": {
+    "tricuspide": 1,
+    "aortico_acessorio": 0.4,
+    "mitral": 0.3
+   },
+   "irradia": [],
+   "posicao": {
+    "sentado": 0.8,
+    "em_pe": 0.7
+   },
+   "manobras": {
+    "puxar_o_ar": 1.7,
+    "valsalva": 0.6
+   }
+  },
+  "furo_no_septo": {
+   "tipo": "sopro",
+   "fase": "sistole",
+   "inicio": 0,
+   "fim": 1,
+   "forma": "reto",
+   "timbre": "rude",
+   "altura": "media",
+   "grau": 4,
+   "focos": {
+    "tricuspide": 1,
+    "aortico_acessorio": 0.8,
+    "mitral": 0.5,
+    "pulmonar": 0.4,
+    "aortico": 0.3
+   },
+   "irradia": [],
+   "posicao": {},
+   "manobras": {
+    "apertar_as_maos": 1.4,
+    "valsalva": 0.6
+   }
+  },
+  "aortica_vaza": {
+   "tipo": "sopro",
+   "fase": "diastole",
+   "inicio": 0.02,
+   "fim": 0.75,
+   "forma": "diminui",
+   "timbre": "suspiro",
+   "altura": "aguda",
+   "grau": 2,
+   "focos": {
+    "aortico_acessorio": 1,
+    "aortico": 0.6,
+    "tricuspide": 0.6,
+    "pulmonar": 0.4,
+    "mitral": 0.3
+   },
+   "irradia": [],
+   "posicao": {
+    "deitado": 0.45,
+    "sentado": 0.7,
+    "inclinado_a_frente": 1.2,
+    "em_pe": 0.6
+   },
+   "manobras": {
+    "soltar_o_ar": 1.3,
+    "apertar_as_maos": 1.4,
+    "agachar": 1.8,
+    "valsalva": 0.6
+   }
+  },
+  "mitral_estreita": {
+   "tipo": "sopro",
+   "fase": "diastole",
+   "inicio": 0.2,
+   "fim": 0.75,
+   "forma": "diminui",
+   "timbre": "ruflar",
+   "altura": "grave",
+   "grau": 2,
+   "focos": {
+    "mitral": 1
+   },
+   "irradia": [],
+   "posicao": {
+    "lado_esquerdo": 1,
+    "deitado": 0.35,
+    "sentado": 0.1
+   },
+   "manobras": {
+    "soltar_o_ar": 1.2,
+    "valsalva": 0.6
+   }
+  },
+  "reforco_no_fim": {
+   "tipo": "sopro",
+   "fase": "diastole",
+   "inicio": 0.74,
+   "fim": 0.98,
+   "forma": "cresce",
+   "timbre": "ruflar",
+   "altura": "grave",
+   "grau": 3,
+   "focos": {
+    "mitral": 1
+   },
+   "irradia": [],
+   "posicao": {
+    "lado_esquerdo": 1,
+    "deitado": 0.35,
+    "sentado": 0.1
+   },
+   "manobras": {
+    "soltar_o_ar": 1.2,
+    "valsalva": 0.6
+   }
+  },
+  "canal_aberto": {
+   "tipo": "sopro",
+   "fase": "continuo",
+   "inicio": 0,
+   "fim": 1,
+   "forma": "cresce_diminui",
+   "timbre": "maquina",
+   "altura": "media",
+   "grau": 3,
+   "focos": {
+    "pulmonar": 1,
+    "aortico_acessorio": 0.5,
+    "aortico": 0.35,
+    "tricuspide": 0.25,
+    "mitral": 0.15
+   },
+   "irradia": [],
+   "posicao": {},
+   "manobras": {}
+  },
+  "zumbido_das_veias": {
+   "tipo": "sopro",
+   "fase": "continuo",
+   "inicio": 0,
+   "fim": 1,
+   "forma": "cresce_diminui",
+   "timbre": "suave",
+   "altura": "media",
+   "grau": 2,
+   "focos": {
+    "pescoco": 1,
+    "aortico": 0.3,
+    "pulmonar": 0.25
+   },
+   "irradia": [],
+   "posicao": {
+    "deitado": 0.1,
+    "sentado": 1
+   },
+   "manobras": {
+    "puxar_o_ar": 1.2
+   }
+  }
+ },
+ "nomes": {
+  "duas_no_ar": "desdobramento fisiológico da segunda bulha, que é normal",
+  "duas_sempre": "desdobramento fixo da segunda bulha",
+  "duas_sem_ar": "desdobramento paradoxal da segunda bulha",
+  "terceira": "terceira bulha",
+  "quarta": "quarta bulha",
+  "clique": "clique da sístole",
+  "estalido": "estalido de abertura",
+  "atrito": "atrito pericárdico",
+  "fluxo": "sopro inocente, de fluxo",
+  "vibrante": "sopro inocente de Still",
+  "aortica_estreita": "sopro de estenose aórtica",
+  "aortica_espessa": "sopro de esclerose aórtica",
+  "musculo": "sopro de cardiomiopatia hipertrófica",
+  "pulmonar_estreita": "sopro de estenose pulmonar",
+  "mitral_vaza": "sopro de insuficiência mitral",
+  "depois_do_clique": "sopro do prolapso da mitral",
+  "tricuspide_vaza": "sopro de insuficiência tricúspide",
+  "furo_no_septo": "sopro de comunicação interventricular",
+  "aortica_vaza": "sopro de insuficiência aórtica",
+  "mitral_estreita": "ruflar da estenose mitral",
+  "canal_aberto": "sopro contínuo do canal arterial",
+  "zumbido_das_veias": "zumbido venoso, que é inocente"
+ },
+ "treino": [
+  {
+   "grupo": "Bulhas",
+   "itens": [
+    {
+     "nome": "Coração normal",
+     "coracao": {
+      "ritmo": "regular",
+      "achados": []
+     },
+     "fc": 72,
+     "procure": "Todos os focos. A primeira bulha é mais forte na ponta; a segunda, em cima.",
+     "porque": "A primeira é o fechamento da mitral e da tricúspide. A segunda, o da aórtica e da pulmonar. A sístole fica entre elas e é o silêncio mais curto."
+    },
+    {
+     "nome": "Segunda bulha que se divide",
+     "coracao": {
+      "ritmo": "regular",
+      "achados": [
+       {
+        "som": "duas_no_ar"
+       }
+      ]
+     },
+     "fc": 72,
+     "procure": "Foco pulmonar, pedindo para puxar o ar devagar.",
+     "porque": "Puxar o ar traz mais sangue para o lado direito, e a pulmonar fecha um pouco depois da aórtica. É normal."
+    },
+    {
+     "nome": "Segunda bulha sempre dupla",
+     "coracao": {
+      "ritmo": "regular",
+      "achados": [
+       {
+        "som": "duas_sempre"
+       },
+       {
+        "som": "fluxo"
+       }
+      ]
+     },
+     "fc": 72,
+     "procure": "Foco pulmonar, com o ar cheio e com o ar solto.",
+     "porque": "O intervalo que não muda com a respiração lembra comunicação interatrial. O sopro suave é do excesso de sangue passando pela pulmonar."
+    },
+    {
+     "nome": "Dupla só ao soltar o ar",
+     "coracao": {
+      "ritmo": "regular",
+      "achados": [
+       {
+        "som": "duas_sem_ar"
+       }
+      ]
+     },
+     "fc": 72,
+     "procure": "Foco pulmonar, com o ar solto e preso.",
+     "porque": "É o contrário do normal: a aórtica fecha depois da pulmonar. Aparece no bloqueio do ramo esquerdo e na estenose aórtica grave."
+    },
+    {
+     "nome": "Terceira bulha",
+     "coracao": {
+      "ritmo": "regular",
+      "achados": [
+       {
+        "som": "terceira"
+       }
+      ]
+     },
+     "fc": 96,
+     "procure": "Ponta, deitado sobre o lado esquerdo, campânula encostada.",
+     "porque": "Logo depois da segunda. O sangue cai num ventrículo dilatado. Pode ser normal até uns 40 anos e na gestação; no adulto mais velho, fala a favor de insuficiência cardíaca."
+    },
+    {
+     "nome": "Quarta bulha",
+     "coracao": {
+      "ritmo": "regular",
+      "achados": [
+       {
+        "som": "quarta"
+       }
+      ]
+     },
+     "fc": 72,
+     "procure": "Ponta, deitado sobre o lado esquerdo, campânula encostada.",
+     "porque": "Logo antes da primeira. O átrio empurra sangue contra um ventrículo rígido. É sempre anormal e não existe na fibrilação atrial, porque o átrio não contrai."
+    },
+    {
+     "nome": "Terceira e quarta juntas",
+     "coracao": {
+      "ritmo": "regular",
+      "achados": [
+       {
+        "som": "terceira"
+       },
+       {
+        "som": "quarta"
+       }
+      ]
+     },
+     "fc": 92,
+     "procure": "Ponta, lado esquerdo, campânula. Conte quatro tempos.",
+     "porque": "Com o coração acelerado, as duas se fundem num som só, no meio da diástole: o galope de soma."
+    }
+   ]
+  },
+  {
+   "grupo": "Sopros na sístole",
+   "itens": [
+    {
+     "nome": "Sopro de fluxo",
+     "coracao": {
+      "ritmo": "regular",
+      "achados": [
+       {
+        "som": "fluxo"
+       }
+      ]
+     },
+     "fc": 88,
+     "procure": "Foco pulmonar, deitado; depois em pé.",
+     "porque": "Sangue rápido ou ralo por uma valva normal: gestação, anemia, febre. Diminui em pé. Não irradia."
+    },
+    {
+     "nome": "Sopro vibrante da criança",
+     "coracao": {
+      "ritmo": "regular",
+      "achados": [
+       {
+        "som": "vibrante"
+       },
+       {
+        "som": "duas_no_ar"
+       }
+      ]
+     },
+     "fc": 84,
+     "procure": "Borda esquerda baixa, deitado; depois em pé.",
+     "porque": "Musical, curto, some em pé: é o sopro inocente de Still. Coração normal."
+    },
+    {
+     "nome": "Estenose aórtica",
+     "coracao": {
+      "ritmo": "regular",
+      "achados": [
+       {
+        "som": "aortica_estreita"
+       },
+       {
+        "som": "quarta"
+       }
+      ],
+      "b2": {
+       "volume": 0.35,
+       "unica": true
+      },
+      "pulso": "fraco e lento para subir"
+     },
+     "fc": 72,
+     "procure": "Foco aórtico e depois o pescoço, sentado.",
+     "porque": "Rude, cresce e diminui, sobe para as carótidas. Pico tardio, segunda bulha apagada e pulso lento sugerem doença importante, mas quem mede é o ecocardiograma."
+    },
+    {
+     "nome": "Esclerose aórtica",
+     "coracao": {
+      "ritmo": "regular",
+      "achados": [
+       {
+        "som": "aortica_espessa"
+       },
+       {
+        "som": "duas_no_ar"
+       }
+      ]
+     },
+     "fc": 72,
+     "procure": "Foco aórtico, comparando a segunda bulha.",
+     "porque": "Curto, com pico cedo, e segunda bulha normal. A valva espessou, mas abre."
+    },
+    {
+     "nome": "Cardiomiopatia hipertrófica",
+     "coracao": {
+      "ritmo": "regular",
+      "achados": [
+       {
+        "som": "musculo"
+       },
+       {
+        "som": "quarta"
+       }
+      ],
+      "pulso": "sobe rápido"
+     },
+     "fc": 68,
+     "procure": "Terceiro e quarto espaços, em pé ou fazendo força.",
+     "porque": "O obstáculo é o próprio músculo. Com menos sangue dentro, as paredes se encostam e o sopro aumenta. Quase todos os outros diminuem."
+    },
+    {
+     "nome": "Estenose pulmonar",
+     "coracao": {
+      "ritmo": "regular",
+      "achados": [
+       {
+        "som": "pulmonar_estreita"
+       }
+      ]
+     },
+     "fc": 72,
+     "procure": "Foco pulmonar, puxando o ar.",
+     "porque": "Vem do lado direito: aumenta quando a pessoa puxa o ar."
+    },
+    {
+     "nome": "Insuficiência mitral",
+     "coracao": {
+      "ritmo": "regular",
+      "achados": [
+       {
+        "som": "mitral_vaza"
+       }
+      ],
+      "b1": {
+       "volume": 0.6
+      }
+     },
+     "fc": 76,
+     "procure": "Ponta e axila, deitado sobre o lado esquerdo.",
+     "porque": "Ocupa toda a sístole com a mesma força, porque a pressão no ventrículo é sempre maior que a do átrio. Vai para a axila."
+    },
+    {
+     "nome": "Prolapso da mitral",
+     "coracao": {
+      "ritmo": "regular",
+      "achados": [
+       {
+        "som": "clique"
+       },
+       {
+        "som": "depois_do_clique"
+       }
+      ]
+     },
+     "fc": 72,
+     "procure": "Ponta. Compare deitado e em pé.",
+     "porque": "Um estalo no meio da sístole e um sopro no fim dela. Em pé, os dois começam mais cedo."
+    },
+    {
+     "nome": "Insuficiência tricúspide",
+     "coracao": {
+      "ritmo": "regular",
+      "achados": [
+       {
+        "som": "tricuspide_vaza"
+       }
+      ]
+     },
+     "fc": 80,
+     "procure": "Borda esquerda baixa, puxando o ar.",
+     "porque": "Parece a mitral, mas aumenta quando a pessoa puxa o ar e não vai para a axila."
+    },
+    {
+     "nome": "Comunicação interventricular",
+     "coracao": {
+      "ritmo": "regular",
+      "achados": [
+       {
+        "som": "furo_no_septo"
+       }
+      ]
+     },
+     "fc": 78,
+     "procure": "Borda esquerda, quarto espaço.",
+     "porque": "Rude, em toda a sístole, forte o bastante para a mão sentir. Um furo pequeno faz mais barulho que um grande."
+    }
+   ]
+  },
+  {
+   "grupo": "Sopros na diástole e contínuos",
+   "itens": [
+    {
+     "nome": "Insuficiência aórtica",
+     "coracao": {
+      "ritmo": "regular",
+      "achados": [
+       {
+        "som": "aortica_vaza"
+       }
+      ]
+     },
+     "fc": 72,
+     "procure": "Terceiro espaço à esquerda, inclinado à frente, ar solto e preso, diafragma.",
+     "porque": "Um suspiro que começa na segunda bulha e vai sumindo. É fácil de perder: num estudo, cardiologistas acharam 21% dos casos."
+    },
+    {
+     "nome": "Estenose mitral",
+     "coracao": {
+      "ritmo": "regular",
+      "achados": [
+       {
+        "som": "estalido"
+       },
+       {
+        "som": "mitral_estreita"
+       },
+       {
+        "som": "reforco_no_fim"
+       }
+      ],
+      "b1": {
+       "volume": 1.5
+      }
+     },
+     "fc": 70,
+     "procure": "Ponta, deitado sobre o lado esquerdo, campânula só encostada.",
+     "porque": "Primeira bulha forte, estalido depois da segunda e um ruflar grave. O átrio reforça o som no fim da diástole."
+    },
+    {
+     "nome": "Canal arterial aberto",
+     "coracao": {
+      "ritmo": "regular",
+      "achados": [
+       {
+        "som": "canal_aberto"
+       }
+      ]
+     },
+     "fc": 84,
+     "procure": "Logo abaixo da clavícula esquerda.",
+     "porque": "Atravessa a segunda bulha sem parar, porque a aorta tem mais pressão que a pulmonar o tempo todo."
+    },
+    {
+     "nome": "Zumbido das veias do pescoço",
+     "coracao": {
+      "ritmo": "regular",
+      "achados": [
+       {
+        "som": "zumbido_das_veias"
+       }
+      ]
+     },
+     "fc": 86,
+     "procure": "Pescoço, sentado; depois deitado.",
+     "porque": "Contínuo, mas some ao deitar. É inocente, comum em criança."
+    }
+   ]
+  },
+  {
+   "grupo": "Ritmo e atrito",
+   "itens": [
+    {
+     "nome": "Fibrilação atrial",
+     "coracao": {
+      "ritmo": "irregular sem padrão",
+      "achados": [],
+      "pulso_no_punho": 86
+     },
+     "fc": 104,
+     "procure": "Qualquer foco, com o dedo no punho.",
+     "porque": "Irregular sem padrão nenhum. Parte das batidas não enche o ventrículo e não chega ao punho."
+    },
+    {
+     "nome": "Batidas adiantadas",
+     "coracao": {
+      "ritmo": "adiantados",
+      "achados": []
+     },
+     "fc": 72,
+     "procure": "Qualquer foco, com o dedo no pulso.",
+     "porque": "Uma batida vem antes da hora, e a seguinte demora. São extrassístoles; o eletrocardiograma diz de onde vêm."
+    },
+    {
+     "nome": "Atrito do pericárdio",
+     "coracao": {
+      "ritmo": "regular",
+      "achados": [
+       {
+        "som": "atrito"
+       }
+      ]
+     },
+     "fc": 92,
+     "procure": "Borda esquerda baixa, inclinado à frente, ar solto.",
+     "porque": "Range como couro, em até três tempos. Vai e volta de uma hora para outra."
+    }
+   ]
+  }
+ ]
+}

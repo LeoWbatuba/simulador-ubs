@@ -26,7 +26,7 @@
     "Medida das panturrilhas": "41 cm nas duas.",
     "Pulsos dos pés": "Presentes e cheios nos dois pés.",
     "Veias do pescoço": "Cheias até o ângulo da mandíbula, com o tronco a 45 graus.",
-    "Ausculta cardíaca": "Ritmo regular em 3 tempos, com terceira bulha. Sem sopros. FC 98 bpm.",
+    "Ausculta cardíaca": "Ritmo regular em 3 tempos. Um som grave logo depois da segunda bulha, na ponta. Sem sopros. FC 98 bpm.",
     "Ausculta pulmonar": "Estalos finos nas bases ao puxar o ar.",
     "Fita de urina": "Sem proteína, sem sangue.",
     "Temperatura e SpO2": "Temperatura 36,3 °C. FR 20 irpm. Saturação 94% em ar ambiente."
@@ -654,6 +654,10 @@
         "andar": {
           "vel": 0.88,
           "folego": 0
+        },
+        "coracao": {
+          "ritmo": "regular",
+          "achados": []
         }
       },
       {
@@ -790,6 +794,10 @@
         "andar": {
           "vel": 0.8,
           "folego": 5.0
+        },
+        "coracao": {
+          "ritmo": "regular",
+          "achados": []
         }
       },
       {
@@ -923,6 +931,10 @@
         "andar": {
           "vel": 0.82,
           "folego": 5.0
+        },
+        "coracao": {
+          "ritmo": "regular",
+          "achados": []
         }
       },
       {
@@ -1057,7 +1069,7 @@
         "exame": {
           "Pernas": "Inchaço dos dois lados, até o meio da perna.",
           "Medida das panturrilhas": "39 cm nas duas.",
-          "Ausculta cardíaca": "Ritmo regular em 3 tempos, com terceira bulha. Sem sopros. FC 92 bpm."
+          "Ausculta cardíaca": "Ritmo regular em 3 tempos. Um som grave logo depois da segunda bulha, na ponta. Sem sopros. FC 92 bpm."
         },
         "pressao": {
           "sistolica": 118,
@@ -1177,7 +1189,7 @@
           "Estado geral": "Cansado, para no meio da frase. Orientado.",
           "Pernas": "Inchaço dos dois lados, até a coxa.",
           "Medida das panturrilhas": "43 cm nas duas.",
-          "Ausculta cardíaca": "Ritmo regular em 3 tempos, com terceira bulha. Sem sopros. FC 112 bpm.",
+          "Ausculta cardíaca": "Ritmo regular em 3 tempos. Um som grave logo depois da segunda bulha, na ponta. Sem sopros. FC 112 bpm.",
           "Ausculta pulmonar": "Estalos até a metade dos dois pulmões.",
           "Temperatura e SpO2": "Temperatura 36,3 °C. FR 28 irpm. Saturação 90% em ar ambiente."
         },
@@ -1190,7 +1202,8 @@
         "andar": {
           "vel": 0.6,
           "folego": 2.4
-        }
+        },
+        "na_cadeira": "Deitar? Eu afogo."
       }
     ],
     "perguntas": [
@@ -1241,5 +1254,13 @@
     "vel": 0.72,
     "folego": 3.2,
     "levanta": 1.1
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": [
+      {
+        "som": "terceira"
+      }
+    ]
   }
 }

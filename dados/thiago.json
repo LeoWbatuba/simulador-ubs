@@ -1,0 +1,890 @@
+{
+  "id": "thiago",
+  "nome": "Thiago",
+  "identificacao": "Thiago, 21 anos, repositor de mercado",
+  "retrato": "res://arte/thiago.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Coração",
+  "falas": [
+    [
+      "neutro",
+      "Escutaram um sopro no meu coração. É grave?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 122,
+    "diastolica": 76,
+    "frequencia": 68
+  },
+  "balanca": "Balança: peso 72 kg, altura 1,76 m, IMC 23,2 kg/m²",
+  "recepcao": "Recepção: Thiago, 21 anos, masculino, repositor de mercado. Ouviram um sopro no coração.",
+  "historico": "Sem consultas anteriores.",
+  "exame": {
+    "Estado geral": "Bom estado geral, atlético. Orientado.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Pulso do pescoço": "Sobe rápido, forte, dos dois lados.",
+    "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
+    "Ausculta cardíaca": "Ritmo regular. Sopro rude no meio da sístole, no terceiro e no quarto espaços à esquerda, que não vai para o pescoço e aumenta em pé. FC 68 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Pernas": "Sem inchaço.",
+    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 99% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "desmaio": "desmaio, e o que fazia na hora",
+    "familia": "morte súbita na família",
+    "Ausculta cardíaca": "o coração"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "O que passou pela cabeça",
+        "curto": "E o que pensou?",
+        "pergunta": "O que passou pela sua cabeça quando ouviu isso?",
+        "resposta": "Meu tio.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "quem",
+        "rotulo": "Quem ouviu o sopro",
+        "pergunta": "Quem escutou, e em que situação?",
+        "resposta": "O exame da firma nova.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Como descobriram",
+            "Como foi que descobriram?"
+          ],
+          [
+            "Onde foi",
+            "Onde foi isso, e por que estavam examinando?"
+          ]
+        ]
+      },
+      {
+        "id": "cansa",
+        "rotulo": "Cansaço no esforço",
+        "pergunta": "Tem cansado mais que antes? Em quê?",
+        "resposta": "No futsal, um pouco. Achei que era falta de treino.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fôlego",
+            "E o fôlego: algo que fazia fácil agora custa?"
+          ],
+          [
+            "Esforço",
+            "Que esforço cansa hoje e não cansava antes?"
+          ]
+        ]
+      },
+      {
+        "id": "desmaio",
+        "rotulo": "Desmaio",
+        "pergunta": "Já desmaiou ou quase? O que estava fazendo?",
+        "resposta": "Desmaiar, não. Escureceu tudo num pique, semana passada.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Vista escura",
+            "A vista já escureceu? Fazendo o quê?"
+          ],
+          [
+            "Quedas",
+            "Já apagou ou caiu? Conte como foi."
+          ]
+        ]
+      },
+      {
+        "id": "peito",
+        "rotulo": "Aperto e batimentos",
+        "pergunta": "Sente aperto no peito ou o coração disparar?",
+        "resposta": "Às vezes ele dá uns socos.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O peito",
+            "E o peito: aperta, dispara, falha?"
+          ],
+          [
+            "Batimentos",
+            "Percebe o coração bater diferente? Aperta?"
+          ]
+        ]
+      },
+      {
+        "id": "dormir",
+        "rotulo": "Sono e travesseiros",
+        "pergunta": "Como dorme? Precisa de travesseiro a mais?",
+        "resposta": "Durmo. Sem frescura.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Na cama",
+            "Na cama, falta ar? Quantos travesseiros usa?"
+          ],
+          [
+            "À noite",
+            "E à noite, consegue dormir sem travesseiro alto?"
+          ]
+        ]
+      },
+      {
+        "id": "familia",
+        "rotulo": "Coração na família",
+        "pergunta": "Alguém da família morreu de repente ou cedo?",
+        "resposta": "Meu tio. Trinta e quatro anos, no campinho.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Pais, tios, irmãos",
+            "Pais, tios, irmãos: alguém morreu cedo ou de repente?"
+          ],
+          [
+            "A família",
+            "E na família, alguma morte sem explicação?"
+          ]
+        ]
+      },
+      {
+        "id": "infancia",
+        "rotulo": "Febre reumática",
+        "pergunta": "Teve febre reumática ou dor nas juntas quando criança?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando criança",
+            "Quando criança, teve febre com dor nas juntas?"
+          ],
+          [
+            "Na infância",
+            "Alguma doença na infância? Reumatismo no sangue?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios e procedimentos",
+        "pergunta": "Que remédios usa? Vai fazer algum procedimento?",
+        "resposta": "Creatina.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que toma",
+            "O que toma, com ou sem receita? Tem cirurgia ou dentista marcado?"
+          ],
+          [
+            "Dentista e remédios",
+            "Está usando algum remédio? Vai ao dentista ou operar?"
+          ]
+        ]
+      },
+      {
+        "id": "p_tio",
+        "rotulo": "O que disseram do tio",
+        "curto": "O que disseram?",
+        "pergunta": "O que disseram do seu tio?",
+        "resposta": "Que foi o calor. Ninguém fez exame em ninguém.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "familia"
+      },
+      {
+        "id": "p_contou",
+        "rotulo": "Para quem contou",
+        "curto": "Contou a alguém?",
+        "pergunta": "Contou isso para alguém?",
+        "resposta": "Contei agora. Não fala para minha mãe.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "desmaio"
+      },
+      {
+        "id": "p_futsal",
+        "rotulo": "Futsal",
+        "curto": "Quando joga?",
+        "pergunta": "Joga quantas vezes por semana?",
+        "resposta": "Duas. Tem jogo amanhã.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "cansa"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "cansa",
+      "desmaio",
+      "familia"
+    ],
+    "principal": {
+      "Cardiomiopatia hipertrófica": {
+        "vale": 1
+      },
+      "Sopro a esclarecer": {
+        "vale": 0.5,
+        "nota": "Falta dizer do que se suspeita. Sem isso, quem recebe não sabe por que correr."
+      }
+    },
+    "porque": "Um tio morto aos 34 jogando bola, vista que escureceu num pique e um sopro que cresce quando ele levanta. O obstáculo é o próprio músculo: com menos sangue dentro, as paredes se aproximam e a saída aperta mais. É doença herdada, e uma causa conhecida de morte súbita em quem pratica esporte.",
+    "seguranca": [
+      {
+        "texto": "parar o futsal hoje, com o motivo",
+        "porque": "É a única medida de hoje que o protege até o exame.",
+        "quando": {
+          "cuidado": [
+            "Parar o esporte até a avaliação"
+          ]
+        }
+      },
+      {
+        "texto": "emergência ou cardiologia com prioridade máxima",
+        "porque": "Encaminhamento comum o põe numa fila de meses.",
+        "quando": {
+          "qualquer": [
+            {
+              "cuidado": [
+                "Chamar o SAMU agora",
+                "Enviar ao hospital hoje"
+              ]
+            },
+            {
+              "cuidado": [
+                "Encaminhar ao especialista"
+              ],
+              "qualquer": [
+                {
+                  "cuidado": [
+                    "Pedir com prioridade e acompanhar"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "perguntar por morte súbita na família",
+        "porque": "É a resposta que muda a pressa.",
+        "quando": {
+          "perguntou": [
+            "familia"
+          ]
+        }
+      },
+      {
+        "texto": "nenhum remédio que esvazie o ventrículo",
+        "porque": "Vasodilatador e diurético aumentam a obstrução.",
+        "quando": {
+          "sem_remedio": [
+            "Isossorbida sublingual",
+            "Enalapril",
+            "Losartana",
+            "Anlodipino",
+            "Furosemida",
+            "Hidroclorotiazida"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "eletrocardiograma",
+        "porque": "É anormal em cerca de 90% dos casos. Um traçado muito alterado, com essa história, obriga a investigar.",
+        "quando": {
+          "exame": [
+            "ECG"
+          ]
+        }
+      },
+      {
+        "texto": "ecocardiograma",
+        "porque": "É ele que mede o músculo.",
+        "quando": {
+          "exame": [
+            "Ecocardiograma"
+          ]
+        }
+      },
+      {
+        "texto": "carta com o desmaio e o tio em destaque",
+        "porque": "\"Avaliar sopro\" vira consulta para maio.",
+        "quando": {
+          "cuidado": [
+            "Carta com o quadro e os horários"
+          ]
+        }
+      },
+      {
+        "texto": "avaliar pais e irmãos",
+        "porque": "A doença é herdada.",
+        "quando": {
+          "cuidado": [
+            "Avaliar pais, irmãos e filhos"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "liberar o esporte",
+        "porque": "Foi num pique que a vista escureceu.",
+        "quando": {
+          "cuidado": [
+            "Liberar o esporte por escrito"
+          ]
+        }
+      },
+      {
+        "texto": "vasodilatador ou diurético",
+        "porque": "Esvaziam o ventrículo.",
+        "quando": {
+          "remedio": [
+            "Isossorbida sublingual",
+            "Enalapril",
+            "Losartana",
+            "Anlodipino",
+            "Furosemida",
+            "Hidroclorotiazida"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Sopro inocente": {
+        "porque": "É o mais comum nessa idade e no mesmo lugar do peito. Diminuiria em pé. O dele aumenta.",
+        "pista": [
+          "Ausculta cardíaca",
+          "familia"
+        ]
+      },
+      "Estenose aórtica": {
+        "porque": "Também é rude e também dá sintoma no esforço. Iria para o pescoço e diminuiria com menos sangue.",
+        "pista": [
+          "Ausculta cardíaca"
+        ]
+      },
+      "Coração de atleta": {
+        "porque": "O treino engrossa o músculo, mas não obstrui a saída nem escurece a vista.",
+        "pista": [
+          "desmaio"
+        ]
+      }
+    },
+    "nota": "O protocolo gaúcho manda à emergência quem desmaiou e tem morte súbita na família. Ele quase desmaiou. As duas portas valem, se ele não jogar antes. Parar não quer dizer para sempre: hoje se avalia o risco com um especialista.",
+    "dados_do_exame": [
+      "Ausculta cardíaca"
+    ],
+    "mapa": {
+      "Cardiomiopatia hipertrófica": [
+        "+familia",
+        "+desmaio",
+        "+cansa",
+        "+Ausculta cardíaca"
+      ],
+      "Sopro inocente": [
+        "-familia",
+        "-desmaio",
+        "-Ausculta cardíaca"
+      ],
+      "Estenose aórtica": [
+        "+desmaio",
+        "-Ausculta cardíaca",
+        "-Pulso do pescoço"
+      ],
+      "Coração de atleta": [
+        "+cansa",
+        "-desmaio"
+      ]
+    }
+  },
+  "exames": {
+    "ECG": "ondas Q profundas e ondas T invertidas de V4 a V6, D1 e aVL, FC 68 bpm.",
+    "Ecocardiograma": "septo de 21 mm, com obstrução na saída do ventrículo esquerdo."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "desmaio, aperto e falta de ar",
+      "r_esforco": "como está no esforço"
+    },
+    "versoes": [
+      {
+        "nome": "tratando",
+        "quando": {
+          "cuidado": [
+            "Parar o esporte até a avaliação"
+          ],
+          "qualquer": [
+            {
+              "cuidado": [
+                "Chamar o SAMU agora",
+                "Enviar ao hospital hoje"
+              ]
+            },
+            {
+              "cuidado": [
+                "Encaminhar ao especialista"
+              ],
+              "qualquer": [
+                {
+                  "cuidado": [
+                    "Pedir com prioridade e acompanhar"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Era o músculo mesmo. Vinte e um milímetros, decorei."
+          ]
+        ],
+        "respostas": {
+          "r_passou": [
+            "Tomo um remédio que segura o coração. E a doutora do hospital me liga.",
+            "neutro"
+          ],
+          "r_esforco": [
+            "Ando. Futsal, por enquanto, só na arquibancada.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_passou",
+            "r_esforco",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "manter o esporte parado até a cardiologia avaliar",
+              "porque": "O risco se decide com o especialista, e não aqui.",
+              "quando": {
+                "sem_cuidado": [
+                  "Liberar o esporte por escrito"
+                ]
+              }
+            },
+            {
+              "texto": "nenhum vasodilatador",
+              "porque": "Continua valendo.",
+              "quando": {
+                "sem_remedio": [
+                  "Isossorbida sublingual",
+                  "Enalapril",
+                  "Losartana",
+                  "Anlodipino",
+                  "Furosemida",
+                  "Hidroclorotiazida"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "perguntar pela irmã e pelos pais",
+              "porque": "Ela já fez o exame. Faltam os outros.",
+              "quando": {
+                "cuidado": [
+                  "Avaliar pais, irmãos e filhos"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar o que faz voltar antes",
+              "porque": "Desmaio ou coração disparado não esperam a data.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "liberar o esporte por conta própria",
+              "porque": "Ainda não.",
+              "quando": {
+                "cuidado": [
+                  "Liberar o esporte por escrito"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Cardiomiopatia hipertrófica": {
+              "vale": 1
+            }
+          },
+          "porque": "O septo mede 21 mm e obstrui a saída. O remédio deixa o coração mais lento, e o ventrículo tem tempo de se encher."
+        },
+        "pressao": {
+          "sistolica": 116,
+          "diastolica": 72,
+          "frequencia": 56
+        },
+        "em_uso": [
+          "Metoprolol"
+        ],
+        "doses": {
+          "Metoprolol": {
+            "Manter": "100 mg por dia"
+          }
+        },
+        "exame": {
+          "Ausculta cardíaca": "Ritmo regular. Sopro rude no meio da sístole, no terceiro e no quarto espaços à esquerda, que não vai para o pescoço e aumenta em pé. FC 56 bpm."
+        }
+      },
+      {
+        "nome": "desmaiou_no_treino",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje",
+            "Encaminhar ao especialista"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Desmaiei no treino. Acordei sozinho, com todo mundo em volta."
+          ]
+        ],
+        "respostas": {
+          "r_passou": [
+            "Me levaram pro hospital. Disseram que é o músculo do coração.",
+            "baixo"
+          ],
+          "r_esforco": [
+            "Parei. Agora parei.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Só aquele dia.",
+            "neutro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_passou",
+            "r_esforco",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "parar o esporte, com o motivo",
+              "porque": "É o que faltou da outra vez.",
+              "quando": {
+                "cuidado": [
+                  "Parar o esporte até a avaliação"
+                ]
+              }
+            },
+            {
+              "texto": "nenhum vasodilatador nem diurético",
+              "porque": "Aumentam a obstrução.",
+              "quando": {
+                "sem_remedio": [
+                  "Isossorbida sublingual",
+                  "Enalapril",
+                  "Losartana",
+                  "Anlodipino",
+                  "Furosemida",
+                  "Hidroclorotiazida"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "avaliar pais e irmãos",
+              "porque": "A doença é herdada.",
+              "quando": {
+                "cuidado": [
+                  "Avaliar pais, irmãos e filhos"
+                ]
+              }
+            },
+            {
+              "texto": "explicar o que aconteceu",
+              "porque": "Ele acha que foi o calor, como disseram do tio.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "liberar o esporte",
+              "porque": "Ele acabou de cair.",
+              "quando": {
+                "cuidado": [
+                  "Liberar o esporte por escrito"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Cardiomiopatia hipertrófica": {
+              "vale": 1
+            }
+          },
+          "porque": "O encaminhamento saiu, e o recado mais simples não: não jogue até lá. O hospital fez o diagnóstico. Ele está bem, assustado e com razão."
+        },
+        "pressao": {
+          "sistolica": 116,
+          "diastolica": 72,
+          "frequencia": 58
+        },
+        "exame": {
+          "Ausculta cardíaca": "Ritmo regular. Sopro rude no meio da sístole, no terceiro e no quarto espaços à esquerda, que não vai para o pescoço e aumenta em pé. FC 58 bpm."
+        }
+      },
+      {
+        "nome": "disseram_que_era_treino",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Você disse que era do treino. Eu desmaiei no treino."
+          ]
+        ],
+        "respostas": {
+          "r_passou": [
+            "Fiquei internado dois dias. Tem um músculo grosso no meu coração.",
+            "baixo"
+          ],
+          "r_esforco": [
+            "Não faço mais nada. Tenho medo de subir escada.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Só o desmaio.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_passou",
+            "r_esforco",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "parar o esporte até a cardiologia avaliar",
+              "porque": "Agora com o motivo claro.",
+              "quando": {
+                "cuidado": [
+                  "Parar o esporte até a avaliação"
+                ]
+              }
+            },
+            {
+              "texto": "cardiologia com prioridade",
+              "porque": "Ele precisa de seguimento marcado.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista",
+                  "Pedir com prioridade e acompanhar"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "reconhecer o que passou despercebido",
+              "porque": "É assim que a confiança volta.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            },
+            {
+              "texto": "avaliar pais e irmãos",
+              "porque": "A doença é herdada.",
+              "quando": {
+                "cuidado": [
+                  "Avaliar pais, irmãos e filhos"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "vasodilatador ou diurético",
+              "porque": "Aumentam a obstrução.",
+              "quando": {
+                "remedio": [
+                  "Isossorbida sublingual",
+                  "Enalapril",
+                  "Losartana",
+                  "Anlodipino",
+                  "Furosemida",
+                  "Hidroclorotiazida"
+                ]
+              }
+            },
+            {
+              "texto": "liberar o esporte",
+              "porque": "Ele acabou de cair.",
+              "quando": {
+                "cuidado": [
+                  "Liberar o esporte por escrito"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Cardiomiopatia hipertrófica": {
+              "vale": 1
+            }
+          },
+          "porque": "A pergunta sobre a família, ou a ausculta em pé, teria mudado o fim daquela consulta. Ele se recuperou."
+        },
+        "pressao": {
+          "sistolica": 118,
+          "diastolica": 74,
+          "frequencia": 60
+        },
+        "exame": {
+          "Ausculta cardíaca": "Ritmo regular. Sopro rude no meio da sístole, no terceiro e no quarto espaços à esquerda, que não vai para o pescoço e aumenta em pé. FC 60 bpm."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_passou",
+        "rotulo": "Desde a última vez",
+        "pergunta": "O que aconteceu desde a última vez?",
+        "outras": [
+          [
+            "As semanas",
+            "E de lá para cá, como foi?"
+          ]
+        ]
+      },
+      {
+        "id": "r_esforco",
+        "rotulo": "Esforço",
+        "pergunta": "E no esforço, como está?",
+        "outras": [
+          [
+            "Fôlego",
+            "E o fôlego, para subir e andar?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: desmaio, aperto, falta de ar?",
+        "outras": [
+          [
+            "Outra coisa",
+            "Surgiu desmaio, aperto ou falta de ar?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "2f3550",
+    "pele": "6f4433",
+    "sapato": "e8e6df"
+  },
+  "braco": {
+    "circunferencia": 32
+  },
+  "andar": {},
+  "coracao": {
+    "ritmo": "regular",
+    "achados": [
+      {
+        "som": "musculo"
+      },
+      {
+        "som": "quarta"
+      }
+    ],
+    "pulso": "sobe rápido"
+  }
+}

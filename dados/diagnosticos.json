@@ -50,9 +50,25 @@
     "Doença coronariana",
     "Síndrome coronariana aguda",
     "Arritmia",
+    "Fibrilação atrial",
     "Varizes e má circulação",
     "Trombose venosa profunda",
     "Embolia pulmonar"
+  ],
+  "Valvas e sopros": [
+    "Sopro inocente",
+    "Cardiomiopatia hipertrófica",
+    "Estenose aórtica",
+    "Esclerose aórtica",
+    "Insuficiência aórtica",
+    "Estenose mitral",
+    "Insuficiência mitral",
+    "Prolapso da mitral",
+    "Insuficiência tricúspide",
+    "Comunicação interventricular",
+    "Comunicação interatrial",
+    "Febre reumática",
+    "Coração de atleta"
   ],
   "Respiratório": [
     "Asma",
@@ -145,6 +161,7 @@
     "Tontura a esclarecer",
     "Perda de peso a esclarecer",
     "Pressão a confirmar",
-    "Dor a esclarecer"
+    "Dor a esclarecer",
+    "Sopro a esclarecer"
   ]
 }

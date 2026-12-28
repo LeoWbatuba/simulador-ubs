@@ -27,6 +27,39 @@ static func braco_de_treino(qual: int, raiz: String) -> Ficha: # -1 sorteia sem 
 	f.caso.braco = {"circunferencia": 30}.merged(b[2], true)
 	return f
 
+static func coracao_de_treino(raiz: String) -> Ficha: # o corpo de alguém sem história, só para ouvir
+	return braco_de_treino(0, raiz)
+
+static func sons_de_treino() -> Array: # [{grupo, itens: [{nome, coracao, fc, procure, porque}]}]
+	return Ficha.ler("res://dados/coracao.json").treino
+
+static func som_de_treino(nome: String) -> Dictionary:
+	var c := Ficha.ler("res://dados/coracao.json")
+	var todos: Array = c.treino.reduce(func(l: Array, g: Dictionary) -> Array: return l + g.itens, [])
+	var achou: Array = todos.filter(func(i: Dictionary) -> bool: return i.nome == nome)
+	var t: Dictionary = achou[0] if achou else todos.pick_random()
+	t.mostra = not achou.is_empty()
+	t.coracao.achados = t.coracao.achados.map(func(a: Dictionary) -> Dictionary: return a.merged(c.sons[a.som]))
+	return t
+
+static func som_seguinte(nome: String) -> String:
+	var nomes: Array = sons_de_treino().reduce(func(l: Array, g: Dictionary) -> Array: return l + g.itens.map(func(i: Dictionary) -> String: return i.nome), [])
+	return nomes[(nomes.find(nome) + 1) % nomes.size()]
+
+static func lista_de_sons(p: Painel, topo: float, ouvir: Callable) -> void: # ouvir recebe o nome do som, ou vazio para sortear
+	p.rotulo("Um coração para ouvir, fora da consulta. Os sons são sintéticos e ainda não foram conferidos por quem ausculta.", Vector2(14, topo), 590).add_theme_color_override("font_color", Color("5a6478"))
+	var lista := p.coluna(Rect2(12, topo + 36, 400, 336 - topo - 36))
+	for g: Dictionary in sons_de_treino():
+		p.linha(g.grupo, lista, Color("9c4f3f"))
+		var grade := GridContainer.new()
+		grade.columns = 2
+		lista.add_child(grade)
+		for i: Dictionary in g.itens:
+			var b := p.botao(i.nome, Rect2(0, 0, 188, 24), ouvir.bind(i.nome), grade)
+			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			Painel.justo(b)
+	p.botao("Sortear sem me dizer qual", Rect2(424, topo + 36, 188, 28), ouvir.bind("")).alignment = HORIZONTAL_ALIGNMENT_LEFT
+
 static func perguntar_tudo(f: Ficha) -> void:
 	for q: Dictionary in f.todas_as_perguntas():
 		var jeitos: Array = q.get("jeitos", []).filter(func(j: Dictionary) -> bool: return j.get("serve", true))

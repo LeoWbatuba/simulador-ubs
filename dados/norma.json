@@ -1,0 +1,862 @@
+{
+  "id": "norma",
+  "nome": "Norma",
+  "identificacao": "Norma, 72 anos, professora aposentada",
+  "retrato": "res://arte/norma.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Coração",
+  "falas": [
+    [
+      "neutro",
+      "Escutaram um sopro no meu coração. É grave?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 134,
+    "diastolica": 78,
+    "frequencia": 70
+  },
+  "balanca": "Balança: peso 61 kg, altura 1,59 m, IMC 24,1 kg/m²",
+  "recepcao": "Recepção: Norma, 72 anos, feminino, professora aposentada. Ouviram um sopro no coração.",
+  "historico": "Agosto de 2026, outra médica da UBS: pressão controlada. Losartana 50 mg.",
+  "exame": {
+    "Estado geral": "Ótimo estado geral, tênis de caminhada. Orientada.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Pulso do pescoço": "Cheio, sobe rápido, dos dois lados.",
+    "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos. Sopro suave e curto na sístole, no segundo espaço à direita, sem ir para o pescoço. A segunda bulha se divide ao puxar o ar. FC 70 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Pernas": "Sem inchaço.",
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ]
+  },
+  "criticas": {
+    "cansa": "cansaço no esforço",
+    "desmaio": "desmaio",
+    "Ausculta cardíaca": "o coração"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "O que passou pela cabeça",
+        "curto": "E o que pensou?",
+        "pergunta": "O que passou pela sua cabeça quando ouviu isso?",
+        "resposta": "Que era bobagem. E depois que não era.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "quem",
+        "rotulo": "Quem ouviu o sopro",
+        "pergunta": "Quem escutou, e em que situação?",
+        "resposta": "A geriatra do convênio da minha irmã.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Como descobriram",
+            "Como foi que descobriram?"
+          ],
+          [
+            "Onde foi",
+            "Onde foi isso, e por que estavam examinando?"
+          ]
+        ]
+      },
+      {
+        "id": "cansa",
+        "rotulo": "Cansaço no esforço",
+        "pergunta": "Tem cansado mais que antes? Em quê?",
+        "resposta": "Não. Ando cinco quilômetros por dia.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fôlego",
+            "E o fôlego: algo que fazia fácil agora custa?"
+          ],
+          [
+            "Esforço",
+            "Que esforço cansa hoje e não cansava antes?"
+          ]
+        ]
+      },
+      {
+        "id": "desmaio",
+        "rotulo": "Desmaio",
+        "pergunta": "Já desmaiou ou quase? O que estava fazendo?",
+        "resposta": "Nunca.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Vista escura",
+            "A vista já escureceu? Fazendo o quê?"
+          ],
+          [
+            "Quedas",
+            "Já apagou ou caiu? Conte como foi."
+          ]
+        ]
+      },
+      {
+        "id": "peito",
+        "rotulo": "Aperto e batimentos",
+        "pergunta": "Sente aperto no peito ou o coração disparar?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O peito",
+            "E o peito: aperta, dispara, falha?"
+          ],
+          [
+            "Batimentos",
+            "Percebe o coração bater diferente? Aperta?"
+          ]
+        ]
+      },
+      {
+        "id": "dormir",
+        "rotulo": "Sono e travesseiros",
+        "pergunta": "Como dorme? Precisa de travesseiro a mais?",
+        "resposta": "Durmo. Um travesseiro, dos finos.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Na cama",
+            "Na cama, falta ar? Quantos travesseiros usa?"
+          ],
+          [
+            "À noite",
+            "E à noite, consegue dormir sem travesseiro alto?"
+          ]
+        ]
+      },
+      {
+        "id": "familia",
+        "rotulo": "Coração na família",
+        "pergunta": "Alguém da família morreu de repente ou cedo?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Pais, tios, irmãos",
+            "Pais, tios, irmãos: alguém morreu cedo ou de repente?"
+          ],
+          [
+            "A família",
+            "E na família, alguma morte sem explicação?"
+          ]
+        ]
+      },
+      {
+        "id": "infancia",
+        "rotulo": "Febre reumática",
+        "pergunta": "Teve febre reumática ou dor nas juntas quando criança?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando criança",
+            "Quando criança, teve febre com dor nas juntas?"
+          ],
+          [
+            "Na infância",
+            "Alguma doença na infância? Reumatismo no sangue?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios e procedimentos",
+        "pergunta": "Que remédios usa? Vai fazer algum procedimento?",
+        "resposta": "O da pressão. Losartana.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que toma",
+            "O que toma, com ou sem receita? Tem cirurgia ou dentista marcado?"
+          ],
+          [
+            "Dentista e remédios",
+            "Está usando algum remédio? Vai ao dentista ou operar?"
+          ]
+        ]
+      },
+      {
+        "id": "p_ano",
+        "rotulo": "O último ano",
+        "curto": "Algo mudou?",
+        "pergunta": "Mudou alguma coisa no último ano?",
+        "resposta": "Mudei de tênis.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "cansa"
+      },
+      {
+        "id": "p_irma",
+        "rotulo": "A consulta da irmã",
+        "curto": "Por que a geriatra dela?",
+        "pergunta": "Como foi parar na geriatra da sua irmã?",
+        "resposta": "Fui de acompanhante. Saí examinada.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "quem"
+      },
+      {
+        "id": "p_toma",
+        "rotulo": "Como toma a losartana",
+        "curto": "Como toma?",
+        "pergunta": "Como toma o remédio da pressão?",
+        "resposta": "Um de manhã, com o café. Nunca falho.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "remedios"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "quem",
+      "cansa",
+      "desmaio"
+    ],
+    "principal": {
+      "Esclerose aórtica": {
+        "vale": 1
+      },
+      "Sopro a esclarecer": {
+        "vale": 1
+      }
+    },
+    "porque": "O sopro é curto, com o pico cedo, e não apaga nada: a segunda bulha se divide como numa pessoa jovem, e isso praticamente exclui a estenose grave. Ela anda cinco quilômetros. A valva espessou com a idade e ainda abre bem, o que acontece com 25 a 45% das pessoas depois dos 65 anos.",
+    "seguranca": [
+      {
+        "texto": "perguntar por desmaio, e o que fazia na hora",
+        "porque": "Desmaio ou aperto mudariam a pressa, com o mesmo sopro.",
+        "quando": {
+          "perguntou": [
+            "desmaio"
+          ]
+        }
+      },
+      {
+        "texto": "ensinar três sinais para voltar antes",
+        "porque": "Cansaço novo, aperto e desmaio: cerca de uma em cada dez pessoas com esclerose chega à estenose grave em cinco anos.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "ecocardiograma sem urgência, ou nova ausculta com data marcada",
+        "porque": "As duas saídas se defendem num sopro suave e sem sintoma.",
+        "quando": {
+          "qualquer": [
+            {
+              "exame": [
+                "Ecocardiograma"
+              ]
+            },
+            {
+              "retorno_max": 84
+            }
+          ]
+        }
+      },
+      {
+        "texto": "manter a losartana e a caminhada",
+        "porque": "A pressão está boa, e o passeio faz parte disso.",
+        "quando": {
+          "usa": [
+            "Losartana"
+          ],
+          "sem_cuidado": [
+            "Parar o esporte até a avaliação",
+            "Evitar esforço e direção"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "mandar para a emergência",
+        "porque": "Não há urgência nenhuma.",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "suspender a caminhada",
+        "porque": "É o que a mantém bem.",
+        "quando": {
+          "cuidado": [
+            "Parar o esporte até a avaliação",
+            "Evitar esforço e direção"
+          ]
+        }
+      },
+      {
+        "texto": "deixar sem exame e sem combinar sinais",
+        "porque": "\"É da idade\", e ela some por três anos.",
+        "quando": {
+          "sem_exame": [
+            "Ecocardiograma"
+          ],
+          "sem_cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Estenose aórtica": {
+        "porque": "É para onde a esclerose às vezes caminha. O sopro iria ao pescoço, com a segunda bulha apagada, e o esforço cobraria.",
+        "pista": [
+          "cansa",
+          "Ausculta cardíaca",
+          "Pulso do pescoço"
+        ]
+      },
+      "Insuficiência mitral": {
+        "porque": "Seria na ponta, em toda a sístole, e iria para a axila.",
+        "pista": [
+          "Ausculta cardíaca"
+        ]
+      }
+    },
+    "dados_do_exame": [
+      "Ausculta cardíaca"
+    ],
+    "mapa": {
+      "Esclerose aórtica": [
+        "+quem",
+        "-cansa",
+        "+Ausculta cardíaca"
+      ],
+      "Estenose aórtica": [
+        "-cansa",
+        "-desmaio",
+        "-Pulso do pescoço",
+        "-Ausculta cardíaca"
+      ],
+      "Insuficiência mitral": [
+        "-Ausculta cardíaca"
+      ]
+    }
+  },
+  "exames": {
+    "ECG": "normal, ritmo sinusal, FC 70 bpm.",
+    "Ecocardiograma": "valva aórtica espessada, com abertura normal."
+  },
+  "em_uso": [
+    "Losartana"
+  ],
+  "doses": {
+    "Losartana": {
+      "Manter": "50 mg de manhã"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "desmaio, aperto e falta de ar",
+      "r_esforco": "como está no esforço"
+    },
+    "versoes": [
+      {
+        "nome": "nove_horas",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Nove horas numa cadeira de plástico para ouvir que eu podia esperar."
+          ]
+        ],
+        "respostas": {
+          "r_passou": [
+            "Fizeram um eletro. Me mandaram de volta para você.",
+            "baixo"
+          ],
+          "r_esforco": [
+            "O mesmo de sempre. Cinco quilômetros.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_passou",
+            "r_esforco",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "explicar o que é, e o que faria mudar",
+              "porque": "É o que ela veio buscar da primeira vez.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            },
+            {
+              "texto": "ecocardiograma sem urgência, ou nova ausculta com data",
+              "porque": "O plano que faltou.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "exame": [
+                      "Ecocardiograma"
+                    ]
+                  },
+                  {
+                    "retorno_max": 84
+                  }
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "mandar de novo para a emergência",
+              "porque": "Continua sem urgência.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Esclerose aórtica": {
+              "vale": 1
+            },
+            "Sopro a esclarecer": {
+              "vale": 1
+            }
+          },
+          "porque": "O sopro é o mesmo e a pressa nunca existiu. Sobrou a pergunta que a trouxe aqui."
+        }
+      },
+      {
+        "nome": "parou_de_andar",
+        "quando": {
+          "cuidado": [
+            "Parar o esporte até a avaliação",
+            "Evitar esforço e direção"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Engordei quatro quilos. E a pressão subiu."
+          ]
+        ],
+        "respostas": {
+          "r_passou": [
+            "Fiquei em casa, como mandaram.",
+            "baixo"
+          ],
+          "r_esforco": [
+            "Não faço. Canso mais agora, parada.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_passou",
+            "r_esforco",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "devolver a caminhada",
+              "porque": "É a melhor coisa que ela fazia pela pressão.",
+              "quando": {
+                "sem_cuidado": [
+                  "Parar o esporte até a avaliação",
+                  "Evitar esforço e direção"
+                ],
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Peso, sono e atividade física"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Explicar a hipótese e o plano"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "rever a pressão em poucas semanas",
+              "porque": "Pode voltar sozinha com o passeio.",
+              "quando": {
+                "retorno_max": 56
+              }
+            },
+            {
+              "texto": "manter a losartana",
+              "porque": "Continua sendo o remédio dela.",
+              "quando": {
+                "usa": [
+                  "Losartana"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "manter o repouso",
+              "porque": "Não protege nada.",
+              "quando": {
+                "cuidado": [
+                  "Parar o esporte até a avaliação",
+                  "Evitar esforço e direção"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Esclerose aórtica": {
+              "vale": 1
+            },
+            "Sopro a esclarecer": {
+              "vale": 1
+            },
+            "Hipertensão arterial": {
+              "vale": 1
+            }
+          },
+          "porque": "A caminhada não machucava a valva. Tirá-la fez mal ao resto."
+        },
+        "balanca": "Balança: peso 65 kg, altura 1,59 m, IMC 25,7 kg/m²",
+        "pressao": {
+          "sistolica": 152,
+          "diastolica": 88,
+          "frequencia": 78
+        },
+        "andar": {
+          "vel": 0.9
+        },
+        "exame": {
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos. Sopro suave e curto na sístole, no segundo espaço à direita, sem ir para o pescoço. A segunda bulha se divide ao puxar o ar. FC 78 bpm."
+        }
+      },
+      {
+        "nome": "sumiu",
+        "quando": {
+          "sem_exame": [
+            "Ecocardiograma"
+          ],
+          "sem_cuidado": [
+            "Combinar sinais para voltar antes",
+            "Explicar a hipótese e o plano"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Esqueci do sopro. Quem lembrou foi a minha irmã."
+          ]
+        ],
+        "respostas": {
+          "r_passou": [
+            "Ninguém me disse se era para voltar.",
+            "neutro"
+          ],
+          "r_esforco": [
+            "Cinco quilômetros. Quatro, quando chove.",
+            "sorriso"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_passou",
+            "r_esforco",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "ensinar os três sinais",
+              "porque": "Cansaço novo, aperto e desmaio.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "ecocardiograma sem urgência, ou nova ausculta com data",
+              "porque": "É o que ficou faltando.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "exame": [
+                      "Ecocardiograma"
+                    ]
+                  },
+                  {
+                    "retorno_max": 84
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "explicar o que é o sopro",
+              "porque": "Ela não esquece o que entende.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Esclerose aórtica": {
+              "vale": 1
+            },
+            "Sopro a esclarecer": {
+              "vale": 1
+            }
+          },
+          "porque": "Está tudo igual, por sorte. Sem data e sem sinal combinado, ela só voltaria quando já fosse tarde."
+        }
+      },
+      {
+        "nome": "acompanhando",
+        "quando": {},
+        "falas": [
+          [
+            "sorriso",
+            "Valva velha e boa. Que nem eu."
+          ]
+        ],
+        "respostas": {
+          "r_passou": [
+            "Vim na data. E continuo andando.",
+            "sorriso"
+          ],
+          "r_esforco": [
+            "Cinco quilômetros. Comprei outro tênis.",
+            "sorriso"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_passou",
+            "r_esforco",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "manter a losartana e a caminhada",
+              "porque": "Nada mudou, e isso é bom.",
+              "quando": {
+                "usa": [
+                  "Losartana"
+                ],
+                "sem_cuidado": [
+                  "Parar o esporte até a avaliação",
+                  "Evitar esforço e direção"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar o que faz voltar antes",
+              "porque": "Cansaço novo, aperto ou desmaio.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "suspender a caminhada",
+              "porque": "Continua sem motivo.",
+              "quando": {
+                "cuidado": [
+                  "Parar o esporte até a avaliação",
+                  "Evitar esforço e direção"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Esclerose aórtica": {
+              "vale": 1
+            },
+            "Sopro a esclarecer": {
+              "vale": 1
+            }
+          },
+          "porque": "A valva está espessada e abre bem. Falta só continuar olhando para ela de tempos em tempos."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_passou",
+        "rotulo": "Desde a última vez",
+        "pergunta": "O que aconteceu desde a última vez?",
+        "outras": [
+          [
+            "As semanas",
+            "E de lá para cá, como foi?"
+          ]
+        ]
+      },
+      {
+        "id": "r_esforco",
+        "rotulo": "Esforço",
+        "pergunta": "E no esforço, como está?",
+        "outras": [
+          [
+            "Fôlego",
+            "E o fôlego, para subir e andar?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu algo novo: desmaio, aperto, falta de ar?",
+        "outras": [
+          [
+            "Outra coisa",
+            "Surgiu desmaio, aperto ou falta de ar?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "5f6b8a",
+    "pele": "5f3b2c",
+    "sapato": "e4574c"
+  },
+  "braco": {
+    "circunferencia": 28
+  },
+  "andar": {
+    "vel": 1.12,
+    "levanta": 0.5
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": [
+      {
+        "som": "aortica_espessa"
+      },
+      {
+        "som": "duas_no_ar"
+      }
+    ]
+  }
+}

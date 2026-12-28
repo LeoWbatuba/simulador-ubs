@@ -7,6 +7,7 @@ var itens := {}
 var rodape := ""
 var registra := false
 var depois := {} # item: o que precisa ser feito antes dele
+var telas := {} # item: o que abre no lugar da resposta, quando o exame tem tela própria
 var resposta: Label
 var _botoes := {}
 
@@ -40,6 +41,9 @@ func _liberar() -> void: # repetir um exame só faz sentido depois do primeiro
 		_botoes[nome].disabled = not ficha.examinou(depois[nome])
 
 func escolher(nome: String) -> void:
+	if telas.has(nome):
+		telas[nome].call()
+		return
 	resposta.text = itens[nome]
 	if registra:
 		ficha.examinar(nome)

@@ -4,6 +4,7 @@ extends Painel
 signal novo_jogo
 signal sair_do_jogo
 signal tela_inicial
+signal treinar_ausculta(som: String) # vazio sorteia
 
 const CONTROLES := [
 	["Andar", "W A S D ou setas"],
@@ -12,6 +13,7 @@ const CONTROLES := [
 	["Ver a sacola de remédios", "I"],
 	["Sentar os dois de uma vez", "F, depois de chamar alguém"],
 	["Olhar em volta", "Mouse, no consultório"],
+	["Com alguém na maca", "E examina, V pede para se vestir"],
 	["Usar, conversar, abrir portas", "Clique ou E"],
 	["Sentar", "Clique ou E na sua cadeira"],
 	["Verbetes do que está na tela", "Botão ? ou F1"],
@@ -44,9 +46,9 @@ func _limpar(titulo: String, area: Rect2) -> void:
 
 func inicio() -> void:
 	no_inicio = true
-	_limpar("Jogo parado", Rect2(210, 28, 220, 306))
+	_limpar("Jogo parado", Rect2(210, 11, 220, 338))
 	var y := 42.0
-	for o: Array in [["Continuar", "continuar", fechar], ["Controles", "controles", controles], ["Dificuldade: %s" % NIVEIS[agenda.dificuldade][1].to_lower(), NIVEIS[agenda.dificuldade][0], dificuldade],
+	for o: Array in [["Continuar", "continuar", fechar], ["Treinar a ausculta", "cardio", treino], ["Controles", "controles", controles], ["Dificuldade: %s" % NIVEIS[agenda.dificuldade][1].to_lower(), NIVEIS[agenda.dificuldade][0], dificuldade],
 			["Sair da tela cheia" if Janela.cheia(get_window()) else "Tela cheia", "tela", _tela_cheia],
 			["Novo jogo", "novo", novo], ["Tela inicial", "casa", _tela], ["Sair do jogo", "sair", _sair]]:
 		var b := botao(o[0], Rect2(16, y, 188, 30), func() -> void: o[2].call_deferred())
@@ -65,6 +67,11 @@ func fechar() -> void:
 	else:
 		inicio.call_deferred()
 
+func treino() -> void:
+	no_inicio = false
+	_limpar("Treinar a ausculta", Rect2(8, 8, 624, 344))
+	TesteRapido.lista_de_sons(self, 36, func(som: String) -> void: treinar_ausculta.emit.call_deferred(som))
+
 func controles() -> void:
 	no_inicio = false
 	_limpar("Controles", Rect2(100, 4, 440, 352))
@@ -72,7 +79,7 @@ func controles() -> void:
 	for c: Array in CONTROLES:
 		rotulo(c[0], Vector2(16, y))
 		rotulo(c[1], Vector2(250, y)).add_theme_color_override("font_color", Color("3a639f"))
-		y += 18
+		y += 17
 	rotulo("O relógio para enquanto você lê e escreve.", Vector2(16, 316)).add_theme_color_override("font_color", APAGADO)
 	botao("Voltar", Rect2(340, 312, 88, 28), fechar)
 

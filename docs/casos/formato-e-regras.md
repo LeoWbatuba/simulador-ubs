@@ -87,9 +87,13 @@ As perguntas ficam em grupos, como “Consulta”:
 ### Campos opcionais do paciente
 
 - `acompanhante` (`id`, `nome`, `retrato`, `aparencia` e `andar`): quem veio junto. Senta na cadeira, enquanto o paciente fica de pé ao lado e é quem se pesa. Na sala de espera, ocupa a cadeira vizinha.
+- `senta`: verdadeiro quando a própria pessoa responde e fica com a cadeira. Quem veio junto fica em pé. Lívia usa.
 - `quem_fala`: o nome que aparece nas falas, quando não é o paciente que responde. Vale também nas voltas, salvo se a versão trouxer outro.
 - `altura`: tamanho do corpo em relação ao de um adulto. Caio usa 0,84.
 - `exame_depois`: `{"Eletro repetido": "Eletro na hora"}` deixa o primeiro apagado até o segundo ser feito.
+
+- `na_cadeira`: a frase de quem hoje não pode ir à maca, dita quando você a chama. A ausculta é feita sentada.
+- `coracao`: o que o estetoscópio ouve. `ritmo` (`regular`, `irregular` ou `adiantados`), `achados` (cada um com `som`, um dos nomes de `SONS` em `gerador/coracao.py`, e o `grau` do sopro), `b1` e `b2` (volume das bulhas), `volume`, `pulso`, `pulso_no_punho` (quantas batidas chegam ao punho) e `recusa` (`{"agachar": "o motivo"}`). Sem o campo, o coração é normal. A frequência vem de `pressao`. Os corações ficam em `PACIENTES` e `VOLTAS`, no mesmo arquivo, e o texto de `exame["Ausculta cardíaca"]` precisa dizer a mesma coisa, sem dar o nome.
 
 Em `dados/condutas.json`, cada exame tem um `grupo`, que é o título que abre e fecha na aba Plano.
 
@@ -106,6 +110,8 @@ Em `dados/condutas.json`, cada exame tem um `grupo`, que é o título que abre e
 | `antecipa`, `demora` | Dias antes ou depois do combinado em que ela aparece. |
 | `parou` | Largou o tratamento. |
 | `quem_fala` | Outra pessoa responde por ela. |
+| `coracao` | Só os campos do coração que mudaram. |
+| `em_uso`, `doses` | Remédios que outro serviço começou desde a última vez. Continuam nas consultas seguintes. |
 | `fechadas` | Respostas de quem não tem confiança para contar. |
 
 | Condição | Vale quando |
@@ -170,6 +176,6 @@ O molde 8 pede o mesmo cuidado que o caso de Nádia: leitura de um docente ou pr
 
 ## Nomes já usados
 
-Marlene, Valdir, Lourdes; Rosa, Ivone, Edson, Cláudia, Márcio, Taís; Renato, Osvaldo, Neide, Fábio, Camila, Leandro; Priscila, Caio, Júlia, Wesley, Rita, Diego; Lúcia, Jorge, Dalva, Nilton, Hélio, Tereza; Sônia, Geraldo, Vera, Luana, Igor, Fátima; Cida, Roberto, Iracema, Sandra, Joel, Marta; Zilda, Otávio, Elza, Gilberto, Patrícia, Bete; Helena, Sérgio, Odete, Wagner, Nádia, Murilo; Larissa, Simone, Débora, Rafael, Conceição, Tânia; Marilene, Dirce, Ademir, Rogério, Kelly, Nelson; Amélia, Benedito, Everaldo, Armando, Judite, Olavo.
+Marlene, Valdir, Lourdes; Rosa, Ivone, Edson, Cláudia, Márcio, Taís; Renato, Osvaldo, Neide, Fábio, Camila, Leandro; Priscila, Caio, Júlia, Wesley, Rita, Diego; Lúcia, Jorge, Dalva, Nilton, Hélio, Tereza; Sônia, Geraldo, Vera, Luana, Igor, Fátima; Cida, Roberto, Iracema, Sandra, Joel, Marta; Zilda, Otávio, Elza, Gilberto, Patrícia, Bete; Helena, Sérgio, Odete, Wagner, Nádia, Murilo; Larissa, Simone, Débora, Rafael, Conceição, Tânia; Marilene, Dirce, Ademir, Rogério, Kelly, Nelson; Amélia, Benedito, Everaldo, Armando, Judite, Olavo; Lívia, Thiago, Arlindo, Norma, Ivanilda, Regina.
 
 Também citados em exemplos ou em casos de apoio: Paulo, Bruna, Antenor, Celeste, Vinícius.

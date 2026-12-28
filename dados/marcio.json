@@ -1113,6 +1113,10 @@
   "braco": {
     "circunferencia": 31
   },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
   "andar": {
     "vel": 0.8,
     "levanta": 1.7

@@ -3905,5 +3905,518 @@
     ]
    }
   ]
+ },
+ "livia": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Explicar a hipótese e o plano",
+    "Liberar o esporte por escrito",
+    "Combinar sinais para voltar antes"
+   ],
+   "principal": "Sopro inocente",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Cardiomiopatia hipertrófica",
+    "Comunicação interventricular",
+    "Comunicação interatrial"
+   ],
+   "retorno": 84
+  },
+  "voltas": [
+   {
+    "versao": "proibida",
+    "mostra": "Foi proibida de jogar",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Parar o esporte até a avaliação"
+       ]
+      },
+      "dias": 56
+     }
+    ]
+   },
+   {
+    "versao": "sem_explicacao",
+    "mostra": "Saiu sem explicação",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "titular",
+    "mostra": "Entendeu e voltou a jogar",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Explicar a hipótese e o plano",
+        "Liberar o esporte por escrito"
+       ]
+      },
+      "dias": 84
+     }
+    ]
+   }
+  ]
+ },
+ "thiago": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [
+    "ECG",
+    "Ecocardiograma"
+   ],
+   "cuidados": [
+    "Parar o esporte até a avaliação",
+    "Enviar ao hospital hoje",
+    "Carta com o quadro e os horários",
+    "Avaliar pais, irmãos e filhos",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Cardiomiopatia hipertrófica",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Sopro inocente",
+    "Estenose aórtica",
+    "Coração de atleta"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "tratando",
+    "mostra": "Parou e foi à cardiologia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "ECG",
+        "Ecocardiograma"
+       ],
+       "cuidados": [
+        "Parar o esporte até a avaliação",
+        "Encaminhar ao especialista",
+        "Pedir com prioridade e acompanhar",
+        "Carta com o quadro e os horários"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "desmaiou_no_treino",
+    "mostra": "Foi encaminhado sem parar",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Encaminhar ao especialista"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "disseram_que_era_treino",
+    "mostra": "Foi tranquilizado",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Liberar o esporte por escrito"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   }
+  ]
+ },
+ "arlindo": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {
+    "Isossorbida sublingual": "Suspender"
+   },
+   "exames": [
+    "ECG",
+    "Ecocardiograma"
+   ],
+   "cuidados": [
+    "Enviar ao hospital hoje",
+    "Carta com o quadro e os horários",
+    "Evitar esforço e direção",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Estenose aórtica",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Doença coronariana",
+    "Esclerose aórtica",
+    "Arritmia",
+    "Insuficiência mitral"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "vai_trocar",
+    "mostra": "Foi à cardiologia com urgência",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Isossorbida sublingual": "Suspender"
+       },
+       "exames": [
+        "ECG",
+        "Ecocardiograma"
+       ],
+       "cuidados": [
+        "Encaminhar ao especialista",
+        "Pedir com prioridade e acompanhar",
+        "Evitar esforço e direção",
+        "Carta com o quadro e os horários"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "nitrato",
+    "mostra": "Recebeu nitrato",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Isossorbida sublingual": "5 mg debaixo da língua, se apertar"
+       },
+       "em_uso": {},
+       "exames": [
+        "ECG"
+       ],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "caiu_em_casa",
+    "mostra": "Ficou na fila comum",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Ecocardiograma"
+       ],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "norma": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {
+    "Losartana": "Manter"
+   },
+   "exames": [
+    "Ecocardiograma"
+   ],
+   "cuidados": [
+    "Combinar sinais para voltar antes",
+    "Explicar a hipótese e o plano",
+    "Peso, sono e atividade física"
+   ],
+   "principal": "Esclerose aórtica",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Estenose aórtica",
+    "Insuficiência mitral"
+   ],
+   "retorno": 56
+  },
+  "voltas": [
+   {
+    "versao": "nove_horas",
+    "mostra": "Foi mandada à emergência",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Losartana": "Manter"
+       },
+       "exames": [],
+       "cuidados": [
+        "Enviar ao hospital hoje"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "parou_de_andar",
+    "mostra": "Parou a caminhada",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Losartana": "Manter"
+       },
+       "exames": [],
+       "cuidados": [
+        "Evitar esforço e direção"
+       ]
+      },
+      "dias": 56
+     }
+    ]
+   },
+   {
+    "versao": "sumiu",
+    "mostra": "Saiu sem data nem explicação",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Losartana": "Manter"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 84
+     }
+    ]
+   },
+   {
+    "versao": "acompanhando",
+    "mostra": "Ficou em acompanhamento",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Losartana": "Manter"
+       },
+       "exames": [
+        "Ecocardiograma"
+       ],
+       "cuidados": [
+        "Combinar sinais para voltar antes",
+        "Explicar a hipótese e o plano"
+       ]
+      },
+      "dias": 56
+     }
+    ]
+   }
+  ]
+ },
+ "ivanilda": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [
+    "ECG"
+   ],
+   "cuidados": [
+    "Enviar ao hospital hoje",
+    "Carta com o quadro e os horários",
+    "Envolver alguém da família",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Estenose mitral",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Fibrilação atrial",
+    "Insuficiência cardíaca",
+    "Asma",
+    "Hipertireoidismo"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "anticoagulada",
+    "mostra": "Foi ao hospital no mesmo dia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "ECG"
+       ],
+       "cuidados": [
+        "Enviar ao hospital hoje",
+        "Carta com o quadro e os horários"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "freada",
+    "mostra": "Só baixou a frequência",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Atenolol": "50 mg por dia"
+       },
+       "em_uso": {},
+       "exames": [
+        "ECG"
+       ],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "fala_enrolada",
+    "mostra": "Tratou só a tosse",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Loratadina": "10 mg por dia"
+       },
+       "em_uso": {},
+       "exames": [
+        "Radiografia"
+       ],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   }
+  ]
+ },
+ "regina": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [
+    "Ecocardiograma",
+    "ECG"
+   ],
+   "cuidados": [
+    "Carta para o dentista",
+    "Combinar sinais para voltar antes",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Insuficiência mitral",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Estenose aórtica",
+    "Insuficiência tricúspide",
+    "Comunicação interventricular"
+   ],
+   "retorno": 28
+  },
+  "voltas": [
+   {
+    "versao": "abscesso",
+    "mostra": "O dente foi adiado",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Ecocardiograma"
+       ],
+       "cuidados": [
+        "Adiar o dentista até o exame"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "resolvido",
+    "mostra": "Fez o dente e o exame",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Ecocardiograma"
+       ],
+       "cuidados": [
+        "Carta para o dentista",
+        "Combinar sinais para voltar antes"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "carta_devolvida",
+    "mostra": "A carta não falou do sopro",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "ECG"
+       ],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   }
+  ]
  }
 }
