@@ -98,6 +98,7 @@ Depois de cada mudança: `verificar`, `testar` e, se mexeu no que se vê, olhe a
 **Repositório público**
 
 - Nada pessoal: nome, e-mail, jogos salvos, prontuários, fichas preenchidas, senhas.
+- Os commits usam o e-mail anônimo do GitHub (`...@users.noreply.github.com`, já no histórico), nunca o pessoal. Confira `git config user.email` antes do primeiro.
 - Nunca reescreva o histórico nem use `push --force`.
 
 ## Estilo do código

@@ -40,7 +40,7 @@ Depois de baixar uma versão nova, o Godot importa as imagens sozinho ao abrir o
 
 ## Para mexer no projeto
 
-`CLAUDE.md` explica a estrutura, as regras e as armadilhas, para pessoas e para o Claude Code. Com Python 3 e o Godot 4.8:
+`CLAUDE.md` explica a estrutura, as regras e as armadilhas, para pessoas e para o Claude Code. Os passos para Windows estão em [docs/COMECAR-NO-WINDOWS.md](docs/COMECAR-NO-WINDOWS.md). Com Python 3 e o Godot 4.8:
 
 ```
 python tarefas.py testar      # o teste joga sozinho, sem abrir janela
