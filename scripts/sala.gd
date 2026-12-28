@@ -28,6 +28,7 @@ var sentado := true
 var lugar := OLHO
 var expressao := "neutro"
 var giro := Vector2(0, -10)
+var abertura := FOV # para 180 linhas; com mais linhas a câmera abre junto
 var objetos := {}
 var _aceso := ""
 var _tempo := 0.0
@@ -135,7 +136,8 @@ func _process(delta: float) -> void:
 	cam.rotation_degrees = Vector3(giro.y, giro.x, 0)
 	# Levantar e sentar deslizam; andar segue direto.
 	cam.position = cam.position.move_toward(lugar, delta * 6.0)
-	cam.fov = move_toward(cam.fov, FOV if sentado else FOV_EM_PE, delta * 40.0)
+	abertura = move_toward(abertura, FOV if sentado else FOV_EM_PE, delta * 40.0)
+	cam.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(abertura / 2.0)) * size.y / 180.0))
 	folha.rotation.y = move_toward(folha.rotation.y, deg_to_rad(100.0) if porta_aberta else 0.0, delta * 4.0)
 	assento.rotation.y = atan2(cam.position.x - assento.position.x, cam.position.z - assento.position.z)
 	if paciente:

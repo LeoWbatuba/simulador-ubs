@@ -14,6 +14,10 @@ const CONTROLES := [
 	["Verbetes do que está na tela", "Botão ? ou F1"],
 	["Fechar o que estiver aberto", "Esc"],
 	["Este menu", "Esc, com nada aberto"],
+	["Próximo campo do prontuário", "Enter ou Tab"],
+	["Campo anterior", "Shift+Tab"],
+	["Quebrar a linha", "Shift+Enter"],
+	["Tela cheia", "F11"],
 ]
 const NIVEIS := {
 	"simples": ["estrela_vazia", "Simples", "O prontuário mostra só os achados da página que você está preenchendo."],
@@ -37,15 +41,20 @@ func _limpar(titulo: String, area: Rect2) -> void:
 
 func inicio() -> void:
 	no_inicio = true
-	_limpar("Jogo parado", Rect2(210, 44, 220, 272))
+	_limpar("Jogo parado", Rect2(210, 28, 220, 306))
 	var y := 42.0
 	for o: Array in [["Continuar", "continuar", fechar], ["Controles", "controles", controles], ["Dificuldade: %s" % NIVEIS[agenda.dificuldade][1].to_lower(), NIVEIS[agenda.dificuldade][0], dificuldade],
+			["Sair da tela cheia" if Janela.cheia(get_window()) else "Tela cheia", "tela", _tela_cheia],
 			["Novo jogo", "novo", novo], ["Tela inicial", "casa", _tela], ["Sair do jogo", "sair", _sair]]:
 		var b := botao(o[0], Rect2(16, y, 188, 30), func() -> void: o[2].call_deferred())
 		b.icon = load("res://arte/icones/%s.png" % o[1])
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		y += 35
 	aviso = rotulo("", Vector2(16, y - 4), 190)
+
+func _tela_cheia() -> void:
+	Janela.alternar(get_window())
+	inicio.call_deferred()
 
 func fechar() -> void:
 	if no_inicio:
@@ -55,14 +64,14 @@ func fechar() -> void:
 
 func controles() -> void:
 	no_inicio = false
-	_limpar("Controles", Rect2(100, 36, 440, 288))
+	_limpar("Controles", Rect2(100, 8, 440, 344))
 	var y := 42
 	for c: Array in CONTROLES:
 		rotulo(c[0], Vector2(16, y))
 		rotulo(c[1], Vector2(250, y)).add_theme_color_override("font_color", Color("3a639f"))
-		y += 24
-	rotulo("O relógio para enquanto você lê e escreve.", Vector2(16, 254)).add_theme_color_override("font_color", APAGADO)
-	botao("Voltar", Rect2(340, 248, 88, 28), fechar)
+		y += 22
+	rotulo("O relógio para enquanto você lê e escreve.", Vector2(16, 312)).add_theme_color_override("font_color", APAGADO)
+	botao("Voltar", Rect2(340, 306, 88, 28), fechar)
 
 func dificuldade() -> void:
 	no_inicio = false

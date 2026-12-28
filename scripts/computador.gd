@@ -18,7 +18,8 @@ var cor: Color
 
 func ligar() -> void:
 	size = Vector2(640, 360)
-	add_theme_stylebox_override("panel", caixa(MOLDURA, 0))
+	_cobrir()
+	get_viewport().size_changed.connect(_cobrir, CONNECT_DEFERRED)
 	cor = ABAS[aba][1]
 	var folha := Panel.new()
 	folha.position = Vector2(3, 31)
@@ -35,6 +36,14 @@ func ligar() -> void:
 	r_hora.add_theme_color_override("font_color", PAPEL)
 	botao("?", Rect2(588, 5, 22, 22), pediu_ajuda.emit)
 	botao("X", Rect2(613, 5, 22, 22), fechar)
+
+func _cobrir() -> void: # numa tela mais larga ou mais alta, a moldura vai até a borda
+	var fundo := caixa(MOLDURA, 0)
+	fundo.expand_margin_left = Janela.sobra.x
+	fundo.expand_margin_right = Janela.sobra.x
+	fundo.expand_margin_top = Janela.sobra.y
+	fundo.expand_margin_bottom = Janela.sobra.y
+	add_theme_stylebox_override("panel", fundo)
 
 func abas_da_vez() -> Array:
 	if ficha == null:

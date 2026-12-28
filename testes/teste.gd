@@ -23,7 +23,7 @@ func quadros(n := 4) -> void:
 		await process_frame
 
 func clique(onde: Vector2, apertar := true, soltar := true) -> void:
-	var escala := Vector2(root.size) / Vector2(640, 360)
+	var escala := Vector2(root.size) / root.get_visible_rect().size
 	for ap: bool in [true, false]:
 		if (ap and not apertar) or (not ap and not soltar):
 			continue
@@ -216,6 +216,7 @@ func _rodar() -> void:
 	confere("a porta da frente abre o dia", jogo.agenda.aberta and jogo.agenda.esperando().size() == 1)
 	await quadros(50)
 	await foto("a3_aberta")
+	await _tamanhos_de_janela()
 	await ir("Recepção")
 	confere("a recepção mostra a agenda", jogo.painel != null)
 	await foto("a4_agenda")
@@ -564,6 +565,7 @@ func _prontuario() -> void:
 	p.linhas["Nome"].insert_text_at_caret("Marlene")
 	p._escrever("Nome", p.linhas["Nome"].text)
 	await foto("9_identificacao")
+	await _escrever_em_sequencia(p)
 	p.abrir(p._pagina("Queixa Principal"))
 	p.campo.insert_text_at_caret("Cansaço e insônia há dois meses.")
 	p.abrir(p._pagina("Ouvidos"))
@@ -1252,8 +1254,55 @@ func _modo_desenvolvedor() -> void:
 	confere("mexe nos números", a.dominio("Sono") > 0 and a.prestigio >= 20)
 	await esc()
 
-func tecla(qual: Key) -> void:
+func _escrever_em_sequencia(p: Painel) -> void:
+	var f: Ficha = jogo.ficha
+	await tecla(KEY_ENTER)
+	confere("Enter desce para o campo seguinte", p.ultimo == p.linhas["Idade"] and p.ultimo.has_focus())
+	await tecla(KEY_TAB, true)
+	confere("Shift+Tab volta ao campo de cima", p.ultimo == p.linhas["Nome"] and p.ultimo.has_focus())
+	p.linhas["Extra"].grab_focus()
+	await tecla(KEY_ENTER)
+	confere("no fim da página, Enter abre a seguinte", p.pagina.nome == "Queixa Principal" and p.campo.has_focus())
+	p.campo.insert_text_at_caret("a")
+	await tecla(KEY_ENTER, true)
+	p.campo.insert_text_at_caret("b")
+	await quadros(2)
+	confere("Shift+Enter quebra a linha", p.campo.text == "a\nb" and p.pagina.nome == "Queixa Principal")
+	p.campo.text = ""
+	await tecla(KEY_ENTER)
+	await tecla(KEY_ENTER)
+	confere("Enter não deixa linha no texto e passa ao grupo seguinte", p.pagina.nome == "Sintomas Gerais" and p.campo.text == "" and f.prontuario["Queixa Principal"] == "" and f.prontuario["HDA"] == "")
+	await tecla(KEY_TAB, true)
+	confere("Shift+Tab volta à página anterior", p.pagina.nome == "HDA")
+	var vezes := 0
+	while root.gui_get_focus_owner() != p.b_diagnostico and vezes < 80:
+		await tecla(KEY_ENTER)
+		vezes += 1
+	confere("Enter percorre o prontuário inteiro (%d) e para no diagnóstico" % vezes, vezes < 80 and p.pagina.nome not in ["HDA", "Consultas anteriores"])
+	p.abrir(p._pagina("Identificação"))
+	await quadros(2)
+
+func _tamanhos_de_janela() -> void: # com a UBS à vista e nada aberto
+	var antes := root.size
+	jogo._calar()
+	for t: Vector2i in [Vector2i(1366, 768), Vector2i(1920, 1009), Vector2i(1920, 1200), Vector2i(3440, 1440)]:
+		root.size = t
+		await quadros(3)
+		var visivel := root.get_visible_rect()
+		var tela: Rect2 = jogo.tela.get_global_rect()
+		var ok := tela.is_equal_approx(visivel) and absf(jogo.sala.size.x / float(jogo.sala.size.y) - t.x / float(t.y)) < 0.02
+		ok = ok and visivel.encloses(jogo.relogio.get_global_rect()) and visivel.end.y - jogo.relogio.get_global_rect().end.y < 70
+		await esc()
+		ok = ok and jogo.painel is PainelMenu and visivel.encloses(jogo.painel.get_global_rect())
+		await clique(botao("Continuar").get_global_rect().get_center())
+		await quadros(2)
+		confere("o jogo preenche %dx%d" % [t.x, t.y], ok and jogo.painel == null)
+	root.size = antes
+	await quadros(3)
+
+func tecla(qual: Key, com_shift := false) -> void:
 	var e := InputEventKey.new()
+	e.shift_pressed = com_shift
 	e.keycode = qual
 	e.physical_keycode = qual
 	e.pressed = true

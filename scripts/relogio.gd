@@ -20,7 +20,7 @@ func _process(_delta: float) -> void:
 	texto.text = agenda.relogio() if agenda.aberta else "Fechada"
 	texto.add_theme_color_override("font_color", CORES[agenda.pressao()])
 	size = Vector2(150 if agenda.atual != "" else 92 if not agenda.aberta else 80, 28)
-	position = Vector2(632, base) - size
+	position = Vector2(632, base) + Janela.sobra - size
 	queue_redraw()
 
 func _draw() -> void:

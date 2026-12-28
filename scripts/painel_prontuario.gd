@@ -36,6 +36,7 @@ var r_achados: Label
 var achados: VBoxContainer
 var b_todos: Button
 var b_recomecar: Button
+var b_diagnostico: Button
 var topo := 0.0
 
 static func esquecer() -> void: # outro jogo
@@ -53,7 +54,8 @@ func _ready() -> void:
 			y += 29
 		grupo_de[p.nome] = grupo
 	r_titulo = titulo("", Vector2(DIREITA + 2, 0))
-	campo = editor(Rect2(DIREITA, 0, LARGURA, 0), "", "Escreva aqui. Se a pessoa negou, escreva que negou.")
+	campo = editor(Rect2(DIREITA, 0, LARGURA, 0), "", "Escreva aqui. Se a pessoa negou, escreva que negou. Enter passa ao campo seguinte, Shift+Enter quebra a linha.")
+	campo.gui_input.connect(_tecla.bind(campo))
 	campo.text_changed.connect(func() -> void:
 		if campo.editable:
 			_escrever(pagina.nome, campo.text))
@@ -81,7 +83,11 @@ func _ready() -> void:
 		pasta.custom_minimum_size.x = 62
 		pasta.size.x = 62
 		b_recomecar = botao("Recomeçar", Rect2(74, 323, 82, 27), _recomecar)
-		botao("Ir para o diagnóstico", Rect2(DIREITA, 323, 170, 26), pediu_aba.emit.bind("Diagnóstico")).icon = load("res://arte/icones/diagnostico.png")
+		b_diagnostico = botao("Ir para o diagnóstico", Rect2(DIREITA, 323, 170, 26), pediu_aba.emit.bind("Diagnóstico"))
+		b_diagnostico.icon = load("res://arte/icones/diagnostico.png")
+		b_diagnostico.focus_mode = Control.FOCUS_ALL
+		b_diagnostico.focus_entered.connect(func() -> void: pintar(b_diagnostico, cor))
+		b_diagnostico.focus_exited.connect(func() -> void: pintar(b_diagnostico, VAZIO))
 	var chave := "%s/%d" % [ficha.pasta, ficha.numero]
 	abrir(_pagina(onde if _de == chave else ""))
 	_de = chave
@@ -170,10 +176,52 @@ func _montar_campos(area: Rect2) -> void:
 		e.focus_entered.connect(func() -> void:
 			ultimo = e
 			_listar_achados())
+		e.gui_input.connect(_tecla.bind(e))
 		formulario.add_child(e)
 		linhas[s] = e
 		y += passo
 	linhas[pagina.campos[0]].grab_focus()
+
+# ---------- escrever em sequência
+func _tecla(e: InputEvent, em: Control) -> void: # Enter e Tab seguem para o próximo campo, Shift+Tab volta
+	if not e is InputEventKey or not e.pressed:
+		return
+	var enter: bool = e.keycode in [KEY_ENTER, KEY_KP_ENTER]
+	if not enter and e.keycode != KEY_TAB:
+		return
+	em.accept_event()
+	if enter and e.shift_pressed:
+		if em == campo and campo.editable:
+			campo.insert_text_at_caret("\n")
+	elif not e.echo: # segurar a tecla não atravessa o prontuário
+		seguir.call_deferred(-1 if e.shift_pressed else 1)
+
+func seguir(passo: int) -> void: # na ordem do menu; no fim de uma página, abre a vizinha
+	var todos := []
+	for p: Dictionary in ficha.paginas:
+		if not p.has("leitura"):
+			for s: String in Ficha.secoes(p):
+				todos.append([p, s])
+	var aqui: Variant = linhas.find_key(ultimo) if pagina.has("campos") and ultimo else Ficha.secoes(pagina)[0]
+	var n := passo
+	for i in todos.size():
+		if todos[i][0].nome == pagina.nome and todos[i][1] == aqui:
+			n += i
+	if n < 0:
+		return
+	if n >= todos.size(): # acabou: outro Enter abre o diagnóstico
+		if b_diagnostico:
+			b_diagnostico.grab_focus()
+		return
+	if todos[n][0].nome != pagina.nome:
+		abrir(todos[n][0])
+	if pagina.has("campos"):
+		var e: LineEdit = linhas[todos[n][1]]
+		e.grab_focus()
+		e.caret_column = e.text.length()
+	else:
+		campo.set_caret_line(campo.get_line_count() - 1)
+		campo.set_caret_column(campo.get_line(campo.get_line_count() - 1).length())
 
 # ---------- achados
 func _listar_achados() -> void:

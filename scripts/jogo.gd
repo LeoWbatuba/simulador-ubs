@@ -10,7 +10,7 @@ const PRECISA_DE_GENTE := ["papel", "esfigmo", "estetoscopio", "balanca"]
 const TELAS := {"Agenda": "agenda", "Prontuário": "prontuario", "Exames": "exames", "Diagnóstico": "conduta", "Plano": "conduta", "Devolutiva": "devolutiva"}
 const TECLAS := {KEY_W: Vector2(0, -1), KEY_UP: Vector2(0, -1), KEY_S: Vector2(0, 1), KEY_DOWN: Vector2(0, 1),
 	KEY_A: Vector2(-1, 0), KEY_LEFT: Vector2(-1, 0), KEY_D: Vector2(1, 0), KEY_RIGHT: Vector2(1, 0)}
-const SENSIBILIDADE := 0.09
+const SENSIBILIDADE := 0.045 # graus por ponto que o mouse andou na mesa, igual em qualquer tamanho de janela
 const CORRENDO := 1.9 # vezes mais rápido que andando
 
 @export var raiz_dos_dados := "user://pacientes"
@@ -33,6 +33,7 @@ var dica: Label
 var mira: ColorRect
 var atalho: Label
 var recado: Label # alguém bate à porta; aparece por cima de tudo
+var r_teste: Label
 var som: AudioStreamPlayer
 var pressao := 0 # a última que já foi avisada
 var relogio: Relogio
@@ -54,6 +55,9 @@ func _ready() -> void:
 	sala.unidade = unidade
 	sala.add_child(unidade)
 	_montar_tela()
+	var j := Janela.new()
+	j.mudou.connect(_ajustar)
+	add_child(j)
 	if agenda.atual != "":
 		_receber(agenda.abrir(agenda.visita_atual()))
 		sentar_os_dois()
@@ -63,8 +67,8 @@ func _ready() -> void:
 			avisar("UBS", "Ainda fechada. Abra a porta da frente para começar o dia. Esc abre o menu.")
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if desenvolvedor:
-		var l := _rotulo_solto(Painel.criar_tema(), Vector2(8, 4), HORIZONTAL_ALIGNMENT_LEFT)
-		l.text = "Modo de teste [F2]"
+		r_teste = _rotulo_solto(Painel.criar_tema(), Vector2(8, 4) - Janela.sobra, HORIZONTAL_ALIGNMENT_LEFT)
+		r_teste.text = "Modo de teste [F2]"
 		abrir_teste.call_deferred()
 
 func _notification(o_que: int) -> void:
@@ -103,7 +107,6 @@ func _sair_do_jogo(para_o_inicio: bool) -> void:
 func _montar_tela() -> void:
 	tela = TextureRect.new()
 	tela.texture = sala.get_texture()
-	tela.size = Vector2(640, 360)
 	tela.stretch_mode = TextureRect.STRETCH_SCALE
 	tela.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var m := ShaderMaterial.new()
@@ -120,28 +123,23 @@ func _montar_tela() -> void:
 	dica = _rotulo_solto(tema, Vector2(0, 196), HORIZONTAL_ALIGNMENT_CENTER)
 	caixa_fala = Panel.new()
 	caixa_fala.theme = tema
-	caixa_fala.position = Vector2(0, 300)
-	caixa_fala.size = Vector2(640, 60)
 	caixa_fala.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(caixa_fala)
 	var nome := Label.new()
 	nome_fala = nome
-	nome.position = Vector2(14, 8)
 	nome.add_theme_color_override("font_color", Color("5d4180"))
 	caixa_fala.add_child(nome)
 	texto_fala = Label.new()
-	texto_fala.position = Vector2(14, 29)
 	caixa_fala.add_child(texto_fala)
 	caixa_fala.hide()
 	relogio = Relogio.new()
 	relogio.agenda = agenda
 	add_child(relogio)
-	atalho = _rotulo_solto(tema, Vector2(10, 336), HORIZONTAL_ALIGNMENT_LEFT)
+	atalho = _rotulo_solto(tema, Vector2.ZERO, HORIZONTAL_ALIGNMENT_LEFT)
 	atalho.text = "[Shift] Andar mais rápido    [Espaço] Já sentar os dois"
 	atalho.hide()
 	recado = Label.new()
 	recado.theme = tema
-	recado.position = Vector2(110, 4)
 	recado.size = Vector2(420, 28)
 	recado.z_index = 5
 	recado.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -155,17 +153,28 @@ func _montar_tela() -> void:
 	cortina = Panel.new()
 	cortina.theme = tema
 	cortina.add_theme_stylebox_override("panel", Painel.caixa(Painel.TINTA, 0))
-	cortina.size = Vector2(640, 360)
 	cortina.z_index = 10
 	cortina.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(cortina)
 	r_cortina = Label.new()
-	r_cortina.size = Vector2(640, 360)
 	r_cortina.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	r_cortina.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	r_cortina.add_theme_color_override("font_color", Painel.PAPEL)
 	cortina.add_child(r_cortina)
 	cortina.hide()
+
+func _ajustar(sobra: Vector2) -> void: # o desenho fica no meio; cenário, fala, relógio e avisos vão até a borda
+	position = sobra
+	Janela.cenario(tela, sala)
+	Janela.preencher(cortina)
+	r_cortina.size = cortina.size
+	caixa_fala.position = Vector2(-sobra.x, 300 + sobra.y)
+	caixa_fala.size = Vector2(640 + sobra.x * 2.0, 60)
+	nome_fala.position = Vector2(14 + sobra.x, 8)
+	texto_fala.position = Vector2(14 + sobra.x, 29)
+	recado.position = Vector2(110, 4 - sobra.y)
+	if r_teste:
+		r_teste.position = Vector2(8, 4) - sobra
 
 func _rotulo_solto(tema: Theme, onde: Vector2, alinhar: HorizontalAlignment) -> Label:
 	var l := Label.new()
@@ -432,7 +441,7 @@ func _physics_process(delta: float) -> void:
 	sala.acender(em_vista)
 	dica.text = "" if em_vista == "" else dica_de(em_vista)
 	atalho.visible = aguardando and not _ocupado()
-	atalho.position.y = relogio.base - 22
+	atalho.position = Vector2(10 - Janela.sobra.x, relogio.base - 22 + Janela.sobra.y)
 	mira.visible = not _ocupado() and not caixa_fala.visible
 
 func _pressionar() -> void: # o tempo acabou: a recepção avisa e a sala de espera reclama, mas quem encerra é você
@@ -502,7 +511,7 @@ func _input(ev: InputEvent) -> void:
 	if tecla_e:
 		usar(em_vista)
 	elif ev is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		sala.girar(ev.relative * SENSIBILIDADE)
+		sala.girar(ev.screen_relative * SENSIBILIDADE)
 	elif ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 		get_viewport().set_input_as_handled()
 		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
