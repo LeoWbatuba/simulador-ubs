@@ -16,13 +16,11 @@ const OBSTACULOS := [Rect2(-0.95, -0.91, 1.9, 0.72), Rect2(-0.3, -1.6, 0.6, 0.6)
 const DIST := 1.3
 const FOV := 50.0
 const FOV_EM_PE := 62.0
-const QUADRO := {"neutro": 0, "baixo": 2, "choro": 3, "sorriso": 4}
-const PISCAR := 1
 
 var cam: Camera3D
 var paciente: Sprite3D
 var assento: Node3D # gira com quem está sentado
-var pernas: Node3D
+var _sombra: MeshInstance3D
 var folha: Node3D # a porta, presa pela dobradiça
 var porta_aberta := false
 var unidade: Unidade # nula na tela inicial
@@ -51,22 +49,16 @@ func esvaziar() -> void:
 	objetos.erase("paciente")
 	paciente.free()
 	paciente = null
-	pernas.free()
+	_sombra.free()
 
 func sentar(caso: Dictionary) -> void:
 	esvaziar()
 	expressao = "neutro"
-	paciente = Sprite3D.new()
-	paciente.texture = load(caso.retrato)
-	paciente.hframes = 5
-	paciente.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	paciente.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
-	# Um pixel do desenho equivale a um pixel da tela, na distância da cadeira.
-	paciente.pixel_size = 2.0 * DIST * tan(deg_to_rad(FOV / 2.0)) / 180.0
-	paciente.position = Vector3(0, 1.375 - 66 * paciente.pixel_size, 0)
+	paciente = Corpo.folha(caso.id)
 	assento.add_child(paciente)
-	pernas = Corpo.pernas(caso.aparencia)
-	assento.add_child(pernas)
+	_sombra = Corpo.sombra(Vector2(0.56, 0.5))
+	_sombra.position.z = 0.2
+	assento.add_child(_sombra)
 	util("paciente", Vector3(0.42, 0.7, 0.05), Vector3(0, 1.03, 0), [], Vector3.ZERO, assento)
 
 func levantar() -> void:
@@ -148,8 +140,9 @@ func _process(delta: float) -> void:
 	assento.rotation.y = atan2(cam.position.x - assento.position.x, cam.position.z - assento.position.z)
 	if paciente:
 		var pisca := expressao == "neutro" and fmod(_tempo, 3.6) > 3.45
-		paciente.frame = PISCAR if pisca else QUADRO[expressao]
-		paciente.offset.y = -1 if fmod(_tempo, 3.2) > 1.6 else 0 # respiração
+		var linha := Corpo.Linha.SENTADO_RESPIRA if fmod(_tempo, 3.2) > 1.6 else Corpo.Linha.SENTADO
+		paciente.frame = linha * Corpo.COLUNAS + (Corpo.PISCAR if pisca else Corpo.EXPRESSAO[expressao])
+		Corpo.virar(paciente, ASSENTO, cam.global_position, 0.3)
 
 func _mat(tex: String, cor: Color, rep: Vector2) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()

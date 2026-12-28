@@ -160,6 +160,12 @@ func _passadas() -> void: # cada caso e cada volta: todos chegam de qualquer cad
 			jeitos[v.nome] = c.andar.merged(v.get("andar", {}), true)
 		for nome: String in jeitos:
 			c.andar = jeitos[nome]
+			var passo := Corpo.caminhada(id, c.andar)
+			var folha: Texture2D = load("res://arte/corpos/%s.png" % id)
+			var ultima := int(passo.linha) + (3 if passo.manca > 0.0 else 2)
+			if absf(passo.manca - c.andar.get("manca", 0.0)) > 0.26 or absf(passo.passo - Corpo.passo_de(c.andar)) > 3.0 or folha.get_height() < Corpo.QUADRO.y * (ultima + 1):
+				print("sem caminhada desenhada: ", id, " ", nome) # falta rodar ferramentas/corpos.py depois de mudar o caso
+				falhas += 1
 			var n := posmod(hash(id + nome), 15)
 			var p := Pessoa.new(c)
 			u.add_child(p)
@@ -439,7 +445,7 @@ func _anamnese() -> void:
 	var ids := {}
 	for tema: String in jogo.ficha.caso.perguntas:
 		for q: Dictionary in jogo.ficha.caso.perguntas[tema]:
-			confere("pergunta completa: " + q.id, not ids.has(q.id) and q.pergunta != "" and q.resposta != "" and Sala.QUADRO.has(q.expressao))
+			confere("pergunta completa: " + q.id, not ids.has(q.id) and q.pergunta != "" and q.resposta != "" and Corpo.EXPRESSAO.has(q.expressao))
 			ids[q.id] = true
 	for i in 3:
 		jogo.usar("paciente")
@@ -961,7 +967,7 @@ func _dados_dos_casos() -> void:
 		var f := Ficha.new(Agenda.caminho(id), RAIZ + "/dados")
 		var ids := f.todas_as_perguntas().map(func(q: Dictionary) -> String: return q.id)
 		for q: Dictionary in f.todas_as_perguntas():
-			var ok: bool = q.pergunta != "" and q.resposta != "" and Sala.QUADRO.has(q.expressao) and q.secoes.all(func(s: String) -> bool: return f.prontuario.has(s))
+			var ok: bool = q.pergunta != "" and q.resposta != "" and Corpo.EXPRESSAO.has(q.expressao) and q.secoes.all(func(s: String) -> bool: return f.prontuario.has(s))
 			if not ok or (q.has("depende_de") and q.depende_de not in ids):
 				confere("%s: pergunta %s" % [id, q.id], false)
 		for e: String in f.caso.exame:
@@ -982,10 +988,10 @@ func _dados_dos_casos() -> void:
 		for v: Dictionary in r.versoes:
 			visto[v.nome] = true
 			for q: String in ids_r:
-				if not v.respostas.has(q) or not Sala.QUADRO.has(v.respostas[q][1]):
+				if not v.respostas.has(q) or not Corpo.EXPRESSAO.has(v.respostas[q][1]):
 					confere("%s/%s responde %s" % [id, v.nome, q], false)
 			for fala: Array in v.falas:
-				if not Sala.QUADRO.has(fala[0]):
+				if not Corpo.EXPRESSAO.has(fala[0]):
 					confere("%s/%s fala" % [id, v.nome], false)
 			_avaliacao_integra(id + "/" + v.nome, v.avaliacao, ids + ids_r, nomes, condutas)
 			_condicao_integra(id + "/" + v.nome, v.quando, ids, condutas)

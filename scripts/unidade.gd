@@ -64,7 +64,6 @@ func atualizar(ja := false) -> void: # ja: sem mostrar a chegada
 			continue
 		var p := Pessoa.new(agenda.abrir(v).caso)
 		add_child(p)
-		p.camada(CAMADA)
 		esperando[v.id] = p
 		var n := _cadeira_livre(v.id)
 		_cadeiras[v.id] = n
@@ -106,7 +105,6 @@ func recolher() -> void: # já está sentada: daqui em diante quem a mostra é a
 func despedir(caso: Dictionary) -> void: # levanta da cadeira do consultório e vai para a rua
 	var p := Pessoa.new(caso)
 	add_child(p)
-	p.camada(1)
 	p.sentar_ja(Transform3D(Basis(), Sala.ASSENTO))
 	var r := rota(Sala.AO_LADO, ENTRADA)
 	r.append(RUA)
@@ -129,7 +127,6 @@ func _process(delta: float) -> void:
 	for p: Pessoa in todos:
 		if not _barrada(p):
 			p.passar(delta)
-		p.camada(1 if p.position.z > Z1 else CAMADA)
 		p.mostrar(sala.cam)
 	_recepcao.passar(delta)
 	_recepcao.mostrar(sala.cam)
@@ -283,7 +280,7 @@ func _recepcionar() -> void:
 	_placa("recepcao", Vector3(X1 - 0.31, 1.78, z), -90)
 	var tv := sala.quadro("hall/tv", Vector2(1.25, 0.74), Vector3(X1 - 0.05, 2.17, -5.6), Vector3(0, -90, 0), Vector2.ONE, self)
 	(tv.material_override as StandardMaterial3D).shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	_recepcao = Pessoa.new({"id": "recepcao", "aparencia": {"calca": "2b2838", "pele": "8a5a42", "sapato": "2b2838"}})
+	_recepcao = Pessoa.new({"id": "recepcao"})
 	add_child(_recepcao)
 	_recepcao.position = Vector3(0.62, 0, z - 0.05)
 	_recepcao.rotation.y = -PI / 2.0
