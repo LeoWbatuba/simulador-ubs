@@ -17,7 +17,7 @@ Jogo de estudo em pixel art, em Godot 4.8, sobre a consulta na atenção primár
 | --- | --- |
 | `python tarefas.py importar` | Prepara as imagens. Rode na primeira vez e sempre que mudar `arte/`. |
 | `python tarefas.py verificar` | Erros de sintaxe |
-| `python tarefas.py testar` | Os quatro testes jogam sozinhos e ao mesmo tempo, sem abrir janela. Cada um termina com `falhas: 0`. |
+| `python tarefas.py testar` | Os cinco testes jogam sozinhos e ao mesmo tempo, sem abrir janela. Cada um termina com `falhas: 0`. |
 | `python tarefas.py testar fotos` | O mesmo, com janela, e guarda uma foto de cada tela em `fotos/` |
 | `python tarefas.py dados` | Roda o gerador e reescreve `dados/` |
 | `python tarefas.py desenhar marlene` | Refaz o corpo inteiro de alguém. Precisa de `pip install -r requirements.txt`. |
@@ -35,7 +35,7 @@ Depois de cada mudança: `verificar`, `testar` e, se mexeu no que se vê, olhe a
 | `ferramentas/` | Python que desenha as imagens e sintetiza os sons | À mão |
 | `arte/` | Imagens e sons | `ferramentas/`. Nunca edite à mão. |
 | `verbetes/` | Textos que o "?" abre, em Markdown com links `[[assim]]` | À mão |
-| `testes/` | Os testes que jogam: `teste.gd` (o jogo todo), `rua.gd`, `farmacia.gd` e `recepcao.gd` | À mão |
+| `testes/` | Os testes que jogam: `teste.gd` (o jogo todo), `rua.gd`, `farmacia.gd`, `recepcao.gd` e `trajetos.gd` (ninguém atravessa parede, balcão ou móvel, e toda porta abre) | À mão |
 | `docs/` | Plano, fila, casos e imagens do README. O Godot ignora a pasta. | À mão |
 
 `dados/marlene.json` é lido **e** reescrito pelo gerador. `dados/farmacia.json` (armário, estoque e o que não é do SUS) e `dados/tempo.json` são só à mão. Em todos os outros JSON, a edição manual se perde na próxima geração.

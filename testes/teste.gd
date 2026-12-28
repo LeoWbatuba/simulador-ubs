@@ -1597,6 +1597,25 @@ func _o_pulmao() -> void: # o ar, a batida e a voz seguem o que está escrito, e
 		if cansa.tonta > 0.0:
 			break
 	confere("respirar fundo sem parar dá tontura", cansa.tonta > 0.0)
+	var bate := Pulmao.new([], "homem", 3)
+	var pico := 0.0
+	for i in 120: # clicar sem parar: cada golpe cala o anterior
+		bate.bater("timpanico_alto")
+		for v in bate.amostras(368):
+			pico = maxf(pico, absf(v))
+	confere("bater depressa não soma os sons (%.2f)" % pico, pico > 0.3 and pico < 0.8 and bate.batida._golpes.size() < 4)
+	confere("nada estoura no fone", Coracao.macio(0.5) == 0.5 and Coracao.macio(9.0) <= 0.9 and Coracao.macio(-9.0) >= -0.9)
+	for anda: Array in [["pulmão", Pulmao.new([], "homem", 3), 0.06], ["coração", _coracao_com("").dados, 0.05]]:
+		var m: RefCounted = anda[1] if anda[1] is Pulmao else Coracao.new(anda[1], 72.0, 3)
+		var ultimo := 0.0
+		var degrau := 0.0
+		for i in 600: # o estetoscópio vai e volta sem parar
+			var perto := 0.5 + 0.5 * sin(i * 1.7)
+			m.pesos = {"base_costas_direito" if m is Pulmao else "mitral": perto} if perto > 0.1 else {}
+			var x: PackedFloat32Array = m.amostras(368)
+			degrau = maxf(degrau, absf(x[0] - ultimo))
+			ultimo = x[-1]
+		confere("arrastar o estetoscópio no %s não dá estalo (%.3f)" % [anda[0], degrau], degrau < anda[2])
 
 	var gente := Ficha.ler("res://dados/pacientes.json")
 	var casos := []
@@ -1639,6 +1658,21 @@ func _no_torax(f: Ficha) -> void: # o exame do pulmão, de costas e de frente
 	p.por(p.PONTOS.costas.base_costas_direito)
 	await quadros(3)
 	await foto("6h_torax_bater")
+	var golpes := []
+	var de: Vector2 = p.PONTOS.costas.apice_costas_direito
+	for i in 480: # oito segundos com o botão apertado, descendo devagar, menos de meio ponto de cada vez
+		if golpes.is_empty() or golpes[-1] != p.pulmao.batida.ultimo:
+			golpes.append(p.pulmao.batida.ultimo)
+		var ev := InputEventMouseMotion.new()
+		ev.button_mask = MOUSE_BUTTON_MASK_LEFT
+		ev.position = de.lerp(Vector2(162, 200), i / 479.0) + Vector2(2, 2)
+		p._no_corpo(ev)
+		await quadros(1)
+	confere("arrastar a mão bate no ritmo, um golpe de cada vez (%d)" % golpes.size(), golpes.size() >= 20 and golpes.size() <= 27)
+	await quadros(60)
+	var parou: int = p.pulmao.batida.ultimo
+	await quadros(60)
+	confere("a mão parada não bate sozinha", p.pulmao.batida.ultimo == parou)
 	confere("a base do pulmão bate clara, a do fígado surda", p.batida_em(p.PONTOS.costas.base_costas_direito) == "claro" and p.batida_em(Vector2(162, 200)) == "macico")
 	p.pegar("sentir")
 	p.pedir("falar")
@@ -1661,7 +1695,7 @@ func _no_torax(f: Ficha) -> void: # o exame do pulmão, de costas e de frente
 	p.registrar(p.descricao)
 	await quadros(3)
 	var d: Dictionary = f.descritos.get("Ausculta pulmonar", {})
-	confere("guarda o que ouviu, bateu e sentiu no pulmão", jogo.painel == null and d.ouviu.size() == 3 and d.bateu == ["base_costas_direito"] and d.sentiu.size() == 2 and not d.has("onde"))
+	confere("guarda o que ouviu, bateu e sentiu no pulmão", jogo.painel == null and d.ouviu.size() == 3 and "base_costas_direito" in d.bateu and d.sentiu.size() == 2 and not d.has("onde"))
 
 func _na_maca() -> void: # a cena inteira uma vez, a ausculta com o estetoscópio na mão, e a volta à cadeira
 	var s: Sala = jogo.sala

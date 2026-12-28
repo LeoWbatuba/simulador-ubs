@@ -46,6 +46,9 @@ func _init(coracao: Dictionary, frequencia: float, semente := 0) -> void:
 	_sorte.seed = semente
 	_proxima = int(T * 0.25)
 
+static func macio(v: float) -> float: # o que passa de 0.6 é apertado, e nada chega a 0.9: não estoura no fone
+	return v if absf(v) < 0.6 else signf(v) * (0.6 + 0.3 * tanh((absf(v) - 0.6) / 0.3))
+
 static func som(nome: String, pasta := "coracao") -> PackedFloat32Array: # a pasta também pode ser "pulmao"
 	if not _banco.has(nome):
 		var bruto: PackedByteArray = (load("res://arte/sons/%s/%s.wav" % [pasta, nome]) as AudioStreamWAV).data
@@ -233,11 +236,13 @@ func amostras(n: int) -> PackedFloat32Array:
 			continue
 		var a := maxi(e.de, agora)
 		var b := mini(e.ate, ate)
-		var g := _forca(e)
+		var fim := _forca(e)
+		var g: float = e.get("volume", fim) # de onde o pedaço anterior parou, para não dar degrau quando o estetoscópio anda
+		e.volume = fim
 		var s: PackedFloat32Array = e.som
 		if e.has("pico"):
 			var g0 := g * _forma(e, a)
-			var passo := (g * _forma(e, b) - g0) / maxi(b - a, 1)
+			var passo := (fim * _forma(e, b) - g0) / maxi(b - a, 1)
 			var tam := s.size()
 			var k: int = (a - e.de + e.volta) % tam
 			for i in range(a - agora, b - agora):
@@ -246,10 +251,12 @@ func amostras(n: int) -> PackedFloat32Array:
 				k += 1
 				if k == tam:
 					k = 0
-		elif g > 0.002:
+		elif maxf(g, fim) > 0.002:
 			var k: int = a - e.de
+			var passo := (fim - g) / maxi(b - a, 1)
 			for i in range(a - agora, b - agora):
 				x[i] += s[k] * g
+				g += passo
 				k += 1
 	_eventos = ficam
 	_respirar(x)

@@ -141,8 +141,20 @@ func _por_pedestres() -> void:
 		p.chegou.connect(_passear.bind(p))
 		_passear(p)
 		p.atraso = 0.0
-		p.position = p.position.lerp(p._rota[0], randf()) # a rua já começa com gente no caminho
-		p.position.x = lerpf(p.position.x, p._rota[1].x, randf_range(0.1, 0.8))
+		_adiantar(p, randf_range(0.0, 45.0)) # a rua já começa com gente no caminho
+
+func _adiantar(p: Pessoa, metros: float) -> void: # anda pela rota de uma vez, sem sair dela nem pisar na pista
+	while p._rota.size() > 1:
+		var alvo := p._rota[0]
+		var falta := p.position.distance_to(alvo)
+		if _na_faixa(alvo) or absf(alvo.x - FAIXA) < MEIA_FAIXA:
+			metros = minf(metros, falta - 1.5) # daqui se atravessa: chega andando, para olhar os carros
+		if metros < falta:
+			p.position = p.position.move_toward(alvo, maxf(metros, 0.0))
+			return
+		metros -= falta
+		p.position = alvo
+		p._rota.remove_at(0)
 
 func _passear(p: Pessoa) -> void: # escolhe outro lugar e vai, atravessando só na faixa
 	var de: int = p.get_meta("em")
@@ -150,7 +162,7 @@ func _passear(p: Pessoa) -> void: # escolhe outro lugar e vai, atravessando só 
 	p.set_meta("em", para)
 	var a: Array = DESTINOS[de]
 	var b: Array = DESTINOS[para]
-	var lado := randf_range(-0.45, 0.45) # cada um anda numa linha
+	var lado := randf_range(-0.45, 0.25) # cada um anda numa linha, sem encostar nos pilares do hospital
 	var pontos := PackedVector3Array([Vector3(a[0], 0, CALCADAS[a[2]] + lado)])
 	if a[2] != b[2]:
 		var x := FAIXA + randf_range(-1.0, 1.0)
@@ -161,6 +173,8 @@ func _passear(p: Pessoa) -> void: # escolhe outro lugar e vai, atravessando só 
 	if a[1] == FarmaciaCentral.ATENDE: # sai de onde estava, no balcão
 		pontos.insert(0, _porta_da_central(a[0] + lado * 0.6))
 		pontos[1].x = a[0] + lado * 0.6
+		if not FarmaciaCentral.dentro(p.position): # a rua acabou de ser montada, e a pessoa ainda não tem lugar
+			p.position = Vector3(a[0] + randf_range(-1.5, 1.5), 0, a[1])
 	else:
 		p.position = Vector3(a[0], 0, a[1])
 	if b[1] == FarmaciaCentral.ATENDE:

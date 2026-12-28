@@ -31,7 +31,8 @@ var _tossir := false
 var _tossiu := 0.0
 var _fundas := 0
 var _eventos: Array = [] # {de, som, ponto, forca}: sem ponto, ouve-se de qualquer lugar
-var _laco := {}
+var batida := Batida.new()
+var _volumes := {} # textura: o volume no fim do último pedaço, para o som não dar degrau quando o estetoscópio anda
 var _sorte := RandomNumberGenerator.new()
 
 func _init(torax: Array, voz: String, semente := 0) -> void:
@@ -99,9 +100,8 @@ func falar() -> void: # trinta e três
 		falando = 0.95
 		_eventos.append({"de": agora + int(0.05 * T), "som": "", "ponto": "", "forca": 1.0})
 
-func bater(tipo: String) -> void: # dois golpes no mesmo lugar
-	for k in 2:
-		_eventos.append({"de": agora + int((0.02 + 0.32 * k) * T), "som": tipo, "ponto": "", "forca": 0.8})
+func bater(tipo: String, no_ritmo := false) -> void: # um golpe
+	batida.golpe(Coracao.som(tipo, PASTA), 0.8, agora, no_ritmo)
 
 func tremor(onde: Dictionary) -> float: # o que a mão sente enquanto a pessoa fala; 1 é o normal
 	var v := 0.0
@@ -155,9 +155,11 @@ func amostras(n: int) -> PackedFloat32Array:
 		_novo_ciclo(ciclos[-1][3])
 	_contato = move_toward(_contato, 1.0 if pesos else 0.0, passou * 7.0)
 	for textura: String in ["vesicular", "bronquico", "sibilos", "estridor", "roncos"]:
-		var g := _passa(agora, textura) * _contato * 0.95
-		var passo := (_passa(agora + n, textura) * _contato * 0.95 - g) / n
-		if g < 0.0005 and passo < 0.0000001:
+		var g: float = _volumes.get(textura, 0.0)
+		var fim := _passa(agora + n, textura) * _contato * 0.95
+		var passo := (fim - g) / n
+		_volumes[textura] = fim
+		if g < 0.0005 and fim < 0.0005:
 			continue
 		var s := Coracao.som(textura, PASTA)
 		var tam := s.size()
@@ -194,6 +196,7 @@ func amostras(n: int) -> PackedFloat32Array:
 			x[i] += s[k] * g
 			k += 1
 	_eventos = ficam
+	batida.somar(x, agora)
 	agora += n
 	ouvido = 0.0
 	for v in x:

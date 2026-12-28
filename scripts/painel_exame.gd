@@ -158,10 +158,15 @@ func _acender() -> void:
 func por(_onde: Vector2) -> void: # a mão ou o estetoscópio, em pontos do desenho do corpo
 	pass
 
+func arrastar(onde: Vector2) -> void: # com o botão apertado: chega dezenas de vezes por segundo
+	por(onde)
+
 func _no_corpo(ev: InputEvent) -> void:
-	var clicou: bool = ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT and ev.pressed
-	if clicou or (ev is InputEventMouseMotion and ev.button_mask & MOUSE_BUTTON_MASK_LEFT):
+	if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT and ev.pressed:
 		por(ev.position - Vector2(2, 2))
+		_moldura.accept_event()
+	elif ev is InputEventMouseMotion and ev.button_mask & MOUSE_BUTTON_MASK_LEFT:
+		arrastar(ev.position - Vector2(2, 2))
 		_moldura.accept_event()
 
 func teclas() -> Array: # os lugares das teclas de 1 em diante
@@ -183,11 +188,13 @@ func _tocar(delta: float) -> void:
 	if n <= 0:
 		return
 	var x: PackedFloat32Array = motor.amostras(n)
+	for i in n:
+		x[i] = Coracao.macio(x[i])
 	if _saida:
 		var par := PackedVector2Array()
 		par.resize(n)
 		for i in n:
-			par[i] = Vector2.ONE * clampf(x[i], -1.0, 1.0)
+			par[i] = Vector2.ONE * x[i]
 		_saida.push_buffer(par)
 	for i in n:
 		_pico = maxf(_pico, absf(x[i]))

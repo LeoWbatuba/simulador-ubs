@@ -36,7 +36,7 @@ Depois de baixar uma versão nova, o Godot importa as imagens sozinho ao abrir o
 | `gerador/` | Programas em Python que escrevem os pacientes em `dados/` |
 | `ferramentas/` | Programas em Python que desenham as imagens e sintetizam os sons |
 | `arte/` | O resultado de `ferramentas/` |
-| `testes/` | Os testes que jogam sozinhos: o jogo todo, a rua, as farmácias e a recepção |
+| `testes/` | Os testes que jogam sozinhos: o jogo todo, a rua, as farmácias, a recepção e o caminho de cada pessoa pelas portas |
 | `docs/` | O [plano](docs/PLANO.md), a [fila do que falta](docs/FILA.md) e os [casos escritos](docs/casos/README.md), com as fontes |
 
 **Os arquivos de `docs/casos/` e `gerador/` revelam as respostas.** Quem quer jogar às cegas não deve abri-los.
