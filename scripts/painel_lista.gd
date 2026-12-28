@@ -12,9 +12,6 @@ var _botoes := {}
 
 func _ready() -> void:
 	gasta_tempo = registra
-	if itens.size() > 20:
-		_longa()
-		return
 	var colunas := 2 if itens.size() > 8 else 1
 	var linhas := ceili(itens.size() / float(colunas))
 	var alto := clampf(96 + linhas * 31, 250, 90 + MAIOR)
@@ -41,14 +38,6 @@ func _ready() -> void:
 func _liberar() -> void: # repetir um exame só faz sentido depois do primeiro
 	for nome: String in depois:
 		_botoes[nome].disabled = not ficha.examinou(depois[nome])
-
-func _longa() -> void: # não cabe de uma vez: rola
-	montar(titulo, Rect2(30, 20, 580, 320))
-	var lista := coluna(Rect2(12, 38, 270, 234))
-	for nome: String in itens:
-		botao(nome, Rect2(0, 0, 254, 26), escolher.bind(nome), lista).alignment = HORIZONTAL_ALIGNMENT_LEFT
-	resposta = rotulo("Escolha à esquerda.", Vector2(296, 42), 270)
-	rotulo(rodape, Vector2(12, 276), 556)
 
 func escolher(nome: String) -> void:
 	resposta.text = itens[nome]
