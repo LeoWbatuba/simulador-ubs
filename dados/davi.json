@@ -29,6 +29,7 @@
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Temperatura e SpO2": "Temperatura 36,6 °C. FR 22 irpm. Saturação 95% em ar ambiente.",
     "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -82,6 +83,9 @@
       "Objetivo"
     ],
     "Marcha": [
+      "Objetivo"
+    ],
+    "Reflexos": [
       "Objetivo"
     ],
     "Abdome": [
@@ -767,6 +771,7 @@
   "pernas": {},
   "pescoco": {},
   "boca": {},
+  "reflexos": {},
   "torax": [
     {
       "ponto": "apice_costas_direito",

@@ -9,7 +9,7 @@ const DICAS := {
 const EXAMES_NA_MACA := {"Ausculta cardíaca": "ausculta", "Ausculta pulmonar": "torax", "Abdome": "abdome",
 	"Pernas": "pernas", "Medida das panturrilhas": "pernas", "Pulsos dos pés": "pernas",
 	"Veias do pescoço": "pescoco", "Pulso do pescoço": "pescoco", "Traqueia e pescoço": "pescoco", "Pescoço e axilas": "pescoco", "Pescoço": "pescoco",
-	"Garganta": "garganta", "Garganta e nariz": "garganta", "Boca e pescoço": "garganta", "Marcha": "marcha", Ficha.EM_PE: "pressao"} # exame: a tela em que se faz
+	"Garganta": "garganta", "Garganta e nariz": "garganta", "Boca e pescoço": "garganta", "Marcha": "marcha", "Reflexos": "reflexos", Ficha.EM_PE: "pressao"} # exame: a tela em que se faz
 const PRECISA_DE_GENTE := ["papel", "esfigmo", "estetoscopio", "balanca", "maca"]
 const TELAS := {"Agenda": "agenda", "Prontuário": "prontuario", "Exames": "exames", "Diagnóstico": "conduta", "Plano": "conduta", "Devolutiva": "devolutiva"}
 const TECLAS := {KEY_W: Vector2(0, -1), KEY_UP: Vector2(0, -1), KEY_S: Vector2(0, 1), KEY_DOWN: Vector2(0, 1),
@@ -746,7 +746,7 @@ func treinar_ausculta(qual: String) -> void: # fora de consulta; vazio sorteia s
 			treinar_ausculta(qual if qual == "" else TesteRapido.som_seguinte(qual))
 		_abrir_marcha(som, TesteRapido.coracao_de_treino(agenda.raiz + "/treino"))
 		return
-	var p: Painel = load("res://scripts/painel_%s.gd" % ("torax" if som.has("torax") else "abdome" if som.has("abdome") else "pernas" if som.has("pernas") else "pescoco" if som.has("pescoco") else "garganta" if som.has("boca") else "ausculta")).new()
+	var p: Painel = load("res://scripts/painel_%s.gd" % ("torax" if som.has("torax") else "abdome" if som.has("abdome") else "pernas" if som.has("pernas") else "pescoco" if som.has("pescoco") else "garganta" if som.has("boca") else "reflexos" if som.has("reflexos") else "ausculta")).new()
 	var f := TesteRapido.coracao_de_treino(agenda.raiz + "/treino")
 	p.treino = som
 	p.treino.pediu_outro = func() -> void:

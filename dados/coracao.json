@@ -2366,6 +2366,122 @@
      "porque": "Base larga, tronco que oscila, passos cada um de um tamanho, pior ao virar. O cerebelo perdeu a medida do movimento. Álcool, remédio para convulsão em dose alta e AVC do cerebelo fazem isso. Quem perdeu a sensibilidade dos pés anda parecido, e piora muito de olhos fechados ou no escuro."
     }
    ]
+  },
+  {
+   "grupo": "Reflexos",
+   "itens": [
+    {
+     "nome": "Reflexos normais",
+     "reflexos": {},
+     "procure": "Joelho e tornozelo, dos dois lados, no mesmo lugar e com a mesma força.",
+     "porque": "O golpe estica o tendão, e o músculo responde sozinho. Mais importante que o tamanho da resposta é ela ser igual dos dois lados."
+    },
+    {
+     "nome": "Só com o reforço",
+     "reflexos": {
+      "direita": {
+       "joelho": 1,
+       "tornozelo": 1
+      },
+      "esquerda": {
+       "joelho": 1,
+       "tornozelo": 1
+      }
+     },
+     "procure": "Bata uma vez. Depois peça \"puxe as mãos\" e bata de novo.",
+     "porque": "Puxar uma mão contra a outra distrai e solta o reflexo. Sem esse pedido, muito reflexo fraco vira ausente no papel."
+    },
+    {
+     "nome": "Vivos e iguais",
+     "reflexos": {
+      "direita": {
+       "joelho": 3,
+       "tornozelo": 3
+      },
+      "esquerda": {
+       "joelho": 3,
+       "tornozelo": 3
+      }
+     },
+     "procure": "Um toque leve já basta? Empurre os pés e risque as solas.",
+     "porque": "Vivos e iguais, com o pé que fica parado e o dedão que desce, costumam ser normais em gente jovem, magra ou ansiosa."
+    },
+    {
+     "nome": "Um lado só, com o dedão que sobe",
+     "reflexos": {
+      "direita": {
+       "joelho": 4,
+       "tornozelo": 4,
+       "bate": 1,
+       "sola": "sobe"
+      },
+      "esquerda": {}
+     },
+     "procure": "Compare os lados. Depois risque as duas solas.",
+     "porque": "De um lado só, com o dedão que sobe (sinal de Babinski), a lesão está no caminho que desce do cérebro: do outro lado da cabeça, ou do mesmo lado da medula."
+    },
+    {
+     "nome": "O pé que não para de bater",
+     "reflexos": {
+      "direita": {
+       "joelho": 4,
+       "tornozelo": 4,
+       "bate": 2
+      },
+      "esquerda": {
+       "joelho": 4,
+       "tornozelo": 4,
+       "bate": 2
+      }
+     },
+     "procure": "Empurre a ponta do pé de uma vez e segure.",
+     "porque": "É o clônus. Nas duas pernas, com tremor e suor, em quem toma remédio que aumenta a serotonina, é o achado que mais pesa a favor da síndrome serotoninérgica."
+    },
+    {
+     "nome": "Volta devagar",
+     "reflexos": {
+      "direita": {
+       "joelho": 2,
+       "tornozelo": 2
+      },
+      "esquerda": {
+       "joelho": 2,
+       "tornozelo": 2
+      },
+      "lento": true
+     },
+     "procure": "Não olhe só a subida. Veja a perna voltar.",
+     "porque": "A subida é normal, e a volta é lenta: sugere tireoide lenta. É mais fácil de ver no tornozelo."
+    },
+    {
+     "nome": "Um tornozelo que não responde",
+     "reflexos": {
+      "direita": {},
+      "esquerda": {
+       "tornozelo": 0
+      }
+     },
+     "procure": "Bata nos dois tornozelos, com e sem o reforço.",
+     "porque": "Um tornozelo que não responde, com o outro normal, sugere a raiz S1 do mesmo lado. Hérnia de disco é a causa mais comum."
+    },
+    {
+     "nome": "Nada responde",
+     "reflexos": {
+      "direita": {
+       "joelho": 0,
+       "tornozelo": 0,
+       "sola": "nada"
+      },
+      "esquerda": {
+       "joelho": 0,
+       "tornozelo": 0,
+       "sola": "nada"
+      }
+     },
+     "procure": "Peça o reforço antes de dizer que não há.",
+     "porque": "Sem resposta em lugar nenhum, mesmo com o reforço, sugere nervo doente. Com fraqueza que sobe em poucos dias, é urgência: pense em Guillain-Barré e olhe a respiração."
+    }
+   ]
   }
  ]
 }

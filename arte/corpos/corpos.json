@@ -1621,5 +1621,81 @@
    "linha": 6,
    "volta": 1.051
   }
+ ],
+ "helena": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "sergio": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  },
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.889
+  }
+ ],
+ "odete": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  },
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.889
+  }
+ ],
+ "wagner": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  },
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.889
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 12,
+   "volta": 0.808
+  }
+ ],
+ "murilo": [
+  {
+   "passo": 42,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.132
+  },
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 1.051
+  },
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 12,
+   "volta": 0.97
+  }
  ]
 }

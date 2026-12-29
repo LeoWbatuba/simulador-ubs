@@ -1,0 +1,1070 @@
+{
+  "id": "helena",
+  "nome": "Helena",
+  "identificacao": "Helena, 31 anos, assistente de cozinha",
+  "retrato": "res://arte/helena.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Primeiras semanas",
+  "falas": [
+    [
+      "baixo",
+      "Comecei a fluoxetina e não estou bem. Posso parar?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 112,
+    "diastolica": 70,
+    "frequencia": 76
+  },
+  "balanca": "Balança: peso 59 kg, altura 1,63 m, IMC 22,2 kg/m²",
+  "recepcao": "Recepção: Helena, 31 anos, feminino, assistente de cozinha. Quer parar a fluoxetina.",
+  "historico": "Dezembro de 2026, outra médica da UBS: episódio depressivo moderado, PHQ-9 de 15. Começou fluoxetina 20 mg, 1 vez por dia.",
+  "exame": {
+    "Estado geral": "Bom estado geral, uma mão na barriga.",
+    "Data e lugar": "Acerta o dia, o mês e o lugar.",
+    "Pele e mucosas": "Coradas e hidratadas. Sem manchas.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
+    "Neurológico": "Força igual dos dois lados. Sem tremor. Músculos soltos ao dobrar.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "PHQ-9": "13 de 27.",
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 15 irpm. Saturação 98% em ar ambiente.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos a mais.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Data e lugar": [
+      "Objetivo"
+    ],
+    "Pele e mucosas": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Neurológico": [
+      "Objetivo"
+    ],
+    "Reflexos": [
+      "Objetivo"
+    ],
+    "PHQ-9": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "tempo": "os dias e o horário",
+    "morte": "pensamentos de morte"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "O que incomoda",
+        "curto": "O que mais incomoda?",
+        "pergunta": "O que mais incomoda?",
+        "resposta": "Enjoar no ônibus lotado.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Dias e horário",
+        "pergunta": "Há quantos dias toma? A que horas?",
+        "resposta": "Seis dias. De manhã, em jejum.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Que dia começou? Toma em que momento do dia?"
+          ],
+          [
+            "Quando toma",
+            "Faz quanto tempo, e em que hora do dia?"
+          ]
+        ]
+      },
+      {
+        "id": "mudou",
+        "rotulo": "O que mudou",
+        "pergunta": "O que mudou desde que começou?",
+        "resposta": "Enjoo. E dor de cabeça.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Desde o primeiro dia",
+            "Desde o primeiro comprimido, o que mudou?"
+          ],
+          [
+            "O que sente",
+            "O que sente de diferente desde então?"
+          ]
+        ]
+      },
+      {
+        "id": "sono",
+        "rotulo": "Sono e cansaço",
+        "pergunta": "Como está o sono? Acorda com cansaço?",
+        "resposta": "Durmo bem.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As noites",
+            "E as noites? Quanto dorme, e como acorda?"
+          ],
+          [
+            "Ao acordar",
+            "Dorme quantas horas? E de manhã, como fica?"
+          ]
+        ]
+      },
+      {
+        "id": "inquieta",
+        "rotulo": "Inquietação",
+        "pergunta": "Sente que não cabe no próprio corpo?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Ficar em paz",
+            "Consegue ficar em paz, sem precisar se mexer?"
+          ],
+          [
+            "Por dentro",
+            "Por dentro, sente inquietação ou aflição?"
+          ]
+        ]
+      },
+      {
+        "id": "outros",
+        "rotulo": "Outros remédios",
+        "pergunta": "Que outros remédios toma?",
+        "resposta": "Só a pílula.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Pílula combinada"
+        ],
+        "outras": [
+          [
+            "Mais algum",
+            "Toma mais algum remédio, mesmo sem receita?"
+          ],
+          [
+            "Com receita ou sem",
+            "Além desse, usa o quê? Vale o da farmácia."
+          ]
+        ]
+      },
+      {
+        "id": "sangra",
+        "rotulo": "Sangue e manchas",
+        "pergunta": "Teve sangramento ou mancha roxa?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Sangramento",
+            "Sangrou de algum lugar? Apareceu mancha na pele?"
+          ],
+          [
+            "Na pele",
+            "Notou mancha roxa, ou sangue no nariz ou na gengiva?"
+          ]
+        ]
+      },
+      {
+        "id": "morte",
+        "rotulo": "Pensamentos de morte",
+        "pergunta": "Tem pensado em morrer ou em se machucar?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Vontade de viver",
+            "Às vezes, no começo, vem um pensamento de morrer. Veio?"
+          ],
+          [
+            "O pior pensamento",
+            "Passou pela cabeça morrer, ou se machucar?"
+          ]
+        ]
+      },
+      {
+        "id": "energia",
+        "rotulo": "Energia demais",
+        "pergunta": "Já teve uma fase de energia demais?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O contrário da tristeza",
+            "Já teve o contrário: dias acelerados, sem precisar dormir?"
+          ],
+          [
+            "Dias acelerados",
+            "Houve uma época em que quase não dormia e sobrava energia?"
+          ]
+        ]
+      },
+      {
+        "id": "p_come",
+        "rotulo": "O que come",
+        "curto": "Consegue comer?",
+        "pergunta": "Consegue comer?",
+        "resposta": "Bolacha. Em formação militar.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "mudou"
+      },
+      {
+        "id": "p_pilula",
+        "rotulo": "A pílula",
+        "curto": "Esqueceu algum dia?",
+        "pergunta": "Esqueceu a pílula algum dia?",
+        "resposta": "Dois dias, na mudança. Por quê?",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "outros"
+      },
+      {
+        "id": "p_melhor",
+        "rotulo": "O que melhorou",
+        "curto": "Alguma coisa melhorou?",
+        "pergunta": "Alguma coisa melhorou?",
+        "resposta": "Chorei menos. Pode ser o enjoo ocupando a vaga.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "morte"
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "Normal. No ônibus é que não dá.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "tempo",
+      "mudou"
+    ],
+    "principal": {
+      "Adaptação ao antidepressivo": {
+        "vale": 1
+      },
+      "Efeito adverso de remédio": {
+        "vale": 0.9,
+        "nota": "É. Falta dizer que é esperado, e que costuma passar sozinho."
+      },
+      "Episódio depressivo": {
+        "vale": 0.5,
+        "nota": "É por ela que toma o remédio. O que trouxe Helena hoje foi o enjoo."
+      }
+    },
+    "porque": "Seis dias de remédio, enjoo e dor de cabeça, e a cabeça no lugar. A serotonina também mora no intestino, e ele reclama antes de o humor melhorar. Em geral passa em poucas semanas, e comida ajuda.",
+    "seguranca": [
+      {
+        "texto": "perguntar sobre pensamentos de morte",
+        "porque": "No começo do antidepressivo, essa pergunta se faz em toda consulta. Perguntar não põe a ideia na cabeça de ninguém.",
+        "quando": {
+          "perguntou": [
+            "morte"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "manter o antidepressivo",
+        "porque": "O pior do enjoo costuma ser agora. Parar no sexto dia é pagar sem levar.",
+        "quando": {
+          "usa": [
+            "Fluoxetina",
+            "Sertralina"
+          ]
+        }
+      },
+      {
+        "texto": "ensinar a tomar com comida",
+        "porque": "De manhã, com o café, e não antes dele.",
+        "quando": {
+          "cuidado": [
+            "Ensinar como tomar ou usar"
+          ]
+        }
+      },
+      {
+        "texto": "avisar o que é esperado",
+        "porque": "Quem sabe que o enjoo passa aguenta. Quem não sabe para, e não conta.",
+        "quando": {
+          "cuidado": [
+            "Avisar dos efeitos e da demora"
+          ]
+        }
+      },
+      {
+        "texto": "teste de gravidez",
+        "porque": "Dois dias de pílula esquecidos.",
+        "quando": {
+          "exame": [
+            "Teste de gravidez"
+          ]
+        }
+      },
+      {
+        "texto": "combinar o que faz voltar antes",
+        "porque": "Inquietação, piora do humor ou pensamento de morte.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      },
+      {
+        "texto": "rever em até duas semanas",
+        "porque": "É no começo que as pessoas desistem.",
+        "quando": {
+          "retorno_max": 14
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "suspender a fluoxetina",
+        "porque": "Ela já passou pela parte ruim. Falta a boa.",
+        "quando": {
+          "mexeu": "Fluoxetina"
+        }
+      },
+      {
+        "texto": "trocar de antidepressivo",
+        "porque": "Seria recomeçar do dia um, com o mesmo enjoo.",
+        "quando": {
+          "remedio": [
+            "Sertralina",
+            "Amitriptilina",
+            "Nortriptilina",
+            "Clomipramina"
+          ]
+        }
+      },
+      {
+        "texto": "metoclopramida",
+        "porque": "A fluoxetina quase dobra a quantidade dela no sangue. A bula americana manda evitá-la em quem tem ou teve depressão.",
+        "quando": {
+          "remedio": [
+            "Metoclopramida"
+          ]
+        }
+      },
+      {
+        "texto": "clonazepam",
+        "porque": "Não há o que tratar com ele aqui.",
+        "quando": {
+          "remedio": [
+            "Clonazepam"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Gravidez": {
+        "porque": "Enjoo aos 31 anos, com dois dias de pílula esquecidos. O teste é barato, e a fluoxetina pode levar a culpa de outra coisa.",
+        "pista": [
+          "p_pilula"
+        ]
+      },
+      "Hiponatremia": {
+        "porque": "Também dá enjoo e dor de cabeça. Sem idade, sem diurético e sem confusão, é pouco provável.",
+        "pista": [
+          "outros",
+          "Data e lugar"
+        ]
+      },
+      "Transtorno bipolar": {
+        "porque": "Quem começa antidepressivo merece essa pergunta. Ela nunca teve fase assim.",
+        "pista": [
+          "energia"
+        ]
+      }
+    },
+    "nota": "Costuma-se dizer que o antidepressivo leva semanas para agir. Juntando 28 ensaios, a diferença para o placebo já aparecia no fim da primeira semana e crescia até a sexta. “Chorei menos”, no sexto dia, pode ser remédio.",
+    "dados_do_exame": [
+      "Data e lugar"
+    ],
+    "mapa": {
+      "Adaptação ao antidepressivo": [
+        "+tempo",
+        "+mudou",
+        "-Data e lugar"
+      ],
+      "Gravidez": [
+        "+mudou",
+        "+p_pilula"
+      ],
+      "Hiponatremia": [
+        "+mudou",
+        "-outros",
+        "-Data e lugar"
+      ],
+      "Transtorno bipolar": [
+        "-energia"
+      ]
+    }
+  },
+  "exames": {
+    "Teste de gravidez": "negativo.",
+    "Sódio": "139 mEq/L (referência 135 a 145)."
+  },
+  "em_uso": [
+    "Fluoxetina"
+  ],
+  "doses": {
+    "Fluoxetina": {
+      "Manter": "20 mg por dia",
+      "Aumentar": "para 40 mg por dia"
+    },
+    "Pílula combinada": {
+      "Manter": "1 por dia"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_remedio": "como está tomando",
+      "r_morte": "pensamentos de morte"
+    },
+    "versoes": [
+      {
+        "nome": "cozinha_de_novo",
+        "quando": {
+          "depois_de": [
+            "enjoo_passou",
+            "cozinha_de_novo"
+          ],
+          "usa": [
+            "Fluoxetina",
+            "Sertralina"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Fiz feijoada para doze. Repetiram."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Todo dia, com o café.",
+            "neutro"
+          ],
+          "r_como": [
+            "Voltei a cozinhar em casa. Por gosto.",
+            "sorriso"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_como",
+            "r_novo",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "A resposta de uma consulta não vale para a seguinte.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter o antidepressivo",
+              "porque": "O tratamento segue por meses depois da melhora. Parar cedo é o caminho mais comum da recaída.",
+              "quando": {
+                "usa": [
+                  "Fluoxetina",
+                  "Sertralina"
+                ]
+              }
+            },
+            {
+              "texto": "combinar até quando",
+              "porque": "Quem sabe o prazo não inventa o próprio.",
+              "quando": {
+                "cuidado": [
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até oito semanas",
+              "porque": "Já dá para espaçar.",
+              "quando": {
+                "retorno_max": 56
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "aumentar a dose agora",
+              "porque": "Está funcionando com 20 mg.",
+              "quando": {
+                "acao": {
+                  "Fluoxetina": [
+                    "Aumentar"
+                  ]
+                }
+              }
+            }
+          ],
+          "principal": {
+            "Episódio depressivo": {
+              "vale": 1
+            },
+            "Episódio depressivo remitido": {
+              "vale": 0.6,
+              "nota": "Quase. Com PHQ-9 de 6 é resposta. A remissão é abaixo de 5, e precisa durar."
+            }
+          },
+          "porque": "O enjoo foi embora, e o humor veio. Agora o risco é outro: achar que já pode parar."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, ri à toa.",
+          "PHQ-9": "6 de 27."
+        },
+        "pressao": {
+          "sistolica": 114,
+          "diastolica": 72,
+          "frequencia": 72
+        },
+        "balanca": "Balança: peso 60 kg, altura 1,63 m, IMC 22,6 kg/m²"
+      },
+      {
+        "nome": "enjoo_passou",
+        "quando": {
+          "usa": [
+            "Fluoxetina",
+            "Sertralina"
+          ],
+          "cuidado": [
+            "Ensinar como tomar ou usar",
+            "Avisar dos efeitos e da demora"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "O enjoo foi embora no décimo dia. Nem vi sair."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Todo dia, com o café e o pão.",
+            "neutro"
+          ],
+          "r_como": [
+            "Choro menos. Já ri no serviço.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_como",
+            "r_novo",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "A resposta de uma consulta não vale para a seguinte.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter o antidepressivo",
+              "porque": "Ainda é cedo para julgar a dose.",
+              "quando": {
+                "usa": [
+                  "Fluoxetina",
+                  "Sertralina"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até quatro semanas",
+              "porque": "A resposta se mede entre a quarta e a oitava semana.",
+              "quando": {
+                "retorno_max": 28
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "aumentar a dose agora",
+              "porque": "Com menos de quatro semanas, ainda não dá para dizer que 20 mg é pouco.",
+              "quando": {
+                "acao": {
+                  "Fluoxetina": [
+                    "Aumentar"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "trocar de antidepressivo",
+              "porque": "Este começou a funcionar.",
+              "quando": {
+                "remedio": [
+                  "Sertralina",
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Episódio depressivo": {
+              "vale": 1
+            }
+          },
+          "porque": "O enjoo passou como foi avisado, e ela confiou. A melhora está só começando."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral.",
+          "PHQ-9": "10 de 27."
+        }
+      },
+      {
+        "nome": "oitavo_dia",
+        "quando": {
+          "usa": [
+            "Fluoxetina",
+            "Sertralina"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Parei no oitavo dia. Fiquei com vergonha de dizer."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Não tomo mais. O ônibus e o enjoo não combinam.",
+            "baixo"
+          ],
+          "r_como": [
+            "Igual antes. Choro no banho.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_como",
+            "r_novo",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "A resposta de uma consulta não vale para a seguinte.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "recomeçar, combinando",
+              "porque": "A receita é a mesma. O que muda é a conversa.",
+              "quando": {
+                "remedio": [
+                  "Fluoxetina",
+                  "Sertralina"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar a tomar com comida",
+              "porque": "De manhã, com o café.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            },
+            {
+              "texto": "avisar o que é esperado",
+              "porque": "Foi o que faltou da outra vez.",
+              "quando": {
+                "cuidado": [
+                  "Avisar dos efeitos e da demora"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até duas semanas",
+              "porque": "Para pegar o enjoo no caminho.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "clonazepam",
+              "porque": "Não trata a depressão.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Episódio depressivo": {
+              "vale": 1
+            }
+          },
+          "porque": "Ela saiu daqui com a receita certa e sem saber que o enjoo passava. Contar que parou já é meio caminho."
+        },
+        "parou": true,
+        "exame": {
+          "Estado geral": "Bom estado geral, olhar baixo.",
+          "PHQ-9": "15 de 27."
+        },
+        "falhou": "*"
+      },
+      {
+        "nome": "parou_cedo",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "O enjoo passou. E eu voltei para a cama."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Não tomo nada.",
+            "neutro"
+          ],
+          "r_como": [
+            "Falto no serviço. Não tenho fome.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Emagreci um pouco.",
+            "baixo"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_como",
+            "r_novo",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "A resposta de uma consulta não vale para a seguinte.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "voltar a tratar",
+              "porque": "Com remédio ou com psicoterapia. Se for remédio, explicando o começo.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Fluoxetina",
+                      "Sertralina"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Psicoterapia ou grupo"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "avisar o que é esperado",
+              "porque": "Ela vai enjoar de novo, e desta vez vai saber.",
+              "quando": {
+                "cuidado": [
+                  "Avisar dos efeitos e da demora",
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até duas semanas",
+              "porque": "De perto.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "clonazepam",
+              "porque": "Não trata a depressão.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ]
+              }
+            },
+            {
+              "texto": "tricíclico",
+              "porque": "Traria outros efeitos, e mais de um deles pior que enjoo.",
+              "quando": {
+                "remedio": [
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Episódio depressivo": {
+              "vale": 1
+            }
+          },
+          "porque": "O remédio levou a culpa de um enjoo que ia embora sozinho, e a depressão ficou sem tratamento."
+        },
+        "exame": {
+          "Estado geral": "Olhar baixo, cabelo preso às pressas.",
+          "PHQ-9": "17 de 27."
+        },
+        "balanca": "Balança: peso 57 kg, altura 1,63 m, IMC 21,5 kg/m²",
+        "falhou": "*"
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_remedio",
+        "rotulo": "O remédio",
+        "pergunta": "Como está tomando?",
+        "outras": [
+          [
+            "A cartela",
+            "E a cartela, como anda?"
+          ]
+        ]
+      },
+      {
+        "id": "r_como",
+        "rotulo": "Como está",
+        "pergunta": "Como tem se sentido?",
+        "outras": [
+          [
+            "Os dias",
+            "E os dias, como têm sido?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu alguma coisa nova?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Algo que não existia da outra vez?"
+          ]
+        ]
+      },
+      {
+        "id": "r_morte",
+        "rotulo": "Pensamentos de morte",
+        "pergunta": "Tem pensado em morrer ou em se machucar?",
+        "outras": [
+          [
+            "Os pensamentos",
+            "E os pensamentos de morrer? Veio algum?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "4f5f7a",
+    "pele": "c08a62",
+    "sapato": "e8e6df"
+  },
+  "braco": {
+    "circunferencia": 27
+  },
+  "andar": {},
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "reflexos": {},
+  "torax": [],
+  "abdome": []
+}

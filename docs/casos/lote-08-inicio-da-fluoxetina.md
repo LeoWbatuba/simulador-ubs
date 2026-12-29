@@ -4,6 +4,8 @@ Os seis começaram fluoxetina 20 mg há menos de um mês, para depressão, e que
 
 Os pacientes são fictícios. Falas, medidas e desfechos foram inventados. Este arquivo revela as respostas.
 
+**Cinco dos seis estão no jogo desde 29/12/2026**, em `gerador/inicio.py`. **Nádia ficou de fora**, até a leitura de um docente ou profissional de saúde mental. O texto abaixo é o plano que os originou. O que mudou no caminho está em "Como ficou no jogo", no fim.
+
 ## A ideia que une os seis
 
 O antidepressivo cobra antes de pagar. A serotonina aumenta na sinapse já nas primeiras doses, e com ela vêm o enjoo e a agitação. A melhora do humor depende de uma adaptação mais lenta dos receptores e demora semanas. O [Manual MSD](https://www.msdmanuals.com/pt/profissional/psiquiatria/transtornos-do-humor/medicamentos-para-tratamento-da-depressão) dá em geral 2 a 3 semanas para a resposta, e o [TeleCondutas](https://prefeitura.poa.br/sites/default/files/usu_doc/hotsites/sms/bvaps-biblioteca-virtual-de-atencao-primaria-saude/TeleCondutas%20-%20Depress%C3%A3o%20-%202017.pdf) avalia o resultado entre 4 e 8.
@@ -187,3 +189,32 @@ A pergunta 7 é obrigatória nos seis. O clônus aparece como normal em todos, p
 - Os mecanismos do hormônio que segura água, da plaqueta e da adaptação dos receptores são farmacologia básica, sem fonte aberta. A explicação da demora é a mais usada, e ainda é debatida.
 - A conduta de Odete na UBS e o tempo de correção do sódio, que é decisão do hospital.
 - As fontes foram lidas por trechos em 28/12/2026. **Antes de entrar no jogo, o caso de Nádia merece a leitura de um docente ou profissional de saúde mental.**
+
+## Como ficou no jogo
+
+- **Helena esqueceu a pílula por dois dias**, e só conta se alguém perguntar. O plano não dizia. Enjoo aos 31 anos pede o teste de gravidez, que dá negativo, e "Gravidez" entrou nos diferenciais.
+- **Sérgio dormia dez horas antes do remédio.** É o que mostra que a insônia nasceu com ele. O plano tratava a troca de horário como solução certa. A única comparação que achei não viu diferença entre manhã e noite, e a devolutiva diz isso. A troca continua valendo ponto, porque não custa nada.
+- **Sérgio trabalha com rede elétrica.** Cuidar do trabalho e do volante conta como segurança.
+- **Odete já vinha com sódio de 134** no histórico, em outubro, sem comentário de ninguém. Ela mora sozinha e bebe dois litros de água por dia.
+- **Odete tem uma volta a mais:** se recebe sertralina depois do hospital, o sódio cai de novo. No jogo isso é certo, para poder ser estudado. Na vida, é provável, não garantido.
+- **O hospital tira os dois remédios de Odete**, mesmo que quem joga tenha esquecido de suspender. É o campo novo `suspensos`, na versão do retorno.
+- **Wagner só conta do ibuprofeno se alguém perguntar.** Tirar só a fluoxetina conta como erro: sobra o remédio que machuca o estômago, e some o que tratava a depressão.
+- **Murilo volta com lítio**, começado pela psiquiatria. A UBS passa a pedir litemia e creatinina e a avisar sobre anti-inflamatório, que segura o lítio no corpo.
+- **Hipomania e transtorno bipolar valem o ponto inteiro em Murilo.** Episódio maníaco vale 80%, porque a fronteira é o estrago, e três violões já são algum.
+- **A metoclopramida é uma armadilha em Helena.** A fluoxetina aumenta em 90% a exposição a ela, e a bula americana manda evitá-la em quem tem ou teve depressão.
+- **Os reflexos se testam com o martelo** nos cinco: é assim que se afasta a síndrome serotoninérgica. Odete tem os tornozelos fracos pela idade, e isso não significa nada aqui.
+- **Entraram na lista, para todos:** os diagnósticos "Adaptação ao antidepressivo" e "Gravidez", o exame "Litemia" e o cuidado "Mudar a hora do remédio".
+
+## Fontes lidas em 29/12/2026, só pelo resumo, salvo indicação
+
+- **O começo da resposta.** Em 28 ensaios, com 5.872 pessoas, a diferença para o placebo já aparecia no fim da primeira semana e crescia até a sexta: [Taylor e colaboradores, 2006](https://doi.org/10.1001/archpsyc.63.11.1217). Contraria a ideia de que "demora semanas para agir". O que demora é a melhora que a pessoa sente.
+- **Manhã ou noite.** Em 120 pessoas, sorteadas, não houve diferença importante de efeito nem de efeitos ruins. O estudo é do fabricante: [Usher e colaboradores, 1991](https://pubmed.ncbi.nlm.nih.gov/2005078/).
+- **Sódio baixo com antidepressivo.** Razão de chances de 6,3 para idade avançada e de 11,2 a 13,5 para quem usa tiazídico: [De Picker e colaboradores, 2014](https://doi.org/10.1016/j.psym.2014.01.010). Em 39 estudos, a frequência foi de 5,6% com a classe da fluoxetina e de 1% com mirtazapina, que não está no jogo: [Gheysens e colaboradores, 2024](https://doi.org/10.1192/j.eurpsy.2024.11).
+- **Velocidade da correção.** Não passar de 8 mEq/L em 24 horas, e o sódio pode continuar baixo por até duas semanas depois de tirar o tiazídico: [Manual MSD](https://www.msdmanuals.com/pt/profissional/nefrologia/distúrbios-eletrolíticos/hiponatremia), lido por trechos.
+- **Sangramento.** Razão de chances de 1,66 com o antidepressivo sozinho e de 4,25 com anti-inflamatório junto. Sozinho, um caso a mais em cada 3.177 pessoas de baixo risco: [Anglin e colaboradores, 2014](https://doi.org/10.1038/ajg.2014.82). Os números são do estômago. O nariz e a pele de Wagner seguem o mesmo mecanismo, e **não abri fonte para eles**.
+- **Mania com antidepressivo sozinho.** Em 3.240 pessoas com transtorno bipolar, risco 2,8 vezes maior nos três primeiros meses, com margem de 1,1 a 7,2. Com estabilizador do humor junto, não aumentou: [Viktorin e colaboradores, 2014](https://doi.org/10.1176/appi.ajp.2014.13111501).
+- **Lítio.** Litemia de 0,6 a 1,2 mEq/L, colhida depois de 5 a 7 dias de dose estável e 12 horas após o último comprimido, com creatinina e TSH: [PCDT do transtorno bipolar tipo I, 2016](https://saude.campinas.sp.gov.br/saude/lista_legislacoes/legis_2016/U_PT-MS-SAS-315_300316.pdf), lido por trechos.
+- **Metoclopramida.** [Bula americana](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=998f1782-bbfa-469b-9fe1-c612e8588f70), lida por trechos.
+- **Insônia, enjoo e dor de cabeça** estão entre as reações muito comuns da [bula brasileira da fluoxetina](https://eurofarma.com.br/produtos/bulas/patient/pt/bula-cloridrato-de-fluoxetina.pdf), que não indica hora do dia.
+
+**Falta a leitura de um médico**, sobretudo na conduta de Odete, no lítio de Murilo acompanhado pela UBS e no que se diz a quem quer parar.

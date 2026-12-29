@@ -37,7 +37,7 @@ NOMES={"duas_no_ar":"desdobramento fisiológico da segunda bulha, que é normal"
  "musculo":"sopro de cardiomiopatia hipertrófica","pulmonar_estreita":"sopro de estenose pulmonar","mitral_vaza":"sopro de insuficiência mitral","depois_do_clique":"sopro do prolapso da mitral","tricuspide_vaza":"sopro de insuficiência tricúspide",
  "furo_no_septo":"sopro de comunicação interventricular","aortica_vaza":"sopro de insuficiência aórtica","mitral_estreita":"ruflar da estenose mitral","canal_aberto":"sopro contínuo do canal arterial","zumbido_das_veias":"zumbido venoso, que é inocente"}
 # Quem não aguenta deitar, ou não deve se levantar: é examinado na cadeira mesmo. As situações vêm de docs/casos/torax-e-abdome.md; as falas são inventadas.
-NA_CADEIRA={("zilda","na_janela"):"Deitar? Não... Não consigo.",("luana","pulmao"):"Se eu levantar, me falta o ar.",("wesley","sufocando"):"Dei... tado... não...",("leandro","crise"):"Deitado eu não respiro.",("geraldo","pior"):"Deitar? Eu afogo.",("rita","reacao"):"Não consigo... levantar."}
+NA_CADEIRA={("odete","a_filha_trouxe"):"Ela não se aguenta em pé.",("zilda","na_janela"):"Deitar? Não... Não consigo.",("luana","pulmao"):"Se eu levantar, me falta o ar.",("wesley","sufocando"):"Dei... tado... não...",("leandro","crise"):"Deitado eu não respiro.",("geraldo","pior"):"Deitar? Eu afogo.",("rita","reacao"):"Não consigo... levantar."}
 # Treino: (nome, ritmo, FC, sons, o que muda nas bulhas, onde e como procurar, o que o som quer dizer)
 def t(nome,sons,procure,porque,fc=72,**k): return dict(nome=nome,coracao=dict(ritmo=k.pop("ritmo","regular"),achados=[dict(som=s) for s in sons],**k),fc=fc,procure=procure,porque=porque)
 TREINO=[
@@ -109,4 +109,4 @@ def por(caso):
         elif _texto(base) and n not in v.get("exame",{}): v.setdefault("exame",{})[n]=f"Ritmo regular em 2 tempos, sem sopros. FC {fc} bpm."
 def escrever(pasta):
     torax.marcha.escrever(pasta)
-    assert set(NOMES)|{"reforco_no_fim"}==set(SONS); json.dump(dict(sons=SONS,nomes=NOMES,treino=[dict(grupo=g,itens=l) for g,l in TREINO+torax.TREINO+torax.pernas.TREINO+torax.pescoco.TREINO+torax.boca.TREINO+[("Marcha",torax.marcha.TREINO)]]),open(pasta+"coracao.json","w",encoding="utf-8",newline="\n"),ensure_ascii=False,indent=1)
+    assert set(NOMES)|{"reforco_no_fim"}==set(SONS); json.dump(dict(sons=SONS,nomes=NOMES,treino=[dict(grupo=g,itens=l) for g,l in TREINO+torax.TREINO+torax.pernas.TREINO+torax.pescoco.TREINO+torax.boca.TREINO+[("Marcha",torax.marcha.TREINO)]+torax.reflexos.TREINO]),open(pasta+"coracao.json","w",encoding="utf-8",newline="\n"),ensure_ascii=False,indent=1)

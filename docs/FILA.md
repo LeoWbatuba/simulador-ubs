@@ -1,6 +1,6 @@
 # O que falta, em ordem
 
-Atualizado em 28 de dezembro de 2026. Entregue uma versão jogável depois de cada parte. **Esta página pode citar desfechos de casos.**
+Atualizado em 29 de dezembro de 2026. Entregue uma versão jogável depois de cada parte. **Esta página pode citar desfechos de casos.**
 
 ## Onde o trabalho parou
 
@@ -16,10 +16,11 @@ Pronto em 28/12:
 - **Exame do pescoço.** De lado, com a cabeceira em cinco inclinações: a luz rasante mostra as veias, a régua mede a coluna na vertical, a mão aperta a barriga e dois dedos sentem o pulso. De frente: a traqueia, os caroços em seis lugares e as axilas. Todos os pacientes têm um pescoço próprio, e o treino tem sete.
 - **Exame da marcha.** Num corredor, de lado e de frente ao mesmo tempo: levantar, andar, passar pela porta, virar e, se for o caso, duas quadras. O jeito de andar é o mesmo que se vê na sala de espera. Todos os pacientes têm o exame, e o treino tem nove marchas. Os números estão em `docs/casos/marcha.md`.
 - **Exame da garganta.** Sentada, de boca aberta: a luz segue a mão, o abaixador baixa a língua ou dá ânsia, o "aaah" levanta o céu da boca, as bochechas se afastam e o nariz tem a sua vista. Todos os pacientes têm uma boca própria, e o treino tem oito.
+- **Exame dos reflexos.** Na beira da maca, de lado: o martelo sobe enquanto você segura e cai quando você solta, no joelho e no tornozelo, com e sem o reforço das mãos. O pé se empurra para procurar o clônus, e a sola se risca. Todos os pacientes têm reflexos próprios, e o treino tem oito.
 
 Falta do exame físico, com os textos prontos em `docs/casos/torax-e-abdome.md`:
 
-1. **Gestos menores**, que ainda são texto: mucosas, apertar o osso e dar quatro passos, prova do laço, martelo.
+1. **Gestos menores**, que ainda são texto: mucosas, apertar o osso e dar quatro passos, prova do laço. Do martelo, faltam os braços.
 
 ## 1. O que sobrou dos 18 pacientes
 
@@ -35,7 +36,7 @@ Pedido de 28/12, pronto em 29/12: o exame, com nove marchas no Modo desenvolvedo
 Ficou faltando:
 
 - **Leitura de um profissional de saúde mental** no caso do Everaldo, e de um neurologista nas marchas.
-- **Gestos que ainda são texto:** rigidez dos braços, empurrão nos ombros, esticar a coluna, rodar o quadril, reflexos.
+- **Gestos que ainda são texto:** rigidez dos braços, empurrão nos ombros, esticar a coluna, rodar o quadril.
 - **Marcha de base larga na Judite**, que a literatura descreve e o desenho não tem.
 
 ## 3. Lotes 6 a 10
@@ -44,7 +45,9 @@ Ficou faltando:
 
 **Falta de ar** está no jogo desde 29/12, com o exame de andar com o oxímetro: `docs/casos/lote-07-falta-de-ar.md`. Falta a leitura de um médico, sobretudo na furosemida da Zilda e nos remédios do Gilberto antes do teste.
 
-Faltam: primeiras semanas de fluoxetina, ardência para urinar e clonazepam. **Nádia, do lote 8, fica de fora** até a leitura de um docente ou profissional de saúde mental.
+**Primeiras semanas de fluoxetina** estão no jogo desde 29/12, com cinco dos seis: `docs/casos/lote-08-inicio-da-fluoxetina.md`. Falta a leitura de um médico, sobretudo na conduta da Odete e no lítio do Murilo. **Nádia fica de fora** até a leitura de um docente ou profissional de saúde mental.
+
+Faltam: ardência para urinar e clonazepam.
 
 Um detalhe pede código novo: no lote 9, Conceição chega com a filha, que fala primeiro.
 
@@ -60,7 +63,7 @@ Os textos estão em `docs/casos/`, nos arquivos `receitas.md`, `ausculta.md`, `u
 
 ## 5. Verbetes
 
-O "?" tem dezoito textos: onze do primeiro caso e um para cada tela do exame físico. Os pacientes seguintes quase não têm verbete.
+O "?" tem dezenove textos: onze do primeiro caso e um para cada tela do exame físico. Os pacientes seguintes quase não têm verbete.
 
 ## 6. O que nunca foi conferido
 

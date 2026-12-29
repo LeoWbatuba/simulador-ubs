@@ -78,6 +78,12 @@
       "sim": "Vieram todos. Um reclamou, mas veio.",
       "nao": "Dizem que vêm na semana que vem."
     },
+    "Mudar a hora do remédio": {
+      "curto": "A hora do remédio",
+      "pergunta": "Conseguiu mudar a hora do remédio?",
+      "sim": "Consegui. Agora vai junto com o café.",
+      "nao": "Esqueci dois dias, e aí voltei ao que era."
+    },
     "Combinar o prazo do tratamento": {
       "curto": "O prazo do remédio",
       "pergunta": "Lembra até quando combinamos o remédio?",

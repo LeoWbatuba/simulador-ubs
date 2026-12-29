@@ -133,6 +133,10 @@
       "normal": "Sem alterações.",
       "grupo": "Sangue"
     },
+    "Litemia": {
+      "normal": "não detectado.",
+      "grupo": "Sangue"
+    },
     "Exame de urina": {
       "normal": "Sem alterações.",
       "grupo": "Urina"
@@ -170,7 +174,7 @@
       "grupo": "Infecções e gravidez"
     },
     "Teste de gravidez": {
-      "normal": "Sem alterações.",
+      "normal": "negativo.",
       "grupo": "Infecções e gravidez"
     },
     "ECG": {
@@ -238,6 +242,7 @@
     "Conversa": [
       "Explicar a hipótese e o plano",
       "Ensinar como tomar ou usar",
+      "Mudar a hora do remédio",
       "Decidir o tratamento junto",
       "Combinar o prazo do tratamento",
       "Retirada aos poucos, com plano",

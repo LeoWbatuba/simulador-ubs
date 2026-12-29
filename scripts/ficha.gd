@@ -134,7 +134,7 @@ func _virar_retorno() -> void: # troca falas, respostas e exame pela versão que
 	caso.pressao = v.get("pressao", caso.pressao)
 	for c: String in ["braco", "andar", "coracao", "em_pe"]:
 		caso[c] = caso.get(c, {}).merged(v.get(c, {}), true)
-	for c: String in ["torax", "abdome", "pernas", "pescoco", "boca"]: # aqui a volta traz tudo, e o vazio quer dizer que normalizou
+	for c: String in ["torax", "abdome", "pernas", "pescoco", "boca", "reflexos"]: # aqui a volta traz tudo, e o vazio quer dizer que normalizou
 		caso[c] = v.get(c, caso.get(c, [] if c in ["torax", "abdome"] else {}))
 	caso.balanca = v.get("balanca", caso.balanca)
 	caso.doses = caso.get("doses", {}).merged(v.get("doses", {}), true)
@@ -257,6 +257,9 @@ func _em_uso(mexidos: Dictionary) -> Array:
 			for r: String in q.get("revela", []):
 				if r not in saida:
 					saida.append(r)
+	for v: Dictionary in original.retorno.versoes: # o que outro serviço tirou, mesmo que ninguém daqui tenha mandado parar
+		if v.nome in versoes:
+			saida = saida.filter(func(r: String) -> bool: return r not in v.get("suspensos", []))
 	return saida.filter(func(r: String) -> bool: return mexidos.get(r, "") != "Suspender")
 
 func dias_de_uso(tratamento: String) -> int: # remédio ou cuidado, contínuo até hoje; 0 se não está em curso
@@ -440,6 +443,7 @@ func descrever(e: String, d: Dictionary) -> void: # o achado é o que você desc
 		_ when e in Pescoco.TODOS: texto = Pescoco.em_texto(e, d)
 		_ when e in Garganta.TODOS: texto = Garganta.em_texto(d)
 		Marcha.MARCHA: texto = Marcha.em_texto(d)
+		Reflexos.REFLEXOS: texto = Reflexos.em_texto(d)
 	achar("%s: %s" % [e, texto])
 
 func _partes_das_pernas(d: Dictionary) -> Dictionary: # a fita e os pulsos viram achados à parte em quem tem esses exames na lista
@@ -465,6 +469,7 @@ func comparar_descrito(e: String) -> Dictionary: # {vale: 0 a 1, texto}
 		_ when e in Pescoco.TODOS: return Pescoco.corrigir(e, descritos[e], caso.get("pescoco", {}), caso.get("coracao", {}))
 		_ when e in Garganta.TODOS: return Garganta.corrigir(e, descritos[e], caso.get("boca", {}))
 		Marcha.MARCHA: return Marcha.corrigir(descritos[e], caso.get("andar", {}))
+		Reflexos.REFLEXOS: return Reflexos.corrigir(descritos[e], caso.get("reflexos", {}))
 	return Abdome.corrigir(descritos[e], caso.get("abdome", []), caso.get("gestante", false))
 
 func pressao_medida() -> String:

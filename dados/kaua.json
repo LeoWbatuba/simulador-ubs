@@ -33,7 +33,8 @@
     "Urina, testada na hora": "Fita sem alterações.",
     "Temperatura e SpO2": "Temperatura 37,9 °C. FR 18 irpm. Saturação 98% em ar ambiente.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
-    "Marcha": "Levanta-se devagar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade."
+    "Marcha": "Levanta-se devagar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -101,6 +102,9 @@
       "Objetivo"
     ],
     "Marcha": [
+      "Objetivo"
+    ],
+    "Reflexos": [
       "Objetivo"
     ]
   },
@@ -971,6 +975,7 @@
   "pernas": {},
   "pescoco": {},
   "boca": {},
+  "reflexos": {},
   "torax": [],
   "abdome": [
     {

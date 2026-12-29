@@ -33,7 +33,8 @@
     "Urina, testada na hora": "Pouca e escura. Fita com bilirrubina.",
     "Temperatura e SpO2": "Temperatura 37,8 °C. FR 20 irpm. Saturação 96% em ar ambiente.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
-    "Marcha": "Levanta-se devagar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade."
+    "Marcha": "Levanta-se devagar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -101,6 +102,9 @@
       "Objetivo"
     ],
     "Marcha": [
+      "Objetivo"
+    ],
+    "Reflexos": [
       "Objetivo"
     ]
   },
@@ -1028,6 +1032,7 @@
   },
   "pescoco": {},
   "boca": {},
+  "reflexos": {},
   "torax": [],
   "abdome": [
     {

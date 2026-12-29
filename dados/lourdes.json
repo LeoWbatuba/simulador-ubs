@@ -129,6 +129,9 @@
     ],
     "Marcha": [
       "Inspeção"
+    ],
+    "Reflexos": [
+      "Ex. Neurológico"
     ]
   },
   "criticas": {
@@ -154,7 +157,8 @@
     "Mini-Exame": "24 de 30, com quatro anos de estudo. Diz \"não sei\" antes de tentar e acerta quando recebe uma pista.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
-    "Marcha": "Sente tontura ao se levantar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade."
+    "Marcha": "Sente tontura ao se levantar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados."
   },
   "exames": {
     "Sódio": "134 mEq/L (referência 135 a 145).",
@@ -3175,6 +3179,7 @@
     "seca": true,
     "fita": 33
   },
+  "reflexos": {},
   "torax": [],
   "abdome": [
     {

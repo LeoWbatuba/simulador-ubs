@@ -33,7 +33,8 @@
     "Urina, testada na hora": "Fita sem alterações. Teste de gravidez negativo.",
     "Temperatura e SpO2": "Temperatura 36,4 °C. FR 14 irpm. Saturação 99% em ar ambiente.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
-    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -101,6 +102,9 @@
       "Objetivo"
     ],
     "Marcha": [
+      "Objetivo"
+    ],
+    "Reflexos": [
       "Objetivo"
     ]
   },
@@ -937,6 +941,7 @@
   "pernas": {},
   "pescoco": {},
   "boca": {},
+  "reflexos": {},
   "torax": [],
   "abdome": []
 }

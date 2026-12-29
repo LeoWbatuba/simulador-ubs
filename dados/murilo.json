@@ -1,0 +1,1244 @@
+{
+  "id": "murilo",
+  "nome": "Murilo",
+  "identificacao": "Murilo, 29 anos, músico",
+  "retrato": "res://arte/murilo.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Primeiras semanas",
+  "falas": [
+    [
+      "sorriso",
+      "Comecei a fluoxetina, e dizem que não estou bem. Posso parar?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 132,
+    "diastolica": 84,
+    "frequencia": 98
+  },
+  "balanca": "Balança: peso 70 kg, altura 1,78 m, IMC 22,1 kg/m²",
+  "recepcao": "Recepção: Murilo, 29 anos, masculino, músico. Quer parar a fluoxetina.",
+  "historico": "Dezembro de 2026, outra médica da UBS: episódio depressivo moderado, PHQ-9 de 16. Começou fluoxetina 20 mg, 1 vez por dia.\nNão consta pergunta sobre fases de muita energia.",
+  "exame": {
+    "Estado geral": "Em pé, fala depressa, responde antes do fim da pergunta.",
+    "Data e lugar": "Acerta o dia, o mês e o lugar.",
+    "Pele e mucosas": "Coradas e hidratadas. Sem manchas.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 98 bpm.",
+    "Neurológico": "Força igual dos dois lados. Sem tremor. Músculos soltos ao dobrar.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "PHQ-9": "2 de 27.",
+    "Temperatura e SpO2": "Temperatura 36,7 °C. FR 17 irpm. Saturação 99% em ar ambiente.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos a mais.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Data e lugar": [
+      "Objetivo"
+    ],
+    "Pele e mucosas": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Neurológico": [
+      "Objetivo"
+    ],
+    "Reflexos": [
+      "Objetivo"
+    ],
+    "PHQ-9": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "sono": "o sono, e como acorda",
+    "energia": "fases de energia demais",
+    "morte": "pensamentos de morte"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "O que incomoda",
+        "curto": "O que mais incomoda?",
+        "pergunta": "O que mais incomoda?",
+        "resposta": "A mim, nada. À minha mãe, tudo.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Dias e horário",
+        "pergunta": "Há quantos dias toma? A que horas?",
+        "resposta": "Dezoito dias. De manhã.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Que dia começou? Toma em que momento do dia?"
+          ],
+          [
+            "Quando toma",
+            "Faz quanto tempo, e em que hora do dia?"
+          ]
+        ]
+      },
+      {
+        "id": "mudou",
+        "rotulo": "O que mudou",
+        "pergunta": "O que mudou desde que começou?",
+        "resposta": "Melhorei até demais, dizem.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Desde o primeiro dia",
+            "Desde o primeiro comprimido, o que mudou?"
+          ],
+          [
+            "O que sente",
+            "O que sente de diferente desde então?"
+          ]
+        ]
+      },
+      {
+        "id": "sono",
+        "rotulo": "Sono e cansaço",
+        "pergunta": "Como está o sono? Acorda com cansaço?",
+        "resposta": "Três horas. Acordo ótimo.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As noites",
+            "E as noites? Quanto dorme, e como acorda?"
+          ],
+          [
+            "Ao acordar",
+            "Dorme quantas horas? E de manhã, como fica?"
+          ]
+        ]
+      },
+      {
+        "id": "inquieta",
+        "rotulo": "Inquietação",
+        "pergunta": "Sente que não cabe no próprio corpo?",
+        "resposta": "Tenho pressa. É diferente.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Ficar em paz",
+            "Consegue ficar em paz, sem precisar se mexer?"
+          ],
+          [
+            "Por dentro",
+            "Por dentro, sente inquietação ou aflição?"
+          ]
+        ]
+      },
+      {
+        "id": "outros",
+        "rotulo": "Outros remédios",
+        "pergunta": "Que outros remédios toma?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Mais algum",
+            "Toma mais algum remédio, mesmo sem receita?"
+          ],
+          [
+            "Com receita ou sem",
+            "Além desse, usa o quê? Vale o da farmácia."
+          ]
+        ]
+      },
+      {
+        "id": "sangra",
+        "rotulo": "Sangue e manchas",
+        "pergunta": "Teve sangramento ou mancha roxa?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Sangramento",
+            "Sangrou de algum lugar? Apareceu mancha na pele?"
+          ],
+          [
+            "Na pele",
+            "Notou mancha roxa, ou sangue no nariz ou na gengiva?"
+          ]
+        ]
+      },
+      {
+        "id": "morte",
+        "rotulo": "Pensamentos de morte",
+        "pergunta": "Tem pensado em morrer ou em se machucar?",
+        "resposta": "Eu? Nunca estive tão vivo.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Vontade de viver",
+            "Às vezes, no começo, vem um pensamento de morrer. Veio?"
+          ],
+          [
+            "O pior pensamento",
+            "Passou pela cabeça morrer, ou se machucar?"
+          ]
+        ]
+      },
+      {
+        "id": "energia",
+        "rotulo": "Energia demais",
+        "pergunta": "Já teve uma fase de energia demais?",
+        "resposta": "Na faculdade. Um mês. Foi incrível.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O contrário da tristeza",
+            "Já teve o contrário: dias acelerados, sem precisar dormir?"
+          ],
+          [
+            "Dias acelerados",
+            "Houve uma época em que quase não dormia e sobrava energia?"
+          ]
+        ]
+      },
+      {
+        "id": "p_depois",
+        "rotulo": "Depois daquele mês",
+        "curto": "E depois?",
+        "pergunta": "O que aconteceu depois daquele mês?",
+        "resposta": "Fiquei dois meses na cama. Coincidência.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "energia"
+      },
+      {
+        "id": "p_gastou",
+        "rotulo": "Dinheiro",
+        "curto": "Gastou mais?",
+        "pergunta": "Gastou mais que o normal?",
+        "resposta": "Investi. Em três violões.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "mudou"
+      },
+      {
+        "id": "p_drogas",
+        "rotulo": "Café e o resto",
+        "curto": "Usa mais alguma coisa?",
+        "pergunta": "Usa mais alguma coisa? Café, energético, droga?",
+        "resposta": "Café. O resto o pandeiro resolve.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "outros"
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "Rápido. Vim correndo, aliás.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "sono",
+      "energia",
+      "mudou"
+    ],
+    "principal": {
+      "Hipomania": {
+        "vale": 1
+      },
+      "Transtorno bipolar": {
+        "vale": 1
+      },
+      "Episódio maníaco": {
+        "vale": 0.8,
+        "nota": "Está na fronteira. O que separa é o estrago, e três violões já são algum. A conduta de hoje é a mesma."
+      },
+      "Efeito adverso de remédio": {
+        "vale": 0.4,
+        "nota": "O remédio pode ter acendido. O mês da faculdade diz que o fogo já existia."
+      }
+    },
+    "porque": "Três horas de sono sem cansaço, pressa, fala que atropela e um mês igual na faculdade, seguido de dois na cama. A depressão de agora era metade da história, e ninguém tinha perguntado pela outra metade.",
+    "seguranca": [
+      {
+        "texto": "perguntar por sono curto com energia",
+        "porque": "Todo o resto da consulta parece boa notícia.",
+        "quando": {
+          "perguntou": [
+            "energia"
+          ]
+        }
+      },
+      {
+        "texto": "suspender a fluoxetina",
+        "porque": "Antidepressivo sozinho alimenta a subida.",
+        "quando": {
+          "nao_usa": [
+            "Fluoxetina",
+            "Sertralina",
+            "Amitriptilina",
+            "Nortriptilina",
+            "Clomipramina"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar sobre pensamentos de morte",
+        "porque": "No começo do antidepressivo, essa pergunta se faz em toda consulta. Perguntar não põe a ideia na cabeça de ninguém.",
+        "quando": {
+          "perguntou": [
+            "morte"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "avaliação psiquiátrica em poucos dias",
+        "porque": "CAPS ou psiquiatria nesta semana. Hoje, se houver risco, ou se a pessoa recusar cuidado.",
+        "quando": {
+          "cuidado": [
+            "Psiquiatria no mesmo dia",
+            "Falar com o CAPS nesta semana",
+            "Enviar ao hospital hoje",
+            "Chamar o SAMU agora"
+          ]
+        }
+      },
+      {
+        "texto": "chamar alguém de perto",
+        "porque": "Quem está subindo não vê a subida. A mãe já viu.",
+        "quando": {
+          "cuidado": [
+            "Envolver alguém da família"
+          ]
+        }
+      },
+      {
+        "texto": "proteger dinheiro e direção",
+        "porque": "Combinar uma pausa nas compras, antes do quarto violão.",
+        "quando": {
+          "cuidado": [
+            "Proteger dinheiro e direção"
+          ]
+        }
+      },
+      {
+        "texto": "TSH",
+        "porque": "Afasta a tireoide.",
+        "quando": {
+          "exame": [
+            "TSH"
+          ]
+        }
+      },
+      {
+        "texto": "rever em até uma semana",
+        "porque": "Sobe depressa.",
+        "quando": {
+          "retorno_max": 7
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "manter ou aumentar a fluoxetina",
+        "porque": "O PHQ-9 de 2 parece sucesso. Ele não mede euforia.",
+        "quando": {
+          "usa": [
+            "Fluoxetina",
+            "Sertralina",
+            "Amitriptilina",
+            "Nortriptilina",
+            "Clomipramina"
+          ]
+        }
+      },
+      {
+        "texto": "só um remédio para dormir",
+        "porque": "O sono curto é o sintoma. Tratar só ele esconde o quadro.",
+        "quando": {
+          "remedio": [
+            "Clonazepam"
+          ],
+          "sem_cuidado": [
+            "Psiquiatria no mesmo dia",
+            "Falar com o CAPS nesta semana",
+            "Enviar ao hospital hoje",
+            "Chamar o SAMU agora"
+          ]
+        }
+      },
+      {
+        "texto": "começar o lítio aqui, sem a psiquiatria",
+        "porque": "Pede exames antes, medida no sangue e acompanhamento.",
+        "quando": {
+          "remedio": [
+            "Carbonato de lítio"
+          ],
+          "sem_cuidado": [
+            "Psiquiatria no mesmo dia",
+            "Falar com o CAPS nesta semana",
+            "Enviar ao hospital hoje",
+            "Chamar o SAMU agora"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Hipertireoidismo": {
+        "porque": "Também acelera, tira o sono e sobe o pulso. O TSH responde, sem atrasar o resto.",
+        "pista": [
+          "Ausculta cardíaca"
+        ]
+      },
+      "Uso de outras drogas": {
+        "porque": "Estimulante faz igual. Vale perguntar sem acusar, e ele responde.",
+        "pista": [
+          "p_drogas"
+        ]
+      },
+      "Síndrome serotoninérgica": {
+        "porque": "Agitação dias depois de começar fluoxetina pede procurar. Sem tremor, sem suor e com o pé que fica parado, está afastada.",
+        "pista": [
+          "Neurológico",
+          "Reflexos"
+        ]
+      }
+    },
+    "nota": "Na Suécia, em 3.240 pessoas com transtorno bipolar, o antidepressivo sozinho quase triplicou o risco de mania nos três primeiros meses. Junto com um estabilizador do humor, não aumentou. A margem de erro é larga: de 1,1 a 7 vezes.",
+    "dados_do_exame": [
+      "Reflexos"
+    ],
+    "mapa": {
+      "Hipomania": [
+        "+sono",
+        "+energia",
+        "+p_depois",
+        "+Estado geral"
+      ],
+      "Hipertireoidismo": [
+        "+sono",
+        "+Ausculta cardíaca"
+      ],
+      "Uso de outras drogas": [
+        "-p_drogas"
+      ],
+      "Síndrome serotoninérgica": [
+        "-Neurológico",
+        "-Reflexos"
+      ]
+    }
+  },
+  "exames": {
+    "TSH": "2,2 mUI/L (referência 0,4 a 4,5)."
+  },
+  "em_uso": [
+    "Fluoxetina"
+  ],
+  "doses": {
+    "Fluoxetina": {
+      "Manter": "20 mg por dia",
+      "Aumentar": "para 40 mg por dia"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_remedio": "como está tomando",
+      "r_morte": "pensamentos de morte"
+    },
+    "versoes": [
+      {
+        "nome": "sete_horas",
+        "quando": {
+          "depois_de": [
+            "acompanhado",
+            "sete_horas"
+          ],
+          "nao_usa": [
+            "Fluoxetina",
+            "Sertralina",
+            "Amitriptilina",
+            "Nortriptilina",
+            "Clomipramina"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Durmo sete horas. Sinto falta da velocidade."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "O lítio, duas vezes por dia. Sem falhar.",
+            "neutro"
+          ],
+          "r_como": [
+            "Inteiro. Mais lento. Terminei uma música, a primeira.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Sede. E a mão treme um pouco no agudo.",
+            "neutro"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_como",
+            "r_novo",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "A resposta de uma consulta não vale para a seguinte.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            },
+            {
+              "texto": "nenhum antidepressivo sozinho",
+              "porque": "Pode virar o humor de novo.",
+              "quando": {
+                "nao_usa": [
+                  "Fluoxetina",
+                  "Sertralina",
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            },
+            {
+              "texto": "avisar sobre anti-inflamatório",
+              "porque": "Ele segura o lítio no corpo e intoxica.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "litemia, creatinina e TSH",
+              "porque": "O lítio cobra vigilância do rim e da tireoide enquanto durar.",
+              "quando": {
+                "exames": [
+                  "Litemia",
+                  "Creatinina"
+                ]
+              }
+            },
+            {
+              "texto": "falar da saudade da velocidade",
+              "porque": "Antes que a decisão seja tomada sem ninguém.",
+              "quando": {
+                "cuidado": [
+                  "Decidir o tratamento junto",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "manter a psiquiatria por perto",
+              "porque": "O tratamento é longo.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista",
+                  "Falar com o CAPS nesta semana",
+                  "Psiquiatria no mesmo dia"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "parar o lítio porque está bem",
+              "porque": "Está bem por causa dele.",
+              "quando": {
+                "mexeu": "Carbonato de lítio"
+              }
+            }
+          ],
+          "principal": {
+            "Transtorno bipolar": {
+              "vale": 1
+            }
+          },
+          "porque": "“Sinto falta” é a frase que costuma vir antes de largar o remédio. Quem diz isso em voz alta está pedindo para conversar."
+        },
+        "exame": {
+          "Estado geral": "Senta, escuta, ri na hora certa.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 72 bpm.",
+          "PHQ-9": "5 de 27.",
+          "Neurológico": "Tremor fino nos dedos, com as mãos estendidas. Músculos soltos ao dobrar."
+        },
+        "pressao": {
+          "sistolica": 120,
+          "diastolica": 76,
+          "frequencia": 72
+        },
+        "balanca": "Balança: peso 72 kg, altura 1,78 m, IMC 22,7 kg/m²",
+        "exames": {
+          "Litemia": "0,8 mEq/L (referência 0,6 a 1,2).",
+          "Creatinina": "0,9 mg/dL (referência 0,7 a 1,3).",
+          "TSH": "2,4 mUI/L (referência 0,4 a 4,5)."
+        },
+        "andar": {
+          "vel": 1,
+          "levanta": 0.6
+        }
+      },
+      {
+        "nome": "acompanhado",
+        "quando": {
+          "nao_usa": [
+            "Fluoxetina",
+            "Sertralina",
+            "Amitriptilina",
+            "Nortriptilina",
+            "Clomipramina"
+          ],
+          "cuidado": [
+            "Psiquiatria no mesmo dia",
+            "Falar com o CAPS nesta semana",
+            "Enviar ao hospital hoje",
+            "Chamar o SAMU agora"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Devolvi dois violões. O terceiro é bonito."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Lítio. A psiquiatra passou e quer meu sangue.",
+            "neutro"
+          ],
+          "r_como": [
+            "Durmo cinco horas. O mundo ficou devagar.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Sede.",
+            "neutro"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_como",
+            "r_novo",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "A resposta de uma consulta não vale para a seguinte.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            },
+            {
+              "texto": "nenhum antidepressivo sozinho",
+              "porque": "Pode virar o humor de novo.",
+              "quando": {
+                "nao_usa": [
+                  "Fluoxetina",
+                  "Sertralina",
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            },
+            {
+              "texto": "avisar sobre anti-inflamatório",
+              "porque": "Ele segura o lítio no corpo e intoxica.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "litemia e creatinina",
+              "porque": "O protocolo pede a litemia depois de 5 a 7 dias na mesma dose, 12 horas após o último comprimido.",
+              "quando": {
+                "exames": [
+                  "Litemia",
+                  "Creatinina"
+                ]
+              }
+            },
+            {
+              "texto": "manter alguém de perto",
+              "porque": "Foi quem percebeu primeiro.",
+              "quando": {
+                "cuidado": [
+                  "Envolver alguém da família"
+                ]
+              }
+            },
+            {
+              "texto": "registrar a reação no prontuário",
+              "porque": "Quem renovar receitas precisa ver isto primeiro.",
+              "quando": {
+                "cuidado": [
+                  "Registrar reação a remédio"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até quatro semanas",
+              "porque": "Entre uma psiquiatria e outra, é a UBS que está perto.",
+              "quando": {
+                "retorno_max": 28
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "parar o lítio",
+              "porque": "A decisão é junto com quem começou.",
+              "quando": {
+                "mexeu": "Carbonato de lítio"
+              }
+            }
+          ],
+          "principal": {
+            "Transtorno bipolar": {
+              "vale": 1
+            },
+            "Hipomania": {
+              "vale": 1
+            },
+            "Episódio maníaco": {
+              "vale": 0.8,
+              "nota": "Foi por pouco."
+            }
+          },
+          "porque": "Desceu sem cair. O diagnóstico agora tem o nome inteiro, e o cuidado é dividido: a psiquiatria ajusta, a UBS vigia.",
+          "diferenciais": {
+            "Episódio depressivo": {
+              "porque": "A queda depois da euforia é comum, e o risco de suicídio sobe nela.",
+              "pista": [
+                "r_morte"
+              ]
+            }
+          }
+        },
+        "em_uso": [
+          "Carbonato de lítio"
+        ],
+        "doses": {
+          "Carbonato de lítio": {
+            "Manter": "300 mg, 2 vezes por dia"
+          }
+        },
+        "exame": {
+          "Estado geral": "Senta, espera a pergunta acabar.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm.",
+          "PHQ-9": "7 de 27."
+        },
+        "pressao": {
+          "sistolica": 124,
+          "diastolica": 78,
+          "frequencia": 80
+        },
+        "andar": {
+          "vel": 0.95,
+          "levanta": 0.6
+        },
+        "exames": {
+          "TSH": "2,2 mUI/L (referência 0,4 a 4,5)."
+        }
+      },
+      {
+        "nome": "so_parou",
+        "quando": {
+          "nao_usa": [
+            "Fluoxetina",
+            "Sertralina",
+            "Amitriptilina",
+            "Nortriptilina",
+            "Clomipramina"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Parei, e continuo voando. Viu? Não era o remédio."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Nem precisei mais.",
+            "sorriso"
+          ],
+          "r_como": [
+            "Quatro horas de sono. Sobra.",
+            "sorriso"
+          ],
+          "r_novo": [
+            "Um quarto violão. Usado, foi barato.",
+            "sorriso"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_como",
+            "r_novo",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "A resposta de uma consulta não vale para a seguinte.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            },
+            {
+              "texto": "avaliação psiquiátrica já",
+              "porque": "Era para ter sido na semana passada.",
+              "quando": {
+                "cuidado": [
+                  "Psiquiatria no mesmo dia",
+                  "Falar com o CAPS nesta semana",
+                  "Enviar ao hospital hoje",
+                  "Chamar o SAMU agora"
+                ]
+              }
+            },
+            {
+              "texto": "chamar alguém de perto",
+              "porque": "Ele acha que está curado.",
+              "quando": {
+                "cuidado": [
+                  "Envolver alguém da família"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "proteger dinheiro e direção",
+              "porque": "São quatro.",
+              "quando": {
+                "cuidado": [
+                  "Proteger dinheiro e direção"
+                ]
+              }
+            },
+            {
+              "texto": "TSH",
+              "porque": "Se ainda não fez.",
+              "quando": {
+                "exame": [
+                  "TSH"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "antidepressivo",
+              "porque": "Pode piorar a subida.",
+              "quando": {
+                "remedio": [
+                  "Fluoxetina",
+                  "Sertralina",
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            },
+            {
+              "texto": "só um remédio para dormir",
+              "porque": "Esconde o quadro.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ],
+                "sem_cuidado": [
+                  "Psiquiatria no mesmo dia",
+                  "Falar com o CAPS nesta semana",
+                  "Enviar ao hospital hoje",
+                  "Chamar o SAMU agora"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Hipomania": {
+              "vale": 1
+            },
+            "Transtorno bipolar": {
+              "vale": 1
+            },
+            "Episódio maníaco": {
+              "vale": 1
+            }
+          },
+          "porque": "Tem razão pela metade. O remédio saiu, e a subida continua sozinha: é o que confirma que não era só ele."
+        },
+        "exame": {
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 94 bpm.",
+          "PHQ-9": "1 de 27."
+        },
+        "pressao": {
+          "sistolica": 130,
+          "diastolica": 84,
+          "frequencia": 94
+        },
+        "exames": {
+          "TSH": "2,2 mUI/L (referência 0,4 a 4,5)."
+        }
+      },
+      {
+        "nome": "a_banda",
+        "quando": {},
+        "falas": [
+          [
+            "sorriso",
+            "Larguei a banda! Eu sou a banda."
+          ],
+          [
+            "sorriso",
+            "Dormir? Há dois dias não perco tempo com isso."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Tomo dois, que um era pouco!",
+            "sorriso"
+          ],
+          "r_como": [
+            "Imenso. Vendi o carro para gravar.",
+            "sorriso"
+          ],
+          "r_novo": [
+            "As pessoas falam devagar demais.",
+            "neutro"
+          ],
+          "r_morte": [
+            "Morrer? Eu não vou morrer.",
+            "sorriso"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_como",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "psiquiatria ou hospital hoje",
+              "porque": "Não dá para esperar a semana.",
+              "quando": {
+                "cuidado": [
+                  "Psiquiatria no mesmo dia",
+                  "Enviar ao hospital hoje",
+                  "Chamar o SAMU agora"
+                ]
+              }
+            },
+            {
+              "texto": "suspender a fluoxetina",
+              "porque": "Continua alimentando.",
+              "quando": {
+                "nao_usa": [
+                  "Fluoxetina",
+                  "Sertralina",
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            },
+            {
+              "texto": "chamar alguém de perto",
+              "porque": "Hoje, por telefone, se preciso.",
+              "quando": {
+                "cuidado": [
+                  "Envolver alguém da família",
+                  "Chamar alguém para ficar junto"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "proteger dinheiro e direção",
+              "porque": "O que ainda dá para desfazer.",
+              "quando": {
+                "cuidado": [
+                  "Proteger dinheiro e direção"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "só um remédio para dormir",
+              "porque": "Não segura uma mania.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ],
+                "sem_cuidado": [
+                  "Psiquiatria no mesmo dia",
+                  "Enviar ao hospital hoje",
+                  "Chamar o SAMU agora"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Episódio maníaco": {
+              "vale": 1
+            },
+            "Transtorno bipolar": {
+              "vale": 1
+            },
+            "Hipomania": {
+              "vale": 0.3,
+              "nota": "Duas noites sem dormir e um carro vendido já passaram dela."
+            }
+          },
+          "porque": "Duas noites sem dormir, o carro vendido e a certeza de que não vai morrer. A hipomania virou mania com o antidepressivo mantido. Há risco, mesmo sem vontade de morrer."
+        },
+        "antecipa": 5,
+        "criticas": {
+          "r_como": "o que tem feito"
+        },
+        "exame": {
+          "Estado geral": "Não senta. Voz rouca, fala sem pausa.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 110 bpm.",
+          "PHQ-9": "Não se aplica: não para para responder.",
+          "Temperatura e SpO2": "Temperatura 36,8 °C. FR 19 irpm. Saturação 98% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 142,
+          "diastolica": 88,
+          "frequencia": 110
+        },
+        "balanca": "Balança: peso 67 kg, altura 1,78 m, IMC 21,1 kg/m²",
+        "andar": {
+          "vel": 1.5,
+          "levanta": 0.2
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_remedio",
+        "rotulo": "O remédio",
+        "pergunta": "Como está tomando?",
+        "outras": [
+          [
+            "A cartela",
+            "E a cartela, como anda?"
+          ]
+        ]
+      },
+      {
+        "id": "r_como",
+        "rotulo": "Como está",
+        "pergunta": "Como tem se sentido?",
+        "outras": [
+          [
+            "Os dias",
+            "E os dias, como têm sido?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu alguma coisa nova?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Algo que não existia da outra vez?"
+          ]
+        ]
+      },
+      {
+        "id": "r_morte",
+        "rotulo": "Pensamentos de morte",
+        "pergunta": "Tem pensado em morrer ou em se machucar?",
+        "outras": [
+          [
+            "Os pensamentos",
+            "E os pensamentos de morrer? Veio algum?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "7a3f5f",
+    "pele": "b8835c",
+    "sapato": "2f3a4a"
+  },
+  "braco": {
+    "circunferencia": 27
+  },
+  "andar": {
+    "vel": 1.35,
+    "levanta": 0.3
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "reflexos": {},
+  "torax": [],
+  "abdome": []
+}

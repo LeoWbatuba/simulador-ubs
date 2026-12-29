@@ -31,6 +31,7 @@
     "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
     "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -87,6 +88,9 @@
       "Objetivo"
     ],
     "Marcha": [
+      "Objetivo"
+    ],
+    "Reflexos": [
       "Objetivo"
     ],
     "Abdome": [
@@ -915,6 +919,7 @@
   "pernas": {},
   "pescoco": {},
   "boca": {},
+  "reflexos": {},
   "torax": [],
   "abdome": []
 }

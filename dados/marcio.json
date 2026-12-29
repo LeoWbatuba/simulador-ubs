@@ -25,7 +25,8 @@
     "Mucosas": "Coradas e hidratadas.",
     "Tireoide": "Sem alterações à palpação.",
     "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm.",
-    "Neurológico": "Sem tremor. Reflexos normais, sem clônus.",
+    "Neurológico": "Sem tremor. Músculos soltos ao dobrar.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
     "Coluna": "Dor à palpação da musculatura lombar. Sem dor que desce para a perna, força preservada.",
     "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
     "PHQ-9": "3 de 27.",
@@ -127,6 +128,9 @@
     "Marcha": [
       "Objetivo"
     ],
+    "Reflexos": [
+      "Objetivo"
+    ],
     "Coluna": [
       "Objetivo"
     ],
@@ -140,7 +144,7 @@
   "criticas": {
     "novo": "remédio novo",
     "morte": "pensamentos de morte",
-    "Neurológico": "reflexos, tremor e clônus"
+    "Reflexos": "os reflexos"
   },
   "perguntas": {
     "Consulta": [
@@ -563,7 +567,7 @@
       }
     },
     "dados_do_exame": [
-      "Neurológico"
+      "Reflexos"
     ],
     "mapa": {
       "Interação entre remédios": [
@@ -571,7 +575,7 @@
       ],
       "Síndrome serotoninérgica": [
         "+novo",
-        "-Neurológico",
+        "-Reflexos",
         "-Temperatura e SpO2"
       ],
       "Lombalgia": [
@@ -852,7 +856,7 @@
         "antecipa": 4,
         "criticas": {
           "r_efeitos": "tremor, suor e agitação",
-          "Neurológico": "reflexos e clônus"
+          "Reflexos": "os reflexos"
         },
         "pressao": {
           "sistolica": 152,
@@ -862,15 +866,28 @@
         "exame": {
           "PHQ-9": "Não se aplica: está agitado.",
           "Estado geral": "Agitado, sudorese. Orientado.",
-          "Neurológico": "Tremor fino. Reflexos exaltados nas pernas, clônus no tornozelo.",
+          "Neurológico": "Tremor fino. Pernas duras ao dobrar.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 112 bpm.",
           "Temperatura e SpO2": "Temperatura 38,1 °C. FR 20 irpm. Saturação 97% em ar ambiente.",
-          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+          "Reflexos": "Joelhos e tornozelos exaltados, iguais dos dois lados. Empurrados, os pés não param de bater."
         },
         "andar": {
           "vel": 1.1,
           "levanta": 0.6,
           "treme": true
+        },
+        "reflexos": {
+          "direita": {
+            "joelho": 4,
+            "tornozelo": 4,
+            "bate": 2
+          },
+          "esquerda": {
+            "joelho": 4,
+            "tornozelo": 4,
+            "bate": 2
+          }
         }
       },
       {
@@ -1186,6 +1203,7 @@
   "pernas": {},
   "pescoco": {},
   "boca": {},
+  "reflexos": {},
   "torax": [],
   "abdome": []
 }

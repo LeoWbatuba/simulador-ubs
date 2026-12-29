@@ -26,11 +26,12 @@
     "Garganta e nariz": "Rosada, sem placas. Úvula no meio.",
     "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 74 bpm.",
     "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
-    "Força e reflexos": "Força um pouco menor nas coxas, igual dos dois lados. Reflexos fracos.",
+    "Força": "Um pouco menor nas coxas, igual dos dois lados.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
     "Marcha": "Levanta-se devagar. Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Reflexos": "Joelhos e tornozelos fracos, iguais dos dois lados.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -50,7 +51,7 @@
     "Ausculta pulmonar": [
       "Objetivo"
     ],
-    "Força e reflexos": [
+    "Força": [
       "Objetivo"
     ],
     "Pernas": [
@@ -90,6 +91,9 @@
       "Objetivo"
     ],
     "Marcha": [
+      "Objetivo"
+    ],
+    "Reflexos": [
       "Objetivo"
     ],
     "Abdome": [
@@ -457,12 +461,12 @@
     },
     "nota": "Potássio normal não afasta essa doença: ele só estava baixo em 9 a 37% dos casos, em centros de cinco continentes. Baixo, com pressão resistente, ele é uma pista grande demais para passar.",
     "dados_do_exame": [
-      "Força e reflexos"
+      "Força"
     ],
     "mapa": {
       "Aldosteronismo primário": [
         "+potassio",
-        "+Força e reflexos",
+        "+Força",
         "-falhou"
       ],
       "Efeito adverso de remédio": [
@@ -608,15 +612,17 @@
         },
         "exame": {
           "Estado geral": "Bom estado geral, levanta sem apoio. Orientada.",
-          "Força e reflexos": "Força e reflexos iguais dos dois lados.",
+          "Força": "Igual dos dois lados.",
           "PA em pé": "138/88 mmHg, sem tontura.",
-          "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 72 bpm."
+          "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 72 bpm.",
+          "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados."
         },
         "em_pe": {
           "s": 138,
           "d": 88,
           "sente": "sem tontura"
-        }
+        },
+        "reflexos": {}
       },
       {
         "nome": "dificil_de_ler",
@@ -849,15 +855,17 @@
         },
         "exame": {
           "Estado geral": "Bom estado geral. Orientada.",
-          "Força e reflexos": "Força e reflexos iguais dos dois lados.",
+          "Força": "Igual dos dois lados.",
           "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 74 bpm.",
-          "PA em pé": "156/100 mmHg, sem tontura."
+          "PA em pé": "156/100 mmHg, sem tontura.",
+          "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados."
         },
         "em_pe": {
           "s": 156,
           "d": 100,
           "sente": "sem tontura"
-        }
+        },
+        "reflexos": {}
       },
       {
         "nome": "um_mes_de_folga",
@@ -1073,10 +1081,11 @@
         },
         "exame": {
           "Estado geral": "Assustada, precisa de ajuda para levantar. Orientada.",
-          "Força e reflexos": "Força diminuída nas coxas e nos ombros, igual dos dois lados. Reflexos quase ausentes.",
+          "Força": "Diminuída nas coxas e nos ombros, igual dos dois lados.",
           "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 84 bpm.",
           "PA em pé": "160/100 mmHg, sem tontura.",
-          "Marcha": "Levanta-se devagar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade."
+          "Marcha": "Levanta-se devagar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade.",
+          "Reflexos": "Joelhos fracos. Tornozelos sem resposta."
         },
         "andar": {
           "vel": 0.55,
@@ -1086,6 +1095,16 @@
           "s": 160,
           "d": 100,
           "sente": "sem tontura"
+        },
+        "reflexos": {
+          "direita": {
+            "joelho": 1,
+            "tornozelo": 0
+          },
+          "esquerda": {
+            "joelho": 1,
+            "tornozelo": 0
+          }
         }
       }
     ],
@@ -1153,6 +1172,16 @@
   "pernas": {},
   "pescoco": {},
   "boca": {},
+  "reflexos": {
+    "direita": {
+      "joelho": 1,
+      "tornozelo": 1
+    },
+    "esquerda": {
+      "joelho": 1,
+      "tornozelo": 1
+    }
+  },
   "torax": [],
   "abdome": []
 }

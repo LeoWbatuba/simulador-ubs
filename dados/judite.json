@@ -23,7 +23,7 @@
   "exame": {
     "Estado geral": "Bom estado geral. Senta com os cotovelos nos joelhos. Orientada.",
     "Braços e mãos": "Soltos, sem resistência ao dobrar. Sem tremor no colo.",
-    "Força e reflexos": "Força igual dos dois lados, anda nas pontas e nos calcanhares. O reflexo do tornozelo quase não aparece, dos dois lados.",
+    "Força": "Igual dos dois lados. Anda nas pontas e nos calcanhares.",
     "Equilíbrio": "De olhos fechados, balança um pouco e se firma.",
     "Coluna": "Esticar para trás traz o peso nas pernas em meio minuto. Dobrar para a frente alivia.",
     "Quadril": "Os dois rodam para dentro e para fora sem dor.",
@@ -34,6 +34,7 @@
     "Marcha": "Levanta-se devagar. Passo lento, com o tronco inclinado para a frente. Os braços balançam dos dois lados. Vira sem dificuldade. Em duas quadras, para, curva-se e segue.",
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Reflexos": "Joelhos normais. Tornozelos fracos.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -43,7 +44,7 @@
     "Braços e mãos": [
       "Objetivo"
     ],
-    "Força e reflexos": [
+    "Força": [
       "Objetivo"
     ],
     "Equilíbrio": [
@@ -102,6 +103,9 @@
       "Objetivo"
     ],
     "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Reflexos": [
       "Objetivo"
     ],
     "Abdome": [
@@ -363,11 +367,12 @@
         }
       },
       {
-        "texto": "testar força e reflexos",
+        "texto": "testar força, ou os reflexos",
         "porque": "Perna que perde força muda a pressa.",
         "quando": {
           "examinou": [
-            "Força e reflexos"
+            "Força",
+            "Reflexos"
           ]
         }
       }
@@ -486,7 +491,7 @@
     "dados_do_exame": [
       "Coluna",
       "Pernas",
-      "Força e reflexos"
+      "Força"
     ],
     "mapa": {
       "Estenose do canal lombar": [
@@ -693,11 +698,12 @@
           ],
           "seguranca": [
             {
-              "texto": "testar força e reflexos de novo",
+              "texto": "testar força, ou os reflexos de novo",
               "porque": "Dois meses é tempo de mudar.",
               "quando": {
                 "examinou": [
-                  "Força e reflexos"
+                  "Força",
+                  "Reflexos"
                 ]
               }
             },
@@ -796,11 +802,12 @@
           ],
           "seguranca": [
             {
-              "texto": "testar força e reflexos",
+              "texto": "testar força, ou os reflexos",
               "porque": "É o que muda o rumo.",
               "quando": {
                 "examinou": [
-                  "Força e reflexos"
+                  "Força",
+                  "Reflexos"
                 ]
               }
             },
@@ -865,16 +872,15 @@
           },
           "porque": "O canal continua estreito. Com a coluna dobrada ela treina sem sintoma, e a musculatura segura melhor o resto. É o que se espera, e muita gente fica assim por anos."
         },
-        "exame": {
-          "Força e reflexos": "Força igual dos dois lados. O reflexo do tornozelo quase não aparece, como antes.",
-          "Marcha": "Passo firme, com o tronco inclinado para a frente. Os braços balançam dos dois lados. Vira sem dificuldade. Em duas quadras, para, curva-se e segue."
-        },
         "andar": {
           "vel": 0.85,
           "passo": 0.92,
           "tronco": 9,
           "folego": 8,
           "levanta": 0.9
+        },
+        "exame": {
+          "Marcha": "Passo firme, com o tronco inclinado para a frente. Os braços balançam dos dois lados. Vira sem dificuldade. Em duas quadras, para, curva-se e segue."
         }
       },
       {
@@ -918,11 +924,12 @@
               }
             },
             {
-              "texto": "testar força e reflexos",
+              "texto": "testar força, ou os reflexos",
               "porque": "É o que muda o rumo.",
               "quando": {
                 "examinou": [
-                  "Força e reflexos"
+                  "Força",
+                  "Reflexos"
                 ]
               }
             }
@@ -1043,6 +1050,16 @@
   "pernas": {},
   "pescoco": {},
   "boca": {},
+  "reflexos": {
+    "direita": {
+      "joelho": 2,
+      "tornozelo": 1
+    },
+    "esquerda": {
+      "joelho": 2,
+      "tornozelo": 1
+    }
+  },
   "torax": [],
   "abdome": []
 }

@@ -30,7 +30,8 @@
     "Abdome": "Indolor. Baço não palpável.",
     "Temperatura e SpO2": "Temperatura 36,6 °C. FR 16 irpm. Saturação 99% em ar ambiente.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
-    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -89,6 +90,9 @@
       "Objetivo"
     ],
     "Marcha": [
+      "Objetivo"
+    ],
+    "Reflexos": [
       "Objetivo"
     ]
   },
@@ -786,6 +790,7 @@
   "boca": {
     "cor": 2
   },
+  "reflexos": {},
   "torax": [],
   "abdome": []
 }

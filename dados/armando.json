@@ -23,7 +23,7 @@
   "exame": {
     "Estado geral": "Bom estado geral. Esfrega a panturrilha direita enquanto fala. Orientado.",
     "Braços e mãos": "Soltos, sem resistência ao dobrar. Sem tremor no colo.",
-    "Força e reflexos": "Força e reflexos iguais dos dois lados.",
+    "Força": "Igual dos dois lados. Anda nas pontas e nos calcanhares.",
     "Equilíbrio": "De olhos fechados, não sai do lugar.",
     "Coluna": "Dobra e estica sem piorar. Sem dor ao apertar.",
     "Quadril": "Os dois rodam para dentro e para fora sem dor.",
@@ -34,6 +34,7 @@
     "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade. Em duas quadras, para em pé, com a mão na perna, e segue.",
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -43,7 +44,7 @@
     "Braços e mãos": [
       "Objetivo"
     ],
-    "Força e reflexos": [
+    "Força": [
       "Objetivo"
     ],
     "Equilíbrio": [
@@ -102,6 +103,9 @@
       "Objetivo"
     ],
     "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Reflexos": [
       "Objetivo"
     ],
     "Abdome": [
@@ -1034,6 +1038,7 @@
   },
   "pescoco": {},
   "boca": {},
+  "reflexos": {},
   "torax": [],
   "abdome": []
 }

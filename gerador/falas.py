@@ -161,10 +161,11 @@ COMBINADOS = {
  "Visita do agente de saúde": ("A visita em casa", "O agente de saúde passou em casa?", "Passou na terça. Tomou café e tudo.", "Ninguém apareceu ainda."),
  "Apoiar a parada do cigarro": ("E o cigarro?", "E o cigarro, como ficou?", "Três dias sem. Estou insuportável.", "Diminuí. Parar, ainda não."),
  "Examinar quem mora junto": ("Quem mora junto", "Quem mora com você veio ser examinado?", "Vieram todos. Um reclamou, mas veio.", "Dizem que vêm na semana que vem."),
+ "Mudar a hora do remédio": ("A hora do remédio", "Conseguiu mudar a hora do remédio?", "Consegui. Agora vai junto com o café.", "Esqueci dois dias, e aí voltei ao que era."),
  "Combinar o prazo do tratamento": ("O prazo do remédio", "Lembra até quando combinamos o remédio?", "Lembro. Marquei no calendário.", "Não lembro mais. Me explica de novo?"),
 }
 # Quem não cumpriu, e o quê. O padrão é ter cumprido: há quem siga tudo e piore, porque a conduta não bastou, e quem melhore mesmo tendo falhado.
-FALHOU = {("marlene", "parou"): "*", ("rosa", "parou_sozinha"): "*", ("edson", "largou"): "*", ("edson", "igual"): "*",
+FALHOU = {("marlene", "parou"): "*", ("helena", "oitavo_dia"): "*", ("helena", "parou_cedo"): "*", ("rosa", "parou_sozinha"): "*", ("edson", "largou"): "*", ("edson", "igual"): "*",
  ("ivone", "reduziu_sem_plano"): ["Explicar a hipótese e o plano", "Combinar o prazo do tratamento"], ("lourdes", "sem_tratamento"): ["Peso, sono e atividade física", "Exercício ou fisioterapia"],
  ("marlene", "isrs_boa"): ["Peso, sono e atividade física"], ("valdir", "cpap"): ["Peso, sono e atividade física", "Orientar sobre o álcool"], ("osvaldo", "recuperou"): ["Exercício ou fisioterapia"],
  ("claudia", "respondeu"): ["Combinar o prazo do tratamento"], ("rosa", "manteve"): ["Combinar sinais para voltar antes"], ("renato", "bem"): ["Combinar sinais para voltar antes"], ("camila", "aliviou"): ["Exercício ou fisioterapia"]}

@@ -31,6 +31,7 @@
     "Temperatura e SpO2": "Temperatura 36,6 °C. FR 22 irpm. Saturação 94% em ar ambiente.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
     "Marcha": "Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -87,6 +88,9 @@
       "Objetivo"
     ],
     "Marcha": [
+      "Objetivo"
+    ],
+    "Reflexos": [
       "Objetivo"
     ],
     "Abdome": [
@@ -1081,6 +1085,7 @@
     "veias": 3
   },
   "boca": {},
+  "reflexos": {},
   "torax": [
     {
       "ponto": "base_costas_direito",

@@ -11,6 +11,7 @@ Jogo de estudo em pixel art sobre a consulta na atenção primária brasileira. 
 ![O exame das pernas](docs/pernas.png)
 ![O exame do pescoço](docs/pescoco.png)
 ![O exame da garganta](docs/garganta.png)
+![O exame dos reflexos](docs/reflexos.png)
 ![O exame da marcha](docs/marcha.png)
 
 ## Antes de usar

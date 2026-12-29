@@ -7526,5 +7526,632 @@
     ]
    }
   ]
+ },
+ "helena": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [
+    "Teste de gravidez"
+   ],
+   "cuidados": [
+    "Ensinar como tomar ou usar",
+    "Avisar dos efeitos e da demora",
+    "Combinar sinais para voltar antes",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Adaptação ao antidepressivo",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Gravidez",
+    "Hiponatremia",
+    "Transtorno bipolar"
+   ],
+   "retorno": 14
+  },
+  "voltas": [
+   {
+    "versao": "cozinha_de_novo",
+    "mostra": "Explicou, e ela seguiu",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Teste de gravidez"
+       ],
+       "cuidados": [
+        "Ensinar como tomar ou usar",
+        "Avisar dos efeitos e da demora",
+        "Combinar sinais para voltar antes"
+       ]
+      },
+      "dias": 14
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Combinar o prazo do tratamento"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "enjoo_passou",
+    "mostra": "Explicou o enjoo",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Teste de gravidez"
+       ],
+       "cuidados": [
+        "Ensinar como tomar ou usar",
+        "Avisar dos efeitos e da demora"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "oitavo_dia",
+    "mostra": "Manteve sem explicar",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "parou_cedo",
+    "mostra": "Suspendeu no sexto dia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   }
+  ]
+ },
+ "sergio": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Mudar a hora do remédio",
+    "Avisar dos efeitos e da demora",
+    "Orientar a não dirigir com sono",
+    "Combinar sinais para voltar antes",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Efeito adverso de remédio",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Transtorno bipolar",
+    "Apneia obstrutiva do sono",
+    "Ansiedade generalizada"
+   ],
+   "retorno": 14
+  },
+  "voltas": [
+   {
+    "versao": "voltou_a_assobiar",
+    "mostra": "Mudou a hora e seguiu",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Mudar a hora do remédio",
+        "Avisar dos efeitos e da demora",
+        "Orientar a não dirigir com sono"
+       ]
+      },
+      "dias": 14
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Combinar o prazo do tratamento"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "gotas",
+    "mostra": "Ganhou clonazepam",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Clonazepam": "5 gotas ao deitar"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "seis_horas",
+    "mostra": "Mudou a hora",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Mudar a hora do remédio",
+        "Avisar dos efeitos e da demora",
+        "Orientar a não dirigir com sono"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "sem_remedio",
+    "mostra": "Suspendeu a fluoxetina",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "o_teto",
+    "mostra": "Saiu como entrou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   }
+  ]
+ },
+ "odete": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {
+    "Fluoxetina": "Suspender",
+    "Hidroclorotiazida": "Suspender"
+   },
+   "exames": [],
+   "cuidados": [
+    "Enviar ao hospital hoje",
+    "Carta com o quadro e os horários",
+    "Chamar alguém para ficar junto",
+    "Envolver alguém da família"
+   ],
+   "principal": "Hiponatremia",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Infecção urinária",
+    "Demência",
+    "AVC",
+    "Episódio depressivo"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "voltou_lucida",
+    "mostra": "Hospital, e depois outro plano",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender",
+        "Hidroclorotiazida": "Suspender"
+       },
+       "exames": [],
+       "cuidados": [
+        "Enviar ao hospital hoje",
+        "Carta com o quadro e os horários",
+        "Envolver alguém da família"
+       ]
+      },
+      "dias": 7
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Anlodipino": "5 mg por dia"
+       },
+       "em_uso": {},
+       "exames": [
+        "Sódio"
+       ],
+       "cuidados": [
+        "Psicoterapia ou grupo",
+        "Registrar reação a remédio"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "de_novo",
+    "mostra": "Hospital, e depois outro ISRS",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender",
+        "Hidroclorotiazida": "Suspender"
+       },
+       "exames": [],
+       "cuidados": [
+        "Enviar ao hospital hoje",
+        "Carta com o quadro e os horários"
+       ]
+      },
+      "dias": 7
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Sertralina": "50 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "comida_do_hospital",
+    "mostra": "Foi ao hospital",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender",
+        "Hidroclorotiazida": "Suspender"
+       },
+       "exames": [],
+       "cuidados": [
+        "Enviar ao hospital hoje",
+        "Carta com o quadro e os horários",
+        "Envolver alguém da família"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "so_um_parado",
+    "mostra": "Suspendeu e mandou para casa",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "a_filha_trouxe",
+    "mostra": "Ouviu que era a adaptação",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Avisar dos efeitos e da demora"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   }
+  ]
+ },
+ "wagner": {
+  "boa": {
+   "remedios": {
+    "Paracetamol": "500 mg de 6 em 6 horas, se doer"
+   },
+   "em_uso": {
+    "Ibuprofeno": "Suspender"
+   },
+   "exames": [
+    "Hemograma"
+   ],
+   "cuidados": [
+    "Avisar: sem anti-inflamatório",
+    "Combinar sinais para voltar antes",
+    "Exercício ou fisioterapia",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Interação entre remédios",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Úlcera péptica",
+    "Doença do fígado",
+    "Dengue"
+   ],
+   "retorno": 14
+  },
+  "voltas": [
+   {
+    "versao": "vendeu",
+    "mostra": "Tirou o ibuprofeno e seguiu",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Paracetamol": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {
+        "Ibuprofeno": "Suspender"
+       },
+       "exames": [
+        "Hemograma"
+       ],
+       "cuidados": [
+        "Avisar: sem anti-inflamatório",
+        "Combinar sinais para voltar antes",
+        "Exercício ou fisioterapia"
+       ]
+      },
+      "dias": 14
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Combinar o prazo do tratamento"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "camisa_limpa",
+    "mostra": "Tirou o ibuprofeno",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Paracetamol": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {
+        "Ibuprofeno": "Suspender"
+       },
+       "exames": [
+        "Hemograma"
+       ],
+       "cuidados": [
+        "Avisar: sem anti-inflamatório",
+        "Combinar sinais para voltar antes",
+        "Exercício ou fisioterapia"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "largou_o_certo",
+    "mostra": "Tirou a fluoxetina",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "pretas",
+    "mostra": "Ficou com os dois",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "murilo": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {
+    "Fluoxetina": "Suspender"
+   },
+   "exames": [
+    "TSH"
+   ],
+   "cuidados": [
+    "Falar com o CAPS nesta semana",
+    "Envolver alguém da família",
+    "Proteger dinheiro e direção",
+    "Combinar sinais para voltar antes",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Hipomania",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Hipertireoidismo",
+    "Uso de outras drogas",
+    "Síndrome serotoninérgica"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "sete_horas",
+    "mostra": "Psiquiatria, e seguiu",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender"
+       },
+       "exames": [
+        "TSH"
+       ],
+       "cuidados": [
+        "Falar com o CAPS nesta semana",
+        "Envolver alguém da família",
+        "Proteger dinheiro e direção"
+       ]
+      },
+      "dias": 7
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Litemia",
+        "Creatinina"
+       ],
+       "cuidados": [
+        "Avisar: sem anti-inflamatório",
+        "Envolver alguém da família"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "acompanhado",
+    "mostra": "Suspendeu e chamou a psiquiatria",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender"
+       },
+       "exames": [
+        "TSH"
+       ],
+       "cuidados": [
+        "Falar com o CAPS nesta semana",
+        "Envolver alguém da família",
+        "Proteger dinheiro e direção"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "so_parou",
+    "mostra": "Só suspendeu",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "a_banda",
+    "mostra": "Continuou, porque melhorou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
  }
 }

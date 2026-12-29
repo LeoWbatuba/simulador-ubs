@@ -25,7 +25,8 @@
     "Mucosas": "Coradas e hidratadas.",
     "Tireoide": "Sem alterações à palpação.",
     "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 102 bpm.",
-    "Neurológico": "Sem tremor. Reflexos normais, sem clônus.",
+    "Neurológico": "Sem tremor. Músculos soltos ao dobrar.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
     "Coluna": "Sem dor à palpação, mobilidade preservada.",
     "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
     "PHQ-9": "1 de 27.",
@@ -125,6 +126,9 @@
       "Objetivo"
     ],
     "Marcha": [
+      "Objetivo"
+    ],
+    "Reflexos": [
       "Objetivo"
     ],
     "Coluna": [
@@ -1131,6 +1135,7 @@
   "pernas": {},
   "pescoco": {},
   "boca": {},
+  "reflexos": {},
   "torax": [],
   "abdome": []
 }

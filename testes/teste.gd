@@ -353,6 +353,7 @@ func _rodar() -> void:
 	_pescocos()
 	_gargantas()
 	_marchas()
+	_reflexos()
 	await _na_maca()
 	await usar("armario")
 	await apertar("Fluoxetina")
@@ -399,6 +400,7 @@ func _rodar() -> void:
 	await _consulta_curta()
 	await _dificuldades()
 	_dados_dos_casos()
+	_do_hospital()
 	await _devolutivas()
 	_guardar_jogo()
 	_versoes()
@@ -901,6 +903,21 @@ func _encerrar() -> void:
 	await quadros(2)
 	confere("a devolutiva pode ser relida", jogo.painel.cartoes.size() > 5)
 	await esc()
+
+func _do_hospital() -> void: # o que outro serviço tirou não volta para a lista, e o que ele começou entra
+	limpar(RAIZ + "/h")
+	var f := Ficha.new(Agenda.caminho("odete"), RAIZ + "/h", 1, "2027-01-04")
+	for q in f.todas_as_perguntas():
+		f.perguntar(q)
+	confere("o diurético só aparece depois da pergunta", "Hidroclorotiazida" in f.ja_usa() and "Hidroclorotiazida" not in f.caso.em_uso)
+	f.encerrar({"principal": "Hiponatremia", "certeza": "Hipótese", "diferenciais": [], "remedios": {}, "em_uso": {}, "exames": [], "cuidados": ["Enviar ao hospital hoje"], "retorno": 7})
+	f = Ficha.new(Agenda.caminho("odete"), RAIZ + "/h", 2, "2027-01-11")
+	confere("o hospital tirou os dois, mesmo sem a ordem daqui", f.versao == "comida_do_hospital" and f.ja_usa().is_empty())
+	limpar(RAIZ + "/h")
+	f = Ficha.new(Agenda.caminho("murilo"), RAIZ + "/h", 1, "2027-01-04")
+	f.encerrar({"principal": "Hipomania", "certeza": "Hipótese", "diferenciais": [], "remedios": {}, "em_uso": {"Fluoxetina": "Suspender"}, "exames": [], "cuidados": ["Falar com o CAPS nesta semana"], "retorno": 7})
+	f = Ficha.new(Agenda.caminho("murilo"), RAIZ + "/h", 2, "2027-01-11")
+	confere("o remédio da psiquiatria entra na lista", f.versao == "acompanhado" and f.ja_usa() == ["Carbonato de lítio"])
 
 func _devolutivas() -> void: # cada caso, na primeira e na segunda consulta, monta o mapa sem erro
 	var base := {"principal": "Lombalgia", "certeza": "Hipótese", "diferenciais": ["Anemia", "Asma"], "remedios": {}, "em_uso": {}, "exames": [], "cuidados": ["Explicar a hipótese e o plano"], "retorno": 14}
@@ -2198,6 +2215,113 @@ func _marchas() -> void: # o mesmo com a marcha, e o texto de Python tem de ser 
 	confere("trocar o braço que não balança custa", Marcha.corrigir({"braco_esquerda": "parado", "braco_direita": "balanca"}, {"bracos": [0, 1]}).vale < 0.5)
 	confere("quem tem a perna esquerda doente foge da esquerda", Marcha.verdade({"manca": 1, "doente": "esquerda"}).apoio == "esquerda" and Marcha.verdade({"manca": 1}).apoio == "direita")
 
+func _reflexos() -> void: # descrever o que há vale tudo, em todo mundo, e o texto de Python é o de quem descreve certo
+	var casos := []
+	var gente := Ficha.ler("res://dados/pacientes.json")
+	for id: String in gente.longos + gente.curtos:
+		var c := Ficha.ler(Agenda.caminho(id))
+		casos.append([id, c.reflexos, c.exame.get("Reflexos", "")])
+		for v: Dictionary in c.retorno.versoes:
+			casos.append([id + "/" + v.nome, v.get("reflexos", c.reflexos), v.get("exame", {}).get("Reflexos", c.exame.Reflexos)])
+	var treino: Array = Ficha.ler("res://dados/coracao.json").treino.filter(func(g: Dictionary) -> bool: return g.grupo == "Reflexos")[0].itens
+	for t: Dictionary in treino:
+		casos.append([t.nome, t.reflexos, ""])
+	var alteradas := 0
+	for c: Array in casos:
+		var certa := Reflexos.corrigir(Reflexos.essencial(c[1]), c[1])
+		var tudo := Reflexos.corrigir(Reflexos.verdade(c[1]), c[1])
+		var texto := Reflexos.em_texto(Reflexos.essencial(c[1]))
+		var tem := Reflexos.alterada(Reflexos.verdade(c[1]))
+		alteradas += int(tem)
+		if certa.vale < 0.999 or tudo.vale < 0.999 or (c[2] and c[2] != texto) or texto.contains("null"):
+			confere("%s: descrição dos reflexos (%s | %s | %s)" % [c[0], certa, c[2], texto], false)
+		if (Reflexos.corrigir(Reflexos.normal(), c[1]).vale < 0.5) != tem:
+			confere("%s: dizer que os reflexos estão normais" % c[0], false)
+	confere("em todas as pessoas, descrever os reflexos que há vale tudo (%d, %d alterados)" % [casos.size(), alteradas], casos.size() > 200 and alteradas > 10)
+	var um_lado: Dictionary = treino[3].reflexos
+	var trocado := Reflexos.verdade({"esquerda": um_lado.direita})
+	confere("trocar o lado do reflexo custa quase tudo", Reflexos.corrigir(trocado, um_lado).vale < 0.2)
+	confere("inventar o dedão que sobe custa", Reflexos.corrigir(Reflexos.verdade({"direita": {"sola": "sobe"}}), {}).vale < 0.8)
+
+func _nos_reflexos(f: Ficha) -> void: # erguer e soltar, bater no lugar errado, fraco demais, com o reforço; empurrar o pé e riscar a sola
+	var guarda: Dictionary = f.caso.reflexos
+	f.caso.reflexos = {"direita": {"joelho": 4, "tornozelo": 4, "bate": 2, "sola": "sobe"}, "esquerda": {"joelho": 1, "tornozelo": 0}}
+	jogo._examinar_em("Reflexos")
+	await quadros(3)
+	var p: Painel = jogo.painel
+	var bate := func(onde: Vector2, quanto: int) -> float: # segura, solta e devolve até onde a perna foi
+		p.por(onde)
+		await quadros(quanto)
+		p.soltar()
+		var longe := 0.0
+		for i in 40:
+			await process_frame
+			longe = maxf(longe, p.angulo)
+		return longe
+	confere("para os reflexos, a pessoa se senta na maca", jogo.sala.maca == null or jogo.sala.maca.posicao == "sentado")
+	p.dizer_que_estao_normais()
+	confere("sem bater nos quatro tendões, não se diz que está normal", jogo.painel == p)
+	confere("no osso, nada acontece", await bate.call(Vector2(118, 72), 40) < 1.0 and p.bateu.is_empty())
+	confere("reflexo exaltado responde até a um toque leve", await bate.call(Reflexos.TENDAO.joelho, 10) > 15.0 and p.bateu.is_empty())
+	p.por(Reflexos.TENDAO.joelho)
+	await quadros(40)
+	await foto("6n_reflexo_martelo")
+	p.soltar()
+	await quadros(8)
+	await foto("6n_reflexo_joelho")
+	confere("o joelho exaltado sobe muito", p.angulo > 25.0 and p.bateu.has("direita joelho"))
+	await quadros(40)
+	confere("o tornozelo também responde", await bate.call(Reflexos.TENDAO.tornozelo, 40) > 10.0 and p.bateu.has("direita tornozelo"))
+	p.virar("esquerda")
+	var no_espelho: Vector2 = p.na_tela(Reflexos.TENDAO.joelho)
+	confere("o reflexo fraco não sobe sozinho", await bate.call(no_espelho, 40) < 1.0)
+	p.pedir_que_puxe()
+	confere("e aparece quando a pessoa puxa as mãos", await bate.call(no_espelho, 40) > 5.0)
+	p.puxando = 0.0
+	await bate.call(p.na_tela(Reflexos.TENDAO.tornozelo), 40)
+	p._abrir_pagina("descrever")
+	p._escolher("esquerda tornozelo", "nao")
+	confere("sem o reforço, não se diz que não responde", not p.descricao.esquerda.has("tornozelo"))
+	p._abrir_pagina("examinar")
+	p.pedir_que_puxe()
+	await bate.call(p.na_tela(Reflexos.TENDAO.tornozelo), 40)
+	await foto("6n_reflexo_puxando")
+	p.pegar("empurrar")
+	p.por(p.na_tela(Vector2(140, 198)))
+	await quadros(60)
+	confere("empurrado, o pé esquerdo fica parado", is_equal_approx(p.angulo, -15.0))
+	p.soltar()
+	p.virar("direita")
+	p.por(Vector2(140, 198))
+	var vai := {}
+	for i in 120:
+		await process_frame
+		vai[p.coluna_da_perna()] = true
+	confere("e o direito não para de bater", vai.size() >= 3 and absf(p._seguro - 2.0) < 0.1)
+	p.soltar()
+	p.pegar("riscar")
+	for l: String in Reflexos.LADOS:
+		p.virar(l)
+		p.por(p.na_tela(Reflexos.RISCO[0]))
+		p._sozinho = true
+		await quadros(80)
+		if l == "direita":
+			await foto("6n_reflexo_sola")
+		confere("riscar a sola, %s: o dedão %s" % [l, "sobe" if l == "direita" else "desce"], p.riscou.has(l) and (p._dedo > 0.9 if l == "direita" else p._dedo < -0.9))
+		p.soltar()
+	p._abrir_pagina("descrever")
+	for par: Array in [["direita joelho", "exaltado"], ["direita tornozelo", "exaltado"], ["esquerda joelho", "fraco"], ["esquerda tornozelo", "nao"], ["direita bate", "sim"], ["esquerda bate", "nao"], ["direita sola", "sobe"], ["esquerda sola", "desce"]]:
+		p._escolher(par[0], par[1])
+	await foto("6n_reflexo_descrever")
+	p.registrar(p.descricao)
+	await quadros(3)
+	confere("a descrição dos reflexos vira achado", jogo.painel == null and f.achados.has("Reflexos: Joelho direito exaltado, esquerdo fraco. Tornozelo direito exaltado, esquerdo sem resposta. Empurrados, o pé direito não para de bater e o esquerdo fica parado. Ao riscar a sola, o dedão direito sobe e o esquerdo desce."))
+	confere("e acertar tudo vale tudo nos reflexos", f.comparar_descrito("Reflexos").vale > 0.99)
+	f.caso.reflexos = guarda
+	f.descritos.erase("Reflexos")
+	f.achados.assign(f.achados.filter(func(a: String) -> bool: return not a.begins_with("Reflexos: ")))
+	await quadros(3)
+
 func _na_marcha() -> void: # as nove do treino vão, viram e voltam; as que param, param; e a descrição só aceita o que se viu
 	var g: Array = Ficha.ler("res://dados/marcha.json").treino
 	for t: Dictionary in g:
@@ -2389,6 +2513,7 @@ func _na_maca() -> void: # a cena inteira uma vez, a ausculta com o estetoscópi
 	await _nas_pernas(f)
 	await _no_pescoco(f)
 	await _na_garganta(f)
+	await _nos_reflexos(f)
 	await _na_marcha_do_paciente(f)
 	await _na_marcha()
 	jogo.usar("balanca")

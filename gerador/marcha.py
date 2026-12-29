@@ -62,7 +62,8 @@ ANDA={"marlene":("Normal. Subo o morro todo dia.",N),"valdir":("Normal. Ando pou
  "breno":("Normal. Passo o dia no carro.",N),"celio":("Fraco. Vim devagar.",N),"janete":("Canso na subida.",N),"ismael":("Normal. Só não subo mais ao sino correndo.",N),"sueli":("Normal. Vou a pé para o trabalho.",N),"davi":("Normal. Entrego de bicicleta.",N),
  "vanessa":("Normal. Ando pouco, estudo muito.",N),"kaua":("Cada passo repuxa aqui.",B),"aldo":("Devagar. A barriga pesa.",N),"firmino":("Ando. De pernas fechadas.",B),"raquel":("Devagar hoje, por causa da dor.",N),"nair":("O joelho reclama. Eu vou.",N),
  "cida":("Ando. São dois ônibus e o resto a pé.",N),"roberto":("Normal. Subi correndo agora mesmo.",N),"iracema":("Devagar quando levanto. Depois vou.",N),"sandra":("Normal. Só fiquei mais pesada.",N),"joel":("Normal. Faço a ronda a pé.",N),"marta":("As pernas bambas. Escada, só com corrimão.",N),
- "zilda":("Devagar. Paro para respirar.",N),"otavio":("No plano, vou. Carrego caixa menor.",N),"elza":("Devagar. O coração dispara.",N),"gilberto":("No plano, normal.",N),"patricia":("Com medo. A cada passo falta o ar.",B),"bete":("Normal. Só não ando.",N)}
+ "zilda":("Devagar. Paro para respirar.",N),"otavio":("No plano, vou. Carrego caixa menor.",N),"elza":("Devagar. O coração dispara.",N),"gilberto":("No plano, normal.",N),"patricia":("Com medo. A cada passo falta o ar.",B),"bete":("Normal. Só não ando.",N),
+ "helena":("Normal. No ônibus é que não dá.",N),"sergio":("Arrastando. Escada, só segurando.",N),"odete":("Devagar. A cabeça fica leve.",N),"wagner":("Normal. Subo e desço prédio o dia todo.",N),"murilo":("Rápido. Vim correndo, aliás.",F)}
 def perguntar(caso):
     if caso["id"] not in ANDA: return
     for l in caso["perguntas"].values(): l[:]=[q for q in l if q["id"]!="andar"] # a Marlene é lida do próprio arquivo

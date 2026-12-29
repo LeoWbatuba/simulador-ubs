@@ -23,7 +23,7 @@
   "exame": {
     "Estado geral": "Fala baixo, o rosto mexe pouco, a mão esquerda segura a direita. Orientado.",
     "Braços e mãos": "À direita, duro do começo ao fim do movimento, e os dedos abrem cada vez menos. A mão direita treme no colo e para quando pega a caneta. À esquerda, solto.",
-    "Força e reflexos": "Força e reflexos iguais dos dois lados.",
+    "Força": "Igual dos dois lados. Anda nas pontas e nos calcanhares.",
     "Equilíbrio": "Com um empurrão leve nos ombros, dá dois passos para trás e se firma.",
     "Coluna": "Dobra e estica sem piorar. Sem dor ao apertar.",
     "Quadril": "Os dois rodam para dentro e para fora sem dor.",
@@ -34,6 +34,7 @@
     "Marcha": "Levanta-se devagar. Passos curtos, com o tronco inclinado para a frente. O braço direito não balança. O pé direito raspa o chão. Custa a dar o primeiro passo. Trava ao passar pela porta. No fim, os passos encurtam e aceleram. Vira em bloco, com muitos passos.",
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -43,7 +44,7 @@
     "Braços e mãos": [
       "Objetivo"
     ],
-    "Força e reflexos": [
+    "Força": [
       "Objetivo"
     ],
     "Equilíbrio": [
@@ -102,6 +103,9 @@
       "Objetivo"
     ],
     "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Reflexos": [
       "Objetivo"
     ],
     "Abdome": [
@@ -448,7 +452,7 @@
         "porque": "Pega um lado de uma vez, com fraqueza. O dele veio aos poucos, e a força é igual.",
         "pista": [
           "alarme",
-          "Força e reflexos"
+          "Força"
         ]
       }
     },
@@ -476,7 +480,7 @@
       ],
       "AVC": [
         "-alarme",
-        "-Força e reflexos"
+        "-Força"
       ]
     }
   },
@@ -1097,6 +1101,7 @@
   "pernas": {},
   "pescoco": {},
   "boca": {},
+  "reflexos": {},
   "torax": [],
   "abdome": []
 }

@@ -130,6 +130,9 @@
     ],
     "Marcha": [
       "Inspeção"
+    ],
+    "Reflexos": [
+      "Ex. Neurológico"
     ]
   },
   "criticas": {
@@ -145,7 +148,7 @@
     "Ausculta cardíaca": "Ritmo regular em 2 tempos, bulhas normofonéticas, sem sopros. FC 78 bpm.",
     "Ausculta pulmonar": "Murmúrio vesicular presente bilateralmente, sem ruídos adventícios.",
     "Abdome": "Globoso, indolor. Cicatriz de hérnia inguinal. Sem edema nas pernas.",
-    "Neurológico": "Força, sensibilidade e reflexos preservados. Marcha normal, sem tremor.",
+    "Neurológico": "Força e sensibilidade preservadas. Sem tremor.",
     "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 96% em ar ambiente.",
     "PA em pé": "146/92 mmHg, sem tontura.",
     "Dispositivos": "Sem sondas, cateteres ou drenos.",
@@ -154,7 +157,8 @@
     "Mini-Exame": "29 de 30.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
-    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados."
   },
   "exames": {
     "Glicemia de jejum": "96 mg/dL (referência 70 a 99).",
@@ -2749,6 +2753,7 @@
     "lingua": 4,
     "fita": 44
   },
+  "reflexos": {},
   "torax": [],
   "abdome": [
     {

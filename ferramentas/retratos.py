@@ -35,9 +35,10 @@ def frame(p,expr,blink=False,b=0,pe=None): # pe: em pé, com os braços soltos; 
     roupa(p,P,L,R,E,dy,d,pe)
     # antebracos e maos juntas no colo
     if pe is None:
-        B_=('s','sl','sh','o') if p.get('roupa')=='avental' else ('b','bl','bd','bo') # de manga curta, o antebraço é pele
+        B_=('s','sl','sh','o') if p.get('roupa')=='avental' or p.get('manga_curta') else ('b','bl','bd','bo') # de manga curta, o antebraço é pele
         P([(13,131),(16,118),(30,112),(44,118),(44,131)],B_[3]); P([(15,131),(18,120),(30,114),(42,120),(42,131)],B_[0]); L([(18,120),(30,114),(40,118)],B_[1])
         P([(83,131),(80,118),(66,112),(52,118),(52,131)],B_[3]); P([(81,131),(78,120),(66,114),(54,120),(54,131)],B_[2])
+        if p.get('roxo'): E(65,116,76,124,'rx'); E(68,117,74,122,'rxd') # a mancha no braço esquerdo
         if p.get('caderno'): # no colo, sob as mãos
             P([(24,106),(66,103),(70,126),(27,130)],'o'); P([(25,107),(65,104),(69,125),(28,129)],'lip'); P([(29,108),(64,106),(67,123),(31,126)],'w')
             for a in range(4): L([(33+a,111+a*3),(62+a,109+a*3)],'g')
@@ -177,6 +178,11 @@ def frame(p,expr,blink=False,b=0,pe=None): # pe: em pé, com os braços soltos; 
         P([(9,z),(10,112),(16,99),(34,92),(42,96),(40,104),(28,110),(26,z)],'bo'); P([(11,z),(12,113),(17,101),(34,94),(38,102),(26,109),(24,z)],'b'); L([(14,112),(19,102),(32,96)],'bl')
         E(32,88,48,104,'o'); E(33,89,47,103,'s'); E(34,90,44,98,'sl')
         for a in range(3): L([(40+a*2,93+a*3),(46,94+a*3)],'sh')
+    if p.get('mao_na_barriga') and pe is None: # espalmada, por cima da roupa
+        P([(60,111),(80,111),(84,131),(60,131)],'bd'); P([(59,112),(68,112),(70,131),(60,131)],'b') # esse braço saiu do colo
+        P([(83,131),(84,112),(78,101),(64,100),(54,103),(54,112),(66,113),(70,131)],'bo'); P([(81,131),(82,113),(77,103),(64,102),(56,104),(56,110),(67,111),(72,131)],'b'); L([(80,112),(76,104),(64,103)],'bl')
+        E(38,98,58,114,'o'); E(39,99,57,113,'s'); E(41,100,52,107,'sl')
+        for a in range(3): L([(39,103+a*3),(46,103+a*3)],'sh')
     if p.get('mao_no_rosto'):
         z=131 if pe is None else 114
         P([(12,z),(14,104),(20,72),(31,74),(30,104),(32,z)],'bo'); P([(14,z),(16,104),(22,74),(29,76),(28,104),(30,z)],'b'); L([(18,104),(23,78)],'bl')
@@ -193,6 +199,7 @@ def bracos_soltos(d,passo): # vistos de frente ou de costas; passo: quanto um de
         d.polygon(X([(20,78),(14,83),(10,95),(7,110),(7,130),(17,130),(19,110),(23,94)]),fill=C['bd' if lado else 'b'])
         if C.get('curta'): d.polygon(X([(6,106),(20,108),(19,112),(17,130),(7,130),(7,110)]),fill=C['sh' if lado else 's']); d.line(X([(7,106),(20,108)]),fill=C['bo']) # manga curta: o antebraço aparece
         else: d.line(X([(7,130),(17,130)]),fill=C['bo'])
+        if lado and 'rx' in C and C.get('curta'): d.polygon(X([(9,111),(14,110),(16,116),(13,121),(8,118)]),fill=C['rx']); d.polygon(X([(10,113),(14,113),(13,118),(10,117)]),fill=C['rxd'])
 def roupa(p,P,L,R,E,dy,d,pe=None):
     r=p.get('roupa')
     if r in ('camiseta','time','polo','moletom'): # gola redonda
@@ -215,7 +222,18 @@ def roupa(p,P,L,R,E,dy,d,pe=None):
         for y in range(76,120 if pe is None else 134):
             for x in range(4,92):
                 if px[x,y] in tecido and ((x-12)%10<2 or (y-82-dy)%9==0): px[x,y]=C['v']
-    if r in ('xadrez','social'):
+    if r=='estampada': # folhas e bichos de todas as cores
+        px=d._image.load(); tecido={C[c] for c in ('b','bl','bd')}; cores_=('v','fl','x1','x2')
+        for i in range(46):
+            x,y,c=(i*37+11)%84+5,(i*23+7)%56+72,C[cores_[i%4]]
+            for a,b_ in ((0,0),(1,0),(0,1),(1,1),(2,1),(-1,0),(1,-1),(0,2)):
+                if 0<=x+a<96 and y+b_+dy<(120 if pe is None else 134) and px[x+a,y+b_+dy] in tecido: px[x+a,y+b_+dy]=c
+    if p.get('avesso'): # as costuras e a etiqueta do lado de fora
+        for l in ([(25,73),(21,86),(22,104)],[(71,73),(75,86),(74,104)],[(37,69),(42,80),(48,87),(54,80),(59,69)]):
+            for (x0,y0),(x1,y1) in zip(l,l[1:]):
+                for k in range(0,10,3): x,y=x0+(x1-x0)*k/10,y0+(y1-y0)*k/10+dy; L([(x,y),(x+(x1-x0)/10,y+(y1-y0)/10)],'v')
+        R(58,72+dy,66,79+dy,'bo'); R(59,73+dy,65,78+dy,'w'); L([(60,75+dy),(64,75+dy)],'g'); L([(60,77+dy),(63,77+dy)],'g')
+    if r in ('xadrez','social','estampada'):
         P([(38,66+dy),(48,76+dy),(43,84+dy),(33,70+dy)],'bo'); P([(58,66+dy),(48,76+dy),(53,84+dy),(63,70+dy)],'bo'); P([(38,67+dy),(47,76+dy),(43,82+dy),(35,70+dy)],'bl'); P([(58,67+dy),(49,76+dy),(53,82+dy),(61,70+dy)],'b'); L([(48,78+dy),(48,116)],'bo')
         for y in (86,96,106): R(47,y,48,y+1,'w')
     if r=='cardiga': # casaquinho aberto sobre a blusa
@@ -252,6 +270,9 @@ def roupa(p,P,L,R,E,dy,d,pe=None):
         if pe is None:
             E(37,115,60,130,'o'); E(38,116,59,129,'s'); E(40,117,54,123,'sl')
             for x in (43,47,51,55): L([(x,120),(x+1,127)],'sh')
+    if p.get('fone'): # no pescoço, descansando
+        d.arc((31,56+dy,65,92+dy),20,160,fill=C['o'],width=5); d.arc((32,57+dy,64,91+dy),22,158,fill=C['fn'],width=3)
+        for x in (28,60): E(x,66+dy,x+9,82+dy,'o'); E(x+1,67+dy,x+8,81+dy,'fn'); E(x+3,70+dy,x+6,78+dy,'g')
     if p.get('leque') and pe is None: # aberto na mão, por cima do vestido
         P([(48,124),(22,106),(24,95),(33,88),(45,85),(57,87),(67,94),(71,104)],'o'); P([(48,121),(24,105),(26,96),(34,90),(45,87),(56,89),(65,95),(69,104)],'v')
         P([(48,121),(33,111),(37,103),(47,100),(57,102),(62,109)],'w')
@@ -346,10 +367,18 @@ PESSOAS={
  'gilberto': dict(calcado='sapato',cabelo='calvo',homem=True,largo=True,corpo='',oculos=True,rugas=True,roupa='social',cor=cores('e4c0a2','6a5a54','dfe6ee',bo='5a6a88',ocu='2a2630')),
  'patricia': dict(calcado='sapatilha',cabelo='solto',suor=True,mao_no_peito=True,roupa='camiseta',cor=cores('c08a62','2c2024','d8c27a',hx='3d2c30')),
  'bete': dict(calcado='tenis',cabelo='coque',roupa='moletom',sem_joias=True,cor=cores('f0cfb8','c08a4a','8a8fa5')),
+ # consultas curtas: as primeiras semanas de fluoxetina. As olheiras de Sérgio, a blusa de Odete, a mancha de Wagner e a mão de Helena são achados
+ 'helena': dict(calcado='tenis',cabelo='rabo',sem_joias=True,mao_na_barriga=True,roupa='camiseta',cor=cores('c08a62','2f2024','5f9a8a')),
+ 'sergio': dict(calcado='bota',cabelo='bone',homem=True,largo=True,olheiras=True,barba=True,roupa='uniforme',cor=cores('5f3b2c','241a1d','c9853f',sd='341c1a',cap='2f4a6a',capd='203650')),
+ 'odete': dict(baixo='saia',saia=.75,calcado='chinelo',corpo='magro',cabelo='coque',rugas=True,oculos=True,avesso=True,roupa='camiseta',cor=cores('ecd0b8','dcd8d4','8f7fb0',v='f3ece2',ocu='6a4a5a')),
+ 'wagner': dict(calcado='sapato',cabelo='cheio',homem=True,rugas=True,manga_curta=True,roxo=True,roupa='polo',cor=cores('e8bfa0','8a8288','e9e4d8',v='3a5a8f',rx='8a5a86',rxd='5f3566')),
+ 'murilo': dict(calcado='tenis',corpo='magro',cabelo='franja',homem=True,fone=True,roupa='estampada',cor=cores('b8835c','2a1f22','3a7f8f',v='f2c14e',fl='e4574c',x1='f3ece2',x2='7ac07a',fn='c9454f')),
 }
 QUADROS=[('neutro',0),('neutro',1),('baixo',0),('choro',0),('sorriso',0)]
 ARTE=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','arte')
-def pintar(p): C.clear(); C.update({k:h(v) for k,v in {**BASE,**p.get('cor',{})}.items()})
+def pintar(p):
+    C.clear(); C.update({k:h(v) for k,v in {**BASE,**p.get('cor',{})}.items()})
+    if p.get('manga_curta'): C['curta']=True
 for nome,p in PESSOAS.items():
     pintar(p)
     folha=Image.new('RGBA',(W*len(QUADROS),H))

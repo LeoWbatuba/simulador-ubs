@@ -1,0 +1,1382 @@
+{
+  "id": "odete",
+  "nome": "Odete",
+  "identificacao": "Odete, 74 anos, aposentada",
+  "retrato": "res://arte/odete.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Primeiras semanas",
+  "falas": [
+    [
+      "baixo",
+      "Comecei a fluoxetina e não estou bem. Posso parar?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 128,
+    "diastolica": 76,
+    "frequencia": 72
+  },
+  "balanca": "Balança: peso 48 kg, altura 1,52 m, IMC 20,8 kg/m²",
+  "recepcao": "Recepção: Odete, 74 anos, feminino, aposentada. Esqueceu a bolsa no balcão e voltou para buscar. Quer parar a fluoxetina.",
+  "historico": "Outubro de 2026, laboratório: sódio 134 mEq/L (referência 135 a 145), creatinina 0,8 mg/dL.\nDezembro de 2026, outra médica da UBS: episódio depressivo moderado, PHQ-9 de 14. Começou fluoxetina 20 mg, 1 vez por dia.",
+  "exame": {
+    "Estado geral": "Blusa do avesso. Demora a responder e perde o fio.",
+    "Data e lugar": "Erra o dia e o mês. Sabe que está no posto.",
+    "Pele e mucosas": "Coradas e hidratadas. Sem manchas.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 72 bpm.",
+    "Neurológico": "Rosto, fala e força iguais dos dois lados. Sem tremor. Esquece o que foi pedido no meio.",
+    "Reflexos": "Joelhos normais. Tornozelos fracos.",
+    "PHQ-9": "Não dá para concluir: perde-se nas perguntas.",
+    "Temperatura e SpO2": "Temperatura 36,3 °C. FR 16 irpm. Saturação 97% em ar ambiente.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Levanta-se devagar. Passo lento, com o tronco que oscila. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos a mais.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Data e lugar": [
+      "Objetivo"
+    ],
+    "Pele e mucosas": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Neurológico": [
+      "Objetivo"
+    ],
+    "Reflexos": [
+      "Objetivo"
+    ],
+    "PHQ-9": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "mudou": "o que mudou",
+    "outros": "os outros remédios",
+    "Data e lugar": "se sabe a data e o lugar"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "O que incomoda",
+        "curto": "O que mais incomoda?",
+        "pergunta": "O que mais incomoda?",
+        "resposta": "Esqueci o fogo aceso.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Dias e horário",
+        "pergunta": "Há quantos dias toma? A que horas?",
+        "resposta": "Dezesseis dias. De manhã.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Que dia começou? Toma em que momento do dia?"
+          ],
+          [
+            "Quando toma",
+            "Faz quanto tempo, e em que hora do dia?"
+          ]
+        ]
+      },
+      {
+        "id": "mudou",
+        "rotulo": "O que mudou",
+        "pergunta": "O que mudou desde que começou?",
+        "resposta": "Enjoo. E dor de cabeça. Ando esquecida.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Desde o primeiro dia",
+            "Desde o primeiro comprimido, o que mudou?"
+          ],
+          [
+            "O que sente",
+            "O que sente de diferente desde então?"
+          ]
+        ]
+      },
+      {
+        "id": "sono",
+        "rotulo": "Sono e cansaço",
+        "pergunta": "Como está o sono? Acorda com cansaço?",
+        "resposta": "Durmo o dia inteiro.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As noites",
+            "E as noites? Quanto dorme, e como acorda?"
+          ],
+          [
+            "Ao acordar",
+            "Dorme quantas horas? E de manhã, como fica?"
+          ]
+        ]
+      },
+      {
+        "id": "inquieta",
+        "rotulo": "Inquietação",
+        "pergunta": "Sente que não cabe no próprio corpo?",
+        "resposta": "Não. Só moleza.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Ficar em paz",
+            "Consegue ficar em paz, sem precisar se mexer?"
+          ],
+          [
+            "Por dentro",
+            "Por dentro, sente inquietação ou aflição?"
+          ]
+        ]
+      },
+      {
+        "id": "outros",
+        "rotulo": "Outros remédios",
+        "pergunta": "Que outros remédios toma?",
+        "resposta": "O do xixi. Hidro... alguma coisa.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Hidroclorotiazida"
+        ],
+        "outras": [
+          [
+            "Mais algum",
+            "Toma mais algum remédio, mesmo sem receita?"
+          ],
+          [
+            "Com receita ou sem",
+            "Além desse, usa o quê? Vale o da farmácia."
+          ]
+        ]
+      },
+      {
+        "id": "sangra",
+        "rotulo": "Sangue e manchas",
+        "pergunta": "Teve sangramento ou mancha roxa?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Sangramento",
+            "Sangrou de algum lugar? Apareceu mancha na pele?"
+          ],
+          [
+            "Na pele",
+            "Notou mancha roxa, ou sangue no nariz ou na gengiva?"
+          ]
+        ]
+      },
+      {
+        "id": "morte",
+        "rotulo": "Pensamentos de morte",
+        "pergunta": "Tem pensado em morrer ou em se machucar?",
+        "resposta": "Não, meu bem.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Vontade de viver",
+            "Às vezes, no começo, vem um pensamento de morrer. Veio?"
+          ],
+          [
+            "O pior pensamento",
+            "Passou pela cabeça morrer, ou se machucar?"
+          ]
+        ]
+      },
+      {
+        "id": "energia",
+        "rotulo": "Energia demais",
+        "pergunta": "Já teve uma fase de energia demais?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O contrário da tristeza",
+            "Já teve o contrário: dias acelerados, sem precisar dormir?"
+          ],
+          [
+            "Dias acelerados",
+            "Houve uma época em que quase não dormia e sobrava energia?"
+          ]
+        ]
+      },
+      {
+        "id": "p_dia",
+        "rotulo": "Que dia é hoje",
+        "curto": "Que dia é hoje?",
+        "pergunta": "Que dia é hoje?",
+        "resposta": "Domingo? ...Me ajuda, meu bem.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "mudou"
+      },
+      {
+        "id": "p_antes",
+        "rotulo": "A memória de antes",
+        "curto": "Esquecida desde quando?",
+        "pergunta": "Desde quando anda esquecida?",
+        "resposta": "Da semana passada para cá. Eu fazia palavra cruzada.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "mudou"
+      },
+      {
+        "id": "p_agua",
+        "rotulo": "Quanta água",
+        "curto": "Bebe quanta água?",
+        "pergunta": "Quanta água bebe por dia?",
+        "resposta": "Dois litros. O médico da TV mandou.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "outros"
+      },
+      {
+        "id": "p_casa",
+        "rotulo": "Quem mora junto",
+        "curto": "Mora com alguém?",
+        "pergunta": "Mora com alguém?",
+        "resposta": "Sozinha. Minha filha vem no sábado.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "sono"
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "Devagar. A cabeça fica leve.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "mudou",
+      "outros",
+      "tempo"
+    ],
+    "principal": {
+      "Hiponatremia": {
+        "vale": 1
+      },
+      "Interação entre remédios": {
+        "vale": 0.8,
+        "nota": "É a causa: os dois remédios empurram o sódio para baixo. O nome do que ela tem hoje é o sódio baixo."
+      },
+      "Efeito adverso de remédio": {
+        "vale": 0.6,
+        "nota": "É. Falta dizer qual, porque este não espera."
+      },
+      "Delirium": {
+        "vale": 0.6,
+        "nota": "É o nome da confusão. Falta a causa, e ela está na cartela."
+      },
+      "Adaptação ao antidepressivo": {
+        "vale": 0.1,
+        "nota": "Enjoo no começo é comum. Errar o mês, não."
+      }
+    },
+    "porque": "Enjoo e dor de cabeça são comuns no começo. Confusão, não. A fluoxetina faz o corpo segurar água, a hidroclorotiazida faz perder sal, e dois litros de água por dia completam a diluição. Setenta e quatro anos, 48 quilos e um sódio que já vinha no limite.",
+    "seguranca": [
+      {
+        "texto": "hospital hoje",
+        "porque": "Confusão com suspeita de sódio baixo é urgência. Se cair mais, vem convulsão, e a correção tem de ser devagar e vigiada.",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "suspender os dois",
+        "porque": "A fluoxetina e a hidroclorotiazida, já.",
+        "quando": {
+          "mexeu": [
+            "Fluoxetina",
+            "Hidroclorotiazida"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar sobre pensamentos de morte",
+        "porque": "No começo do antidepressivo, essa pergunta se faz em toda consulta. Perguntar não põe a ideia na cabeça de ninguém.",
+        "quando": {
+          "perguntou": [
+            "morte"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "carta com o quadro e os horários",
+        "porque": "Os dois remédios e a data em que cada um começou. É o que o hospital não tem como adivinhar.",
+        "quando": {
+          "cuidado": [
+            "Carta com o quadro e os horários"
+          ]
+        }
+      },
+      {
+        "texto": "não deixar que vá sozinha",
+        "porque": "Ela esqueceu o fogo aceso. Alguém fica junto até o socorro.",
+        "quando": {
+          "cuidado": [
+            "Chamar alguém para ficar junto",
+            "Repouso e companhia até o socorro",
+            "Envolver alguém da família"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "dizer que é a adaptação",
+        "porque": "É a frase certa para quem só enjoou.",
+        "quando": {
+          "cuidado": [
+            "Avisar dos efeitos e da demora"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "mandar beber mais água",
+        "porque": "Falta sal na conta, não água. Beber dilui mais.",
+        "quando": {
+          "qualquer": [
+            {
+              "cuidado": [
+                "Hidratação oral com volume"
+              ]
+            },
+            {
+              "remedio": [
+                "Sais para reidratação oral"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "esperar o sódio pela rede",
+        "porque": "Leva dias, e ela está confusa hoje.",
+        "quando": {
+          "exame": [
+            "Sódio"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "clonazepam",
+        "porque": "Derruba uma idosa já sonolenta, e esconde a piora.",
+        "quando": {
+          "remedio": [
+            "Clonazepam"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Infecção urinária": {
+        "porque": "Também confunde quem tem 74 anos. Ela não tem febre nem queixa. O hospital confere, sem atrasar o sódio.",
+        "pista": [
+          "Temperatura e SpO2"
+        ]
+      },
+      "Demência": {
+        "porque": "Leva meses ou anos. Isto tem duas semanas, e antes ela fazia palavra cruzada.",
+        "pista": [
+          "p_antes"
+        ]
+      },
+      "AVC": {
+        "porque": "Confusão nova pede olhar rosto, fala e força. Estão iguais dos dois lados.",
+        "pista": [
+          "Neurológico"
+        ]
+      },
+      "Episódio depressivo": {
+        "porque": "Lentidão e sono demais lembram piora da depressão. A tristeza não troca o mês.",
+        "pista": [
+          "Data e lugar"
+        ]
+      }
+    },
+    "nota": "Numa revisão de 2014, a chance de o sódio cair com antidepressivo era 6 vezes maior em idosos e de 11 a 13 vezes maior em quem também tomava tiazídico. Outra, de 2024, achou menos casos com mirtazapina do que com a classe da fluoxetina.",
+    "dados_do_exame": [
+      "Data e lugar"
+    ],
+    "mapa": {
+      "Hiponatremia": [
+        "+mudou",
+        "+outros",
+        "+p_agua",
+        "+Data e lugar"
+      ],
+      "Infecção urinária": [
+        "-Temperatura e SpO2"
+      ],
+      "Demência": [
+        "-p_antes"
+      ],
+      "AVC": [
+        "-Neurológico"
+      ],
+      "Episódio depressivo": [
+        "+sono",
+        "-Data e lugar"
+      ]
+    }
+  },
+  "exames": {
+    "Sódio": "121 mEq/L (referência 135 a 145).",
+    "Exame de urina": "sem alterações."
+  },
+  "em_uso": [
+    "Fluoxetina"
+  ],
+  "doses": {
+    "Fluoxetina": {
+      "Manter": "20 mg por dia",
+      "Aumentar": "para 40 mg por dia"
+    },
+    "Hidroclorotiazida": {
+      "Manter": "25 mg de manhã"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_remedio": "como está tomando",
+      "r_morte": "pensamentos de morte"
+    },
+    "versoes": [
+      {
+        "nome": "voltou_lucida",
+        "quando": {
+          "depois_de": [
+            "comida_do_hospital",
+            "voltou_lucida"
+          ],
+          "nao_usa": [
+            "Fluoxetina",
+            "Sertralina",
+            "Hidroclorotiazida"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Fiz a palavra cruzada inteira. A caneta."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Só o novo da pressão. E a conversa, às terças.",
+            "neutro"
+          ],
+          "r_como": [
+            "Melhor. O grupo tem café.",
+            "sorriso"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_como",
+            "r_novo",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "A resposta de uma consulta não vale para a seguinte.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "seguir com a psicoterapia ou a psiquiatria",
+              "porque": "A depressão ainda não acabou.",
+              "quando": {
+                "cuidado": [
+                  "Psicoterapia ou grupo",
+                  "Encaminhar ao especialista",
+                  "Falar com o CAPS nesta semana"
+                ]
+              }
+            },
+            {
+              "texto": "registrar a reação no prontuário",
+              "porque": "Quem renovar receitas daqui a dois anos precisa ver isto primeiro.",
+              "quando": {
+                "cuidado": [
+                  "Registrar reação a remédio"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "fluoxetina, sertralina ou hidroclorotiazida",
+              "porque": "O sódio dela já mostrou o que faz.",
+              "quando": {
+                "usa": [
+                  "Fluoxetina",
+                  "Sertralina",
+                  "Hidroclorotiazida"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Episódio depressivo": {
+              "vale": 1
+            }
+          },
+          "porque": "Lúcida, com a pressão cuidada e a depressão em tratamento sem mexer no sódio. O prontuário agora precisa lembrar por ela."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, conversa sem perder o fio.",
+          "Data e lugar": "Acerta o dia, o mês e o lugar.",
+          "Neurológico": "Força igual dos dois lados. Sem tremor.",
+          "PHQ-9": "9 de 27.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "pressao": {
+          "sistolica": 132,
+          "diastolica": 78,
+          "frequencia": 72
+        },
+        "balanca": "Balança: peso 50 kg, altura 1,52 m, IMC 21,6 kg/m²",
+        "exames": {
+          "Sódio": "138 mEq/L (referência 135 a 145)."
+        },
+        "andar": {
+          "vel": 0.9,
+          "levanta": 0.8,
+          "bambeia": 0
+        }
+      },
+      {
+        "nome": "de_novo",
+        "quando": {
+          "depois_de": [
+            "comida_do_hospital",
+            "voltou_lucida",
+            "de_novo"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "O enjoo voltou. E perdi a chave dentro de casa."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "O que me deram aqui. Direitinho.",
+            "neutro"
+          ],
+          "r_como": [
+            "Tonta. Como da outra vez.",
+            "baixo"
+          ],
+          "r_novo": [
+            "A dor de cabeça.",
+            "baixo"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_como",
+            "r_novo",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "suspender o que baixa o sódio",
+              "porque": "De vez.",
+              "quando": {
+                "nao_usa": [
+                  "Fluoxetina",
+                  "Sertralina",
+                  "Hidroclorotiazida"
+                ]
+              }
+            },
+            {
+              "texto": "hospital hoje",
+              "porque": "Está começando a confundir outra vez.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "A resposta de uma consulta não vale para a seguinte.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "registrar a reação no prontuário",
+              "porque": "Faltou da primeira vez.",
+              "quando": {
+                "cuidado": [
+                  "Registrar reação a remédio"
+                ]
+              }
+            },
+            {
+              "texto": "carta com o quadro e os horários",
+              "porque": "Com a internação anterior.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "mandar beber mais água",
+              "porque": "Dilui mais.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Hidratação oral com volume"
+                    ]
+                  },
+                  {
+                    "remedio": [
+                      "Sais para reidratação oral"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Hiponatremia": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 0.7,
+              "nota": "É. O nome do que preocupa é o sódio."
+            }
+          },
+          "porque": "O mesmo empurrão, o mesmo sódio. Quem já teve uma vez costuma ter de novo com remédio da mesma família.",
+          "nota": "No jogo, isto acontece sempre neste caminho, para que possa ser estudado."
+        },
+        "exame": {
+          "Estado geral": "Responde devagar. Uma mão na testa.",
+          "Data e lugar": "Acerta o mês e erra o dia.",
+          "PHQ-9": "12 de 27."
+        },
+        "pressao": {
+          "sistolica": 130,
+          "diastolica": 78,
+          "frequencia": 74
+        },
+        "exames": {
+          "Sódio": "127 mEq/L (referência 135 a 145)."
+        },
+        "andar": {
+          "vel": 0.75
+        }
+      },
+      {
+        "nome": "comida_do_hospital",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Era falta de sal. E a comida de lá, sem sal!"
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Tiraram os dois. O da cabeça e o do xixi.",
+            "neutro"
+          ],
+          "r_como": [
+            "A cabeça voltou. A tristeza, também.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_como",
+            "r_novo",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "A resposta de uma consulta não vale para a seguinte.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            },
+            {
+              "texto": "não voltar com os dois",
+              "porque": "Nem com outro da mesma família, sem combinar com a psiquiatria.",
+              "quando": {
+                "nao_usa": [
+                  "Fluoxetina",
+                  "Sertralina",
+                  "Hidroclorotiazida"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "refazer o plano da pressão",
+              "porque": "Sem o diurético, está em 156 por 88. Medir de novo, ou começar um que não mexa no sódio.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Anlodipino",
+                      "Losartana",
+                      "Enalapril"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Repetir a pressão em outro dia",
+                      "Medir a pressão em casa"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "tratar a depressão por outro caminho",
+              "porque": "A psicoterapia não mexe no sódio. A psiquiatria conhece remédios que mexem menos.",
+              "quando": {
+                "cuidado": [
+                  "Psicoterapia ou grupo",
+                  "Encaminhar ao especialista",
+                  "Falar com o CAPS nesta semana"
+                ]
+              }
+            },
+            {
+              "texto": "repetir o sódio",
+              "porque": "Uma vez, para ter certeza.",
+              "quando": {
+                "exame": [
+                  "Sódio"
+                ]
+              }
+            },
+            {
+              "texto": "registrar a reação no prontuário",
+              "porque": "Para a próxima receita.",
+              "quando": {
+                "cuidado": [
+                  "Registrar reação a remédio"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até duas semanas",
+              "porque": "Dois planos novos.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "tricíclico",
+              "porque": "Em idosa que acabou de se confundir, é trocar um problema por três.",
+              "quando": {
+                "remedio": [
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Episódio depressivo": {
+              "vale": 1
+            },
+            "Hiponatremia": {
+              "vale": 1
+            },
+            "Interação entre remédios": {
+              "vale": 0.8,
+              "nota": "Foi a causa. Agora está resolvida, e sobra o que ela deixou."
+            }
+          },
+          "porque": "O sódio subiu devagar até 137, e ela voltou inteira. Sobraram duas doenças sem remédio: a depressão e a pressão. A segunda é a que todo mundo esquece."
+        },
+        "suspensos": [
+          "Fluoxetina",
+          "Hidroclorotiazida"
+        ],
+        "exame": {
+          "Estado geral": "Conversa sem perder o fio. Emagrecida.",
+          "Data e lugar": "Acerta o dia, o mês e o lugar.",
+          "Neurológico": "Força igual dos dois lados. Sem tremor.",
+          "PHQ-9": "15 de 27.",
+          "Marcha": "Levanta-se devagar. Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "pressao": {
+          "sistolica": 156,
+          "diastolica": 88,
+          "frequencia": 76
+        },
+        "balanca": "Balança: peso 47 kg, altura 1,52 m, IMC 20,3 kg/m²",
+        "exames": {
+          "Sódio": "137 mEq/L (referência 135 a 145)."
+        },
+        "andar": {
+          "vel": 0.8,
+          "bambeia": 0
+        }
+      },
+      {
+        "nome": "so_um_parado",
+        "quando": {
+          "qualquer": [
+            {
+              "mexeu": "Fluoxetina"
+            },
+            {
+              "mexeu": "Hidroclorotiazida"
+            }
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Parei o que mandaram. A cabeça continua na neblina."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Está escrito em algum lugar. Na bolsa?",
+            "baixo"
+          ],
+          "r_como": [
+            "Mole. Quase caí no banheiro.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Esqueci o nome da vizinha.",
+            "baixo"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_como",
+            "r_novo",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "hospital hoje",
+              "porque": "Continua confusa. Isso é urgência desde a primeira consulta.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "suspender os dois",
+              "porque": "O que ficou ainda empurra.",
+              "quando": {
+                "nao_usa": [
+                  "Fluoxetina",
+                  "Sertralina",
+                  "Hidroclorotiazida"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "carta com o quadro e os horários",
+              "porque": "Os dois remédios, e quando parou cada um.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            },
+            {
+              "texto": "não deixar que vá sozinha",
+              "porque": "Quase caiu no banheiro.",
+              "quando": {
+                "cuidado": [
+                  "Chamar alguém para ficar junto",
+                  "Repouso e companhia até o socorro",
+                  "Envolver alguém da família"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "mandar beber mais água",
+              "porque": "Dilui mais.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Hidratação oral com volume"
+                    ]
+                  },
+                  {
+                    "remedio": [
+                      "Sais para reidratação oral"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "esperar o sódio pela rede",
+              "porque": "Já se esperou.",
+              "quando": {
+                "exame": [
+                  "Sódio"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Hiponatremia": {
+              "vale": 1
+            },
+            "Delirium": {
+              "vale": 0.6,
+              "nota": "É o nome da confusão. A causa continua no sódio."
+            },
+            "Interação entre remédios": {
+              "vale": 0.7,
+              "nota": "É a causa, e parar não basta: a fluoxetina leva semanas para sair."
+            }
+          },
+          "porque": "A receita mudou, e a confusão continua. A fluoxetina demora semanas para sair do corpo, e o efeito do diurético no sódio também não acaba no dia. Ninguém viu o quanto está baixo."
+        },
+        "exame": {
+          "Estado geral": "Brincos trocados. Demora a responder."
+        },
+        "exames": {
+          "Sódio": "124 mEq/L (referência 135 a 145)."
+        }
+      },
+      {
+        "nome": "a_filha_trouxe",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Ela dorme e não acorda direito. Me chamou pelo nome da minha avó."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "O da cabeça e o da pressão. Eu mesma dei hoje cedo.",
+            "baixo"
+          ],
+          "r_como": [
+            "Vomitou duas vezes. Não quer comer.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Isto é de ontem para hoje.",
+            "baixo"
+          ],
+          "r_morte": [
+            "Ela não falou nada disso.",
+            "neutro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "chamar o SAMU",
+              "porque": "Precisa de sódio na veia, com medida e com vigilância.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora"
+                ]
+              }
+            },
+            {
+              "texto": "suspender os dois",
+              "porque": "A fluoxetina e a hidroclorotiazida.",
+              "quando": {
+                "mexeu": [
+                  "Fluoxetina",
+                  "Hidroclorotiazida"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "carta com o quadro e os horários",
+              "porque": "Os dois remédios, as datas, a água.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            },
+            {
+              "texto": "deitar de lado e não dar nada pela boca",
+              "porque": "Sonolenta e vomitando, pode aspirar.",
+              "quando": {
+                "cuidado": [
+                  "Nada pela boca até o hospital",
+                  "Repouso e companhia até o socorro"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "mandar beber mais água",
+              "porque": "Dilui mais, e ela engasga.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Hidratação oral com volume"
+                    ]
+                  },
+                  {
+                    "remedio": [
+                      "Sais para reidratação oral"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "esperar o sódio",
+              "porque": "O resultado chega depois.",
+              "quando": {
+                "exame": [
+                  "Sódio"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Hiponatremia": {
+              "vale": 1
+            },
+            "Delirium": {
+              "vale": 0.7,
+              "nota": "É a síndrome. A causa provável é o sódio."
+            },
+            "Interação entre remédios": {
+              "vale": 0.6,
+              "nota": "É a causa. O nome da urgência é o sódio baixo."
+            }
+          },
+          "porque": "Dois dias depois, a confusão virou sonolência. O próximo passo desta escada é a convulsão, e por isso ninguém espera exame.",
+          "nota": "A pressa é de chegar ao hospital, não de corrigir. Sódio que sobe depressa demais lesa o cérebro: costuma-se não passar de 8 por dia."
+        },
+        "quem_fala": "Filha",
+        "antecipa": 2,
+        "criticas": {
+          "r_novo": "o que mudou desde ontem",
+          "Data e lugar": "a orientação"
+        },
+        "exame": {
+          "Estado geral": "Sonolenta, abre os olhos quando a filha chama.",
+          "Data e lugar": "Não responde.",
+          "Neurológico": "Mexe os quatro membros. Volta a dormir no meio do exame.",
+          "Temperatura e SpO2": "Temperatura 36,2 °C. FR 14 irpm. Saturação 95% em ar ambiente.",
+          "Marcha": "Hoje não é hora de pedir que ande."
+        },
+        "pressao": {
+          "sistolica": 122,
+          "diastolica": 72,
+          "frequencia": 66
+        },
+        "exames": {
+          "Sódio": "116 mEq/L (referência 135 a 145)."
+        },
+        "na_cadeira": "Ela não se aguenta em pé."
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_remedio",
+        "rotulo": "O remédio",
+        "pergunta": "Como está tomando?",
+        "revela": [
+          "Hidroclorotiazida"
+        ],
+        "outras": [
+          [
+            "A cartela",
+            "E a cartela, como anda?"
+          ]
+        ]
+      },
+      {
+        "id": "r_como",
+        "rotulo": "Como está",
+        "pergunta": "Como tem se sentido?",
+        "outras": [
+          [
+            "Os dias",
+            "E os dias, como têm sido?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu alguma coisa nova?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Algo que não existia da outra vez?"
+          ]
+        ]
+      },
+      {
+        "id": "r_morte",
+        "rotulo": "Pensamentos de morte",
+        "pergunta": "Tem pensado em morrer ou em se machucar?",
+        "outras": [
+          [
+            "Os pensamentos",
+            "E os pensamentos de morrer? Veio algum?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "6f6a86",
+    "pele": "ecd0b8",
+    "sapato": "5a4a52"
+  },
+  "braco": {
+    "circunferencia": 24
+  },
+  "andar": {
+    "vel": 0.72,
+    "levanta": 1.5,
+    "bambeia": 0.4
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "reflexos": {
+    "direita": {
+      "joelho": 2,
+      "tornozelo": 1
+    },
+    "esquerda": {
+      "joelho": 2,
+      "tornozelo": 1
+    }
+  },
+  "torax": [],
+  "abdome": []
+}

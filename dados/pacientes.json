@@ -71,7 +71,12 @@
     "elza",
     "gilberto",
     "patricia",
-    "bete"
+    "bete",
+    "helena",
+    "sergio",
+    "odete",
+    "wagner",
+    "murilo"
   ],
   "pares": [
     {
@@ -451,6 +456,41 @@
         "luana"
       ],
       "texto": "Luana chegou com o coágulo na perna. Patrícia chegou com ele no pulmão, e a perna também falava, para quem olhou."
+    },
+    {
+      "ids": [
+        "helena",
+        "odete"
+      ],
+      "texto": "Helena e Odete chegaram com enjoo e dor de cabeça, dias depois da fluoxetina. Aos 31 anos e com a cabeça no lugar, espera-se. Aos 74, com diurético e o mês errado, corre-se."
+    },
+    {
+      "ids": [
+        "sergio",
+        "murilo"
+      ],
+      "texto": "Sérgio e Murilo dormem três horas. Um acorda destruído, o outro, pronto para o dia. A segunda metade da pergunta sobre o sono vale mais que a primeira."
+    },
+    {
+      "ids": [
+        "murilo",
+        "tais"
+      ],
+      "texto": "Murilo e Taís estão em pontos da mesma subida. Ele tem três semanas de remédio e três violões. Ela já tinha dívida e três negócios. A pergunta que faltou no começo dos dois é a mesma."
+    },
+    {
+      "ids": [
+        "wagner",
+        "neide"
+      ],
+      "texto": "Wagner e Neide juntaram fluoxetina com anti-inflamatório. Nele, o aviso veio pelo nariz, a tempo. Nela, já tinha chegado ao estômago."
+    },
+    {
+      "ids": [
+        "odete",
+        "lourdes"
+      ],
+      "texto": "Odete e Lourdes somaram um antidepressivo a um diurético depois dos 70. O sódio delas é pergunta obrigatória, e não lembrança de rodapé."
     }
   ]
 }

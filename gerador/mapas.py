@@ -7,7 +7,7 @@ MAPAS={
 "ivone":{"Episódio depressivo remitido":["+tempo","+doses","+humor","+PHQ-9"]},
 "edson":{"Episódio depressivo":["+humor","+PHQ-9"],"Uso irregular do remédio":["+doses"],"Efeito adverso de remédio":["+sexual"]},
 "claudia":{"Episódio depressivo":["+tempo","+humor","+PHQ-9"],"Uso irregular do remédio":["-doses"],"Transtorno bipolar":["-energia"],"Hipotireoidismo":["-Tireoide"]},
-"marcio":{"Interação entre remédios":["+novo"],"Síndrome serotoninérgica":["+novo","-Neurológico","-Temperatura e SpO2"],"Lombalgia":["+humor","+Coluna"],"Episódio depressivo remitido":["+tempo","+PHQ-9"]},
+"marcio":{"Interação entre remédios":["+novo"],"Síndrome serotoninérgica":["+novo","-Reflexos","-Temperatura e SpO2"],"Lombalgia":["+humor","+Coluna"],"Episódio depressivo remitido":["+tempo","+PHQ-9"]},
 "tais":{"Episódio maníaco":["+energia","+humor","+morte","+Estado geral"],"Efeito adverso de remédio":["+tempo"],"Hipertireoidismo":["+Ausculta cardíaca","-Tireoide"],"Uso de outras drogas":["+novo"]},
 "renato":{"Entorse":["+onde","+Local da dor"],"Fratura":["-Local da dor"]},
 "osvaldo":{"Efeito adverso de remédio":["+tomou","+PA","+Estado geral"],"Artrose":["+onde","+Local da dor"],"Uso irregular do remédio":["+PA","-outros"],"Lesão renal aguda":["+tomou","+outros"]},

@@ -27,13 +27,14 @@
     "Ausculta cardíaca": "Ritmo regular em 2 tempos. Sopro suave e curto no meio da sístole, no segundo espaço à esquerda. FC 112 bpm.",
     "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
     "Abdome": "Dor leve na boca do estômago. Sem rigidez.",
-    "Neurológico": "Força, sensibilidade e reflexos preservados.",
+    "Neurológico": "Força e sensibilidade preservadas.",
     "Temperatura e SpO2": "Temperatura 36,2 °C. FR 20 irpm. Saturação 98% em ar ambiente.",
     "Prova do laço": "Negativa: 3 petéquias no quadrado.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
-    "Marcha": "Sente tontura ao se levantar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar."
+    "Marcha": "Sente tontura ao se levantar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -124,6 +125,9 @@
       "Objetivo"
     ],
     "Marcha": [
+      "Objetivo"
+    ],
+    "Reflexos": [
       "Objetivo"
     ],
     "Coluna": [
@@ -1209,6 +1213,7 @@
   "pernas": {},
   "pescoco": {},
   "boca": {},
+  "reflexos": {},
   "torax": [],
   "abdome": [
     {

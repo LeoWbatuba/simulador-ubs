@@ -1,0 +1,1169 @@
+{
+  "id": "wagner",
+  "nome": "Wagner",
+  "identificacao": "Wagner, 58 anos, corretor de imóveis",
+  "retrato": "res://arte/wagner.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Primeiras semanas",
+  "falas": [
+    [
+      "neutro",
+      "Comecei a fluoxetina e não estou bem. Posso parar?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 130,
+    "diastolica": 82,
+    "frequencia": 76
+  },
+  "balanca": "Balança: peso 82 kg, altura 1,73 m, IMC 27,4 kg/m²",
+  "recepcao": "Recepção: Wagner, 58 anos, masculino, corretor de imóveis. Quer parar a fluoxetina.",
+  "historico": "Dezembro de 2026, outra médica da UBS: episódio depressivo moderado, PHQ-9 de 16. Começou fluoxetina 20 mg, 1 vez por dia.\nNão consta que outros remédios toma.",
+  "exame": {
+    "Estado geral": "Bom estado geral, um lenço de papel na mão.",
+    "Data e lugar": "Acerta o dia, o mês e o lugar.",
+    "Pele e mucosas": "Coradas. Mancha roxa do tamanho de um ovo no braço esquerdo, sem dor. Nariz com crosta, sem sangrar agora.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
+    "Neurológico": "Força igual dos dois lados. Sem tremor. Músculos soltos ao dobrar.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "PHQ-9": "11 de 27.",
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 15 irpm. Saturação 98% em ar ambiente.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos a mais.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Data e lugar": [
+      "Objetivo"
+    ],
+    "Pele e mucosas": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Neurológico": [
+      "Objetivo"
+    ],
+    "Reflexos": [
+      "Objetivo"
+    ],
+    "PHQ-9": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "outros": "os outros remédios",
+    "sangra": "onde sangrou",
+    "morte": "pensamentos de morte"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "O que incomoda",
+        "curto": "O que mais incomoda?",
+        "pergunta": "O que mais incomoda?",
+        "resposta": "Sujei a camisa numa reunião.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Dias e horário",
+        "pergunta": "Há quantos dias toma? A que horas?",
+        "resposta": "Vinte dias. De manhã.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Que dia começou? Toma em que momento do dia?"
+          ],
+          [
+            "Quando toma",
+            "Faz quanto tempo, e em que hora do dia?"
+          ]
+        ]
+      },
+      {
+        "id": "mudou",
+        "rotulo": "O que mudou",
+        "pergunta": "O que mudou desde que começou?",
+        "resposta": "O nariz sangra.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Desde o primeiro dia",
+            "Desde o primeiro comprimido, o que mudou?"
+          ],
+          [
+            "O que sente",
+            "O que sente de diferente desde então?"
+          ]
+        ]
+      },
+      {
+        "id": "sono",
+        "rotulo": "Sono e cansaço",
+        "pergunta": "Como está o sono? Acorda com cansaço?",
+        "resposta": "Durmo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As noites",
+            "E as noites? Quanto dorme, e como acorda?"
+          ],
+          [
+            "Ao acordar",
+            "Dorme quantas horas? E de manhã, como fica?"
+          ]
+        ]
+      },
+      {
+        "id": "inquieta",
+        "rotulo": "Inquietação",
+        "pergunta": "Sente que não cabe no próprio corpo?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Ficar em paz",
+            "Consegue ficar em paz, sem precisar se mexer?"
+          ],
+          [
+            "Por dentro",
+            "Por dentro, sente inquietação ou aflição?"
+          ]
+        ]
+      },
+      {
+        "id": "outros",
+        "rotulo": "Outros remédios",
+        "pergunta": "Que outros remédios toma?",
+        "resposta": "Ibuprofeno. Para o ombro.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Ibuprofeno"
+        ],
+        "outras": [
+          [
+            "Mais algum",
+            "Toma mais algum remédio, mesmo sem receita?"
+          ],
+          [
+            "Com receita ou sem",
+            "Além desse, usa o quê? Vale o da farmácia."
+          ]
+        ]
+      },
+      {
+        "id": "sangra",
+        "rotulo": "Sangue e manchas",
+        "pergunta": "Teve sangramento ou mancha roxa?",
+        "resposta": "Mancha roxa, no braço. Nem bati.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Sangramento",
+            "Sangrou de algum lugar? Apareceu mancha na pele?"
+          ],
+          [
+            "Na pele",
+            "Notou mancha roxa, ou sangue no nariz ou na gengiva?"
+          ]
+        ]
+      },
+      {
+        "id": "morte",
+        "rotulo": "Pensamentos de morte",
+        "pergunta": "Tem pensado em morrer ou em se machucar?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Vontade de viver",
+            "Às vezes, no começo, vem um pensamento de morrer. Veio?"
+          ],
+          [
+            "O pior pensamento",
+            "Passou pela cabeça morrer, ou se machucar?"
+          ]
+        ]
+      },
+      {
+        "id": "energia",
+        "rotulo": "Energia demais",
+        "pergunta": "Já teve uma fase de energia demais?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O contrário da tristeza",
+            "Já teve o contrário: dias acelerados, sem precisar dormir?"
+          ],
+          [
+            "Dias acelerados",
+            "Houve uma época em que quase não dormia e sobrava energia?"
+          ]
+        ]
+      },
+      {
+        "id": "p_quanto",
+        "rotulo": "Quanto ibuprofeno",
+        "curto": "Quantos por dia?",
+        "pergunta": "Quanto ibuprofeno toma por dia?",
+        "resposta": "Três. É só um comprimidinho.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "outros"
+      },
+      {
+        "id": "p_fezes",
+        "rotulo": "A cor das fezes",
+        "curto": "E as fezes, de que cor?",
+        "pergunta": "E as fezes, de que cor estão?",
+        "resposta": "Normais. Eu olho? Agora vou olhar.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "sangra"
+      },
+      {
+        "id": "p_bebe",
+        "rotulo": "Bebida",
+        "curto": "E bebida?",
+        "pergunta": "Costuma beber?",
+        "resposta": "Uma taça com cliente, no fim do mês.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "sangra"
+      },
+      {
+        "id": "p_ombro",
+        "rotulo": "O ombro",
+        "curto": "E o ombro?",
+        "pergunta": "O que houve com o ombro?",
+        "resposta": "Placa de vende-se. São mais pesadas que a casa.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "outros"
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "Normal. Subo e desço prédio o dia todo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "mudou",
+      "outros",
+      "sangra"
+    ],
+    "principal": {
+      "Interação entre remédios": {
+        "vale": 1
+      },
+      "Efeito adverso de remédio": {
+        "vale": 0.7,
+        "nota": "É. Falta dizer que são dois remédios juntos, porque só um precisa sair."
+      }
+    },
+    "porque": "A plaqueta não fabrica serotonina: pega do sangue, pela mesma porta que a fluoxetina fecha. Fica mais lenta para tapar um vaso. O ibuprofeno tira outro freio e ainda machuca o estômago. Cada um sozinho pesa pouco. Juntos, ele mancha sem bater.",
+    "seguranca": [
+      {
+        "texto": "tirar o ibuprofeno",
+        "porque": "É a metade que dá para tirar sem perder nada.",
+        "quando": {
+          "mexeu": "Ibuprofeno"
+        }
+      },
+      {
+        "texto": "perguntar a cor das fezes",
+        "porque": "Preta e pegajosa muda o dia.",
+        "quando": {
+          "perguntou": [
+            "p_fezes"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar sobre pensamentos de morte",
+        "porque": "No começo do antidepressivo, essa pergunta se faz em toda consulta. Perguntar não põe a ideia na cabeça de ninguém.",
+        "quando": {
+          "perguntou": [
+            "morte"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "manter o antidepressivo",
+        "porque": "Está funcionando. O PHQ-9 caiu de 16 para 11.",
+        "quando": {
+          "usa": [
+            "Fluoxetina",
+            "Sertralina"
+          ]
+        }
+      },
+      {
+        "texto": "hemograma",
+        "porque": "Conta as plaquetas e mostra se já perdeu sangue.",
+        "quando": {
+          "exame": [
+            "Hemograma"
+          ]
+        }
+      },
+      {
+        "texto": "tratar o ombro de outro modo",
+        "porque": "Sem isso, ele volta à farmácia amanhã.",
+        "quando": {
+          "qualquer": [
+            {
+              "remedio": [
+                "Paracetamol",
+                "Dipirona"
+              ]
+            },
+            {
+              "cuidado": [
+                "Exercício ou fisioterapia",
+                "Calor local e postura"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "avisar sobre todos os anti-inflamatórios",
+        "porque": "O próximo terá outro nome na caixa.",
+        "quando": {
+          "cuidado": [
+            "Avisar: sem anti-inflamatório"
+          ]
+        }
+      },
+      {
+        "texto": "combinar o que faz voltar antes",
+        "porque": "Fezes pretas, tontura, sangue que não para.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      },
+      {
+        "texto": "rever em até duas semanas",
+        "porque": "Com o hemograma na mão.",
+        "quando": {
+          "retorno_max": 14
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "tirar só a fluoxetina",
+        "porque": "Culpa o remédio novo, e deixa o que machuca o estômago.",
+        "quando": {
+          "mexeu": "Fluoxetina",
+          "nao_mexeu": "Ibuprofeno"
+        }
+      },
+      {
+        "texto": "outro anti-inflamatório",
+        "porque": "Muda o nome, e a soma é a mesma.",
+        "quando": {
+          "remedio": [
+            "Ibuprofeno",
+            "Naproxeno",
+            "Diclofenaco",
+            "Ácido acetilsalicílico"
+          ]
+        }
+      },
+      {
+        "texto": "omeprazol, e manter os dois",
+        "porque": "Protege o estômago. A plaqueta continua lenta.",
+        "quando": {
+          "remedio": [
+            "Omeprazol"
+          ],
+          "nao_mexeu": "Ibuprofeno"
+        }
+      }
+    ],
+    "diferenciais": {
+      "Úlcera péptica": {
+        "porque": "O sangue que preocupa é o que não se vê. Com esses dois, pergunta-se a cor das fezes em toda consulta.",
+        "pista": [
+          "p_fezes"
+        ]
+      },
+      "Doença do fígado": {
+        "porque": "Fígado doente também mancha e sangra. Ele quase não bebe, e a pele está corada.",
+        "pista": [
+          "p_bebe"
+        ]
+      },
+      "Dengue": {
+        "porque": "Mancha e nariz sangrando com febre seria outra conversa. Ele não tem febre.",
+        "pista": [
+          "Temperatura e SpO2"
+        ]
+      }
+    },
+    "nota": "Somando 19 estudos, o antidepressivo sozinho deu um sangramento de estômago a mais em cada 3.177 pessoas de baixo risco: quase nada. Com anti-inflamatório junto, a chance ficou quatro vezes maior do que sem nenhum dos dois.",
+    "dados_do_exame": [
+      "Pele e mucosas"
+    ],
+    "mapa": {
+      "Interação entre remédios": [
+        "+outros",
+        "+sangra",
+        "+Pele e mucosas"
+      ],
+      "Úlcera péptica": [
+        "-p_fezes",
+        "+outros"
+      ],
+      "Doença do fígado": [
+        "-p_bebe"
+      ],
+      "Dengue": [
+        "+sangra",
+        "-Temperatura e SpO2"
+      ]
+    }
+  },
+  "exames": {
+    "Hemograma": "hemoglobina 14,4 g/dL (referência 13 a 17), plaquetas 231 mil (referência 150 a 450)."
+  },
+  "em_uso": [
+    "Fluoxetina"
+  ],
+  "doses": {
+    "Fluoxetina": {
+      "Manter": "20 mg por dia",
+      "Aumentar": "para 40 mg por dia"
+    },
+    "Ibuprofeno": {
+      "Manter": "600 mg, 3 vezes por dia"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_remedio": "como está tomando",
+      "r_morte": "pensamentos de morte"
+    },
+    "versoes": [
+      {
+        "nome": "vendeu",
+        "quando": {
+          "depois_de": [
+            "camisa_limpa",
+            "vendeu"
+          ],
+          "usa": [
+            "Fluoxetina",
+            "Sertralina"
+          ],
+          "nao_usa": [
+            "Ibuprofeno",
+            "Naproxeno",
+            "Diclofenaco",
+            "Ácido acetilsalicílico"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Vendi dois apartamentos. De camisa branca."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "O da cabeça, de manhã. Só ele.",
+            "neutro"
+          ],
+          "r_como": [
+            "Bem. Voltei a almoçar com gente.",
+            "sorriso"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_como",
+            "r_novo",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "A resposta de uma consulta não vale para a seguinte.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter o antidepressivo",
+              "porque": "O tratamento segue por meses depois da melhora.",
+              "quando": {
+                "usa": [
+                  "Fluoxetina",
+                  "Sertralina"
+                ]
+              }
+            },
+            {
+              "texto": "combinar até quando",
+              "porque": "Para ninguém parar na primeira semana boa.",
+              "quando": {
+                "cuidado": [
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            },
+            {
+              "texto": "repetir o aviso sobre anti-inflamatório",
+              "porque": "O ombro vai doer de novo um dia.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "A soma continua valendo.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Naproxeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Episódio depressivo": {
+              "vale": 1
+            },
+            "Episódio depressivo remitido": {
+              "vale": 0.6,
+              "nota": "Quase. A remissão é PHQ-9 abaixo de 5, e precisa durar."
+            }
+          },
+          "porque": "Sem sangue e com o humor subindo. Tirar a fluoxetina teria custado isto."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, sem lenço.",
+          "Pele e mucosas": "Coradas. Nenhuma mancha nova.",
+          "PHQ-9": "6 de 27."
+        },
+        "pressao": {
+          "sistolica": 126,
+          "diastolica": 80,
+          "frequencia": 72
+        }
+      },
+      {
+        "nome": "camisa_limpa",
+        "quando": {
+          "usa": [
+            "Fluoxetina",
+            "Sertralina"
+          ],
+          "mexeu": "Ibuprofeno",
+          "sem_remedio": [
+            "Ibuprofeno",
+            "Naproxeno",
+            "Diclofenaco",
+            "Ácido acetilsalicílico"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Nenhuma camisa perdida desde a consulta."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "O da cabeça, todo dia. O do ombro, joguei fora.",
+            "neutro"
+          ],
+          "r_como": [
+            "Melhor. O ombro reclama, eu também.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_como",
+            "r_novo",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "A resposta de uma consulta não vale para a seguinte.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter o antidepressivo",
+              "porque": "O humor está respondendo.",
+              "quando": {
+                "usa": [
+                  "Fluoxetina",
+                  "Sertralina"
+                ]
+              }
+            },
+            {
+              "texto": "cuidar do ombro",
+              "porque": "Exercício vale mais que caixa nova.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Paracetamol",
+                      "Dipirona"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Exercício ou fisioterapia",
+                      "Calor local e postura"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "registrar no prontuário",
+              "porque": "Fluoxetina e anti-inflamatório, não.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório",
+                  "Registrar reação a remédio"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "A soma continua valendo.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Naproxeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Episódio depressivo": {
+              "vale": 1
+            },
+            "Interação entre remédios": {
+              "vale": 1
+            }
+          },
+          "porque": "Saiu um remédio, e o sangue parou. As plaquetas estavam em número normal: o problema era o trabalho delas, não a conta."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, sem lenço.",
+          "Pele e mucosas": "Coradas. A mancha do braço está sumindo. Nariz limpo.",
+          "PHQ-9": "9 de 27."
+        },
+        "pressao": {
+          "sistolica": 128,
+          "diastolica": 80,
+          "frequencia": 74
+        },
+        "exames": {
+          "Hemograma": "hemoglobina 14,6 g/dL (referência 13 a 17), plaquetas 236 mil (referência 150 a 450)."
+        }
+      },
+      {
+        "nome": "largou_o_certo",
+        "quando": {
+          "nao_usa": [
+            "Fluoxetina",
+            "Sertralina"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "O nariz melhorou. O resto parou junto."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "O da cabeça, não. Para o ombro, só o que me deixaram.",
+            "neutro"
+          ],
+          "r_como": [
+            "Desmarquei três visitas.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_como",
+            "r_novo",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "A resposta de uma consulta não vale para a seguinte.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            },
+            {
+              "texto": "tirar o ibuprofeno",
+              "porque": "Se ainda toma.",
+              "quando": {
+                "nao_usa": [
+                  "Ibuprofeno",
+                  "Naproxeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "voltar ao antidepressivo",
+              "porque": "Sem anti-inflamatório junto.",
+              "quando": {
+                "remedio": [
+                  "Fluoxetina",
+                  "Sertralina"
+                ]
+              }
+            },
+            {
+              "texto": "avisar sobre todos os anti-inflamatórios",
+              "porque": "É a condição para voltar.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até duas semanas",
+              "porque": "De perto.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "É a metade perigosa.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Naproxeno",
+                  "Diclofenaco",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Episódio depressivo": {
+              "vale": 1
+            }
+          },
+          "porque": "O sangue diminuiu, e a depressão perdeu o tratamento que estava funcionando. Bastava tirar o outro."
+        },
+        "exame": {
+          "Estado geral": "Barba por fazer, camisa amassada.",
+          "Pele e mucosas": "Coradas. A mancha do braço está sumindo.",
+          "PHQ-9": "16 de 27."
+        },
+        "pressao": {
+          "sistolica": 130,
+          "diastolica": 82,
+          "frequencia": 72
+        },
+        "andar": {
+          "vel": 0.8
+        }
+      },
+      {
+        "nome": "pretas",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Desde ontem está preto. E hoje a escada rodou."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Os dois, todo dia. E dobrei o do ombro.",
+            "neutro"
+          ],
+          "r_como": [
+            "Fraco. Suei frio no elevador.",
+            "baixo"
+          ],
+          "r_novo": [
+            "As fezes. Pretas, grudentas.",
+            "baixo"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "hospital hoje",
+              "porque": "Precisa de veia, sangue reservado e endoscopia.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "suspender o ibuprofeno",
+              "porque": "Antes de sair daqui.",
+              "quando": {
+                "mexeu": "Ibuprofeno"
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "carta com o quadro e os horários",
+              "porque": "Os dois remédios, as doses, desde quando.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            },
+            {
+              "texto": "nada pela boca",
+              "porque": "Vai fazer endoscopia.",
+              "quando": {
+                "cuidado": [
+                  "Nada pela boca até o hospital"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "omeprazol e casa",
+              "porque": "Não estanca o que já sangra.",
+              "quando": {
+                "remedio": [
+                  "Omeprazol"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "esperar o hemograma",
+              "porque": "No começo, ele ainda sai quase normal.",
+              "quando": {
+                "exame": [
+                  "Hemograma"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Hemorragia digestiva alta": {
+              "vale": 1
+            },
+            "Úlcera péptica": {
+              "vale": 0.6,
+              "nota": "É de onde deve vir. Hoje, o nome da urgência é o sangramento."
+            },
+            "Interação entre remédios": {
+              "vale": 0.7,
+              "nota": "É a causa. O nome da urgência é o sangramento."
+            }
+          },
+          "porque": "Fezes pretas e pulso de 114, com a pressão em 100: está sangrando por dentro. O nariz tinha avisado antes do estômago.",
+          "nota": "No jogo, isto acontece sempre neste caminho, para que possa ser estudado. Na vida real, atinge a minoria."
+        },
+        "antecipa": 9,
+        "criticas": {
+          "r_novo": "a cor das fezes"
+        },
+        "exame": {
+          "Estado geral": "Pálido, a testa úmida.",
+          "Pele e mucosas": "Pálidas. Três manchas roxas nos braços.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 114 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,2 °C. FR 20 irpm. Saturação 97% em ar ambiente.",
+          "Marcha": "Sente tontura ao se levantar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "pressao": {
+          "sistolica": 100,
+          "diastolica": 60,
+          "frequencia": 114
+        },
+        "exames": {
+          "Hemograma": "hemoglobina 9,8 g/dL (referência 13 a 17), plaquetas 228 mil."
+        },
+        "andar": {
+          "vel": 0.65,
+          "tonteia": 1.6
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_remedio",
+        "rotulo": "O remédio",
+        "pergunta": "Como está tomando?",
+        "revela": [
+          "Ibuprofeno"
+        ],
+        "outras": [
+          [
+            "A cartela",
+            "E a cartela, como anda?"
+          ]
+        ]
+      },
+      {
+        "id": "r_como",
+        "rotulo": "Como está",
+        "pergunta": "Como tem se sentido?",
+        "outras": [
+          [
+            "Os dias",
+            "E os dias, como têm sido?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu alguma coisa nova?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Algo que não existia da outra vez?"
+          ]
+        ]
+      },
+      {
+        "id": "r_morte",
+        "rotulo": "Pensamentos de morte",
+        "pergunta": "Tem pensado em morrer ou em se machucar?",
+        "outras": [
+          [
+            "Os pensamentos",
+            "E os pensamentos de morrer? Veio algum?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "4a4f63",
+    "pele": "e8bfa0",
+    "sapato": "3a2c28"
+  },
+  "braco": {
+    "circunferencia": 32
+  },
+  "andar": {},
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "reflexos": {},
+  "torax": [],
+  "abdome": []
+}

@@ -31,7 +31,7 @@
     "Ausculta cardíaca": "Ritmo regular em 2 tempos, bulhas normofonéticas, sem sopros. FC 72 bpm.",
     "Ausculta pulmonar": "Murmúrio vesicular presente bilateralmente, sem ruídos adventícios.",
     "Abdome": "Plano, cicatrizes antigas de cirurgia de vesícula, ruídos presentes, indolor à palpação.",
-    "Neurológico": "Força, sensibilidade e reflexos preservados. Marcha normal, sem tremor.",
+    "Neurológico": "Força e sensibilidade preservadas. Sem tremor.",
     "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
     "PA em pé": "116/76 mmHg, sem tontura.",
     "Dispositivos": "Sem sondas, cateteres ou drenos.",
@@ -40,7 +40,8 @@
     "Mini-Exame": "28 de 30.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
-    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados."
   },
   "perguntas": {
     "Cadastro": [
@@ -1255,6 +1256,9 @@
     ],
     "Marcha": [
       "Inspeção"
+    ],
+    "Reflexos": [
+      "Ex. Neurológico"
     ]
   },
   "criticas": {
@@ -2675,5 +2679,6 @@
     "s": 116,
     "d": 76,
     "sente": "sem tontura"
-  }
+  },
+  "reflexos": {}
 }

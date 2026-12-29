@@ -23,7 +23,7 @@
   "exame": {
     "Estado geral": "Rosto parado. Responde com calma e clareza. Orientado.",
     "Braços e mãos": "Duros do começo ao fim do movimento, iguais dos dois lados. Tremor fino e leve nas duas mãos.",
-    "Força e reflexos": "Força e reflexos iguais dos dois lados.",
+    "Força": "Igual dos dois lados. Anda nas pontas e nos calcanhares.",
     "Equilíbrio": "Com um empurrão leve nos ombros, dá dois passos para trás e se firma.",
     "Coluna": "Dobra e estica sem piorar. Sem dor ao apertar.",
     "Quadril": "Os dois rodam para dentro e para fora sem dor.",
@@ -34,6 +34,7 @@
     "Marcha": "Levanta-se devagar. Passos curtos, com o tronco inclinado para a frente. Os dois braços quase não balançam. Custa a dar o primeiro passo. Vira em bloco, com muitos passos.",
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -43,7 +44,7 @@
     "Braços e mãos": [
       "Objetivo"
     ],
-    "Força e reflexos": [
+    "Força": [
       "Objetivo"
     ],
     "Equilíbrio": [
@@ -102,6 +103,9 @@
       "Objetivo"
     ],
     "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Reflexos": [
       "Objetivo"
     ],
     "Abdome": [
@@ -1242,6 +1246,7 @@
   "pernas": {},
   "pescoco": {},
   "boca": {},
+  "reflexos": {},
   "torax": [],
   "abdome": []
 }
