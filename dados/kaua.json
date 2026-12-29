@@ -814,6 +814,215 @@
         "traje": "kaua_sarou"
       },
       {
+        "nome": "ligaram",
+        "quando": {
+          "chamou": [
+            "Hemograma"
+          ],
+          "primeira": true,
+          "passou_max": 3
+        },
+        "falas": [
+          [
+            "baixo",
+            "Me ligaram na padaria. Eu nem estava em pé."
+          ],
+          [
+            "baixo",
+            "Vim de lado no carro do patrão."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Aqui, no mesmo ponto. Agora até rir dói.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Água. Nada para.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Febre, hoje cedo.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "hospital hoje, acompanhado",
+              "porque": "Apêndice que rompe leva a infecção para a barriga inteira. As horas contam.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "examinar a barriga",
+              "porque": "Comece longe da dor. A batida leve embaixo, à direita, já responde.",
+              "quando": {
+                "examinou": [
+                  "Abdome"
+                ]
+              }
+            },
+            {
+              "texto": "nada de escopolamina e casa",
+              "porque": "Relaxa o intestino, não desinflama nada e adia o cirurgião.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "sem_remedio": [
+                      "Escopolamina"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Chamar o SAMU agora",
+                      "Enviar ao hospital hoje"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "nenhum laxante",
+              "porque": "Apressar um intestino inflamado pode romper.",
+              "quando": {
+                "sem_remedio": [
+                  "Lactulose"
+                ],
+                "sem_cuidado": [
+                  "Enema para esvaziar o intestino"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "carta com a hora do começo e o endereço da dor",
+              "porque": "“Dor abdominal a esclarecer” espera horas numa cadeira.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            },
+            {
+              "texto": "nada para comer ou beber",
+              "porque": "Se operar hoje, o estômago precisa estar vazio.",
+              "quando": {
+                "cuidado": [
+                  "Nada pela boca até o hospital"
+                ]
+              }
+            },
+            {
+              "texto": "remédio para a dor, junto com o encaminhamento",
+              "porque": "Dipirona não esconde o diagnóstico. O que faz mal é dá-la no lugar do hospital.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Paracetamol",
+                      "Dipirona"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Chamar o SAMU agora"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "alguém para ir junto",
+              "porque": "Dor assim não se leva de ônibus, sem ninguém ao lado.",
+              "quando": {
+                "cuidado": [
+                  "Chamar alguém para ficar junto",
+                  "Repouso e companhia até o socorro",
+                  "Chamar o SAMU agora"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "hemograma ou ultrassom, com retorno amanhã",
+              "porque": "Leucócito normal e ultrassom que não vê o apêndice não afastam apendicite.",
+              "quando": {
+                "exame": [
+                  "Hemograma",
+                  "Ultrassom de abdome"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "antibiótico e casa",
+              "porque": "Sem cirurgião avaliando, é apostar na sorte.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Apendicite": {
+              "vale": 1
+            },
+            "Dor a esclarecer": {
+              "vale": 0.3,
+              "nota": "Dor que mudou de lugar e barriga que endurece já têm nome. Escrever “a esclarecer” o deixa na fila comum."
+            }
+          },
+          "porque": "Leucócitos em 14.200 combinam com o que a barriga já dizia. Sozinho, o hemograma nem confirma nem afasta. Quem decide é o ponto que ele mostra com um dedo.",
+          "diferenciais": {
+            "Gastroenterite": {
+              "porque": "O vômito costuma vir antes da dor, com diarreia. A dor dele veio primeiro e parou num lugar.",
+              "pista": [
+                "r_dor"
+              ]
+            },
+            "Cálculo renal": {
+              "porque": "Também dá dor forte de um lado. Quem tem pedra não para quieto, e ele não quer se mexer.",
+              "pista": [
+                "r_dor"
+              ]
+            },
+            "Torção do testículo": {
+              "porque": "Dói na barriga, e quase ninguém conta. Por isso se pergunta e se examina.",
+              "pista": [
+                "Exame íntimo"
+              ]
+            }
+          }
+        }
+      },
+      {
         "nome": "furou",
         "quando": {},
         "falas": [
@@ -1008,5 +1217,22 @@
       "defesa": false,
       "sente": "Apertar aqui dói do outro lado."
     }
-  ]
+  ],
+  "pressa": {
+    "Hemograma": [
+      {
+        "serve": [
+          "hospital",
+          "chamar"
+        ],
+        "porque": "Leucócitos altos, com a dor que Kauã tem, é barriga de hospital hoje.",
+        "se": {
+          "sem_cuidado": [
+            "Enviar ao hospital hoje",
+            "Chamar o SAMU agora"
+          ]
+        }
+      }
+    ]
+  }
 }

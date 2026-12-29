@@ -10,6 +10,7 @@ const PENA := 0.35 # cada conduta a evitar tira isto da parte de plano
 const PENA_DA_RECEITA := 0.12 # cada remédio certo escrito de um jeito que não funciona
 const DESFECHO := {"melhor": 3, "igual": 0, "pior": -3}
 const BOA := 70
+const ACERTOU := {"chamar": "Ligar quando o resultado chegou: %s", "repetir": "Pedir outra coleta: %s", "hospital": "Mandar para o hospital assim que chegou: %s"}
 
 static func avaliar(f: Ficha, conduta: Dictionary) -> Dictionary:
 	var a: Dictionary = f.caso.get("avaliacao", {})
@@ -20,7 +21,9 @@ static func avaliar(f: Ficha, conduta: Dictionary) -> Dictionary:
 	var t := {"dados": [], "diagnostico": [], "seguranca": [], "plano": []}
 	_dados(a, f, notas, t.dados)
 	_diagnostico(a, f, conduta, notas, t.diagnostico)
-	_itens("seguranca", a.get("seguranca", []), f, conduta, notas, t.seguranca)
+	var folhas := resultados(f)
+	a = a.merged({"seguranca": a.get("seguranca", []) + _dos_resultados(folhas)}, true)
+	_itens("seguranca", a.seguranca, f, conduta, notas, t.seguranca)
 	_itens("plano", a.get("plano", []), f, conduta, notas, t.plano)
 	for e: Dictionary in a.get("evitar", []):
 		if Regra.vale(e.quando, conduta, f.perguntas):
@@ -56,11 +59,11 @@ static func avaliar(f: Ficha, conduta: Dictionary) -> Dictionary:
 	for par: String in _comparar(f):
 		linhas.append_array(["COMPARE", "- " + par, ""])
 	linhas.append("Prestígio na comunidade: %+d." % ganho)
-	return {"total": total, "prestigio": ganho, "boa": total >= BOA and notas.get("diagnostico", 1.0) >= 0.5, "texto": "\n".join(linhas), "mapa": _mapa(a, f, conduta, notas, t)}
+	return {"total": total, "prestigio": ganho, "boa": total >= BOA and notas.get("diagnostico", 1.0) >= 0.5, "texto": "\n".join(linhas), "mapa": _mapa(a, f, conduta, notas, t, folhas)}
 
 # ---------- a devolutiva na tela
-static func _mapa(a: Dictionary, f: Ficha, c: Dictionary, notas: Dictionary, t: Dictionary) -> Dictionary:
-	var m := {"notas": {}, "resumos": {}, "hipoteses": _hipoteses(a, c), "achados": [], "ligas": [], "itens": [], "comparar": _comparar(f), "nota": a.get("nota", ""), "receita": _receitas(f, c)}
+static func _mapa(a: Dictionary, f: Ficha, c: Dictionary, notas: Dictionary, t: Dictionary, folhas: Array) -> Dictionary:
+	var m := {"notas": {}, "resumos": {}, "hipoteses": _hipoteses(a, c), "achados": [], "ligas": [], "itens": [], "comparar": _comparar(f), "nota": a.get("nota", ""), "receita": _receitas(f, c), "resultados": folhas}
 	for k: String in notas:
 		m.notas[k] = roundi(notas[k] * 100)
 		m.resumos[k] = " ".join(t[k])
@@ -82,7 +85,7 @@ static func _mapa(a: Dictionary, f: Ficha, c: Dictionary, notas: Dictionary, t: 
 			m.achados.append(_achado(e, f))
 	for bloco: String in ["seguranca", "plano"]:
 		for i: Dictionary in a.get(bloco, []):
-			m.itens.append({"tipo": "feito" if Regra.vale(i.quando, c, f.perguntas) else "faltou", "bloco": bloco, "texto": i.texto, "porque": i.porque})
+			m.itens.append({"tipo": "feito" if _cumpriu(i, c, f) else "faltou", "bloco": bloco, "texto": i.texto, "porque": i.porque})
 	for i: Dictionary in a.get("evitar", []):
 		if Regra.vale(i.quando, c, f.perguntas):
 			m.itens.append({"tipo": "evitar", "bloco": "plano", "texto": i.texto, "porque": i.porque})
@@ -96,6 +99,53 @@ static func _receitas(f: Ficha, c: Dictionary) -> Array: # a folha corrigida: [{
 		var certo := Receita.modelo(r, f.caso, l)
 		saida.append({"nome": r, "titulo": Receita.titulo(r, l), "frase": Receita.frase(r, l, f.caso, "____"), "certo": Receita.titulo(r, certo) + ". " + Receita.frase(r, certo, f.caso),
 			"falhas": c.leitura[r].map(func(x: String) -> Dictionary: return {"titulo": Receita.FALHAS[x][0], "porque": Receita.FALHAS[x][1], "grave": x in graves})})
+	return saida
+
+static func resultados(f: Ficha) -> Array: # as folhas que chegaram até hoje, com o que você circulou e fez: [{chave, nome, estado, texto, linhas, marcas, obs, fechada, item, ok, porque}]
+	var saida := []
+	for c: String in f.laudos:
+		var l: Dictionary = f.laudos[c]
+		var folha := f.folha_do_laudo(c)
+		var nome := Laudo.exame_de(c)
+		var dias := Agenda.entre(l.chega, f.data)
+		var x := {"chave": c, "nome": Laudo.nome(c), "linhas": folha.linhas, "obs": folha.obs, "marcas": l.marcas, "item": "", "ok": true, "fechada": false, "porque": l.devia.porque, "estado": "extra"}
+		for y: Dictionary in folha.linhas:
+			if y.fora:
+				y.nota = (Laudo.sentido(nome, y) + " " + y.nota).strip_edges()
+		var parada: bool = dias > 0 and l.fez in ["", "esperar"]
+		if l.fez != "":
+			x.texto = "Chegou em %s. Você leu em %s e %s." % [Agenda.curta(l.chega).left(5), Agenda.curta(l.visto).left(5), {"esperar": "guardou para o retorno", "chamar": "mandou chamar", "repetir": "pediu outra coleta", "hospital": "mandou para o hospital"}[l.fez]]
+		elif dias > 0:
+			x.texto = "Chegou em %s e ficou %s na bandeja, sem ninguém ler." % [Agenda.curta(l.chega).left(5), "1 dia" if dias == 1 else "%d dias" % dias]
+		else:
+			x.texto = "Chegou no dia da consulta."
+		if l.fez != "" and l.fez in l.devia.serve:
+			x.estado = "feito"
+			if "esperar" not in l.devia.serve:
+				x.item = ACERTOU[l.fez] % nome
+		elif parada and f._urgente(l, dias):
+			x.merge({"estado": "faltou", "ok": false, "item": ACERTOU["hospital" if "hospital" in l.devia.serve else "chamar"] % nome}, true)
+		elif l.fez == "chamar" and "esperar" in l.devia.serve:
+			x.merge({"estado": "parcial", "porque": "Dava para esperar a volta. Telefonema do posto assusta, e ocupa a vaga de quem precisa vir antes. " + l.devia.porque}, true)
+		elif l.fez == "hospital":
+			x.merge({"estado": "evitar", "porque": "Não era caso de hospital. " + l.devia.porque}, true)
+		elif l.fez == "repetir":
+			x.merge({"estado": "parcial", "porque": "Essa amostra não tinha defeito. Outra picada ia dizer a mesma coisa. " + l.devia.porque}, true)
+		elif l.fez == "chamar" and "hospital" in l.devia.serve:
+			x.merge({"estado": "faltou", "ok": false, "item": ACERTOU.hospital % nome}, true)
+		elif l.fez == "esperar": # o certo era outra coisa, e a volta estava perto
+			x.estado = "parcial"
+		if l.visto == "":
+			x.merge({"estado": "faltou", "fechada": true, "porque": "%s A consulta acabou com a folha fechada." % l.devia.porque}, true)
+		x.porque = x.porque.strip_edges()
+		saida.append(x)
+	return saida
+
+static func _dos_resultados(folhas: Array) -> Array: # o que conta em segurança: o que havia a fazer antes da volta, e não deixar folha fechada
+	var saida := folhas.filter(func(x: Dictionary) -> bool: return x.item != "").map(func(x: Dictionary) -> Dictionary: return {"texto": x.item, "porque": x.porque, "quando": x.ok})
+	var fechadas := folhas.filter(func(x: Dictionary) -> bool: return x.fechada).map(func(x: Dictionary) -> String: return x.nome)
+	if fechadas:
+		saida.append({"texto": "Abrir os resultados: %s" % ", ".join(fechadas), "porque": "Estavam no computador, e a consulta acabou sem ninguém ler. Quem pede o exame responde por ele.", "quando": false})
 	return saida
 
 static func _hipoteses(a: Dictionary, c: Dictionary) -> Array: # [{nome, estado, texto}]; estados: certa, parcial, errada, esquecida, considerada, faltou, extra
@@ -221,10 +271,13 @@ static func _itens(bloco: String, itens: Array, f: Ficha, c: Dictionary, notas: 
 		return
 	var feitos := 0
 	for i: Dictionary in itens:
-		var ok := Regra.vale(i.quando, c, f.perguntas)
+		var ok := _cumpriu(i, c, f)
 		feitos += int(ok)
 		t.append("%s: %s. %s" % ["Feito" if ok else "Faltou", i.texto, i.porque])
 	notas[bloco] = float(feitos) / itens.size()
+
+static func _cumpriu(i: Dictionary, c: Dictionary, f: Ficha) -> bool:
+	return i.quando if i.quando is bool else Regra.vale(i.quando, c, f.perguntas)
 
 static func rotulo(f: Ficha, id: String) -> String:
 	for q: Dictionary in f.todas_as_perguntas():

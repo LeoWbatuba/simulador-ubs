@@ -740,9 +740,8 @@
       {
         "nome": "calculos",
         "quando": {
-          "desde_exame": [
-            "Ultrassom de abdome",
-            7
+          "chegou": [
+            "Ultrassom de abdome"
           ],
           "depois_de": [
             "",

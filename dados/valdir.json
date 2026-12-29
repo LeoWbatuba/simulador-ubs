@@ -2225,9 +2225,8 @@
       {
         "nome": "exame_pronto",
         "quando": {
-          "desde_exame": [
-            "Polissonografia",
-            70
+          "chegou": [
+            "Polissonografia"
           ]
         },
         "falas": [
@@ -2776,5 +2775,15 @@
       "percussao": "timpanico",
       "dor": 0
     }
-  ]
+  ],
+  "pressa": {
+    "Polissonografia": [
+      {
+        "serve": [
+          "chamar"
+        ],
+        "porque": "São 38 pausas por hora, e Valdir dirige um ônibus. Cada dia até o retorno é um dia ao volante."
+      }
+    ]
+  }
 }

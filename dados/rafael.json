@@ -1206,5 +1206,20 @@
   },
   "receita_grave": {},
   "torax": [],
-  "abdome": []
+  "abdome": [],
+  "pressa": {
+    "Teste molecular de gonococo e clamídia": [
+      {
+        "serve": [
+          "chamar"
+        ],
+        "porque": "São duas infecções, e cada semana sem tratar são mais pessoas para avisar.",
+        "se": {
+          "sem_remedio": [
+            "Ceftriaxona"
+          ]
+        }
+      }
+    ]
+  }
 }

@@ -15,6 +15,7 @@ Jogo de estudo em pixel art sobre a consulta na atenção primária brasileira. 
 ![O exame das mãos](docs/maos.png)
 ![O exame da marcha](docs/marcha.png)
 ![A receita](docs/receita.png)
+![O resultado de um exame](docs/resultados.png)
 
 ## Antes de usar
 

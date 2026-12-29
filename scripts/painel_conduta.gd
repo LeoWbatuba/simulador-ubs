@@ -154,7 +154,11 @@ func abrir_parte(p: String) -> void:
 			for g: String in por_grupo:
 				if _grupo(g, por_grupo[g].filter(func(e: String) -> bool: return e in rascunho.exames).size()):
 					for e: String in por_grupo[g]:
-						_marcavel("exames", e)
+						var b := _marcavel("exames", e)
+						_ao_canto(b, _espera(e), APAGADO)
+						if e.length() > 34: # em duas linhas, para não encostar no prazo
+							b.text = e.insert(e.rfind(" ", 30), "\n").replace("\n ", "\n")
+							b.custom_minimum_size.y = 42
 		"Cuidados":
 			for grupo: String in dados.cuidados:
 				if _grupo(grupo, dados.cuidados[grupo].filter(func(c: String) -> bool: return c in rascunho.cuidados).size()):
@@ -202,15 +206,22 @@ func _remedios() -> void:
 		for r: String in dados.remedios[grupo]:
 			var b := _opcao(r, 276, rascunho.remedios.has(r), func() -> void: pass, lista)
 			b.pressed.connect(_receitar.bind(r))
-			var tem := Label.new() # o que há na farmácia da UBS
-			tem.name = "Tem"
-			tem.text = agenda.farmacia.situacao(r)
-			tem.add_theme_color_override("font_color", Color("b0402f") if agenda.farmacia.tem(r) == 0 else APAGADO)
-			tem.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-			tem.position = Vector2(166, 4)
-			tem.size = Vector2(102, 18)
-			tem.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			b.add_child(tem)
+			_ao_canto(b, agenda.farmacia.situacao(r), Color("b0402f") if agenda.farmacia.tem(r) == 0 else APAGADO) # o que há na farmácia da UBS
+
+func _ao_canto(b: Button, texto: String, tom: Color) -> void: # um recado curto, à direita do nome
+	var l := Label.new()
+	l.name = "Tem"
+	l.text = texto
+	l.add_theme_color_override("font_color", tom)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	l.position = Vector2(166, 4)
+	l.size = Vector2(102, 18)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(l)
+
+func _espera(e: String) -> String: # quanto o resultado demora, com a prioridade que você já marcou
+	var n := ficha.espera(e, "Pedir com prioridade e acompanhar" in rascunho.cuidados)
+	return "1 dia" if n == 1 else "%d dias" % n
 
 func _receitar(r: String) -> void: # abre a linha da receita, em branco na primeira vez
 	if not rascunho.receitas.has(r):
@@ -259,7 +270,7 @@ func _escrever_uso(r: String, b: Button) -> void:
 	b.custom_minimum_size.y = 42 if longo else 26
 	pintar(b, cor if acao != "Manter" else VAZIO)
 
-func _marcavel(grupo: String, nome: String) -> void:
+func _marcavel(grupo: String, nome: String) -> Button:
 	var b := _opcao(nome, 276, nome in rascunho[grupo], func() -> void: pass, lista)
 	b.pressed.connect(func() -> void:
 		if nome in rascunho[grupo]:
@@ -268,6 +279,7 @@ func _marcavel(grupo: String, nome: String) -> void:
 			rascunho[grupo].append(nome)
 		pintar(b, cor if nome in rascunho[grupo] else VAZIO)
 		_resumir())
+	return b
 
 func _retornar(dias: int) -> void:
 	rascunho.retorno = dias
@@ -287,7 +299,7 @@ func _resumir() -> void: # tudo o que já foi decidido, de uma vez
 		return
 	linha("Hipótese principal", resumo, TITULO)
 	linha(rascunho.principal if rascunho.principal != "" else "Falta escolher.", resumo)
-	for x: Array in [["Remédios", mexidos + remedios], ["Exames", rascunho.exames], ["Cuidados", rascunho.cuidados]]:
+	for x: Array in [["Remédios", mexidos + remedios], ["Exames", rascunho.exames.map(func(e: String) -> String: return "%s, em %s" % [e, _espera(e)])], ["Cuidados", rascunho.cuidados]]:
 		if x[1]:
 			linha(x[0], resumo, TITULO)
 			for t: String in x[1]:

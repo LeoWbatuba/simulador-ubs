@@ -495,7 +495,7 @@
   },
   "exames": {
     "Creatinina": "0,8 mg/dL (referência 0,5 a 1,1).",
-    "Potássio": "4,3 mEq/L (referência 3,5 a 5,1).",
+    "Potássio": "6,1 mEq/L (referência 3,5 a 5,1). Observação: amostra com hemólise.",
     "Exame de urina": "sem proteína nem sangue."
   },
   "em_uso": [
@@ -1090,5 +1090,31 @@
   "receita": {},
   "receita_grave": {},
   "torax": [],
-  "abdome": []
+  "abdome": [],
+  "segunda": {
+    "Potássio": "4,3 mEq/L (referência 3,5 a 5,1)."
+  },
+  "pressa": {
+    "Potássio": [
+      {
+        "serve": [
+          "repetir",
+          "chamar"
+        ],
+        "porque": "A amostra hemolisou, e o valor deve ser falso. Só que Sônia começou um remédio que pode subir o potássio de verdade. Repete-se logo, sem deixar para o retorno.",
+        "se": {
+          "remedio": [
+            "Losartana",
+            "Enalapril"
+          ]
+        }
+      },
+      {
+        "serve": [
+          "repetir"
+        ],
+        "porque": "A amostra hemolisou: as hemácias se romperam no tubo e soltaram o potássio delas. Sônia não tem doença do rim nem toma remédio que o suba. Colhe-se de novo antes de tratar."
+      }
+    ]
+  }
 }

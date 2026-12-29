@@ -631,7 +631,7 @@
       {
         "nome": "dificil_de_ler",
         "quando": {
-          "exame": [
+          "chegou": [
             "Aldosterona e renina"
           ],
           "remedio": [
@@ -740,12 +740,15 @@
           "s": 146,
           "d": 94,
           "sente": "sem tontura"
-        }
+        },
+        "amostra": [
+          "Aldosterona e renina"
+        ]
       },
       {
         "nome": "colheu_primeiro",
         "quando": {
-          "exame": [
+          "chegou": [
             "Aldosterona e renina"
           ]
         },
@@ -872,6 +875,155 @@
         "reflexos": {}
       },
       {
+        "nome": "ligaram",
+        "quando": {
+          "chamou": [
+            "Potássio",
+            "ECG"
+          ],
+          "primeira": true,
+          "passou_max": 10
+        },
+        "falas": [
+          [
+            "neutro",
+            "É a primeira vez que alguém me liga por causa de um exame."
+          ],
+          [
+            "neutro",
+            "Subi a escada com as duas mãos no corrimão."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Dezesseis.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Os três de sempre.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Cãibra até na mão.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "repor o potássio",
+              "porque": "Antes de qualquer outra coisa. A dose sai com quem acompanha o exame.",
+              "quando": {
+                "remedio": [
+                  "Cloreto de potássio"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "colher aldosterona e renina antes da espironolactona",
+              "porque": "O remédio está certo, e atrapalha o exame se vier primeiro.",
+              "quando": {
+                "exame": [
+                  "Aldosterona e renina"
+                ],
+                "sem_remedio": [
+                  "Espironolactona"
+                ]
+              }
+            },
+            {
+              "texto": "encaminhar",
+              "porque": "Confirmar e procurar o lado é trabalho de especialista.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista",
+                  "Pedir com prioridade e acompanhar"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até uma semana",
+              "porque": "Potássio baixo não espera o mês virar.",
+              "quando": {
+                "retorno_max": 7
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "espironolactona antes da coleta",
+              "porque": "Vai fazer falta depois, quando o exame vier difícil de ler.",
+              "quando": {
+                "remedio": [
+                  "Espironolactona"
+                ]
+              }
+            },
+            {
+              "texto": "culpar só o diurético e encerrar",
+              "porque": "Trocar a hidroclorotiazida sem investigar perde o diagnóstico.",
+              "quando": {
+                "acao": {
+                  "Hidroclorotiazida": [
+                    "Reduzir",
+                    "Suspender"
+                  ]
+                },
+                "sem_exame": [
+                  "Aldosterona e renina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Aldosteronismo primário": {
+              "vale": 1
+            },
+            "Hipertensão resistente": {
+              "vale": 0.7,
+              "nota": "É resistente, sim. O potássio diz por quê."
+            },
+            "Potássio baixo": {
+              "vale": 0.6,
+              "nota": "É o achado que muda tudo. Falta dizer de onde vem."
+            },
+            "Hipertensão arterial": {
+              "vale": 0.3,
+              "nota": "Já se sabia. O potássio de 2,9 é a novidade."
+            }
+          },
+          "porque": "Potássio de 2,9 com pressão alta que três remédios não baixam: alguém está mandando o rim jogá-lo fora. Repõe-se agora, e procura-se a aldosterona.",
+          "diferenciais": {
+            "Efeito adverso de remédio": {
+              "porque": "A hidroclorotiazida baixa o potássio, e contribui. As cãibras começaram antes dela, e a losartana puxa para o outro lado.",
+              "pista": [
+                "r_casa"
+              ]
+            },
+            "Estenose da artéria renal": {
+              "porque": "Também liga aldosterona e pressão. Nela, a renina vem alta, e na causa primária, baixa.",
+              "pista": [
+                "r_casa"
+              ]
+            },
+            "Uso irregular do remédio": {
+              "porque": "Sempre a primeira a conferir. Ela não falha.",
+              "pista": [
+                "r_casa"
+              ]
+            }
+          }
+        }
+      },
+      {
         "nome": "um_mes_de_folga",
         "quando": {
           "usa": [
@@ -983,6 +1135,17 @@
         },
         "exame": {
           "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 74 bpm."
+        },
+        "pressa": {
+          "Potássio": [
+            {
+              "serve": [
+                "chamar",
+                "hospital"
+              ],
+              "porque": "Continua abaixo de 3."
+            }
+          ]
         }
       },
       {
@@ -1109,6 +1272,16 @@
             "joelho": 1,
             "tornozelo": 0
           }
+        },
+        "pressa": {
+          "Potássio": [
+            {
+              "serve": [
+                "hospital"
+              ],
+              "porque": "Com 2,4 e batidas adiantadas, repõe-se na veia, no monitor."
+            }
+          ]
         }
       }
     ],
@@ -1190,5 +1363,25 @@
   "receita": {},
   "receita_grave": {},
   "torax": [],
-  "abdome": []
+  "abdome": [],
+  "pressa": {
+    "Potássio": [
+      {
+        "serve": [
+          "chamar",
+          "hospital"
+        ],
+        "porque": "Abaixo de 3, o coração começa a errar o passo. A reposição é nesta semana."
+      }
+    ],
+    "ECG": [
+      {
+        "serve": [
+          "chamar",
+          "hospital"
+        ],
+        "porque": "A onda T achatada com onda U é o potássio baixo falando pelo coração."
+      }
+    ]
+  }
 }

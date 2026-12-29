@@ -669,6 +669,200 @@
         "traje": "nilton_sarou"
       },
       {
+        "nome": "ligaram",
+        "quando": {
+          "chamou": [
+            "ECG"
+          ],
+          "primeira": true,
+          "passou_max": 4
+        },
+        "falas": [
+          [
+            "neutro",
+            "Voltou ontem, no ônibus. Vim parando nos bancos da praça."
+          ],
+          [
+            "neutro",
+            "É da gastrite?"
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Vem e vai. Agora está vindo mais do que indo.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Sal de fruta.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Suor frio, de novo.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "chamar o SAMU",
+              "porque": "Ele não pode ir sozinho, nem de carona: a arritmia pode vir no caminho.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora"
+                ]
+              }
+            },
+            {
+              "texto": "ácido acetilsalicílico agora",
+              "porque": "De 160 a 325 mg, mastigados, já no primeiro contato. Dois comprimidos de 100 mg servem.",
+              "quando": {
+                "remedio": [
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            },
+            {
+              "texto": "eletro na hora",
+              "porque": "Em até 10 minutos.",
+              "quando": {
+                "examinou": [
+                  "Eletro na hora"
+                ]
+              }
+            },
+            {
+              "texto": "repouso, e não deixar sozinho",
+              "porque": "Qualquer esforço aumenta o que falta de sangue ao coração.",
+              "quando": {
+                "cuidado": [
+                  "Repouso e companhia até o socorro"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "repetir o eletro",
+              "porque": "O primeiro pode vir normal. O protocolo manda repetir em 5 a 10 minutos se não esclarecer.",
+              "quando": {
+                "examinou": [
+                  "Eletro repetido"
+                ]
+              }
+            },
+            {
+              "texto": "perguntar por remédio para ereção antes do nitrato",
+              "porque": "Os dois juntos podem derrubar a pressão. Ele só conta se alguém perguntar.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "perguntou": [
+                      "p_erecao"
+                    ]
+                  },
+                  {
+                    "sem_remedio": [
+                      "Isossorbida sublingual"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "carta com o quadro e os horários",
+              "porque": "Hora da dor, do AAS e dos eletros.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "omeprazol para ver se passa",
+              "porque": "O teste gasta o tempo que ele não tem.",
+              "quando": {
+                "remedio": [
+                  "Omeprazol"
+                ]
+              }
+            },
+            {
+              "texto": "nitrato",
+              "porque": "Tomou sildenafila ontem. E o eletro aponta a parede inferior, em que o nitrato já pede cautela.",
+              "quando": {
+                "remedio": [
+                  "Isossorbida sublingual"
+                ]
+              }
+            },
+            {
+              "texto": "mandar ao hospital por conta própria",
+              "porque": "No caminho, ninguém desfibrila.",
+              "quando": {
+                "cuidado": [
+                  "Enviar ao hospital hoje"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora"
+                ]
+              }
+            },
+            {
+              "texto": "esperar exame de sangue",
+              "porque": "A UBS não tem resultado a tempo.",
+              "quando": {
+                "exame": [
+                  "Hemograma",
+                  "ECG",
+                  "Pesquisa de H. pylori"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Síndrome coronariana aguda": {
+              "vale": 1
+            },
+            "Doença coronariana": {
+              "vale": 0.7,
+              "nota": "É a doença de base. O que acontece agora tem nome próprio, e hora contada."
+            }
+          },
+          "porque": "Onda Q larga em D3 e aVF, em quem tem diabetes e um aperto que sobe ao queixo. O papel mostra um pedaço da parede de baixo que já sofreu, e a dor diz que outro ainda corre risco.",
+          "diferenciais": {
+            "Refluxo": {
+              "porque": "Também queima no mesmo lugar. Não dá suor frio nem começa na ladeira.",
+              "pista": [
+                "r_queima"
+              ]
+            },
+            "Úlcera péptica": {
+              "porque": "Doeria ao apertar. O abdome dele é indolor.",
+              "pista": [
+                "r_queima"
+              ]
+            },
+            "Transtorno de pânico": {
+              "porque": "Dá suor e aperto, mas é diagnóstico que só se faz depois de afastar o coração.",
+              "pista": [
+                "r_queima"
+              ]
+            }
+          }
+        }
+      },
+      {
         "nome": "fraco",
         "quando": {
           "depois_de": [
@@ -983,5 +1177,22 @@
   "receita_grave": {},
   "torax": [],
   "abdome": [],
-  "cabeceira": 30
+  "cabeceira": 30,
+  "pressa": {
+    "ECG": [
+      {
+        "serve": [
+          "hospital",
+          "chamar"
+        ],
+        "porque": "Onda Q larga em quem tem diabetes e um aperto no estômago pode ser um infarto que ninguém viu.",
+        "se": {
+          "sem_cuidado": [
+            "Enviar ao hospital hoje",
+            "Chamar o SAMU agora"
+          ]
+        }
+      }
+    ]
+  }
 }

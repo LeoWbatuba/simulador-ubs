@@ -537,11 +537,7 @@
       {
         "nome": "pequena",
         "quando": {
-          "desde_exame": [
-            "Colonoscopia",
-            42
-          ],
-          "exame": [
+          "chegou": [
             "Colonoscopia"
           ]
         },
@@ -644,7 +640,6 @@
           },
           "porque": "Um tumor de dois centímetros, achado porque alguém perguntou por que faltava ferro. Achado cedo, tem cirurgia com intenção de curar."
         },
-        "demora": 42,
         "pressao": {
           "sistolica": 118,
           "diastolica": 70,
@@ -671,6 +666,16 @@
             {
               "som": "fluxo",
               "grau": 1
+            }
+          ]
+        },
+        "pressa": {
+          "Colonoscopia": [
+            {
+              "serve": [
+                "chamar"
+              ],
+              "porque": "Biópsia com câncer se conta em pessoa, nesta semana. É pequena, e o tempo é o que ela tem a favor."
             }
           ]
         }
@@ -814,6 +819,177 @@
         },
         "exames": {
           "Hemograma": "hemoglobina 7,9 g/dL, hemácias pequenas (referência 12 a 16)."
+        }
+      },
+      {
+        "nome": "ligaram",
+        "quando": {
+          "chamou": [
+            "Hemograma"
+          ],
+          "primeira": true,
+          "passou_max": 14
+        },
+        "falas": [
+          [
+            "neutro",
+            "Cheguei. Parei duas vezes na ladeira."
+          ],
+          [
+            "neutro",
+            "Ligaram falando do sangue. É falta de feijão?"
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Igual. Deitada, bem.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Gelo. Uma forma por dia.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "procurar de onde o sangue sai",
+              "porque": "Dar ferro e encerrar é o erro mais fácil do dia: ela melhora, e a causa cresce em silêncio.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "exame": [
+                      "Colonoscopia"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Encaminhar ao especialista"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "pedir com prioridade",
+              "porque": "Nesta idade, com o intestino mudado, a fila comum não serve.",
+              "quando": {
+                "cuidado": [
+                  "Pedir com prioridade e acompanhar",
+                  "Encaminhar ao especialista"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "sulfato ferroso, explicando como",
+              "porque": "Longe do café e do leite. As fezes escurecem, e ela precisa saber disso antes.",
+              "quando": {
+                "remedio": [
+                  "Sulfato ferroso"
+                ],
+                "cuidado": [
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até quatro semanas",
+              "porque": "A hemoglobina já deve ter subido.",
+              "quando": {
+                "retorno_max": 28
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "ferro, e só ferro",
+              "porque": "Vai funcionar, e é esse o problema.",
+              "quando": {
+                "remedio": [
+                  "Sulfato ferroso"
+                ],
+                "sem_exame": [
+                  "Colonoscopia",
+                  "Endoscopia"
+                ],
+                "sem_cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            },
+            {
+              "texto": "polivitamínico",
+              "porque": "Quase não tem ferro, e dá a sensação de resolvido.",
+              "quando": {
+                "remedio": [
+                  "Polivitamínico"
+                ]
+              }
+            },
+            {
+              "texto": "laxante, e esperar",
+              "porque": "Trata a queixa e apaga a pista.",
+              "quando": {
+                "remedio": [
+                  "Lactulose"
+                ],
+                "sem_exame": [
+                  "Colonoscopia"
+                ],
+                "sem_cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Anemia por falta de ferro": {
+              "vale": 1
+            },
+            "Anemia": {
+              "vale": 0.8,
+              "nota": "É anemia. Falta dizer de que tipo, porque é o tipo que manda procurar a causa."
+            }
+          },
+          "porque": "Hemoglobina de 8,2 com hemácias pequenas é falta de ferro. Aos 57 anos e sem menstruar, ferro não some sozinho: ele sai por algum lugar.",
+          "diferenciais": {
+            "Câncer": {
+              "porque": "Falta de ferro depois da menopausa é sangramento escondido até prova em contrário. O intestino que mudou diz por onde começar.",
+              "pista": [
+                "r_ar"
+              ]
+            },
+            "Úlcera péptica": {
+              "porque": "Também sangra sem avisar. Por isso se olha por cima e por baixo.",
+              "pista": [
+                "r_ar"
+              ]
+            },
+            "Insuficiência cardíaca": {
+              "porque": "Também cansa e acelera o pulso. Ela dorme com um travesseiro, e o pulmão está limpo.",
+              "pista": [
+                "Ausculta pulmonar"
+              ]
+            },
+            "Hipotireoidismo": {
+              "porque": "Cansa, prende o intestino e dá frio. O TSH responde; ele não deixaria a mucosa tão pálida.",
+              "pista": [
+                "Mucosas"
+              ]
+            }
+          }
         }
       },
       {
@@ -1236,5 +1412,20 @@
     ]
   },
   "torax": [],
-  "abdome": []
+  "abdome": [],
+  "pressa": {
+    "Hemograma": [
+      {
+        "serve": [
+          "chamar"
+        ],
+        "porque": "Uma hemoglobina de 8,2 explica a falta de ar. O ferro pode começar já, e a procura pelo sangramento também.",
+        "se": {
+          "sem_remedio": [
+            "Sulfato ferroso"
+          ]
+        }
+      }
+    ]
+  }
 }

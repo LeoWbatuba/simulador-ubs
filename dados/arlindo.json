@@ -667,6 +667,184 @@
         }
       },
       {
+        "nome": "ligaram",
+        "quando": {
+          "chamou": [
+            "Ecocardiograma"
+          ],
+          "primeira": true,
+          "passou_max": 20
+        },
+        "falas": [
+          [
+            "neutro",
+            "Vim devagar. Em cinco prestações."
+          ],
+          [
+            "neutro",
+            "Achei que era para mais tarde, esse exame."
+          ]
+        ],
+        "respostas": {
+          "r_passou": [
+            "Quase caí ontem. Segurei no portão.",
+            "baixo"
+          ],
+          "r_esforco": [
+            "Pior. Paro antes da ladeira.",
+            "baixo"
+          ],
+          "r_novo": [
+            "O aperto vem mais cedo.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_passou",
+            "r_esforco",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "emergência hoje, ou cardiologia com urgência",
+              "porque": "Desmaio no esforço com este sopro não espera a fila comum.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Chamar o SAMU agora",
+                      "Enviar ao hospital hoje"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Encaminhar ao especialista"
+                    ],
+                    "qualquer": [
+                      {
+                        "cuidado": [
+                          "Pedir com prioridade e acompanhar"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "nenhum nitrato",
+              "porque": "Com a saída estreita, o nitrato derruba a pressão, e nada a segura.",
+              "quando": {
+                "sem_remedio": [
+                  "Isossorbida sublingual"
+                ],
+                "qualquer": [
+                  {
+                    "mexeu": "Isossorbida sublingual"
+                  },
+                  {
+                    "nao_usa": [
+                      "Isossorbida sublingual"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "evitar ladeira, peso e volante até lá",
+              "porque": "Ele cai de pé e ia renovar a carteira.",
+              "quando": {
+                "cuidado": [
+                  "Evitar esforço e direção",
+                  "Parar o esporte até a avaliação"
+                ]
+              }
+            },
+            {
+              "texto": "carta com a queda em destaque",
+              "porque": "É a palavra que muda a fila.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "isossorbida",
+              "porque": "Ele usou uma vez e quase caiu. Explica-se por escrito para não usar de novo.",
+              "quando": {
+                "remedio": [
+                  "Isossorbida sublingual"
+                ]
+              }
+            },
+            {
+              "texto": "outro vasodilatador",
+              "porque": "Pelo mesmo motivo.",
+              "quando": {
+                "remedio": [
+                  "Enalapril",
+                  "Losartana",
+                  "Anlodipino"
+                ]
+              }
+            },
+            {
+              "texto": "diurético",
+              "porque": "Esvazia um ventrículo que depende de estar cheio.",
+              "quando": {
+                "remedio": [
+                  "Furosemida",
+                  "Hidroclorotiazida"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Estenose aórtica": {
+              "vale": 1
+            },
+            "Sopro a esclarecer": {
+              "vale": 0.5,
+              "nota": "Falta dizer que ele cai. Sem isso, a carta entra na fila comum."
+            }
+          },
+          "porque": "Uma abertura de 0,7 cm², com aperto e queda. A valva tem conserto, e o prazo se mede em semanas.",
+          "diferenciais": {
+            "Doença coronariana": {
+              "porque": "Aperto na subida que passa ao parar é angina, e as duas doenças andam juntas. O desmaio e o sopro pedem a valva.",
+              "pista": [
+                "r_passou"
+              ]
+            },
+            "Esclerose aórtica": {
+              "porque": "É a valva espessa que ainda abre. O sopro seria curto, e a segunda bulha, normal.",
+              "pista": [
+                "Ausculta cardíaca"
+              ]
+            },
+            "Arritmia": {
+              "porque": "Também derruba de repente. A queda dele tem hora: a ladeira.",
+              "pista": [
+                "r_passou"
+              ]
+            },
+            "Insuficiência mitral": {
+              "porque": "Na ponta, o sopro dele fica mais agudo e engana. É o mesmo sopro, ouvido de outro lugar: chama-se fenômeno de Gallavardin.",
+              "pista": [
+                "Ausculta cardíaca"
+              ]
+            }
+          }
+        }
+      },
+      {
         "nome": "nitrato",
         "quando": {
           "usa": [
@@ -999,5 +1177,21 @@
   "receita": {},
   "receita_grave": {},
   "torax": [],
-  "abdome": []
+  "abdome": [],
+  "fila": {
+    "Ecocardiograma": [
+      60,
+      12
+    ]
+  },
+  "pressa": {
+    "Ecocardiograma": [
+      {
+        "serve": [
+          "chamar"
+        ],
+        "porque": "A valva quase não abre, e há sintoma. A troca se pede agora, e não no retorno."
+      }
+    ]
+  }
 }

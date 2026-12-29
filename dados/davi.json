@@ -610,6 +610,175 @@
         "torax": []
       },
       {
+        "nome": "ligaram",
+        "quando": {
+          "chamou": [
+            "Radiografia"
+          ],
+          "primeira": true,
+          "passou_max": 3
+        },
+        "falas": [
+          [
+            "neutro",
+            "Vim de bicicleta. Parei três vezes."
+          ],
+          [
+            "baixo",
+            "Deitado não dá mais."
+          ]
+        ],
+        "respostas": {
+          "r_tosse": [
+            "Tosse, não. É pontada.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Nada.",
+            "neutro"
+          ],
+          "r_novo": [
+            "O ar está mais curto.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_tosse",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "hospital hoje, acompanhado",
+              "porque": "A radiografia é feita lá. Se piorar no caminho, alguém precisa agir.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "comparar os dois lados",
+              "porque": "É assim que se acha: o lado direito quase não tem ar.",
+              "quando": {
+                "examinou": [
+                  "Ausculta pulmonar"
+                ]
+              }
+            },
+            {
+              "texto": "não mandar de volta de moto",
+              "porque": "Veio de moto. Esforço e queda são o que ele não pode ter.",
+              "quando": {
+                "cuidado": [
+                  "Repouso e companhia até o socorro",
+                  "Chamar o SAMU agora",
+                  "Evitar esforço e direção"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "carta com a hora em que começou",
+              "porque": "\"Avaliar dor torácica\" espera seis horas sentado.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            },
+            {
+              "texto": "explicar por que não dá para esperar",
+              "porque": "Ele acha que dormiu torto.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "falar do cigarro e do outro",
+              "porque": "Fumar aumenta a chance de repetir, e já é a segunda vez.",
+              "quando": {
+                "cuidado": [
+                  "Apoiar a parada do cigarro"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório porque é muscular",
+              "porque": "O tórax não é igual dos dois lados.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            },
+            {
+              "texto": "radiografia no posto, com retorno marcado",
+              "porque": "O resultado chega depois da hora.",
+              "quando": {
+                "exame": [
+                  "Radiografia"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "espirometria",
+              "porque": "Soprar com força com o pulmão furado pode piorar.",
+              "quando": {
+                "exame": [
+                  "Espirometria"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Pneumotórax": {
+              "vale": 1
+            },
+            "Dor a esclarecer": {
+              "vale": 0.2,
+              "nota": "Um lado do peito não respira. Isso não é dor muscular."
+            }
+          },
+          "porque": "Fora daquela linha fina não há pulmão, há ar. Ele ainda conversa, e é por isso que o hospital é agora.",
+          "diferenciais": {
+            "Embolia pulmonar": {
+              "porque": "Também dá falta de ar e pontada de repente. O tórax seria igual dos dois lados.",
+              "pista": [
+                "Ausculta pulmonar"
+              ]
+            },
+            "Derrame pleural": {
+              "porque": "Também cala um lado. A batida seria surda, e a dele é oca.",
+              "pista": [
+                "Ausculta pulmonar"
+              ]
+            },
+            "Pneumonia": {
+              "porque": "Daria febre, catarro e pulmão endurecido.",
+              "pista": [
+                "Ausculta pulmonar"
+              ]
+            }
+          }
+        }
+      },
+      {
         "nome": "duas_noites",
         "quando": {},
         "falas": [
@@ -811,5 +980,21 @@
       "fremito": 0.1
     }
   ],
-  "abdome": []
+  "abdome": [],
+  "pressa": {
+    "Radiografia": [
+      {
+        "serve": [
+          "hospital"
+        ],
+        "porque": "O ar está fora do pulmão. Pode aumentar a qualquer hora, e quem drena é o hospital.",
+        "se": {
+          "sem_cuidado": [
+            "Enviar ao hospital hoje",
+            "Chamar o SAMU agora"
+          ]
+        }
+      }
+    ]
+  }
 }

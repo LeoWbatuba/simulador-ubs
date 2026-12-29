@@ -786,7 +786,7 @@
       {
         "nome": "confirmou",
         "quando": {
-          "exame": [
+          "chegou": [
             "Exame de urina",
             "Proteína e creatinina na urina",
             "Albumina"
@@ -1077,5 +1077,23 @@
       "fremito": 0.6
     }
   ],
-  "abdome": []
+  "abdome": [],
+  "pressa": {
+    "Proteína e creatinina na urina": [
+      {
+        "serve": [
+          "chamar"
+        ],
+        "porque": "É muita proteína. Quem perde assim incha, faz trombo e pega infecção, e precisa do nefrologista logo."
+      }
+    ],
+    "Albumina": [
+      {
+        "serve": [
+          "chamar"
+        ],
+        "porque": "Com a albumina abaixo de 2,5, o risco de trombose sobe."
+      }
+    ]
+  }
 }

@@ -869,6 +869,197 @@
         ]
       },
       {
+        "nome": "ligaram",
+        "quando": {
+          "chamou": [
+            "ECG",
+            "Ecocardiograma"
+          ],
+          "primeira": true,
+          "passou_max": 20
+        },
+        "falas": [
+          [
+            "baixo",
+            "Deixei os meninos com a vizinha. O que deu no coração?"
+          ],
+          [
+            "baixo",
+            "Dormi sentada."
+          ]
+        ],
+        "respostas": {
+          "r_passou": [
+            "Tossi a noite toda.",
+            "baixo"
+          ],
+          "r_esforco": [
+            "Não terminei o corredor. Sentei no balde.",
+            "baixo"
+          ],
+          "r_novo": [
+            "O passarinho não para mais.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_passou",
+            "r_esforco",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "emergência hoje",
+              "porque": "Arritmia de início provavelmente recente, com congestão no pulmão.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "não deixar só com um calmante do coração",
+              "porque": "Baixar a frequência sem anticoagular deixa o coágulo onde está.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "sem_remedio": [
+                      "Atenolol",
+                      "Metoprolol"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Chamar o SAMU agora",
+                      "Enviar ao hospital hoje"
+                    ]
+                  },
+                  {
+                    "remedio": [
+                      "Varfarina"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "carta com três coisas: ritmo irregular, sopro na diástole, febre reumática",
+              "porque": "\"Avaliação cardiológica\" vai para a fila.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            },
+            {
+              "texto": "alguém ir junto",
+              "porque": "Ela não deve ir sozinha.",
+              "quando": {
+                "cuidado": [
+                  "Envolver alguém da família"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "xarope, antibiótico ou bombinha",
+              "porque": "A tosse é do coração.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina",
+                  "Salbutamol",
+                  "Beclometasona",
+                  "Prednisona",
+                  "Loratadina"
+                ]
+              }
+            },
+            {
+              "texto": "radiografia e volta em um mês",
+              "porque": "Um mês é tempo de um coágulo.",
+              "quando": {
+                "exame": [
+                  "Radiografia"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "esperar o ecocardiograma",
+              "porque": "Ele vem depois do hospital, e não antes.",
+              "quando": {
+                "exame": [
+                  "Ecocardiograma"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Estenose mitral": {
+              "vale": 1
+            },
+            "Fibrilação atrial": {
+              "vale": 0.7,
+              "nota": "Está ali, no compasso perdido. O que a causou é a valva, e é a valva que muda o anticoagulante."
+            },
+            "Insuficiência cardíaca": {
+              "vale": 0.4,
+              "nota": "Há congestão no pulmão. O ventrículo dela funciona: quem segura o sangue é a mitral."
+            },
+            "Arritmia": {
+              "vale": 0.4,
+              "nota": "É uma arritmia, e o nome dela é fibrilação atrial. A valva por trás muda tudo."
+            }
+          },
+          "porque": "Sem onda P e com o ritmo solto, o átrio só treme. Atrás de uma mitral estreita, sangue parado vira coágulo, e o anticoagulante não espera.",
+          "diferenciais": {
+            "Fibrilação atrial": {
+              "porque": "É a segunda metade do diagnóstico. No estetoscópio, 104. No punho, 86: parte das batidas não enche o ventrículo.",
+              "pista": [
+                "Ausculta cardíaca"
+              ]
+            },
+            "Insuficiência cardíaca": {
+              "porque": "Também dá estalos no pulmão e travesseiros a mais. O sopro na diástole e a infância apontam a valva.",
+              "pista": [
+                "r_passou"
+              ]
+            },
+            "Asma": {
+              "porque": "Tosse à noite engana. Não há chiado, e a tosse vem com a posição, não com a poeira.",
+              "pista": [
+                "r_passou"
+              ]
+            },
+            "Hipertireoidismo": {
+              "porque": "Também tira o coração do compasso. O TSH responde, sem atrasar o hospital.",
+              "pista": [
+                "r_passou"
+              ]
+            }
+          }
+        }
+      },
+      {
         "nome": "fala_enrolada",
         "quando": {},
         "falas": [
@@ -1120,5 +1311,39 @@
       ]
     }
   ],
-  "abdome": []
+  "abdome": [],
+  "fila": {
+    "Ecocardiograma": [
+      60,
+      12
+    ]
+  },
+  "pressa": {
+    "ECG": [
+      {
+        "serve": [
+          "chamar"
+        ],
+        "porque": "Um átrio que só treme faz coágulo. Cada semana sem anticoagulante é risco de AVC.",
+        "se": {
+          "sem_remedio": [
+            "Varfarina"
+          ]
+        }
+      }
+    ],
+    "Ecocardiograma": [
+      {
+        "serve": [
+          "chamar"
+        ],
+        "porque": "Com esta valva e o ritmo irregular, falta o anticoagulante.",
+        "se": {
+          "sem_remedio": [
+            "Varfarina"
+          ]
+        }
+      }
+    ]
+  }
 }

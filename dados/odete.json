@@ -835,6 +835,17 @@
         },
         "andar": {
           "vel": 0.75
+        },
+        "pressa": {
+          "Sódio": [
+            {
+              "serve": [
+                "chamar",
+                "hospital"
+              ],
+              "porque": "Caiu de novo, com o remédio de volta."
+            }
+          ]
         }
       },
       {
@@ -1012,6 +1023,199 @@
         "traje": "odete_sarou"
       },
       {
+        "nome": "ligaram",
+        "quando": {
+          "chamou": [
+            "Sódio"
+          ],
+          "primeira": true,
+          "passou_max": 4
+        },
+        "falas": [
+          [
+            "baixo",
+            "A moça ligou... Eu ia fazer o quê mesmo?"
+          ],
+          [
+            "baixo",
+            "Vim de táxi. O moço teve que ler o endereço."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "O de manhã. E o do xixi, acho.",
+            "baixo"
+          ],
+          "r_como": [
+            "Tonta. Com sono.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Enjoo. Não quero comer.",
+            "baixo"
+          ],
+          "r_morte": [
+            "Não, meu bem.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_como",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "hospital hoje",
+              "porque": "Confusão com suspeita de sódio baixo é urgência. Se cair mais, vem convulsão, e a correção tem de ser devagar e vigiada.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "suspender os dois",
+              "porque": "A fluoxetina e a hidroclorotiazida, já.",
+              "quando": {
+                "mexeu": [
+                  "Fluoxetina",
+                  "Hidroclorotiazida"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "carta com o quadro e os horários",
+              "porque": "Os dois remédios e a data em que cada um começou. É o que o hospital não tem como adivinhar.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            },
+            {
+              "texto": "não deixar que vá sozinha",
+              "porque": "Ela esqueceu o fogo aceso. Alguém fica junto até o socorro.",
+              "quando": {
+                "cuidado": [
+                  "Chamar alguém para ficar junto",
+                  "Repouso e companhia até o socorro",
+                  "Envolver alguém da família"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "dizer que é a adaptação",
+              "porque": "É a frase certa para quem só enjoou.",
+              "quando": {
+                "cuidado": [
+                  "Avisar dos efeitos e da demora"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "mandar beber mais água",
+              "porque": "Falta sal na conta, não água. Beber dilui mais.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Hidratação oral com volume"
+                    ]
+                  },
+                  {
+                    "remedio": [
+                      "Sais para reidratação oral"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "esperar o sódio pela rede",
+              "porque": "Leva dias, e ela está confusa hoje.",
+              "quando": {
+                "exame": [
+                  "Sódio"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "clonazepam",
+              "porque": "Derruba uma idosa já sonolenta, e esconde a piora.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Hiponatremia": {
+              "vale": 1
+            },
+            "Interação entre remédios": {
+              "vale": 0.8,
+              "nota": "É a causa: os dois remédios empurram o sódio para baixo. O nome do que ela tem hoje é o sódio baixo."
+            },
+            "Efeito adverso de remédio": {
+              "vale": 0.6,
+              "nota": "É. Falta dizer qual, porque este não espera."
+            },
+            "Delirium": {
+              "vale": 0.6,
+              "nota": "É o nome da confusão. Falta a causa, e ela está na cartela."
+            },
+            "Adaptação ao antidepressivo": {
+              "vale": 0.1,
+              "nota": "Enjoo no começo é comum. Errar o mês, não."
+            }
+          },
+          "porque": "Sódio de 121 com confusão. A fluoxetina e a hidroclorotiazida baixam o sódio, e os dois litros de água ajudaram. Corrige-se no hospital, devagar.",
+          "diferenciais": {
+            "Infecção urinária": {
+              "porque": "Também confunde quem tem 74 anos. Ela não tem febre nem queixa. O hospital confere, sem atrasar o sódio.",
+              "pista": [
+                "Temperatura e SpO2"
+              ]
+            },
+            "Demência": {
+              "porque": "Leva meses ou anos. Isto tem duas semanas, e antes ela fazia palavra cruzada.",
+              "pista": [
+                "r_remedio"
+              ]
+            },
+            "AVC": {
+              "porque": "Confusão nova pede olhar rosto, fala e força. Estão iguais dos dois lados.",
+              "pista": [
+                "Neurológico"
+              ]
+            },
+            "Episódio depressivo": {
+              "porque": "Lentidão e sono demais lembram piora da depressão. A tristeza não troca o mês.",
+              "pista": [
+                "Data e lugar"
+              ]
+            }
+          }
+        }
+      },
+      {
         "nome": "so_um_parado",
         "quando": {
           "qualquer": [
@@ -1154,7 +1358,17 @@
         "exames": {
           "Sódio": "124 mEq/L (referência 135 a 145)."
         },
-        "traje": "odete_sarou"
+        "traje": "odete_sarou",
+        "pressa": {
+          "Sódio": [
+            {
+              "serve": [
+                "hospital"
+              ],
+              "porque": "Segue em 124, com sintoma. Tirar um remédio só não bastou, e um sódio assim se corrige com vigilância."
+            }
+          ]
+        }
       },
       {
         "nome": "a_filha_trouxe",
@@ -1388,5 +1602,21 @@
   "receita": {},
   "receita_grave": {},
   "torax": [],
-  "abdome": []
+  "abdome": [],
+  "pressa": {
+    "Sódio": [
+      {
+        "serve": [
+          "hospital"
+        ],
+        "porque": "Um sódio de 121 com confusão se corrige no hospital, devagar e com vigilância.",
+        "se": {
+          "sem_cuidado": [
+            "Enviar ao hospital hoje",
+            "Chamar o SAMU agora"
+          ]
+        }
+      }
+    ]
+  }
 }

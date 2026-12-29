@@ -1,0 +1,3554 @@
+{
+ "modelos": {
+  "Hemograma": [
+   {
+    "n": "Hemácias",
+    "u": "mi/mm³",
+    "c": 2,
+    "f": {
+     "m": [
+      4.3,
+      5.8
+     ],
+     "f": [
+      3.9,
+      5.1
+     ]
+    },
+    "t": {
+     "m": [
+      4.6,
+      5.4
+     ],
+     "f": [
+      4.2,
+      4.9
+     ]
+    }
+   },
+   {
+    "n": "Hemoglobina",
+    "u": "g/dL",
+    "c": 1,
+    "f": {
+     "m": [
+      13,
+      17
+     ],
+     "f": [
+      12,
+      16
+     ]
+    },
+    "t": {
+     "m": [
+      13.8,
+      15.8
+     ],
+     "f": [
+      12.6,
+      14.6
+     ]
+    }
+   },
+   {
+    "n": "Hematócrito",
+    "u": "%",
+    "c": 1,
+    "f": {
+     "m": [
+      39,
+      52
+     ],
+     "f": [
+      35,
+      47
+     ]
+    },
+    "t": {
+     "m": [
+      42,
+      47
+     ],
+     "f": [
+      38,
+      43
+     ]
+    }
+   },
+   {
+    "n": "VCM",
+    "u": "fL",
+    "c": 0,
+    "f": {
+     "m": [
+      80,
+      100
+     ],
+     "f": [
+      80,
+      100
+     ]
+    },
+    "t": {
+     "m": [
+      85,
+      95
+     ],
+     "f": [
+      85,
+      95
+     ]
+    }
+   },
+   {
+    "n": "HCM",
+    "u": "pg",
+    "c": 1,
+    "f": {
+     "m": [
+      26,
+      33
+     ],
+     "f": [
+      26,
+      33
+     ]
+    },
+    "t": {
+     "m": [
+      28,
+      31.5
+     ],
+     "f": [
+      28,
+      31.5
+     ]
+    }
+   },
+   {
+    "n": "RDW",
+    "u": "%",
+    "c": 1,
+    "f": {
+     "m": [
+      11.5,
+      15
+     ],
+     "f": [
+      11.5,
+      15
+     ]
+    },
+    "t": {
+     "m": [
+      12.4,
+      14.2
+     ],
+     "f": [
+      12.4,
+      14.2
+     ]
+    }
+   },
+   {
+    "n": "Leucócitos",
+    "u": "/mm³",
+    "c": 0,
+    "f": {
+     "m": [
+      4000,
+      11000
+     ],
+     "f": [
+      4000,
+      11000
+     ]
+    },
+    "t": {
+     "m": [
+      5200,
+      8600
+     ],
+     "f": [
+      5200,
+      8600
+     ]
+    }
+   },
+   {
+    "n": "Neutrófilos",
+    "u": "%",
+    "c": 0,
+    "f": {
+     "m": [
+      40,
+      70
+     ],
+     "f": [
+      40,
+      70
+     ]
+    },
+    "t": {
+     "m": [
+      50,
+      64
+     ],
+     "f": [
+      50,
+      64
+     ]
+    }
+   },
+   {
+    "n": "Linfócitos",
+    "u": "%",
+    "c": 0,
+    "f": {
+     "m": [
+      20,
+      45
+     ],
+     "f": [
+      20,
+      45
+     ]
+    },
+    "t": {
+     "m": [
+      26,
+      38
+     ],
+     "f": [
+      26,
+      38
+     ]
+    }
+   },
+   {
+    "n": "Plaquetas",
+    "u": "mil/mm³",
+    "c": 0,
+    "f": {
+     "m": [
+      150,
+      400
+     ],
+     "f": [
+      150,
+      400
+     ]
+    },
+    "t": {
+     "m": [
+      190,
+      310
+     ],
+     "f": [
+      190,
+      310
+     ]
+    }
+   }
+  ],
+  "Glicemia de jejum": [
+   {
+    "n": "Glicose",
+    "u": "mg/dL",
+    "c": 0,
+    "f": {
+     "m": [
+      70,
+      99
+     ],
+     "f": [
+      70,
+      99
+     ]
+    },
+    "t": {
+     "m": [
+      78,
+      94
+     ],
+     "f": [
+      78,
+      94
+     ]
+    }
+   }
+  ],
+  "Creatinina": [
+   {
+    "n": "Creatinina",
+    "u": "mg/dL",
+    "c": 1,
+    "f": {
+     "m": [
+      0.7,
+      1.3
+     ],
+     "f": [
+      0.5,
+      1.1
+     ]
+    },
+    "t": {
+     "m": [
+      0.8,
+      1.1
+     ],
+     "f": [
+      0.6,
+      0.9
+     ]
+    }
+   },
+   {
+    "n": "Filtração estimada",
+    "u": "mL/min",
+    "c": 0,
+    "k": "tfg",
+    "r": "acima de 60"
+   }
+  ],
+  "Sódio": [
+   {
+    "n": "Sódio",
+    "u": "mEq/L",
+    "c": 0,
+    "f": {
+     "m": [
+      135,
+      145
+     ],
+     "f": [
+      135,
+      145
+     ]
+    },
+    "t": {
+     "m": [
+      138,
+      142
+     ],
+     "f": [
+      138,
+      142
+     ]
+    }
+   }
+  ],
+  "Potássio": [
+   {
+    "n": "Potássio",
+    "u": "mEq/L",
+    "c": 1,
+    "f": {
+     "m": [
+      3.5,
+      5.1
+     ],
+     "f": [
+      3.5,
+      5.1
+     ]
+    },
+    "t": {
+     "m": [
+      3.9,
+      4.6
+     ],
+     "f": [
+      3.9,
+      4.6
+     ]
+    }
+   }
+  ],
+  "Aldosterona e renina": [
+   {
+    "n": "Aldosterona",
+    "u": "ng/dL",
+    "c": 0,
+    "f": {
+     "m": [
+      3,
+      23
+     ],
+     "f": [
+      3,
+      23
+     ]
+    },
+    "t": {
+     "m": [
+      6,
+      14
+     ],
+     "f": [
+      6,
+      14
+     ]
+    }
+   },
+   {
+    "n": "Renina",
+    "u": "mUI/L",
+    "c": 1,
+    "f": {
+     "m": [
+      4.4,
+      46
+     ],
+     "f": [
+      4.4,
+      46
+     ]
+    },
+    "t": {
+     "m": [
+      9,
+      28
+     ],
+     "f": [
+      9,
+      28
+     ]
+    }
+   }
+  ],
+  "TSH": [
+   {
+    "n": "TSH",
+    "u": "mUI/L",
+    "c": 1,
+    "f": {
+     "m": [
+      0.4,
+      4.5
+     ],
+     "f": [
+      0.4,
+      4.5
+     ]
+    },
+    "t": {
+     "m": [
+      1.2,
+      2.9
+     ],
+     "f": [
+      1.2,
+      2.9
+     ]
+    }
+   }
+  ],
+  "Vitamina B12": [
+   {
+    "n": "Vitamina B12",
+    "u": "pg/mL",
+    "c": 0,
+    "f": {
+     "m": [
+      200,
+      900
+     ],
+     "f": [
+      200,
+      900
+     ]
+    },
+    "t": {
+     "m": [
+      310,
+      560
+     ],
+     "f": [
+      310,
+      560
+     ]
+    }
+   }
+  ],
+  "Ferritina": [
+   {
+    "n": "Ferritina",
+    "u": "ng/mL",
+    "c": 0,
+    "f": {
+     "m": [
+      30,
+      400
+     ],
+     "f": [
+      15,
+      150
+     ]
+    },
+    "t": {
+     "m": [
+      80,
+      190
+     ],
+     "f": [
+      35,
+      90
+     ]
+    }
+   }
+  ],
+  "Perfil lipídico": [
+   {
+    "n": "Colesterol total",
+    "u": "mg/dL",
+    "c": 0,
+    "f": {
+     "m": [
+      null,
+      190
+     ],
+     "f": [
+      null,
+      190
+     ]
+    },
+    "t": {
+     "m": [
+      150,
+      185
+     ],
+     "f": [
+      150,
+      185
+     ]
+    }
+   },
+   {
+    "n": "HDL",
+    "u": "mg/dL",
+    "c": 0,
+    "f": {
+     "m": [
+      40,
+      null
+     ],
+     "f": [
+      40,
+      null
+     ]
+    },
+    "t": {
+     "m": [
+      44,
+      58
+     ],
+     "f": [
+      44,
+      58
+     ]
+    }
+   },
+   {
+    "n": "LDL",
+    "u": "mg/dL",
+    "c": 0,
+    "f": {
+     "m": [
+      null,
+      130
+     ],
+     "f": [
+      null,
+      130
+     ]
+    },
+    "t": {
+     "m": [
+      84,
+      112
+     ],
+     "f": [
+      84,
+      112
+     ]
+    },
+    "r": "conforme o risco"
+   },
+   {
+    "n": "Triglicerídeos",
+    "u": "mg/dL",
+    "c": 0,
+    "f": {
+     "m": [
+      null,
+      150
+     ],
+     "f": [
+      null,
+      150
+     ]
+    },
+    "t": {
+     "m": [
+      70,
+      130
+     ],
+     "f": [
+      70,
+      130
+     ]
+    }
+   }
+  ],
+  "Albumina": [
+   {
+    "n": "Albumina",
+    "u": "g/dL",
+    "c": 1,
+    "f": {
+     "m": [
+      3.5,
+      5.2
+     ],
+     "f": [
+      3.5,
+      5.2
+     ]
+    },
+    "t": {
+     "m": [
+      4,
+      4.7
+     ],
+     "f": [
+      4,
+      4.7
+     ]
+    }
+   }
+  ],
+  "Dímero-D": [
+   {
+    "n": "Dímero-D",
+    "u": "ng/mL",
+    "c": 0,
+    "f": {
+     "m": [
+      null,
+      500
+     ],
+     "f": [
+      null,
+      500
+     ]
+    },
+    "t": {
+     "m": [
+      140,
+      360
+     ],
+     "f": [
+      140,
+      360
+     ]
+    }
+   }
+  ],
+  "INR": [
+   {
+    "n": "INR",
+    "u": "",
+    "c": 1,
+    "f": {
+     "m": [
+      0.8,
+      1.2
+     ],
+     "f": [
+      0.8,
+      1.2
+     ]
+    },
+    "t": {
+     "m": [
+      0.9,
+      1.1
+     ],
+     "f": [
+      0.9,
+      1.1
+     ]
+    }
+   }
+  ],
+  "Enzimas do fígado": [
+   {
+    "n": "TGO",
+    "u": "U/L",
+    "c": 0,
+    "f": {
+     "m": [
+      null,
+      40
+     ],
+     "f": [
+      null,
+      40
+     ]
+    },
+    "t": {
+     "m": [
+      17,
+      29
+     ],
+     "f": [
+      17,
+      29
+     ]
+    }
+   },
+   {
+    "n": "TGP",
+    "u": "U/L",
+    "c": 0,
+    "f": {
+     "m": [
+      null,
+      40
+     ],
+     "f": [
+      null,
+      40
+     ]
+    },
+    "t": {
+     "m": [
+      15,
+      31
+     ],
+     "f": [
+      15,
+      31
+     ]
+    }
+   },
+   {
+    "n": "Gama-GT",
+    "u": "U/L",
+    "c": 0,
+    "f": {
+     "m": [
+      null,
+      60
+     ],
+     "f": [
+      null,
+      60
+     ]
+    },
+    "t": {
+     "m": [
+      16,
+      38
+     ],
+     "f": [
+      16,
+      38
+     ]
+    }
+   },
+   {
+    "n": "Fosfatase alcalina",
+    "u": "U/L",
+    "c": 0,
+    "f": {
+     "m": [
+      40,
+      130
+     ],
+     "f": [
+      40,
+      130
+     ]
+    },
+    "t": {
+     "m": [
+      58,
+      96
+     ],
+     "f": [
+      58,
+      96
+     ]
+    }
+   },
+   {
+    "n": "Bilirrubina total",
+    "u": "mg/dL",
+    "c": 1,
+    "f": {
+     "m": [
+      null,
+      1.2
+     ],
+     "f": [
+      null,
+      1.2
+     ]
+    },
+    "t": {
+     "m": [
+      0.4,
+      0.9
+     ],
+     "f": [
+      0.4,
+      0.9
+     ]
+    }
+   }
+  ],
+  "Litemia": [
+   {
+    "n": "Lítio",
+    "p": "Não detectado",
+    "r": "0,6 a 1,2 em quem toma"
+   }
+  ],
+  "Exame de urina": [
+   {
+    "n": "Densidade",
+    "u": "",
+    "c": 0,
+    "f": {
+     "m": [
+      1005,
+      1030
+     ],
+     "f": [
+      1005,
+      1030
+     ]
+    },
+    "t": {
+     "m": [
+      1010,
+      1022
+     ],
+     "f": [
+      1010,
+      1022
+     ]
+    }
+   },
+   {
+    "n": "pH",
+    "u": "",
+    "c": 1,
+    "f": {
+     "m": [
+      5,
+      8
+     ],
+     "f": [
+      5,
+      8
+     ]
+    },
+    "t": {
+     "m": [
+      5.5,
+      6.5
+     ],
+     "f": [
+      5.5,
+      6.5
+     ]
+    }
+   },
+   {
+    "n": "Proteína",
+    "p": "Ausente",
+    "r": "ausente"
+   },
+   {
+    "n": "Glicose",
+    "p": "Ausente",
+    "r": "ausente"
+   },
+   {
+    "n": "Nitrito",
+    "p": "Negativo",
+    "r": "negativo"
+   },
+   {
+    "n": "Leucócitos",
+    "u": "por campo",
+    "c": 0,
+    "f": {
+     "m": [
+      null,
+      5
+     ],
+     "f": [
+      null,
+      5
+     ]
+    },
+    "t": {
+     "m": [
+      1,
+      3
+     ],
+     "f": [
+      1,
+      3
+     ]
+    }
+   },
+   {
+    "n": "Hemácias",
+    "u": "por campo",
+    "c": 0,
+    "f": {
+     "m": [
+      null,
+      3
+     ],
+     "f": [
+      null,
+      3
+     ]
+    },
+    "t": {
+     "m": [
+      0,
+      2
+     ],
+     "f": [
+      0,
+      2
+     ]
+    }
+   },
+   {
+    "n": "Bactérias",
+    "p": "Raras",
+    "r": "raras"
+   }
+  ],
+  "Urocultura": [
+   {
+    "n": "Crescimento",
+    "p": "Nenhum em 48 horas",
+    "r": "nenhum"
+   }
+  ],
+  "Proteína e creatinina na urina": [
+   {
+    "n": "Proteína por creatinina",
+    "u": "g/g",
+    "c": 1,
+    "f": {
+     "m": [
+      null,
+      0.2
+     ],
+     "f": [
+      null,
+      0.2
+     ]
+    },
+    "t": {
+     "m": [
+      0.1,
+      0.1
+     ],
+     "f": [
+      0.1,
+      0.1
+     ]
+    }
+   }
+  ],
+  "Teste para dengue": [
+   {
+    "n": "Antígeno NS1",
+    "p": "Não reagente",
+    "r": "não reagente"
+   }
+  ],
+  "Teste molecular para tuberculose": [
+   {
+    "n": "Material",
+    "p": "Escarro, boa amostra",
+    "r": "boa amostra"
+   },
+   {
+    "n": "DNA do bacilo",
+    "p": "Não detectado",
+    "r": "não detectado"
+   }
+  ],
+  "Teste rápido de HIV": [
+   {
+    "n": "Anticorpos contra o HIV",
+    "p": "Não reagente",
+    "r": "não reagente"
+   }
+  ],
+  "Carga viral do HIV": [
+   {
+    "n": "Cópias por mL",
+    "p": "Não detectadas",
+    "r": "não detectadas"
+   }
+  ],
+  "Teste rápido de sífilis": [
+   {
+    "n": "Teste treponêmico",
+    "p": "Não reagente",
+    "r": "não reagente"
+   }
+  ],
+  "Testes de hepatite B e C": [
+   {
+    "n": "Hepatite B (HBsAg)",
+    "p": "Não reagente",
+    "r": "não reagente"
+   },
+   {
+    "n": "Hepatite C (anti-HCV)",
+    "p": "Não reagente",
+    "r": "não reagente"
+   }
+  ],
+  "Teste molecular de gonococo e clamídia": [
+   {
+    "n": "Gonococo",
+    "p": "Não detectado",
+    "r": "não detectado"
+   },
+   {
+    "n": "Clamídia",
+    "p": "Não detectado",
+    "r": "não detectado"
+   }
+  ],
+  "Pesquisa de H. pylori": [
+   {
+    "n": "Antígeno nas fezes",
+    "p": "Negativo",
+    "r": "negativo"
+   }
+  ],
+  "Toxina do C. difficile": [
+   {
+    "n": "Toxinas A e B",
+    "p": "Não detectadas",
+    "r": "não detectadas"
+   }
+  ],
+  "Teste de gravidez": [
+   {
+    "n": "Beta-hCG",
+    "p": "Negativo",
+    "r": "negativo"
+   }
+  ],
+  "ECG": [
+   {
+    "n": "Ritmo",
+    "p": "Sinusal",
+    "r": "sinusal"
+   },
+   {
+    "n": "Frequência",
+    "u": "bpm",
+    "c": 0,
+    "f": {
+     "m": [
+      50,
+      100
+     ],
+     "f": [
+      50,
+      100
+     ]
+    },
+    "t": {
+     "m": [
+      62,
+      82
+     ],
+     "f": [
+      62,
+      82
+     ]
+    }
+   },
+   {
+    "n": "Intervalo PR",
+    "u": "ms",
+    "c": 0,
+    "f": {
+     "m": [
+      120,
+      200
+     ],
+     "f": [
+      120,
+      200
+     ]
+    },
+    "t": {
+     "m": [
+      140,
+      172
+     ],
+     "f": [
+      140,
+      172
+     ]
+    }
+   },
+   {
+    "n": "QRS",
+    "u": "ms",
+    "c": 0,
+    "f": {
+     "m": [
+      null,
+      110
+     ],
+     "f": [
+      null,
+      110
+     ]
+    },
+    "t": {
+     "m": [
+      82,
+      98
+     ],
+     "f": [
+      82,
+      98
+     ]
+    }
+   },
+   {
+    "n": "QT corrigido",
+    "u": "ms",
+    "c": 0,
+    "f": {
+     "m": [
+      null,
+      450
+     ],
+     "f": [
+      null,
+      460
+     ]
+    },
+    "t": {
+     "m": [
+      392,
+      428
+     ],
+     "f": [
+      400,
+      438
+     ]
+    }
+   },
+   {
+    "n": "Ondas Q",
+    "p": "Só as de sempre",
+    "r": "sem Q larga"
+   },
+   {
+    "n": "Voltagem",
+    "p": "Habitual",
+    "r": "habitual"
+   },
+   {
+    "n": "Segmento ST",
+    "p": "Na linha de base",
+    "r": "na linha de base"
+   },
+   {
+    "n": "Onda T",
+    "p": "Para cima onde se espera",
+    "r": "para cima"
+   }
+  ],
+  "MAPA de 24 horas": [
+   {
+    "n": "Média de 24 horas",
+    "p": "118/72 mmHg",
+    "r": "abaixo de 130/80"
+   },
+   {
+    "n": "Média acordado",
+    "p": "122/76 mmHg",
+    "r": "abaixo de 135/85"
+   },
+   {
+    "n": "Média dormindo",
+    "p": "106/62 mmHg",
+    "r": "abaixo de 120/70"
+   },
+   {
+    "n": "Queda no sono",
+    "p": "13%",
+    "r": "10% ou mais"
+   }
+  ],
+  "Ecocardiograma": [
+   {
+    "n": "Fração de ejeção",
+    "u": "%",
+    "c": 0,
+    "f": {
+     "m": [
+      52,
+      null
+     ],
+     "f": [
+      54,
+      null
+     ]
+    },
+    "t": {
+     "m": [
+      60,
+      68
+     ],
+     "f": [
+      61,
+      69
+     ]
+    }
+   },
+   {
+    "n": "Septo",
+    "u": "mm",
+    "c": 0,
+    "f": {
+     "m": [
+      null,
+      10
+     ],
+     "f": [
+      null,
+      9
+     ]
+    },
+    "t": {
+     "m": [
+      8,
+      9
+     ],
+     "f": [
+      7,
+      8
+     ]
+    }
+   },
+   {
+    "n": "Átrio esquerdo",
+    "u": "mm",
+    "c": 0,
+    "f": {
+     "m": [
+      null,
+      40
+     ],
+     "f": [
+      null,
+      38
+     ]
+    },
+    "t": {
+     "m": [
+      32,
+      37
+     ],
+     "f": [
+      30,
+      35
+     ]
+    }
+   },
+   {
+    "s": "Ventrículo esquerdo de tamanho normal, contraindo por igual."
+   },
+   {
+    "s": "Valva aórtica com três folhetos, abre e fecha bem."
+   },
+   {
+    "s": "Valva mitral de aspecto normal."
+   }
+  ],
+  "Radiografia": [
+   {
+    "s": "Radiografia do tórax, de frente e de perfil."
+   },
+   {
+    "s": "Pulmões com transparência normal."
+   },
+   {
+    "s": "Coração de tamanho normal."
+   },
+   {
+    "s": "Diafragma e cantos inferiores livres."
+   },
+   {
+    "s": "Ossos visíveis sem alterações."
+   }
+  ],
+  "Ultrassom de abdome": [
+   {
+    "s": "Fígado de tamanho e textura normais."
+   },
+   {
+    "s": "Vesícula de parede fina, sem cálculos."
+   },
+   {
+    "s": "Baço e pâncreas de aspecto normal."
+   },
+   {
+    "s": "Rins sem cálculos nem dilatação."
+   },
+   {
+    "s": "Bexiga de parede lisa. Sem líquido livre."
+   }
+  ],
+  "Doppler das pernas": [
+   {
+    "s": "Veias profundas das duas pernas fecham com a compressão, sem trombo."
+   },
+   {
+    "s": "Veias safenas sem refluxo."
+   },
+   {
+    "s": "Artérias com fluxo de três fases até os pés."
+   }
+  ],
+  "Índice tornozelo-braço": [
+   {
+    "n": "Perna direita",
+    "u": "",
+    "c": 2,
+    "f": {
+     "m": [
+      0.91,
+      1.4
+     ],
+     "f": [
+      0.91,
+      1.4
+     ]
+    },
+    "t": {
+     "m": [
+      1.02,
+      1.14
+     ],
+     "f": [
+      1.02,
+      1.14
+     ]
+    }
+   },
+   {
+    "n": "Perna esquerda",
+    "u": "",
+    "c": 2,
+    "f": {
+     "m": [
+      0.91,
+      1.4
+     ],
+     "f": [
+      0.91,
+      1.4
+     ]
+    },
+    "t": {
+     "m": [
+      1.02,
+      1.14
+     ],
+     "f": [
+      1.02,
+      1.14
+     ]
+    }
+   }
+  ],
+  "Tomografia de crânio": [
+   {
+    "s": "Sem sangramento."
+   },
+   {
+    "s": "Sem áreas de infarto nem lesões que ocupem espaço."
+   },
+   {
+    "s": "Ventrículos e sulcos de tamanho esperado para a idade."
+   }
+  ],
+  "Ressonância": [
+   {
+    "s": "Encéfalo sem lesões que ocupem espaço."
+   },
+   {
+    "s": "Sem áreas de infarto recente."
+   },
+   {
+    "s": "Ventrículos e sulcos de tamanho esperado para a idade."
+   }
+  ],
+  "Teste de isquemia": [
+   {
+    "s": "Esteira por nove minutos."
+   },
+   {
+    "s": "Sem sintomas durante o esforço."
+   },
+   {
+    "s": "Pressão subiu como se espera."
+   },
+   {
+    "s": "Segmento ST sem mudança."
+   },
+   {
+    "s": "Interrompido por cansaço nas pernas."
+   }
+  ],
+  "Endoscopia": [
+   {
+    "s": "Esôfago de mucosa rosada, sem erosões."
+   },
+   {
+    "s": "Estômago de mucosa lisa, sem lesões."
+   },
+   {
+    "s": "Duodeno de aspecto normal."
+   }
+  ],
+  "Colonoscopia": [
+   {
+    "s": "Aparelho até o ceco, com bom preparo."
+   },
+   {
+    "s": "Mucosa normal em todo o trajeto."
+   },
+   {
+    "s": "Sem pólipos nem lesões."
+   }
+  ],
+  "Polissonografia": [
+   {
+    "n": "Pausas por hora",
+    "u": "",
+    "c": 0,
+    "f": {
+     "m": [
+      null,
+      4
+     ],
+     "f": [
+      null,
+      4
+     ]
+    },
+    "t": {
+     "m": [
+      1,
+      3
+     ],
+     "f": [
+      1,
+      3
+     ]
+    },
+    "r": "menos de 5"
+   },
+   {
+    "n": "Menor saturação",
+    "u": "%",
+    "c": 0,
+    "f": {
+     "m": [
+      90,
+      null
+     ],
+     "f": [
+      90,
+      null
+     ]
+    },
+    "t": {
+     "m": [
+      91,
+      94
+     ],
+     "f": [
+      91,
+      94
+     ]
+    }
+   },
+   {
+    "n": "Eficiência do sono",
+    "u": "%",
+    "c": 0,
+    "f": {
+     "m": [
+      80,
+      null
+     ],
+     "f": [
+      80,
+      null
+     ]
+    },
+    "t": {
+     "m": [
+      84,
+      91
+     ],
+     "f": [
+      84,
+      91
+     ]
+    }
+   }
+  ],
+  "Espirometria": [
+   {
+    "n": "VEF1/CVF depois da bombinha",
+    "u": "",
+    "c": 2,
+    "f": {
+     "m": [
+      0.7,
+      null
+     ],
+     "f": [
+      0.7,
+      null
+     ]
+    },
+    "t": {
+     "m": [
+      0.78,
+      0.86
+     ],
+     "f": [
+      0.78,
+      0.86
+     ]
+    }
+   },
+   {
+    "n": "VEF1, do previsto",
+    "u": "%",
+    "c": 0,
+    "f": {
+     "m": [
+      80,
+      null
+     ],
+     "f": [
+      80,
+      null
+     ]
+    },
+    "t": {
+     "m": [
+      88,
+      104
+     ],
+     "f": [
+      88,
+      104
+     ]
+    }
+   },
+   {
+    "n": "CVF, do previsto",
+    "u": "%",
+    "c": 0,
+    "f": {
+     "m": [
+      80,
+      null
+     ],
+     "f": [
+      80,
+      null
+     ]
+    },
+    "t": {
+     "m": [
+      88,
+      104
+     ],
+     "f": [
+      88,
+      104
+     ]
+    }
+   },
+   {
+    "n": "Resposta à bombinha",
+    "p": "3%, 90 mL",
+    "r": "menos de 12% ou de 200 mL"
+   }
+  ]
+ },
+ "setor": {
+  "Radiografia": "Imagem",
+  "Ultrassom de abdome": "Imagem",
+  "Doppler das pernas": "Imagem",
+  "Tomografia de crânio": "Imagem",
+  "Ressonância": "Imagem",
+  "ECG": "Métodos gráficos",
+  "MAPA de 24 horas": "Métodos gráficos",
+  "Ecocardiograma": "Métodos gráficos",
+  "Teste de isquemia": "Métodos gráficos",
+  "Polissonografia": "Métodos gráficos",
+  "Espirometria": "Métodos gráficos",
+  "Índice tornozelo-braço": "Métodos gráficos",
+  "Endoscopia": "Endoscopia",
+  "Colonoscopia": "Endoscopia"
+ },
+ "sentidos": {
+  "Hemograma": {
+   "Hemácias": [
+    "Menos glóbulos vermelhos. Quem define anemia é a hemoglobina, e a contagem ajuda a entender o tipo.",
+    "Muitas hemácias, e pequenas, lembram talassemia: a medula faz muitas, cada uma com pouca hemoglobina."
+   ],
+   "Hemoglobina": [
+    "Define anemia. O passo seguinte é o VCM: o tamanho das hemácias separa as causas.",
+    "O sangue está concentrado, ou o rim respondeu a meses de pouco oxigênio, como no cigarro e na apneia. Mais raro, é doença da medula."
+   ],
+   "Hematócrito": [
+    "Acompanha a hemoglobina, mais ou menos três para um.",
+    "Quando sobe depressa, o plasma está saindo dos vasos, ou falta água."
+   ],
+   "VCM": [
+    "Hemácia pequena é a que não teve hemoglobina para se encher. Falta de ferro é a causa mais comum. Talassemia e inflamação longa vêm depois.",
+    "Hemácia grande: a célula demorou a se dividir, como na falta de B12 ou de folato, ou ganhou membrana, como no álcool e na doença do fígado. Alguns remédios e a tireoide lenta também fazem isso."
+   ],
+   "HCM": [
+    "Cada hemácia leva pouca hemoglobina. Anda junto com o VCM.",
+    "Célula maior leva mais hemoglobina. Anda junto com o VCM."
+   ],
+   "RDW": [
+    "",
+    "Hemácias de tamanhos muito diferentes. Sobe cedo na falta de ferro. No traço de talassemia costuma subir menos, sem separar os dois com certeza."
+   ],
+   "Leucócitos": [
+    "Vírus, remédio e doença da medula baixam. O que diz o risco é o número de neutrófilos: abaixo de 500, com febre, é urgência.",
+    "Infecção, inflamação, corticoide e estresse sobem. O número sozinho não separa vírus de bactéria. Veja qual célula subiu."
+   ],
+   "Neutrófilos": [
+    "A porcentagem engana. Multiplique pelos leucócitos: é o número absoluto que diz o risco.",
+    "Predominam os neutrófilos, como na infecção por bactéria, com corticoide e no estresse."
+   ],
+   "Linfócitos": [
+    "Quase sempre é só a porcentagem cedendo lugar aos neutrófilos.",
+    "Comum em infecção por vírus."
+   ],
+   "Linfócitos atípicos": "São linfócitos reagindo a uma infecção, em geral por vírus. Mononucleose, citomegalovírus, dengue e HIV recente fazem isso.",
+   "Plaquetas": [
+    "Vírus, remédio, baço grande e doença do fígado baixam. Antes de acreditar num número isolado, veja se não são plaquetas grudadas no tubo.",
+    "Sobem como reação: falta de ferro, inflamação, sangramento."
+   ]
+  },
+  "Glicemia de jejum": {
+   "Glicose": [
+    "Em quem usa insulina ou glibenclamida, é o remédio passando do ponto.",
+    "De 100 a 125 em jejum é pré-diabetes. A partir de 126, em duas medidas, é diabetes. Só vale com oito horas sem comer."
+   ]
+  },
+  "Creatinina": {
+   "Creatinina": [
+    "",
+    "O rim filtra menos. Ela demora a subir: quando passa da faixa, boa parte da filtração já se foi. Quem tem pouco músculo disfarça ainda mais."
+   ],
+   "Filtração estimada": [
+    "Abaixo de 60 por mais de três meses é doença renal crônica. Muda a dose de vários remédios e tira o anti-inflamatório de cena.",
+    ""
+   ]
+  },
+  "Sódio": {
+   "Sódio": [
+    "Quase sempre é água demais para o sal que há, e não falta de sal na comida. Hidroclorotiazida e antidepressivos são causas de todo dia. O perigo está na velocidade: quando cai depressa, o cérebro incha.",
+    "Falta água: pouca sede, pouco acesso ou perda."
+   ]
+  },
+  "Potássio": {
+   "Potássio": [
+    "Diurético, vômito, diarreia ou aldosterona demais. Enfraquece o músculo e solta o ritmo do coração.",
+    "Pode parar o coração sem aviso. Losartana, enalapril, espironolactona e rim que filtra pouco são as causas comuns. Hemácia rompida no tubo dá valor falso."
+   ]
+  },
+  "Aldosterona e renina": {
+   "Aldosterona": [
+    "",
+    "Só faz sentido ao lado da renina. Alta com renina baixa, a suprarrenal está produzindo sem ninguém mandar."
+   ],
+   "Renina": [
+    "O rim parou de pedir aldosterona, porque já há sal e volume de sobra. Betabloqueador também baixa.",
+    "O rim está pedindo mais aldosterona. Diurético, losartana e enalapril fazem isso."
+   ]
+  },
+  "TSH": {
+   "TSH": [
+    "Há hormônio da tireoide demais, feito por ela ou tomado em comprimido.",
+    "A hipófise está pedindo mais hormônio. Um valor pouco alto, com T4 livre normal, muitas vezes volta sozinho. Repete-se antes de tratar."
+   ]
+  },
+  "Vitamina B12": {
+   "Vitamina B12": [
+    "Comida sem carne, metformina e omeprazol por anos, ou estômago que não ajuda a absorver.",
+    ""
+   ]
+  },
+  "Ferritina": {
+   "Ferritina": [
+    "É a reserva de ferro. Baixa, fecha a falta de ferro, porque quase nada mais a derruba. Normal, com inflamação, não afasta.",
+    "Sobe com inflamação e com doença do fígado, mesmo sem ferro sobrando."
+   ]
+  },
+  "Perfil lipídico": {
+   "Colesterol total": [
+    "",
+    "Sozinho decide pouco. Olhe o LDL e o risco da pessoa."
+   ],
+   "HDL": [
+    "Marca risco, e não é alvo de remédio.",
+    ""
+   ],
+   "LDL": [
+    "",
+    "A meta depende do risco da pessoa, e não de uma faixa impressa. A partir de 190, pense em doença de família."
+   ],
+   "Triglicerídeos": [
+    "",
+    "Sobem com açúcar, álcool e diabetes descontrolado. A partir de 500, o cuidado passa a ser com o pâncreas."
+   ]
+  },
+  "Albumina": {
+   "Albumina": [
+    "O fígado produz menos, ou o rim e o intestino perdem. Sem ela, a água sai dos vasos e vira inchaço.",
+    ""
+   ]
+  },
+  "Dímero-D": {
+   "Dímero-D": [
+    "",
+    "Só diz que há coágulo sendo desfeito em algum lugar. Sobe com a idade, infecção, gravidez e cirurgia. Normal em quem tem pouca chance, afasta trombose. Alto, não confirma nada."
+   ]
+  },
+  "INR": {
+   "INR": [
+    "Abaixo do alvo, a varfarina ainda não protege.",
+    "Sem anticoagulante, o fígado está fazendo menos fatores de coagulação, ou falta vitamina K."
+   ]
+  },
+  "Enzimas do fígado": {
+   "TGO": [
+    "",
+    "Vem do fígado, e também do músculo. Quando é mais que o dobro da TGP, lembra álcool."
+   ],
+   "TGP": [
+    "",
+    "É a mais própria do fígado. Gordura, hepatite e remédio sobem."
+   ],
+   "Gama-GT": [
+    "",
+    "Sobe com álcool, com alguns remédios e quando a bile não passa. Sozinha não fecha nada."
+   ],
+   "Fosfatase alcalina": [
+    "",
+    "Junto com a gama-GT, aponta para a bile. Sozinha, pode vir do osso."
+   ],
+   "Bilirrubina total": [
+    "",
+    "É o pigmento que deixa a pele amarela. Veja se subiu a direta ou a indireta."
+   ]
+  },
+  "Exame de urina": {
+   "Proteína": "O filtro do rim está deixando passar proteína. Para saber quanto, compara-se com a creatinina na mesma amostra.",
+   "Leucócitos": [
+    "",
+    "Há inflamação em algum ponto do caminho da urina. Sem sintoma, não é motivo de antibiótico."
+   ],
+   "Hemácias": [
+    "",
+    "Pode vir do rim, do canal ou da bexiga. Infecção e cálculo são comuns. Se continua sem explicação, investiga-se."
+   ],
+   "Bactérias": "Sem sintoma e sem leucócitos, costuma ser contaminação da coleta.",
+   "Nitrito": "Muitas bactérias do intestino transformam nitrato em nitrito. Positivo fala a favor de infecção. Negativo não afasta."
+  },
+  "Urocultura": {
+   "Crescimento": "Com sintoma, confirma quem é a bactéria. Sem sintoma, só se trata na gravidez ou antes de mexer na via urinária.",
+   "Contagem": "Mais de 100 mil é o corte clássico. Com sintoma, menos que isso também pode valer."
+  },
+  "Proteína e creatinina na urina": {
+   "Proteína por creatinina": [
+    "",
+    "A partir de 3,5 o filtro do rim perde proteína em quantidade: é a faixa nefrótica, que incha."
+   ]
+  },
+  "Teste para dengue": {
+   "Antígeno NS1": "É uma proteína do próprio vírus, e aparece nos primeiros dias. Negativo não afasta."
+  },
+  "Teste molecular para tuberculose": {
+   "Material": "Saliva não serve, e um negativo aqui não vale. Pede-se outra amostra, de manhã, vinda do fundo do peito.",
+   "DNA do bacilo": "Confirma tuberculose. Começa o tratamento, a notificação e a busca de quem mora junto."
+  },
+  "Carga viral do HIV": {
+   "Cópias por mL": "Há vírus no sangue. Alta com anticorpo negativo é infecção recente, na janela em que o teste rápido ainda não enxerga."
+  },
+  "Teste molecular de gonococo e clamídia": {
+   "Gonococo": "Trata-se a pessoa e quem teve relação com ela, e pesquisam-se as outras infecções.",
+   "Clamídia": "Trata-se a pessoa e quem teve relação com ela. Costuma vir junto com o gonococo."
+  },
+  "Pesquisa de H. pylori": {
+   "Antígeno nas fezes": "Mostra infecção de agora. Omeprazol e antibiótico recentes podem esconder."
+  },
+  "Toxina do C. difficile": {
+   "Toxinas A e B": "A toxina é o que faz a diarreia. O antibiótico recente abriu espaço para a bactéria."
+  },
+  "Teste de gravidez": {
+   "Beta-hCG": "Muda os remédios permitidos, os exames e a lista de causas de dor na barriga."
+  },
+  "ECG": {
+   "Ritmo": "Procure uma onda P antes de cada QRS e veja se o intervalo se repete. Sem P e sem regra, o átrio fibrila. Batida adiantada e solta é comum em coração normal.",
+   "Frequência": [
+    "Remédio que freia, treino ou doença do sistema elétrico.",
+    "Acima de 100 em repouso, procure a causa: dor, febre, anemia, falta de volume, tireoide."
+   ],
+   "QT corrigido": [
+    "",
+    "O coração demora para se recarregar. Potássio baixo, antidepressivos, antipsicóticos e alguns antibióticos alongam, e somados podem soltar uma arritmia grave."
+   ],
+   "Ondas Q": "Largas, em derivações vizinhas, marcam músculo que morreu. Fundas e finas podem ser um septo grosso.",
+   "Voltagem": "Pode ser músculo grosso, ou só uma parede de peito fina. O eco responde.",
+   "Segmento ST": "Rebaixado fala de falta de sangue no músculo ou de ventrículo grosso. Só vale ao lado da história.",
+   "Onda T": "Invertida ou achatada tem várias causas: falta de sangue no músculo, ventrículo grosso, potássio baixo."
+  },
+  "MAPA de 24 horas": {
+   "Média de 24 horas": "A média de 24 horas tira o susto do consultório e mostra a noite. É a medida que mais se parece com a pressão de todo dia.",
+   "Média acordado": "É a pressão do dia a dia, longe do consultório.",
+   "Média dormindo": "A pressão da noite é a que mais se liga a infarto e AVC.",
+   "Menor valor": "Compare a hora com a dos remédios e com o que a pessoa sentiu.",
+   "Queda no sono": "Dormindo, a pressão devia cair 10% ou mais. Quando não cai, pense em apneia, rim, diabetes e remédio que não dura a noite."
+  },
+  "Ecocardiograma": {
+   "Fração de ejeção": [
+    "A cada batida o ventrículo manda embora menos sangue do que devia. Até 40%, há remédios que prolongam a vida.",
+    ""
+   ],
+   "Septo": [
+    "",
+    "Parede grossa. Pressão alta por anos engrossa por igual. Quando só o septo engrossa muito, a doença pode ser do próprio músculo."
+   ],
+   "Átrio esquerdo": [
+    "",
+    "Cresce quando passa anos enchendo um ventrículo duro ou recebendo sangue de volta. Átrio grande fibrila com mais facilidade."
+   ]
+  },
+  "Índice tornozelo-braço": {
+   "Perna direita": [
+    "A pressão no pé é menor que a do braço: há uma artéria estreita no caminho. Até 0,90 confirma, e abaixo de 0,40 a perna corre risco.",
+    "Artéria dura demais para o manguito apertar, comum no diabetes. O índice deixa de valer."
+   ],
+   "Perna esquerda": [
+    "A pressão no pé é menor que a do braço: há uma artéria estreita no caminho. Até 0,90 confirma, e abaixo de 0,40 a perna corre risco.",
+    "Artéria dura demais para o manguito apertar, comum no diabetes. O índice deixa de valer."
+   ]
+  },
+  "Polissonografia": {
+   "Pausas por hora": [
+    "",
+    "De 5 a 14 é leve, de 15 a 29 é moderada, e 30 ou mais é grave."
+   ],
+   "Menor saturação": [
+    "Cada pausa derruba o oxigênio e solta adrenalina. É o elo entre a apneia e a pressão alta.",
+    ""
+   ],
+   "Eficiência do sono": [
+    "É quanto do tempo na cama foi sono de verdade.",
+    ""
+   ]
+  },
+  "Espirometria": {
+   "VEF1/CVF depois da bombinha": [
+    "Abaixo de 0,70 mesmo depois da bombinha, o ar tem dificuldade de sair, e isso não volta ao normal.",
+    ""
+   ],
+   "VEF1, do previsto": [
+    "Diz o tamanho da obstrução. De 50% a 79% é moderada, de 30% a 49% é grave.",
+    ""
+   ],
+   "CVF, do previsto": [
+    "Cabe menos ar no pulmão, ou ele não consegue esvaziar.",
+    ""
+   ],
+   "Resposta à bombinha": "Ganhar 12% e 200 mL ou mais é resposta de verdade. Fala a favor de asma, sem afastar DPOC."
+  }
+ },
+ "lidos": {
+  "Hemograma": {
+   "hemoglobina 13,1 g/dL (referência 12 a 16).": {
+    "v": {
+     "Hemoglobina": "13,1"
+    }
+   },
+   "hemoglobina 15,4 g/dL (referência 13 a 17).": {
+    "v": {
+     "Hemoglobina": "15,4"
+    }
+   },
+   "hemoglobina 12,6 g/dL (referência 12 a 16).": {
+    "v": {
+     "Hemoglobina": "12,6"
+    }
+   },
+   "hemoglobina 8,2 g/dL (referência 12 a 16).": {
+    "v": {
+     "Hemoglobina": "8,2",
+     "VCM": "78",
+     "RDW": "16,8",
+     "Plaquetas": "412"
+    }
+   },
+   "hemoglobina 11,4 g/dL (referência 12 a 16).": {
+    "v": {
+     "Hemoglobina": "11,4",
+     "VCM": "84"
+    }
+   },
+   "hematócrito 45%, plaquetas 141 mil (referência 150 a 450 mil).": {
+    "v": {
+     "Hematócrito": "45",
+     "Plaquetas": "141",
+     "Leucócitos": "3.400"
+    }
+   },
+   "hematócrito 42%, plaquetas 148 mil (referência 150 a 450 mil).": {
+    "v": {
+     "Hematócrito": "42",
+     "Plaquetas": "148"
+    }
+   },
+   "hematócrito 51%, plaquetas 48 mil (referência 150 a 450 mil).": {
+    "notas": {
+     "Hematócrito": "Subiu de 45% para 51%. Ainda cabe na faixa, e é a subida que mostra o plasma saindo dos vasos."
+    },
+    "v": {
+     "Hematócrito": "*51",
+     "Plaquetas": "48",
+     "Leucócitos": "2.900"
+    }
+   },
+   "hematócrito 48%, plaquetas 104 mil (referência 150 a 450 mil).": {
+    "notas": {
+     "Hematócrito": "Cabe na faixa. O que importa é ter subido."
+    },
+    "v": {
+     "Hematócrito": "*48",
+     "Plaquetas": "104"
+    }
+   },
+   "hematócrito 44%, plaquetas 128 mil (referência 150 a 450 mil).": {
+    "v": {
+     "Hematócrito": "44",
+     "Plaquetas": "128",
+     "Leucócitos": "3.100"
+    }
+   },
+   "hematócrito 43%, plaquetas 112 mil (referência 150 a 450 mil).": {
+    "v": {
+     "Hematócrito": "43",
+     "Plaquetas": "112"
+    }
+   },
+   "hemoglobina 11,6 g/dL (na gestação, a partir de 11).": {
+    "notas": {
+     "Hemoglobina": "A faixa impressa é a de quem não está grávida. Na gestação, o limite é 11.",
+     "Hematócrito": "Cai na gestação, porque o plasma aumenta mais que as hemácias."
+    },
+    "v": {
+     "Hemoglobina": "=11,6",
+     "Hematócrito": "=34,6"
+    }
+   },
+   "linfócitos atípicos de 18%, hemoglobina 13,2 g/dL (referência 12 a 16).": {
+    "v": {
+     "Hemoglobina": "13,2",
+     "Linfócitos": "52",
+     "Neutrófilos": "38",
+     "Linfócitos atípicos": "18%"
+    },
+    "extra": [
+     [
+      "Linfócitos atípicos",
+      "ausentes"
+     ]
+    ]
+   },
+   "leucócitos 3.200 por mm³ (referência 4.000 a 11.000), plaquetas 138 mil (referência 150 a 450 mil).": {
+    "v": {
+     "Leucócitos": "3.200",
+     "Linfócitos": "18",
+     "Plaquetas": "138"
+    }
+   },
+   "hemoglobina 13,4 g/dL (referência 12 a 16).": {
+    "notas": {
+     "RDW": "Um pouco fora, com todo o resto no lugar. A faixa é feita para deixar de fora um em cada vinte saudáveis."
+    },
+    "v": {
+     "Hemoglobina": "13,4",
+     "RDW": "=15,3"
+    }
+   },
+   "hemoglobina 10,1 g/dL (referência 12 a 16).": {
+    "v": {
+     "Hemoglobina": "10,1",
+     "VCM": "76",
+     "RDW": "17,1"
+    }
+   },
+   "hemoglobina 8,4 g/dL (referência 12 a 16).": {
+    "v": {
+     "Hemoglobina": "8,4",
+     "VCM": "71",
+     "RDW": "18,6",
+     "Plaquetas": "438"
+    }
+   },
+   "hemoglobina 14,6 g/dL (referência 13 a 17).": {
+    "v": {
+     "Hemoglobina": "14,6"
+    }
+   },
+   "hemoglobina 15,1 g/dL (referência 13 a 17).": {
+    "notas": {
+     "Leucócitos": "Pouco acima, sem febre nem queixa que aponte infecção. Fumo e café da manhã corrido também fazem isso."
+    },
+    "v": {
+     "Hemoglobina": "15,1",
+     "Leucócitos": "=11.200"
+    }
+   },
+   "hemoglobina 13,0 g/dL (referência 12 a 16).": {
+    "v": {
+     "Hemoglobina": "13,0"
+    }
+   },
+   "14.200 leucócitos por mm³ (referência 4.000 a 11.000).": {
+    "notas": {
+     "Linfócitos": "A porcentagem cai porque os neutrófilos subiram."
+    },
+    "v": {
+     "Leucócitos": "14.200",
+     "Neutrófilos": "82",
+     "Linfócitos": "=12"
+    }
+   },
+   "leucócitos 17 mil (referência 4 a 11 mil).": {
+    "notas": {
+     "Linfócitos": "A porcentagem cai porque os neutrófilos subiram."
+    },
+    "v": {
+     "Leucócitos": "17.000",
+     "Neutrófilos": "86",
+     "Linfócitos": "=9"
+    }
+   },
+   "hemoglobina 11,2 g/dL (referência 12 a 16).": {
+    "v": {
+     "Hemoglobina": "11,2",
+     "VCM": "82"
+    }
+   },
+   "normal.": {
+    "v": {}
+   },
+   "leucócitos 14.200 (referência 4 a 11 mil).": {
+    "notas": {
+     "Linfócitos": "A porcentagem cai porque os neutrófilos subiram."
+    },
+    "v": {
+     "Leucócitos": "14.200",
+     "Neutrófilos": "84",
+     "Linfócitos": "=11"
+    }
+   },
+   "plaquetas 92 mil (referência 150 a 400 mil).": {
+    "notas": {
+     "Hemoglobina": "Um pouco abaixo. As plaquetas e o tamanho das hemácias dizem mais."
+    },
+    "v": {
+     "Plaquetas": "92",
+     "VCM": "101",
+     "Hemoglobina": "=12,7"
+    }
+   },
+   "hemoglobina 9,2 g/dL (referência 12 a 16).": {
+    "v": {
+     "Hemoglobina": "9,2",
+     "VCM": "87",
+     "Leucócitos": "10.200"
+    }
+   },
+   "hemoglobina 8,2 g/dL, hemácias pequenas (referência 12 a 16).": {
+    "v": {
+     "Hemoglobina": "8,2",
+     "VCM": "68",
+     "RDW": "18,9",
+     "Plaquetas": "431"
+    }
+   },
+   "hemoglobina 10,6 g/dL (referência 12 a 16).": {
+    "v": {
+     "Hemoglobina": "10,6",
+     "VCM": "77",
+     "RDW": "20,4"
+    }
+   },
+   "hemoglobina 7,9 g/dL, hemácias pequenas (referência 12 a 16).": {
+    "v": {
+     "Hemoglobina": "7,9",
+     "VCM": "67",
+     "RDW": "19,2",
+     "Plaquetas": "446"
+    }
+   },
+   "hemoglobina 8,5 g/dL, hemácias pequenas (referência 12 a 16).": {
+    "v": {
+     "Hemoglobina": "8,5",
+     "VCM": "69",
+     "RDW": "18,8",
+     "Plaquetas": "424"
+    }
+   },
+   "hemoglobina 10,9 g/dL (referência 12 a 16).": {
+    "v": {
+     "Hemoglobina": "10,9",
+     "VCM": "78",
+     "RDW": "21,0"
+    }
+   },
+   "hemoglobina 7,4 g/dL, hemácias pequenas (referência 12 a 16).": {
+    "v": {
+     "Hemoglobina": "7,4",
+     "VCM": "65",
+     "RDW": "19,9",
+     "Plaquetas": "458"
+    }
+   },
+   "hemoglobina 14,4 g/dL (referência 13 a 17), plaquetas 231 mil (referência 150 a 450).": {
+    "v": {
+     "Hemoglobina": "14,4",
+     "Plaquetas": "231"
+    }
+   },
+   "hemoglobina 14,6 g/dL (referência 13 a 17), plaquetas 236 mil (referência 150 a 450).": {
+    "v": {
+     "Hemoglobina": "14,6",
+     "Plaquetas": "236"
+    }
+   },
+   "hemoglobina 9,8 g/dL (referência 13 a 17), plaquetas 228 mil.": {
+    "v": {
+     "Hemoglobina": "9,8",
+     "Plaquetas": "228",
+     "VCM": "89"
+    }
+   },
+   "leucócitos 16.400 (referência 4.000 a 11.000), hemoglobina 13,0 g/dL.": {
+    "notas": {
+     "Linfócitos": "A porcentagem cai porque os neutrófilos subiram."
+    },
+    "v": {
+     "Leucócitos": "16.400",
+     "Neutrófilos": "85",
+     "Linfócitos": "=10",
+     "Hemoglobina": "13,0"
+    }
+   },
+   "hemoglobina 12,8 g/dL, glóbulos vermelhos grandes (VCM 104 fL, referência 80 a 100). Plaquetas 138 mil.": {
+    "notas": {
+     "Hemoglobina": "Quase no limite. O tamanho das hemácias é que chama atenção."
+    },
+    "v": {
+     "Hemoglobina": "=12,8",
+     "VCM": "104",
+     "Plaquetas": "138"
+    }
+   },
+   "plaquetas 88 mil. Observação: agregados de plaquetas na lâmina.": {
+    "obs": "Agregados de plaquetas vistos na lâmina. A contagem da máquina pode estar abaixo da real.",
+    "v": {
+     "Hemoglobina": "13,8",
+     "Plaquetas": "88"
+    }
+   },
+   "hemoglobina 13,8 g/dL, plaquetas 226 mil. Colhido em tubo com citrato.": {
+    "obs": "Plaquetas contadas em tubo com citrato. Sem agregados.",
+    "v": {
+     "Hemoglobina": "13,8",
+     "Plaquetas": "226"
+    }
+   }
+  },
+  "Glicemia de jejum": {
+   "88 mg/dL (referência 70 a 99).": {
+    "jejum": 10,
+    "v": {
+     "Glicose": "88"
+    }
+   },
+   "96 mg/dL (referência 70 a 99).": {
+    "jejum": 10,
+    "v": {
+     "Glicose": "96"
+    }
+   },
+   "92 mg/dL (referência 70 a 99).": {
+    "jejum": 10,
+    "v": {
+     "Glicose": "92"
+    }
+   },
+   "97 mg/dL (referência 70 a 99).": {
+    "jejum": 10,
+    "v": {
+     "Glicose": "97"
+    }
+   },
+   "198 mg/dL (referência 70 a 99).": {
+    "jejum": 10,
+    "v": {
+     "Glicose": "198"
+    }
+   },
+   "151 mg/dL (referência 70 a 99).": {
+    "jejum": 10,
+    "v": {
+     "Glicose": "151"
+    }
+   },
+   "94 mg/dL (referência até 99).": {
+    "jejum": 10,
+    "v": {
+     "Glicose": "94"
+    }
+   },
+   "86 mg/dL (referência até 99).": {
+    "jejum": 10,
+    "v": {
+     "Glicose": "86"
+    }
+   },
+   "110 mg/dL (referência 70 a 99).": {
+    "jejum": 11,
+    "v": {
+     "Glicose": "110"
+    }
+   },
+   "121 mg/dL (referência 70 a 99). Jejum informado: 2 horas.": {
+    "jejum": 2,
+    "v": {
+     "Glicose": "121"
+    }
+   }
+  },
+  "Creatinina": {
+   "1,0 mg/dL (referência 0,7 a 1,3).": {
+    "v": {
+     "Creatinina": "1,0"
+    }
+   },
+   "0,8 mg/dL (referência 0,6 a 1,1).": {
+    "v": {
+     "Creatinina": "0,8"
+    }
+   },
+   "1,5 mg/dL (referência 0,7 a 1,3).": {
+    "v": {
+     "Creatinina": "1,5"
+    }
+   },
+   "1,1 mg/dL (referência 0,7 a 1,3).": {
+    "v": {
+     "Creatinina": "1,1"
+    }
+   },
+   "1,3 mg/dL (referência 0,7 a 1,3).": {
+    "v": {
+     "Creatinina": "1,3"
+    }
+   },
+   "2,3 mg/dL (referência 0,7 a 1,3).": {
+    "v": {
+     "Creatinina": "2,3"
+    }
+   },
+   "0,8 mg/dL (referência 0,5 a 1,1).": {
+    "v": {
+     "Creatinina": "0,8"
+    }
+   },
+   "1,1 mg/dL (referência 0,7 a 1,2).": {
+    "v": {
+     "Creatinina": "1,1"
+    }
+   },
+   "1,2 mg/dL (referência 0,7 a 1,2).": {
+    "v": {
+     "Creatinina": "1,2"
+    }
+   },
+   "0,9 mg/dL (referência 0,7 a 1,2).": {
+    "v": {
+     "Creatinina": "0,9"
+    }
+   },
+   "1,6 mg/dL (referência 0,7 a 1,2).": {
+    "v": {
+     "Creatinina": "1,6"
+    }
+   },
+   "1,7 mg/dL (referência 0,7 a 1,2).": {
+    "v": {
+     "Creatinina": "1,7"
+    }
+   },
+   "1,5 mg/dL (referência 0,7 a 1,2).": {
+    "v": {
+     "Creatinina": "1,5"
+    }
+   },
+   "1,3 mg/dL (referência 0,7 a 1,2).": {
+    "v": {
+     "Creatinina": "1,3"
+    }
+   },
+   "0,9 mg/dL (referência 0,7 a 1,3).": {
+    "v": {
+     "Creatinina": "0,9"
+    }
+   },
+   "0,9 mg/dL (referência 0,5 a 1,1).": {
+    "v": {
+     "Creatinina": "0,9"
+    }
+   },
+   "1,3 mg/dL (referência 0,6 a 1,1).": {
+    "v": {
+     "Creatinina": "1,3"
+    }
+   },
+   "1,9 mg/dL. Antes, 1,1 (referência 0,7 a 1,2).": {
+    "v": {
+     "Creatinina": "1,9"
+    }
+   }
+  },
+  "Sódio": {
+   "134 mEq/L (referência 135 a 145).": {
+    "v": {
+     "Sódio": "134"
+    }
+   },
+   "135 mEq/L (referência 135 a 145).": {
+    "v": {
+     "Sódio": "135"
+    }
+   },
+   "136 mEq/L (referência 135 a 145).": {
+    "v": {
+     "Sódio": "136"
+    }
+   },
+   "131 mEq/L (referência 135 a 145).": {
+    "v": {
+     "Sódio": "131"
+    }
+   },
+   "121 mEq/L (referência 135 a 145).": {
+    "v": {
+     "Sódio": "121"
+    }
+   },
+   "138 mEq/L (referência 135 a 145).": {
+    "v": {
+     "Sódio": "138"
+    }
+   },
+   "127 mEq/L (referência 135 a 145).": {
+    "v": {
+     "Sódio": "127"
+    }
+   },
+   "137 mEq/L (referência 135 a 145).": {
+    "v": {
+     "Sódio": "137"
+    }
+   },
+   "124 mEq/L (referência 135 a 145).": {
+    "v": {
+     "Sódio": "124"
+    }
+   },
+   "116 mEq/L (referência 135 a 145).": {
+    "v": {
+     "Sódio": "116"
+    }
+   },
+   "139 mEq/L (referência 135 a 145).": {
+    "v": {
+     "Sódio": "139"
+    }
+   }
+  },
+  "Potássio": {
+   "4,2 mEq/L (referência 3,5 a 5,0).": {
+    "v": {
+     "Potássio": "4,2"
+    }
+   },
+   "3,6 mEq/L (referência 3,5 a 5,0).": {
+    "v": {
+     "Potássio": "3,6"
+    }
+   },
+   "5,1 mEq/L (referência 3,5 a 5,0).": {
+    "v": {
+     "Potássio": "5,1"
+    }
+   },
+   "4,4 mEq/L (referência 3,5 a 5,0).": {
+    "v": {
+     "Potássio": "4,4"
+    }
+   },
+   "4,8 mEq/L (referência 3,5 a 5,0).": {
+    "v": {
+     "Potássio": "4,8"
+    }
+   },
+   "5,8 mEq/L (referência 3,5 a 5,0).": {
+    "v": {
+     "Potássio": "5,8"
+    }
+   },
+   "4,3 mEq/L (referência 3,5 a 5,1).": {
+    "v": {
+     "Potássio": "4,3"
+    }
+   },
+   "3,2 mEq/L (referência 3,5 a 5,1).": {
+    "v": {
+     "Potássio": "3,2"
+    }
+   },
+   "4,6 mEq/L (referência 3,5 a 5,1).": {
+    "v": {
+     "Potássio": "4,6"
+    }
+   },
+   "5,4 mEq/L (referência 3,5 a 5,1).": {
+    "v": {
+     "Potássio": "5,4"
+    }
+   },
+   "5,9 mEq/L (referência 3,5 a 5,1).": {
+    "v": {
+     "Potássio": "5,9"
+    }
+   },
+   "4,3 mmol/L (referência 3,5 a 5,0).": {
+    "v": {
+     "Potássio": "4,3"
+    }
+   },
+   "2,9 mmol/L (referência 3,5 a 5,0).": {
+    "v": {
+     "Potássio": "2,9"
+    }
+   },
+   "3,6 mmol/L (referência 3,5 a 5,0).": {
+    "v": {
+     "Potássio": "3,6"
+    }
+   },
+   "3,5 mmol/L (referência 3,5 a 5,0).": {
+    "v": {
+     "Potássio": "3,5"
+    }
+   },
+   "2,8 mmol/L (referência 3,5 a 5,0).": {
+    "v": {
+     "Potássio": "2,8"
+    }
+   },
+   "2,4 mmol/L (referência 3,5 a 5,0).": {
+    "v": {
+     "Potássio": "2,4"
+    }
+   },
+   "4,2 mmol/L (referência 3,5 a 5,0).": {
+    "v": {
+     "Potássio": "4,2"
+    }
+   },
+   "3,2 mEq/L (referência 3,5 a 5,0).": {
+    "v": {
+     "Potássio": "3,2"
+    }
+   },
+   "6,1 mEq/L (referência 3,5 a 5,1). Observação: amostra com hemólise.": {
+    "obs": "Amostra com hemólise moderada. O potássio pode estar acima do real.",
+    "v": {
+     "Potássio": "6,1"
+    }
+   },
+   "5,8 mEq/L (referência 3,5 a 5,1). Observação: amostra com hemólise.": {
+    "obs": "Amostra com hemólise moderada. O potássio pode estar acima do real.",
+    "v": {
+     "Potássio": "5,8"
+    }
+   }
+  },
+  "TSH": {
+   "2,3 mUI/L (referência 0,4 a 4,5).": {
+    "v": {
+     "TSH": "2,3"
+    }
+   },
+   "2,1 mUI/L (referência 0,4 a 4,5).": {
+    "v": {
+     "TSH": "2,1"
+    }
+   },
+   "3,1 mUI/L (referência 0,4 a 4,5).": {
+    "v": {
+     "TSH": "3,1"
+    }
+   },
+   "1,8 mUI/L (referência 0,4 a 4,5).": {
+    "v": {
+     "TSH": "1,8"
+    }
+   },
+   "2,1 mUI/L (referência 0,4 a 4).": {
+    "v": {
+     "TSH": "2,1"
+    }
+   },
+   "2,0 mUI/L (referência 0,4 a 4,5).": {
+    "v": {
+     "TSH": "2,0"
+    }
+   },
+   "2,2 mUI/L (referência 0,4 a 4,5).": {
+    "v": {
+     "TSH": "2,2"
+    }
+   },
+   "2,4 mUI/L (referência 0,4 a 4,5).": {
+    "v": {
+     "TSH": "2,4"
+    }
+   },
+   "1,9 mUI/L (referência 0,4 a 4,5).": {
+    "v": {
+     "TSH": "1,9"
+    }
+   },
+   "5,9 mUI/L (referência 0,4 a 4,5).": {
+    "v": {
+     "TSH": "5,9"
+    }
+   }
+  },
+  "Vitamina B12": {
+   "410 pg/mL (referência 200 a 900).": {
+    "v": {
+     "Vitamina B12": "410"
+    }
+   }
+  },
+  "Ferritina": {
+   "6 ng/mL (referência 15 a 150).": {
+    "v": {
+     "Ferritina": "6"
+    }
+   }
+  },
+  "Litemia": {
+   "0,8 mEq/L (referência 0,6 a 1,2).": {
+    "obs": "Colhido 12 horas depois da última dose.",
+    "notas": {
+     "Lítio": "Dentro da faixa de quem toma."
+    },
+    "v": {
+     "Lítio": "=0,8 mEq/L"
+    }
+   }
+  },
+  "Albumina": {
+   "1,9 g/dL (referência 3,5 a 5,0).": {
+    "v": {
+     "Albumina": "1,9"
+    }
+   },
+   "2,6 g/dL (referência 3,5 a 5,2).": {
+    "v": {
+     "Albumina": "2,6"
+    }
+   }
+  },
+  "Dímero-D": {
+   "aumentado.": {
+    "v": {
+     "Dímero-D": "1.840"
+    }
+   }
+  },
+  "Proteína e creatinina na urina": {
+   "7,8 g de proteína por g de creatinina (até 0,2).": {
+    "v": {
+     "Proteína por creatinina": "7,8"
+    }
+   }
+  },
+  "Perfil lipídico": {
+   "colesterol total de 340 mg/dL.": {
+    "v": {
+     "Colesterol total": "340",
+     "HDL": "52",
+     "LDL": "240",
+     "Triglicerídeos": "240"
+    }
+   },
+   "LDL 162 mg/dL.": {
+    "v": {
+     "Colesterol total": "240",
+     "HDL": "42",
+     "LDL": "162",
+     "Triglicerídeos": "180"
+    }
+   }
+  },
+  "INR": {
+   "2,4 (alvo de 2 a 3).": {
+    "ref": {
+     "INR": [
+      2,
+      3,
+      "alvo de 2 a 3"
+     ]
+    },
+    "v": {
+     "INR": "2,4"
+    }
+   },
+   "1,6 (alvo de 2 a 3).": {
+    "ref": {
+     "INR": [
+      2,
+      3,
+      "alvo de 2 a 3"
+     ]
+    },
+    "v": {
+     "INR": "1,6"
+    }
+   },
+   "1,6 (referência 0,8 a 1,2).": {
+    "v": {
+     "INR": "1,6"
+    }
+   }
+  },
+  "Enzimas do fígado": {
+   "TGO 24 U/L, TGP 27 U/L (referência até 40).": {
+    "v": {
+     "TGO": "24",
+     "TGP": "27"
+    }
+   },
+   "gama-GT 212 U/L (referência até 60). TGO 88 e TGP 41 U/L (referência até 40).": {
+    "v": {
+     "TGO": "88",
+     "TGP": "41",
+     "Gama-GT": "212"
+    }
+   }
+  },
+  "Exame de urina": {
+   "sem leucócitos nem nitrito.": {
+    "v": {}
+   },
+   "sem proteína nem sangue.": {
+    "v": {}
+   },
+   "sem sinais de infecção.": {
+    "v": {}
+   },
+   "sem alterações.": {
+    "v": {}
+   },
+   "proteína 4+, sem sangue nem leucócitos.": {
+    "v": {
+     "Proteína": "4+"
+    }
+   },
+   "leucócitos numerosos, nitrito negativo.": {
+    "v": {
+     "Leucócitos": "60",
+     "Bactérias": "Numerosas",
+     "Hemácias": "8"
+    }
+   },
+   "leucócitos numerosos, nitrito positivo.": {
+    "v": {
+     "Leucócitos": "80",
+     "Bactérias": "Numerosas",
+     "Nitrito": "Positivo",
+     "Hemácias": "6"
+    }
+   },
+   "leucócitos e nitrito presentes.": {
+    "notas": {
+     "Leucócitos": "Quer dizer bactéria na urina. Sem sintoma de urina, na idade dela, isso não é doença.",
+     "Bactérias": "Quer dizer bactéria na urina. Sem sintoma de urina, na idade dela, isso não é doença.",
+     "Nitrito": "Quer dizer bactéria na urina. Sem sintoma de urina, na idade dela, isso não é doença."
+    },
+    "v": {
+     "Leucócitos": "=22",
+     "Bactérias": "=Numerosas",
+     "Nitrito": "=Positivo"
+    }
+   }
+  },
+  "Urocultura": {
+   "Escherichia coli, mais de 100 mil colônias. Sensível a nitrofurantoína, fosfomicina e ciprofloxacino. Resistente a sulfametoxazol com trimetoprima.": {
+    "v": {
+     "Crescimento": "Escherichia coli",
+     "Contagem": "mais de 100 mil UFC/mL"
+    },
+    "extra": [
+     [
+      "Contagem",
+      "até 10 mil"
+     ],
+     [
+      "Nitrofurantoína",
+      ""
+     ],
+     [
+      "Fosfomicina",
+      ""
+     ],
+     [
+      "Ciprofloxacino",
+      ""
+     ],
+     [
+      "Sulfametoxazol com trimetoprima",
+      ""
+     ]
+    ],
+    "s": [
+     "Nitrofurantoína",
+     "Fosfomicina",
+     "Ciprofloxacino"
+    ],
+    "re": [
+     "Sulfametoxazol com trimetoprima"
+    ]
+   },
+   "Escherichia coli, mais de 100 mil colônias. Sensível a nitrofurantoína, fosfomicina e ciprofloxacino. Resistente a ampicilina.": {
+    "v": {
+     "Crescimento": "Escherichia coli",
+     "Contagem": "mais de 100 mil UFC/mL"
+    },
+    "extra": [
+     [
+      "Contagem",
+      "até 10 mil"
+     ],
+     [
+      "Nitrofurantoína",
+      ""
+     ],
+     [
+      "Fosfomicina",
+      ""
+     ],
+     [
+      "Ciprofloxacino",
+      ""
+     ],
+     [
+      "Ampicilina",
+      ""
+     ]
+    ],
+    "s": [
+     "Nitrofurantoína",
+     "Fosfomicina",
+     "Ciprofloxacino"
+    ],
+    "re": [
+     "Ampicilina"
+    ]
+   },
+   "Escherichia coli, mais de 100 mil colônias. Sensível a ciprofloxacino e ceftriaxona. Resistente a sulfametoxazol com trimetoprima.": {
+    "v": {
+     "Crescimento": "Escherichia coli",
+     "Contagem": "mais de 100 mil UFC/mL"
+    },
+    "extra": [
+     [
+      "Contagem",
+      "até 10 mil"
+     ],
+     [
+      "Ciprofloxacino",
+      ""
+     ],
+     [
+      "Ceftriaxona",
+      ""
+     ],
+     [
+      "Sulfametoxazol com trimetoprima",
+      ""
+     ]
+    ],
+    "s": [
+     "Ciprofloxacino",
+     "Ceftriaxona"
+    ],
+    "re": [
+     "Sulfametoxazol com trimetoprima"
+    ]
+   },
+   "Escherichia coli, mais de 100 mil colônias. Sensível a cefalexina, nitrofurantoína e fosfomicina.": {
+    "v": {
+     "Crescimento": "Escherichia coli",
+     "Contagem": "mais de 100 mil UFC/mL"
+    },
+    "extra": [
+     [
+      "Contagem",
+      "até 10 mil"
+     ],
+     [
+      "Cefalexina",
+      ""
+     ],
+     [
+      "Nitrofurantoína",
+      ""
+     ],
+     [
+      "Fosfomicina",
+      ""
+     ]
+    ],
+    "s": [
+     "Cefalexina",
+     "Nitrofurantoína",
+     "Fosfomicina"
+    ],
+    "re": []
+   },
+   "Escherichia coli, mais de 100 mil colônias. Resistente a ciprofloxacino.": {
+    "v": {
+     "Crescimento": "=Escherichia coli",
+     "Contagem": "=mais de 100 mil UFC/mL"
+    },
+    "extra": [
+     [
+      "Contagem",
+      "até 10 mil"
+     ],
+     [
+      "Nitrofurantoína",
+      ""
+     ],
+     [
+      "Fosfomicina",
+      ""
+     ],
+     [
+      "Ciprofloxacino",
+      ""
+     ]
+    ],
+    "s": [
+     "Nitrofurantoína",
+     "Fosfomicina"
+    ],
+    "re": [
+     "Ciprofloxacino"
+    ],
+    "notas": {
+     "Crescimento": "Cresceu, e não há sintoma de urina. Tratar não ajuda, e escolhe a próxima bactéria.",
+     "Contagem": "Muita bactéria não é o mesmo que doença."
+    }
+   },
+   "flora mista, abaixo de 10 mil colônias.": {
+    "obs": "Sugere contaminação da coleta. Sem antibiograma.",
+    "notas": {
+     "Crescimento": "Muitos tipos em pouca quantidade é pele que caiu no pote, e não infecção."
+    },
+    "v": {
+     "Crescimento": "=Três tipos de bactéria",
+     "Contagem": "abaixo de 10 mil UFC/mL"
+    },
+    "extra": [
+     [
+      "Contagem",
+      "até 10 mil"
+     ]
+    ],
+    "s": [
+     "Contagem"
+    ]
+   }
+  },
+  "Teste para dengue": {
+   "positivo.": {
+    "v": {
+     "Antígeno NS1": "Reagente"
+    }
+   }
+  },
+  "Teste molecular para tuberculose": {
+   "não detectado. Pouco escarro.": {
+    "obs": "Material insuficiente. Um resultado negativo aqui não afasta a doença.",
+    "v": {
+     "Material": "Saliva, pouco escarro"
+    }
+   }
+  },
+  "Carga viral do HIV": {
+   "detectável, 1.200.000 cópias por mL.": {
+    "v": {
+     "Cópias por mL": "1.200.000"
+    }
+   }
+  },
+  "Teste molecular de gonococo e clamídia": {
+   "gonococo detectado. Clamídia detectada.": {
+    "v": {
+     "Gonococo": "Detectado",
+     "Clamídia": "Detectada"
+    }
+   },
+   "gonococo não detectado. Clamídia detectada.": {
+    "v": {
+     "Clamídia": "Detectada"
+    }
+   },
+   "gonococo detectado. Clamídia não detectada.": {
+    "v": {
+     "Gonococo": "Detectado"
+    }
+   }
+  },
+  "Pesquisa de H. pylori": {
+   "positiva.": {
+    "v": {
+     "Antígeno nas fezes": "Positivo"
+    }
+   }
+  },
+  "Toxina do C. difficile": {
+   "presente.": {
+    "v": {
+     "Toxinas A e B": "Detectadas"
+    }
+   }
+  },
+  "Teste de gravidez": {
+   "positivo.": {
+    "v": {
+     "Beta-hCG": "Positivo"
+    }
+   }
+  },
+  "ECG": {
+   "ritmo sinusal, QRS 92 ms, QTc 430 ms (referência: QRS até 100, QTc até 460).": {
+    "v": {
+     "QRS": "92",
+     "QT corrigido": "430"
+    }
+   },
+   "onda Q em D3 e aVF, segmento ST na linha de base.": {
+    "v": {
+     "Ondas Q": "Largas em D3 e aVF"
+    }
+   },
+   "onda Q na parede anterior, de infarto antigo.": {
+    "v": {
+     "Ondas Q": "Largas de V1 a V4",
+     "Frequência": "88"
+    }
+   },
+   "normal, ritmo sinusal, FC 74 bpm.": {
+    "v": {
+     "Frequência": "74"
+    }
+   },
+   "normal, ritmo sinusal, FC 70 bpm.": {
+    "v": {
+     "Frequência": "70"
+    }
+   },
+   "normal, ritmo sinusal, FC 76 bpm.": {
+    "v": {
+     "Frequência": "76"
+    }
+   },
+   "ondas Q profundas e ondas T invertidas de V4 a V6, D1 e aVL, FC 68 bpm.": {
+    "v": {
+     "Frequência": "68",
+     "Ondas Q": "Fundas e finas, V4 a V6, D1, aVL",
+     "Voltagem": "Alta",
+     "Onda T": "Para baixo, V4 a V6, D1, aVL"
+    }
+   },
+   "ritmo sinusal, voltagens altas, ST rebaixado em V5 e V6, FC 72 bpm.": {
+    "v": {
+     "Frequência": "72",
+     "Voltagem": "Alta",
+     "Segmento ST": "Rebaixado em V5 e V6"
+    }
+   },
+   "sem ondas P, ritmo irregular, FC 104 bpm.": {
+    "v": {
+     "Ritmo": "Sem onda P, irregular",
+     "Frequência": "104",
+     "Intervalo PR": "=Não se mede"
+    }
+   },
+   "ritmo sinusal, FC 104 bpm.": {
+    "v": {
+     "Frequência": "=104"
+    }
+   },
+   "ritmo sinusal, FC 96 bpm.": {
+    "v": {
+     "Frequência": "96"
+    }
+   },
+   "ritmo sinusal, FC 98 bpm.": {
+    "v": {
+     "Frequência": "98"
+    }
+   },
+   "ritmo sinusal, sem alterações.": {
+    "v": {}
+   },
+   "ritmo sinusal, onda T achatada e onda U.": {
+    "v": {
+     "Onda T": "Achatada, com onda U",
+     "QT corrigido": "478"
+    }
+   },
+   "extrassístoles, onda T achatada e onda U.": {
+    "v": {
+     "Ritmo": "Sinusal, com batidas adiantadas",
+     "Onda T": "Achatada, com onda U",
+     "QT corrigido": "496"
+    }
+   },
+   "sobrecarga do ventrículo esquerdo.": {
+    "v": {
+     "Voltagem": "Alta",
+     "Segmento ST": "Rebaixado em V5 e V6"
+    }
+   },
+   "onda T invertida na parede anterior.": {
+    "v": {
+     "Onda T": "Para baixo, funda, V2 a V4"
+    }
+   }
+  },
+  "MAPA de 24 horas": {
+   "média de 156/94 mmHg (referência: abaixo de 130/80).": {
+    "v": {
+     "Média de 24 horas": "156/94 mmHg",
+     "Média acordado": "162/98 mmHg",
+     "Média dormindo": "144/86 mmHg",
+     "Queda no sono": "=12%"
+    }
+   },
+   "média de 124/76 mmHg (referência: abaixo de 130/80).": {
+    "v": {
+     "Média de 24 horas": "=124/76 mmHg",
+     "Média acordado": "=129/80 mmHg",
+     "Média dormindo": "=112/67 mmHg",
+     "Queda no sono": "=13%"
+    }
+   },
+   "média de 121/72 mmHg (referência: abaixo de 130/80). Mínima de 94/56 às 7h10.": {
+    "v": {
+     "Média de 24 horas": "=121/72 mmHg",
+     "Média acordado": "=125/75 mmHg",
+     "Média dormindo": "=110/64 mmHg",
+     "Queda no sono": "=12%",
+     "Menor valor": "94/56 mmHg, às 7h10"
+    },
+    "extra": [
+     [
+      "Menor valor",
+      ""
+     ]
+    ]
+   },
+   "média de 150/92 mmHg (referência: abaixo de 130/80).": {
+    "v": {
+     "Média de 24 horas": "150/92 mmHg",
+     "Média acordado": "156/97 mmHg",
+     "Média dormindo": "136/80 mmHg",
+     "Queda no sono": "=13%"
+    }
+   },
+   "média de 156/94 mmHg (referência: abaixo de 130/80). Não caiu durante o sono.": {
+    "v": {
+     "Média de 24 horas": "156/94 mmHg",
+     "Média acordado": "156/95 mmHg",
+     "Média dormindo": "155/93 mmHg",
+     "Queda no sono": "1%"
+    }
+   },
+   "média de 158/96 mmHg (referência: abaixo de 130/80).": {
+    "v": {
+     "Média de 24 horas": "158/96 mmHg",
+     "Média acordado": "164/101 mmHg",
+     "Média dormindo": "145/86 mmHg",
+     "Queda no sono": "=12%"
+    }
+   }
+  },
+  "Aldosterona e renina": {
+   "aldosterona 32 ng/dL, renina suprimida.": {
+    "v": {
+     "Aldosterona": "32",
+     "Renina": "1,1"
+    }
+   },
+   "aldosterona 28 ng/dL, renina dentro do esperado. Observação: em uso de espironolactona.": {
+    "obs": "Pessoa em uso de espironolactona no dia da coleta.",
+    "v": {
+     "Aldosterona": "28",
+     "Renina": "12,0"
+    }
+   }
+  },
+  "Ecocardiograma": {
+   "fração de ejeção de 34% (reduzida).": {
+    "v": {
+     "Fração de ejeção": "34",
+     "Átrio esquerdo": "46"
+    },
+    "frases": [
+     "*Ventrículo esquerdo dilatado, com a parede da frente parada.",
+     "Valva aórtica de aspecto normal.",
+     "Valva mitral com escape discreto."
+    ]
+   },
+   "septo de 21 mm, com obstrução na saída do ventrículo esquerdo.": {
+    "v": {
+     "Fração de ejeção": "72",
+     "Septo": "21",
+     "Átrio esquerdo": "43"
+    },
+    "frases": [
+     "*A saída do ventrículo esquerdo se estreita a cada batida.",
+     "Valva aórtica de aspecto normal.",
+     "*A mitral encosta no septo quando o coração se contrai."
+    ]
+   },
+   "valva aórtica com área de 0,7 cm², ventrículo esquerdo espesso.": {
+    "v": {
+     "Fração de ejeção": "58",
+     "Septo": "14",
+     "Átrio esquerdo": "44"
+    },
+    "frases": [
+     "Ventrículo esquerdo contraindo por igual.",
+     "*Valva aórtica calcificada, abre pouco: área de 0,7 cm².",
+     "Valva mitral de aspecto normal."
+    ]
+   },
+   "valva aórtica espessada, com abertura normal.": {
+    "frases": [
+     "Ventrículo esquerdo de tamanho normal, contraindo por igual.",
+     "*Valva aórtica espessada, com abertura normal.",
+     "Valva mitral de aspecto normal."
+    ]
+   },
+   "valva mitral com área de 1,1 cm², átrio esquerdo grande.": {
+    "v": {
+     "Átrio esquerdo": "54",
+     "Fração de ejeção": "60"
+    },
+    "frases": [
+     "Ventrículo esquerdo de tamanho normal.",
+     "Valva aórtica de aspecto normal.",
+     "*Valva mitral espessada, abre pouco: área de 1,1 cm²."
+    ]
+   },
+   "insuficiência mitral moderada, ventrículo esquerdo normal.": {
+    "v": {
+     "Átrio esquerdo": "42"
+    },
+    "frases": [
+     "Ventrículo esquerdo de tamanho normal, contraindo por igual.",
+     "Valva aórtica de aspecto normal.",
+     "*Um folheto da mitral passa do ponto e deixa voltar sangue, em grau moderado."
+    ]
+   },
+   "fração de ejeção de 34% (referência acima de 50%). Ventrículo esquerdo dilatado.": {
+    "v": {
+     "Fração de ejeção": "34",
+     "Átrio esquerdo": "47"
+    },
+    "frases": [
+     "*Ventrículo esquerdo dilatado, contraindo pouco por igual.",
+     "Valva aórtica de aspecto normal.",
+     "Valva mitral com escape discreto."
+    ]
+   }
+  },
+  "Radiografia": {
+   "sem fratura.": {
+    "frases": [
+     "Radiografia do tornozelo e do pé direitos.",
+     "Ossos alinhados, sem linha de fratura.",
+     "Espaço da articulação preservado.",
+     "Inchaço das partes moles do lado de fora."
+    ]
+   },
+   "coração aumentado, líquido nas bases dos pulmões.": {
+    "frases": [
+     "Radiografia do tórax, de frente e de perfil.",
+     "*Coração aumentado.",
+     "*Vasos cheios nos ápices.",
+     "*Líquido nos dois cantos de baixo.",
+     "Ossos visíveis sem alterações."
+    ]
+   },
+   "mancha densa na base direita.": {
+    "frases": [
+     "Radiografia do tórax, de frente e de perfil.",
+     "*Mancha densa na base direita, com brônquios visíveis dentro dela.",
+     "Pulmão esquerdo limpo.",
+     "Coração de tamanho normal.",
+     "Ossos visíveis sem alterações."
+    ]
+   },
+   "líquido até o meio do pulmão esquerdo. Pulmão direito limpo.": {
+    "frases": [
+     "Radiografia do tórax, de frente e de perfil.",
+     "*Velamento da metade de baixo à esquerda, com a borda subindo para o lado.",
+     "Pulmão direito limpo.",
+     "Coração sem desvio.",
+     "Ossos visíveis sem alterações."
+    ]
+   },
+   "pulmão direito afastado da parede.": {
+    "frases": [
+     "Radiografia do tórax, de frente.",
+     "*À direita, uma linha fina a 3 cm da parede. Fora dela não há desenho do pulmão.",
+     "Pulmão esquerdo expandido.",
+     "Coração e traqueia no lugar.",
+     "Ossos visíveis sem alterações."
+    ]
+   },
+   "gases distribuídos. Nada de especial.": {
+    "frases": [
+     "Radiografia do abdome, deitado e em pé.",
+     "Gases distribuídos até o reto.",
+     "Sem ar livre embaixo do diafragma.",
+     "Sem alças dilatadas."
+    ]
+   },
+   "fezes até o alto, à esquerda. Muito gás acima.": {
+    "frases": [
+     "Radiografia do abdome, deitado e em pé.",
+     "*Fezes do reto até o alto do lado esquerdo.",
+     "*Muito gás acima delas, sem degraus de líquido.",
+     "Sem ar livre embaixo do diafragma."
+    ]
+   },
+   "desgaste da coluna, comum na idade.": {
+    "frases": [
+     "Radiografia da coluna lombar.",
+     "Vértebras alinhadas.",
+     "Discos mais baixos e bicos de osso nas bordas, comuns na idade.",
+     "Sem fratura."
+    ]
+   },
+   "espaço do quadril direito quase fechado, com osso novo nas bordas.": {
+    "frases": [
+     "Radiografia da bacia.",
+     "*Quadril direito com o espaço quase fechado e osso novo nas bordas.",
+     "Quadril esquerdo preservado.",
+     "Sem fratura."
+    ]
+   },
+   "coração aumentado, vasos cheios nos ápices, traços finos nas bases.": {
+    "frases": [
+     "Radiografia do tórax, de frente e de perfil.",
+     "*Coração aumentado.",
+     "*Vasos cheios nos ápices e traços finos nas bases.",
+     "Cantos de baixo livres.",
+     "Ossos visíveis sem alterações."
+    ]
+   },
+   "pulmões inflados, diafragma baixo. Sem nódulos.": {
+    "frases": [
+     "Radiografia do tórax, de frente e de perfil.",
+     "*Pulmões inflados, com o diafragma baixo e reto.",
+     "Sem nódulos nem manchas.",
+     "Coração fino, de tamanho normal.",
+     "Ossos visíveis sem alterações."
+    ]
+   }
+  },
+  "Ultrassom de abdome": {
+   "gordura no fígado, sem cálculos.": {
+    "frases": [
+     "*Fígado mais claro que o rim, de tamanho normal.",
+     "Vesícula de parede fina, sem cálculos.",
+     "Baço e pâncreas de aspecto normal.",
+     "Rins sem cálculos nem dilatação.",
+     "Bexiga de parede lisa. Sem líquido livre."
+    ]
+   },
+   "vários cálculos móveis na vesícula, parede fina.": {
+    "frases": [
+     "Fígado de tamanho e textura normais.",
+     "*Vesícula com vários cálculos, que se mexem quando a pessoa se vira. Parede fina.",
+     "Canal da bile de calibre normal.",
+     "Baço e pâncreas de aspecto normal.",
+     "Rins sem cálculos. Sem líquido livre."
+    ]
+   },
+   "apêndice não visto. Gases atrapalham.": {
+    "frases": [
+     "Fígado, vesícula e baço de aspecto normal.",
+     "Rins sem cálculos nem dilatação.",
+     "*Apêndice não visto. Gases atrapalham.",
+     "Sem líquido livre visível."
+    ]
+   },
+   "fígado pequeno e irregular, baço de 15 cm, líquido na barriga.": {
+    "frases": [
+     "*Fígado pequeno, de borda irregular.",
+     "*Baço de 15 cm.",
+     "*Líquido livre em grande quantidade.",
+     "Vesícula de parede um pouco grossa, sem cálculos.",
+     "Rins de aspecto normal."
+    ]
+   },
+   "bexiga com 900 mL. Próstata grande.": {
+    "frases": [
+     "Fígado, vesícula e baço de aspecto normal.",
+     "*Bexiga com 900 mL depois de tentar urinar.",
+     "*Próstata de 70 g.",
+     "*Rins com o canal um pouco dilatado, dos dois lados."
+    ]
+   },
+   "útero vazio. Não mostra a trompa por este caminho.": {
+    "frases": [
+     "Fígado, vesícula e rins de aspecto normal.",
+     "*Útero vazio.",
+     "*Trompas e ovários não vistos pela barriga.",
+     "Pouco líquido no fundo da bacia."
+    ]
+   },
+   "gases impedem ver.": {
+    "frases": [
+     "*Gases impedem ver quase toda a barriga.",
+     "Fígado e vesícula de aspecto normal, no que se vê.",
+     "Rins sem dilatação."
+    ]
+   }
+  },
+  "Doppler das pernas": {
+   "refluxo nas veias safenas dos dois lados. Sem trombo.": {
+    "frases": [
+     "Veias profundas das duas pernas fecham com a compressão, sem trombo.",
+     "*Refluxo nas veias safenas, dos dois lados.",
+     "Artérias com fluxo de três fases até os pés."
+    ]
+   },
+   "trombo na veia poplítea esquerda.": {
+    "frases": [
+     "Perna direita: veias fecham com a compressão.",
+     "*Perna esquerda: a veia poplítea não fecha com a compressão e está cheia de trombo.",
+     "Artérias com fluxo de três fases até os pés."
+    ]
+   },
+   "sem trombo.": {
+    "v": {}
+   },
+   "sem trombose. Fluxo diminuído na artéria da coxa direita.": {
+    "frases": [
+     "Veias profundas das duas pernas fecham com a compressão, sem trombo.",
+     "*Perna direita: artéria da coxa estreitada, com o fluxo achatado daí para baixo.",
+     "Perna esquerda: fluxo de três fases até o pé."
+    ]
+   },
+   "sem trombose. Fluxo normal.": {
+    "v": {}
+   }
+  },
+  "Índice tornozelo-braço": {
+   "0,68 à direita e 1,02 à esquerda (até 0,90 sugere doença da artéria).": {
+    "v": {
+     "Perna direita": "0,68",
+     "Perna esquerda": "1,02"
+    }
+   },
+   "1,08 à direita e 1,10 à esquerda (até 0,90 sugere doença da artéria).": {
+    "v": {
+     "Perna direita": "1,08",
+     "Perna esquerda": "1,10"
+    }
+   }
+  },
+  "Ressonância": {
+   "canal estreito entre a quarta e a quinta vértebras lombares.": {
+    "frases": [
+     "Ressonância da coluna lombar.",
+     "*Canal estreito entre a quarta e a quinta vértebras.",
+     "Discos mais baixos, comuns na idade.",
+     "Sem fratura nem lesão no osso."
+    ]
+   },
+   "artrose do quadril direito.": {
+    "frases": [
+     "Ressonância da bacia.",
+     "*Quadril direito sem cartilagem na parte de cima, com osso novo nas bordas.",
+     "Cabeça do fêmur com a forma preservada.",
+     "Quadril esquerdo de aspecto normal."
+    ]
+   }
+  },
+  "Teste de isquemia": {
+   "falta de ar e alteração no eletrocardiograma no terceiro minuto. Positivo.": {
+    "frases": [
+     "Esteira por três minutos.",
+     "*Falta de ar no terceiro minuto, igual à do dia a dia.",
+     "*Segmento ST desceu 2 mm de V4 a V6.",
+     "*Interrompido pela alteração. Tudo voltou em cinco minutos de repouso."
+    ]
+   }
+  },
+  "Endoscopia": {
+   "mucosa do antro avermelhada, sem úlcera. Teste da urease positivo.": {
+    "frases": [
+     "Esôfago de mucosa rosada, sem erosões.",
+     "Antro avermelhado, sem úlcera.",
+     "Duodeno de aspecto normal.",
+     "*Teste da urease: positivo."
+    ]
+   },
+   "úlcera rasa de 6 mm no antro, sem sangramento.": {
+    "frases": [
+     "Esôfago de mucosa rosada, sem erosões.",
+     "*Úlcera rasa de 6 mm no antro, de fundo limpo.",
+     "Duodeno de aspecto normal.",
+     "Teste da urease: negativo."
+    ]
+   },
+   "lesão ulcerada de 1,5 cm no antro. Biópsia: adenocarcinoma.": {
+    "frases": [
+     "Esôfago de mucosa rosada, sem erosões.",
+     "*Lesão ulcerada de 1,5 cm no antro, de bordas elevadas.",
+     "Duodeno de aspecto normal.",
+     "*Biópsia: adenocarcinoma."
+    ]
+   },
+   "esôfago com erosões pequenas na parte final.": {
+    "frases": [
+     "*Esôfago com erosões pequenas na parte final.",
+     "Estômago de mucosa lisa, sem lesões.",
+     "Duodeno de aspecto normal.",
+     "Teste da urease: negativo."
+    ]
+   },
+   "sem lesões.": {
+    "v": {}
+   }
+  },
+  "Colonoscopia": {
+   "lesão de 2 cm no lado direito do intestino. Biópsia: adenocarcinoma.": {
+    "frases": [
+     "Aparelho até o ceco, com bom preparo.",
+     "*Lesão de 2 cm no cólon direito, que sangra ao toque.",
+     "Restante da mucosa normal.",
+     "*Biópsia: adenocarcinoma."
+    ]
+   }
+  },
+  "Polissonografia": {
+   "38 eventos por hora, saturação mínima de 78% (referência: menos de 5 eventos por hora).": {
+    "v": {
+     "Pausas por hora": "38",
+     "Menor saturação": "78",
+     "Eficiência do sono": "71"
+    }
+   },
+   "42 eventos por hora, saturação mínima de 76% (referência: menos de 5 eventos por hora).": {
+    "v": {
+     "Pausas por hora": "42",
+     "Menor saturação": "76",
+     "Eficiência do sono": "68"
+    }
+   }
+  },
+  "Espirometria": {
+   "o ar do primeiro segundo sobe 16% e 380 mL depois do broncodilatador.": {
+    "v": {
+     "Resposta à bombinha": "16%, 380 mL",
+     "VEF1, do previsto": "76"
+    }
+   },
+   "relação VEF1/CVF de 0,58 depois da bombinha (referência acima de 0,70). VEF1 de 48% do previsto.": {
+    "v": {
+     "VEF1/CVF depois da bombinha": "0,58",
+     "VEF1, do previsto": "48",
+     "CVF, do previsto": "81"
+    }
+   }
+  }
+ }
+}

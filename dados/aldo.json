@@ -1094,5 +1094,16 @@
       "percussao": "macico",
       "sente": ""
     }
-  ]
+  ],
+  "pressa": {
+    "Ultrassom de abdome": [
+      {
+        "serve": [
+          "chamar",
+          "hospital"
+        ],
+        "porque": "Fígado pequeno, baço grande e líquido: quem tem isto pode infectar o líquido sem febre."
+      }
+    ]
+  }
 }

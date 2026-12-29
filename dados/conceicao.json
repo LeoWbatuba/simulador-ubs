@@ -1035,5 +1035,15 @@
   "receita": {},
   "receita_grave": {},
   "torax": [],
-  "abdome": []
+  "abdome": [],
+  "pressa": {
+    "Urocultura": [
+      {
+        "serve": [
+          "esperar"
+        ],
+        "porque": "Bactéria na urina sem sintoma, aos 78 anos, não se trata. Chamar às pressas é o primeiro passo para um antibiótico que só faz mal."
+      }
+    ]
+  }
 }

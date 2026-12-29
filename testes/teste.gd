@@ -404,6 +404,9 @@ func _rodar() -> void:
 	await _dificuldades()
 	_dados_dos_casos()
 	_receitas()
+	_folhas()
+	_da_bandeja()
+	await _na_bandeja()
 	_do_hospital()
 	await _devolutivas()
 	_guardar_jogo()
@@ -1290,6 +1293,192 @@ func _receitas() -> void: # a tabela de doses, a leitura ao pé da letra e o que
 		var dita: String = f.caso.perguntas.Combinados[0].resposta
 		confere("a receita %s volta na fala" % ("certa" if certa else "sem prazo"), dita in Receita.CLARA if certa else dita.contains("Não dizia por quantos dias"))
 
+func _folhas() -> void: # a folha de cada resultado escrito num caso é inteira, igual sempre e faz sentido por dentro
+	var tortos := []
+	var vistas := 0
+	for id: String in jogo.agenda.pacientes:
+		var c := Ficha.ler(Agenda.caminho(id))
+		var quem := {"id": id, "genero": c.get("genero", "feminino"), "idade": 40, "nome": c.nome}
+		for onde: Dictionary in [c] + c.retorno.versoes:
+			for grupo: String in ["exames", "segunda"]:
+				for e: String in onde.get(grupo, {}):
+					var texto: String = onde[grupo][e]
+					var f := Laudo.folha(e, texto, quem)
+					vistas += 1
+					var normal: bool = texto == Ficha.ler("res://dados/condutas.json").exames[e].normal
+					if f.linhas.is_empty() or f != Laudo.folha(e, texto, quem) or (normal and f.linhas.any(func(l: Dictionary) -> bool: return l.fora)):
+						tortos.append([id, e, texto])
+					for l: Dictionary in f.linhas:
+						if l.valor == "" or (l.fora and l.nome != "" and Laudo.sentido(e, l) == ""):
+							tortos.append([id, e, l])
+					if e == "Hemograma":
+						var v := {}
+						for l: Dictionary in f.linhas:
+							v[l.nome] = Laudo.numero(l.valor)
+						if absf(v["Hematócrito"] / v["Hemácias"] * 10.0 - v["VCM"]) > 1.5 or absf(v["Hemoglobina"] / v["Hemácias"] * 10.0 - v["HCM"]) > 0.5 or v["Neutrófilos"] + v["Linfócitos"] > 100:
+							tortos.append([id, "Hemograma", v])
+			for e: String in onde.get("pressa", {}):
+				for p: Dictionary in onde.pressa[e]:
+					if p.porque.length() < 20 or p.serve.is_empty() or not p.serve.all(func(s: String) -> bool: return s in ["esperar", "chamar", "repetir", "hospital"]):
+						tortos.append([id, e, p])
+	confere("as %d folhas de exame são inteiras e coerentes" % vistas, tortos.is_empty() and vistas >= 300)
+	if tortos:
+		print("       ", tortos.slice(0, 8))
+	confere("o rim é estimado pela creatinina, pela idade e pelo sexo", Laudo.filtracao(1.0, 60, "f") == 64 and Laudo.filtracao(1.0, 60, "m") == 86 and Laudo.filtracao(2.0, 60, "m") == 38)
+	confere("os números são lidos como se escrevem aqui", Laudo.numero("14.200 /mm³") == 14200.0 and Laudo.numero("8,2 g/dL") == 8.2)
+
+func _pedir(a: Agenda, id: String, c: Dictionary) -> Ficha: # atende a primeira consulta, no dia de hoje da agenda
+	a.visitas = [{"id": id, "data": a.hoje, "hora": 450.0, "consulta": 1, "feita": false}]
+	var f := a.chamar(id)
+	TesteRapido.perguntar_tudo(f)
+	a.encerrar_consulta(f, {"principal": "x", "certeza": "Hipótese", "diferenciais": [], "remedios": {}, "em_uso": {}, "exames": [], "cuidados": [], "retorno": 28}.merged(c, true))
+	return f
+
+func _outra_agenda(nome: String) -> Agenda:
+	limpar(RAIZ + "/" + nome)
+	var a := Agenda.new(RAIZ + "/" + nome)
+	a.hoje = "2027-01-04"
+	a.aberta = true
+	return a
+
+func _da_bandeja() -> void: # o que se faz com um resultado entre uma consulta e outra, e como a pessoa volta
+	for x: Array in [["chamar", "ligaram", 0, true], ["esperar", "", -1, false]]:
+		var a := _outra_agenda("bandeja_" + x[0])
+		_pedir(a, "elza", {"exames": ["Hemograma"]})
+		a.hoje = "2027-01-05"
+		confere("antes do prazo, a bandeja está vazia", a.bandeja().is_empty())
+		a.hoje = "2027-01-06"
+		var r: Dictionary = a.bandeja()[0]
+		confere("no dia certo o resultado aparece, com o dia da volta", a.bandeja().size() == 1 and r.exame == "Hemograma" and r.volta == "2027-02-01" and r.devia.serve == ["chamar"])
+		var dia := a.resolver(r, x[0], [1, 3])
+		confere("%s: a volta fica para %s" % [x[0], dia], dia == ("2027-01-07" if x[0] == "chamar" else "2027-02-01") and a.bandeja().is_empty() and a.visitas.filter(func(v: Dictionary) -> bool: return not v.feita).size() == 1)
+		a.hoje = dia
+		var f := a.chamar("elza")
+		confere("%s: o que você circulou está no prontuário dela" % x[0], f.achados.any(func(t: String) -> bool: return t.begins_with("Hemograma: hemoglobina 8,2") and t.contains("VCM 68")) and f.laudos.Hemograma.fez == x[0])
+		confere("%s: a pessoa volta como quem viveu isso" % x[0], (f.versao == "ligaram") == (x[1] == "ligaram"))
+		confere("%s: quem ninguém avisou confia menos" % x[0], f.vinculo == f._vinculo_anterior() + x[2])
+		confere("%s: e diz" % x[0], f.caso.falas.any(func(t: Array) -> bool: return t[1] in Ficha.NINGUEM_LIGOU) != x[3])
+		var d := Avaliador.avaliar(f, TesteRapido.conduta_boa(f))
+		var item: Array = d.mapa.itens.filter(func(i: Dictionary) -> bool: return i.texto.begins_with("Ligar quando"))
+		confere("%s: a devolutiva cobra a ligação" % x[0], item.size() == 1 and item[0].tipo == ("feito" if x[3] else "faltou"))
+	var a := _outra_agenda("bandeja_susto") # chamar por um exame normal assusta
+	_pedir(a, "marlene", {"exames": ["TSH"]})
+	a.hoje = "2027-01-11"
+	a.resolver(a.bandeja()[0], "chamar", [])
+	a.hoje = a.visitas[-1].data
+	var f := a.chamar("marlene")
+	confere("chamar à toa custa confiança, e a pessoa conta o susto", f.vinculo == f._vinculo_anterior() - 1 and f.caso.falas[0][1] in Ficha.LIGARAM)
+	confere("e a devolutiva diz que dava para esperar", Avaliador.resultados(f)[0].estado == "parcial" and Avaliador.resultados(f)[0].porque.begins_with("Dava para esperar"))
+	a = _outra_agenda("bandeja_tubo") # a amostra que veio ruim se colhe de novo
+	_pedir(a, "jorge", {"exames": ["Hemograma"]})
+	a.hoje = "2027-01-06"
+	var r: Dictionary = a.bandeja()[0]
+	confere("a amostra ruim pede outra coleta", r.devia.serve == ["repetir"] and r.texto.contains("agregados"))
+	a.resolver(r, "repetir", [])
+	confere("enquanto a segunda não chega, não há o que fazer", a.bandeja().is_empty())
+	a.hoje = "2027-01-08"
+	r = a.bandeja()[0]
+	confere("a segunda coleta chega à parte, e desmente a primeira", r.chave == "Hemograma#2" and r.texto.contains("226 mil") and r.devia.serve == ["esperar"])
+	a.resolver(r, "esperar", [])
+	a.hoje = "2027-02-01"
+	f = a.chamar("jorge")
+	confere("no retorno, as duas folhas estão no computador", f.laudos.keys() == ["Hemograma", "Hemograma#2"] and f.fechados() == 0)
+	confere("pedir a nova coleta conta a favor", Avaliador.resultados(f)[0].item.begins_with("Pedir outra coleta") and Avaliador.resultados(f)[0].ok)
+	a = _outra_agenda("bandeja_fechada") # ninguém abriu a bandeja nem a folha
+	_pedir(a, "marlene", {"exames": ["TSH", "Hemograma"]})
+	a.hoje = "2027-02-01"
+	f = a.chamar("marlene")
+	confere("o resultado que ninguém viu espera fechado", f.fechados() == 2 and f.achados.has("Hemograma: folha ainda fechada."))
+	var antes: int = Avaliador.avaliar(f, TesteRapido.conduta_boa(f)).mapa.notas.get("seguranca", 100)
+	for c: String in f.laudos:
+		f.ler_laudo(c, [])
+	var depois := Avaliador.avaliar(f, TesteRapido.conduta_boa(f))
+	confere("acabar a consulta sem abrir a folha tira segurança", antes < depois.mapa.notas.get("seguranca", 100) and f.achados.has("TSH: nada circulado."))
+	f.recomecar()
+	confere("recomeçar fecha as folhas de novo", f.fechados() == 2 and f.achados.has("TSH: folha ainda fechada."))
+	a = _outra_agenda("bandeja_cedo") # voltar antes do resultado é voltar para nada
+	_pedir(a, "marlene", {"exames": ["TSH", "Hemograma"], "retorno": 3})
+	a.hoje = "2027-01-07"
+	f = a.chamar("marlene")
+	confere("quem volta antes do prazo ainda não tem o exame", f.laudos.keys() == ["Hemograma"] and f.achados.has("TSH: ainda na fila."))
+	f = Ficha.new(Agenda.caminho("dalva"), RAIZ + "/bandeja_x", 1, "2027-01-04")
+	confere("a fila é da pessoa, e a prioridade encurta", f.espera("Endoscopia") == 84 and f.espera("Endoscopia", true) == 9 and f.espera("Hemograma") == 2 and f.espera("Hemograma", true) == 1)
+
+func _na_bandeja() -> void: # na tela: a mesa, a folha, a caneta e as decisões
+	var antes: Agenda = jogo.agenda
+	var ficha_de_antes: Ficha = jogo.ficha
+	if jogo.painel:
+		jogo._fechar_painel()
+	var a := _outra_agenda("bandeja_tela")
+	_pedir(a, "elza", {"exames": ["Hemograma", "Ferritina"]})
+	a.hoje = "2027-01-11"
+	jogo.agenda = a
+	jogo.arrumar_bandeja()
+	confere("cada resultado é uma folha em cima da mesa", jogo.sala.na_bandeja == 2)
+	jogo.computador("Agenda")
+	await quadros(2)
+	await apertar("2 resultados na bandeja")
+	await quadros(30)
+	var p: Painel = jogo.painel
+	confere("pelo computador também se chega à bandeja", p.get("folha") != null and p.aberto.exame == "Hemograma")
+	confere("nenhuma linha da folha vem destacada", p.folha._linhas.all(func(l: Control) -> bool: return not l.marcada) and p.folha._linhas.size() == 10)
+	for i in [1, 3, 6]:
+		await clique(p.folha._linhas[i].get_global_rect().get_center())
+	await quadros(30)
+	confere("a caneta circula o que você clica, sempre em azul", p.folha.marcas == [1, 3, 6] and p.folha._linhas[3].marcada and p.folha._linhas[3].cor == FolhaDoLaudo.CANETA)
+	await clique(p.folha._linhas[6].get_global_rect().get_center())
+	confere("clicar de novo apaga", p.folha.marcas == [1, 3])
+	await foto("x1_bandeja")
+	await clique(p.lista.get_child(1).get_global_rect().get_center())
+	await quadros(30)
+	confere("dá para olhar a outra folha antes de decidir", p.aberto.exame == "Ferritina")
+	await clique(p.lista.get_child(0).get_global_rect().get_center())
+	await quadros(30)
+	confere("e o que foi circulado continua lá", p.aberto.exame == "Hemograma" and p.folha.marcas == [1, 3])
+	await apertar("Chamar antes")
+	await quadros(2)
+	confere("a recepção liga e encaixa a pessoa", a.visitas.any(func(v: Dictionary) -> bool: return v.id == "elza" and v.data == "2027-01-12" and not v.feita) and botao("Próximo") != null)
+	await foto("x2_chamou")
+	await apertar("Próximo")
+	await quadros(30)
+	await apertar("Ver no retorno")
+	await quadros(2)
+	confere("com tudo visto, a bandeja esvazia", a.bandeja().is_empty() and botao("Voltar à sala") != null)
+	await apertar("Voltar à sala")
+	confere("e a mesa também", jogo.painel == null and jogo.sala.na_bandeja == 0)
+	a.hoje = "2027-02-01"
+	limpar(RAIZ + "/bandeja_tela")
+	_pedir(a, "elza", {"exames": ["Hemograma"]})
+	a.hoje = "2027-03-01"
+	jogo.ficha = a.chamar("elza")
+	jogo.computador("Exames")
+	await quadros(2)
+	confere("a folha fechada espera na aba dos exames", botao("Abrir a folha") != null)
+	await apertar("Abrir a folha")
+	await quadros(3)
+	confere("abrir conta como lida", jogo.ficha.laudos.Hemograma.visto == "2027-03-01")
+	p = jogo.painel
+	await clique(p.aberta.get_child(0)._linhas[1].get_global_rect().get_center())
+	await quadros(30)
+	await foto("x3_folha")
+	await apertar("Guardar")
+	confere("na lista fica só o que você circulou", botao("Ver a folha") != null and jogo.ficha.achados.has("Hemograma: hemoglobina 8,2 g/dL."))
+	jogo.ficha.conduta.devolutiva = Avaliador.avaliar(jogo.ficha, TesteRapido.conduta_boa(jogo.ficha))
+	jogo.computador("Devolutiva")
+	await quadros(2)
+	await apertar("Resultados")
+	await quadros(3)
+	p = jogo.painel
+	var folha: FolhaDoLaudo = p.conteudo.find_children("*", "FolhaDoLaudo", true, false)[0]
+	confere("a correção mostra o seu risco e o que passou", folha._linhas[1].cor == FolhaDoLaudo.CANETA and folha._linhas[3].marcada and folha._linhas[3].cor == FolhaDoLaudo.CORRECAO and not folha._linhas[6].marcada)
+	await clique(folha._linhas[3].get_global_rect().get_center())
+	confere("clicar numa linha diz o que ela quer dizer", p.r_texto.text.contains("Hemácia pequena"))
+	await foto("x4_correcao")
+	jogo._fechar_painel()
+	jogo.agenda = antes
+	jogo.ficha = ficha_de_antes
+	jogo.arrumar_bandeja()
+
 func _redacoes() -> void:
 	var caminho := Agenda.caminho("rosa")
 	var textos := {}
@@ -1352,8 +1541,7 @@ func _condicao_integra(onde: String, q: Dictionary, ids: Array, condutas: Dictio
 			"cuidado", "sem_cuidado": ok = x.all(func(n: String) -> bool: return n in condutas.cuidados)
 			"acao": ok = x.keys().all(func(n: String) -> bool: return n in condutas.remedios and x[n].all(func(y: String) -> bool: return y in ["Manter", "Aumentar", "Reduzir", "Suspender"]))
 			"examinou": ok = x.all(func(n: String) -> bool: return exames.has(n))
-			"exame", "sem_exame", "exames": ok = x.all(func(n: String) -> bool: return condutas.exames.has(n))
-			"desde_exame": ok = condutas.exames.has(x[0])
+			"exame", "sem_exame", "exames", "chegou", "nao_chegou", "chamou", "guardou", "repetiu": ok = x.all(func(n: String) -> bool: return condutas.exames.has(n))
 			"perguntou": ok = x.all(func(n: String) -> bool: return n in ids)
 			"mal_escrito", "escreveu": ok = x.all(func(n: String) -> bool: return Receita.remedios.has(n))
 			"leitura": ok = x.keys().all(func(n: String) -> bool: return Receita.remedios.has(n) and x[n].all(func(t: String) -> bool: return Receita.FALHAS.has(t)))
@@ -1404,7 +1592,7 @@ func _voltar_outro_dia() -> void:
 	await ir("@marlene")
 	await sentar_juntos()
 	confere("Marlene volta conforme a conduta", jogo.ficha.versao == "isrs_cedo" and jogo.ficha.retorno())
-	confere("os exames chegaram", jogo.ficha.achados.any(func(x: String) -> bool: return x.begins_with("TSH: 2,3")))
+	confere("os exames chegaram, e a folha está fechada", jogo.ficha.achados.has("TSH: folha ainda fechada.") and jogo.ficha.laudos["TSH"].texto.begins_with("2,3") and jogo.ficha.fechados() == jogo.ficha.laudos.size())
 	await quadros(20)
 	while jogo.painel == null:
 		jogo.usar("paciente")
@@ -1435,7 +1623,7 @@ func _versoes() -> void: # cada conduta leva à volta esperada, inclusive na ter
 				var c := base.merged(p.conduta, true)
 				Receita.completar(c, antes.caso)
 				antes.encerrar(c)
-				data = Agenda.somar(data, antes.prazo(int(p.dias))) # o dia em que ela vem, e não o marcado
+				data = Agenda.somar(data, TesteRapido.dias_ate_voltar(antes, p)) # o dia em que ela vem, e não o marcado
 				n += 1
 			var volta := Ficha.new(Agenda.caminho(id), RAIZ + "/v", n, data)
 			vistas.append(volta.versao)

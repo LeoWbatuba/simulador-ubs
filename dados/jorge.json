@@ -504,7 +504,7 @@
     }
   },
   "exames": {
-    "Hemograma": "hemoglobina 13,8 g/dL (referência 13 a 17).",
+    "Hemograma": "plaquetas 88 mil. Observação: agregados de plaquetas na lâmina.",
     "Pesquisa de H. pylori": "negativa.",
     "Endoscopia": "úlcera rasa de 6 mm no antro, sem sangramento.",
     "Ultrassom de abdome": "sem alterações."
@@ -1145,5 +1145,18 @@
       "defesa": false,
       "solta": "não piora"
     }
-  ]
+  ],
+  "segunda": {
+    "Hemograma": "hemoglobina 13,8 g/dL, plaquetas 226 mil. Colhido em tubo com citrato."
+  },
+  "pressa": {
+    "Hemograma": [
+      {
+        "serve": [
+          "repetir"
+        ],
+        "porque": "As plaquetas grudaram umas nas outras dentro do tubo, por causa do EDTA, e a máquina contou menos. Pede-se nova contagem em tubo com citrato."
+      }
+    ]
+  }
 }

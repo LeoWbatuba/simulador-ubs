@@ -230,7 +230,7 @@ val['retorno']=dict(temas=["Saúde","Vida"],perguntas=rq,criticas=dict(r_volante
   av(QV+["morte","energia"],AP,"O PHQ-9 mal mudou porque o remédio não alcança a causa.",{"Hipertensão arterial":HAS},SEG_V,[I_PSG,it("rever o ISRS, sem aumentar a dose","A armadilha aqui é subir a dose de um remédio que trata outra doença.",sem_remedio=ISRS)],[E_CLO,E_CLOA,E_TRI]),exame={"Epworth":"15 de 24.","PHQ-9":"9 de 27."},fechadas={"r_efeitos":dict(vinculo=1,resposta="Nada demais.")},**pv(150,94,101)),
  v("cpap",dict(depois_de=["exame_pronto","cpap"],cuidado=[ESP]),[(F,"Dormi a noite toda. Minha mulher voltou pro quarto.")],dict(remedio=("O da pressão, de manhã.",N),efeitos=("A máscara marca o rosto. Só.",N),sono=("Uso o aparelho toda noite.",F),humor=("Outro homem.",F),morte=NAO,energia=("Energia normal, de quem dormiu.",F),volante=("Não dirigi ainda. Já posso voltar?",N)),"melhor",
   av(QV,APC,"Tratada a causa, a sonolência e o humor melhoraram juntos.",None,[it("perguntar de novo sobre o volante","A volta a dirigir depende da sonolência controlada.",perguntou=["r_volante"])],[it("explicar que o aparelho é de uso contínuo","Parar traz o quadro de volta.",cuidado=[EXPL])],[E_CLO,E_CLOA,E_TRI],"No jogo, a fila do CPAP andou. Um parecer de 2026 do Rio de Janeiro não o encontrou na dispensação local do SUS."),exame={"Epworth":"7 de 24.","PHQ-9":"4 de 27."},**pv(134,84,98)),
- v("exame_pronto",dict(desde_exame=["Polissonografia",70]),[(N,"Fiz o exame dos fios na cabeça. Trouxe o papel.")],dict(remedio=("Só o que foi passado.",N),efeitos=("Nada.",N),sono=("Cansado do mesmo jeito.",B),humor=("Vou levando.",N),morte=NAO,energia=NAO,volante=("Sigo na garagem.",N)),"igual",
+ v("exame_pronto",dict(chegou=["Polissonografia"]),[(N,"Fiz o exame dos fios na cabeça. Trouxe o papel.")],dict(remedio=("Só o que foi passado.",N),efeitos=("Nada.",N),sono=("Cansado do mesmo jeito.",B),humor=("Vou levando.",N),morte=NAO,energia=NAO,volante=("Sigo na garagem.",N)),"igual",
   av(QV,APC,"São 38 eventos por hora, e acima de 30 é grave.",None,SEG_V,[it("encaminhar ao especialista para o CPAP","É o tratamento indicado para a apneia grave.",cuidado=[ESP])],[E_ISRS,E_CLO,E_CLOA,E_TRI],"No jogo, os prazos de fila são inventados."),exame={"Epworth":"14 de 24.","PHQ-9":"8 de 27."},**pv(144,90,100)),
  A,
  v("na_mesma",{},[(B,"Continuo igual.")],dict(remedio=("Só as gotas da mulher.",N),efeitos=("Não tomei nada pra sentir.",N),sono=("Durmo e acordo cansado.",B),humor=("Sem paciência.",B),morte=NAO,energia=NAO,volante=("...No semáforo, de novo.",B)),"pior",
@@ -313,7 +313,7 @@ coracao.escrever(D)
 # pacientes.json é escrito por curtas.py
 # farmacia.json é escrito à mão, conferido na Rename
 S0="Sem alterações."
-DEMORA={"Urocultura":3,"Teste molecular de gonococo e clamídia":5,"Toxina do C. difficile":1,"Polissonografia":70,"Colonoscopia":42,"Espirometria":14,"MAPA de 24 horas":14}
+from laudos import DEMORA
 EXAMES={"Sangue":["Hemograma","Glicemia de jejum","Creatinina","Sódio","Potássio","Aldosterona e renina","TSH","Vitamina B12","Ferritina","Perfil lipídico","Albumina","Dímero-D","INR","Enzimas do fígado","Litemia"],"Urina":["Exame de urina","Urocultura","Proteína e creatinina na urina"],
  "Infecções e gravidez":["Teste para dengue","Teste molecular para tuberculose","Teste rápido de HIV","Carga viral do HIV","Teste rápido de sífilis","Testes de hepatite B e C","Teste molecular de gonococo e clamídia","Pesquisa de H. pylori","Toxina do C. difficile","Teste de gravidez"],
  "Imagem, coração e sono":["ECG","MAPA de 24 horas","Ecocardiograma","Radiografia","Ultrassom de abdome","Doppler das pernas","Índice tornozelo-braço","Tomografia de crânio","Ressonância","Teste de isquemia","Endoscopia","Colonoscopia","Polissonografia","Espirometria"]}
@@ -334,7 +334,7 @@ REMEDIOS={"Humor e sono":["Fluoxetina","Sertralina","Amitriptilina","Nortriptili
    "Outros":["Levotiroxina","Sulfato ferroso","Ácido fólico","Tiamina","Polivitamínico","Pílula combinada","Adrenalina"]}
 import receitas; receitas.escrever(D,REMEDIOS)
 json.dump(dict(remedios=REMEDIOS,
- exames={x:dict(normal=NORMAL.get(x,S0),grupo=g,**({"demora":DEMORA[x]} if x in DEMORA else {})) for g,l in EXAMES.items() for x in l},
+ exames={x:dict(normal=NORMAL.get(x,S0),grupo=g,demora=DEMORA[x]) for g,l in EXAMES.items() for x in l},
  cuidados={"Conversa":[EXPL,COMO,HORA,JUNTO,PRAZO,RETIRA,POUCO,AV,ALERTA,SEM_AINE],"Segurança":[SEG,GUARDA,FAM,PROT,VOL,REACAO,CAMISINHA,PARC,MASC,ESPORTE,PARAR,EVITA,DIRECAO,LIBERA,PARENTES,QUEDAS],"Corpo e rotina":[PSI,SONO,HAB,ALC,REPA,"Medir a pressão em casa",GELO,REPOUSO,FISIO,CAMINHA,CALOR,HIDRA,JANTAR,MEIA,ELEVAR,PESAR,CANETA,FRIEIRA,PES,METODO,MEL,"Lavar o nariz com soro","Pôr as vacinas em dia",FUMO,SONDA,ENEMA],
   "Rede":[ACS,CONTATO,DENT,CDENT,ADIA,PRENATAL,NOTIF,ESP,CAPS,CAPSAD,PSIQ,SAE,PRESSA_EX,"Avisar a equipe do manguito certo"],"Hoje mesmo":[HOSP,SAMU,OBS,COMPANHIA,CARTA,JEJUM,ALGUEM]},
  retornos=[["1 dia",1],["3 dias",3],["1 sem.",7],["2 sem.",14],["4 sem.",28],["8 sem.",56],["12 sem.",84],["Sem retorno",0]]),open(D+'condutas.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)

@@ -504,15 +504,14 @@
       {
         "nome": "detectavel",
         "quando": {
-          "desde_exame": [
-            "Carga viral do HIV",
-            7
+          "chegou": [
+            "Carga viral do HIV"
           ]
         },
         "falas": [
           [
             "baixo",
-            "Me ligaram para vir logo. É aquilo, não é?"
+            "Não dormi pensando no exame. É aquilo, não é?"
           ]
         ],
         "respostas": {
@@ -1020,5 +1019,15 @@
   "receita": {},
   "receita_grave": {},
   "torax": [],
-  "abdome": []
+  "abdome": [],
+  "pressa": {
+    "Carga viral do HIV": [
+      {
+        "serve": [
+          "chamar"
+        ],
+        "porque": "Infecção recente, com o teste rápido ainda negativo. É a fase em que mais se transmite, e o remédio começa logo."
+      }
+    ]
+  }
 }

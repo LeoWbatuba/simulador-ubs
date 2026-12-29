@@ -545,7 +545,7 @@
   },
   "exames": {
     "Radiografia": "fezes até o alto, à esquerda. Muito gás acima.",
-    "TSH": "2,1 mUI/L (referência 0,4 a 4).",
+    "TSH": "5,9 mUI/L (referência 0,4 a 4,5).",
     "Creatinina": "0,8 mg/dL (referência 0,6 a 1,1).",
     "Ultrassom de abdome": "gases impedem ver."
   },
@@ -1273,5 +1273,19 @@
       "massa": true,
       "sente": "Caroços em fila, que cedem e guardam a marca do dedo."
     }
-  ]
+  ],
+  "segunda": {
+    "TSH": "2,1 mUI/L (referência 0,4 a 4)."
+  },
+  "pressa": {
+    "TSH": [
+      {
+        "serve": [
+          "repetir",
+          "esperar"
+        ],
+        "porque": "Um TSH pouco alto, uma vez só, muitas vezes volta ao lugar por conta própria. Confirma-se com outra coleta, com T4 livre, antes de pensar em tratar para sempre."
+      }
+    ]
+  }
 }

@@ -778,6 +778,175 @@
         }
       },
       {
+        "nome": "ligaram",
+        "quando": {
+          "chamou": [
+            "ECG",
+            "Ecocardiograma"
+          ],
+          "primeira": true,
+          "passou_max": 20
+        },
+        "falas": [
+          [
+            "neutro",
+            "A moça ligou e disse para eu não jogar. Por quê?"
+          ],
+          [
+            "neutro",
+            "O time está lá fora, me esperando."
+          ]
+        ],
+        "respostas": {
+          "r_passou": [
+            "Nada. Faltei no jogo de ontem por causa da ligação.",
+            "neutro"
+          ],
+          "r_esforco": [
+            "Só subi a escada. O coração deu uns socos.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_passou",
+            "r_esforco",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "parar o futsal hoje, com o motivo",
+              "porque": "É a única medida de hoje que o protege até o exame.",
+              "quando": {
+                "cuidado": [
+                  "Parar o esporte até a avaliação"
+                ]
+              }
+            },
+            {
+              "texto": "emergência ou cardiologia com prioridade máxima",
+              "porque": "Encaminhamento comum o põe numa fila de meses.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Chamar o SAMU agora",
+                      "Enviar ao hospital hoje"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Encaminhar ao especialista"
+                    ],
+                    "qualquer": [
+                      {
+                        "cuidado": [
+                          "Pedir com prioridade e acompanhar"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "nenhum remédio que esvazie o ventrículo",
+              "porque": "Vasodilatador e diurético aumentam a obstrução.",
+              "quando": {
+                "sem_remedio": [
+                  "Isossorbida sublingual",
+                  "Enalapril",
+                  "Losartana",
+                  "Anlodipino",
+                  "Furosemida",
+                  "Hidroclorotiazida"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "carta com o desmaio e o tio em destaque",
+              "porque": "\"Avaliar sopro\" vira consulta para maio.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            },
+            {
+              "texto": "avaliar pais e irmãos",
+              "porque": "A doença é herdada.",
+              "quando": {
+                "cuidado": [
+                  "Avaliar pais, irmãos e filhos"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "liberar o esporte",
+              "porque": "Foi num pique que a vista escureceu.",
+              "quando": {
+                "cuidado": [
+                  "Liberar o esporte por escrito"
+                ]
+              }
+            },
+            {
+              "texto": "vasodilatador ou diurético",
+              "porque": "Esvaziam o ventrículo.",
+              "quando": {
+                "remedio": [
+                  "Isossorbida sublingual",
+                  "Enalapril",
+                  "Losartana",
+                  "Anlodipino",
+                  "Furosemida",
+                  "Hidroclorotiazida"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Cardiomiopatia hipertrófica": {
+              "vale": 1
+            },
+            "Sopro a esclarecer": {
+              "vale": 0.5,
+              "nota": "Falta dizer do que se suspeita. Sem isso, quem recebe não sabe por que correr."
+            }
+          },
+          "porque": "Voltagem alta, onda Q funda e fina, T para baixo: o eletrocardiograma de quem tem o músculo grosso. Com um tio morto aos 34 jogando bola, o esporte para hoje.",
+          "diferenciais": {
+            "Sopro inocente": {
+              "porque": "É o mais comum nessa idade e no mesmo lugar do peito. Diminuiria em pé. O dele aumenta.",
+              "pista": [
+                "Ausculta cardíaca"
+              ]
+            },
+            "Estenose aórtica": {
+              "porque": "Também é rude e também dá sintoma no esforço. Iria para o pescoço e diminuiria com menos sangue.",
+              "pista": [
+                "Ausculta cardíaca"
+              ]
+            },
+            "Coração de atleta": {
+              "porque": "O treino engrossa o músculo, mas não obstrui a saída nem escurece a vista.",
+              "pista": [
+                "r_passou"
+              ]
+            }
+          }
+        }
+      },
+      {
         "nome": "disseram_que_era_treino",
         "quando": {},
         "falas": [
@@ -956,5 +1125,34 @@
   "receita": {},
   "receita_grave": {},
   "torax": [],
-  "abdome": []
+  "abdome": [],
+  "fila": {
+    "Ecocardiograma": [
+      60,
+      12
+    ]
+  },
+  "pressa": {
+    "ECG": [
+      {
+        "serve": [
+          "chamar"
+        ],
+        "porque": "Enquanto ninguém fala com Thiago, ele joga bola no domingo.",
+        "se": {
+          "sem_cuidado": [
+            "Parar o esporte até a avaliação"
+          ]
+        }
+      }
+    ],
+    "Ecocardiograma": [
+      {
+        "serve": [
+          "chamar"
+        ],
+        "porque": "Um septo desses se explica em pessoa, com os parentes na conversa."
+      }
+    ]
+  }
 }

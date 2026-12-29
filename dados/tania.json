@@ -507,7 +507,7 @@
   },
   "exames": {
     "Urocultura": "flora mista, abaixo de 10 mil colônias.",
-    "Glicemia de jejum": "86 mg/dL (referência até 99).",
+    "Glicemia de jejum": "121 mg/dL (referência 70 a 99). Jejum informado: 2 horas.",
     "Teste molecular de gonococo e clamídia": "não detectado."
   },
   "retorno": {
@@ -917,5 +917,19 @@
   "receita": {},
   "receita_grave": {},
   "torax": [],
-  "abdome": []
+  "abdome": [],
+  "segunda": {
+    "Glicemia de jejum": "86 mg/dL (referência até 99)."
+  },
+  "pressa": {
+    "Glicemia de jejum": [
+      {
+        "serve": [
+          "repetir",
+          "esperar"
+        ],
+        "porque": "Colhida duas horas depois do café, esta glicose é normal. Para falar de jejum, são oito horas sem comer."
+      }
+    ]
+  }
 }

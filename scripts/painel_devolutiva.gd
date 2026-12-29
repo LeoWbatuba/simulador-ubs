@@ -50,15 +50,16 @@ func _ready() -> void:
 	corpo.add_child(conteudo)
 	var x := 76.0
 	var m: Dictionary = devolutiva.mapa
-	for a: Array in [["Raciocínio", "diagnostico", 104, _raciocinio], ["Conduta", "plano", 82, _conduta]] + ([["Receita", "prontuario", 82, _receita]] if m.get("receita", []) else []):
+	for a: Array in [["Raciocínio", "diagnostico", 104, _raciocinio], ["Conduta", "plano", 82, _conduta]] + ([["Receita", "prontuario", 82, _receita]] if m.get("receita", []) else []) + ([["Resultados", "bandeja", 103, _resultados]] if m.get("resultados", []) else []):
 		var b := _aba(a[0], a[1], x, a[2], a[3])
 		abas[a[0]] = b
 		x += a[2] + 3
+	var curto: bool = m.get("resultados", []) and m.get("receita", []) # com as quatro abas, estas ficam só no desenho
 	if m.nota != "":
-		_aba("Nota", "nota", x, 66, _dizer.bind("Nota", m.nota))
-		x += 69
+		_aba("" if curto else "Nota", "nota", x, 29 if curto else 66, _dizer.bind("Nota", m.nota))
+		x += 32 if curto else 69
 	if m.comparar:
-		_aba("Comparar", "comparar", x, 90, _dizer.bind("Comparar", " ".join(m.comparar)))
+		_aba("" if curto else "Comparar", "comparar", x, 29 if curto else 90, _dizer.bind("Comparar", " ".join(m.comparar)))
 	botao("Continuar", Rect2(522, 80, 94, 26), fechar)
 	if m.hipoteses:
 		_raciocinio()
@@ -108,8 +109,7 @@ func _escrever(titulo: String, texto: String) -> void:
 	r_texto.scroll_to_line(0)
 
 func _limpar(aba: String) -> void:
-	for filho in conteudo.get_children():
-		filho.free()
+	esvaziar(conteudo)
 	cartoes.clear()
 	aceso = ""
 	for a: String in abas:
@@ -255,6 +255,28 @@ func _receita() -> void:
 		else:
 			linha("Nada a mudar.", certa, Color("2f7d57"))
 	_escrever("Receita", "Em azul, o que você escreveu. Clique numa anotação para saber por que importa. [color=#b0402f]Vermelho[/color] muda o que acontece em casa, e amarelo é detalhe.")
+
+# ---------- aba dos resultados: em azul o que você circulou, em vermelho o que passou
+func _resultados(qual := 0) -> void:
+	_limpar("Resultados")
+	var v := coluna(Rect2(8, 109, 178, 172), conteudo)
+	v.add_theme_constant_override("separation", 3)
+	var tudo: Array = devolutiva.mapa.resultados
+	for i in tudo.size():
+		var c := _cartao("folha:%d" % i, tudo[i].nome, tudo[i].estado, Rect2(0, 0, 164, 22), v)
+		c.custom_minimum_size.y = c.altura(164)
+		c.aceso = i == qual
+		c.pressed.connect(_resultados.bind(i))
+	var x: Dictionary = tudo[qual]
+	var folha := FolhaDoLaudo.new()
+	conteudo.add_child(folha)
+	folha.corrigir(Rect2(192, 109, 424, 172), x)
+	folha.clicou.connect(func(i: int) -> void:
+		var l: Dictionary = x.linhas[i]
+		var circulou: bool = x.marcas.any(func(n: float) -> bool: return int(n) == i)
+		var fala := ("Você circulou." if circulou else "Passou sem o seu risco.") if l.fora else "Está dentro do esperado." if l.get("lado", 0) == 0 and l.nota == "" else ""
+		_escrever(l.nome + " " + l.valor if l.nome != "" else "Laudo", (("Referência: %s. " % l.ref if l.ref != "" else "") + fala + " " + l.nota).strip_edges()))
+	_escrever(x.nome, x.texto + " " + x.porque)
 
 func _meia_folha(h: Node, largura: float) -> VBoxContainer:
 	var c := VBoxContainer.new()

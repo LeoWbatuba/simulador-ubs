@@ -646,7 +646,27 @@
           },
           "porque": "O remédio era o certo. Ele sai na urina em poucas horas, e a bactéria passou o resto do dia sem ele. Não é resistência: é um papel sem intervalo."
         },
-        "papel": "Dizia quanto tomar. Não dizia de quantas em quantas horas. Tomei um por dia."
+        "papel": "Dizia quanto tomar. Não dizia de quantas em quantas horas. Tomei um por dia.",
+        "pressa": {
+          "Urocultura": [
+            {
+              "serve": [
+                "chamar"
+              ],
+              "porque": "A bactéria resiste justamente ao que foi receitado.",
+              "se": {
+                "remedio": [
+                  "Sulfametoxazol com trimetoprima"
+                ],
+                "sem_remedio": [
+                  "Nitrofurantoína",
+                  "Fosfomicina",
+                  "Ciprofloxacino"
+                ]
+              }
+            }
+          ]
+        }
       },
       {
         "nome": "nem_lembrava",
@@ -1252,5 +1272,25 @@
       "defesa": false,
       "sente": "Um pouco dolorido ao apertar. A barriga continua macia."
     }
-  ]
+  ],
+  "pressa": {
+    "Urocultura": [
+      {
+        "serve": [
+          "chamar"
+        ],
+        "porque": "A bactéria resiste justamente ao que foi receitado.",
+        "se": {
+          "remedio": [
+            "Sulfametoxazol com trimetoprima"
+          ],
+          "sem_remedio": [
+            "Nitrofurantoína",
+            "Fosfomicina",
+            "Ciprofloxacino"
+          ]
+        }
+      }
+    ]
+  }
 }

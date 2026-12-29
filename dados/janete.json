@@ -870,6 +870,197 @@
         ]
       },
       {
+        "nome": "ligaram",
+        "quando": {
+          "chamou": [
+            "Radiografia"
+          ],
+          "primeira": true,
+          "passou_max": 14
+        },
+        "falas": [
+          [
+            "neutro",
+            "Larguei um vestido no meio. O que apareceu?"
+          ],
+          [
+            "neutro",
+            "Tem uma sombra aí, não tem?"
+          ]
+        ],
+        "respostas": {
+          "r_tosse": [
+            "Seca. A mesma.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O xarope da vizinha. Terceiro vidro.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Quente toda tarde. Apertei mais uma saia.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_tosse",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "bater ou sentir a voz, além de ouvir",
+              "porque": "Só com o estetoscópio, silêncio pode ser água ou ar.",
+              "quando": {
+                "examinou": [
+                  "Ausculta pulmonar"
+                ]
+              }
+            },
+            {
+              "texto": "punção com prioridade, ou hospital hoje",
+              "porque": "Derrame novo sem causa clara se punciona. É o líquido que diz o que é.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Chamar o SAMU agora",
+                      "Enviar ao hospital hoje"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Encaminhar ao especialista"
+                    ],
+                    "qualquer": [
+                      {
+                        "cuidado": [
+                          "Pedir com prioridade e acompanhar"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "nenhum antibiótico às cegas",
+              "porque": "Trata uma pneumonia que ela não tem e adia o que ela tem.",
+              "quando": {
+                "sem_remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "perguntar e chamar quem mora com ela",
+              "porque": "Alguém passou para ela, e ela pode passar para outros.",
+              "quando": {
+                "cuidado": [
+                  "Examinar quem mora junto"
+                ]
+              }
+            },
+            {
+              "texto": "máscara e janela aberta até sair o resultado",
+              "porque": "Sem a radiografia, não se sabe se o pulmão transmite.",
+              "quando": {
+                "cuidado": [
+                  "Máscara e janela aberta"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "xarope",
+              "porque": "Seria o terceiro vidro.",
+              "quando": {
+                "remedio": [
+                  "Xarope de guaco"
+                ]
+              }
+            },
+            {
+              "texto": "pedir só o escarro e esperar",
+              "porque": "Um resultado negativo aqui não quer dizer que está tudo bem.",
+              "quando": {
+                "exame": [
+                  "Teste molecular para tuberculose"
+                ],
+                "sem_exame": [
+                  "Radiografia"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje",
+                  "Encaminhar ao especialista"
+                ]
+              }
+            },
+            {
+              "texto": "antibiótico para pneumonia",
+              "porque": "A voz some na mão. Não é pneumonia.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Derrame pleural": {
+              "vale": 1
+            },
+            "Tuberculose": {
+              "vale": 0.8,
+              "nota": "É a causa mais provável. Dizer que há líquido na pleura é o que explica o exame e pede a punção."
+            },
+            "Pneumonia": {
+              "vale": 0.3,
+              "nota": "Batida surda com voz que some não é pulmão cheio. É pulmão afastado da mão."
+            }
+          },
+          "porque": "Metade do pulmão esquerdo está atrás de líquido. O líquido precisa sair e ser examinado, e o primo dos fundos diz por onde começar.",
+          "diferenciais": {
+            "Tuberculose": {
+              "porque": "É a hipótese que explica o líquido. A pergunta sobre o primo dá a pressa.",
+              "pista": [
+                "r_tosse"
+              ]
+            },
+            "Pneumonia": {
+              "porque": "Também dá febre e batida surda. A voz chegaria mais forte na mão, e a dela some.",
+              "pista": [
+                "Ausculta pulmonar"
+              ]
+            },
+            "Câncer": {
+              "porque": "Também emagrece e junta líquido. Por isso o líquido precisa ser examinado, e não adivinhado.",
+              "pista": [
+                "r_tosse"
+              ]
+            }
+          }
+        }
+      },
+      {
         "nome": "achada",
         "quando": {},
         "falas": [
@@ -1093,5 +1284,22 @@
       "voz": "egofonia"
     }
   ],
-  "abdome": []
+  "abdome": [],
+  "pressa": {
+    "Radiografia": [
+      {
+        "serve": [
+          "chamar",
+          "hospital"
+        ],
+        "porque": "Meio pulmão coberto de líquido precisa ser puncionado, e não espera o retorno.",
+        "se": {
+          "sem_cuidado": [
+            "Enviar ao hospital hoje",
+            "Chamar o SAMU agora"
+          ]
+        }
+      }
+    ]
+  }
 }

@@ -1,6 +1,7 @@
 {
   "turnos": [["07:30", "11:00"], ["13:30", "17:00"]],
   "horarios": ["07:30", "13:30", "07:50", "13:50", "08:10"],
+  "encaixes": ["08:30", "14:10", "08:50"],
   "minutos_por_consulta": 15,
   "aviso_antes_do_fim": 3,
   "murmurio_depois_do_fim": 5,

@@ -94,67 +94,83 @@
   "exames": {
     "Hemograma": {
       "normal": "Sem alterações.",
-      "grupo": "Sangue"
+      "grupo": "Sangue",
+      "demora": 2
     },
     "Glicemia de jejum": {
       "normal": "Sem alterações.",
-      "grupo": "Sangue"
+      "grupo": "Sangue",
+      "demora": 2
     },
     "Creatinina": {
       "normal": "Sem alterações.",
-      "grupo": "Sangue"
+      "grupo": "Sangue",
+      "demora": 2
     },
     "Sódio": {
       "normal": "Sem alterações.",
-      "grupo": "Sangue"
+      "grupo": "Sangue",
+      "demora": 2
     },
     "Potássio": {
       "normal": "Sem alterações.",
-      "grupo": "Sangue"
+      "grupo": "Sangue",
+      "demora": 2
     },
     "Aldosterona e renina": {
       "normal": "Sem alterações.",
-      "grupo": "Sangue"
+      "grupo": "Sangue",
+      "demora": 7
     },
     "TSH": {
       "normal": "Sem alterações.",
-      "grupo": "Sangue"
+      "grupo": "Sangue",
+      "demora": 5
     },
     "Vitamina B12": {
       "normal": "Sem alterações.",
-      "grupo": "Sangue"
+      "grupo": "Sangue",
+      "demora": 5
     },
     "Ferritina": {
       "normal": "Sem alterações.",
-      "grupo": "Sangue"
+      "grupo": "Sangue",
+      "demora": 5
     },
     "Perfil lipídico": {
       "normal": "Sem alterações.",
-      "grupo": "Sangue"
+      "grupo": "Sangue",
+      "demora": 3
     },
     "Albumina": {
       "normal": "Sem alterações.",
-      "grupo": "Sangue"
+      "grupo": "Sangue",
+      "demora": 3
     },
     "Dímero-D": {
       "normal": "Sem alterações.",
-      "grupo": "Sangue"
+      "grupo": "Sangue",
+      "demora": 1
     },
     "INR": {
       "normal": "Sem alterações.",
-      "grupo": "Sangue"
+      "grupo": "Sangue",
+      "demora": 2
     },
     "Enzimas do fígado": {
       "normal": "Sem alterações.",
-      "grupo": "Sangue"
+      "grupo": "Sangue",
+      "demora": 3
     },
     "Litemia": {
       "normal": "não detectado.",
-      "grupo": "Sangue"
+      "grupo": "Sangue",
+      "demora": 3
     },
     "Exame de urina": {
       "normal": "Sem alterações.",
-      "grupo": "Urina"
+      "grupo": "Urina",
+      "demora": 2
     },
     "Urocultura": {
       "normal": "sem crescimento.",
@@ -163,31 +179,38 @@
     },
     "Proteína e creatinina na urina": {
       "normal": "Sem alterações.",
-      "grupo": "Urina"
+      "grupo": "Urina",
+      "demora": 3
     },
     "Teste para dengue": {
       "normal": "Sem alterações.",
-      "grupo": "Infecções e gravidez"
+      "grupo": "Infecções e gravidez",
+      "demora": 1
     },
     "Teste molecular para tuberculose": {
       "normal": "não detectado.",
-      "grupo": "Infecções e gravidez"
+      "grupo": "Infecções e gravidez",
+      "demora": 3
     },
     "Teste rápido de HIV": {
       "normal": "não reagente.",
-      "grupo": "Infecções e gravidez"
+      "grupo": "Infecções e gravidez",
+      "demora": 1
     },
     "Carga viral do HIV": {
       "normal": "não detectada.",
-      "grupo": "Infecções e gravidez"
+      "grupo": "Infecções e gravidez",
+      "demora": 10
     },
     "Teste rápido de sífilis": {
       "normal": "não reagente.",
-      "grupo": "Infecções e gravidez"
+      "grupo": "Infecções e gravidez",
+      "demora": 1
     },
     "Testes de hepatite B e C": {
       "normal": "não reagentes.",
-      "grupo": "Infecções e gravidez"
+      "grupo": "Infecções e gravidez",
+      "demora": 1
     },
     "Teste molecular de gonococo e clamídia": {
       "normal": "não detectado.",
@@ -196,20 +219,23 @@
     },
     "Pesquisa de H. pylori": {
       "normal": "Sem alterações.",
-      "grupo": "Infecções e gravidez"
+      "grupo": "Infecções e gravidez",
+      "demora": 7
     },
     "Toxina do C. difficile": {
       "normal": "não detectada.",
       "grupo": "Infecções e gravidez",
-      "demora": 1
+      "demora": 2
     },
     "Teste de gravidez": {
       "normal": "negativo.",
-      "grupo": "Infecções e gravidez"
+      "grupo": "Infecções e gravidez",
+      "demora": 1
     },
     "ECG": {
       "normal": "Sem alterações.",
-      "grupo": "Imagem, coração e sono"
+      "grupo": "Imagem, coração e sono",
+      "demora": 1
     },
     "MAPA de 24 horas": {
       "normal": "Sem alterações.",
@@ -218,39 +244,48 @@
     },
     "Ecocardiograma": {
       "normal": "Sem alterações.",
-      "grupo": "Imagem, coração e sono"
+      "grupo": "Imagem, coração e sono",
+      "demora": 14
     },
     "Radiografia": {
       "normal": "Sem alterações.",
-      "grupo": "Imagem, coração e sono"
+      "grupo": "Imagem, coração e sono",
+      "demora": 2
     },
     "Ultrassom de abdome": {
       "normal": "Sem alterações.",
-      "grupo": "Imagem, coração e sono"
+      "grupo": "Imagem, coração e sono",
+      "demora": 10
     },
     "Doppler das pernas": {
       "normal": "Sem alterações.",
-      "grupo": "Imagem, coração e sono"
+      "grupo": "Imagem, coração e sono",
+      "demora": 7
     },
     "Índice tornozelo-braço": {
       "normal": "Sem alterações.",
-      "grupo": "Imagem, coração e sono"
+      "grupo": "Imagem, coração e sono",
+      "demora": 7
     },
     "Tomografia de crânio": {
       "normal": "Sem alterações.",
-      "grupo": "Imagem, coração e sono"
+      "grupo": "Imagem, coração e sono",
+      "demora": 21
     },
     "Ressonância": {
       "normal": "Sem alterações.",
-      "grupo": "Imagem, coração e sono"
+      "grupo": "Imagem, coração e sono",
+      "demora": 45
     },
     "Teste de isquemia": {
       "normal": "Sem alterações.",
-      "grupo": "Imagem, coração e sono"
+      "grupo": "Imagem, coração e sono",
+      "demora": 14
     },
     "Endoscopia": {
       "normal": "Sem alterações.",
-      "grupo": "Imagem, coração e sono"
+      "grupo": "Imagem, coração e sono",
+      "demora": 14
     },
     "Colonoscopia": {
       "normal": "Sem alterações.",

@@ -55,6 +55,7 @@ Depois de cada mudança: `verificar`, `testar` e, se mexeu no que se vê, olhe a
 - `jornal.gd` e `painel_tv.gd` são a TV da recepção, com notícias inventadas. `bebedouro.gd` é a animação de beber água.
 - `agenda.gd` é o calendário, a fila e o prestígio. `ficha.gd` é uma consulta: achados, texto, conduta e a versão em que a pessoa volta. `regra.gd` avalia as condições escritas nos dados.
 - `receita.gd` é a receita escrita: a tabela de doses, a frase da folha, a leitura ao pé da letra e o que a pessoa conta no retorno. `painel_receita.gd` é a linha que se preenche dentro do Plano, `fita.gd`, o dia desenhado, e `folha_da_receita.gd`, a folha que se assina para encerrar. As doses ficam em `gerador/receitas.py`, e as voltas de quem seguiu um papel errado, em `gerador/leituras.py`, que roda por último sobre os casos prontos. Os desenhos saem de `ferramentas/receita.py`.
+- `laudo.gd` monta a folha do laboratório a partir da frase do caso, e `folha_do_laudo.gd` a mostra, com a caneta que circula. `painel_resultados.gd` é a bandeja da mesa, e `painel_exames.gd`, a aba do computador. O que chegou e o que se fez com cada resultado ficam em `Ficha.laudos` e `Ficha.bandeja`. As linhas e faixas saem de `gerador/laudos.py`, o que cada linha quer dizer, de `gerador/sentidos.py`, e as voltas de quem foi chamado antes, de `gerador/chamados.py`. Exame novo num caso precisa de uma linha em `LIDOS`: o gerador para se faltar.
 - `corretor.gd` confere o prontuário e `avaliador.gd` monta a devolutiva.
 - `painel_*.gd` são as telas. As abas do computador herdam de `computador.gd`, e as demais, de `painel.gd`.
 - `teste_rapido.gd` e `painel_teste.gd` são o modo desenvolvedor (F2 dentro do jogo aberto por ele).
@@ -86,6 +87,7 @@ Depois de cada mudança: `verificar`, `testar` e, se mexeu no que se vê, olhe a
 - O "?" explica um assunto que já está na tela. Ele não diz o que fazer com aquele paciente.
 - Na sala de espera não se vê o que só o exame mostraria.
 
+- A folha do laboratório chega fechada e sem nada em destaque. O que está fora da faixa só se diz na devolutiva.
 - A receita em branco ou errada não ganha aviso antes da assinatura. Só na dificuldade simples a folha diz em que remédio falta algo.
 
 **Tempo e avaliação**

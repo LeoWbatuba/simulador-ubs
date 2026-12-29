@@ -52,8 +52,11 @@ func abas_da_vez() -> Array:
 
 func _orelha(nome: String, x: float) -> float: # a aba aberta encosta na folha; devolve a largura
 	var aberta := nome == aba
-	var largura := get_theme_font("font", "Button").get_string_size(nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 32
-	var b := botao(nome, Rect2(x, 4 if aberta else 7, largura, 30 if aberta else 24), pediu_aba.emit.bind(nome) if not aberta else func() -> void: pass)
+	var escrito := nome
+	if nome == "Exames" and ficha.fechados() > 0:
+		escrito += " (%d)" % ficha.fechados() # folhas que ainda não foram abertas
+	var largura := get_theme_font("font", "Button").get_string_size(escrito, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 32
+	var b := botao(escrito, Rect2(x, 4 if aberta else 7, largura, 30 if aberta else 24), pediu_aba.emit.bind(nome) if not aberta else func() -> void: pass)
 	b.icon = load("res://arte/icones/%s.png" % ABAS[nome][0])
 	for estado in ["normal", "hover", "pressed"]:
 		var s := caixa(ABAS[nome][1] if aberta else ABAS[nome][1].lightened(0.35) if estado == "hover" else ABAS[nome][1].darkened(0.3), 0)

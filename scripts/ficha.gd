@@ -29,6 +29,11 @@ const PAGINAS_RETORNO := [
 	{"grupo": "Evolução (SOAP)", "nome": "Subjetivo"}, {"nome": "Objetivo"}, {"nome": "Medidas e Sinais Vitais", "campos": MEDIDAS, "opcional": true},
 	{"nome": "Avaliação"}, {"nome": "Plano"},
 ]
+const REFAZ := {"TSH": 56} # dias entre uma coleta e outra, quando repetir logo não responde nada
+const LIGARAM := ["Me ligaram para vir antes. É grave?", "Quando o posto ligou, eu gelei. O que foi que deu?", "Disseram que era para eu vir logo. Nem dormi direito."]
+const LOGO := 5 # se a volta já está marcada para dentro destes dias, não é preciso ligar
+const GUARDOU := 3 # dias com o resultado parado, para contar como esquecido
+const NINGUEM_LIGOU := ["Me disseram ali na frente que o exame chegou faz dias. Ninguém me ligou.", "O exame ficou pronto faz tempo, não foi? Eu esperei alguém chamar.", "Fiquei esperando notícia do exame. Não veio."]
 const ESCALAS := {"PHQ-9": 0.75, "Epworth": 0.5, "Mini-Exame": 1.5, "AUDIT": 0.75} # minutos
 const OPCIONAIS := ["Extra", "Outros"] # em branco, não contam como falta
 # Nomes usados antes de a ficha do curso chegar, para não perder o que já foi escrito.
@@ -59,6 +64,10 @@ var medidas: Array = [] # cada medida da pressão: {s, d, zero, tecnica}
 var em_pe := {} # a última medida em pé, igual
 var repouso := 0.0 # minutos em silêncio diante do aparelho, para quem chegou correndo
 var descritos := {} # exame: o que você descreveu dele (Descricao, Torax) e como o fez
+var laudos := {} # o que chegou desde a última consulta: {chave: {texto, chega, visto, fez, marcas}}. A chave está em Laudo.chave
+var bandeja := {} # depois de encerrada: o que você fez com cada resultado que chegou antes de a pessoa voltar, igual
+var _sem_guardados := false
+var refeitos: Array = [] # depois de encerrada: [{exame, data}], as segundas coletas pedidas da bandeja
 var vinculo := 0 # confiança da pessoa em você; passa de uma consulta para a outra
 
 func _init(caminho_caso: String, raiz := "user://pacientes", qual := 1, quando := "") -> void:
@@ -72,7 +81,7 @@ func _init(caminho_caso: String, raiz := "user://pacientes", qual := 1, quando :
 		_virar_retorno()
 	_variar()
 	_limpar()
-	vinculo = _vinculo_anterior()
+	vinculo = _vinculo_anterior() - int(retorno() and (_assustou() or _historico().esqueceu))
 	_carregar()
 	_receber()
 
@@ -89,14 +98,155 @@ func _receber() -> void: # o que já se sabe antes de abrir a boca
 	achar(caso.recepcao)
 	if not retorno():
 		return
-	var exames: Dictionary = ler("res://dados/condutas.json").exames
+	if conduta.is_empty():
+		_receber_laudos()
+	for c: String in laudos:
+		achar(_achado_do_laudo(c))
+
+# ---------- resultados de exame
+func pedidos() -> Array: # tudo o que se colheu antes desta consulta: [{chave, exame, vez, n, pedido, chega}]; n é a consulta que pediu
+	var vezes := {}
+	var saida := []
+	var por := func(n: int, e: String, dia: String, chega: String) -> void:
+		vezes[e] = int(vezes.get(e, 0)) + 1
+		saida.append({"chave": Laudo.chave(e, vezes[e]), "exame": e, "vez": vezes[e], "n": n, "pedido": dia, "chega": chega})
 	for n in range(1, numero):
-		for e: String in _conduta_de(n).get("exames", []):
-			var chega := chegada(e, _data_de(n))
-			if chega > data:
-				achar("%s: ainda na fila." % e)
-			elif chega > _data_de(numero - 1): # os mais antigos já foram entregues
-				achar("%s: %s" % [e, caso.get("exames", {}).get(e, exames[e].normal)])
+		var d := ler(_caminho(n))
+		var c: Dictionary = d.get("conduta", {})
+		for e: String in c.get("exames", []):
+			var chega := Agenda.somar(d.data, espera(e, "Pedir com prioridade e acompanhar" in c.get("cuidados", [])))
+			if vezes.has(e): # é de controle: colhe-se na semana da volta
+				chega = [chega, _data_de(n + 1) if n + 1 < numero else data].max()
+			por.call(n, e, d.data, chega)
+		for r: Dictionary in d.get("refeitos", []):
+			por.call(n, r.exame, r.data, Agenda.somar(r.data, maxi(demora(r.exame), REFAZ.get(r.exame, 0))))
+	return saida
+
+func _chegados() -> Array:
+	return pedidos().filter(func(p: Dictionary) -> bool: return p.chega <= data).map(func(p: Dictionary) -> String: return p.exame)
+
+static func demora(e: String) -> int: # em dias
+	return int(ler("res://dados/condutas.json").exames[e].demora)
+
+func espera(e: String, com_prioridade := false) -> int: # a fila desta pessoa pode ser outra: "fila" é [sem prioridade, com prioridade]
+	if caso.get("fila", {}).has(e):
+		return int(caso.fila[e][1 if com_prioridade else 0])
+	return maxi(ceili(demora(e) / 3.0), 1) if com_prioridade else demora(e)
+
+func _entregues() -> Array: # as chaves que já chegaram a alguma consulta
+	var saida := []
+	for n in range(1, numero):
+		saida.append_array(ler(_caminho(n)).get("laudos", {}).keys())
+	return saida
+
+func _receber_laudos() -> void:
+	var antes := _data_de(numero - 1)
+	var lidos: Dictionary = ler(_caminho(numero - 1)).get("bandeja", {})
+	var entregues := _entregues()
+	var novos: Array = caso.get("trazidos", [])
+	var feitos := pedidos()
+	for p: Dictionary in feitos:
+		if laudos.has(p.chave) or p.chave in entregues or p.chega <= antes:
+			continue
+		if lidos.has(p.chave):
+			laudos[p.chave] = lidos[p.chave].duplicate(true)
+		elif p.chega <= data:
+			laudos[p.chave] = _novo_laudo(_ler_amostra(p, caso), p.chega)
+		elif p.exame not in novos: # quando está, outro serviço fez antes, e a folha entra logo abaixo
+			achar("%s: ainda na fila." % Laudo.nome(p.chave))
+	for e: String in novos: # a primeira amostra é do dia do pedido; se de lá para cá mudou, há uma folha mais nova
+		var l := {"texto": caso.exames[e], "devia": _devia(e, caso.get("pressa", {}))}
+		if feitos.any(func(p: Dictionary) -> bool: return p.exame == e and p.chega > antes) and laudos.values().all(func(x: Dictionary) -> bool: return x.texto != l.texto):
+			laudos["%s@%d" % [e, numero]] = _novo_laudo(l, data)
+
+func _novo_laudo(l: Dictionary, chega: String) -> Dictionary:
+	return l.merged({"chega": chega, "visto": "", "fez": "", "marcas": []})
+
+func _ler_amostra(p: Dictionary, volta: Dictionary) -> Dictionary: # {texto, devia}. A amostra mostra a pessoa como estava ao colher; a de controle, como está na volta
+	var e: String = p.exame
+	var original := ler(caminho_do_caso)
+	var qual: String = ler(_caminho(p.n)).get("versao", "")
+	var onde := _exames_da_versao(original, original.retorno.versoes.reduce(func(a: Dictionary, v: Dictionary) -> Dictionary: return v if v.nome == qual else a, {}))
+	if p.vez > 1 or e in volta.get("amostra", []) or not onde.exames.has(e):
+		onde = volta
+	var texto: String = onde.get("exames", {}).get(e, ler("res://dados/condutas.json").exames[e].normal)
+	if p.vez > 1 and onde.get("segunda", {}).has(e): # a segunda coleta desmente a primeira
+		return {"texto": onde.segunda[e], "devia": _devia(e, {})}
+	return {"texto": texto, "devia": _devia(e, onde.get("pressa", {}))}
+
+func quem() -> Dictionary: # o que o laboratório sabe da pessoa
+	return {"id": caso.id, "genero": caso.get("genero", "feminino"), "idade": caso.identificacao.to_int() if caso.identificacao.get_slice(", ", 1) == "" else caso.identificacao.get_slice(", ", 1).to_int(), "nome": caso.identificacao.get_slice(",", 0)}
+
+func folha_do_laudo(c: String, texto := "") -> Dictionary:
+	return Laudo.folha(Laudo.exame_de(c), texto if texto != "" else laudos[c].texto, quem(), maxi(c.get_slice("#", 1).to_int(), 1) if c.contains("#") else 1)
+
+func fechados() -> int: # folhas que vieram e ninguém leu
+	return laudos.values().filter(func(l: Dictionary) -> bool: return l.visto == "").size() if conduta.is_empty() else 0
+
+func ler_laudo(c: String, marcas: Array) -> void: # o achado é o que você circulou
+	var velho := _achado_do_laudo(c)
+	if laudos[c].visto == "":
+		laudos[c].visto = data
+	laudos[c].marcas = marcas.duplicate()
+	achados.erase(velho)
+	achar(_achado_do_laudo(c))
+	salvar()
+
+func _achado_do_laudo(c: String) -> String:
+	var l: Dictionary = laudos[c]
+	return "%s: %s" % [Laudo.nome(c), "folha ainda fechada." if l.visto == "" else "nada circulado." if l.marcas.is_empty() else Laudo.marcadas(folha_do_laudo(c), l.marcas) + "."]
+
+func decidir(r: Dictionary, fez: String, marcas: Array, hoje: String) -> void: # já encerrada: o que você fez com um resultado que chegou
+	bandeja[r.chave] = {"texto": r.texto, "chega": r.chega, "visto": hoje, "fez": fez, "marcas": marcas.duplicate(), "devia": r.devia}
+	if fez == "repetir":
+		refeitos.append({"exame": r.exame, "data": hoje})
+	salvar()
+
+func chegaram(ate: String, volta := "") -> Array: # já encerrada: o que chegou até este dia e ninguém resolveu, com o texto e o que se devia fazer
+	var de := data
+	numero += 1
+	data = volta if volta > ate else ate
+	_sem_guardados = true # a amostra é de agora, e não de quando já se perdeu tempo
+	var entregues := _entregues()
+	var saida := pedidos().filter(func(p: Dictionary) -> bool: return p.chega > de and p.chega <= ate and p.chave not in entregues and not bandeja.has(p.chave))
+	if saida:
+		var original := ler(caminho_do_caso)
+		var v := _versao(original.retorno.versoes)
+		var onde := _exames_da_versao(original, v)
+		for p: Dictionary in saida:
+			p.merge(_ler_amostra(p, onde))
+			if "hospital" not in p.devia.serve and "esperar" not in p.devia.serve and volta != "" and Agenda.entre(p.chega, volta) <= LOGO: # já vem nestes dias
+				p.devia = {"serve": p.devia.serve + ["esperar"], "porque": p.devia.porque}
+	numero -= 1
+	data = de
+	_sem_guardados = false
+	return saida
+
+static func _exames_da_versao(original: Dictionary, v: Dictionary) -> Dictionary: # {exames, amostra, segunda, pressa}: o que a volta traz de seu passa por cima do da chegada
+	var novos: Dictionary = v.get("exames", {})
+	var saida := {"exames": original.get("exames", {}).merged(novos, true), "amostra": v.get("amostra", [])}
+	for k: String in ["segunda", "pressa"]:
+		var d: Dictionary = original.get(k, {}).duplicate()
+		for e: String in novos:
+			d.erase(e)
+		saida[k] = d.merged(v.get(k, {}), true)
+	return saida
+
+func _devia(e: String, pressa: Dictionary) -> Dictionary: # {serve, porque}. "se" olha o que a pessoa está tomando e o que se combinou
+	if pressa.has(e):
+		var tudo := _historico()
+		tudo.usando = tudo.remedios.keys() + ja_usa()
+		for p: Dictionary in pressa[e]:
+			if Regra.vale(p.get("se", {}), tudo, perguntas_anteriores()):
+				return {"serve": p.serve, "porque": p.porque}
+	return {"serve": ["esperar"], "porque": ""}
+
+func _urgente(l: Dictionary, dias: int) -> bool: # se era para ter ligado
+	return "hospital" in l.devia.serve or ("chamar" in l.devia.serve and "esperar" not in l.devia.serve and "repetir" not in l.devia.serve and dias > LOGO)
+
+func _assustou() -> bool: # ligaram para ela vir antes, e não havia nada na folha
+	var b: Dictionary = ler(_caminho(numero - 1)).get("bandeja", {})
+	return b.keys().any(func(c: String) -> bool: return b[c].fez == "chamar" and "chamar" not in b[c].devia.serve and folha_do_laudo(c, b[c].texto).linhas.all(func(l: Dictionary) -> bool: return not l.fora))
 
 func _variar() -> void: # a mesma pergunta sai com outras palavras em cada consulta; o nome dela no prontuário não muda
 	for q: Dictionary in todas_as_perguntas():
@@ -131,6 +281,11 @@ func _virar_retorno() -> void: # troca falas, respostas e exame pela versão que
 	if acertos:
 		caso.perguntas["Combinados"] = acertos
 	caso.falas = v.falas
+	var passado := _historico()
+	if passado.chamou and not v.quando.has("chamou"): # quem a volta não esperava diz por que veio hoje
+		caso.falas = [_uma_de(LIGARAM) + v.falas[0].slice(2)] + v.falas
+	elif passado.esqueceu and v.get("desfecho", "igual") != "melhor":
+		caso.falas = v.falas + [_uma_de(NINGUEM_LIGOU) + v.falas[-1].slice(2)]
 	caso.criticas = v.get("criticas", r.criticas)
 	caso.avaliacao = v.get("avaliacao", {})
 	caso.receita = caso.get("receita", {}).merged(v.get("receita", {}), true)
@@ -140,7 +295,8 @@ func _virar_retorno() -> void: # troca falas, respostas e exame pela versão que
 	versao = v.nome
 	caso.quem_fala = v.get("quem_fala", caso.get("quem_fala", caso.nome)) # na criança, quem responde é quem veio com ela
 	caso.exame.merge(v.get("exame", {}), true)
-	caso.exames = caso.get("exames", {}).merged(v.get("exames", {}), true)
+	caso.merge(_exames_da_versao(caso, v), true)
+	caso.trazidos = v.get("exames", {}).keys()
 	caso.pressao = v.get("pressao", caso.pressao)
 	for c: String in ["braco", "andar", "coracao", "em_pe"]:
 		caso[c] = caso.get(c, {}).merged(v.get(c, {}), true)
@@ -155,6 +311,9 @@ func _virar_retorno() -> void: # troca falas, respostas e exame pela versão que
 	for e: String in caso.exame_secoes:
 		caso.exame_secoes[e] = ["Objetivo"] + caso.exame_secoes[e].filter(func(s: String) -> bool: return s in MEDIDAS)
 
+func _uma_de(ditas: Array) -> Array:
+	return ["baixo", ditas[absi(hash(caso.id + str(numero))) % ditas.size()]]
+
 func _combinados(v: Dictionary) -> Array: # o que você acertou da última vez, para cobrar agora. Cumprir não garante melhora, nem o contrário
 	if v.has("quem_fala"): # outra pessoa responde por ela
 		return []
@@ -168,7 +327,7 @@ func _combinados(v: Dictionary) -> Array: # o que você acertou da última vez, 
 		if falas.cuidados.has(c):
 			saida.append(_acerto("c_" + c, "O combinado (%s)" % c, falas.cuidados[c], falhou is Array and c not in falhou))
 	if antes.get("exames", []):
-		saida.append(_acerto("c_exames", "Exames pedidos", falas.exames, antes.exames.all(func(e: String) -> bool: return chegada(e, _data_de(numero - 1)) <= data)))
+		saida.append(_acerto("c_exames", "Exames pedidos", falas.exames, pedidos().all(func(p: Dictionary) -> bool: return p.chega <= data or p.exame in v.get("exames", {}))))
 	return saida
 
 func _do_papel(antes: Dictionary) -> String: # o que a pessoa diz da folha que levou. O erro sem volta própria foi pego pela farmácia
@@ -187,12 +346,12 @@ func _receita_da_versao(v: String) -> Dictionary:
 func _acerto(id: String, nome: String, f: Dictionary, sim: bool) -> Dictionary:
 	return {"id": id, "rotulo": nome, "curto": f.curto, "pergunta": f.pergunta, "resposta": f.sim if sim else f.nao, "expressao": "neutro" if sim else "baixo", "secoes": ["Subjetivo"]}
 
-func chegada(exame: String, pedido: String) -> String: # o dia em que o resultado fica pronto
-	return Agenda.somar(pedido, int(ler("res://dados/condutas.json").exames[exame].get("demora", 1)))
-
 func _versao(versoes: Array) -> Dictionary: # vale a primeira que servir; a última não tem condição
 	var tudo := _historico()
+	var passou := Agenda.entre(_data_de(numero - 1), data)
 	for v: Dictionary in versoes:
+		if tudo.chamou and passou < int(v.get("antecipa", 0)) and not v.quando.has("chamou"): # você chamou antes de piorar
+			continue
 		if _serve(v.quando, tudo):
 			return v
 	return versoes[-1]
@@ -210,8 +369,6 @@ func _serve(q: Dictionary, tudo: Dictionary) -> bool: # se, na data desta consul
 		var dias: int = q.tratamento.map(dias_de_uso).max()
 		if dias < int(q.get("dias_min", 1)) or dias > int(q.get("dias_max", 100000)):
 			return false
-	if q.has("desde_exame") and _dias_desde_exame(q.desde_exame[0]) < int(q.desde_exame[1]):
-		return false
 	if q.has("gotas_max") and caso.escada.keys().any(func(r: String) -> bool: return gotas_hoje(r) > int(q.gotas_max)):
 		return false
 	if q.has("vinculo_max") and _vinculo_anterior() > int(q.vinculo_max):
@@ -219,7 +376,7 @@ func _serve(q: Dictionary, tudo: Dictionary) -> bool: # se, na data desta consul
 	return Regra.vale(q, tudo, perguntas_anteriores())
 
 func _historico() -> Dictionary: # o remédio é o da última consulta; exames, cuidados e retiradas se acumulam
-	var tudo := {"remedios": _conduta_de(numero - 1).get("remedios", {}), "leitura": _conduta_de(numero - 1).get("leitura", {}), "mal_escrito": _conduta_de(numero - 1).get("mal_escrito", []), "exames": [], "cuidados": [], "em_uso": {}, "escada": {}, "examinou": [], "pressao_certa": ler(_caminho(numero - 1)).get("pressao_certa", false)}
+	var tudo := {"remedios": _conduta_de(numero - 1).get("remedios", {}), "leitura": _conduta_de(numero - 1).get("leitura", {}), "mal_escrito": _conduta_de(numero - 1).get("mal_escrito", []), "exames": [], "cuidados": [], "em_uso": {}, "escada": {}, "examinou": [], "chamou": [], "repetiu": [], "guardou": [], "esqueceu": false, "pressao_certa": ler(_caminho(numero - 1)).get("pressao_certa", false)}
 	for n in range(1, numero):
 		if ler(_caminho(n)).get("parou", false): # já não tomava quando chegou àquela consulta
 			for r: String in caso.get("em_uso", []):
@@ -230,6 +387,12 @@ func _historico() -> Dictionary: # o remédio é o da última consulta; exames, 
 			tudo.escada.erase(r)
 		tudo.exames.append_array(c.get("exames", []))
 		tudo.cuidados.append_array(c.get("cuidados", []))
+		var b: Dictionary = ler(_caminho(n)).get("bandeja", {})
+		for x: String in b: # o que se fez com um resultado, entre uma consulta e outra
+			if b[x].fez == "hospital":
+				tudo.cuidados.append("Enviar ao hospital hoje")
+			elif n == numero - 1 and b[x].fez in ["chamar", "repetir"]:
+				tudo["chamou" if b[x].fez == "chamar" else "repetiu"].append(Laudo.exame_de(x))
 		var vistos: Array = ler(_caminho(n)).get("achados", [])
 		tudo.examinou.append_array(caso.exame.keys().filter(func(e: String) -> bool: return vistos.any(func(a: String) -> bool: return do_exame(a, e))))
 		for r: String in c.get("em_uso", {}):
@@ -242,6 +405,17 @@ func _historico() -> Dictionary: # o remédio é o da última consulta; exames, 
 		tudo.em_uso.erase(r)
 		tudo.escada.erase(r)
 	tudo.usando = tudo.remedios.keys() + _em_uso(tudo.em_uso)
+	var antes := ler(_caminho(numero - 1))
+	var feitos := pedidos()
+	tudo.chegou = _chegados()
+	for p: Dictionary in feitos if not _sem_guardados else []: # chegou, ficou dias parado, e a pessoa não soube
+		if p.chega > antes.get("data", data) and Agenda.entre(p.chega, data) >= GUARDOU and antes.get("bandeja", {}).get(p.chave, {"fez": "esperar"}).fez == "esperar":
+			tudo.guardou.append(p.exame)
+	if tudo.guardou and tudo.chamou.is_empty():
+		var original := ler(caminho_do_caso)
+		_sem_guardados = true
+		tudo.esqueceu = feitos.any(func(p: Dictionary) -> bool: return p.exame in tudo.guardou and _urgente(_ler_amostra(p, _exames_da_versao(original, {})), Agenda.entre(p.chega, data)))
+		_sem_guardados = false
 	return tudo
 
 func _retomou(v: String) -> Array: # o que a pessoa, ou outro serviço, pôs de volta por conta própria naquela versão
@@ -268,12 +442,6 @@ func perguntas_anteriores() -> Array:
 		saida.append_array(ler(_caminho(n)).get("perguntas", []))
 	return saida
 
-func _dias_desde_exame(exame: String) -> int: # -1 se nunca foi pedido
-	for n in range(1, numero):
-		if exame in _conduta_de(n).get("exames", []):
-			return Agenda.entre(_data_de(n), data)
-	return -1
-
 func prazo(dias: int) -> int: # já encerrada: o retorno pedido, a menos que a pessoa piore antes ou esteja internada até depois; 0 é sem retorno
 	var hoje := data
 	var saida := dias
@@ -283,6 +451,7 @@ func prazo(dias: int) -> int: # já encerrada: o retorno pedido, a menos que a p
 		var limite := int(v.get("antecipa", v.get("demora", 0)))
 		var quando := dias if limite == 0 else limite if dias == 0 else mini(dias, limite) if v.has("antecipa") else maxi(dias, limite)
 		data = Agenda.somar(hoje, quando if quando > 0 else 28)
+		tudo.chegou = _chegados()
 		if _serve(v.quando, tudo):
 			saida = quando
 			break
@@ -597,8 +766,11 @@ func recomecar() -> bool:
 	em_pe = {}
 	repouso = 0.0
 	descritos = {}
-	vinculo = _vinculo_anterior()
+	vinculo = _vinculo_anterior() - int(retorno() and (_assustou() or _historico().esqueceu))
 	anotacoes = ""
+	for c: String in laudos: # o que já estava lido na bandeja continua lido
+		if laudos[c].fez == "":
+			laudos[c].merge({"visto": "", "marcas": []}, true)
 	_limpar()
 	_receber()
 	return salvar()
@@ -618,11 +790,15 @@ func salvar() -> bool:
 	if f == null:
 		return false
 	var d := {"data": data, "achados": achados, "prontuario": prontuario, "anotacoes": anotacoes, "perguntas": perguntas, "verbetes": verbetes,
-		"mal_perguntadas": mal_perguntadas, "jeitos_usados": jeitos_usados, "reagidas": reagidas, "vinculo": vinculo, "dificuldade": dificuldade, "medidas": medidas, "em_pe": em_pe, "pressao_certa": pressao_certa(), "descritos": descritos}
+		"mal_perguntadas": mal_perguntadas, "jeitos_usados": jeitos_usados, "reagidas": reagidas, "vinculo": vinculo, "dificuldade": dificuldade, "medidas": medidas, "em_pe": em_pe, "pressao_certa": pressao_certa(), "descritos": descritos, "laudos": laudos}
 	if conduta: # só existe depois de encerrar
 		d.conduta = conduta
 		d.parou = parou
 		d.versao = versao
+		if bandeja:
+			d.bandeja = bandeja
+		if refeitos:
+			d.refeitos = refeitos
 	f.store_string(JSON.stringify(d, "  "))
 	f.close()
 	var t := FileAccess.open(_arquivo_texto(), FileAccess.WRITE)
@@ -660,6 +836,9 @@ func em_texto() -> String:
 func _carregar() -> void:
 	var d := ler(_arquivo())
 	conduta = d.get("conduta", {})
+	laudos = d.get("laudos", {})
+	bandeja = d.get("bandeja", {})
+	refeitos = d.get("refeitos", [])
 	achados.assign(d.get("achados", []))
 	anotacoes = d.get("anotacoes", "")
 	perguntas.assign(d.get("perguntas", []))

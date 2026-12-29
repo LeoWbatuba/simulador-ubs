@@ -879,6 +879,192 @@
         "traje": "neide_sarou"
       },
       {
+        "nome": "ligaram",
+        "quando": {
+          "chamou": [
+            "Hemograma"
+          ],
+          "primeira": true,
+          "passou_max": 5
+        },
+        "falas": [
+          [
+            "baixo",
+            "Uma moça do posto foi me buscar. Vim segurando no muro."
+          ],
+          [
+            "baixo",
+            "Continua preto."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "A costa? Nem lembro mais dela.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O que você passou. E o diclofenaco que sobrou.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Tontura até sentada.",
+            "baixo"
+          ],
+          "r_fezes": [
+            "Pretas. Quatro vezes hoje.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "chamar o SAMU",
+              "porque": "Pressão baixa e FC alta: ela não pode ir de ônibus.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora"
+                ]
+              }
+            },
+            {
+              "texto": "suspender o diclofenaco",
+              "porque": "É a causa mais provável.",
+              "quando": {
+                "acao": {
+                  "Diclofenaco": [
+                    "Suspender"
+                  ]
+                }
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "tirar da frente tudo que não é a emergência",
+              "porque": "A dor lombar e a fluoxetina se discutem na volta.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "avisar a família",
+              "porque": "Alguém precisa ir junto.",
+              "quando": {
+                "cuidado": [
+                  "Envolver alguém da família"
+                ]
+              }
+            },
+            {
+              "texto": "combinar o retorno depois da alta",
+              "porque": "A dor e os remédios ainda vão precisar de decisão.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Mais sangramento.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            },
+            {
+              "texto": "omeprazol e casa",
+              "porque": "Alivia a consciência, não o choque.",
+              "quando": {
+                "remedio": [
+                  "Omeprazol"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "endoscopia pela fila",
+              "porque": "Ela precisa do exame hoje, no hospital.",
+              "quando": {
+                "exame": [
+                  "Endoscopia"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "esperar o hemograma",
+              "porque": "A hemoglobina demora a cair no sangramento agudo. Pode vir normal.",
+              "quando": {
+                "exame": [
+                  "Hemograma"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Hemorragia digestiva alta": {
+              "vale": 1
+            },
+            "Úlcera péptica": {
+              "vale": 0.7,
+              "nota": "É a causa provável. O que ameaça a vida agora é o sangramento."
+            },
+            "Efeito adverso de remédio": {
+              "vale": 0.5,
+              "nota": "É a origem. Falta nomear o que está acontecendo: ela está sangrando."
+            },
+            "Anemia": {
+              "vale": 0.3,
+              "nota": "É consequência, e aguda."
+            }
+          },
+          "porque": "A hemoglobina de 8,2 ainda esconde parte da perda, porque o sangue demora a se diluir. Ela sangra agora, com a pressão no limite.",
+          "diferenciais": {
+            "Úlcera péptica": {
+              "porque": "O anti-inflamatório tira a proteção do estômago.",
+              "pista": [
+                "r_dor"
+              ]
+            },
+            "Efeito adverso de remédio": {
+              "porque": "O diclofenaco lesa a mucosa, e a fluoxetina atrapalha as plaquetas. Juntos, sangram mais.",
+              "pista": [
+                "r_dor"
+              ]
+            }
+          }
+        },
+        "pressao": {
+          "sistolica": 92,
+          "diastolica": 56,
+          "frequencia": 120
+        }
+      },
+      {
         "nome": "desmaiou",
         "quando": {
           "sem_cuidado": [
@@ -1243,5 +1429,22 @@
       "defesa": false,
       "solta": "não piora"
     }
-  ]
+  ],
+  "pressa": {
+    "Hemograma": [
+      {
+        "serve": [
+          "hospital",
+          "chamar"
+        ],
+        "porque": "Uma hemoglobina dessas, em quem toma anti-inflamatório e perde sangue pelas fezes, não espera o retorno.",
+        "se": {
+          "sem_cuidado": [
+            "Enviar ao hospital hoje",
+            "Chamar o SAMU agora"
+          ]
+        }
+      }
+    ]
+  }
 }

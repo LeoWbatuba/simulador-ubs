@@ -1508,5 +1508,24 @@
       "dor": 2,
       "sente": "Dá um pulo e leva a mão às costas."
     }
-  ]
+  ],
+  "pressa": {
+    "Urocultura": [
+      {
+        "serve": [
+          "chamar"
+        ],
+        "porque": "A bactéria resiste ao que foi receitado, e a infecção é no rim.",
+        "se": {
+          "remedio": [
+            "Sulfametoxazol com trimetoprima"
+          ],
+          "sem_remedio": [
+            "Ciprofloxacino",
+            "Ceftriaxona"
+          ]
+        }
+      }
+    ]
+  }
 }

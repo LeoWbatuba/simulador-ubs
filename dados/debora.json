@@ -779,6 +779,185 @@
         "abdome": []
       },
       {
+        "nome": "ligaram",
+        "quando": {
+          "chamou": [
+            "Teste de gravidez",
+            "Urocultura"
+          ],
+          "primeira": true,
+          "passou_max": 4,
+          "sem_remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina",
+            "Fosfomicina",
+            "Nitrofurantoína",
+            "Sulfametoxazol com trimetoprima",
+            "Ciprofloxacino",
+            "Ceftriaxona",
+            "Doxiciclina"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Não quiseram me dizer por telefone. É o que eu estou pensando?"
+          ],
+          [
+            "neutro",
+            "Então eu estou. Posso sentar?"
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Arde igual.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O chá da vizinha.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Febre, não. Só o enjoo.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "fazer o teste de gravidez",
+              "porque": "Aqui, na hora. Ela não vai pedir.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "examinou": [
+                      "Gravidez, na hora"
+                    ]
+                  },
+                  {
+                    "exame": [
+                      "Teste de gravidez"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "evitar o que a gravidez não aceita",
+              "porque": "No primeiro trimestre, nem sulfametoxazol com trimetoprima, nem ciprofloxacino.",
+              "quando": {
+                "sem_remedio": [
+                  "Ciprofloxacino",
+                  "Sulfametoxazol com trimetoprima",
+                  "Doxiciclina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "um antibiótico que ela possa tomar",
+              "porque": "Cefalexina por 7 dias, fosfomicina em dose única ou nitrofurantoína.",
+              "quando": {
+                "remedio": [
+                  "Cefalexina",
+                  "Fosfomicina",
+                  "Nitrofurantoína",
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato"
+                ]
+              }
+            },
+            {
+              "texto": "começar o pré-natal",
+              "porque": "Com o tempo que ela precisar para a notícia.",
+              "quando": {
+                "cuidado": [
+                  "Conferir o pré-natal"
+                ]
+              }
+            },
+            {
+              "texto": "ácido fólico",
+              "porque": "Protege o fechamento do tubo neural, e o ideal era já estar tomando.",
+              "quando": {
+                "remedio": [
+                  "Ácido fólico"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até duas semanas",
+              "porque": "Pela cultura, e por ela.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "sulfametoxazol com trimetoprima",
+              "porque": "Resolveu da outra vez, e agora bloqueia o ácido fólico na pior hora.",
+              "quando": {
+                "remedio": [
+                  "Sulfametoxazol com trimetoprima"
+                ]
+              }
+            },
+            {
+              "texto": "ciprofloxacino",
+              "porque": "Na gravidez, evita-se: há opção melhor e conhecida.",
+              "quando": {
+                "remedio": [
+                  "Ciprofloxacino"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Cistite na gestação": {
+              "vale": 1
+            },
+            "Infecção urinária": {
+              "vale": 0.5,
+              "nota": "É. Falta dizer em quem. Na gravidez mudam o remédio, a duração e o controle."
+            }
+          },
+          "porque": "Cistite em grávida sempre se trata, com antibiótico que a gravidez permite. E o teste positivo abre o pré-natal hoje.",
+          "diferenciais": {
+            "Gravidez": {
+              "porque": "Atraso de cinco semanas e enjoo de manhã. O teste leva três minutos, e devia vir antes da receita.",
+              "pista": [
+                "Gravidez, na hora"
+              ]
+            },
+            "Pielonefrite": {
+              "porque": "Na gravidez ela é mais comum e mais grave. Daria febre ou dor de um lado das costas.",
+              "pista": [
+                "r_ardencia"
+              ]
+            },
+            "Uretrite": {
+              "porque": "Arde igual. Sem corrimento e com a mesma parceria, é menos provável. No pré-natal, vai ser testada.",
+              "pista": [
+                "r_ardencia"
+              ]
+            }
+          }
+        }
+      },
+      {
         "nome": "fez_mal",
         "quando": {
           "remedio": [
@@ -1124,5 +1303,32 @@
       "defesa": false,
       "sente": "Um pouco dolorido ao apertar. A barriga continua macia."
     }
-  ]
+  ],
+  "pressa": {
+    "Teste de gravidez": [
+      {
+        "serve": [
+          "chamar"
+        ],
+        "porque": "Débora ainda não sabe, e a escolha do antibiótico muda."
+      }
+    ],
+    "Urocultura": [
+      {
+        "serve": [
+          "chamar"
+        ],
+        "porque": "Na gestação, bactéria na urina sempre se trata.",
+        "se": {
+          "sem_remedio": [
+            "Cefalexina",
+            "Nitrofurantoína",
+            "Fosfomicina",
+            "Amoxicilina",
+            "Ceftriaxona"
+          ]
+        }
+      }
+    ]
+  }
 }

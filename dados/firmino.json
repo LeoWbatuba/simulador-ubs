@@ -1204,5 +1204,39 @@
       "massa": true,
       "sente": "Uma bola lisa e tensa, do púbis até perto do umbigo. Apertar dá vontade de urinar."
     }
-  ]
+  ],
+  "pressa": {
+    "Ultrassom de abdome": [
+      {
+        "serve": [
+          "hospital",
+          "chamar"
+        ],
+        "porque": "Quase um litro na bexiga já empurra os rins. Precisa esvaziar hoje.",
+        "se": {
+          "sem_cuidado": [
+            "Enviar ao hospital hoje",
+            "Chamar o SAMU agora",
+            "Sonda para esvaziar a bexiga"
+          ]
+        }
+      }
+    ],
+    "Creatinina": [
+      {
+        "serve": [
+          "chamar",
+          "hospital"
+        ],
+        "porque": "O rim sofre com o que não sai.",
+        "se": {
+          "sem_cuidado": [
+            "Enviar ao hospital hoje",
+            "Chamar o SAMU agora",
+            "Sonda para esvaziar a bexiga"
+          ]
+        }
+      }
+    ]
+  }
 }

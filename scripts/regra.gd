@@ -24,6 +24,8 @@ static func vale(q: Dictionary, conduta: Dictionary, perguntas: Array) -> bool:
 			"leitura": ok = q[chave].keys().any(func(r: String) -> bool: return _algum(q[chave][r], conduta.get("leitura", {}).get(r, []))) # como a pessoa leu a receita
 			"mal_escrito": ok = _algum(q[chave], conduta.get("mal_escrito", [])) # receitado com um erro que muda o tratamento
 			"escreveu": ok = q[chave].any(func(r: String) -> bool: return conduta.get("leitura", {}).has(r) and r not in conduta.mal_escrito) # receitado, e dá para seguir ao pé da letra
+			"chamou", "guardou", "repetiu", "chegou": ok = _algum(q[chave], conduta.get(chave, [])) # o que se fez com o resultado que chegou antes de a pessoa voltar
+			"nao_chegou": ok = not _algum(q[chave], conduta.get("chegou", []))
 			"pressao_certa": ok = conduta.get("pressao_certa", false) == q[chave]
 			"examinou": ok = _algum(q[chave], conduta.examinou)
 			"retorno_max": ok = conduta.get("retorno", 0) > 0 and conduta.retorno <= q[chave]

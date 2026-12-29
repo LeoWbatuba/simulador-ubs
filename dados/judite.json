@@ -663,7 +663,7 @@
               ]
             },
             {
-              "exame": [
+              "chegou": [
                 "Doppler das pernas"
               ]
             }
@@ -1068,5 +1068,11 @@
   "receita": {},
   "receita_grave": {},
   "torax": [],
-  "abdome": []
+  "abdome": [],
+  "fila": {
+    "Doppler das pernas": [
+      56,
+      18
+    ]
+  }
 }

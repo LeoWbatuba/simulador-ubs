@@ -44,6 +44,8 @@ var _atencao := "" # para quem o olhar está virando
 var pulo := 0.0 # altura acima do chão
 var _subindo := 0.0
 var regua: Node3D # da balança, desce até a cabeça
+var na_bandeja := 0 # quantos resultados esperam em cima da mesa
+var _folhas: Node3D
 var visor: Visor
 var cabeceira: Node3D # da maca
 var cortina: MeshInstance3D
@@ -420,6 +422,7 @@ func _uteis() -> void:
 	# papel
 	var papel := quadro("bloco", Vector2(0.24, 0.31), Vector3(0.12, 0.752, -0.42), Vector3(-90, 6, 0))
 	util("papel", Vector3(0.24, 0.03, 0.31), Vector3(0.12, 0.76, -0.42), [papel], Vector3(0, 6, 0))
+	_bandeja()
 	# instrumentos, lado a lado
 	var esf := Instrumentos.esfigmo()
 	_por_na_mesa("esfigmo", esf, Vector3(0.5, 0.747, -0.64), -8, Vector3(0.32, 0.12, 0.34))
@@ -445,6 +448,32 @@ func _uteis() -> void:
 	caixa(Vector3(0.36, 1.9, 1.0), Vector3(1.8, 0.95, -1.75), "98a3b3")
 	var frente := quadro("armario", Vector2(1.0, 1.9), Vector3(1.61, 0.95, -1.75), Vector3(0, -90, 0))
 	util("armario", Vector3(0.4, 1.9, 1.0), Vector3(1.8, 0.95, -1.75), [frente])
+
+func _bandeja() -> void: # de arame não, que some no pixel: de plástico, com borda
+	var b := Node3D.new()
+	b.position = Vector3(-0.2, 0.747, -0.56)
+	b.rotation_degrees.y = 9
+	add_child(b)
+	var pecas := [caixa(Vector3(0.27, 0.012, 0.35), Vector3(0, 0.006, 0), "4f9d92", b)]
+	for x: float in [-0.135, 0.135]:
+		pecas.append(caixa(Vector3(0.012, 0.045, 0.35), Vector3(x, 0.022, 0), "8fcbbd", b))
+	pecas.append(caixa(Vector3(0.27, 0.045, 0.012), Vector3(0, 0.022, -0.17), "8fcbbd", b))
+	_folhas = Node3D.new()
+	b.add_child(_folhas)
+	util("resultados", Vector3(0.28, 0.07, 0.36), Vector3(-0.2, 0.78, -0.56), pecas, Vector3(0, 9, 0))
+
+func encher_bandeja(n: int) -> void: # uma folha por resultado, cada uma um pouco torta
+	if n == na_bandeja:
+		return
+	na_bandeja = n
+	for f in _folhas.get_children():
+		f.queue_free()
+	for i in mini(n, 7):
+		var f := caixa(Vector3(0.21, 0.004, 0.28), Vector3(sin(i * 2.4) * 0.012, 0.016 + i * 0.006, cos(i * 1.7) * 0.012), "dfe6ea" if i % 2 else "c3ccd6", _folhas)
+		f.rotation_degrees.y = sin(i * 3.1) * 5.0
+	if n > 0:
+		var alto := mini(n, 7) - 1
+		quadro("laudos/folha", Vector2(0.21, 0.28), Vector3(sin(alto * 2.4) * 0.012, 0.0195 + alto * 0.006, cos(alto * 1.7) * 0.012), Vector3(-90, sin(alto * 3.1) * 5.0, 0), Vector2.ONE, _folhas)
 
 func _por_na_mesa(nome: String, peca: Dictionary, onde: Vector3, angulo: float, tam: Vector3) -> void:
 	peca.raiz.position = onde

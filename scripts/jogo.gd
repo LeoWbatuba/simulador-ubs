@@ -4,7 +4,7 @@ extends Node2D
 const DICAS := {
 	"paciente": "Conversar", "papel": "Escrever no papel", "computador": "Abrir prontuário",
 	"esfigmo": "Medir a pressão", "estetoscopio": "Examinar", "balanca": "Pesar e medir",
-	"armario": "Ver medicamentos", "cadeira": "Sentar", "maca": "Examinar na maca",
+	"resultados": "Ver resultados", "armario": "Ver medicamentos", "cadeira": "Sentar", "maca": "Examinar na maca",
 }
 const EXAMES_NA_MACA := {"Ausculta cardíaca": "ausculta", "Ausculta pulmonar": "torax", "Abdome": "abdome",
 	"Pernas": "pernas", "Medida das panturrilhas": "pernas", "Pulsos dos pés": "pernas",
@@ -73,6 +73,7 @@ func _ready() -> void:
 		ir_para_a_ubs(not agenda.aberta)
 		if not agenda.aberta:
 			avisar("UBS", "Ainda fechada. Abra a porta da frente para começar o dia. Esc abre o menu.")
+	arrumar_bandeja()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if desenvolvedor:
 		r_teste = _rotulo_solto(Painel.criar_tema(), Vector2(8, 4) - Janela.sobra, HORIZONTAL_ALIGNMENT_LEFT)
@@ -243,6 +244,7 @@ func dica_de(nome: String) -> String:
 		"cadeira": return "" if sala.sentado else DICAS.cadeira
 		"maca": return "Continuar o exame" if sala.maca else DICAS.maca
 		"computador": return "Ver a agenda" if ficha == null else DICAS.computador
+		"resultados": return ["Bandeja de resultados, vazia", "Ver 1 resultado", "Ver %d resultados" % sala.na_bandeja][mini(sala.na_bandeja, 2)]
 		"Recepção": return "Ver a agenda"
 		"Farmácia": return {"entregar": "Entregar remédio", "guardar": "Guardar a sacola na prateleira", "faltou": "Atender no balcão", "mandar": "Atender no balcão"}.get(agenda.farmacia.proximo()[0], "Pedir remédio por telefone")
 		"TV": return "Ver o jornal" if unidade.jornal.ligada else "TV desligada"
@@ -307,6 +309,9 @@ func _porta_da_frente() -> void:
 		var faltas := agenda.farmacia.faltas()
 		avisar("UBS", "Bom dia! Já está aberta. O computador do consultório 1 mostra quem chamar." if faltas.is_empty()
 			else "Bom dia! Já está aberta. Na farmácia acabou %s%s." % [faltas[0].to_lower(), "" if faltas.size() == 1 else " e mais %d" % (faltas.size() - 1)])
+		arrumar_bandeja()
+		if sala.na_bandeja > 0:
+			texto_fala.text = "Bom dia! Já está aberta. %s na bandeja da sua mesa.%s" % ["Chegou um resultado, e está" if sala.na_bandeja == 1 else "Chegaram %d resultados, e estão" % sala.na_bandeja, "" if faltas.is_empty() else " E a farmácia tem falta de remédio."]
 	elif agenda.atual != "":
 		avisar("UBS", "%s está no consultório. Encerre a consulta antes de fechar." % ficha.caso.nome)
 	elif not agenda.pode_fechar():
@@ -379,6 +384,7 @@ func computador(aba: String, f := ficha) -> void: # abre o computador numa aba, 
 		"Agenda":
 			p.escolheu.connect(func(v: Dictionary) -> void:
 				computador("Prontuário", ficha if ficha and v.id == ficha.caso.id and int(v.consulta) == ficha.numero else agenda.abrir(v)))
+			p.pediu_resultados.connect(abrir_resultados)
 		"Prontuário":
 			p.recomecou.connect(func() -> void:
 				_fechar_painel()
@@ -389,6 +395,16 @@ func computador(aba: String, f := ficha) -> void: # abre o computador numa aba, 
 	_abrir(p, f)
 	if f and f != ficha:
 		p.fechado.connect(f.salvar)
+
+func abrir_resultados() -> void: # a bandeja, na mesa ou pelo computador
+	if painel:
+		_fechar_painel()
+	var p: Painel = load("res://scripts/painel_resultados.gd").new()
+	p.agenda = agenda
+	_abrir(p)
+
+func arrumar_bandeja() -> void: # quantas folhas há em cima da mesa
+	sala.encher_bandeja(agenda.bandeja().size())
 
 # ---------- modo desenvolvedor
 func abrir_teste() -> void:
@@ -641,6 +657,7 @@ func usar(nome: String) -> void:
 			if not sala.sentado:
 				sala.sentar_se()
 		"papel": _abrir(load("res://scripts/painel_papel.gd").new())
+		"resultados": abrir_resultados()
 		"computador":
 			computador("Prontuário" if ficha else "Agenda")
 		"esfigmo":
@@ -835,6 +852,7 @@ func _ao_fechar() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if ficha and agenda.atual == "": # a consulta já foi encerrada: ao sair do computador, a pessoa vai embora
 		_despedir()
+	arrumar_bandeja()
 
 func _despedir() -> void:
 	var caso := ficha.caso

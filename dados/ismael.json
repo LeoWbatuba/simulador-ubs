@@ -694,6 +694,26 @@
         "andar": {
           "vel": 0.85,
           "tonteia": 1.2
+        },
+        "pressa": {
+          "Potássio": [
+            {
+              "serve": [
+                "chamar",
+                "hospital"
+              ],
+              "porque": "Dois remédios que seguram potássio, e o rim apertado. Perto de 6, pede ECG e parar um deles hoje."
+            }
+          ],
+          "Creatinina": [
+            {
+              "serve": [
+                "chamar",
+                "hospital"
+              ],
+              "porque": "Subiu com os dois remédios juntos."
+            }
+          ]
         }
       },
       {

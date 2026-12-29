@@ -127,6 +127,7 @@ Em `dados/condutas.json`, cada exame tem um `grupo`, que é o título que abre e
 | `em_uso`, `doses` | Remédios que outro serviço começou desde a última vez. Continuam nas consultas seguintes. |
 | `suspensos` | Remédios que outro serviço tirou desde a última vez, mesmo que quem joga não os tenha suspendido. |
 | `retoma` | Remédios que a pessoa voltou a tomar por conta própria ou no hospital, mesmo suspensos por quem joga. |
+| `pressa`, `amostra` | O que se deve fazer quando um resultado chega. Está em [Os exames que demoram](exames.md) |
 | `traje` | O desenho com que ela aparece nesse dia, no lugar do da chegada. Fica em `gerador/trajes.py`. |
 | `maos`, `reflexos` | O exame inteiro daquele dia. **Ausente, está como na chegada**; quem sarou precisa de `{}`. |
 | `receita` | Que uso de um remédio vale daqui para a frente, no lugar do da primeira consulta. Sai de `POR`, em `gerador/receitas.py`. |
@@ -145,7 +146,9 @@ Em `dados/condutas.json`, cada exame tem um `grupo`, que é o título que abre e
 | `mexeu`, `nao_mexeu` | Reduziu ou suspendeu, ou deixou como estava |
 | `cuidado`, `sem_cuidado` | Algum cuidado foi marcado, ou nenhum |
 | `exame`, `sem_exame`, `exames` | Algum pedido, nenhum pedido, todos pedidos |
-| `desde_exame` | Um exame foi pedido há pelo menos tantos dias |
+| `chegou`, `nao_chegou` | O resultado de algum da lista já chegou até o dia da volta, ou nenhum chegou. **Pedir não basta**: quem melhora por causa do resultado depende de `chegou`, e não de `exame` |
+| `chamou`, `repetiu` | Um resultado da lista fez você ligar para a pessoa, ou pedir outra coleta |
+| `guardou` | O resultado ficou parado na bandeja por três dias ou mais |
 | `examinou`, `perguntou` | Fez aquele exame físico ou aquela pergunta |
 | `pressao_certa` | A média das duas últimas medidas ficou a até 8 mmHg da verdadeira |
 | `tratamento`, com `dias_min` e `dias_max` | Há quantos dias usa um dos remédios |

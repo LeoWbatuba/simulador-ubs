@@ -313,6 +313,9 @@ for f in FAMILIAS:
 json.dump(dict(inicio="2027-01-04",longos=["marlene","valdir","lourdes"],curtos=[c['id'] for c in CURTAS],pares=[dict(ids=list(a),texto=b) for a,b in PARES]),open(D+'pacientes.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)
 falas.grava(D)
 import leituras; leituras.tudo(D,["marlene","valdir","lourdes"]+[c['id'] for c in CURTAS])
+import chamados; chamados.tudo(D)
+import laudos; laudos.escrever(D); sobras=laudos.tudo(D,["marlene","valdir","lourdes"]+[c['id'] for c in CURTAS])
+if sobras: print("Folhas de laboratório que ninguém usa:",sobras)
 import genero
 erros,sobrando=genero.confere(D,[tuple(x) for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'genero_aceitos.json'),encoding='utf-8'))])
 for e in erros: print("GÊNERO? %s | %s | %s | %s"%e)

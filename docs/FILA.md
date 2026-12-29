@@ -59,14 +59,14 @@ Com isso, os lotes 6 a 10 estão prontos. Falta só Nádia, do lote 8.
 Os textos estão em `docs/casos/`, nos arquivos `receitas.md`, `ausculta.md`, `urgencias.md` e `familia.md`.
 
 - **Receita escrita:** pronta em 29/12. Você preenche a linha, assina a folha, e a pessoa segue ao pé da letra. Dezessete erros têm volta própria, e os outros a farmácia pega. Está em `docs/casos/receita-escrita.md`. Falta a leitura de um médico ou farmacêutico, sobretudo na tabela de doses, e escrever também o que se faz com o remédio que a pessoa já usa.
-- **Exames que demoram dias**, com resultado sem destaque do que está alterado, e a opção de repetir.
+- **Exames que demoram dias:** prontos em 29/12. O resultado chega à bandeja da mesa no seu dia, a folha vem sem destaque, você circula e decide: esperar, chamar, colher de novo ou hospital. Está em `docs/casos/exames.md`. Falta a leitura de um médico, sobretudo na tabela do que fazer com cada resultado. Ideias que ficaram: o traçado do ECG e a imagem do raio X para ler, e os testes rápidos feitos na hora.
 - **Pacientes que voltam por causa de um erro**, inclusive meses depois.
 - **Urgência na sala de espera.**
 - **Famílias**, em que uma pessoa muda a história da outra.
 
 ## 5. Verbetes
 
-O "?" tem vinte e três textos: onze do primeiro caso, um para cada tela do exame físico, o da infecção urinária, o dos calmantes e o de como escrever uma receita. Os pacientes seguintes quase não têm verbete.
+O "?" tem vinte e quatro textos: onze do primeiro caso, um para cada tela do exame físico, o da infecção urinária, o dos calmantes, o de como escrever uma receita e o de como ler um resultado. Os pacientes seguintes quase não têm verbete.
 
 ## 6. O que nunca foi conferido
 

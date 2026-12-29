@@ -820,6 +820,9 @@
         "quando": {
           "exame": [
             "Ecocardiograma"
+          ],
+          "nao_chegou": [
+            "Ecocardiograma"
           ]
         },
         "falas": [
@@ -1271,5 +1274,11 @@
     }
   ],
   "abdome": [],
-  "cabeceira": 45
+  "cabeceira": 45,
+  "fila": {
+    "Ecocardiograma": [
+      70,
+      10
+    ]
+  }
 }

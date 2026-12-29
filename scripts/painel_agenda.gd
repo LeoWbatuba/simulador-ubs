@@ -1,6 +1,7 @@
 extends Computador
 # O dia no computador: quem vem agora, quem já foi, o que falta escrever e o relógio adiantado.
 signal escolheu(visita: Dictionary)
+signal pediu_resultados
 
 func _ready() -> void:
 	ligar()
@@ -10,6 +11,10 @@ func _ready() -> void:
 	_ao_lado()
 	var alvo := agenda.proximo_evento()
 	rotulo(_recado(), Vector2(12, 339))
+	var chegaram := agenda.bandeja().size()
+	if chegaram > 0:
+		var r := botao("%d resultado%s na bandeja" % [chegaram, "s" if chegaram > 1 else ""], Rect2(402, 292 if alvo > 0 else 323, 230, 28), pediu_resultados.emit)
+		r.icon = load("res://arte/icones/bandeja.png")
 	if alvo > 0:
 		var b := botao("Adiantar o relógio até %s" % Agenda.hora(alvo), Rect2(402, 323, 230, 28), _adiantar)
 		b.icon = load("res://arte/icones/relogio.png")
@@ -30,21 +35,20 @@ func _recado() -> String:
 	return "Ninguém na sala de espera ainda."
 
 func _hoje() -> void:
-	var y := 55.0
+	var lista := coluna(Rect2(10, 55, 386 if agenda.de_hoje().size() <= 5 else 388, 284))
+	lista.add_theme_constant_override("separation", 1)
 	for v: Dictionary in agenda.de_hoje():
-		_visita(v, y)
-		y += 57
-	if y == 55:
-		rotulo("Ninguém marcado para hoje.", Vector2(14, y))
+		_visita(v, lista)
+	if agenda.de_hoje().is_empty():
+		linha("Ninguém marcado para hoje.", lista)
 
-func _visita(v: Dictionary, y: float) -> void:
+func _visita(v: Dictionary, lista: Node) -> void:
 	var p: Dictionary = agenda.pacientes[v.id]
 	var na_sala: bool = v.id == agenda.atual and not v.feita
 	var c := Panel.new()
-	c.position = Vector2(10, y)
-	c.size = Vector2(384, 56)
+	c.custom_minimum_size = Vector2(376, 56)
 	c.add_theme_stylebox_override("panel", caixa(Color("e8ecef") if v.feita else Color("ffeccf") if na_sala else Color("ffffff"), 2))
-	add_child(c)
+	lista.add_child(c)
 	corpo = c
 	rotulo(Agenda.hora(v.hora), Vector2(8, 20)).add_theme_color_override("font_color", TITULO)
 	rosto(p.retrato, 52, Vector2(48, 0))
@@ -70,7 +74,8 @@ func _confianca(v: Dictionary) -> String:
 	return "Retorno %d. %s" % [v.consulta - 1, "Desconfia de você." if n < 0 else "Ainda conhece pouco você." if n < 2 else "Começa a confiar." if n < 4 else "Confia em você."]
 
 func _ao_lado() -> void:
-	var lista := coluna(Rect2(402, 38, 230, 280))
+	var ocupado := int(agenda.bandeja().size() > 0) + int(agenda.proximo_evento() > 0) # botões embaixo
+	var lista := coluna(Rect2(402, 38, 230, 312 - 31 * ocupado))
 	linha("Comunidade", lista, TITULO)
 	_barra("Prestígio", "estrela", agenda.prestigio, lista)
 	linha(agenda.fama() + ".", lista, APAGADO)

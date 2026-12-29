@@ -24,6 +24,8 @@ var dificuldade := "simples" # como os achados aparecem no prontuário; vale par
 var verbetes: Array[String] = [] # já abertos, em qualquer consulta
 var pacientes := {} # id: {nome, identificacao, retrato, queixa}
 var farmacia := Farmacia.new()
+var _bandeja: Array = []
+var _bandeja_de := "" # o dia e as visitas de quando a lista foi montada
 var sorte := RandomNumberGenerator.new() # decide quem vem e em que ordem; nunca mexe nos dados clínicos
 
 func _init(raiz_dos_dados := "user://pacientes", semente := 0, lista := "res://dados/pacientes.json") -> void:
@@ -170,6 +172,56 @@ func chamar_de_volta(id: String) -> void: # o agente de saúde procura quem saiu
 			ultima = maxi(ultima, int(v.consulta))
 	_marcar(id, util(somar(hoje, 1)), ultima + 1)
 	salvar()
+
+# ---------- a bandeja de resultados
+func bandeja() -> Array: # o que chegou e ninguém resolveu: [{id, consulta, chave, exame, vez, pedido, chega, texto, devia, volta}]; volta é o dia marcado, ou vazio
+	if _bandeja_de != hoje + atual + str(visitas.size()):
+		_bandeja_de = hoje + atual + str(visitas.size())
+		_bandeja = []
+		for id: String in pacientes:
+			var ultima := _ultima_feita(id)
+			if ultima.is_empty() or id == atual or not _pediu(id, int(ultima.consulta)):
+				continue
+			var volta: Array = visitas.filter(func(v: Dictionary) -> bool: return v.id == id and not v.feita)
+			for p: Dictionary in abrir(ultima).chegaram(hoje, volta[0].data if volta else ""):
+				_bandeja.append(p.merged({"id": id, "consulta": int(ultima.consulta), "volta": volta[0].data if volta else ""}))
+		_bandeja.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.chega + a.id + a.chave < b.chega + b.id + b.chave)
+	return _bandeja
+
+func _ultima_feita(id: String) -> Dictionary:
+	var saida := {}
+	for v: Dictionary in visitas:
+		if v.id == id and v.feita and int(v.consulta) > int(saida.get("consulta", 0)):
+			saida = v
+	return saida
+
+func _pediu(id: String, ate: int) -> bool: # sem abrir a ficha, que é mais caro
+	return range(1, ate + 1).any(func(n: int) -> bool:
+		var d := Ficha.ler("%s/%s/consulta_%d.json" % [raiz, id, n])
+		return d.get("conduta", {}).get("exames", []) or d.get("refeitos", []))
+
+func resolver(r: Dictionary, fez: String, marcas: Array) -> String: # guarda o que você fez com o resultado; devolve o dia em que a pessoa vem, ou vazio
+	var ultima := _ultima_feita(r.id)
+	var f := abrir(ultima)
+	f.decidir(r, fez, marcas, hoje)
+	var dia: String = r.volta
+	if fez == "chamar":
+		dia = _encaixar(r.id, util(somar(hoje, 1)), int(ultima.consulta) + 1)
+	elif fez == "hospital": # a volta passa a ser a de quem foi internado
+		var dias := maxi(f.prazo(int(f.conduta.retorno)), 7)
+		dia = _encaixar(r.id, util([somar(f.data, dias), somar(hoje, 1)].max()), int(ultima.consulta) + 1)
+	_bandeja_de = ""
+	salvar()
+	return dia
+
+func _encaixar(id: String, data: String, consulta: int) -> String: # quem foi chamado às pressas entra no dia, mesmo cheio
+	visitas = visitas.filter(func(v: Dictionary) -> bool: return v.id != id or v.feita)
+	for h: String in tempo.horarios + tempo.encaixes:
+		if visitas.all(func(v: Dictionary) -> bool: return v.data != data or v.hora != minutos(h)):
+			visitas.append({"id": id, "data": data, "hora": minutos(h), "consulta": consulta, "feita": false})
+			return data
+	_marcar(id, data, consulta)
+	return visitas[-1].data
 
 func _marcar(id: String, data: String, consulta: int) -> void: # no primeiro horário livre, sem passar do limite do dia
 	while true:

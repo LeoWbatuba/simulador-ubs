@@ -1,11 +1,12 @@
 extends Computador
 # O que foi medido, examinado e o que voltou do laboratório, uma consulta de cada vez.
-# Os números aparecem sem cor de alerta: dizer se está alterado é trabalho de quem lê.
+# Os números aparecem sem cor de alerta: dizer se está alterado é trabalho de quem lê. A folha do laboratório vem fechada, e na lista fica só o que você circulou.
 
 const SINAIS := ["PA", "FC", "FR", "Temp.", "Sat", "Peso", "Altura", "IMC"]
 
 var qual: int # consulta à mostra
 var folha: Control
+var aberta: Control # a folha do laboratório, por cima de tudo
 var menu := {}
 
 func _ready() -> void:
@@ -20,8 +21,10 @@ func _ready() -> void:
 
 func mostrar(n: int) -> void:
 	qual = n
-	if folha:
-		folha.free()
+	aberta = null
+	if folha: # quem pediu a troca pode ser um botão daqui de dentro
+		remove_child(folha)
+		folha.queue_free()
 	folha = Control.new()
 	folha.size = size
 	folha.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -51,13 +54,19 @@ func mostrar(n: int) -> void:
 				break
 	if fisico.get_child_count() == 0:
 		linha("Nada examinado%s. O estetoscópio, a balança e o aparelho de pressão ficam na sala." % (" ainda" if hoje and conduta.is_empty() else ""), fisico, APAGADO)
-	for e: String in Ficha.ler("res://dados/condutas.json").exames:
-		for a: String in achados:
-			if a.begins_with(e + ": "):
-				var na_fila := a.ends_with("ainda na fila.")
-				_resultado(e, a.trim_prefix(e + ": "), "relogio" if na_fila else "exames", laboratorio)
-		if e in conduta.get("exames", []):
-			_resultado(e, "Pedido nesta consulta.", "relogio", laboratorio)
+	var laudos: Dictionary = ficha.laudos if hoje else d.get("laudos", {})
+	var data: String = ficha.data if hoje else d.get("data", ficha.data)
+	for c: String in laudos:
+		_folha_na_lista(c, laudos[c], hoje and conduta.is_empty(), laboratorio)
+	for a: String in achados: # de antes de haver folha
+		for e: String in Ficha.ler("res://dados/condutas.json").exames:
+			if a.begins_with(e + ": ") and laudos.keys().all(func(c: String) -> bool: return Laudo.exame_de(c) != e) and not a.ends_with("ainda na fila."):
+				_resultado(e, a.trim_prefix(e + ": "), "exames", laboratorio)
+	for p: Dictionary in ficha.pedidos() if hoje else []:
+		if p.chega > data:
+			_resultado(Laudo.nome(p.chave), "Na fila desde %s. Previsto para %s." % [Agenda.curta(p.pedido).left(5), Agenda.curta(p.chega).left(5)], "relogio", laboratorio)
+	for e: String in conduta.get("exames", []):
+		_resultado(e, "Pedido nesta consulta. Pronto por volta de %s." % Agenda.curta(Agenda.somar(data, ficha.espera(e, "Pedir com prioridade e acompanhar" in conduta.get("cuidados", [])))).left(5), "relogio", laboratorio)
 	if laboratorio.get_child_count() == 0:
 		linha("Nenhum resultado. Os exames são pedidos na aba Plano e chegam nas consultas seguintes.", laboratorio, APAGADO)
 
@@ -86,7 +95,44 @@ func _sinal(nome: String, valor: String, x: float) -> void:
 		l.add_theme_color_override("font_color", t[2])
 		c.add_child(l)
 
-func _resultado(nome: String, texto: String, desenho: String, lista: Node) -> void:
+func _folha_na_lista(c: String, l: Dictionary, viva: bool, lista: Node) -> void:
+	var fechada: bool = l.visto == ""
+	var marcas := Laudo.marcadas(ficha.folha_do_laudo(c, l.texto), l.marcas)
+	var v := _resultado(Laudo.nome(c), "Folha fechada." if fechada else marcas.left(1).to_upper() + marcas.substr(1) + "." if marcas != "" else "Nada circulado.", "prontuario" if fechada else "exames", lista)
+	var b := botao("Abrir a folha" if fechada else "Ver a folha", Rect2(0, 0, 120, 24), abrir.bind(c, l, viva), v)
+	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	justo(b)
+	if fechada:
+		pintar(b, cor)
+
+func abrir(c: String, l: Dictionary, viva: bool) -> void:
+	if viva:
+		ficha.ler_laudo(c, l.marcas)
+	aberta = Panel.new()
+	aberta.position = Vector2(DIREITA - 4, 35)
+	aberta.size = Vector2(476, 318)
+	aberta.add_theme_stylebox_override("panel", caixa(cor.lightened(0.45), 0))
+	folha.add_child(aberta)
+	var p := FolhaDoLaudo.new()
+	aberta.add_child(p)
+	var q := ficha.quem()
+	var pedido: String = ficha.data
+	for x: Dictionary in ficha.pedidos():
+		if x.chave == c or (c.contains("@") and x.exame == Laudo.exame_de(c)):
+			pedido = x.pedido
+	p.montar(Rect2(2, 2, 326, 314), ficha.folha_do_laudo(c, l.texto), {"nome": q.nome, "idade": q.idade, "exame": Laudo.nome(c), "pedido": pedido if not c.contains("@") else l.chega, "chega": l.chega}, l.marcas, viva)
+	p.marcou.connect(func(m: Array) -> void: ficha.ler_laudo(c, m))
+	var lado := coluna(Rect2(336, 4, 134, 270), aberta)
+	linha("A folha", lado, TITULO)
+	linha("Clique numa linha para circular o que chama atenção. É o que fica no prontuário." if viva else "Esta já foi lida. O círculo é seu.", lado)
+	if l.fez != "":
+		linha("Você viu na bandeja em %s." % Agenda.curta(l.visto).left(5), lado, APAGADO)
+	if c.contains("@"):
+		linha("Colhido de novo, perto desta consulta.", lado, APAGADO)
+	var b := botao("Guardar", Rect2(336, 286, 134, 28), mostrar.bind(qual), aberta)
+	b.icon = load("res://arte/icones/continuar.png")
+
+func _resultado(nome: String, texto: String, desenho: String, lista: Node) -> VBoxContainer:
 	var c := PanelContainer.new()
 	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	c.add_theme_stylebox_override("panel", caixa(Color("ffffff"), 2))
@@ -101,3 +147,4 @@ func _resultado(nome: String, texto: String, desenho: String, lista: Node) -> vo
 	h.add_child(v)
 	linha(nome, v, Color("5d4180"))
 	linha(texto, v)
+	return v

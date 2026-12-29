@@ -1182,5 +1182,16 @@
   "receita": {},
   "receita_grave": {},
   "torax": [],
-  "abdome": []
+  "abdome": [],
+  "pressa": {
+    "Hemograma": [
+      {
+        "serve": [
+          "esperar",
+          "chamar"
+        ],
+        "porque": "Plaquetas quase normais no começo não tranquilizam. O que se acompanha é a queda, dia a dia."
+      }
+    ]
+  }
 }

@@ -661,6 +661,190 @@
         ]
       },
       {
+        "nome": "ligaram",
+        "quando": {
+          "chamou": [
+            "Teste de gravidez"
+          ],
+          "primeira": true,
+          "passou_max": 4
+        },
+        "falas": [
+          [
+            "baixo",
+            "Deu positivo? Mas eu sou ligada."
+          ],
+          [
+            "baixo",
+            "Ligaram minhas trompas na cesárea."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Do mesmo lado. Mais forte.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Fui trabalhar. Fiz o arroz sentada.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Tontura, hoje, quando levantei.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "teste de gravidez agora, na consulta",
+              "porque": "Amanhã pode ser tarde. A história sozinha não confirma nada, mas é ela que faz alguém pedir o teste.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "examinou": [
+                      "Urina, testada na hora"
+                    ]
+                  },
+                  {
+                    "exame": [
+                      "Teste de gravidez"
+                    ],
+                    "cuidado": [
+                      "Chamar o SAMU agora",
+                      "Enviar ao hospital hoje"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "hospital hoje, acompanhada",
+              "porque": "Trompa que rompe sangra para dentro.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "nenhum anti-inflamatório nem escopolamina",
+              "porque": "Abafam a única coisa que avisa.",
+              "quando": {
+                "sem_remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico",
+                  "Escopolamina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "carta com o teste, a ligadura e a data da mancha",
+              "porque": "“Gestante com dor” vai parar na fila do pré-natal.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            },
+            {
+              "texto": "alguém para ir junto",
+              "porque": "Se ela desmaiar no caminho, alguém precisa agir.",
+              "quando": {
+                "cuidado": [
+                  "Chamar alguém para ficar junto",
+                  "Chamar o SAMU agora",
+                  "Repouso e companhia até o socorro",
+                  "Envolver alguém da família"
+                ]
+              }
+            },
+            {
+              "texto": "contar com cuidado",
+              "porque": "Ela vai ouvir na mesma frase que está grávida e que essa gravidez não vai seguir. Cabe silêncio.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "encaminhar ao pré-natal",
+              "porque": "O teste não diz onde a gravidez está.",
+              "quando": {
+                "cuidado": [
+                  "Conferir o pré-natal"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "ultrassom na fila",
+              "porque": "E, por cima da barriga, pode não mostrar a trompa.",
+              "quando": {
+                "exame": [
+                  "Ultrassom de abdome"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Gravidez ectópica": {
+              "vale": 1
+            },
+            "Ameaça de aborto": {
+              "vale": 0.5,
+              "nota": "Também dá dor, mancha e teste positivo. Com as trompas ligadas, é fora do útero até prova em contrário."
+            },
+            "Dor a esclarecer": {
+              "vale": 0.2,
+              "nota": "Faltou uma pergunta, ou faltou o teste."
+            }
+          },
+          "porque": "Quem tem laqueadura raramente engravida. Quando engravida, pode ser fora do útero, mesmo muitos anos depois. Dor de um lado, mancha marrom e teste positivo: hospital, sem ultrassom pela fila.",
+          "diferenciais": {
+            "Ameaça de aborto": {
+              "porque": "Mesma idade, mesmo teste, mesma mancha. Quem separa é o ultrassom por dentro, no hospital.",
+              "pista": [
+                "Urina, testada na hora"
+              ]
+            },
+            "Cisto ou torção do ovário": {
+              "porque": "Também é uma fisgada de um lado só. O teste positivo muda a ordem das hipóteses.",
+              "pista": [
+                "Urina, testada na hora"
+              ]
+            },
+            "Apendicite": {
+              "porque": "Começaria no meio e iria para a direita, com perda de fome.",
+              "pista": [
+                "r_dor"
+              ]
+            }
+          }
+        }
+      },
+      {
         "nome": "sabia",
         "quando": {
           "qualquer": [
@@ -991,5 +1175,35 @@
       "defesa": false,
       "sente": "Incomoda um pouco. Mole."
     }
-  ]
+  ],
+  "pressa": {
+    "Teste de gravidez": [
+      {
+        "serve": [
+          "hospital"
+        ],
+        "porque": "Dor de um lado, atraso e teste positivo: até prova em contrário, está fora do útero.",
+        "se": {
+          "sem_cuidado": [
+            "Enviar ao hospital hoje",
+            "Chamar o SAMU agora"
+          ]
+        }
+      }
+    ],
+    "Ultrassom de abdome": [
+      {
+        "serve": [
+          "hospital"
+        ],
+        "porque": "Teste positivo com o útero vazio. É hoje.",
+        "se": {
+          "sem_cuidado": [
+            "Enviar ao hospital hoje",
+            "Chamar o SAMU agora"
+          ]
+        }
+      }
+    ]
+  }
 }

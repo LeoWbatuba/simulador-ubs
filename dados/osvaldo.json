@@ -827,6 +827,195 @@
         }
       },
       {
+        "nome": "ligaram",
+        "quando": {
+          "chamou": [
+            "Creatinina"
+          ],
+          "primeira": true,
+          "passou_max": 11,
+          "nao_mexeu": "Diclofenaco"
+        },
+        "falas": [
+          [
+            "neutro",
+            "Vim no fim do plantão. Que história é essa de rim?"
+          ],
+          [
+            "neutro",
+            "Nunca tive nada no rim."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Com o diclofenaco, não dói.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Os da pressão e o diclofenaco. Três por dia.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Só a perna inchada.",
+            "neutro"
+          ],
+          "r_urina": [
+            "Um pouco menos, acho.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "suspender o diclofenaco",
+              "porque": "É a causa mais provável, e a mais fácil de tirar.",
+              "quando": {
+                "acao": {
+                  "Diclofenaco": [
+                    "Suspender"
+                  ]
+                }
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "não mexer nos remédios da pressão",
+              "porque": "Eles funcionavam. Primeiro se retira o que atrapalha.",
+              "quando": {
+                "nao_mexeu": [
+                  "Hidroclorotiazida",
+                  "Enalapril"
+                ],
+                "sem_remedio": [
+                  "Anlodipino",
+                  "Losartana"
+                ]
+              }
+            },
+            {
+              "texto": "tratar o joelho de outro modo",
+              "porque": "Paracetamol ou dipirona, exercício e fisioterapia.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Paracetamol",
+                      "Dipirona"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Exercício ou fisioterapia",
+                      "Peso, sono e atividade física"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "medir a pressão de novo em até duas semanas",
+              "porque": "É o que confirma a causa.",
+              "quando": {
+                "retorno_max": 14
+              }
+            },
+            {
+              "texto": "explicar o motivo",
+              "porque": "Se ninguém explicar, ele compra outra caixa.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Qualquer um deles repete o problema.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            },
+            {
+              "texto": "subir ou somar anti-hipertensivo",
+              "porque": "Trata com mais remédio o efeito de um remédio.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "acao": {
+                      "Enalapril": [
+                        "Aumentar"
+                      ]
+                    }
+                  },
+                  {
+                    "acao": {
+                      "Hidroclorotiazida": [
+                        "Aumentar"
+                      ]
+                    }
+                  },
+                  {
+                    "remedio": [
+                      "Anlodipino",
+                      "Losartana"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Efeito adverso de remédio": {
+              "vale": 1
+            },
+            "Hipertensão arterial": {
+              "vale": 0.6,
+              "nota": "Ele tem hipertensão, e estava controlada. O que mudou foi o anti-inflamatório."
+            },
+            "Artrose": {
+              "vale": 0.5,
+              "nota": "Explica o joelho. A pressão e o edema vêm do que ele toma para o joelho."
+            }
+          },
+          "porque": "A creatinina de 1,5 mostra que o rim já sentiu. Tirado o diclofenaco agora, a tendência é voltar em dias.",
+          "diferenciais": {
+            "Artrose": {
+              "porque": "É a causa da dor, crônica e mecânica. Não pede anti-inflamatório contínuo.",
+              "pista": [
+                "r_dor"
+              ]
+            },
+            "Uso irregular do remédio": {
+              "porque": "É a causa mais comum de pressão que descontrola. Sempre conferir se toma.",
+              "pista": [
+                "r_dor"
+              ]
+            },
+            "Lesão renal aguda": {
+              "porque": "Anti-inflamatório, inibidor da ECA e diurético juntos são o cenário clássico. A creatinina responde.",
+              "pista": [
+                "r_dor"
+              ]
+            }
+          }
+        }
+      },
+      {
         "nome": "rim",
         "quando": {
           "qualquer": [
@@ -980,6 +1169,26 @@
             "inchaco": 3,
             "marca": 2
           }
+        },
+        "pressa": {
+          "Creatinina": [
+            {
+              "serve": [
+                "chamar",
+                "hospital"
+              ],
+              "porque": "A creatinina dobrou. O rim está parando agora, e não daqui a duas semanas."
+            }
+          ],
+          "Potássio": [
+            {
+              "serve": [
+                "chamar",
+                "hospital"
+              ],
+              "porque": "Com o rim assim, este potássio só sobe."
+            }
+          ]
         }
       },
       {
@@ -1367,5 +1576,20 @@
   "receita": {},
   "receita_grave": {},
   "torax": [],
-  "abdome": []
+  "abdome": [],
+  "pressa": {
+    "Creatinina": [
+      {
+        "serve": [
+          "chamar"
+        ],
+        "porque": "O rim já sente o anti-inflamatório, e até o retorno Seu Osvaldo continua tomando o que ninguém mandou parar.",
+        "se": {
+          "usa": [
+            "Diclofenaco"
+          ]
+        }
+      }
+    ]
+  }
 }

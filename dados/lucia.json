@@ -738,7 +738,7 @@
           "depois_de": [
             ""
           ],
-          "exame": [
+          "chegou": [
             "Pesquisa de H. pylori"
           ],
           "remedio": [
@@ -827,7 +827,10 @@
         },
         "exames": {
           "Pesquisa de H. pylori": "negativa."
-        }
+        },
+        "amostra": [
+          "Pesquisa de H. pylori"
+        ]
       },
       {
         "nome": "positivo",
@@ -836,7 +839,7 @@
             "",
             "positivo"
           ],
-          "exame": [
+          "chegou": [
             "Pesquisa de H. pylori"
           ]
         },

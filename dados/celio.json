@@ -980,6 +980,243 @@
         "traje": "celio_sarou"
       },
       {
+        "nome": "ligaram",
+        "quando": {
+          "chamou": [
+            "Radiografia"
+          ],
+          "primeira": true,
+          "passou_max": 5
+        },
+        "falas": [
+          [
+            "baixo",
+            "Vim de carona no caminhão da obra. Não deu para subir no ônibus."
+          ],
+          [
+            "baixo",
+            "Quarenta de febre essa noite."
+          ]
+        ],
+        "respostas": {
+          "r_tosse": [
+            "Igual. Dói mais do lado.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O xarope. E dipirona.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Falta ar para falar comprido.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_tosse",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "contar a respiração e medir a saturação",
+              "porque": "São os números que decidem se ele trata em casa: 24 por minuto e 96%.",
+              "quando": {
+                "examinou": [
+                  "Temperatura e SpO2"
+                ]
+              }
+            },
+            {
+              "texto": "antibiótico hoje",
+              "porque": "Esperar a radiografia de amanhã é um dia a mais de infecção.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Azitromicina",
+                      "Claritromicina"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Chamar o SAMU agora",
+                      "Enviar ao hospital hoje"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "rever em 48 a 72 horas",
+              "porque": "É quando se sabe se o remédio funciona.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "retorno_max": 3
+                  },
+                  {
+                    "cuidado": [
+                      "Chamar o SAMU agora",
+                      "Enviar ao hospital hoje"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "amoxicilina",
+              "porque": "É a primeira escolha para quem trata em casa e não tem alergia.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Amoxicilina"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Chamar o SAMU agora",
+                      "Enviar ao hospital hoje"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "ensinar até quando tomar",
+              "porque": "A febre some em dois ou três dias, e é aí que se abandona o remédio.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Ensinar como tomar ou usar",
+                      "Combinar o prazo do tratamento"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "ensinar o que faz voltar antes",
+              "porque": "Falta de ar parado, confusão, febre depois do terceiro dia.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            },
+            {
+              "texto": "remédio para a dor",
+              "porque": "Quem não respira fundo por dor não limpa o pulmão.",
+              "quando": {
+                "remedio": [
+                  "Paracetamol",
+                  "Dipirona"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "xarope",
+              "porque": "Trata o barulho, e o barulho é a parte útil.",
+              "quando": {
+                "remedio": [
+                  "Xarope de guaco"
+                ]
+              }
+            },
+            {
+              "texto": "azitromicina porque são só três dias",
+              "porque": "Boa parte dos pneumococos resiste. Fica para quem tem alergia a penicilina.",
+              "quando": {
+                "remedio": [
+                  "Azitromicina",
+                  "Claritromicina"
+                ]
+              }
+            },
+            {
+              "texto": "só pedir a radiografia e esperar",
+              "porque": "O exame confirma. O tratamento não espera por ele.",
+              "quando": {
+                "exame": [
+                  "Radiografia"
+                ],
+                "sem_remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Pneumonia": {
+              "vale": 1
+            },
+            "Tosse a esclarecer": {
+              "vale": 0.3,
+              "nota": "O exame já diz onde e o quê. Chamar de tosse atrasa o antibiótico."
+            }
+          },
+          "porque": "A mancha na base direita confirma o que o pulmão já dizia. Sem antibiótico, cada dia pesa.",
+          "diferenciais": {
+            "Derrame pleural": {
+              "porque": "Também dá batida surda numa base. A voz sumiria na mão, e a dele chega mais forte.",
+              "pista": [
+                "Ausculta pulmonar"
+              ]
+            },
+            "Tuberculose": {
+              "porque": "Pede escarro quando a tosse chega a três semanas. A dele tem quatro dias e começou de uma vez.",
+              "pista": [
+                "r_tosse"
+              ]
+            },
+            "Embolia pulmonar": {
+              "porque": "Dá dor ao respirar e pulso rápido. Febre de trinta e nove e pulmão endurecido apontam para outro lado.",
+              "pista": [
+                "Ausculta pulmonar"
+              ]
+            }
+          }
+        }
+      },
+      {
         "nome": "internou",
         "quando": {},
         "falas": [
@@ -1164,5 +1401,29 @@
       "sussurro": "claro"
     }
   ],
-  "abdome": []
+  "abdome": [],
+  "pressa": {
+    "Radiografia": [
+      {
+        "serve": [
+          "chamar",
+          "hospital"
+        ],
+        "porque": "A mancha confirma o que o pulmão já dizia, e Célio está sem antibiótico.",
+        "se": {
+          "sem_remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Azitromicina",
+            "Claritromicina",
+            "Ceftriaxona"
+          ],
+          "sem_cuidado": [
+            "Enviar ao hospital hoje",
+            "Chamar o SAMU agora"
+          ]
+        }
+      }
+    ]
+  }
 }

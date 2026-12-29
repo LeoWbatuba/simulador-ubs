@@ -976,5 +976,23 @@
       "dor": 0
     }
   ],
-  "cabeceira": 30
+  "cabeceira": 30,
+  "pressa": {
+    "Teste de gravidez": [
+      {
+        "serve": [
+          "chamar"
+        ],
+        "porque": "Camila está grávida, e saiu daqui com um anti-inflamatório.",
+        "se": {
+          "remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Naproxeno",
+            "Ácido acetilsalicílico"
+          ]
+        }
+      }
+    ]
+  }
 }

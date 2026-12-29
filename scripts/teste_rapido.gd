@@ -96,6 +96,16 @@ static func _com_receitas(c: Dictionary, f: Ficha) -> Dictionary: # a folha pree
 	Receita.completar(c, f.caso)
 	return c
 
+static func dias_ate_voltar(f: Ficha, p: Dictionary) -> int: # já encerrada. No caminho em que um resultado muda a volta, resolve a bandeja no dia em que ele chega
+	if not p.has("resultado"):
+		return f.prazo(int(p.dias))
+	var dia := Agenda.util(Agenda.somar(f.data, f.espera(p.resultado.exame, "Pedir com prioridade e acompanhar" in f.conduta.cuidados)))
+	for r: Dictionary in f.chegaram(dia, Agenda.somar(f.data, int(p.dias))):
+		if r.exame == p.resultado.exame:
+			var linhas: Array = f.folha_do_laudo(r.chave, r.texto).linhas
+			f.decidir(r, p.resultado.fez, range(linhas.size()).filter(func(i: int) -> bool: return linhas[i].fora), dia)
+	return Agenda.entre(f.data, Agenda.util(Agenda.somar(dia, 1)))
+
 static func montar_volta(agenda: Agenda, id: String, passos: Array) -> void: # as consultas anteriores, encerradas, e a de hoje na fila
 	var dias := _percorrer(agenda, id, passos, agenda.hoje) # quanto tudo demora, porque a pessoa pode voltar antes ou depois do marcado
 	for a in DirAccess.get_files_at("%s/%s" % [agenda.raiz, id]) if passos else PackedStringArray():
@@ -115,5 +125,5 @@ static func _percorrer(agenda: Agenda, id: String, passos: Array, desde: String)
 		Receita.completar(c, f.caso)
 		c.devolutiva = Avaliador.avaliar(f, c)
 		f.encerrar(c)
-		data = Agenda.somar(data, f.prazo(int(p.dias)))
+		data = Agenda.somar(data, dias_ate_voltar(f, p))
 	return Agenda.entre(desde, data)

@@ -686,6 +686,181 @@
         }
       },
       {
+        "nome": "ligaram",
+        "quando": {
+          "chamou": [
+            "Dímero-D"
+          ],
+          "primeira": true,
+          "passou_max": 5
+        },
+        "falas": [
+          [
+            "baixo",
+            "Vim mancando. É grave?"
+          ],
+          [
+            "neutro",
+            "Hoje ela não coube na calça."
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "Mais. Agora é até o joelho.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "A pílula. E deixei a perna para cima.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Falta de ar, não. Por enquanto.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "encaminhar hoje à urgência",
+              "porque": "Doppler e anticoagulante no mesmo dia. O coágulo pode ir ao pulmão.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "medir as panturrilhas",
+              "porque": "Mais de três centímetros de diferença pontuam no Wells.",
+              "quando": {
+                "examinou": [
+                  "Medida das panturrilhas"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "carta com o quadro e os horários",
+              "porque": "Começo, medidas, pílula e viagem.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            },
+            {
+              "texto": "explicar o motivo da pressa",
+              "porque": "Ela veio atrás de um comprimido e sai com um encaminhamento.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "diurético",
+              "porque": "Não abre uma veia entupida, e a desidratação engrossa o sangue.",
+              "quando": {
+                "remedio": [
+                  "Furosemida",
+                  "Hidroclorotiazida"
+                ]
+              }
+            },
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Alivia a dor e adia o diagnóstico.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            },
+            {
+              "texto": "Doppler pela fila",
+              "porque": "Marcado para março, não serve.",
+              "quando": {
+                "exame": [
+                  "Doppler das pernas"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "dímero-D para decidir",
+              "porque": "Com probabilidade alta, um resultado normal não basta para liberar.",
+              "quando": {
+                "exame": [
+                  "Dímero-D"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "meia, exercício ou calor em casa",
+              "porque": "Primeiro o diagnóstico e o anticoagulante.",
+              "quando": {
+                "cuidado": [
+                  "Meia de compressão",
+                  "Exercício ou fisioterapia",
+                  "Calor local e postura"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Trombose venosa profunda": {
+              "vale": 1
+            }
+          },
+          "porque": "Com três pontos no Wells, o dímero-D não era necessário: alto, ele só repete o que a perna já dizia. O pulmão continua limpo, e é agora que se trata.",
+          "diferenciais": {
+            "Erisipela": {
+              "porque": "Também é de um lado só e quente. Teria pele vermelha com borda e febre.",
+              "pista": [
+                "r_inchaco"
+              ]
+            },
+            "Varizes e má circulação": {
+              "porque": "Leva anos e melhora de noite. A dela tem dois dias.",
+              "pista": [
+                "r_inchaco"
+              ]
+            },
+            "Embolia pulmonar": {
+              "porque": "É o que se quer evitar. Hoje não há falta de ar nem dor no peito, e por isso se pergunta.",
+              "pista": [
+                "r_inchaco"
+              ]
+            }
+          }
+        }
+      },
+      {
         "nome": "pulmao",
         "quando": {
           "depois_de": [
@@ -1045,5 +1220,37 @@
   "receita": {},
   "receita_grave": {},
   "torax": [],
-  "abdome": []
+  "abdome": [],
+  "pressa": {
+    "Doppler das pernas": [
+      {
+        "serve": [
+          "hospital",
+          "chamar"
+        ],
+        "porque": "Um trombo atrás do joelho pode ir para o pulmão. O anticoagulante começa no dia do resultado.",
+        "se": {
+          "sem_cuidado": [
+            "Enviar ao hospital hoje",
+            "Chamar o SAMU agora"
+          ]
+        }
+      }
+    ],
+    "Dímero-D": [
+      {
+        "serve": [
+          "hospital",
+          "chamar"
+        ],
+        "porque": "Com a perna inchada de um lado só, este exame não fecha nada, mas manda procurar o trombo hoje.",
+        "se": {
+          "sem_cuidado": [
+            "Enviar ao hospital hoje",
+            "Chamar o SAMU agora"
+          ]
+        }
+      }
+    ]
+  }
 }

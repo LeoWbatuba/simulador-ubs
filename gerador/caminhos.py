@@ -67,8 +67,11 @@ if __name__ == "__main__":
     for f in (garganta.F_, queimacao.F_, inchaco.F_, sopro.F_, tosse.F_, barriga.F_, caminhada.F_, pressao.F_, ar.F_, inicio.F_, ardencia.F_, clonazepam.F_):
         CAMINHOS.update(f.caminhos); BOAS.update(f.boas)
     import leituras
-    leituras.tudo(leituras.D, ["marlene", "valdir", "lourdes"]) # importar os casos escreve os longos de novo
+    import laudos
+    leituras.tudo(leituras.D, ["marlene", "valdir", "lourdes"]); laudos.tudo(leituras.D, ["marlene", "valdir", "lourdes"]) # importar os casos escreve os longos de novo
     for p, l in leituras.PASSOS.items(): CAMINHOS[p] = CAMINHOS[p] + l
-    json.dump({p: dict(boa=BOAS[p], voltas=[dict(versao=v, mostra=m, passos=[dict(conduta=x, dias=d) for x, d in passos]) for v, m, passos in l]) for p, l in CAMINHOS.items()},
+    import chamados
+    for p, l in chamados.caminhos().items(): CAMINHOS[p] = CAMINHOS[p] + [l]
+    json.dump({p: dict(boa=BOAS[p], voltas=[dict(versao=v, mostra=m, passos=[dict(conduta=x[0], dias=x[1], **(dict(resultado=x[2]) if len(x) > 2 else {})) for x in passos]) for v, m, passos in l]) for p, l in CAMINHOS.items()},
               open(SAIDA + "/caminhos.json",'w',encoding='utf-8',newline='\n'), ensure_ascii=False, indent=1)
     print(sum(len(l) for l in CAMINHOS.values()), "caminhos")

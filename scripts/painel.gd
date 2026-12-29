@@ -93,6 +93,11 @@ func editor(area: Rect2, texto: String, vazio := "") -> TextEdit:
 	_pai().add_child(e)
 	return e
 
+func esvaziar(n: Node) -> void: # quem pediu pode ser um botão daqui de dentro, que ainda está avisando do clique
+	for c in n.get_children():
+		n.remove_child(c)
+		c.queue_free()
+
 func _pai() -> Node:
 	return corpo if corpo else self
 

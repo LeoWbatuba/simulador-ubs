@@ -506,12 +506,8 @@
       {
         "nome": "lesao",
         "quando": {
-          "cuidado": [
-            "Pedir com prioridade e acompanhar"
-          ],
-          "desde_exame": [
-            "Endoscopia",
-            10
+          "chegou": [
+            "Endoscopia"
           ]
         },
         "falas": [
@@ -602,6 +598,16 @@
         },
         "exames": {
           "Endoscopia": "lesão ulcerada de 1,5 cm no antro. Biópsia: adenocarcinoma."
+        },
+        "pressa": {
+          "Endoscopia": [
+            {
+              "serve": [
+                "chamar"
+              ],
+              "porque": "Uma biópsia com câncer se conta em pessoa, nesta semana."
+            }
+          ]
         }
       },
       {
@@ -739,6 +745,16 @@
         "andar": {
           "vel": 0.65,
           "tonteia": 1.0
+        },
+        "pressa": {
+          "Hemograma": [
+            {
+              "serve": [
+                "chamar"
+              ],
+              "porque": "A anemia piorou, e já havia sinal de alarme."
+            }
+          ]
         }
       },
       {
@@ -812,9 +828,6 @@
           },
           "porque": "O pedido existe, e o exame, não. Com sinais de alarme, acompanhar a fila faz parte da conduta."
         },
-        "exames": {
-          "Endoscopia": "ainda sem data marcada."
-        },
         "balanca": "Balança: peso 50 kg, altura 1,58 m, IMC 20,0 kg/m²"
       }
     ],
@@ -886,5 +899,21 @@
       "defesa": false,
       "solta": "não piora"
     }
-  ]
+  ],
+  "fila": {
+    "Endoscopia": [
+      84,
+      9
+    ]
+  },
+  "pressa": {
+    "Endoscopia": [
+      {
+        "serve": [
+          "chamar"
+        ],
+        "porque": "Uma biópsia com câncer se conta em pessoa, nesta semana. O encaminhamento começa no dia em que o papel chega."
+      }
+    ]
+  }
 }

@@ -1501,6 +1501,27 @@
       "dias": 14
      }
     ]
+   },
+   {
+    "versao": "ligaram",
+    "mostra": "Você ligou, por causa do exame",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Creatinina"
+       ],
+       "cuidados": []
+      },
+      "dias": 28,
+      "resultado": {
+       "exame": "Creatinina",
+       "fez": "chamar"
+      }
+     }
+    ]
    }
   ]
  },
@@ -1609,6 +1630,27 @@
        "cuidados": []
       },
       "dias": 6
+     }
+    ]
+   },
+   {
+    "versao": "ligaram",
+    "mostra": "Você ligou, por causa do exame",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Hemograma"
+       ],
+       "cuidados": []
+      },
+      "dias": 28,
+      "resultado": {
+       "exame": "Hemograma",
+       "fez": "chamar"
+      }
      }
     ]
    }
@@ -3091,6 +3133,27 @@
       "dias": 28
      }
     ]
+   },
+   {
+    "versao": "ligaram",
+    "mostra": "Você ligou, por causa do exame",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "ECG"
+       ],
+       "cuidados": []
+      },
+      "dias": 28,
+      "resultado": {
+       "exame": "ECG",
+       "fez": "chamar"
+      }
+     }
+    ]
    }
   ]
  },
@@ -3830,6 +3893,27 @@
       "dias": 10
      }
     ]
+   },
+   {
+    "versao": "ligaram",
+    "mostra": "Você ligou, por causa do exame",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Dímero-D"
+       ],
+       "cuidados": []
+      },
+      "dias": 28,
+      "resultado": {
+       "exame": "Dímero-D",
+       "fez": "chamar"
+      }
+     }
+    ]
    }
   ]
  },
@@ -4268,6 +4352,27 @@
       "dias": 14
      }
     ]
+   },
+   {
+    "versao": "ligaram",
+    "mostra": "Você ligou, por causa do exame",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "ECG"
+       ],
+       "cuidados": []
+      },
+      "dias": 28,
+      "resultado": {
+       "exame": "ECG",
+       "fez": "chamar"
+      }
+     }
+    ]
    }
   ]
  },
@@ -4356,6 +4461,29 @@
        "cuidados": []
       },
       "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "ligaram",
+    "mostra": "Você ligou, por causa do exame",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Ecocardiograma"
+       ],
+       "cuidados": [
+        "Pedir com prioridade e acompanhar"
+       ]
+      },
+      "dias": 28,
+      "resultado": {
+       "exame": "Ecocardiograma",
+       "fez": "chamar"
+      }
      }
     ]
    }
@@ -4542,6 +4670,27 @@
        "cuidados": []
       },
       "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "ligaram",
+    "mostra": "Você ligou, por causa do exame",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "ECG"
+       ],
+       "cuidados": []
+      },
+      "dias": 28,
+      "resultado": {
+       "exame": "ECG",
+       "fez": "chamar"
+      }
      }
     ]
    }
@@ -4801,6 +4950,27 @@
       "dias": 9
      }
     ]
+   },
+   {
+    "versao": "ligaram",
+    "mostra": "Você ligou, por causa do exame",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Radiografia"
+       ],
+       "cuidados": []
+      },
+      "dias": 28,
+      "resultado": {
+       "exame": "Radiografia",
+       "fez": "chamar"
+      }
+     }
+    ]
    }
   ]
  },
@@ -4885,6 +5055,27 @@
        "cuidados": []
       },
       "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "ligaram",
+    "mostra": "Você ligou, por causa do exame",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Radiografia"
+       ],
+       "cuidados": []
+      },
+      "dias": 28,
+      "resultado": {
+       "exame": "Radiografia",
+       "fez": "chamar"
+      }
      }
     ]
    }
@@ -5172,6 +5363,27 @@
       "dias": 5
      }
     ]
+   },
+   {
+    "versao": "ligaram",
+    "mostra": "Você ligou, por causa do exame",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Radiografia"
+       ],
+       "cuidados": []
+      },
+      "dias": 28,
+      "resultado": {
+       "exame": "Radiografia",
+       "fez": "chamar"
+      }
+     }
+    ]
    }
   ]
  },
@@ -5357,6 +5569,27 @@
        "cuidados": []
       },
       "dias": 1
+     }
+    ]
+   },
+   {
+    "versao": "ligaram",
+    "mostra": "Você ligou, por causa do exame",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Hemograma"
+       ],
+       "cuidados": []
+      },
+      "dias": 28,
+      "resultado": {
+       "exame": "Hemograma",
+       "fez": "chamar"
+      }
      }
     ]
    }
@@ -5634,6 +5867,27 @@
        "cuidados": []
       },
       "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "ligaram",
+    "mostra": "Você ligou, por causa do exame",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Teste de gravidez"
+       ],
+       "cuidados": []
+      },
+      "dias": 28,
+      "resultado": {
+       "exame": "Teste de gravidez",
+       "fez": "chamar"
+      }
      }
     ]
    }
@@ -7066,6 +7320,27 @@
       "dias": 28
      }
     ]
+   },
+   {
+    "versao": "ligaram",
+    "mostra": "Você ligou, por causa do exame",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Potássio"
+       ],
+       "cuidados": []
+      },
+      "dias": 28,
+      "resultado": {
+       "exame": "Potássio",
+       "fez": "chamar"
+      }
+     }
+    ]
    }
   ]
  },
@@ -7475,6 +7750,27 @@
        }
       },
       "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "ligaram",
+    "mostra": "Você ligou, por causa do exame",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Hemograma"
+       ],
+       "cuidados": []
+      },
+      "dias": 28,
+      "resultado": {
+       "exame": "Hemograma",
+       "fez": "chamar"
+      }
      }
     ]
    }
@@ -8208,6 +8504,27 @@
       "dias": 14
      }
     ]
+   },
+   {
+    "versao": "ligaram",
+    "mostra": "Você ligou, por causa do exame",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Sódio"
+       ],
+       "cuidados": []
+      },
+      "dias": 28,
+      "resultado": {
+       "exame": "Sódio",
+       "fez": "chamar"
+      }
+     }
+    ]
    }
   ]
  },
@@ -8935,6 +9252,27 @@
        "cuidados": []
       },
       "dias": 5
+     }
+    ]
+   },
+   {
+    "versao": "ligaram",
+    "mostra": "Você ligou, por causa do exame",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Teste de gravidez"
+       ],
+       "cuidados": []
+      },
+      "dias": 28,
+      "resultado": {
+       "exame": "Teste de gravidez",
+       "fez": "chamar"
+      }
      }
     ]
    }
