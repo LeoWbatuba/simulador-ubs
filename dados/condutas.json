@@ -21,7 +21,7 @@
       "Tramadol",
       "Prednisona"
     ],
-    "Antibióticos e antifúngicos": [
+    "Antimicrobianos": [
       "Amoxicilina",
       "Amoxicilina-clavulanato",
       "Penicilina benzatina",
@@ -36,7 +36,8 @@
       "Fosfomicina",
       "Sulfametoxazol com trimetoprima",
       "Miconazol vaginal",
-      "Fluconazol"
+      "Fluconazol",
+      "Aciclovir"
     ],
     "Pressão e coração": [
       "Hidroclorotiazida",
@@ -421,5 +422,15 @@
       "Sem retorno",
       0
     ]
-  ]
+  ],
+  "origens": {
+    "passei": "Um remédio que eu passei",
+    "sem_fim": "Um remédio sem data para parar",
+    "faltou_remedio": "Um remédio que faltou",
+    "exame": "Um exame, pedido ou esquecido",
+    "pergunta": "Uma pergunta que eu não fiz",
+    "explicar": "Ninguém explicou o que esperar",
+    "volta": "Uma volta que ninguém marcou",
+    "curso": "Nada do que foi feito"
+  }
 }

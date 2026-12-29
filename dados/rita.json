@@ -415,6 +415,7 @@
                 "Nitrofurantoína",
                 "Sulfametoxazol com trimetoprima",
                 "Miconazol vaginal",
+                "Aciclovir",
                 "Omeprazol",
                 "Flunarizina"
               ]
@@ -1066,7 +1067,8 @@
             2
           ]
         },
-        "traje": "rita_sarou"
+        "traje": "rita_sarou",
+        "nao_vem": true
       }
     ],
     "perguntas": [

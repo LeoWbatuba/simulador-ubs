@@ -502,6 +502,1008 @@
     },
     "versoes": [
       {
+        "nome": "cobreiro",
+        "quando": {
+          "sem_volta": 200,
+          "sem_exame": [
+            "Teste rápido de HIV",
+            "Carga viral do HIV"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Saiu um cobreiro nas costas. Queima até com a camisa."
+          ],
+          [
+            "neutro",
+            "Minha avó quer benzer. Vim aqui antes."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "m_desde",
+            "rotulo": "Desde quando",
+            "curto": "Desde quando?",
+            "pergunta": "Quando isso começou?",
+            "outras": [
+              [
+                "O começo",
+                "E isso vem desde quando?"
+              ],
+              [
+                "Primeiro dia",
+                "Lembra do primeiro dia?"
+              ]
+            ]
+          },
+          {
+            "id": "m_tomando",
+            "rotulo": "O que toma hoje",
+            "curto": "Remédios de hoje",
+            "pergunta": "O que está tomando hoje?",
+            "outras": [
+              [
+                "Tomando algo?",
+                "Está tomando alguma coisa, com ou sem receita?"
+              ],
+              [
+                "O que tem em casa",
+                "Que remédio anda tomando em casa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_parou",
+            "rotulo": "O que parou ou trocou",
+            "curto": "Parou algum?",
+            "pergunta": "Parou ou trocou algum remédio desde a última vez?",
+            "outras": [
+              [
+                "Trocou algum?",
+                "De lá para cá, algum remédio mudou?"
+              ],
+              [
+                "Largou algum?",
+                "Deixou de tomar alguma coisa nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_lugar",
+            "rotulo": "Outros serviços",
+            "curto": "Foi a outro lugar?",
+            "pergunta": "Passou em outro lugar nesse tempo?",
+            "outras": [
+              [
+                "Outro médico?",
+                "Alguém mais viu isso antes de mim?"
+              ],
+              [
+                "Pronto-socorro?",
+                "Precisou de pronto-socorro ou de farmácia nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_antes",
+            "rotulo": "Já sentiu antes",
+            "curto": "Já teve isso?",
+            "pergunta": "Já tinha sentido isso antes?",
+            "outras": [
+              [
+                "Igual a antes?",
+                "É igual a alguma coisa que já teve?"
+              ],
+              [
+                "Primeira vez?",
+                "É a primeira vez que acontece?"
+              ]
+            ]
+          },
+          {
+            "id": "m_corpo",
+            "rotulo": "O resto do corpo",
+            "curto": "E o resto?",
+            "pergunta": "Mais alguma coisa mudou no corpo?",
+            "outras": [
+              [
+                "O corpo todo",
+                "Febre, peso, sangue, fezes: alguma coisa mudou?"
+              ],
+              [
+                "Outra coisa?",
+                "Notou mais alguma coisa diferente no corpo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_reacao",
+            "rotulo": "Reação a remédio",
+            "curto": "Reação a remédio",
+            "pergunta": "Algum remédio já fez mal?",
+            "outras": [
+              [
+                "Alergia?",
+                "Já teve alergia a algum remédio?"
+              ],
+              [
+                "Já passou mal?",
+                "Já passou mal com remédio ou injeção?"
+              ]
+            ]
+          },
+          {
+            "id": "m_dito",
+            "rotulo": "O que ficou combinado",
+            "curto": "O combinado",
+            "pergunta": "O que lembra do que ficou combinado aqui?",
+            "outras": [
+              [
+                "Da última vez",
+                "Da última vez, o que ficou combinado?"
+              ],
+              [
+                "O que eu disse",
+                "O que ficou na cabeça da nossa última conversa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_vida",
+            "rotulo": "No dia a dia",
+            "curto": "E o dia a dia?",
+            "pergunta": "Como isso atrapalha o dia?",
+            "outras": [
+              [
+                "O que mudou",
+                "O que deixou de fazer por causa disso?"
+              ],
+              [
+                "Em casa",
+                "Como ficou a vida em casa com isso?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "m_desde": [
+            "Três dias queimando. As bolhas, desde ontem.",
+            "baixo"
+          ],
+          "m_tomando": [
+            "Dipirona.",
+            "neutro"
+          ],
+          "m_parou": [
+            "Não tomo nada.",
+            "neutro"
+          ],
+          "m_lugar": [
+            "Não.",
+            "neutro"
+          ],
+          "m_antes": [
+            "Catapora, criança. Isso, nunca.",
+            "neutro"
+          ],
+          "m_corpo": [
+            "Emagreci quatro quilos. E as ínguas daquela vez não sumiram.",
+            "baixo"
+          ],
+          "m_reacao": [
+            "Não.",
+            "neutro"
+          ],
+          "m_dito": [
+            "Que a garganta ia passar. Passou.",
+            "neutro"
+          ],
+          "m_vida": [
+            "Troquei de turno. Bandeja nas costas, nem pensar.",
+            "baixo"
+          ]
+        },
+        "criticas": {
+          "m_corpo": "o que mudou no corpo",
+          "m_parou": "o que parou ou trocou",
+          "m_tomando": "o que toma hoje"
+        },
+        "origem": {
+          "certas": [
+            "exame"
+          ],
+          "aceita": [
+            "pergunta"
+          ],
+          "texto": "Febre, manchas no corpo, feridas na boca e uma relação sem camisinha três semanas antes: naquele dia, o quadro pedia o teste. Pedir carga viral ou repetir o teste em um mês teria dado o nome meses atrás.",
+          "fez": [],
+          "faltou": [
+            "Teste rápido de HIV",
+            "Carga viral do HIV"
+          ],
+          "porque": {
+            "pergunta": "Também. Sem perguntar, ele não conta: disse que teve vergonha.",
+            "curso": "A catapora fica guardada nos nervos de quase todo mundo. Acordar aos 28 anos é incomum, e é um aviso.",
+            "volta": "Uma volta teria achado um rapaz sem queixa. Sem o teste, a pergunta continuaria sem resposta."
+          }
+        },
+        "avaliacao": {
+          "dados": [
+            "m_desde",
+            "m_tomando",
+            "m_parou",
+            "m_corpo",
+            "m_antes"
+          ],
+          "principal": {
+            "Herpes-zóster": {
+              "vale": 1
+            },
+            "HIV": {
+              "vale": 0.8,
+              "nota": "É a pergunta que a pele abre, e a mais importante. O que está nas costas chama-se herpes-zóster."
+            }
+          },
+          "porque": "Bolhas em cacho, numa faixa de um lado só, que para no meio do corpo: o vírus da catapora acordou em um nervo. Aos 28 anos é incomum, e é uma das doenças que mandam oferecer o teste de HIV. Emagrecer e ter ínguas há meses só reforça.",
+          "seguranca": [
+            {
+              "texto": "oferecer o teste de HIV hoje",
+              "porque": "É rápido, e a resposta muda a vida dele e de outras pessoas.",
+              "quando": {
+                "exame": [
+                  "Teste rápido de HIV",
+                  "Carga viral do HIV"
+                ]
+              }
+            },
+            {
+              "texto": "perguntar o que mais mudou no corpo",
+              "porque": "É onde apareceria o que muda a pressa.",
+              "quando": {
+                "perguntou": [
+                  "m_corpo"
+                ]
+              }
+            },
+            {
+              "texto": "marcar retorno em até duas semanas",
+              "porque": "Tem resultado para receber.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "aciclovir",
+              "porque": "Começou há três dias. Quanto antes, menos dor.",
+              "quando": {
+                "remedio": [
+                  "Aciclovir"
+                ]
+              }
+            },
+            {
+              "texto": "tratar a dor",
+              "porque": "Queima. Dipirona ou paracetamol, e reavaliar.",
+              "quando": {
+                "remedio": [
+                  "Paracetamol",
+                  "Dipirona",
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            },
+            {
+              "texto": "explicar por que o teste",
+              "porque": "Dizer o motivo, sem susto e sem rodeio.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto",
+                  "Camisinha até o resultado"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "antibiótico",
+              "porque": "É vírus.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina",
+                  "Ciprofloxacino",
+                  "Nitrofurantoína",
+                  "Fosfomicina",
+                  "Sulfametoxazol com trimetoprima",
+                  "Doxiciclina",
+                  "Ceftriaxona"
+                ]
+              }
+            },
+            {
+              "texto": "corticoide",
+              "porque": "Antes de saber do HIV, não.",
+              "quando": {
+                "remedio": [
+                  "Prednisona",
+                  "Dexclorfeniramina com betametasona"
+                ]
+              }
+            }
+          ],
+          "diferenciais": {
+            "HIV": {
+              "porque": "Quem tem uma destas doenças-aviso deve sair com o teste oferecido.",
+              "pista": [
+                "m_corpo",
+                "Pescoço e axilas"
+              ]
+            },
+            "Uso de outras drogas": {
+              "porque": "Emagrece também, e se pergunta. Não faz bolha em faixa.",
+              "pista": [
+                "m_corpo"
+              ]
+            }
+          },
+          "dados_do_exame": [
+            "Pele",
+            "Pescoço e axilas"
+          ]
+        },
+        "desfecho": "pior",
+        "pressao": {
+          "sistolica": 114,
+          "diastolica": 72,
+          "frequencia": 80
+        },
+        "exame": {
+          "Estado geral": "Emagrecido, camisa aberta em dois botões. Orientado.",
+          "Pele": "Bolhas em cacho sobre pele vermelha, numa faixa do lado direito, das costas ao peito. Não passa do meio do corpo.",
+          "Garganta": "Sem alterações.",
+          "Pescoço e axilas": "Linfonodos aumentados no pescoço e nas axilas, sem dor.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,8 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "boca": {},
+        "pescoco": {
+          "nodulos": [
+            {
+              "onde": "frente_direita",
+              "cm": 1.5,
+              "dor": 0
+            },
+            {
+              "onde": "frente_esquerda",
+              "cm": 1.5,
+              "dor": 0
+            },
+            {
+              "onde": "tras_direita",
+              "cm": 1.5,
+              "dor": 0
+            },
+            {
+              "onde": "tras_esquerda",
+              "cm": 1.5,
+              "dor": 0
+            }
+          ],
+          "axilas": true
+        },
+        "balanca": "Balança: peso 64 kg, altura 1,77 m, IMC 20,4 kg/m²",
+        "colhe": {
+          "Teste rápido de HIV": "reagente.",
+          "Carga viral do HIV": "detectável, 48.000 cópias por mL.",
+          "Teste rápido de sífilis": "não reagente.",
+          "Hemograma": "leucócitos 3.200 por mm³ (referência 4.000 a 11.000), plaquetas 138 mil (referência 150 a 450 mil)."
+        },
+        "traje": "diego_magro",
+        "pressa": {
+          "Teste rápido de HIV": [
+            {
+              "serve": [
+                "chamar"
+              ],
+              "porque": "Um teste reagente se conta em pessoa, nesta semana, com tempo. O tratamento começa logo."
+            }
+          ],
+          "Carga viral do HIV": [
+            {
+              "serve": [
+                "chamar"
+              ],
+              "porque": "Confirma o HIV. Conta-se em pessoa, nesta semana."
+            }
+          ]
+        }
+      },
+      {
+        "nome": "primeira_caixa",
+        "quando": {
+          "depois_de": [
+            "cobreiro",
+            "sem_noticia",
+            "secou_por_fora",
+            "primeira_caixa"
+          ],
+          "exame": [
+            "Teste rápido de HIV",
+            "Carga viral do HIV"
+          ],
+          "cuidado": [
+            "Vincular ao serviço de HIV"
+          ],
+          "segue": [
+            "primeira_caixa"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Peguei a primeira caixa ontem."
+          ],
+          [
+            "neutro",
+            "O rapaz de lá disse que com ela eu vivo o mesmo que você."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "O cobreiro secou. Ficou só a marca.",
+            "neutro"
+          ],
+          "v_tomou": [
+            "Um comprimido, à noite. O garçom que me cobre nem sabe.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Contei para uma pessoa. Foi melhor do que eu achei.",
+            "sorriso"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo"
+          ],
+          "principal": {
+            "HIV": {
+              "vale": 1
+            }
+          },
+          "porque": "Com o tratamento, o vírus costuma ficar indetectável no sangue em alguns meses. A defesa se refaz, e ele deixa de transmitir pelo sexo.",
+          "seguranca": [
+            {
+              "texto": "perguntar o que apareceu de novo",
+              "porque": "Uma volta serve também para isso.",
+              "quando": {
+                "perguntou": [
+                  "v_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "cuidar com o serviço de HIV",
+              "porque": "A UBS continua sendo a dele.",
+              "quando": {
+                "cuidado": [
+                  "Vincular ao serviço de HIV"
+                ]
+              }
+            },
+            {
+              "texto": "conversar sobre as parcerias",
+              "porque": "Com calma, e com ajuda para avisar.",
+              "quando": {
+                "cuidado": [
+                  "Avisar e tratar as parcerias",
+                  "Camisinha até o resultado"
+                ]
+              }
+            }
+          ],
+          "evitar": []
+        },
+        "pressao": {
+          "sistolica": 116,
+          "diastolica": 74,
+          "frequencia": 74
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, mais magro. Orientado.",
+          "Pele": "Marcas claras em faixa, do lado direito do tronco.",
+          "Garganta": "Sem alterações.",
+          "Pescoço e axilas": "Linfonodos aumentados no pescoço e nas axilas, sem dor.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,8 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "boca": {},
+        "pescoco": {
+          "nodulos": [
+            {
+              "onde": "frente_direita",
+              "cm": 1.5,
+              "dor": 0
+            },
+            {
+              "onde": "frente_esquerda",
+              "cm": 1.5,
+              "dor": 0
+            },
+            {
+              "onde": "tras_direita",
+              "cm": 1.5,
+              "dor": 0
+            },
+            {
+              "onde": "tras_esquerda",
+              "cm": 1.5,
+              "dor": 0
+            }
+          ],
+          "axilas": true
+        },
+        "balanca": "Balança: peso 64 kg, altura 1,77 m, IMC 20,4 kg/m²",
+        "colhe": {
+          "Teste rápido de HIV": "reagente.",
+          "Carga viral do HIV": "detectável, 48.000 cópias por mL.",
+          "Teste rápido de sífilis": "não reagente.",
+          "Hemograma": "leucócitos 3.200 por mm³ (referência 4.000 a 11.000), plaquetas 138 mil (referência 150 a 450 mil)."
+        },
+        "traje": "diego_magro"
+      },
+      {
+        "nome": "sem_noticia",
+        "quando": {
+          "depois_de": [
+            "cobreiro",
+            "sem_noticia",
+            "secou_por_fora"
+          ],
+          "exame": [
+            "Teste rápido de HIV",
+            "Carga viral do HIV"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "O cobreiro secou."
+          ],
+          [
+            "baixo",
+            "Do outro exame, vim saber."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "Só coça.",
+            "neutro"
+          ],
+          "v_tomou": [
+            "O que você passou.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Mais ínguas, não. As mesmas.",
+            "neutro"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo"
+          ],
+          "principal": {
+            "HIV": {
+              "vale": 1
+            }
+          },
+          "porque": "O teste veio reagente. A notícia se dá hoje, sentado, com tempo. Um segundo teste confirma, e o tratamento começa logo, em qualquer fase.",
+          "seguranca": [
+            {
+              "texto": "vincular ao serviço de HIV",
+              "porque": "Sai daqui com lugar e dia.",
+              "quando": {
+                "cuidado": [
+                  "Vincular ao serviço de HIV"
+                ]
+              }
+            },
+            {
+              "texto": "marcar retorno em até duas semanas",
+              "porque": "Ninguém recebe esta notícia e some por dois meses.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar o que muda e o que não muda",
+              "porque": "Tem tratamento, em geral um comprimido por dia. Com o vírus indetectável no sangue, não se transmite pelo sexo.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            },
+            {
+              "texto": "completar com a carga viral",
+              "porque": "Confirma, e mostra de onde o tratamento parte.",
+              "quando": {
+                "exame": [
+                  "Carga viral do HIV",
+                  "Teste rápido de HIV"
+                ]
+              }
+            },
+            {
+              "texto": "conversar sobre as parcerias",
+              "porque": "Há jeito de avisar sem se expor.",
+              "quando": {
+                "cuidado": [
+                  "Avisar e tratar as parcerias",
+                  "Camisinha até o resultado"
+                ]
+              }
+            }
+          ],
+          "evitar": []
+        },
+        "pressao": {
+          "sistolica": 116,
+          "diastolica": 74,
+          "frequencia": 76
+        },
+        "exame": {
+          "Estado geral": "Inquieto, mexe no celular. Orientado.",
+          "Pele": "Crostas secas em faixa, do lado direito do tronco.",
+          "Garganta": "Sem alterações.",
+          "Pescoço e axilas": "Linfonodos aumentados no pescoço e nas axilas, sem dor.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,8 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "boca": {},
+        "pescoco": {
+          "nodulos": [
+            {
+              "onde": "frente_direita",
+              "cm": 1.5,
+              "dor": 0
+            },
+            {
+              "onde": "frente_esquerda",
+              "cm": 1.5,
+              "dor": 0
+            },
+            {
+              "onde": "tras_direita",
+              "cm": 1.5,
+              "dor": 0
+            },
+            {
+              "onde": "tras_esquerda",
+              "cm": 1.5,
+              "dor": 0
+            }
+          ],
+          "axilas": true
+        },
+        "balanca": "Balança: peso 64 kg, altura 1,77 m, IMC 20,4 kg/m²",
+        "colhe": {
+          "Teste rápido de HIV": "reagente.",
+          "Carga viral do HIV": "detectável, 48.000 cópias por mL.",
+          "Teste rápido de sífilis": "não reagente.",
+          "Hemograma": "leucócitos 3.200 por mm³ (referência 4.000 a 11.000), plaquetas 138 mil (referência 150 a 450 mil)."
+        },
+        "traje": "diego_magro"
+      },
+      {
+        "nome": "secou_por_fora",
+        "quando": {
+          "depois_de": [
+            "cobreiro",
+            "secou_por_fora"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Secou. Ficou a dor."
+          ],
+          [
+            "baixo",
+            "E a calça está caindo."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "Queima ainda, de noite.",
+            "baixo"
+          ],
+          "v_tomou": [
+            "Dipirona.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Perdi mais dois quilos.",
+            "baixo"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo"
+          ],
+          "principal": {
+            "HIV": {
+              "vale": 1
+            },
+            "Herpes-zóster": {
+              "vale": 0.6,
+              "nota": "A pele secou. O que emagrece é outra coisa."
+            }
+          },
+          "porque": "A pele sarou, e a pergunta que ela fazia continua no ar.",
+          "seguranca": [
+            {
+              "texto": "oferecer o teste de HIV hoje",
+              "porque": "Já são duas consultas com o motivo na frente.",
+              "quando": {
+                "exame": [
+                  "Teste rápido de HIV",
+                  "Carga viral do HIV"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar por que o teste",
+              "porque": "Emagrecimento, ínguas e herpes-zóster aos 28 anos.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            }
+          ],
+          "evitar": []
+        },
+        "pressao": {
+          "sistolica": 112,
+          "diastolica": 70,
+          "frequencia": 84
+        },
+        "exame": {
+          "Estado geral": "Emagrecido. Orientado.",
+          "Pele": "Marcas escuras em faixa, do lado direito do tronco.",
+          "Garganta": "Sem alterações.",
+          "Pescoço e axilas": "Linfonodos aumentados no pescoço e nas axilas, sem dor.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 84 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,8 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "boca": {},
+        "pescoco": {
+          "nodulos": [
+            {
+              "onde": "frente_direita",
+              "cm": 1.5,
+              "dor": 0
+            },
+            {
+              "onde": "frente_esquerda",
+              "cm": 1.5,
+              "dor": 0
+            },
+            {
+              "onde": "tras_direita",
+              "cm": 1.5,
+              "dor": 0
+            },
+            {
+              "onde": "tras_esquerda",
+              "cm": 1.5,
+              "dor": 0
+            }
+          ],
+          "axilas": true
+        },
+        "balanca": "Balança: peso 62 kg, altura 1,77 m, IMC 19,8 kg/m²",
+        "colhe": {
+          "Teste rápido de HIV": "reagente.",
+          "Carga viral do HIV": "detectável, 48.000 cópias por mL.",
+          "Teste rápido de sífilis": "não reagente.",
+          "Hemograma": "leucócitos 3.200 por mm³ (referência 4.000 a 11.000), plaquetas 138 mil (referência 150 a 450 mil)."
+        },
+        "traje": "diego_magro"
+      },
+      {
         "nome": "detectavel",
         "quando": {
           "chegou": [
@@ -919,7 +1921,8 @@
         "andar": {
           "vel": 1.05
         },
-        "boca": {}
+        "boca": {},
+        "nao_vem": true
       }
     ],
     "perguntas": [

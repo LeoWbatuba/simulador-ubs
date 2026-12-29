@@ -90,7 +90,7 @@ static func conduta_boa(f: Ficha) -> Dictionary: # na volta, repete o que já es
 	if not f.retorno():
 		return _com_receitas(caminhos(f.caso.id).boa.duplicate(true), f)
 	return _com_receitas({"principal": f.caso.avaliacao.principal.keys()[0].trim_suffix(" (confirmado)"), "certeza": "Hipótese", "diferenciais": [], "remedios": f.conduta_anterior().get("remedios", {}).duplicate(),
-		"em_uso": {}, "exames": [], "cuidados": ["Explicar a hipótese e o plano"], "retorno": 14}, f)
+		"em_uso": {}, "exames": [], "cuidados": ["Explicar a hipótese e o plano"], "origem": f.caso.get("origem", {}).get("certas", []), "retorno": 14}, f)
 
 static func _com_receitas(c: Dictionary, f: Ficha) -> Dictionary: # a folha preenchida, como se você tivesse escrito
 	Receita.completar(c, f.caso)

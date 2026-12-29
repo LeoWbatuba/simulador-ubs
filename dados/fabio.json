@@ -900,7 +900,8 @@
         },
         "braco": {
           "som": 0.7
-        }
+        },
+        "nao_vem": true
       },
       {
         "nome": "dia_seguinte",
@@ -1009,7 +1010,8 @@
         },
         "exames": {
           "Hemograma": "hematócrito 44%, plaquetas 128 mil (referência 150 a 450 mil)."
-        }
+        },
+        "nao_vem": true
       },
       {
         "nome": "recuperando",

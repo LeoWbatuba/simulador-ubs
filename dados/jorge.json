@@ -525,6 +525,759 @@
     },
     "versoes": [
       {
+        "nome": "vizinho_de_novo",
+        "quando": {
+          "sem_volta": 110,
+          "mexeu": "Naproxeno",
+          "sem_cuidado": [
+            "Avisar: sem anti-inflamatório"
+          ],
+          "sem_remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Naproxeno",
+            "Ácido acetilsalicílico"
+          ],
+          "depois_de": [
+            "",
+            "igual",
+            "otimo",
+            "coluna"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Larguei o naproxeno, do jeito que você mandou."
+          ],
+          [
+            "baixo",
+            "Aí a coluna travou, e o vizinho me arrumou um diclofenaco."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "m_desde",
+            "rotulo": "Desde quando",
+            "curto": "Desde quando?",
+            "pergunta": "Quando isso começou?",
+            "outras": [
+              [
+                "O começo",
+                "E isso vem desde quando?"
+              ],
+              [
+                "Primeiro dia",
+                "Lembra do primeiro dia?"
+              ]
+            ]
+          },
+          {
+            "id": "m_tomando",
+            "rotulo": "O que toma hoje",
+            "curto": "Remédios de hoje",
+            "pergunta": "O que está tomando hoje?",
+            "outras": [
+              [
+                "Tomando algo?",
+                "Está tomando alguma coisa, com ou sem receita?"
+              ],
+              [
+                "O que tem em casa",
+                "Que remédio anda tomando em casa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_parou",
+            "rotulo": "O que parou ou trocou",
+            "curto": "Parou algum?",
+            "pergunta": "Parou ou trocou algum remédio desde a última vez?",
+            "outras": [
+              [
+                "Trocou algum?",
+                "De lá para cá, algum remédio mudou?"
+              ],
+              [
+                "Largou algum?",
+                "Deixou de tomar alguma coisa nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_lugar",
+            "rotulo": "Outros serviços",
+            "curto": "Foi a outro lugar?",
+            "pergunta": "Passou em outro lugar nesse tempo?",
+            "outras": [
+              [
+                "Outro médico?",
+                "Alguém mais viu isso antes de mim?"
+              ],
+              [
+                "Pronto-socorro?",
+                "Precisou de pronto-socorro ou de farmácia nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_antes",
+            "rotulo": "Já sentiu antes",
+            "curto": "Já teve isso?",
+            "pergunta": "Já tinha sentido isso antes?",
+            "outras": [
+              [
+                "Igual a antes?",
+                "É igual a alguma coisa que já teve?"
+              ],
+              [
+                "Primeira vez?",
+                "É a primeira vez que acontece?"
+              ]
+            ]
+          },
+          {
+            "id": "m_corpo",
+            "rotulo": "O resto do corpo",
+            "curto": "E o resto?",
+            "pergunta": "Mais alguma coisa mudou no corpo?",
+            "outras": [
+              [
+                "O corpo todo",
+                "Febre, peso, sangue, fezes: alguma coisa mudou?"
+              ],
+              [
+                "Outra coisa?",
+                "Notou mais alguma coisa diferente no corpo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_reacao",
+            "rotulo": "Reação a remédio",
+            "curto": "Reação a remédio",
+            "pergunta": "Algum remédio já fez mal?",
+            "outras": [
+              [
+                "Alergia?",
+                "Já teve alergia a algum remédio?"
+              ],
+              [
+                "Já passou mal?",
+                "Já passou mal com remédio ou injeção?"
+              ]
+            ]
+          },
+          {
+            "id": "m_dito",
+            "rotulo": "O que ficou combinado",
+            "curto": "O combinado",
+            "pergunta": "O que lembra do que ficou combinado aqui?",
+            "outras": [
+              [
+                "Da última vez",
+                "Da última vez, o que ficou combinado?"
+              ],
+              [
+                "O que eu disse",
+                "O que ficou na cabeça da nossa última conversa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_vida",
+            "rotulo": "No dia a dia",
+            "curto": "E o dia a dia?",
+            "pergunta": "Como isso atrapalha o dia?",
+            "outras": [
+              [
+                "O que mudou",
+                "O que deixou de fazer por causa disso?"
+              ],
+              [
+                "Em casa",
+                "Como ficou a vida em casa com isso?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "m_desde": [
+            "O estômago, uma semana. Desde anteontem estou mole.",
+            "baixo"
+          ],
+          "m_tomando": [
+            "Diclofenaco. Três por dia, faz duas semanas.",
+            "neutro"
+          ],
+          "m_parou": [
+            "Só o naproxeno. Aquele eu não tomo mais.",
+            "neutro"
+          ],
+          "m_lugar": [
+            "Não. O vizinho entende.",
+            "neutro"
+          ],
+          "m_antes": [
+            "A queimação, sim. O resto, não.",
+            "neutro"
+          ],
+          "m_corpo": [
+            "As fezes ficaram pretas, feito piche. E levantei tonto.",
+            "baixo"
+          ],
+          "m_reacao": [
+            "Não.",
+            "neutro"
+          ],
+          "m_dito": [
+            "Que o naproxeno fazia mal para o estômago. Esse é outro, não é?",
+            "neutro"
+          ],
+          "m_vida": [
+            "Ontem não rodei. Não estava enxergando direito.",
+            "baixo"
+          ]
+        },
+        "criticas": {
+          "m_corpo": "o que mudou no corpo",
+          "m_parou": "o que parou ou trocou",
+          "m_tomando": "o que toma hoje"
+        },
+        "origem": {
+          "certas": [
+            "explicar"
+          ],
+          "aceita": [
+            "pergunta"
+          ],
+          "texto": "Você tirou o remédio certo e disse o nome de um. A família tem muitos nomes, e o vizinho tinha outro na gaveta. Quem não ouve \"anti-inflamatório, com qualquer nome\" troca de marca e acha que obedeceu.",
+          "fez": [],
+          "faltou": [
+            "Avisar: sem anti-inflamatório"
+          ],
+          "porque": {
+            "passei": "Não saiu da sua receita. Saiu da gaveta do vizinho.",
+            "curso": "A dor na coluna seguiu o curso dela. O sangramento, não.",
+            "volta": "Marcar volta teria mostrado isto antes. Não teria evitado. Quem ia dizer o nome da classe era a consulta passada."
+          }
+        },
+        "avaliacao": {
+          "dados": [
+            "m_desde",
+            "m_tomando",
+            "m_parou",
+            "m_corpo",
+            "m_antes"
+          ],
+          "principal": {
+            "Hemorragia digestiva alta": {
+              "vale": 1
+            },
+            "Úlcera péptica": {
+              "vale": 0.6,
+              "nota": "É a origem mais provável. O que decide a pressa é que ela está sangrando."
+            }
+          },
+          "porque": "Fezes pretas, tontura ao levantar, pulso de 112 e pressão de 104 em quem costumava ter 134. Depois de duas semanas de diclofenaco, é o estômago sangrando.",
+          "seguranca": [
+            {
+              "texto": "hospital hoje, com ambulância",
+              "porque": "Pressão caindo e fezes pretas não esperam endoscopia pela fila.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "perguntar o que mais mudou no corpo",
+              "porque": "É onde apareceria o que muda a pressa.",
+              "quando": {
+                "perguntou": [
+                  "m_corpo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "suspender o diclofenaco",
+              "porque": "É o que faz sangrar.",
+              "quando": {
+                "acao": {
+                  "Diclofenaco": [
+                    "Suspender"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "dizer o nome da família inteira",
+              "porque": "Diclofenaco, naproxeno, ibuprofeno, nimesulida, e a aspirina também.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "tratar em casa com omeprazol",
+              "porque": "Não segura uma úlcera que sangra a este ponto.",
+              "quando": {
+                "remedio": [
+                  "Omeprazol"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "anti-inflamatório",
+              "porque": "É a causa.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "diferenciais": {
+            "Dispepsia por anti-inflamatório": {
+              "porque": "Era isso antes. Fezes pretas mudam o nome e o lugar do tratamento.",
+              "pista": [
+                "m_corpo"
+              ]
+            },
+            "Lombalgia": {
+              "porque": "É por ela que ele toma o que não pode. Sem outro plano para a coluna, vai voltar a tomar.",
+              "pista": [
+                "m_parou"
+              ]
+            }
+          },
+          "dados_do_exame": [
+            "Mucosas"
+          ]
+        },
+        "desfecho": "pior",
+        "em_uso": [
+          "Diclofenaco"
+        ],
+        "pressao": {
+          "sistolica": 104,
+          "diastolica": 66,
+          "frequencia": 112
+        },
+        "exame": {
+          "Estado geral": "Pálido, suado. Senta de lado, com uma cinta na coluna. Orientado.",
+          "Mucosas": "Pálidas.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 112 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,2 °C. FR 20 irpm. Saturação 97% em ar ambiente.",
+          "Marcha": "Sente tontura ao se levantar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "andar": {
+          "vel": 0.7,
+          "tonteia": 1
+        },
+        "colhe": {
+          "Hemograma": "hemoglobina 9,8 g/dL (referência 13 a 17), plaquetas 228 mil."
+        },
+        "traje": "jorge_palido",
+        "pressa": {
+          "Hemograma": [
+            {
+              "serve": [
+                "hospital",
+                "chamar"
+              ],
+              "porque": "A hemoglobina caiu de 13,8 para 9,8 em quem tem fezes pretas. Está sangrando.",
+              "se": {
+                "sem_cuidado": [
+                  "Enviar ao hospital hoje",
+                  "Chamar o SAMU agora"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nome": "duas_bolsas",
+        "quando": {
+          "depois_de": [
+            "vizinho_de_novo",
+            "duas_bolsas"
+          ],
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ],
+          "segue": [
+            "duas_bolsas"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Era uma úlcera. Duas bolsas de sangue."
+          ],
+          [
+            "neutro",
+            "Agora leio o verso da caixa antes de tomar qualquer coisa."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "O estômago, quieto. A coluna, do mesmo jeito.",
+            "neutro"
+          ],
+          "v_tomou": [
+            "Omeprazol. E, do vizinho, só o bom dia.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Não. As fezes voltaram ao normal.",
+            "neutro"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo"
+          ],
+          "principal": {
+            "Úlcera péptica": {
+              "vale": 1
+            },
+            "Hemorragia digestiva alta": {
+              "vale": 1
+            }
+          },
+          "porque": "O sangramento parou. A dor que o levou até ele continua lá.",
+          "seguranca": [
+            {
+              "texto": "repetir o nome da família inteira",
+              "porque": "Ele acertou da outra vez o nome de um só.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "tratar a coluna de outro jeito",
+              "porque": "Exercício, movimento, e um analgésico que não sangre.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Exercício ou fisioterapia",
+                      "Calor local e postura"
+                    ]
+                  },
+                  {
+                    "remedio": [
+                      "Paracetamol",
+                      "Dipirona"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "manter o omeprazol, com prazo",
+              "porque": "Oito semanas costumam fechar a úlcera.",
+              "quando": {
+                "usa": [
+                  "Omeprazol"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Acabou de sangrar.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ]
+        },
+        "demora": 7,
+        "em_uso": [
+          "Omeprazol"
+        ],
+        "suspensos": [
+          "Diclofenaco"
+        ],
+        "pressao": {
+          "sistolica": 128,
+          "diastolica": 80,
+          "frequencia": 78
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, um pouco pálido. Orientado.",
+          "Mucosas": "Levemente pálidas.",
+          "Abdome": "Indolor, sem massas.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 78 bpm."
+        },
+        "abdome": []
+      },
+      {
+        "nome": "caiu_no_portao",
+        "quando": {
+          "depois_de": [
+            "vizinho_de_novo",
+            "caiu_no_portao"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Caí no portão. A ambulância me levou."
+          ],
+          [
+            "neutro",
+            "Três bolsas de sangue. Contaram na minha frente."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "Fraco. Subo a escada em duas viagens.",
+            "baixo"
+          ],
+          "v_tomou": [
+            "Lá me deram omeprazol. E jogaram fora o resto.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Não. Só o cansaço.",
+            "neutro"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo"
+          ],
+          "principal": {
+            "Úlcera péptica": {
+              "vale": 1
+            },
+            "Hemorragia digestiva alta": {
+              "vale": 1
+            }
+          },
+          "porque": "Era para ter ido daqui, sentado, com o acesso na veia. Foi do chão.",
+          "seguranca": [
+            {
+              "texto": "repetir o nome da família inteira",
+              "porque": "Nada de anti-inflamatório, com nenhum nome.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "tratar a coluna de outro jeito",
+              "porque": "Senão ele volta à gaveta do vizinho.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Exercício ou fisioterapia",
+                      "Calor local e postura"
+                    ]
+                  },
+                  {
+                    "remedio": [
+                      "Paracetamol",
+                      "Dipirona"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "manter o omeprazol, com prazo",
+              "porque": "Oito semanas costumam fechar a úlcera.",
+              "quando": {
+                "usa": [
+                  "Omeprazol"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Acabou de sangrar.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ]
+        },
+        "demora": 9,
+        "em_uso": [
+          "Omeprazol"
+        ],
+        "suspensos": [
+          "Diclofenaco"
+        ],
+        "pressao": {
+          "sistolica": 118,
+          "diastolica": 74,
+          "frequencia": 92
+        },
+        "exame": {
+          "Estado geral": "Pálido, fala devagar. Orientado.",
+          "Mucosas": "Pálidas.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 92 bpm."
+        },
+        "exames": {
+          "Hemograma": "hemoglobina 9,8 g/dL (referência 13 a 17), plaquetas 228 mil."
+        },
+        "traje": "jorge_palido"
+      },
+      {
         "nome": "depois_do_hospital",
         "quando": {
           "depois_de": [
@@ -850,6 +1603,7 @@
                       "Nitrofurantoína",
                       "Sulfametoxazol com trimetoprima",
                       "Miconazol vaginal",
+                      "Aciclovir",
                       "Omeprazol",
                       "Flunarizina"
                     ]

@@ -429,6 +429,8 @@ VARIANTES={ # quem sarou, dormiu ou parou de tremer; qual retorno usa cada uma e
  'odete_sarou':dict(avesso=False),'wagner_sarou':dict(roxo=False),'sandra_sarou':dict(lua=False,cor=cores('f0cdb4','7a4a2c','4f6f9a',hx='8a5a3a',v='f3ece2')),'joel_dormiu':dict(olheiras=False),'patricia_sarou':dict(SECO,mao_no_peito=False),
  'kaua_sarou':dict(SECO,inclina=0),'firmino_sarou':SECO,'celio_sarou':SECO,'ivanilda_sarou':SECO,'nilton_sarou':SECO,'neide_sarou':SECO,'simone_sarou':dict(SECO,mao_nas_costas=False,inclina=0,roupa='camiseta',cor=cores('ecc9b0','5a3426','c98a9a')),
  'fabio_sarou':SECO,'caio_sarou':SECO,'wesley_sarou':dict(SECO,mao_no_rosto=False,inclina=0),'rita_sarou':SECO,'fatima_sarou':SECO,
+ # quem volta pior (gerador/meses.py)
+ 'jorge_palido':dict(suor=True,cor=cores('e6cdb6','4a3a34','3f7f6a',v='f2c14e',ch='dcbba6',lip='c49c90',lipd='906c64')),'diego_magro':dict(corpo='magro',olheiras=True,cor=cores('e2c4ae','4a3026','6f8fb5')),'priscila_febre':dict(febre=True),
 }
 for nome,muda in VARIANTES.items(): de=nome.rsplit('_',1)[0]; PESSOAS[nome]={**PESSOAS[de],**muda,'de':de}
 QUADROS=[('neutro',0),('neutro',1),('baixo',0),('choro',0),('sorriso',0)]

@@ -2750,6 +2750,42 @@
    }
   },
   "Urocultura": {
+   "Escherichia coli, mais de 100 mil colônias. Sensível a nitrofurantoína e fosfomicina. Resistente a ciprofloxacino e sulfametoxazol com trimetoprima.": {
+    "v": {
+     "Crescimento": "Escherichia coli",
+     "Contagem": "mais de 100 mil UFC/mL"
+    },
+    "extra": [
+     [
+      "Contagem",
+      "até 10 mil"
+     ],
+     [
+      "Nitrofurantoína",
+      ""
+     ],
+     [
+      "Fosfomicina",
+      ""
+     ],
+     [
+      "Ciprofloxacino",
+      ""
+     ],
+     [
+      "Sulfametoxazol com trimetoprima",
+      ""
+     ]
+    ],
+    "s": [
+     "Nitrofurantoína",
+     "Fosfomicina"
+    ],
+    "re": [
+     "Ciprofloxacino",
+     "Sulfametoxazol com trimetoprima"
+    ]
+   },
    "Escherichia coli, mais de 100 mil colônias. Sensível a nitrofurantoína, fosfomicina e ciprofloxacino. Resistente a sulfametoxazol com trimetoprima.": {
     "v": {
      "Crescimento": "Escherichia coli",
@@ -2957,6 +2993,27 @@
    "detectável, 1.200.000 cópias por mL.": {
     "v": {
      "Cópias por mL": "1.200.000"
+    }
+   },
+   "detectável, 48.000 cópias por mL.": {
+    "v": {
+     "Cópias por mL": "48.000"
+    }
+   }
+  },
+  "Teste rápido de HIV": {
+   "reagente.": {
+    "obs": "Resultado de triagem. Um segundo teste, de outro fabricante, confirma.",
+    "v": {
+     "Anticorpos contra o HIV": "Reagente"
+    }
+   }
+  },
+  "Teste rápido de sífilis": {
+   "reagente.": {
+    "obs": "Fica reagente pela vida toda, mesmo depois de tratar. Não serve para controle.",
+    "v": {
+     "Teste treponêmico": "Reagente"
     }
    }
   },
@@ -3231,6 +3288,16 @@
      "Ventrículo esquerdo de tamanho normal, contraindo por igual.",
      "Valva aórtica de aspecto normal.",
      "*Um folheto da mitral passa do ponto e deixa voltar sangue, em grau moderado."
+    ]
+   },
+   "insuficiência mitral moderada, com folhetos espessados.": {
+    "v": {
+     "Átrio esquerdo": "36"
+    },
+    "frases": [
+     "Ventrículo esquerdo de tamanho normal, contraindo por igual.",
+     "Valva aórtica de aspecto normal.",
+     "*Valva mitral com folhetos espessados e movimento curto. Volta sangue para o átrio, em grau moderado."
     ]
    },
    "fração de ejeção de 34% (referência acima de 50%). Ventrículo esquerdo dilatado.": {

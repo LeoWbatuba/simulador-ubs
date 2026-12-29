@@ -949,7 +949,7 @@
     1.2
    ]
   ],
-  "bula": "Uma injeção de 1.200.000 UI no músculo, em dose única.",
+  "bula": "Uma injeção de 1.200.000 UI no músculo, em dose única. Sífilis recente: 2.400.000 UI, metade em cada nádega.",
   "usos": [
    {
     "nome": "injeção",
@@ -967,6 +967,25 @@
     },
     "dia": [
      1.2,
+     2.4
+    ]
+   },
+   {
+    "nome": "sífilis",
+    "modo": "unica",
+    "modelo": {
+     "ap": 0,
+     "n": 2,
+     "quando": [
+      "única"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 0,
+     "comida": ""
+    },
+    "dia": [
+     2.4,
      2.4
     ]
    }
@@ -1607,6 +1626,52 @@
     "dia": [
      150,
      150
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Aciclovir": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "200 mg",
+    200
+   ],
+   [
+    "400 mg",
+    400
+   ]
+  ],
+  "bula": "Herpes-zóster: 800 mg cinco vezes por dia, de 4 em 4 horas, pulando a da madrugada, por 7 dias. Beber água. Rende mais nos primeiros dias.",
+  "usos": [
+   {
+    "nome": "herpes-zóster",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 4,
+     "quando": [
+      "4h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 7,
+     "comida": ""
+    },
+    "dia": [
+     4000,
+     4800
+    ],
+    "dias": [
+     7,
+     7
     ]
    }
   ],

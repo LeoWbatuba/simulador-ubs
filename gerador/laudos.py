@@ -141,7 +141,8 @@ LIDOS={
  "Exame de urina":{"sem leucócitos nem nitrito.":R({}),"sem proteína nem sangue.":R({}),"sem sinais de infecção.":R({}),"sem alterações.":R({}),
   "proteína 4+, sem sangue nem leucócitos.":R({"Proteína":"4+"}),"leucócitos numerosos, nitrito negativo.":R({"Leucócitos":"60","Bactérias":"Numerosas","Hemácias":"8"}),"leucócitos numerosos, nitrito positivo.":R({"Leucócitos":"80","Bactérias":"Numerosas","Nitrito":"Positivo","Hemácias":"6"}),
   "leucócitos e nitrito presentes.":R({"Leucócitos":"=22","Bactérias":"=Numerosas","Nitrito":"=Positivo"},notas={x:"Quer dizer bactéria na urina. Sem sintoma de urina, na idade dela, isso não é doença." for x in ("Leucócitos","Bactérias","Nitrito")})},
- "Urocultura":{"Escherichia coli, mais de 100 mil colônias. Sensível a nitrofurantoína, fosfomicina e ciprofloxacino. Resistente a sulfametoxazol com trimetoprima.":cultura([NIT,FOS,CIP],[SMX]),
+ "Urocultura":{"Escherichia coli, mais de 100 mil colônias. Sensível a nitrofurantoína e fosfomicina. Resistente a ciprofloxacino e sulfametoxazol com trimetoprima.":cultura([NIT,FOS],[CIP,SMX]),
+  "Escherichia coli, mais de 100 mil colônias. Sensível a nitrofurantoína, fosfomicina e ciprofloxacino. Resistente a sulfametoxazol com trimetoprima.":cultura([NIT,FOS,CIP],[SMX]),
   "Escherichia coli, mais de 100 mil colônias. Sensível a nitrofurantoína, fosfomicina e ciprofloxacino. Resistente a ampicilina.":cultura([NIT,FOS,CIP],[AMP]),
   "Escherichia coli, mais de 100 mil colônias. Sensível a ciprofloxacino e ceftriaxona. Resistente a sulfametoxazol com trimetoprima.":cultura([CIP,CFT],[SMX]),
   "Escherichia coli, mais de 100 mil colônias. Sensível a cefalexina, nitrofurantoína e fosfomicina.":cultura([CEFX,NIT,FOS],[]),
@@ -149,7 +150,9 @@ LIDOS={
   "flora mista, abaixo de 10 mil colônias.":dict(R({"Crescimento":"=Três tipos de bactéria","Contagem":"abaixo de 10 mil UFC/mL"},obs="Sugere contaminação da coleta. Sem antibiograma.",notas={"Crescimento":"Muitos tipos em pouca quantidade é pele que caiu no pote, e não infecção."}),extra=[["Contagem","até 10 mil"]],s=["Contagem"])},
  "Teste para dengue":{"positivo.":R({"Antígeno NS1":"Reagente"})},
  "Teste molecular para tuberculose":{"não detectado. Pouco escarro.":R({"Material":"Saliva, pouco escarro"},obs="Material insuficiente. Um resultado negativo aqui não afasta a doença.")},
- "Carga viral do HIV":{"detectável, 1.200.000 cópias por mL.":R({"Cópias por mL":"1.200.000"})},
+ "Carga viral do HIV":{"detectável, 1.200.000 cópias por mL.":R({"Cópias por mL":"1.200.000"}),"detectável, 48.000 cópias por mL.":R({"Cópias por mL":"48.000"})},
+ "Teste rápido de HIV":{"reagente.":R({"Anticorpos contra o HIV":"Reagente"},obs="Resultado de triagem. Um segundo teste, de outro fabricante, confirma.")},
+ "Teste rápido de sífilis":{"reagente.":R({"Teste treponêmico":"Reagente"},obs="Fica reagente pela vida toda, mesmo depois de tratar. Não serve para controle.")},
  "Teste molecular de gonococo e clamídia":{"gonococo detectado. Clamídia detectada.":R({"Gonococo":"Detectado","Clamídia":"Detectada"}),"gonococo não detectado. Clamídia detectada.":R({"Clamídia":"Detectada"}),"gonococo detectado. Clamídia não detectada.":R({"Gonococo":"Detectado"})},
  "Pesquisa de H. pylori":{"positiva.":R({"Antígeno nas fezes":"Positivo"})},
  "Toxina do C. difficile":{"presente.":R({"Toxinas A e B":"Detectadas"})},
@@ -173,6 +176,7 @@ LIDOS={
   "valva aórtica espessada, com abertura normal.":dict(frases=["Ventrículo esquerdo de tamanho normal, contraindo por igual.","*Valva aórtica espessada, com abertura normal.","Valva mitral de aspecto normal."]),
   "valva mitral com área de 1,1 cm², átrio esquerdo grande.":dict(v={"Átrio esquerdo":"54","Fração de ejeção":"60"},frases=["Ventrículo esquerdo de tamanho normal.","Valva aórtica de aspecto normal.","*Valva mitral espessada, abre pouco: área de 1,1 cm²."]),
   "insuficiência mitral moderada, ventrículo esquerdo normal.":dict(v={"Átrio esquerdo":"42"},frases=["Ventrículo esquerdo de tamanho normal, contraindo por igual.","Valva aórtica de aspecto normal.","*Um folheto da mitral passa do ponto e deixa voltar sangue, em grau moderado."]),
+  "insuficiência mitral moderada, com folhetos espessados.":dict(v={"Átrio esquerdo":"36"},frases=["Ventrículo esquerdo de tamanho normal, contraindo por igual.","Valva aórtica de aspecto normal.","*Valva mitral com folhetos espessados e movimento curto. Volta sangue para o átrio, em grau moderado."]),
   "fração de ejeção de 34% (referência acima de 50%). Ventrículo esquerdo dilatado.":dict(v={"Fração de ejeção":"34","Átrio esquerdo":"47"},frases=["*Ventrículo esquerdo dilatado, contraindo pouco por igual.","Valva aórtica de aspecto normal.","Valva mitral com escape discreto."])},
  "Radiografia":{"sem fratura.":F("Radiografia do tornozelo e do pé direitos.","Ossos alinhados, sem linha de fratura.","Espaço da articulação preservado.","Inchaço das partes moles do lado de fora."),
   "normal.":None,
@@ -249,6 +253,11 @@ PRESSA={ # (pessoa, versão ou "", exame)
  ("valdir","","Polissonografia"):pr("chamar","São 38 pausas por hora, e Valdir dirige um ônibus. Cada dia até o retorno é um dia ao volante."),
  ("joel","","Polissonografia"):pr("chamar esperar","São 42 pausas por hora. Quanto antes o aparelho, antes a pressão ajuda."),
  ("fabio","","Hemograma"):pr("esperar chamar","Plaquetas quase normais no começo não tranquilizam. O que se acompanha é a queda, dia a dia."),
+ # meses depois (meses.py)
+ ("diego","cobreiro","Teste rápido de HIV"):pr("chamar","Um teste reagente se conta em pessoa, nesta semana, com tempo. O tratamento começa logo."),("diego","cobreiro","Carga viral do HIV"):pr("chamar","Confirma o HIV. Conta-se em pessoa, nesta semana."),
+ ("rafael","descasca_a_mao","Teste rápido de sífilis"):pr("chamar","Reagente, e sem penicilina ainda. Cada semana são mais pessoas para avisar.",sem_remedio=["Penicilina benzatina"]),
+ ("jorge","vizinho_de_novo","Hemograma"):pr("hospital chamar","A hemoglobina caiu de 13,8 para 9,8 em quem tem fezes pretas. Está sangrando.",sem_cuidado=HO),
+ ("caio","mudou_de_joelho","Ecocardiograma"):pr("hospital chamar","A mitral está inflamada. Precisa de hospital, e não de fila.",sem_cuidado=HO),
  # amostras ruins
  ("sonia","","Potássio"):[pr("repetir chamar","A amostra hemolisou, e o valor deve ser falso. Só que Sônia começou um remédio que pode subir o potássio de verdade. Repete-se logo, sem deixar para o retorno.",remedio=["Losartana","Enalapril"]),pr("repetir","A amostra hemolisou: as hemácias se romperam no tubo e soltaram o potássio delas. Sônia não tem doença do rim nem toma remédio que o suba. Colhe-se de novo antes de tratar.")],
  ("joel","","Potássio"):pr("repetir chamar","A amostra hemolisou, e o valor deve ser falso. Só que Joel toma losartana, que pode subir o potássio de verdade. Repete-se logo, sem deixar para o retorno."),
@@ -274,10 +283,10 @@ def tudo(D,ids): # roda depois de leituras.py, com as voltas todas prontas
             c.setdefault('segunda',{})[e]=SEGUNDA.get((i,e),c.get('segunda',{}).get(e,c['exames'][e])); c['exames'][e]=t
         for nome,onde in [("",c)]+[(v['nome'],v) for v in c['retorno']['versoes']]:
             onde.pop('pressa',None); ps={e:p if isinstance(p,list) else [p] for (q,w,e),p in PRESSA.items() if q==i and w==nome}
-            for e in ps: assert e in onde.get('exames',{}),(i,nome,e,"pressa sem resultado")
+            for e in ps: assert e in {**onde.get('exames',{}),**onde.get('colhe',{})},(i,nome,e,"pressa sem resultado")
             if ps: onde['pressa']=ps
             if (i,nome) in AMOSTRA: onde['amostra']=AMOSTRA[i,nome]
-            for e,t in list(onde.get('exames',{}).items())+list(onde.get('segunda',{}).items()):
+            for e,t in list(onde.get('exames',{}).items())+list(onde.get('segunda',{}).items())+list(onde.get('colhe',{}).items()):
                 if t in LIDOS.get(e,{}): usados[e].add(t)
                 elif t not in NORMAIS: faltam.append((i,nome,e,t))
         json.dump(c,open(f"{D}{i}.json",'w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)

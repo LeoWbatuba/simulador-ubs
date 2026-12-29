@@ -482,6 +482,1325 @@
     },
     "versoes": [
       {
+        "nome": "o_mesmo_de_antes",
+        "quando": {
+          "sem_volta": 150,
+          "ja_receitou": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "É a garganta outra vez."
+          ],
+          [
+            "neutro",
+            "Me passa o mesmo da última? Em uma semana eu estava boa."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "m_desde",
+            "rotulo": "Desde quando",
+            "curto": "Desde quando?",
+            "pergunta": "Quando isso começou?",
+            "outras": [
+              [
+                "O começo",
+                "E isso vem desde quando?"
+              ],
+              [
+                "Primeiro dia",
+                "Lembra do primeiro dia?"
+              ]
+            ]
+          },
+          {
+            "id": "m_tomando",
+            "rotulo": "O que toma hoje",
+            "curto": "Remédios de hoje",
+            "pergunta": "O que está tomando hoje?",
+            "outras": [
+              [
+                "Tomando algo?",
+                "Está tomando alguma coisa, com ou sem receita?"
+              ],
+              [
+                "O que tem em casa",
+                "Que remédio anda tomando em casa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_parou",
+            "rotulo": "O que parou ou trocou",
+            "curto": "Parou algum?",
+            "pergunta": "Parou ou trocou algum remédio desde a última vez?",
+            "outras": [
+              [
+                "Trocou algum?",
+                "De lá para cá, algum remédio mudou?"
+              ],
+              [
+                "Largou algum?",
+                "Deixou de tomar alguma coisa nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_lugar",
+            "rotulo": "Outros serviços",
+            "curto": "Foi a outro lugar?",
+            "pergunta": "Passou em outro lugar nesse tempo?",
+            "outras": [
+              [
+                "Outro médico?",
+                "Alguém mais viu isso antes de mim?"
+              ],
+              [
+                "Pronto-socorro?",
+                "Precisou de pronto-socorro ou de farmácia nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_antes",
+            "rotulo": "Já sentiu antes",
+            "curto": "Já teve isso?",
+            "pergunta": "Já tinha sentido isso antes?",
+            "outras": [
+              [
+                "Igual a antes?",
+                "É igual a alguma coisa que já teve?"
+              ],
+              [
+                "Primeira vez?",
+                "É a primeira vez que acontece?"
+              ]
+            ]
+          },
+          {
+            "id": "m_corpo",
+            "rotulo": "O resto do corpo",
+            "curto": "E o resto?",
+            "pergunta": "Mais alguma coisa mudou no corpo?",
+            "outras": [
+              [
+                "O corpo todo",
+                "Febre, peso, sangue, fezes: alguma coisa mudou?"
+              ],
+              [
+                "Outra coisa?",
+                "Notou mais alguma coisa diferente no corpo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_reacao",
+            "rotulo": "Reação a remédio",
+            "curto": "Reação a remédio",
+            "pergunta": "Algum remédio já fez mal?",
+            "outras": [
+              [
+                "Alergia?",
+                "Já teve alergia a algum remédio?"
+              ],
+              [
+                "Já passou mal?",
+                "Já passou mal com remédio ou injeção?"
+              ]
+            ]
+          },
+          {
+            "id": "m_dito",
+            "rotulo": "O que ficou combinado",
+            "curto": "O combinado",
+            "pergunta": "O que lembra do que ficou combinado aqui?",
+            "outras": [
+              [
+                "Da última vez",
+                "Da última vez, o que ficou combinado?"
+              ],
+              [
+                "O que eu disse",
+                "O que ficou na cabeça da nossa última conversa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_vida",
+            "rotulo": "No dia a dia",
+            "curto": "E o dia a dia?",
+            "pergunta": "Como isso atrapalha o dia?",
+            "outras": [
+              [
+                "O que mudou",
+                "O que deixou de fazer por causa disso?"
+              ],
+              [
+                "Em casa",
+                "Como ficou a vida em casa com isso?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "m_desde": [
+            "Dois dias. Começou com espirro.",
+            "neutro"
+          ],
+          "m_tomando": [
+            "Mel. E pastilha.",
+            "neutro"
+          ],
+          "m_parou": [
+            "Não tomo nada todo dia.",
+            "neutro"
+          ],
+          "m_lugar": [
+            "Na farmácia. Sem receita, não vendem mais.",
+            "neutro"
+          ],
+          "m_antes": [
+            "Igualzinho à última vez. Por isso já sei o que resolve.",
+            "neutro"
+          ],
+          "m_corpo": [
+            "O nariz escorre. Tosse. Febre, não.",
+            "neutro"
+          ],
+          "m_reacao": [
+            "Não.",
+            "neutro"
+          ],
+          "m_dito": [
+            "Tomar tudo. Tomei, e sarei.",
+            "neutro"
+          ],
+          "m_vida": [
+            "Oitenta telefonemas, sem voz.",
+            "baixo"
+          ]
+        },
+        "criticas": {
+          "m_corpo": "o que mudou no corpo",
+          "m_parou": "o que parou ou trocou",
+          "m_tomando": "o que toma hoje"
+        },
+        "origem": {
+          "certas": [
+            "passei"
+          ],
+          "aceita": [
+            "explicar"
+          ],
+          "texto": "O antibiótico não fez mal que ela notasse. Fez outra coisa: ensinou que garganta se trata com ele.",
+          "fez": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ],
+          "faltou": [
+            "Explicar a hipótese e o plano"
+          ],
+          "porque": {
+            "curso": "O resfriado novo não tem culpa de ninguém. O pedido que veio junto com ele tem: num ensaio inglês, quem saiu com antibiótico voltou mais pela garganta, 38 em cada 100 contra 27.",
+            "explicar": "Também. Sem saber que passaria sozinho, ela deu o crédito ao remédio."
+          }
+        },
+        "avaliacao": {
+          "dados": [
+            "m_desde",
+            "m_tomando",
+            "m_parou",
+            "m_corpo",
+            "m_antes"
+          ],
+          "principal": {
+            "Faringite viral": {
+              "vale": 1
+            },
+            "Gripe ou resfriado": {
+              "vale": 1
+            }
+          },
+          "porque": "Espirro, nariz escorrendo, tosse e nenhuma febre: vírus de novo. Num ensaio inglês com dor de garganta, quem recebeu antibiótico na hora voltou mais ao médico pela mesma queixa, 38 em cada 100 contra 27. O remédio trata uma garganta e ensina a pedir na próxima.",
+          "seguranca": [
+            {
+              "texto": "perguntar o que mais mudou no corpo",
+              "porque": "É onde apareceria o que muda a pressa.",
+              "quando": {
+                "perguntou": [
+                  "m_corpo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar por que passou da outra vez",
+              "porque": "Teria passado em uma semana sem o antibiótico. É a frase que faltou.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            },
+            {
+              "texto": "aliviar a garganta",
+              "porque": "Analgésico ou mel. Tratar o que incomoda mostra que o pedido foi ouvido.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Paracetamol",
+                      "Dipirona"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Mel e líquidos mornos"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "antibiótico",
+              "porque": "Confirma a lição errada, e a próxima garganta volta mais cedo.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina",
+                  "Ciprofloxacino",
+                  "Nitrofurantoína",
+                  "Fosfomicina",
+                  "Sulfametoxazol com trimetoprima",
+                  "Doxiciclina",
+                  "Ceftriaxona"
+                ]
+              }
+            }
+          ],
+          "diferenciais": {
+            "Amigdalite estreptocócica": {
+              "porque": "Pede febre, placa e gânglio que dói, sem tosse. Ela tem o contrário.",
+              "pista": [
+                "m_corpo"
+              ]
+            },
+            "Rinite": {
+              "porque": "Começou há dois dias, com garganta. Alergia volta sempre na mesma época.",
+              "pista": [
+                "m_desde"
+              ]
+            }
+          },
+          "dados_do_exame": [
+            "Garganta",
+            "Temperatura e SpO2"
+          ]
+        },
+        "desfecho": "igual",
+        "exame": {
+          "Estado geral": "Nariz vermelho, voz anasalada. Orientada."
+        }
+      },
+      {
+        "nome": "de_uma_hora_para_outra",
+        "quando": {
+          "sem_volta": 150,
+          "nunca_receitou": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Da outra vez você disse que era vírus. E era."
+          ],
+          [
+            "baixo",
+            "Dessa vez até água dói."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "m_desde",
+            "rotulo": "Desde quando",
+            "curto": "Desde quando?",
+            "pergunta": "Quando isso começou?",
+            "outras": [
+              [
+                "O começo",
+                "E isso vem desde quando?"
+              ],
+              [
+                "Primeiro dia",
+                "Lembra do primeiro dia?"
+              ]
+            ]
+          },
+          {
+            "id": "m_tomando",
+            "rotulo": "O que toma hoje",
+            "curto": "Remédios de hoje",
+            "pergunta": "O que está tomando hoje?",
+            "outras": [
+              [
+                "Tomando algo?",
+                "Está tomando alguma coisa, com ou sem receita?"
+              ],
+              [
+                "O que tem em casa",
+                "Que remédio anda tomando em casa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_parou",
+            "rotulo": "O que parou ou trocou",
+            "curto": "Parou algum?",
+            "pergunta": "Parou ou trocou algum remédio desde a última vez?",
+            "outras": [
+              [
+                "Trocou algum?",
+                "De lá para cá, algum remédio mudou?"
+              ],
+              [
+                "Largou algum?",
+                "Deixou de tomar alguma coisa nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_lugar",
+            "rotulo": "Outros serviços",
+            "curto": "Foi a outro lugar?",
+            "pergunta": "Passou em outro lugar nesse tempo?",
+            "outras": [
+              [
+                "Outro médico?",
+                "Alguém mais viu isso antes de mim?"
+              ],
+              [
+                "Pronto-socorro?",
+                "Precisou de pronto-socorro ou de farmácia nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_antes",
+            "rotulo": "Já sentiu antes",
+            "curto": "Já teve isso?",
+            "pergunta": "Já tinha sentido isso antes?",
+            "outras": [
+              [
+                "Igual a antes?",
+                "É igual a alguma coisa que já teve?"
+              ],
+              [
+                "Primeira vez?",
+                "É a primeira vez que acontece?"
+              ]
+            ]
+          },
+          {
+            "id": "m_corpo",
+            "rotulo": "O resto do corpo",
+            "curto": "E o resto?",
+            "pergunta": "Mais alguma coisa mudou no corpo?",
+            "outras": [
+              [
+                "O corpo todo",
+                "Febre, peso, sangue, fezes: alguma coisa mudou?"
+              ],
+              [
+                "Outra coisa?",
+                "Notou mais alguma coisa diferente no corpo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_reacao",
+            "rotulo": "Reação a remédio",
+            "curto": "Reação a remédio",
+            "pergunta": "Algum remédio já fez mal?",
+            "outras": [
+              [
+                "Alergia?",
+                "Já teve alergia a algum remédio?"
+              ],
+              [
+                "Já passou mal?",
+                "Já passou mal com remédio ou injeção?"
+              ]
+            ]
+          },
+          {
+            "id": "m_dito",
+            "rotulo": "O que ficou combinado",
+            "curto": "O combinado",
+            "pergunta": "O que lembra do que ficou combinado aqui?",
+            "outras": [
+              [
+                "Da última vez",
+                "Da última vez, o que ficou combinado?"
+              ],
+              [
+                "O que eu disse",
+                "O que ficou na cabeça da nossa última conversa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_vida",
+            "rotulo": "No dia a dia",
+            "curto": "E o dia a dia?",
+            "pergunta": "Como isso atrapalha o dia?",
+            "outras": [
+              [
+                "O que mudou",
+                "O que deixou de fazer por causa disso?"
+              ],
+              [
+                "Em casa",
+                "Como ficou a vida em casa com isso?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "m_desde": [
+            "Ontem, de uma hora para outra. De noite já tinha febre.",
+            "baixo"
+          ],
+          "m_tomando": [
+            "Dipirona. Baixa e volta.",
+            "neutro"
+          ],
+          "m_parou": [
+            "Não tomo nada todo dia.",
+            "neutro"
+          ],
+          "m_lugar": [
+            "Não.",
+            "neutro"
+          ],
+          "m_antes": [
+            "Da outra vez vinha com tosse e rouquidão. Agora não tem nada disso.",
+            "neutro"
+          ],
+          "m_corpo": [
+            "Trinta e nove. E um caroço que dói, aqui no pescoço.",
+            "baixo"
+          ],
+          "m_reacao": [
+            "Não.",
+            "neutro"
+          ],
+          "m_dito": [
+            "Que quase toda garganta passa sozinha.",
+            "neutro"
+          ],
+          "m_vida": [
+            "Nem abri o computador hoje.",
+            "baixo"
+          ]
+        },
+        "criticas": {
+          "m_corpo": "o que mudou no corpo",
+          "m_parou": "o que parou ou trocou",
+          "m_tomando": "o que toma hoje"
+        },
+        "origem": {
+          "certas": [
+            "curso"
+          ],
+          "aceita": [],
+          "texto": "A primeira consulta estava certa, e isto é outra doença. O perigo agora é repetir a resposta que funcionou, sem olhar de novo.",
+          "fez": [],
+          "faltou": [],
+          "porque": {
+            "volta": "Marcar volta teria mostrado isto antes. Não teria evitado.",
+            "faltou_remedio": "Naquele dia não faltou nada: era vírus. E antibiótico tomado antes não protege de uma bactéria meses depois."
+          }
+        },
+        "avaliacao": {
+          "dados": [
+            "m_desde",
+            "m_tomando",
+            "m_parou",
+            "m_corpo",
+            "m_antes"
+          ],
+          "principal": {
+            "Amigdalite estreptocócica": {
+              "vale": 1
+            }
+          },
+          "porque": "Começo súbito, 39 °C, placas, gânglio que dói na frente do pescoço e nenhuma tosse: são os quatro critérios de Centor. Quem viu um vírus nela da outra vez tende a ver outro. O que vale é o exame de hoje.",
+          "seguranca": [
+            {
+              "texto": "perguntar por reação a antibiótico",
+              "porque": "Vem antes de qualquer receita de penicilina.",
+              "quando": {
+                "perguntou": [
+                  "m_reacao"
+                ]
+              }
+            },
+            {
+              "texto": "dizer o que faria voltar",
+              "porque": "Se não abrir a boca, se babar ou se a febre passar de três dias.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "penicilina ou amoxicilina",
+              "porque": "Encurta a doença e protege do abscesso. Dez dias, ou uma injeção.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "azitromicina ou claritromicina",
+              "porque": "Sem alergia, a penicilina vem antes: há estreptococo que resiste a estas.",
+              "quando": {
+                "remedio": [
+                  "Azitromicina",
+                  "Claritromicina"
+                ]
+              }
+            }
+          ],
+          "diferenciais": {
+            "Faringite viral": {
+              "porque": "Era a resposta da outra vez. Faltam a tosse e o nariz escorrendo.",
+              "pista": [
+                "m_antes"
+              ]
+            },
+            "Mononucleose": {
+              "porque": "Dá placa e febre, com gânglio atrás do pescoço e semanas de cansaço.",
+              "pista": [
+                "Pescoço e axilas"
+              ]
+            },
+            "Abscesso peritonsilar": {
+              "porque": "Úvula no meio, e ela abre a boca.",
+              "pista": [
+                "Garganta"
+              ]
+            }
+          },
+          "dados_do_exame": [
+            "Garganta",
+            "Pescoço e axilas",
+            "Temperatura e SpO2"
+          ]
+        },
+        "desfecho": "pior",
+        "pressao": {
+          "sistolica": 112,
+          "diastolica": 70,
+          "frequencia": 104
+        },
+        "exame": {
+          "Estado geral": "Abatida, faz careta ao engolir. Orientada.",
+          "Garganta": "Amígdalas inchadas e vermelhas, com placas dos dois lados. Úvula no meio.",
+          "Pescoço e axilas": "Linfonodos aumentados e dolorosos na frente do pescoço.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 104 bpm.",
+          "Temperatura e SpO2": "Temperatura 39,0 °C. FR 20 irpm. Saturação 98% em ar ambiente."
+        },
+        "boca": {
+          "cor": 2,
+          "amigdalas": [
+            3,
+            3
+          ],
+          "placas": [
+            1,
+            1
+          ]
+        },
+        "pescoco": {
+          "nodulos": [
+            {
+              "onde": "frente_direita",
+              "cm": 2,
+              "dor": 2
+            },
+            {
+              "onde": "frente_esquerda",
+              "cm": 2,
+              "dor": 2
+            }
+          ]
+        },
+        "receita": {
+          "Amoxicilina": "garganta",
+          "Azitromicina": "garganta",
+          "Clindamicina": "garganta"
+        },
+        "traje": "priscila_febre"
+      },
+      {
+        "nome": "passou_igual",
+        "quando": {
+          "depois_de": [
+            "o_mesmo_de_antes",
+            "mais_uma_caixa",
+            "passou_igual"
+          ],
+          "sem_remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina",
+            "Ciprofloxacino",
+            "Nitrofurantoína",
+            "Fosfomicina",
+            "Sulfametoxazol com trimetoprima",
+            "Doxiciclina",
+            "Ceftriaxona"
+          ],
+          "cuidado": [
+            "Explicar a hipótese e o plano",
+            "Decidir o tratamento junto"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Passou em uma semana. Igual à outra vez."
+          ],
+          [
+            "neutro",
+            "Só que sem o remédio. Fiquei pensando."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "O pior foi o terceiro dia. Depois, só o nariz.",
+            "neutro"
+          ],
+          "v_tomou": [
+            "Mel. E o que você passou para a dor.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo"
+          ],
+          "principal": {
+            "Faringite viral": {
+              "vale": 1
+            },
+            "Gripe ou resfriado": {
+              "vale": 1
+            }
+          },
+          "porque": "Ela mesma fez a comparação que a consulta passada não fez.",
+          "seguranca": [
+            {
+              "texto": "perguntar o que apareceu de novo",
+              "porque": "Uma volta serve também para isso.",
+              "quando": {
+                "perguntou": [
+                  "v_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "contar o que seria diferente",
+              "porque": "Febre alta, placa e nenhuma tosse mudam a conversa.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "antibiótico",
+              "porque": "Está bem.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina",
+                  "Ciprofloxacino",
+                  "Nitrofurantoína",
+                  "Fosfomicina",
+                  "Sulfametoxazol com trimetoprima",
+                  "Doxiciclina",
+                  "Ceftriaxona"
+                ]
+              }
+            }
+          ]
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientada.",
+          "Garganta": "Sem alterações."
+        },
+        "boca": {},
+        "pescoco": {}
+      },
+      {
+        "nome": "mais_uma_caixa",
+        "quando": {
+          "depois_de": [
+            "o_mesmo_de_antes",
+            "mais_uma_caixa"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Passou em uma semana."
+          ],
+          [
+            "neutro",
+            "Na próxima, dá para pedir por telefone?"
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "Boa. No sétimo dia eu já cantava.",
+            "sorriso"
+          ],
+          "v_tomou": [
+            "O de sempre. E mel.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo"
+          ],
+          "principal": {
+            "Faringite viral": {
+              "vale": 1
+            },
+            "Gripe ou resfriado": {
+              "vale": 1
+            }
+          },
+          "porque": "Passaria de qualquer jeito, e a explicação ficou para depois outra vez.",
+          "seguranca": [
+            {
+              "texto": "perguntar o que apareceu de novo",
+              "porque": "Uma volta serve também para isso.",
+              "quando": {
+                "perguntou": [
+                  "v_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar por que passou",
+              "porque": "É mais fácil agora, com ela bem, do que com a garganta doendo.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "antibiótico",
+              "porque": "Está bem.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina",
+                  "Ciprofloxacino",
+                  "Nitrofurantoína",
+                  "Fosfomicina",
+                  "Sulfametoxazol com trimetoprima",
+                  "Doxiciclina",
+                  "Ceftriaxona"
+                ]
+              }
+            }
+          ]
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientada.",
+          "Garganta": "Sem alterações."
+        },
+        "boca": {},
+        "pescoco": {}
+      },
+      {
+        "nome": "comeu_pao",
+        "quando": {
+          "depois_de": [
+            "de_uma_hora_para_outra",
+            "quatro_dias",
+            "comeu_pao"
+          ],
+          "remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ],
+          "segue": [
+            "comeu_pao"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "No segundo dia eu já comi pão."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "Zero. Até abri para a minha chefe ver.",
+            "sorriso"
+          ],
+          "v_tomou": [
+            "O antibiótico.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo"
+          ],
+          "principal": {
+            "Amigdalite estreptocócica": {
+              "vale": 1
+            }
+          },
+          "porque": "Garganta de estreptococo melhora em poucos dias, com o antibiótico certo.",
+          "seguranca": [
+            {
+              "texto": "perguntar o que apareceu de novo",
+              "porque": "Uma volta serve também para isso.",
+              "quando": {
+                "perguntou": [
+                  "v_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "completar o que foi combinado",
+              "porque": "A melhora vem antes do fim dos dez dias.",
+              "quando": {
+                "cuidado": [
+                  "Combinar o prazo do tratamento",
+                  "Explicar a hipótese e o plano",
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            }
+          ],
+          "evitar": []
+        },
+        "pressao": {
+          "sistolica": 114,
+          "diastolica": 72,
+          "frequencia": 76
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientada.",
+          "Garganta": "Sem alterações.",
+          "Pescoço e axilas": "Sem linfonodos aumentados.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 16 irpm. Saturação 99% em ar ambiente."
+        },
+        "boca": {},
+        "pescoco": {}
+      },
+      {
+        "nome": "quatro_dias",
+        "quando": {
+          "depois_de": [
+            "de_uma_hora_para_outra",
+            "quatro_dias"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Foram quatro dias de febre. Perdi o plantão de sábado."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "Passou. Mas foi a pior da minha vida.",
+            "baixo"
+          ],
+          "v_tomou": [
+            "Dipirona, de seis em seis horas.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Emagreci dois quilos. Não descia nada.",
+            "neutro"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo"
+          ],
+          "principal": {
+            "Amigdalite estreptocócica": {
+              "vale": 1
+            }
+          },
+          "porque": "Quase sempre sara sozinha, em cerca de uma semana. O antibiótico encurta a doença, evita abscesso e protege o coração, principalmente nos mais novos.",
+          "seguranca": [
+            {
+              "texto": "perguntar o que apareceu de novo",
+              "porque": "Uma volta serve também para isso.",
+              "quando": {
+                "perguntou": [
+                  "v_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar o que foi",
+              "porque": "Para ela reconhecer a próxima: febre alta, placa, nenhuma tosse.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": []
+        },
+        "pressao": {
+          "sistolica": 112,
+          "diastolica": 70,
+          "frequencia": 80
+        },
+        "nao_vem": true,
+        "exame": {
+          "Estado geral": "Cansada, sem febre. Orientada.",
+          "Garganta": "Sem alterações.",
+          "Pescoço e axilas": "Sem linfonodos aumentados.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,7 °C. FR 16 irpm. Saturação 99% em ar ambiente."
+        },
+        "boca": {},
+        "pescoco": {}
+      },
+      {
         "nome": "foi_o_antibiotico",
         "quando": {
           "remedio": [
@@ -652,7 +1971,8 @@
         },
         "boca": {
           "cor": 1
-        }
+        },
+        "nao_vem": true
       },
       {
         "nome": "passou",

@@ -641,7 +641,8 @@
           "s": 80,
           "d": 52,
           "sente": "com tontura"
-        }
+        },
+        "calada": true
       },
       {
         "nome": "manguito_grande",

@@ -4,6 +4,8 @@ extends Computador
 signal confirmou(conduta: Dictionary)
 
 const MAX_DIFERENCIAIS := 5
+const ORIGEM := "De onde veio?" # a pergunta de quem volta meses depois: comentada, sem nota
+const MAX_ORIGENS := 2
 const MEXER := ["Manter", "Aumentar", "Reduzir", "Suspender"]
 const PARTES := {"Remédios": "plano", "Exames": "exames", "Cuidados": "seguranca", "Retorno": "agenda"}
 
@@ -18,6 +20,7 @@ var dados: Dictionary
 var areas: Dictionary
 var menu := {} # área ou parte: botão
 var lista: VBoxContainer
+var cabeca: Label
 var resumo: VBoxContainer
 var aviso: Label
 
@@ -30,13 +33,13 @@ func _ready() -> void:
 	var chave := "%s/%d/%s" % [ficha.pasta, ficha.numero, ficha.data]
 	if _de != chave:
 		_de = chave
-		area = areas.keys()[0]
+		area = ORIGEM if ficha.caso.has("origem") else areas.keys()[0]
 		parte = "Remédios"
 		abertos = {}
 		escrevendo = ""
 		var antes := ficha.conduta_anterior()
 		rascunho = {"principal": antes.get("principal", ""), "certeza": antes.get("certeza", "Hipótese"), "diferenciais": [],
-			"remedios": antes.get("remedios", {}).duplicate(), "receitas": antes.get("receitas", {}).duplicate(true), "em_uso": {}, "escada": {}, "exames": [], "cuidados": [], "retorno": -1}
+			"remedios": antes.get("remedios", {}).duplicate(), "receitas": antes.get("receitas", {}).duplicate(true), "em_uso": {}, "escada": {}, "exames": [], "cuidados": [], "origem": [], "retorno": -1}
 	ligar()
 	pessoa()
 	aviso = rotulo("", Vector2(DIREITA + 2, 329))
@@ -60,9 +63,9 @@ func _limpar(l: Node) -> void:
 # ---------- diagnóstico
 func _diagnostico() -> void:
 	var esquerda := coluna(Rect2(10, 130, 148, 221))
-	for a: String in areas:
+	for a: String in ([ORIGEM] if ficha.caso.has("origem") else []) + areas.keys():
 		menu[a] = _opcao(a, 134, a == area, abrir_area.bind(a), esquerda)
-	titulo("P é o principal, D é um diferencial", Vector2(DIREITA + 2, 38))
+	cabeca = titulo("", Vector2(DIREITA + 2, 38))
 	lista = coluna(Rect2(DIREITA, 58, 290, 262))
 	botao("Seguir para o plano", Rect2(460, 322, 172, 26), _seguir).icon = load("res://arte/icones/plano.png")
 	abrir_area(area)
@@ -73,6 +76,13 @@ func abrir_area(a: String) -> void:
 	for m: String in menu:
 		pintar(menu[m], cor if m == a else VAZIO)
 	_limpar(lista)
+	cabeca.text = "Esta volta tem a ver com a última vez?" if a == ORIGEM else "P é o principal, D é um diferencial"
+	if a == ORIGEM:
+		for o: String in dados.origens:
+			_opcao(dados.origens[o], 276, false, escolher_origem.bind(o), lista).set_meta("origem", o)
+		linha("Até %d. Não vale nota, só comentário." % MAX_ORIGENS, lista)
+		_pintar_escolhas()
+		return
 	for d: String in areas[a]:
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 3)
@@ -86,6 +96,9 @@ func abrir_area(a: String) -> void:
 
 func _pintar_escolhas() -> void:
 	for b: Button in lista.find_children("*", "Button", true, false):
+		if b.has_meta("origem"):
+			pintar(b, cor if b.get_meta("origem") in rascunho.origem else VAZIO)
+			continue
 		var de: Array = b.get_meta("de")
 		pintar(b, cor if (rascunho.principal == de[0] if de[1] else de[0] in rascunho.diferenciais) else VAZIO)
 
@@ -106,6 +119,18 @@ func escolher(d: String, principal: bool) -> void:
 	_pintar_escolhas()
 	_mostrar_escolhidos()
 
+func escolher_origem(o: String) -> void:
+	aviso.text = ""
+	if o in rascunho.origem:
+		rascunho.origem.erase(o)
+	elif rascunho.origem.size() >= MAX_ORIGENS:
+		aviso.text = "No máximo %d. Tire uma para pôr outra." % MAX_ORIGENS
+		return
+	else:
+		rascunho.origem.append(o)
+	_pintar_escolhas()
+	_mostrar_escolhidos()
+
 func _mostrar_escolhidos() -> void:
 	_limpar(resumo)
 	linha("Principal", resumo, TITULO)
@@ -117,6 +142,12 @@ func _mostrar_escolhidos() -> void:
 		linha(d, resumo)
 	if rascunho.diferenciais.is_empty():
 		linha("Escolha com D, até %d." % MAX_DIFERENCIAIS, resumo)
+	if ficha.caso.has("origem"):
+		linha("De onde veio esta volta", resumo, TITULO)
+		for o: String in rascunho.origem:
+			linha(dados.origens[o], resumo)
+		if rascunho.origem.is_empty():
+			linha("Ainda sem resposta.", resumo)
 
 func _virar_certeza() -> void:
 	rascunho.certeza = "Confirmado" if rascunho.certeza == "Hipótese" else "Hipótese"

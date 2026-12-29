@@ -383,6 +383,7 @@
                 "Nitrofurantoína",
                 "Sulfametoxazol com trimetoprima",
                 "Miconazol vaginal",
+                "Aciclovir",
                 "Omeprazol",
                 "Flunarizina"
               ]
@@ -500,6 +501,1427 @@
       "r_tomou": "o que tomou, e por quantos dias"
     },
     "versoes": [
+      {
+        "nome": "mudou_de_joelho",
+        "quando": {
+          "sem_volta": 21,
+          "nunca_receitou": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Ele acordou e não pôs o pé no chão."
+          ],
+          [
+            "baixo",
+            "Semana passada era o joelho. Agora é o tornozelo do outro lado."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "m_desde",
+            "rotulo": "Desde quando",
+            "curto": "Desde quando?",
+            "pergunta": "Quando isso começou?",
+            "outras": [
+              [
+                "O começo",
+                "E isso vem desde quando?"
+              ],
+              [
+                "Primeiro dia",
+                "Lembra do primeiro dia?"
+              ]
+            ]
+          },
+          {
+            "id": "m_tomando",
+            "rotulo": "O que toma hoje",
+            "curto": "Remédios de hoje",
+            "pergunta": "O que está tomando hoje?",
+            "outras": [
+              [
+                "Tomando algo?",
+                "Está tomando alguma coisa, com ou sem receita?"
+              ],
+              [
+                "O que tem em casa",
+                "Que remédio anda tomando em casa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_parou",
+            "rotulo": "O que parou ou trocou",
+            "curto": "Parou algum?",
+            "pergunta": "Parou ou trocou algum remédio desde a última vez?",
+            "outras": [
+              [
+                "Trocou algum?",
+                "De lá para cá, algum remédio mudou?"
+              ],
+              [
+                "Largou algum?",
+                "Deixou de tomar alguma coisa nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_lugar",
+            "rotulo": "Outros serviços",
+            "curto": "Foi a outro lugar?",
+            "pergunta": "Passou em outro lugar nesse tempo?",
+            "outras": [
+              [
+                "Outro médico?",
+                "Alguém mais viu isso antes de mim?"
+              ],
+              [
+                "Pronto-socorro?",
+                "Precisou de pronto-socorro ou de farmácia nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_antes",
+            "rotulo": "Já sentiu antes",
+            "curto": "Já teve isso?",
+            "pergunta": "Já tinha sentido isso antes?",
+            "outras": [
+              [
+                "Igual a antes?",
+                "É igual a alguma coisa que já teve?"
+              ],
+              [
+                "Primeira vez?",
+                "É a primeira vez que acontece?"
+              ]
+            ]
+          },
+          {
+            "id": "m_corpo",
+            "rotulo": "O resto do corpo",
+            "curto": "E o resto?",
+            "pergunta": "Mais alguma coisa mudou no corpo?",
+            "outras": [
+              [
+                "O corpo todo",
+                "Febre, peso, sangue, fezes: alguma coisa mudou?"
+              ],
+              [
+                "Outra coisa?",
+                "Notou mais alguma coisa diferente no corpo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_reacao",
+            "rotulo": "Reação a remédio",
+            "curto": "Reação a remédio",
+            "pergunta": "Algum remédio já fez mal?",
+            "outras": [
+              [
+                "Alergia?",
+                "Já teve alergia a algum remédio?"
+              ],
+              [
+                "Já passou mal?",
+                "Já passou mal com remédio ou injeção?"
+              ]
+            ]
+          },
+          {
+            "id": "m_dito",
+            "rotulo": "O que ficou combinado",
+            "curto": "O combinado",
+            "pergunta": "O que lembra do que ficou combinado aqui?",
+            "outras": [
+              [
+                "Da última vez",
+                "Da última vez, o que ficou combinado?"
+              ],
+              [
+                "O que eu disse",
+                "O que ficou na cabeça da nossa última conversa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_vida",
+            "rotulo": "No dia a dia",
+            "curto": "E o dia a dia?",
+            "pergunta": "Como isso atrapalha o dia?",
+            "outras": [
+              [
+                "O que mudou",
+                "O que deixou de fazer por causa disso?"
+              ],
+              [
+                "Em casa",
+                "Como ficou a vida em casa com isso?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "m_desde": [
+            "O joelho, faz seis dias. Desinchou sozinho e foi para o pé.",
+            "baixo"
+          ],
+          "m_tomando": [
+            "Nada. Quase dei ibuprofeno, mas quis trazer antes.",
+            "neutro"
+          ],
+          "m_parou": [
+            "Não tomava nada.",
+            "neutro"
+          ],
+          "m_lugar": [
+            "Não. Vim direto.",
+            "neutro"
+          ],
+          "m_antes": [
+            "Nunca. Teve a garganta, faz três semanas. E sarou.",
+            "neutro"
+          ],
+          "m_corpo": [
+            "Febre toda tarde. E cansa para subir a escada de casa.",
+            "baixo"
+          ],
+          "m_reacao": [
+            "Não.",
+            "neutro"
+          ],
+          "m_dito": [
+            "Que a garganta ia passar. E passou.",
+            "neutro"
+          ],
+          "m_vida": [
+            "Faltou a semana inteira. Nem pediu a bola.",
+            "baixo"
+          ]
+        },
+        "criticas": {
+          "m_corpo": "o que mudou no corpo",
+          "m_parou": "o que parou ou trocou",
+          "m_tomando": "o que toma hoje"
+        },
+        "origem": {
+          "certas": [
+            "faltou_remedio"
+          ],
+          "aceita": [],
+          "texto": "A garganta era de estreptococo, e saiu sem antibiótico. A febre passou sozinha, como quase sempre passa. A resposta do corpo contra a bactéria é que veio três semanas depois, nas juntas e no coração.",
+          "fez": [],
+          "faltou": [
+            "Antibiótico"
+          ],
+          "porque": {
+            "volta": "Uma volta em dez dias acharia só uma garganta sarada. O que protege é tratar naquele dia.",
+            "curso": "É uma complicação rara, e quase toda garganta sem tratamento sara sem deixar nada. Só que esta tinha remédio, e ele reduz o risco para cerca de um terço.",
+            "explicar": "Um aviso sobre junta inchada teria trazido o Caio antes. Não evitaria."
+          }
+        },
+        "avaliacao": {
+          "dados": [
+            "m_desde",
+            "m_tomando",
+            "m_parou",
+            "m_corpo",
+            "m_antes"
+          ],
+          "principal": {
+            "Febre reumática": {
+              "vale": 1
+            }
+          },
+          "porque": "Três semanas depois de uma garganta com placas, febre, juntas grandes que incham uma de cada vez e um sopro que não existia. Junta que migra e coração inflamado são dois critérios maiores de Jones. É raro. Nos ensaios antigos, o antibiótico na garganta reduziu esse risco para cerca de um terço.",
+          "seguranca": [
+            {
+              "texto": "mandar ao hospital hoje",
+              "porque": "Coração inflamado precisa de ecocardiograma, exames de sangue e repouso vigiado.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "ouvir o coração",
+              "porque": "A mãe trouxe um tornozelo. O que decide está no peito.",
+              "quando": {
+                "examinou": [
+                  "Ausculta cardíaca"
+                ]
+              }
+            },
+            {
+              "texto": "perguntar por reação a antibiótico",
+              "porque": "Ele vai receber penicilina por anos.",
+              "quando": {
+                "perguntou": [
+                  "m_reacao"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "penicilina benzatina",
+              "porque": "Acaba com a bactéria que restou, mesmo com a garganta boa.",
+              "quando": {
+                "remedio": [
+                  "Penicilina benzatina"
+                ]
+              }
+            },
+            {
+              "texto": "explicar o que se suspeita",
+              "porque": "A família vai ouvir falar em injeção a cada 21 dias. Melhor começar aqui.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório antes do diagnóstico",
+              "porque": "Desincha a junta em um dia, e some com o critério de que o hospital precisa.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "diferenciais": {
+            "Entorse": {
+              "porque": "Ninguém torce o joelho e, dias depois, o tornozelo do outro lado, com febre.",
+              "pista": [
+                "m_desde"
+              ]
+            },
+            "Chikungunya": {
+              "porque": "Também incha junta, mas várias ao mesmo tempo, e não faz sopro.",
+              "pista": [
+                "m_corpo"
+              ]
+            },
+            "Sopro inocente": {
+              "porque": "O sopro inocente é curto e some ao levantar. Este ocupa a sístole toda e vai para a axila.",
+              "pista": [
+                "Ausculta cardíaca"
+              ]
+            }
+          },
+          "nota": "O jogo mostra o que pode acontecer, e não o que costuma. Na maioria das crianças, uma garganta sem antibiótico sara e acaba ali.",
+          "dados_do_exame": [
+            "Ausculta cardíaca",
+            "Pernas",
+            "Temperatura e SpO2"
+          ]
+        },
+        "desfecho": "pior",
+        "pressao": {
+          "sistolica": 98,
+          "diastolica": 58,
+          "frequencia": 118
+        },
+        "exame": {
+          "Estado geral": "Abatido, senta com o pé no ar. Orientado.",
+          "Garganta": "Sem alterações.",
+          "Pescoço e axilas": "Sem linfonodos aumentados.",
+          "Pernas": "Tornozelo esquerdo inchado, quente e muito dolorido. O joelho direito já não incha.",
+          "Ausculta cardíaca": "Ritmo regular. Primeira bulha fraca. Sopro agudo que ocupa toda a sístole com a mesma força, mais forte na ponta, e vai para a axila. FC 118 bpm.",
+          "Temperatura e SpO2": "Temperatura 38,4 °C. FR 24 irpm. Saturação 98% em ar ambiente.",
+          "Marcha": "Passo lento. Apoia pouco a perna esquerda. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "boca": {},
+        "pescoco": {},
+        "pernas": {
+          "direita": {},
+          "esquerda": {
+            "inchaco": 1,
+            "dor": 2,
+            "quente": 1
+          }
+        },
+        "coracao": {
+          "ritmo": "regular",
+          "achados": [
+            {
+              "som": "mitral_vaza"
+            }
+          ],
+          "b1": {
+            "volume": 0.6
+          }
+        },
+        "andar": {
+          "vel": 0.6,
+          "manca": 1,
+          "doente": "esquerda"
+        },
+        "colhe": {
+          "Ecocardiograma": "insuficiência mitral moderada, com folhetos espessados."
+        },
+        "receita": {
+          "Amoxicilina": "garganta"
+        },
+        "pressa": {
+          "Ecocardiograma": [
+            {
+              "serve": [
+                "hospital",
+                "chamar"
+              ],
+              "porque": "A mitral está inflamada. Precisa de hospital, e não de fila.",
+              "se": {
+                "sem_cuidado": [
+                  "Enviar ao hospital hoje",
+                  "Chamar o SAMU agora"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nome": "pisou_na_bola",
+        "quando": {
+          "sem_volta": 75,
+          "ja_receitou": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Pisou na bola e virou o pé."
+          ],
+          [
+            "baixo",
+            "Eu lembrei do que vocês falam de garganta e junta, e corri para cá."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "m_desde",
+            "rotulo": "Desde quando",
+            "curto": "Desde quando?",
+            "pergunta": "Quando isso começou?",
+            "outras": [
+              [
+                "O começo",
+                "E isso vem desde quando?"
+              ],
+              [
+                "Primeiro dia",
+                "Lembra do primeiro dia?"
+              ]
+            ]
+          },
+          {
+            "id": "m_tomando",
+            "rotulo": "O que toma hoje",
+            "curto": "Remédios de hoje",
+            "pergunta": "O que está tomando hoje?",
+            "outras": [
+              [
+                "Tomando algo?",
+                "Está tomando alguma coisa, com ou sem receita?"
+              ],
+              [
+                "O que tem em casa",
+                "Que remédio anda tomando em casa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_parou",
+            "rotulo": "O que parou ou trocou",
+            "curto": "Parou algum?",
+            "pergunta": "Parou ou trocou algum remédio desde a última vez?",
+            "outras": [
+              [
+                "Trocou algum?",
+                "De lá para cá, algum remédio mudou?"
+              ],
+              [
+                "Largou algum?",
+                "Deixou de tomar alguma coisa nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_lugar",
+            "rotulo": "Outros serviços",
+            "curto": "Foi a outro lugar?",
+            "pergunta": "Passou em outro lugar nesse tempo?",
+            "outras": [
+              [
+                "Outro médico?",
+                "Alguém mais viu isso antes de mim?"
+              ],
+              [
+                "Pronto-socorro?",
+                "Precisou de pronto-socorro ou de farmácia nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_antes",
+            "rotulo": "Já sentiu antes",
+            "curto": "Já teve isso?",
+            "pergunta": "Já tinha sentido isso antes?",
+            "outras": [
+              [
+                "Igual a antes?",
+                "É igual a alguma coisa que já teve?"
+              ],
+              [
+                "Primeira vez?",
+                "É a primeira vez que acontece?"
+              ]
+            ]
+          },
+          {
+            "id": "m_corpo",
+            "rotulo": "O resto do corpo",
+            "curto": "E o resto?",
+            "pergunta": "Mais alguma coisa mudou no corpo?",
+            "outras": [
+              [
+                "O corpo todo",
+                "Febre, peso, sangue, fezes: alguma coisa mudou?"
+              ],
+              [
+                "Outra coisa?",
+                "Notou mais alguma coisa diferente no corpo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_reacao",
+            "rotulo": "Reação a remédio",
+            "curto": "Reação a remédio",
+            "pergunta": "Algum remédio já fez mal?",
+            "outras": [
+              [
+                "Alergia?",
+                "Já teve alergia a algum remédio?"
+              ],
+              [
+                "Já passou mal?",
+                "Já passou mal com remédio ou injeção?"
+              ]
+            ]
+          },
+          {
+            "id": "m_dito",
+            "rotulo": "O que ficou combinado",
+            "curto": "O combinado",
+            "pergunta": "O que lembra do que ficou combinado aqui?",
+            "outras": [
+              [
+                "Da última vez",
+                "Da última vez, o que ficou combinado?"
+              ],
+              [
+                "O que eu disse",
+                "O que ficou na cabeça da nossa última conversa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_vida",
+            "rotulo": "No dia a dia",
+            "curto": "E o dia a dia?",
+            "pergunta": "Como isso atrapalha o dia?",
+            "outras": [
+              [
+                "O que mudou",
+                "O que deixou de fazer por causa disso?"
+              ],
+              [
+                "Em casa",
+                "Como ficou a vida em casa com isso?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "m_desde": [
+            "Ontem, no recreio. Todo mundo viu.",
+            "neutro"
+          ],
+          "m_tomando": [
+            "Gelo.",
+            "neutro"
+          ],
+          "m_parou": [
+            "Não toma nada.",
+            "neutro"
+          ],
+          "m_lugar": [
+            "Não.",
+            "neutro"
+          ],
+          "m_antes": [
+            "Não. É a primeira vez.",
+            "neutro"
+          ],
+          "m_corpo": [
+            "Febre, não. Só o pé.",
+            "neutro"
+          ],
+          "m_reacao": [
+            "Não.",
+            "neutro"
+          ],
+          "m_dito": [
+            "Tomar o antibiótico até o fim. E tomou.",
+            "neutro"
+          ],
+          "m_vida": [
+            "Foi para a escola pulando num pé só.",
+            "neutro"
+          ]
+        },
+        "criticas": {
+          "m_corpo": "o que mudou no corpo",
+          "m_parou": "o que parou ou trocou",
+          "m_tomando": "o que toma hoje"
+        },
+        "origem": {
+          "certas": [
+            "curso"
+          ],
+          "aceita": [],
+          "texto": "Garganta tratada, junta torcida jogando bola: uma coisa não tem nada com a outra. A mãe fez certo em trazer, e você, em olhar.",
+          "fez": [],
+          "faltou": [],
+          "porque": {
+            "volta": "Marcar volta teria mostrado isto antes. Não teria evitado.",
+            "faltou_remedio": "Desta vez não faltou: o antibiótico foi tomado até o fim."
+          }
+        },
+        "avaliacao": {
+          "dados": [
+            "m_desde",
+            "m_tomando",
+            "m_parou",
+            "m_corpo",
+            "m_antes"
+          ],
+          "principal": {
+            "Entorse": {
+              "vale": 1
+            }
+          },
+          "porque": "Uma junta só, logo depois de virar o pé, sem febre e com o coração limpo. O que faz pensar em febre reumática é a junta que incha sem pancada, muda de lugar e vem com febre, semanas depois de uma garganta sem tratamento.",
+          "seguranca": [
+            {
+              "texto": "ouvir o coração",
+              "porque": "Responde à mãe com um exame, e não com uma opinião.",
+              "quando": {
+                "examinou": [
+                  "Ausculta cardíaca"
+                ]
+              }
+            },
+            {
+              "texto": "perguntar o que mais mudou no corpo",
+              "porque": "É onde apareceria o que muda a pressa.",
+              "quando": {
+                "perguntou": [
+                  "m_corpo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "gelo, apoio e movimento cedo",
+              "porque": "Parado muito tempo, o tornozelo endurece.",
+              "quando": {
+                "cuidado": [
+                  "Gelo, apoio e movimento cedo"
+                ]
+              }
+            },
+            {
+              "texto": "explicar por que não é o coração",
+              "porque": "Ela vai olhar as juntas dele por anos. Precisa saber o que procurar.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "hospital",
+              "porque": "Horas de fila por um tornozelo torcido.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "antibiótico",
+              "porque": "Não há infecção.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina",
+                  "Ciprofloxacino",
+                  "Nitrofurantoína",
+                  "Fosfomicina",
+                  "Sulfametoxazol com trimetoprima",
+                  "Doxiciclina",
+                  "Ceftriaxona"
+                ]
+              }
+            }
+          ],
+          "diferenciais": {
+            "Febre reumática": {
+              "porque": "A pergunta da mãe é boa. Não há febre, a junta não mudou de lugar e não há sopro.",
+              "pista": [
+                "Ausculta cardíaca"
+              ]
+            },
+            "Fratura": {
+              "porque": "Ele apoia o pé, e o osso não dói. Sem isso, a radiografia não ajuda.",
+              "pista": [
+                "Pernas"
+              ]
+            }
+          },
+          "dados_do_exame": [
+            "Pernas",
+            "Ausculta cardíaca"
+          ]
+        },
+        "desfecho": "igual",
+        "pressao": {
+          "sistolica": 98,
+          "diastolica": 60,
+          "frequencia": 86
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, conta o lance com as mãos. Orientado.",
+          "Garganta": "Sem alterações.",
+          "Pescoço e axilas": "Sem linfonodos aumentados.",
+          "Pernas": "Tornozelo direito inchado e roxo por fora. Apoia o pé. Osso sem dor.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 86 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 18 irpm. Saturação 99% em ar ambiente.",
+          "Marcha": "Passo firme. Apoia pouco a perna direita. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "boca": {},
+        "pescoco": {},
+        "pernas": {
+          "direita": {
+            "inchaco": 1,
+            "torcao": true
+          },
+          "esquerda": {}
+        },
+        "andar": {
+          "vel": 0.85,
+          "manca": 1
+        },
+        "traje": "caio_sarou"
+      },
+      {
+        "nome": "injecao_de_21_dias",
+        "quando": {
+          "depois_de": [
+            "mudou_de_joelho",
+            "cansou_no_recreio",
+            "injecao_de_21_dias"
+          ],
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ],
+          "segue": [
+            "injecao_de_21_dias"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Ficou doze dias internado. Agora é uma injeção a cada três semanas."
+          ],
+          [
+            "baixo",
+            "Ele conta os dias no calendário da cozinha."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "As juntas, boas. Já desce a escada correndo, escondido.",
+            "neutro"
+          ],
+          "v_tomou": [
+            "A injeção. E um remédio na primeira quinzena, que já acabou.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Cansaço, não. Disseram que o sopro ficou, mais baixo.",
+            "neutro"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo"
+          ],
+          "principal": {
+            "Febre reumática": {
+              "vale": 1
+            }
+          },
+          "porque": "As juntas saram inteiras. O coração pode guardar a marca, e cada garganta nova pode aumentá-la. Por isso a penicilina segue: com o coração atingido, por dez anos ou até os 25 de idade, o que demorar mais.",
+          "seguranca": [
+            {
+              "texto": "perguntar o que apareceu de novo",
+              "porque": "Uma volta serve também para isso.",
+              "quando": {
+                "perguntou": [
+                  "v_novo"
+                ]
+              }
+            },
+            {
+              "texto": "combinar o que fazer se atrasar a injeção",
+              "porque": "Uma dose atrasada é uma porta aberta para outro surto.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes",
+                  "Explicar a hipótese e o plano",
+                  "Envolver alguém da família",
+                  "Visita do agente de saúde"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter a penicilina a cada 21 dias",
+              "porque": "É o que impede o próximo surto.",
+              "quando": {
+                "usa": [
+                  "Penicilina benzatina"
+                ]
+              }
+            },
+            {
+              "texto": "dizer até quando",
+              "porque": "Anos. A família precisa ouvir o prazo inteiro.",
+              "quando": {
+                "cuidado": [
+                  "Combinar o prazo do tratamento",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "suspender a penicilina",
+              "porque": "Parece que sarou, e é justamente quando se abandona.",
+              "quando": {
+                "acao": {
+                  "Penicilina benzatina": [
+                    "Suspender"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "demora": 14,
+        "em_uso": [
+          "Penicilina benzatina"
+        ],
+        "pressao": {
+          "sistolica": 100,
+          "diastolica": 60,
+          "frequencia": 84
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, mexe em tudo. Orientado.",
+          "Garganta": "Sem alterações.",
+          "Pescoço e axilas": "Sem linfonodos aumentados.",
+          "Pernas": "Sem inchaço, iguais dos dois lados.",
+          "Ausculta cardíaca": "Ritmo regular. Primeira bulha fraca. Sopro agudo que ocupa toda a sístole com a mesma força, mais forte na ponta, e vai para a axila. FC 84 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 18 irpm. Saturação 99% em ar ambiente."
+        },
+        "boca": {},
+        "pescoco": {},
+        "pernas": {},
+        "coracao": {
+          "ritmo": "regular",
+          "achados": [
+            {
+              "som": "mitral_vaza"
+            }
+          ],
+          "b1": {
+            "volume": 0.6
+          }
+        },
+        "andar": {
+          "vel": 1
+        },
+        "colhe": {
+          "Ecocardiograma": "insuficiência mitral moderada, com folhetos espessados."
+        },
+        "traje": "caio_sarou"
+      },
+      {
+        "nome": "cansou_no_recreio",
+        "quando": {
+          "depois_de": [
+            "mudou_de_joelho",
+            "cansou_no_recreio"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "O pé sarou. Ele é que não aguenta o recreio."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "Senta no meio do pega-pega. E dorme com dois travesseiros.",
+            "baixo"
+          ],
+          "v_tomou": [
+            "O que você passou.",
+            "neutro"
+          ],
+          "v_novo": [
+            "A febre continua, de tarde.",
+            "baixo"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo"
+          ],
+          "principal": {
+            "Febre reumática": {
+              "vale": 1
+            }
+          },
+          "porque": "A junta sara sozinha, e engana. Cansar no recreio e pedir travesseiro é o coração inflamado pedindo socorro.",
+          "seguranca": [
+            {
+              "texto": "mandar ao hospital hoje",
+              "porque": "Cardite com falta de ar não se trata em casa.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "penicilina benzatina",
+              "porque": "Começa hoje, e continua por anos.",
+              "quando": {
+                "usa": [
+                  "Penicilina benzatina"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório em casa",
+              "porque": "Trata a junta, que já sarou.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ]
+        },
+        "antecipa": 10,
+        "pressao": {
+          "sistolica": 94,
+          "diastolica": 56,
+          "frequencia": 128
+        },
+        "exame": {
+          "Estado geral": "Pálido, prefere ficar sentado. Orientado.",
+          "Garganta": "Sem alterações.",
+          "Pescoço e axilas": "Sem linfonodos aumentados.",
+          "Pernas": "Sem inchaço, iguais dos dois lados.",
+          "Ausculta cardíaca": "Ritmo regular. Primeira bulha fraca. Sopro agudo que ocupa toda a sístole com a mesma força, mais forte na ponta, e vai para a axila. FC 128 bpm.",
+          "Temperatura e SpO2": "Temperatura 38,0 °C. FR 30 irpm. Saturação 95% em ar ambiente.",
+          "Marcha": "Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "boca": {},
+        "pescoco": {},
+        "pernas": {},
+        "coracao": {
+          "ritmo": "regular",
+          "achados": [
+            {
+              "som": "mitral_vaza"
+            }
+          ],
+          "b1": {
+            "volume": 0.6
+          }
+        },
+        "andar": {
+          "vel": 0.7
+        },
+        "colhe": {
+          "Ecocardiograma": "insuficiência mitral moderada, com folhetos espessados."
+        }
+      },
+      {
+        "nome": "esperou_cinco_horas",
+        "quando": {
+          "depois_de": [
+            "pisou_na_bola"
+          ],
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Esperamos cinco horas. Era o pé mesmo."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "Bom. Já joga.",
+            "neutro"
+          ],
+          "v_tomou": [
+            "Gelo. E o sanduíche da fila.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo"
+          ],
+          "principal": {
+            "Entorse": {
+              "vale": 1
+            }
+          },
+          "porque": "O exame daqui já dizia isso.",
+          "seguranca": [
+            {
+              "texto": "perguntar o que apareceu de novo",
+              "porque": "Uma volta serve também para isso.",
+              "quando": {
+                "perguntou": [
+                  "v_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar o que faria voltar",
+              "porque": "Junta que incha sem pancada, muda de lugar e vem com febre.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": []
+        },
+        "pressao": {
+          "sistolica": 98,
+          "diastolica": 60,
+          "frequencia": 86
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, mexe em tudo. Orientado.",
+          "Garganta": "Sem alterações.",
+          "Pescoço e axilas": "Sem linfonodos aumentados.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 86 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 18 irpm. Saturação 99% em ar ambiente."
+        },
+        "boca": {},
+        "pescoco": {},
+        "andar": {
+          "vel": 1
+        },
+        "traje": "caio_sarou"
+      },
+      {
+        "nome": "joga_de_novo",
+        "quando": {
+          "depois_de": [
+            "pisou_na_bola",
+            "joga_de_novo",
+            "esperou_cinco_horas"
+          ],
+          "segue": [
+            "joga_de_novo",
+            "esperou_cinco_horas"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Já joga. E já pisou na bola de novo."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "Bom. Nem lembra qual era o pé.",
+            "sorriso"
+          ],
+          "v_tomou": [
+            "Gelo, dois dias.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo"
+          ],
+          "principal": {
+            "Entorse": {
+              "vale": 1
+            }
+          },
+          "porque": "Tornozelo de criança, mexido cedo, volta depressa.",
+          "seguranca": [
+            {
+              "texto": "perguntar o que apareceu de novo",
+              "porque": "Uma volta serve também para isso.",
+              "quando": {
+                "perguntou": [
+                  "v_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "lembrar o que faria voltar",
+              "porque": "Junta que incha sem pancada, muda de lugar e vem com febre.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": []
+        },
+        "pressao": {
+          "sistolica": 98,
+          "diastolica": 60,
+          "frequencia": 86
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, mexe em tudo. Orientado.",
+          "Garganta": "Sem alterações.",
+          "Pescoço e axilas": "Sem linfonodos aumentados.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 86 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 18 irpm. Saturação 99% em ar ambiente."
+        },
+        "boca": {},
+        "pescoco": {},
+        "andar": {
+          "vel": 1
+        },
+        "traje": "caio_sarou"
+      },
       {
         "nome": "dose_unica",
         "quando": {
@@ -691,6 +2113,7 @@
                       "Nitrofurantoína",
                       "Sulfametoxazol com trimetoprima",
                       "Miconazol vaginal",
+                      "Aciclovir",
                       "Omeprazol",
                       "Flunarizina"
                     ]
@@ -812,6 +2235,7 @@
                       "Nitrofurantoína",
                       "Sulfametoxazol com trimetoprima",
                       "Miconazol vaginal",
+                      "Aciclovir",
                       "Omeprazol",
                       "Flunarizina"
                     ]
@@ -1066,7 +2490,8 @@
             2
           ]
         },
-        "traje": "caio_sarou"
+        "traje": "caio_sarou",
+        "nao_vem": true
       }
     ],
     "perguntas": [

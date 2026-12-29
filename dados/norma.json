@@ -577,7 +577,8 @@
             }
           },
           "porque": "O sopro é o mesmo e a pressa nunca existiu. Sobrou a pergunta que a trouxe aqui."
-        }
+        },
+        "nao_vem": true
       },
       {
         "nome": "parou_de_andar",

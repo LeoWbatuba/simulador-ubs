@@ -58,6 +58,7 @@
     "Miconazol vaginal": "Antifúngico. Creme vaginal a 2%, com aplicador.",
     "Fluconazol": "Antifúngico. Cápsula de 150 mg.",
     "Diazepam": "Benzodiazepínico. Comprimidos de 5 mg e 10 mg.",
+    "Aciclovir": "Antiviral. Comprimido de 200 mg.",
     "Tiamina": "Vitamina B1. Comprimido de 300 mg."
   },
   "fora": {
@@ -361,6 +362,11 @@
       "tem": 5,
       "cabe": 12,
       "saida": 0.4
+    },
+    "Aciclovir": {
+      "tem": 6,
+      "cabe": 14,
+      "saida": 0.5
     },
     "Tiamina": {
       "tem": 6,

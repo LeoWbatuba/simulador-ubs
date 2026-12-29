@@ -42,6 +42,7 @@ Leia [Formato e regras dos casos](formato-e-regras.md) antes de escrever ou prog
 | [Receitas, urgências, família e ausculta](receitas-urgencias-familia-ausculta.md) | Visão geral e lista de fontes dos quatro arquivos abaixo | Referência |
 | [A receita escrita](receita-escrita.md) | Como a folha é lida, as doses aceitas e o que acontece com cada erro | Sim |
 | [Os exames que demoram](exames.md) | O que chega à bandeja, o que se devia fazer com cada resultado e as faixas de referência | Sim |
+| [Quem volta meses depois](voltas-tardias.md) | Quinze voltas tardias: dez por algo que se fez ou faltou, cinco não | Sim |
 | [Receitas](receitas.md) | O rascunho: a folha esperada de 15 pacientes | Em parte |
 | [Urgências](urgencias.md) | Anafilaxia e hipoglicemia, cada uma com um caso parecido | Não |
 | [Família](familia.md) | Lourdes, Cláudia, Taís e Vinícius | Não |

@@ -9,6 +9,8 @@ const FAMA := [[80, "Nome respeitado na cidade"], [60, "Referência da região"]
 
 const HOSPITAL := ["Chamar o SAMU agora", "Enviar ao hospital hoje", "Psiquiatria no mesmo dia"]
 
+const ESQUECIDO := 14 # dias com um resultado grave parado até a pessoa aparecer sozinha
+
 static var tempo: Dictionary = Ficha.ler("res://dados/tempo.json") # todos os números do relógio; os horários enchem na ordem da lista
 
 var raiz: String
@@ -17,7 +19,7 @@ var aberta := false # a UBS já abriu hoje
 var minuto: float # desde a meia-noite
 var atual := "" # quem está no consultório
 var chamado_as := 0.0
-var visitas: Array = [] # [{id, data, hora, consulta, feita}]
+var visitas: Array = [] # [{id, data, hora, consulta, feita}]; "veio" só em quem não marcou: "sozinha" ou "procurada"
 var prestigio := 10 # de 0 a 100
 var experiencia := {} # tema: consultas boas
 var dificuldade := "simples" # como os achados aparecem no prontuário; vale para as próximas consultas
@@ -103,9 +105,15 @@ func proximas() -> Array:
 	lista.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.data + str(int(a.hora)).pad_zeros(4) < b.data + str(int(b.hora)).pad_zeros(4))
 	return lista
 
+func surpresa(v: Dictionary) -> bool: # vem sem ter marcado, e o posto ainda não sabe
+	return v.get("veio", "") == "sozinha" and not v.feita and (v.data > hoje or (v.data == hoje and v.id != atual and not (aberta and v.hora <= minuto)))
+
+func marcadas(lista: Array) -> Array: # o que a agenda mostra: sem quem vai aparecer por conta própria
+	return lista.filter(func(v: Dictionary) -> bool: return not surpresa(v))
+
 func sem_retorno() -> Array: # ids de quem já foi atendido e não tem volta marcada
 	return pacientes.keys().filter(func(id: String) -> bool:
-		return visitas.all(func(v: Dictionary) -> bool: return v.id != id or v.feita))
+		return visitas.all(func(v: Dictionary) -> bool: return v.id != id or v.feita or surpresa(v)))
 
 func chamar(id: String) -> Ficha:
 	for v: Dictionary in esperando():
@@ -123,7 +131,7 @@ func chamar(id: String) -> Ficha:
 	return null
 
 func abrir(v: Dictionary) -> Ficha: # também serve para completar o prontuário depois
-	return Ficha.new(caminho(v.id), raiz, int(v.consulta), v.data)
+	return Ficha.new(caminho(v.id), raiz, int(v.consulta), v.data, v.get("veio", ""))
 
 func visita_atual() -> Dictionary:
 	for v: Dictionary in de_hoje():
@@ -147,7 +155,7 @@ func encerrar_consulta(f: Ficha, conduta: Dictionary) -> bool: # a devolutiva j�
 			experiencia[f.caso.tema] = int(experiencia.get(f.caso.tema, 0)) + 1
 	var dias := f.prazo(int(conduta.retorno))
 	if dias > 0:
-		_marcar(v.id, util(somar(hoje, dias)), int(v.consulta) + 1)
+		_marcar(v.id, util(somar(hoje, dias)), int(v.consulta) + 1, "" if int(conduta.retorno) > 0 or HOSPITAL.any(func(c: String) -> bool: return c in conduta.get("cuidados", [])) else "sozinha")
 	return salvar()
 
 func receber_ja(id: String, consulta: int) -> void: # modo desenvolvedor: a pessoa está na sala de espera agora
@@ -162,18 +170,15 @@ func pular(dias: int) -> void: # modo desenvolvedor: 0 vai até o próximo dia c
 	hoje = util(somar(hoje, dias)) if dias else futuras[0].data if futuras else util(somar(hoje, 1))
 	for v: Dictionary in visitas.filter(func(x: Dictionary) -> bool: return not x.feita and x.data < hoje):
 		visitas.erase(v)
-		_marcar(v.id, hoje, int(v.consulta))
+		_marcar(v.id, hoje, int(v.consulta), v.get("veio", ""))
 	farmacia.receber(hoje)
 	aberta = false
 	minuto = turnos()[0][0]
 	salvar()
 
 func chamar_de_volta(id: String) -> void: # o agente de saúde procura quem saiu sem retorno
-	var ultima := 0
-	for v: Dictionary in visitas:
-		if v.id == id:
-			ultima = maxi(ultima, int(v.consulta))
-	_marcar(id, util(somar(hoje, 1)), ultima + 1)
+	visitas = visitas.filter(func(v: Dictionary) -> bool: return v.id != id or v.feita) # ia aparecer sozinha mais tarde
+	_marcar(id, util(somar(hoje, 1)), int(_ultima_feita(id).get("consulta", 0)) + 1, "procurada")
 	salvar()
 
 # ---------- a bandeja de resultados
@@ -185,7 +190,7 @@ func bandeja() -> Array: # o que chegou e ninguém resolveu: [{id, consulta, cha
 			if id == atual or _chegadas(id).all(func(dia: String) -> bool: return dia > hoje):
 				continue
 			var ultima := _ultima_feita(id)
-			var volta: Array = visitas.filter(func(v: Dictionary) -> bool: return v.id == id and not v.feita)
+			var volta: Array = visitas.filter(func(v: Dictionary) -> bool: return v.id == id and not v.feita and not surpresa(v))
 			for p: Dictionary in abrir(ultima).chegaram(hoje, volta[0].data if volta else ""):
 				_bandeja.append(p.merged({"id": id, "consulta": int(ultima.consulta), "volta": volta[0].data if volta else ""}))
 		_bandeja.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.chega + a.id + a.chave < b.chega + b.id + b.chave)
@@ -226,11 +231,22 @@ func resolver(r: Dictionary, fez: String, marcas: Array) -> String: # guarda o q
 	if fez == "chamar":
 		dia = _encaixar(r.id, util(somar(hoje, 1)), int(ultima.consulta) + 1)
 	elif fez == "hospital": # a volta passa a ser a de quem foi internado
-		var dias := maxi(f.prazo(int(f.conduta.retorno)), 7)
+		var dias := maxi(f.prazo(int(f.conduta.retorno), false), 7)
 		dia = _encaixar(r.id, util([somar(f.data, dias), somar(hoje, 1)].max()), int(ultima.consulta) + 1)
+	elif fez == "esperar" and r.volta == "" and _era_urgente(r): # ficou arquivado, e a pessoa piorou em casa
+		_vem_sozinha(r.id, somar(hoje, 7 if "hospital" in r.devia.serve else 28))
 	_bandeja_de = ""
 	salvar()
 	return dia
+
+static func _era_urgente(r: Dictionary) -> bool: # não dava para esperar uma volta que ninguém marcou
+	return "esperar" not in r.devia.serve and ("hospital" in r.devia.serve or ("chamar" in r.devia.serve and "repetir" not in r.devia.serve))
+
+func _vem_sozinha(id: String, data: String) -> void: # se já ia aparecer antes disso, fica como estava
+	if visitas.any(func(v: Dictionary) -> bool: return v.id == id and not v.feita and v.data <= data):
+		return
+	visitas = visitas.filter(func(v: Dictionary) -> bool: return v.id != id or v.feita)
+	_marcar(id, util(data), int(_ultima_feita(id).consulta) + 1, "sozinha")
 
 func _encaixar(id: String, data: String, consulta: int) -> String: # quem foi chamado às pressas entra no dia, mesmo cheio
 	visitas = visitas.filter(func(v: Dictionary) -> bool: return v.id != id or v.feita)
@@ -241,11 +257,11 @@ func _encaixar(id: String, data: String, consulta: int) -> String: # quem foi ch
 	_marcar(id, data, consulta)
 	return visitas[-1].data
 
-func _marcar(id: String, data: String, consulta: int) -> void: # no primeiro horário livre, sem passar do limite do dia
+func _marcar(id: String, data: String, consulta: int, veio := "") -> void: # no primeiro horário livre, sem passar do limite do dia
 	while true:
 		for h: String in tempo.horarios:
 			if visitas.all(func(v: Dictionary) -> bool: return v.data != data or v.hora != minutos(h)):
-				visitas.append({"id": id, "data": data, "hora": minutos(h), "consulta": consulta, "feita": false})
+				visitas.append({"id": id, "data": data, "hora": minutos(h), "consulta": consulta, "feita": false}.merged({"veio": veio} if veio else {}))
 				return
 		data = util(somar(data, 1))
 
@@ -268,9 +284,12 @@ func fechar_ubs() -> int: # devolve quantos dias passaram até o próximo com ge
 	var amanha := util(somar(hoje, 1))
 	for v: Dictionary in pendentes():
 		visitas.erase(v)
-		_marcar(v.id, amanha, int(v.consulta))
+		_marcar(v.id, amanha, int(v.consulta), v.get("veio", ""))
 		prestigio = maxi(prestigio - 1, 0) # veio e voltou para casa sem atendimento
 	prestigio = maxi(prestigio - farmacia.fechar_dia(hoje), 0) # foi para casa sem o remédio
+	for r: Dictionary in bandeja().duplicate(): # um resultado grave que ninguém resolveu, de quem não tem volta
+		if r.volta == "" and _era_urgente(r):
+			_vem_sozinha(r.id, [amanha, somar(r.chega, ESQUECIDO)].max())
 	var futuras := proximas()
 	var resultado := _proximo_resultado()
 	hoje = futuras[0].data if futuras else amanha

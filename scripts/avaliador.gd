@@ -10,6 +10,10 @@ const PENA := 0.35 # cada conduta a evitar tira isto da parte de plano
 const PENA_DA_RECEITA := 0.12 # cada remédio certo escrito de um jeito que não funciona
 const DESFECHO := {"melhor": 3, "igual": 0, "pior": -3}
 const BOA := 70
+const OUTRA_ORIGEM := { # para a resposta que o caso não comenta
+	"passei": "Nada do que você receitou explica esta volta.", "sem_fim": "Não havia remédio correndo sem data.", "faltou_remedio": "Não foi remédio que faltou.",
+	"exame": "Nenhum exame, feito ou esquecido, mudaria isto.", "pergunta": "Mais uma pergunta, naquele dia, não mudaria isto.", "explicar": "Explicar melhor não mudaria isto.",
+	"volta": "Marcar volta teria mostrado isto antes. Não teria evitado.", "curso": "A doença tem o curso dela, mas desta vez houve uma causa que dava para evitar."}
 const ACERTOU := {"chamar": "Ligar quando o resultado chegou: %s", "repetir": "Pedir outra coleta: %s", "hospital": "Mandar para o hospital assim que chegou: %s"}
 
 static func avaliar(f: Ficha, conduta: Dictionary) -> Dictionary:
@@ -53,6 +57,10 @@ static func avaliar(f: Ficha, conduta: Dictionary) -> Dictionary:
 		linhas.append("DESFECHO")
 		linhas.append({"melhor": "- A pessoa voltou melhor.", "igual": "- A pessoa voltou sem grande mudança.", "pior": "- A pessoa voltou pior."}[f.caso.desfecho] + " Isso não prova que a conduta anterior estava certa ou errada: uma pessoa só não é um ensaio clínico.")
 		linhas.append("")
+	if f.caso.has("origem"):
+		linhas.append("DE ONDE VEIO ESTA VOLTA")
+		linhas.append_array(_origens(f, conduta).map(func(o: Dictionary) -> String: return "- %s: %s. %s" % ["Faltou ver" if o.estado == "esquecida" else "Você respondeu", o.nome.to_lower(), o.texto]))
+		linhas.append("")
 	if a.has("nota"):
 		linhas.append(a.nota)
 		linhas.append("")
@@ -69,6 +77,10 @@ static func _mapa(a: Dictionary, f: Ficha, c: Dictionary, notas: Dictionary, t: 
 		m.resumos[k] = " ".join(t[k])
 	if f.retorno():
 		m.desfecho = f.caso.desfecho
+	if f.caso.has("origem"):
+		m.caminho = _caminho(f)
+		m.origens = _origens(f, c)
+		m.origem = f.caso.origem.texto
 	for h: Dictionary in m.hipoteses: # sem mapa no caso, as linhas só dizem que o achado ajuda a decidir
 		var pesos: Array = a.get("mapa", {}).get(h.nome, [])
 		if not a.has("mapa"):
@@ -90,6 +102,35 @@ static func _mapa(a: Dictionary, f: Ficha, c: Dictionary, notas: Dictionary, t: 
 		if Regra.vale(i.quando, c, f.perguntas):
 			m.itens.append({"tipo": "evitar", "bloco": "plano", "texto": i.texto, "porque": i.porque})
 	return m
+
+static func _origens(f: Ficha, c: Dictionary) -> Array: # o que você respondeu a "de onde veio esta volta", comentado: [{nome, estado, texto}]
+	var o: Dictionary = f.caso.origem
+	var nomes: Dictionary = Ficha.ler("res://dados/condutas.json").origens
+	var suas: Array = c.get("origem", [])
+	var saida := suas.map(func(x: String) -> Dictionary: return {"nome": nomes[x], "estado": "certa" if x in o.certas else "parcial" if x in o.aceita else "errada", "texto": o.texto if x in o.certas else o.porque.get(x, OUTRA_ORIGEM[x])})
+	return saida + o.certas.filter(func(x: String) -> bool: return x not in suas).map(func(x: String) -> Dictionary: return {"nome": nomes[x], "estado": "esquecida", "texto": o.texto})
+
+static func _caminho(f: Ficha) -> Array: # o que se fez em cada consulta até hoje, com o que trouxe a pessoa de volta em destaque
+	var o: Dictionary = f.caso.origem
+	var saida := []
+	for n in range(1, f.numero):
+		var c := f._conduta_de(n)
+		var data := f._data_de(n)
+		var ate: String = f._data_de(n + 1) if n + 1 < f.numero else f.data
+		var solta := int(c.get("retorno", 0)) == 0
+		var itens := []
+		for par: Array in [[c.get("remedios", {}).keys(), "plano"], [c.get("em_uso", {}).keys().filter(func(r: String) -> bool: return c.em_uso[r] != "Manter"), "plano"], [c.get("exames", []), "exames"], [c.get("cuidados", []), "seguranca"]]:
+			for x: String in par[0]:
+				var nome: String = "%s: %s" % [c.em_uso[x], x.to_lower()] if x not in c.get("remedios", {}) and c.get("em_uso", {}).has(x) else x
+				itens.append({"nome": nome, "icone": par[1], "estado": "evitar" if x in o.fez else "extra", "texto": ("Tem a ver com a volta de hoje. " + o.texto) if x in o.fez else "Foi em %s." % Agenda.curta(data)})
+		if n == f.numero - 1: # o que ficou de fora na última vez
+			for x: String in o.faltou:
+				if x != "Retorno marcado" and range(1, f.numero).all(func(k: int) -> bool: return x not in f._conduta_de(k).get("cuidados", []) + f._conduta_de(k).get("exames", [])):
+					itens.append({"nome": x, "icone": "interrogacao", "estado": "faltou", "texto": "Ficou de fora. " + o.texto})
+		itens.append({"nome": "Sem volta marcada" if solta else "Volta em %d dias" % c.retorno, "icone": "agenda", "estado": "evitar" if solta and "Retorno marcado" in o.faltou else "extra",
+			"texto": ("Tem a ver com a volta de hoje. " + o.texto) if solta and "Retorno marcado" in o.faltou else "Saiu sem data para voltar." if solta else "Saiu com data para voltar."})
+		saida.append({"data": data, "dias": Agenda.entre(data, ate), "marcada": not solta, "itens": itens})
+	return saida + [{"data": f.data, "dias": 0, "marcada": true, "itens": []}]
 
 static func _receitas(f: Ficha, c: Dictionary) -> Array: # a folha corrigida: [{nome, titulo, frase, certo, falhas: [{titulo, porque, grave}]}]
 	var saida := []

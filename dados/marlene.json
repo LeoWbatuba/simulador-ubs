@@ -1627,6 +1627,931 @@
     },
     "versoes": [
       {
+        "nome": "parou_porque_melhorou",
+        "quando": {
+          "sem_volta": 130,
+          "depois_de": [
+            "isrs_boa",
+            "isrs_parcial"
+          ],
+          "sem_cuidado": [
+            "Combinar o prazo do tratamento"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Fiquei boa e parei o remédio. Achei que tinha acabado."
+          ],
+          [
+            "choro",
+            "Faz um mês que eu não vou ao coral."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "m_desde",
+            "rotulo": "Desde quando",
+            "curto": "Desde quando?",
+            "pergunta": "Quando isso começou?",
+            "outras": [
+              [
+                "O começo",
+                "E isso vem desde quando?"
+              ],
+              [
+                "Primeiro dia",
+                "Lembra do primeiro dia?"
+              ]
+            ]
+          },
+          {
+            "id": "m_tomando",
+            "rotulo": "O que toma hoje",
+            "curto": "Remédios de hoje",
+            "pergunta": "O que está tomando hoje?",
+            "outras": [
+              [
+                "Tomando algo?",
+                "Está tomando alguma coisa, com ou sem receita?"
+              ],
+              [
+                "O que tem em casa",
+                "Que remédio anda tomando em casa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_parou",
+            "rotulo": "O que parou ou trocou",
+            "curto": "Parou algum?",
+            "pergunta": "Parou ou trocou algum remédio desde a última vez?",
+            "outras": [
+              [
+                "Trocou algum?",
+                "De lá para cá, algum remédio mudou?"
+              ],
+              [
+                "Largou algum?",
+                "Deixou de tomar alguma coisa nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_lugar",
+            "rotulo": "Outros serviços",
+            "curto": "Foi a outro lugar?",
+            "pergunta": "Passou em outro lugar nesse tempo?",
+            "outras": [
+              [
+                "Outro médico?",
+                "Alguém mais viu isso antes de mim?"
+              ],
+              [
+                "Pronto-socorro?",
+                "Precisou de pronto-socorro ou de farmácia nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_antes",
+            "rotulo": "Já sentiu antes",
+            "curto": "Já teve isso?",
+            "pergunta": "Já tinha sentido isso antes?",
+            "outras": [
+              [
+                "Igual a antes?",
+                "É igual a alguma coisa que já teve?"
+              ],
+              [
+                "Primeira vez?",
+                "É a primeira vez que acontece?"
+              ]
+            ]
+          },
+          {
+            "id": "m_corpo",
+            "rotulo": "O resto do corpo",
+            "curto": "E o resto?",
+            "pergunta": "Mais alguma coisa mudou no corpo?",
+            "outras": [
+              [
+                "O corpo todo",
+                "Febre, peso, sangue, fezes: alguma coisa mudou?"
+              ],
+              [
+                "Outra coisa?",
+                "Notou mais alguma coisa diferente no corpo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_reacao",
+            "rotulo": "Reação a remédio",
+            "curto": "Reação a remédio",
+            "pergunta": "Algum remédio já fez mal?",
+            "outras": [
+              [
+                "Alergia?",
+                "Já teve alergia a algum remédio?"
+              ],
+              [
+                "Já passou mal?",
+                "Já passou mal com remédio ou injeção?"
+              ]
+            ]
+          },
+          {
+            "id": "m_dito",
+            "rotulo": "O que ficou combinado",
+            "curto": "O combinado",
+            "pergunta": "O que lembra do que ficou combinado aqui?",
+            "outras": [
+              [
+                "Da última vez",
+                "Da última vez, o que ficou combinado?"
+              ],
+              [
+                "O que eu disse",
+                "O que ficou na cabeça da nossa última conversa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_vida",
+            "rotulo": "No dia a dia",
+            "curto": "E o dia a dia?",
+            "pergunta": "Como isso atrapalha o dia?",
+            "outras": [
+              [
+                "O que mudou",
+                "O que deixou de fazer por causa disso?"
+              ],
+              [
+                "Em casa",
+                "Como ficou a vida em casa com isso?"
+              ]
+            ]
+          },
+          {
+            "id": "m_morte",
+            "rotulo": "Pensamentos de morte",
+            "curto": "Pensar em morrer",
+            "pergunta": "Às vezes quem sofre assim pensa em morrer. Isso já passou pela sua cabeça?",
+            "outras": [
+              [
+                "Vontade de viver",
+                "Teve dia de achar que não valia a pena viver?"
+              ],
+              [
+                "Pensar em morrer",
+                "E pensar em morrer, aconteceu?"
+              ]
+            ]
+          },
+          {
+            "id": "m_energia",
+            "rotulo": "Energia demais",
+            "curto": "Energia demais?",
+            "pergunta": "E o contrário: dias de energia demais, dormindo pouco sem sentir falta?",
+            "outras": [
+              [
+                "Dormir pouco",
+                "Teve noite de dormir quase nada e acordar com disposição de sobra?"
+              ],
+              [
+                "Acelerar",
+                "Teve semana de falar e fazer muito mais do que o normal?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "m_desde": [
+            "Parei logo depois da última consulta. Fiquei bem uns dois meses.",
+            "neutro"
+          ],
+          "m_tomando": [
+            "Nada.",
+            "neutro"
+          ],
+          "m_parou": [
+            "O da tristeza. Estava boa. Para que tomar?",
+            "neutro"
+          ],
+          "m_lugar": [
+            "Não. Tive vergonha de voltar.",
+            "baixo"
+          ],
+          "m_antes": [
+            "É igual à outra vez. Três da manhã, olhando o teto.",
+            "baixo"
+          ],
+          "m_corpo": [
+            "A blusa do coral está larga. A comida não tem gosto.",
+            "baixo"
+          ],
+          "m_reacao": [
+            "Não.",
+            "neutro"
+          ],
+          "m_dito": [
+            "Que eu estava melhorando. Até quando tomar, eu não sei.",
+            "neutro"
+          ],
+          "m_vida": [
+            "Vou trabalhar, volto e deito.",
+            "baixo"
+          ],
+          "m_morte": [
+            "De madrugada, às vezes. Queria não acordar. Fazer alguma coisa, não.",
+            "choro"
+          ],
+          "m_energia": [
+            "Energia? Quem me dera.",
+            "baixo"
+          ]
+        },
+        "criticas": {
+          "m_corpo": "o que mudou no corpo",
+          "m_parou": "o que parou ou trocou",
+          "m_tomando": "o que toma hoje",
+          "m_morte": "pensamentos de morte"
+        },
+        "origem": {
+          "certas": [
+            "explicar"
+          ],
+          "aceita": [
+            "faltou_remedio",
+            "volta"
+          ],
+          "texto": "Ela parou porque melhorou, que é o que quase todo mundo faz se ninguém disser o contrário. Faltou uma frase, no dia da boa notícia: o remédio segue por mais seis meses ou mais, e a gente para junto.",
+          "fez": [],
+          "faltou": [
+            "Combinar o prazo do tratamento"
+          ],
+          "porque": {
+            "curso": "A doença pode voltar com tudo feito certo. Aqui houve uma causa que dava para evitar.",
+            "faltou_remedio": "Faltou, sim: ela parou. Por trás há uma frase que ninguém disse.",
+            "volta": "Também. Numa volta em dois ou três meses, ela contaria que parou.",
+            "passei": "O remédio funcionou. O que falhou foi a saída dele."
+          }
+        },
+        "avaliacao": {
+          "dados": [
+            "m_parou",
+            "m_morte",
+            "m_energia",
+            "m_desde",
+            "m_corpo"
+          ],
+          "principal": {
+            "Episódio depressivo": {
+              "vale": 1
+            }
+          },
+          "porque": "O mesmo quadro, dois meses depois de parar o que o segurava. Melhorar e terminar o tratamento são dias diferentes: as diretrizes pedem pelo menos seis meses de remédio depois da melhora, porque é aí que mais se recai.",
+          "seguranca": [
+            {
+              "texto": "perguntar sobre morte",
+              "porque": "Quem recai volta ao mesmo risco. A pergunta não planta a ideia.",
+              "quando": {
+                "perguntou": [
+                  "m_morte"
+                ]
+              }
+            },
+            {
+              "texto": "perguntar por energia demais",
+              "porque": "Vem antes de receitar o antidepressivo de novo.",
+              "quando": {
+                "perguntou": [
+                  "m_energia"
+                ]
+              }
+            },
+            {
+              "texto": "marcar retorno em até duas semanas",
+              "porque": "Recaída com pensamento de morte se revê cedo.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "retomar o que funcionou",
+              "porque": "Deu certo uma vez, na mesma pessoa.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Fluoxetina",
+                      "Sertralina"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Psicoterapia ou grupo"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "combinar até quando, desta vez",
+              "porque": "Escrito, e contado a partir do dia em que ela ficar boa.",
+              "quando": {
+                "cuidado": [
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "remédio para dormir",
+              "porque": "O sono volta quando a tristeza sair.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam",
+                  "Diazepam",
+                  "Zolpidem"
+                ]
+              }
+            }
+          ],
+          "diferenciais": {
+            "Transtorno bipolar": {
+              "porque": "Pergunta-se de novo a cada recaída, antes de voltar com o antidepressivo.",
+              "pista": [
+                "m_energia"
+              ]
+            },
+            "Hipotireoidismo": {
+              "porque": "Cansa, engorda e tira o ânimo. Se o TSH nunca foi pedido, é agora.",
+              "pista": [
+                "m_corpo"
+              ]
+            }
+          },
+          "dados_do_exame": [
+            "PHQ-9"
+          ]
+        },
+        "desfecho": "pior",
+        "parou": true,
+        "exame": {
+          "Estado geral": "Olhar baixo, casaco fechado. Orientada.",
+          "PHQ-9": "15 de 27. Interesse 2, humor 2, sono 3, cansaço 2, apetite 2, culpa 1, concentração 2, lentidão 0, morte 1."
+        },
+        "balanca": "Balança: peso 63 kg, altura 1,62 m, IMC 24,0 kg/m²"
+      },
+      {
+        "nome": "ensaio_na_quinta",
+        "quando": {
+          "depois_de": [
+            "parou_porque_melhorou",
+            "comecou_de_novo",
+            "na_cama_de_novo",
+            "ensaio_na_quinta"
+          ],
+          "tratamento": [
+            "Fluoxetina",
+            "Sertralina",
+            "Psicoterapia ou grupo"
+          ],
+          "dias_min": 28
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Tenho ensaio na quinta."
+          ],
+          [
+            "neutro",
+            "E o papel com a data de parar está na geladeira."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          },
+          {
+            "id": "v_morte",
+            "rotulo": "Pensamentos de morte",
+            "curto": "Pensar em morrer",
+            "pergunta": "E os pensamentos de morte, têm aparecido?",
+            "outras": [
+              [
+                "Quando pesa",
+                "Quando pesa demais, pensa em morrer?"
+              ],
+              [
+                "Vontade de viver",
+                "Teve dia de não querer acordar?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "Durmo até o despertador. Choro só no filme.",
+            "sorriso"
+          ],
+          "v_tomou": [
+            "Todo dia. Mesmo estando boa.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "v_morte": [
+            "Não penso mais.",
+            "neutro"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo",
+            "v_morte"
+          ],
+          "principal": {
+            "Episódio depressivo": {
+              "vale": 1
+            },
+            "Episódio depressivo remitido": {
+              "vale": 1
+            }
+          },
+          "porque": "Respondeu de novo. O dia de ficar boa é o começo da contagem, e não o fim.",
+          "seguranca": [
+            {
+              "texto": "perguntar sobre morte",
+              "porque": "Quem recai volta ao mesmo risco. A pergunta não planta a ideia.",
+              "quando": {
+                "perguntou": [
+                  "v_morte"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter o tratamento",
+              "porque": "Os seis meses começam agora.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "usa": [
+                      "Fluoxetina",
+                      "Sertralina"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Psicoterapia ou grupo"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "repetir até quando",
+              "porque": "Ela parou na hora boa da outra vez.",
+              "quando": {
+                "cuidado": [
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "parar porque melhorou",
+              "porque": "Foi assim que ela recaiu.",
+              "quando": {
+                "acao": {
+                  "Fluoxetina": [
+                    "Suspender"
+                  ],
+                  "Sertralina": [
+                    "Suspender"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "exame": {
+          "Estado geral": "Olhar presente, cantarola na porta. Orientada.",
+          "PHQ-9": "3 de 27. Interesse 0, humor 0, sono 1, cansaço 1, apetite 0, culpa 0, concentração 1, lentidão 0, morte 0."
+        }
+      },
+      {
+        "nome": "comecou_de_novo",
+        "quando": {
+          "depois_de": [
+            "parou_porque_melhorou",
+            "comecou_de_novo",
+            "na_cama_de_novo"
+          ],
+          "tratamento": [
+            "Fluoxetina",
+            "Sertralina",
+            "Psicoterapia ou grupo"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Comecei de novo. Ainda não senti diferença."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          },
+          {
+            "id": "v_morte",
+            "rotulo": "Pensamentos de morte",
+            "curto": "Pensar em morrer",
+            "pergunta": "E os pensamentos de morte, têm aparecido?",
+            "outras": [
+              [
+                "Quando pesa",
+                "Quando pesa demais, pensa em morrer?"
+              ],
+              [
+                "Vontade de viver",
+                "Teve dia de não querer acordar?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "O sono melhorou um dedo.",
+            "neutro"
+          ],
+          "v_tomou": [
+            "Direitinho.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Um enjoo. Já conheço, passa.",
+            "neutro"
+          ],
+          "v_morte": [
+            "Menos. Mas ainda vem.",
+            "baixo"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo",
+            "v_morte"
+          ],
+          "principal": {
+            "Episódio depressivo": {
+              "vale": 1
+            }
+          },
+          "porque": "Ainda é cedo. Da outra vez também levou semanas.",
+          "seguranca": [
+            {
+              "texto": "perguntar sobre morte",
+              "porque": "Quem recai volta ao mesmo risco. A pergunta não planta a ideia.",
+              "quando": {
+                "perguntou": [
+                  "v_morte"
+                ]
+              }
+            },
+            {
+              "texto": "marcar retorno em até quatro semanas",
+              "porque": "A resposta se julga entre quatro e oito semanas.",
+              "quando": {
+                "retorno_max": 28
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter o tratamento",
+              "porque": "Trocar agora seria começar do zero.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "usa": [
+                      "Fluoxetina",
+                      "Sertralina"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Psicoterapia ou grupo"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "combinar até quando",
+              "porque": "Se ainda não foi escrito.",
+              "quando": {
+                "cuidado": [
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            }
+          ],
+          "evitar": []
+        },
+        "exame": {
+          "PHQ-9": "13 de 27. Interesse 2, humor 2, sono 2, cansaço 2, apetite 1, culpa 1, concentração 2, lentidão 0, morte 1."
+        }
+      },
+      {
+        "nome": "na_cama_de_novo",
+        "quando": {
+          "depois_de": [
+            "parou_porque_melhorou",
+            "na_cama_de_novo"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Faltei a semana inteira. Minha filha é que marcou."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          },
+          {
+            "id": "v_morte",
+            "rotulo": "Pensamentos de morte",
+            "curto": "Pensar em morrer",
+            "pergunta": "E os pensamentos de morte, têm aparecido?",
+            "outras": [
+              [
+                "Quando pesa",
+                "Quando pesa demais, pensa em morrer?"
+              ],
+              [
+                "Vontade de viver",
+                "Teve dia de não querer acordar?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "Pior. Não levanto antes do meio-dia.",
+            "choro"
+          ],
+          "v_tomou": [
+            "Nada.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "v_morte": [
+            "Penso. Plano, não tenho.",
+            "choro"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo",
+            "v_morte"
+          ],
+          "principal": {
+            "Episódio depressivo": {
+              "vale": 1
+            }
+          },
+          "porque": "Sem tratamento, a recaída seguiu.",
+          "seguranca": [
+            {
+              "texto": "perguntar sobre morte",
+              "porque": "Quem recai volta ao mesmo risco. A pergunta não planta a ideia.",
+              "quando": {
+                "perguntou": [
+                  "v_morte"
+                ]
+              }
+            },
+            {
+              "texto": "plano de segurança e família por perto",
+              "porque": "Pensa em morrer e está piorando.",
+              "quando": {
+                "cuidado": [
+                  "Plano de segurança",
+                  "Envolver alguém da família"
+                ]
+              }
+            },
+            {
+              "texto": "marcar retorno em até uma semana",
+              "porque": "Está piorando.",
+              "quando": {
+                "retorno_max": 7
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "tratar",
+              "porque": "O que funcionou uma vez.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Fluoxetina",
+                      "Sertralina"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Psicoterapia ou grupo"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "evitar": []
+        },
+        "exame": {
+          "Estado geral": "Cabelo preso às pressas, fala baixa. Orientada.",
+          "PHQ-9": "17 de 27. Interesse 3, humor 2, sono 3, cansaço 2, apetite 2, culpa 2, concentração 2, lentidão 0, morte 1."
+        },
+        "balanca": "Balança: peso 62 kg, altura 1,62 m, IMC 23,6 kg/m²"
+      },
+      {
         "nome": "nos_dias_ruins",
         "quando": {
           "leitura": {

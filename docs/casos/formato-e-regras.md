@@ -129,6 +129,11 @@ Em `dados/condutas.json`, cada exame tem um `grupo`, que é o título que abre e
 | `retoma` | Remédios que a pessoa voltou a tomar por conta própria ou no hospital, mesmo suspensos por quem joga. |
 | `pressa`, `amostra` | O que se deve fazer quando um resultado chega. Está em [Os exames que demoram](exames.md) |
 | `traje` | O desenho com que ela aparece nesse dia, no lugar do da chegada. Fica em `gerador/trajes.py`. |
+| `nao_vem` | Sem volta marcada, ela não aparece por conta própria: sarou, ou não tem por que vir. |
+| `calada` | A própria fala já diz por que veio, e a frase de quem veio sem hora não entra. |
+| `perguntas` | As perguntas desta volta, no lugar das do paciente. Quem volta meses depois usa isto, em [Quem volta meses depois](voltas-tardias.md). |
+| `origem` | De onde veio a volta: `certas` e `aceita` (nomes de `origens`, em `dados/condutas.json`), `texto`, `porque` de cada resposta, e o que aparece em vermelho (`fez`) ou tracejado (`faltou`) na linha do tempo. |
+| `colhe` | `{exame: resultado}`: o que vem se o exame for pedido **nesta** consulta. Em `exames` fica o que ela já trouxe. |
 | `maos`, `reflexos` | O exame inteiro daquele dia. **Ausente, está como na chegada**; quem sarou precisa de `{}`. |
 | `receita` | Que uso de um remédio vale daqui para a frente, no lugar do da primeira consulta. Sai de `POR`, em `gerador/receitas.py`. |
 | `papel` | O que ela responde a “Deu para entender a receita?”. Sem isso, a resposta sai da leitura do que você escreveu. |
@@ -155,6 +160,9 @@ Em `dados/condutas.json`, cada exame tem um `grupo`, que é o título que abre e
 | `retorno_max` | O retorno foi marcado para no máximo tantos dias |
 | `passou_min`, `passou_max` | Dias que de fato se passaram |
 | `depois_de` | A versão em que ela veio da última vez |
+| `sem_volta` | Saiu sem retorno marcado há tantos dias ou mais. Acontece uma vez só |
+| `segue` | Quem já estava numa dessas versões continua nesta |
+| `ja_receitou`, `nunca_receitou` | Algum da lista já foi receitado em qualquer consulta, ou nenhum foi |
 | `primeira` | Só no primeiro retorno |
 | `vinculo_max` | O vínculo não passa disso |
 | `qualquer` | Lista de condições: basta uma |

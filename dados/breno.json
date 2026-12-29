@@ -411,6 +411,7 @@
                 "Nitrofurantoína",
                 "Sulfametoxazol com trimetoprima",
                 "Miconazol vaginal",
+                "Aciclovir",
                 "Omeprazol",
                 "Flunarizina"
               ]
@@ -725,6 +726,7 @@
                       "Nitrofurantoína",
                       "Sulfametoxazol com trimetoprima",
                       "Miconazol vaginal",
+                      "Aciclovir",
                       "Omeprazol",
                       "Flunarizina"
                     ]
@@ -847,7 +849,8 @@
           },
           "porque": "Seguiu o prazo esperado. O tratamento foi ele saber quanto tempo ia durar."
         },
-        "demora": 10
+        "demora": 10,
+        "calada": true
       }
     ],
     "perguntas": [

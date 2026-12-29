@@ -536,6 +536,615 @@
     },
     "versoes": [
       {
+        "nome": "de_novo_igual",
+        "quando": {
+          "sem_volta": 120,
+          "ja_receitou": [
+            "Fosfomicina",
+            "Nitrofurantoína",
+            "Sulfametoxazol com trimetoprima",
+            "Cefalexina",
+            "Ciprofloxacino"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "De novo. Igualzinho."
+          ],
+          [
+            "neutro",
+            "Bebi água, fui ao banheiro depois, fiz tudo. O que eu fiz de errado?"
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "m_desde",
+            "rotulo": "Desde quando",
+            "curto": "Desde quando?",
+            "pergunta": "Quando isso começou?",
+            "outras": [
+              [
+                "O começo",
+                "E isso vem desde quando?"
+              ],
+              [
+                "Primeiro dia",
+                "Lembra do primeiro dia?"
+              ]
+            ]
+          },
+          {
+            "id": "m_tomando",
+            "rotulo": "O que toma hoje",
+            "curto": "Remédios de hoje",
+            "pergunta": "O que está tomando hoje?",
+            "outras": [
+              [
+                "Tomando algo?",
+                "Está tomando alguma coisa, com ou sem receita?"
+              ],
+              [
+                "O que tem em casa",
+                "Que remédio anda tomando em casa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_parou",
+            "rotulo": "O que parou ou trocou",
+            "curto": "Parou algum?",
+            "pergunta": "Parou ou trocou algum remédio desde a última vez?",
+            "outras": [
+              [
+                "Trocou algum?",
+                "De lá para cá, algum remédio mudou?"
+              ],
+              [
+                "Largou algum?",
+                "Deixou de tomar alguma coisa nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_lugar",
+            "rotulo": "Outros serviços",
+            "curto": "Foi a outro lugar?",
+            "pergunta": "Passou em outro lugar nesse tempo?",
+            "outras": [
+              [
+                "Outro médico?",
+                "Alguém mais viu isso antes de mim?"
+              ],
+              [
+                "Pronto-socorro?",
+                "Precisou de pronto-socorro ou de farmácia nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_antes",
+            "rotulo": "Já sentiu antes",
+            "curto": "Já teve isso?",
+            "pergunta": "Já tinha sentido isso antes?",
+            "outras": [
+              [
+                "Igual a antes?",
+                "É igual a alguma coisa que já teve?"
+              ],
+              [
+                "Primeira vez?",
+                "É a primeira vez que acontece?"
+              ]
+            ]
+          },
+          {
+            "id": "m_corpo",
+            "rotulo": "O resto do corpo",
+            "curto": "E o resto?",
+            "pergunta": "Mais alguma coisa mudou no corpo?",
+            "outras": [
+              [
+                "O corpo todo",
+                "Febre, peso, sangue, fezes: alguma coisa mudou?"
+              ],
+              [
+                "Outra coisa?",
+                "Notou mais alguma coisa diferente no corpo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_reacao",
+            "rotulo": "Reação a remédio",
+            "curto": "Reação a remédio",
+            "pergunta": "Algum remédio já fez mal?",
+            "outras": [
+              [
+                "Alergia?",
+                "Já teve alergia a algum remédio?"
+              ],
+              [
+                "Já passou mal?",
+                "Já passou mal com remédio ou injeção?"
+              ]
+            ]
+          },
+          {
+            "id": "m_dito",
+            "rotulo": "O que ficou combinado",
+            "curto": "O combinado",
+            "pergunta": "O que lembra do que ficou combinado aqui?",
+            "outras": [
+              [
+                "Da última vez",
+                "Da última vez, o que ficou combinado?"
+              ],
+              [
+                "O que eu disse",
+                "O que ficou na cabeça da nossa última conversa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_vida",
+            "rotulo": "No dia a dia",
+            "curto": "E o dia a dia?",
+            "pergunta": "Como isso atrapalha o dia?",
+            "outras": [
+              [
+                "O que mudou",
+                "O que deixou de fazer por causa disso?"
+              ],
+              [
+                "Em casa",
+                "Como ficou a vida em casa com isso?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "m_desde": [
+            "Desde ontem à noite.",
+            "neutro"
+          ],
+          "m_tomando": [
+            "Nada.",
+            "neutro"
+          ],
+          "m_parou": [
+            "Não.",
+            "neutro"
+          ],
+          "m_lugar": [
+            "Não.",
+            "neutro"
+          ],
+          "m_antes": [
+            "A terceira. Uma faz tempo, a que você tratou, e esta.",
+            "neutro"
+          ],
+          "m_corpo": [
+            "Febre, não. Corrimento, não. E o DIU segue lá.",
+            "neutro"
+          ],
+          "m_reacao": [
+            "Não.",
+            "neutro"
+          ],
+          "m_dito": [
+            "Tomar até o fim. Tomei.",
+            "neutro"
+          ],
+          "m_vida": [
+            "O banheiro continua por escala.",
+            "baixo"
+          ]
+        },
+        "criticas": {
+          "m_corpo": "o que mudou no corpo",
+          "m_parou": "o que parou ou trocou",
+          "m_tomando": "o que toma hoje"
+        },
+        "origem": {
+          "certas": [
+            "curso"
+          ],
+          "aceita": [],
+          "texto": "A infecção passada foi tratada e sarou. Esta é outra. Cistite volta em mulheres saudáveis, e os hábitos que ela segue com culpa mudam muito pouco.",
+          "fez": [],
+          "faltou": [],
+          "porque": {
+            "faltou_remedio": "Se a primeira não tivesse sarado, ela teria voltado em dias, e não em meses.",
+            "passei": "O remédio fez o serviço dele. A bactéria veio do mesmo lugar de sempre: o intestino.",
+            "volta": "Marcar volta teria mostrado isto antes. Não teria evitado."
+          }
+        },
+        "avaliacao": {
+          "dados": [
+            "m_desde",
+            "m_tomando",
+            "m_parou",
+            "m_corpo",
+            "m_antes"
+          ],
+          "principal": {
+            "Infecção urinária": {
+              "vale": 1
+            }
+          },
+          "porque": "Ardor, urgência, sem febre nem corrimento: cistite outra vez. Num estudo com universitárias, 27 em cada 100 tiveram outra em seis meses, e beber água ou ir ao banheiro depois do sexo não separava quem repetia de quem não repetia.",
+          "seguranca": [
+            {
+              "texto": "perguntar o que mais mudou no corpo",
+              "porque": "É onde apareceria o que muda a pressa.",
+              "quando": {
+                "perguntou": [
+                  "m_corpo"
+                ]
+              }
+            },
+            {
+              "texto": "pedir a urocultura desta vez",
+              "porque": "Duas em menos de seis meses já se chama de repetição, e aí o exame orienta.",
+              "quando": {
+                "exame": [
+                  "Urocultura"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "fosfomicina ou nitrofurantoína",
+              "porque": "Funcionam na bexiga e poupam o resto.",
+              "quando": {
+                "remedio": [
+                  "Fosfomicina",
+                  "Nitrofurantoína"
+                ]
+              }
+            },
+            {
+              "texto": "tirar a culpa",
+              "porque": "Ela não fez nada errado. Dizer isso é tratamento.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "ciprofloxacino",
+              "porque": "Fica guardado para o rim.",
+              "quando": {
+                "remedio": [
+                  "Ciprofloxacino"
+                ]
+              }
+            },
+            {
+              "texto": "ultrassom",
+              "porque": "Duas cistites simples não pedem imagem.",
+              "quando": {
+                "exame": [
+                  "Ultrassom de abdome"
+                ]
+              }
+            }
+          ],
+          "diferenciais": {
+            "Pielonefrite": {
+              "porque": "Sem febre nem dor nas costas.",
+              "pista": [
+                "m_corpo"
+              ]
+            },
+            "Uretrite": {
+              "porque": "Sem corrimento. Se ardesse sem urgência, a pergunta sobre camisinha viria antes.",
+              "pista": [
+                "m_corpo"
+              ]
+            }
+          },
+          "dados_do_exame": [
+            "Abdome"
+          ]
+        },
+        "desfecho": "igual"
+      },
+      {
+        "nome": "nem_contei",
+        "quando": {
+          "depois_de": [
+            "de_novo_igual",
+            "na_porta",
+            "nem_contei"
+          ],
+          "remedio": [
+            "Fosfomicina",
+            "Nitrofurantoína",
+            "Sulfametoxazol com trimetoprima",
+            "Cefalexina",
+            "Ciprofloxacino"
+          ],
+          "segue": [
+            "nem_contei"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Um dia e meio. Nem contei as idas."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "Zero.",
+            "sorriso"
+          ],
+          "v_tomou": [
+            "Só o antibiótico.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo"
+          ],
+          "principal": {
+            "Infecção urinária": {
+              "vale": 1
+            }
+          },
+          "porque": "Sarou de novo.",
+          "seguranca": [
+            {
+              "texto": "perguntar o que apareceu de novo",
+              "porque": "Uma volta serve também para isso.",
+              "quando": {
+                "perguntou": [
+                  "v_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "combinar o que fazer na próxima",
+              "porque": "Se repetir, há como prevenir: a conversa é outra, e não urgente.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Combinar sinais para voltar antes",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "exame de urina de controle",
+              "porque": "Sem sintoma, não muda nada.",
+              "quando": {
+                "exame": [
+                  "Urocultura",
+                  "Exame de urina"
+                ]
+              }
+            }
+          ]
+        },
+        "abdome": [],
+        "exame": {
+          "Estado geral": "Bom estado geral, pernas esticadas.",
+          "Abdome": "Plano, macio, sem dor. O punho nas costas não dói.",
+          "Urina, testada na hora": "Fita sem alterações."
+        }
+      },
+      {
+        "nome": "na_porta",
+        "quando": {
+          "depois_de": [
+            "de_novo_igual",
+            "na_porta"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Fiquei na porta do banheiro o turno inteiro."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "Arde igual.",
+            "baixo"
+          ],
+          "v_tomou": [
+            "Água. Muita água.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Febre, ainda não.",
+            "neutro"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo"
+          ],
+          "principal": {
+            "Infecção urinária": {
+              "vale": 1
+            }
+          },
+          "porque": "Uma parte das cistites sara sozinha. A dela, não.",
+          "seguranca": [
+            {
+              "texto": "perguntar o que apareceu de novo",
+              "porque": "Uma volta serve também para isso.",
+              "quando": {
+                "perguntou": [
+                  "v_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "fosfomicina ou nitrofurantoína",
+              "porque": "Tratar agora.",
+              "quando": {
+                "remedio": [
+                  "Fosfomicina",
+                  "Nitrofurantoína"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "ciprofloxacino",
+              "porque": "Fica guardado para o rim.",
+              "quando": {
+                "remedio": [
+                  "Ciprofloxacino"
+                ]
+              }
+            }
+          ],
+          "diferenciais": {
+            "Pielonefrite": {
+              "porque": "Sem febre, por enquanto.",
+              "pista": [
+                "v_novo"
+              ]
+            }
+          }
+        }
+      },
+      {
         "exame": {
           "Estado geral": "Pernas cruzadas, olheiras.",
           "Urina, testada na hora": "Leucócitos e sangue presentes. Nitrito negativo."
@@ -876,7 +1485,8 @@
           "Abdome": "Plano, macio, sem dor. O punho nas costas não dói.",
           "Urina, testada na hora": "Fita sem alterações."
         },
-        "abdome": []
+        "abdome": [],
+        "nao_vem": true
       },
       {
         "nome": "o_do_dente",

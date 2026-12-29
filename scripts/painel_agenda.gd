@@ -35,11 +35,12 @@ func _recado() -> String:
 	return "Ninguém na sala de espera ainda."
 
 func _hoje() -> void:
-	var lista := coluna(Rect2(10, 55, 386 if agenda.de_hoje().size() <= 5 else 388, 284))
+	var hoje := agenda.marcadas(agenda.de_hoje())
+	var lista := coluna(Rect2(10, 55, 386 if hoje.size() <= 5 else 388, 284))
 	lista.add_theme_constant_override("separation", 1)
-	for v: Dictionary in agenda.de_hoje():
+	for v: Dictionary in hoje:
 		_visita(v, lista)
-	if agenda.de_hoje().is_empty():
+	if hoje.is_empty():
 		linha("Ninguém marcado para hoje.", lista)
 
 func _visita(v: Dictionary, lista: Node) -> void:
@@ -66,7 +67,7 @@ func _visita(v: Dictionary, lista: Node) -> void:
 	else:
 		var chegou: bool = v in agenda.esperando()
 		icone("certo" if chegou else "casa", Vector2(292, 20))
-		rotulo("Chegou" if chegou else "Vai chegar", Vector2(310, 20)).add_theme_color_override("font_color", TINTA if chegou else APAGADO)
+		rotulo("Sem hora" if v.get("veio", "") == "sozinha" else "Chegou" if chegou else "Vai chegar", Vector2(310, 20)).add_theme_color_override("font_color", TINTA if chegou else APAGADO)
 	corpo = null
 
 func _confianca(v: Dictionary) -> String:
@@ -93,7 +94,7 @@ func _ao_lado() -> void:
 		b.icon = load("res://arte/icones/casa.png")
 	linha("Próximos dias", lista, TITULO)
 	var dias := {}
-	for v: Dictionary in agenda.proximas():
+	for v: Dictionary in agenda.marcadas(agenda.proximas()):
 		dias[v.data] = dias.get(v.data, []) + [v.id]
 	for data: String in dias:
 		var h := HBoxContainer.new()

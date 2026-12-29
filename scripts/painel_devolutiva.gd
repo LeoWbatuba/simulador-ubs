@@ -50,18 +50,22 @@ func _ready() -> void:
 	corpo.add_child(conteudo)
 	var x := 76.0
 	var m: Dictionary = devolutiva.mapa
-	for a: Array in [["Raciocínio", "diagnostico", 104, _raciocinio], ["Conduta", "plano", 82, _conduta]] + ([["Receita", "prontuario", 82, _receita]] if m.get("receita", []) else []) + ([["Resultados", "bandeja", 103, _resultados]] if m.get("resultados", []) else []):
-		var b := _aba(a[0], a[1], x, a[2], a[3])
+	var veio: bool = m.has("caminho") # voltou meses depois: a linha do tempo abre primeiro, e as abas de papel ficam só no desenho
+	for a: Array in ([["O caminho", "historico", 98, _caminho]] if veio else []) + [["Raciocínio", "diagnostico", 104, _raciocinio], ["Conduta", "plano", 82, _conduta]] + ([["Receita", "prontuario", 82, _receita]] if m.get("receita", []) else []) + ([["Resultados", "bandeja", 103, _resultados]] if m.get("resultados", []) else []):
+		var estreita: bool = veio and a[0] in ["Receita", "Resultados"]
+		var b := _aba("" if estreita else a[0], a[1], x, 29 if estreita else a[2], a[3])
 		abas[a[0]] = b
-		x += a[2] + 3
-	var curto: bool = m.get("resultados", []) and m.get("receita", []) # com as quatro abas, estas ficam só no desenho
+		x += (29 if estreita else a[2]) + 3
+	var curto: bool = veio or (m.get("resultados", []) and m.get("receita", [])) # com quatro abas, estas ficam só no desenho
 	if m.nota != "":
 		_aba("" if curto else "Nota", "nota", x, 29 if curto else 66, _dizer.bind("Nota", m.nota))
 		x += 32 if curto else 69
 	if m.comparar:
 		_aba("" if curto else "Comparar", "comparar", x, 29 if curto else 90, _dizer.bind("Comparar", " ".join(m.comparar)))
 	botao("Continuar", Rect2(522, 80, 94, 26), fechar)
-	if m.hipoteses:
+	if veio:
+		_caminho()
+	elif m.hipoteses:
 		_raciocinio()
 	else:
 		_conduta()
@@ -115,6 +119,36 @@ func _limpar(aba: String) -> void:
 	for a: String in abas:
 		abas[a].add_theme_stylebox_override("normal", caixa(Color("8fcbbd") if a == aba else Color("dfe6ea"), 2))
 	conteudo.queue_redraw()
+
+# ---------- aba do caminho: de onde veio a volta de hoje
+func _caminho() -> void:
+	_limpar("O caminho")
+	var m: Dictionary = devolutiva.mapa
+	var rolagem := ScrollContainer.new()
+	rolagem.position = Vector2(8, 110)
+	rolagem.size = Vector2(608, 171)
+	rolagem.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	conteudo.add_child(rolagem)
+	var tempo := LinhaDoTempo.new()
+	rolagem.add_child(tempo)
+	tempo.montar(m.caminho, rolagem.size)
+	var n := 0
+	for i in m.caminho.size():
+		var v := coluna(tempo.area_da_coluna(i), tempo)
+		var hoje: bool = i == m.caminho.size() - 1
+		for x: Dictionary in m.origens if hoje else m.caminho[i].itens:
+			var id := "item:%d" % n
+			n += 1
+			var c := _cartao(id, x.nome, x.estado, Rect2(0, 0, 134, 22), v)
+			if x.has("icone"):
+				c.icone = load("res://arte/icones/%s.png" % x.icone)
+			c.custom_minimum_size.y = c.altura(134)
+			c.pressed.connect(_acender.bind(id, {"nome": x.nome, "texto": x.texto}))
+	_escrever("De onde veio esta volta", m.origem)
+	if m.caminho.size() * LinhaDoTempo.LARGURA > rolagem.size.x: # muitas consultas: começa pelo fim
+		await get_tree().process_frame
+		if is_instance_valid(rolagem):
+			rolagem.scroll_horizontal = 10000
 
 # ---------- aba do raciocínio
 func _raciocinio() -> void:

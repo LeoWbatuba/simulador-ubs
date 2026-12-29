@@ -527,6 +527,683 @@
     },
     "versoes": [
       {
+        "nome": "descasca_a_mao",
+        "quando": {
+          "sem_volta": 70,
+          "sem_exame": [
+            "Teste rápido de sífilis"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Minha mão está descascando."
+          ],
+          [
+            "neutro",
+            "Não coça e não dói. Só que assusta o cliente."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "m_desde",
+            "rotulo": "Desde quando",
+            "curto": "Desde quando?",
+            "pergunta": "Quando isso começou?",
+            "outras": [
+              [
+                "O começo",
+                "E isso vem desde quando?"
+              ],
+              [
+                "Primeiro dia",
+                "Lembra do primeiro dia?"
+              ]
+            ]
+          },
+          {
+            "id": "m_tomando",
+            "rotulo": "O que toma hoje",
+            "curto": "Remédios de hoje",
+            "pergunta": "O que está tomando hoje?",
+            "outras": [
+              [
+                "Tomando algo?",
+                "Está tomando alguma coisa, com ou sem receita?"
+              ],
+              [
+                "O que tem em casa",
+                "Que remédio anda tomando em casa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_parou",
+            "rotulo": "O que parou ou trocou",
+            "curto": "Parou algum?",
+            "pergunta": "Parou ou trocou algum remédio desde a última vez?",
+            "outras": [
+              [
+                "Trocou algum?",
+                "De lá para cá, algum remédio mudou?"
+              ],
+              [
+                "Largou algum?",
+                "Deixou de tomar alguma coisa nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_lugar",
+            "rotulo": "Outros serviços",
+            "curto": "Foi a outro lugar?",
+            "pergunta": "Passou em outro lugar nesse tempo?",
+            "outras": [
+              [
+                "Outro médico?",
+                "Alguém mais viu isso antes de mim?"
+              ],
+              [
+                "Pronto-socorro?",
+                "Precisou de pronto-socorro ou de farmácia nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_antes",
+            "rotulo": "Já sentiu antes",
+            "curto": "Já teve isso?",
+            "pergunta": "Já tinha sentido isso antes?",
+            "outras": [
+              [
+                "Igual a antes?",
+                "É igual a alguma coisa que já teve?"
+              ],
+              [
+                "Primeira vez?",
+                "É a primeira vez que acontece?"
+              ]
+            ]
+          },
+          {
+            "id": "m_corpo",
+            "rotulo": "O resto do corpo",
+            "curto": "E o resto?",
+            "pergunta": "Mais alguma coisa mudou no corpo?",
+            "outras": [
+              [
+                "O corpo todo",
+                "Febre, peso, sangue, fezes: alguma coisa mudou?"
+              ],
+              [
+                "Outra coisa?",
+                "Notou mais alguma coisa diferente no corpo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_reacao",
+            "rotulo": "Reação a remédio",
+            "curto": "Reação a remédio",
+            "pergunta": "Algum remédio já fez mal?",
+            "outras": [
+              [
+                "Alergia?",
+                "Já teve alergia a algum remédio?"
+              ],
+              [
+                "Já passou mal?",
+                "Já passou mal com remédio ou injeção?"
+              ]
+            ]
+          },
+          {
+            "id": "m_dito",
+            "rotulo": "O que ficou combinado",
+            "curto": "O combinado",
+            "pergunta": "O que lembra do que ficou combinado aqui?",
+            "outras": [
+              [
+                "Da última vez",
+                "Da última vez, o que ficou combinado?"
+              ],
+              [
+                "O que eu disse",
+                "O que ficou na cabeça da nossa última conversa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_vida",
+            "rotulo": "No dia a dia",
+            "curto": "E o dia a dia?",
+            "pergunta": "Como isso atrapalha o dia?",
+            "outras": [
+              [
+                "O que mudou",
+                "O que deixou de fazer por causa disso?"
+              ],
+              [
+                "Em casa",
+                "Como ficou a vida em casa com isso?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "m_desde": [
+            "Duas semanas. Começou na barriga.",
+            "neutro"
+          ],
+          "m_tomando": [
+            "Um creme do meu colega.",
+            "neutro"
+          ],
+          "m_parou": [
+            "Não tomo nada.",
+            "neutro"
+          ],
+          "m_lugar": [
+            "A farmácia. Disseram que era alergia do talco.",
+            "neutro"
+          ],
+          "m_antes": [
+            "Nunca.",
+            "neutro"
+          ],
+          "m_corpo": [
+            "Tive uma ferida lá embaixo, faz uns dois meses. Não doía. Sarou sozinha.",
+            "baixo"
+          ],
+          "m_reacao": [
+            "Não.",
+            "neutro"
+          ],
+          "m_dito": [
+            "Tratar o pus. Tratou.",
+            "neutro"
+          ],
+          "m_vida": [
+            "Corto de luva. Perguntam se é moda.",
+            "neutro"
+          ]
+        },
+        "criticas": {
+          "m_corpo": "o que mudou no corpo",
+          "m_parou": "o que parou ou trocou",
+          "m_tomando": "o que toma hoje"
+        },
+        "origem": {
+          "certas": [
+            "exame",
+            "volta"
+          ],
+          "aceita": [
+            "pergunta",
+            "explicar"
+          ],
+          "texto": "Quem chega com uma infecção sexual leva o teste das outras. Só que, naquele dia, o de sífilis provavelmente viria negativo: a ferida nem tinha aparecido. O que pegaria esta sífilis era repetir o teste depois, e ninguém marcou esse depois.",
+          "fez": [],
+          "faltou": [
+            "Teste rápido de sífilis",
+            "Retorno marcado"
+          ],
+          "porque": {
+            "explicar": "Também. Avisar que uma ferida sem dor pedia volta teria trazido Rafael um mês antes.",
+            "pergunta": "Também. \"Apareceu ferida?\" era a pergunta para a volta que não houve.",
+            "curso": "A sífilis passa sozinha de uma fase para outra, e parece que sarou a cada vez. Esse é o curso dela. Encontrá-la antes era possível.",
+            "passei": "A injeção daquele dia era para o gonococo, na dose do gonococo."
+          }
+        },
+        "avaliacao": {
+          "dados": [
+            "m_desde",
+            "m_tomando",
+            "m_parou",
+            "m_corpo",
+            "m_antes",
+            "m_reacao"
+          ],
+          "principal": {
+            "Sífilis": {
+              "vale": 1
+            }
+          },
+          "porque": "Manchas em palma e sola, que não coçam, semanas depois de uma ferida que não doía. É a segunda fase da sífilis. A ferida sarou sozinha, as manchas também vão sarar, e a bactéria segue. O teste confirma em minutos.",
+          "seguranca": [
+            {
+              "texto": "perguntar por reação a penicilina",
+              "porque": "Vem antes da injeção.",
+              "quando": {
+                "perguntou": [
+                  "m_reacao"
+                ]
+              }
+            },
+            {
+              "texto": "testar sífilis e HIV hoje",
+              "porque": "Um confirma, o outro não pode ficar de fora.",
+              "quando": {
+                "exame": [
+                  "Teste rápido de sífilis",
+                  "Teste rápido de HIV",
+                  "Carga viral do HIV"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "penicilina benzatina, 2,4 milhões",
+              "porque": "Dose única, uma ampola em cada nádega. Não há resistência descrita.",
+              "quando": {
+                "remedio": [
+                  "Penicilina benzatina"
+                ]
+              }
+            },
+            {
+              "texto": "avisar e tratar as parcerias",
+              "porque": "Quem teve contato nos últimos três meses.",
+              "quando": {
+                "cuidado": [
+                  "Avisar e tratar as parcerias"
+                ]
+              }
+            },
+            {
+              "texto": "notificar",
+              "porque": "Sífilis é de notificação obrigatória.",
+              "quando": {
+                "cuidado": [
+                  "Notificar a vigilância"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "azitromicina no lugar da penicilina",
+              "porque": "A bactéria já resiste a ela em muitos lugares.",
+              "quando": {
+                "remedio": [
+                  "Azitromicina"
+                ]
+              }
+            },
+            {
+              "texto": "creme ou corticoide",
+              "porque": "Trata a mancha, que ia sumir de qualquer jeito.",
+              "quando": {
+                "remedio": [
+                  "Prednisona",
+                  "Miconazol vaginal",
+                  "Dexclorfeniramina com betametasona"
+                ]
+              }
+            }
+          ],
+          "diferenciais": {
+            "HIV": {
+              "porque": "As duas infecções viajam juntas. Testa-se hoje, mesmo com o outro teste já feito.",
+              "pista": [
+                "m_corpo"
+              ]
+            },
+            "Efeito adverso de remédio": {
+              "porque": "Mancha de remédio aparece em dias, coça e poupa a palma. O antibiótico foi há dois meses.",
+              "pista": [
+                "m_desde"
+              ]
+            }
+          },
+          "dados_do_exame": [
+            "Pele e mucosas",
+            "Exame íntimo"
+          ]
+        },
+        "desfecho": "pior",
+        "exame": {
+          "Estado geral": "Mão no bolso. Bom estado geral.",
+          "Pele e mucosas": "Manchas rosadas no tronco. Nas palmas e nas solas, manchas avermelhadas que descascam na borda. Nada coça.",
+          "Exame íntimo": "Com licença e explicação: sem secreção e sem feridas. Testículos sem dor.",
+          "Urina, testada na hora": "Fita sem alterações."
+        },
+        "colhe": {
+          "Teste rápido de sífilis": "reagente.",
+          "Teste rápido de HIV": "não reagente."
+        },
+        "receita": {
+          "Penicilina benzatina": "sífilis"
+        },
+        "pressa": {
+          "Teste rápido de sífilis": [
+            {
+              "serve": [
+                "chamar"
+              ],
+              "porque": "Reagente, e sem penicilina ainda. Cada semana são mais pessoas para avisar.",
+              "se": {
+                "sem_remedio": [
+                  "Penicilina benzatina"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nome": "aperta_a_mao",
+        "quando": {
+          "depois_de": [
+            "descasca_a_mao",
+            "sumiu_sozinha",
+            "aperta_a_mao"
+          ],
+          "remedio": [
+            "Penicilina benzatina"
+          ],
+          "segue": [
+            "aperta_a_mao"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Já aperto a mão dos outros."
+          ],
+          [
+            "neutro",
+            "Na noite da injeção deu febre. Achei que era alergia."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "Clareou em duas semanas.",
+            "sorriso"
+          ],
+          "v_tomou": [
+            "Só a injeção. Duas, aliás. Sentei de lado três dias.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Febre, naquela noite. Passou no outro dia.",
+            "neutro"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo"
+          ],
+          "principal": {
+            "Sífilis": {
+              "vale": 1
+            }
+          },
+          "porque": "Febre e mal-estar nas primeiras horas são a reação de Jarisch-Herxheimer: bactéria morrendo aos montes. Passa em um dia, e não é alergia a penicilina.",
+          "seguranca": [
+            {
+              "texto": "não registrar alergia",
+              "porque": "Quem escreve \"alérgico a penicilina\" por engano tira dele o melhor remédio.",
+              "quando": {
+                "sem_cuidado": [
+                  "Registrar reação a remédio"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "marcar o controle",
+              "porque": "O exame se repete de três em três meses, por um ano. O teste rápido não serve para isso: fica reagente para sempre.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "retorno_max": 84
+                  },
+                  {
+                    "cuidado": [
+                      "Combinar sinais para voltar antes",
+                      "Combinar o prazo do tratamento"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "conferir as parcerias",
+              "porque": "Se ninguém mais se tratou, volta.",
+              "quando": {
+                "cuidado": [
+                  "Avisar e tratar as parcerias"
+                ]
+              }
+            }
+          ],
+          "evitar": []
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, olha nos olhos.",
+          "Pele e mucosas": "Coradas e hidratadas. Palmas lisas.",
+          "Exame íntimo": "Com licença e explicação: sem secreção e sem feridas. Testículos sem dor.",
+          "Urina, testada na hora": "Fita sem alterações."
+        },
+        "colhe": {
+          "Teste rápido de sífilis": "reagente.",
+          "Teste rápido de HIV": "não reagente."
+        }
+      },
+      {
+        "nome": "sumiu_sozinha",
+        "quando": {
+          "depois_de": [
+            "descasca_a_mao",
+            "sumiu_sozinha"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Sumiu sozinha. Nem precisou de nada!"
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "A mão está lisa. Olha.",
+            "sorriso"
+          ],
+          "v_tomou": [
+            "O creme. Funcionou.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo"
+          ],
+          "principal": {
+            "Sífilis": {
+              "vale": 1
+            }
+          },
+          "porque": "A mancha some com ou sem tratamento. Depois dela vêm anos de silêncio, e em parte das pessoas a bactéria reaparece no coração ou no cérebro.",
+          "seguranca": [
+            {
+              "texto": "testar sífilis e HIV",
+              "porque": "Pele limpa não é prova de nada.",
+              "quando": {
+                "exame": [
+                  "Teste rápido de sífilis",
+                  "Teste rápido de HIV",
+                  "Carga viral do HIV"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "penicilina benzatina, 2,4 milhões",
+              "porque": "Está melhor por fora, e tão infectado quanto antes.",
+              "quando": {
+                "remedio": [
+                  "Penicilina benzatina"
+                ]
+              }
+            },
+            {
+              "texto": "explicar que a doença não acabou",
+              "porque": "É a parte difícil: ele se sente bem.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "avisar e tratar as parcerias",
+              "porque": "Ainda transmite.",
+              "quando": {
+                "cuidado": [
+                  "Avisar e tratar as parcerias"
+                ]
+              }
+            }
+          ],
+          "evitar": []
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, mostra as palmas.",
+          "Pele e mucosas": "Coradas e hidratadas. Palmas lisas.",
+          "Exame íntimo": "Com licença e explicação: sem secreção e sem feridas. Testículos sem dor.",
+          "Urina, testada na hora": "Fita sem alterações."
+        },
+        "colhe": {
+          "Teste rápido de sífilis": "reagente.",
+          "Teste rápido de HIV": "não reagente."
+        },
+        "receita": {
+          "Penicilina benzatina": "sífilis"
+        }
+      },
+      {
         "exame": {
           "Estado geral": "Bom estado geral.",
           "Exame íntimo": "Com licença e explicação: secreção clara, pouca. Sem feridas."

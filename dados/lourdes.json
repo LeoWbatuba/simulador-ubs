@@ -3155,7 +3155,8 @@
           "s": 108,
           "d": 66,
           "sente": "com tontura"
-        }
+        },
+        "calada": true
       }
     ]
   },

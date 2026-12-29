@@ -11,6 +11,8 @@ static func vale(q: Dictionary, conduta: Dictionary, perguntas: Array) -> bool:
 			"qualquer": ok = q[chave].any(func(x: Dictionary) -> bool: return vale(x, conduta, perguntas))
 			"remedio": ok = _algum(q[chave], remedios)
 			"sem_remedio": ok = not _algum(q[chave], remedios)
+			"ja_receitou": ok = _algum(q[chave], conduta.get("ja_receitou", [])) # em qualquer consulta desta pessoa
+			"nunca_receitou": ok = not _algum(q[chave], conduta.get("ja_receitou", []))
 			"cuidado": ok = _algum(q[chave], conduta.get("cuidados", []))
 			"sem_cuidado": ok = not _algum(q[chave], conduta.get("cuidados", []))
 			"exame": ok = _algum(q[chave], conduta.get("exames", []))

@@ -314,6 +314,7 @@ json.dump(dict(inicio="2027-01-04",longos=["marlene","valdir","lourdes"],curtos=
 falas.grava(D)
 import leituras; leituras.tudo(D,["marlene","valdir","lourdes"]+[c['id'] for c in CURTAS])
 import chamados; chamados.tudo(D)
+import meses; meses.tudo(D,["marlene","valdir","lourdes"]+[c['id'] for c in CURTAS])
 import laudos; laudos.escrever(D); sobras=laudos.tudo(D,["marlene","valdir","lourdes"]+[c['id'] for c in CURTAS])
 if sobras: print("Folhas de laboratório que ninguém usa:",sobras)
 import genero

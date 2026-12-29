@@ -535,6 +535,638 @@
     },
     "versoes": [
       {
+        "nome": "oito_milimetros",
+        "quando": {
+          "sem_volta": 50,
+          "exame": [
+            "Ultrassom de abdome",
+            "Radiografia",
+            "Endoscopia",
+            "Colonoscopia",
+            "Ressonância",
+            "Hemograma"
+          ],
+          "sem_cuidado": [
+            "Explicar a hipótese e o plano"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Paguei uma tomografia. Acharam uma manchinha no fígado."
+          ],
+          [
+            "baixo",
+            "Oito milímetros. É câncer?"
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "m_desde",
+            "rotulo": "Desde quando",
+            "curto": "Desde quando?",
+            "pergunta": "Quando isso começou?",
+            "outras": [
+              [
+                "O começo",
+                "E isso vem desde quando?"
+              ],
+              [
+                "Primeiro dia",
+                "Lembra do primeiro dia?"
+              ]
+            ]
+          },
+          {
+            "id": "m_tomando",
+            "rotulo": "O que toma hoje",
+            "curto": "Remédios de hoje",
+            "pergunta": "O que está tomando hoje?",
+            "outras": [
+              [
+                "Tomando algo?",
+                "Está tomando alguma coisa, com ou sem receita?"
+              ],
+              [
+                "O que tem em casa",
+                "Que remédio anda tomando em casa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_parou",
+            "rotulo": "O que parou ou trocou",
+            "curto": "Parou algum?",
+            "pergunta": "Parou ou trocou algum remédio desde a última vez?",
+            "outras": [
+              [
+                "Trocou algum?",
+                "De lá para cá, algum remédio mudou?"
+              ],
+              [
+                "Largou algum?",
+                "Deixou de tomar alguma coisa nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_lugar",
+            "rotulo": "Outros serviços",
+            "curto": "Foi a outro lugar?",
+            "pergunta": "Passou em outro lugar nesse tempo?",
+            "outras": [
+              [
+                "Outro médico?",
+                "Alguém mais viu isso antes de mim?"
+              ],
+              [
+                "Pronto-socorro?",
+                "Precisou de pronto-socorro ou de farmácia nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_antes",
+            "rotulo": "Já sentiu antes",
+            "curto": "Já teve isso?",
+            "pergunta": "Já tinha sentido isso antes?",
+            "outras": [
+              [
+                "Igual a antes?",
+                "É igual a alguma coisa que já teve?"
+              ],
+              [
+                "Primeira vez?",
+                "É a primeira vez que acontece?"
+              ]
+            ]
+          },
+          {
+            "id": "m_corpo",
+            "rotulo": "O resto do corpo",
+            "curto": "E o resto?",
+            "pergunta": "Mais alguma coisa mudou no corpo?",
+            "outras": [
+              [
+                "O corpo todo",
+                "Febre, peso, sangue, fezes: alguma coisa mudou?"
+              ],
+              [
+                "Outra coisa?",
+                "Notou mais alguma coisa diferente no corpo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_reacao",
+            "rotulo": "Reação a remédio",
+            "curto": "Reação a remédio",
+            "pergunta": "Algum remédio já fez mal?",
+            "outras": [
+              [
+                "Alergia?",
+                "Já teve alergia a algum remédio?"
+              ],
+              [
+                "Já passou mal?",
+                "Já passou mal com remédio ou injeção?"
+              ]
+            ]
+          },
+          {
+            "id": "m_dito",
+            "rotulo": "O que ficou combinado",
+            "curto": "O combinado",
+            "pergunta": "O que lembra do que ficou combinado aqui?",
+            "outras": [
+              [
+                "Da última vez",
+                "Da última vez, o que ficou combinado?"
+              ],
+              [
+                "O que eu disse",
+                "O que ficou na cabeça da nossa última conversa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_vida",
+            "rotulo": "No dia a dia",
+            "curto": "E o dia a dia?",
+            "pergunta": "Como isso atrapalha o dia?",
+            "outras": [
+              [
+                "O que mudou",
+                "O que deixou de fazer por causa disso?"
+              ],
+              [
+                "Em casa",
+                "Como ficou a vida em casa com isso?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "m_desde": [
+            "A barriga, igual, há três anos. A manchinha, desde terça.",
+            "baixo"
+          ],
+          "m_tomando": [
+            "Buscopan, quando aperta.",
+            "neutro"
+          ],
+          "m_parou": [
+            "Não.",
+            "neutro"
+          ],
+          "m_lugar": [
+            "Uma clínica no centro. Doze vezes no cartão.",
+            "neutro"
+          ],
+          "m_antes": [
+            "Do fígado, nunca ninguém falou.",
+            "neutro"
+          ],
+          "m_corpo": [
+            "Não emagreci. Perdi foi o sono.",
+            "baixo"
+          ],
+          "m_reacao": [
+            "Não.",
+            "neutro"
+          ],
+          "m_dito": [
+            "Que os exames deram normais. O que eu tenho, ninguém disse.",
+            "baixo"
+          ],
+          "m_vida": [
+            "Parei de estudar. Leio sobre fígado a noite toda.",
+            "baixo"
+          ]
+        },
+        "criticas": {
+          "m_corpo": "o que mudou no corpo",
+          "m_parou": "o que parou ou trocou",
+          "m_tomando": "o que toma hoje"
+        },
+        "origem": {
+          "certas": [
+            "exame"
+          ],
+          "aceita": [
+            "explicar"
+          ],
+          "texto": "O exame veio normal, e ela saiu daqui com a mesma pergunta. Quem não recebe um nome continua procurando, e quem procura com tomografia sempre acha alguma coisa.",
+          "fez": [
+            "Ultrassom de abdome",
+            "Radiografia",
+            "Endoscopia",
+            "Colonoscopia",
+            "Ressonância",
+            "Hemograma"
+          ],
+          "faltou": [
+            "Explicar a hipótese e o plano"
+          ],
+          "porque": {
+            "explicar": "Também. As duas coisas andaram juntas: o exame no lugar da explicação.",
+            "volta": "Uma data marcada seguraria parte do medo. A pergunta sem resposta, não.",
+            "curso": "O intestino segue o curso dele. A manchinha só existe porque alguém foi olhar."
+          }
+        },
+        "avaliacao": {
+          "dados": [
+            "m_desde",
+            "m_tomando",
+            "m_parou",
+            "m_corpo",
+            "m_antes"
+          ],
+          "principal": {
+            "Intestino irritável": {
+              "vale": 1
+            }
+          },
+          "porque": "A dor é a de sempre: três anos, muda de lugar, alivia quando ela vai ao banheiro. Exame normal, sem conversa, não acalma: numa revisão de 14 ensaios, pedir exame em quem tinha pouca chance de doença não diminuiu a preocupação. E uma lesão de 8 mm no fígado, aos 26 anos, sem câncer nem doença do fígado, é tida como benigna e dispensa acompanhamento.",
+          "seguranca": [
+            {
+              "texto": "perguntar o que mais mudou no corpo",
+              "porque": "É onde apareceria o que muda a pressa.",
+              "quando": {
+                "perguntou": [
+                  "m_corpo"
+                ]
+              }
+            },
+            {
+              "texto": "marcar retorno em até quatro semanas",
+              "porque": "Quem tem medo precisa de uma data, e não de um exame.",
+              "quando": {
+                "retorno_max": 28
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "dar um nome ao que ela tem",
+              "porque": "Intestino irritável é diagnóstico positivo, feito pela história. Não é o que sobra quando tudo deu normal.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "responder sobre a manchinha",
+              "porque": "Com o tamanho, a idade e o motivo de não repetir.",
+              "quando": {
+                "cuidado": [
+                  "Decidir o tratamento junto",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "mais um exame de imagem",
+              "porque": "Vai achar outra coisa.",
+              "quando": {
+                "exame": [
+                  "Ultrassom de abdome",
+                  "Radiografia",
+                  "Endoscopia",
+                  "Colonoscopia",
+                  "Ressonância",
+                  "Tomografia de crânio"
+                ]
+              }
+            },
+            {
+              "texto": "especialista do fígado",
+              "porque": "Leva a tomografia para passear por mais seis meses.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            }
+          ],
+          "diferenciais": {
+            "Câncer": {
+              "porque": "É a pergunta dela, e merece resposta clara: menos de 1 cm, em quem tem risco baixo, não se investiga.",
+              "pista": [
+                "m_corpo"
+              ]
+            },
+            "Ansiedade generalizada": {
+              "porque": "O medo aqui tem data e motivo. Resolve-se com informação, antes de virar diagnóstico.",
+              "pista": [
+                "m_vida"
+              ]
+            }
+          },
+          "dados_do_exame": [
+            "Abdome"
+          ]
+        },
+        "desfecho": "pior"
+      },
+      {
+        "nome": "fechou_as_abas",
+        "quando": {
+          "depois_de": [
+            "oito_milimetros",
+            "cisto_no_rim",
+            "fechou_as_abas"
+          ],
+          "cuidado": [
+            "Explicar a hipótese e o plano",
+            "Decidir o tratamento junto"
+          ],
+          "sem_exame": [
+            "Tomografia de crânio",
+            "Ressonância"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Fechei as abas do fígado. Voltei a estudar."
+          ],
+          [
+            "neutro",
+            "A barriga reclama em semana de simulado. Já sei por quê."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "Duas crises no mês. Eram dez.",
+            "sorriso"
+          ],
+          "v_tomou": [
+            "Buscopan, só na crise.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo"
+          ],
+          "principal": {
+            "Intestino irritável": {
+              "vale": 1
+            }
+          },
+          "porque": "O que mudou foi ela saber o nome.",
+          "seguranca": [
+            {
+              "texto": "perguntar o que apareceu de novo",
+              "porque": "Uma volta serve também para isso.",
+              "quando": {
+                "perguntou": [
+                  "v_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter o combinado",
+              "porque": "Rotina, prova e intestino andam juntos. A volta pode ser longa.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto",
+                  "Peso, sono e atividade física",
+                  "Psicoterapia ou grupo"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "repetir a imagem",
+              "porque": "Nada mudou.",
+              "quando": {
+                "exame": [
+                  "Ultrassom de abdome",
+                  "Radiografia",
+                  "Endoscopia",
+                  "Colonoscopia",
+                  "Ressonância"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nome": "cisto_no_rim",
+        "quando": {
+          "depois_de": [
+            "oito_milimetros",
+            "cisto_no_rim"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Fiz outra tomografia. A manchinha está igual."
+          ],
+          [
+            "baixo",
+            "Mas acharam um cisto no rim."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "Pior. Agora são dois.",
+            "baixo"
+          ],
+          "v_tomou": [
+            "Buscopan. E um chá para o fígado.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Durmo três horas.",
+            "baixo"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo"
+          ],
+          "principal": {
+            "Intestino irritável": {
+              "vale": 1
+            }
+          },
+          "porque": "Cisto simples no rim é achado comum, e também não era o que doía. Cada exame novo trouxe mais uma palavra para pesquisar de madrugada.",
+          "seguranca": [
+            {
+              "texto": "marcar retorno em até duas semanas",
+              "porque": "Uma data curta vale mais que outro exame.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "dar um nome ao que ela tem",
+              "porque": "É a frase que falta desde a primeira consulta.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "mais um exame de imagem",
+              "porque": "Vai achar uma terceira coisa.",
+              "quando": {
+                "exame": [
+                  "Ultrassom de abdome",
+                  "Radiografia",
+                  "Endoscopia",
+                  "Colonoscopia",
+                  "Ressonância"
+                ]
+              }
+            }
+          ],
+          "diferenciais": {
+            "Ansiedade generalizada": {
+              "porque": "Se o medo não ceder com informação, aí se pergunta por ela.",
+              "pista": [
+                "v_novo"
+              ]
+            }
+          }
+        }
+      },
+      {
         "nome": "todo_dia",
         "quando": {
           "leitura": {

@@ -473,6 +473,7 @@
                 "Nitrofurantoína",
                 "Sulfametoxazol com trimetoprima",
                 "Miconazol vaginal",
+                "Aciclovir",
                 "Omeprazol",
                 "Flunarizina"
               ]
@@ -678,6 +679,7 @@
                       "Nitrofurantoína",
                       "Sulfametoxazol com trimetoprima",
                       "Miconazol vaginal",
+                      "Aciclovir",
                       "Omeprazol",
                       "Flunarizina"
                     ]
@@ -818,6 +820,7 @@
                       "Nitrofurantoína",
                       "Sulfametoxazol com trimetoprima",
                       "Miconazol vaginal",
+                      "Aciclovir",
                       "Omeprazol",
                       "Flunarizina"
                     ]
@@ -858,7 +861,8 @@
         "exame": {
           "PHQ-9": "4 de 27."
         },
-        "parou": true
+        "parou": true,
+        "nao_vem": true
       },
       {
         "nome": "retomou",
@@ -954,6 +958,7 @@
                       "Nitrofurantoína",
                       "Sulfametoxazol com trimetoprima",
                       "Miconazol vaginal",
+                      "Aciclovir",
                       "Omeprazol",
                       "Flunarizina"
                     ]
@@ -1098,6 +1103,7 @@
                       "Nitrofurantoína",
                       "Sulfametoxazol com trimetoprima",
                       "Miconazol vaginal",
+                      "Aciclovir",
                       "Omeprazol",
                       "Flunarizina"
                     ]
@@ -1226,6 +1232,7 @@
                       "Nitrofurantoína",
                       "Sulfametoxazol com trimetoprima",
                       "Miconazol vaginal",
+                      "Aciclovir",
                       "Omeprazol",
                       "Flunarizina"
                     ]

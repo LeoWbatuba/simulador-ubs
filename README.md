@@ -1,6 +1,6 @@
 # Simulador de UBS
 
-Jogo de estudo em pixel art sobre a consulta na atenção primária brasileira. Você trabalha numa UBS em 3D, com pacientes desenhados em 2D: chama quem está esperando, conversa, examina, escreve o prontuário e decide a conduta. O paciente volta semanas depois, melhor ou pior, conforme o que foi decidido. Ao fim de cada consulta, uma devolutiva mostra o que pesou no raciocínio.
+Jogo de estudo em pixel art sobre a consulta na atenção primária brasileira. Você trabalha numa UBS em 3D, com pacientes desenhados em 2D: chama quem está esperando, conversa, examina, escreve o prontuário e decide a conduta. O paciente volta semanas ou meses depois, melhor ou pior, conforme o que foi decidido. Ao fim de cada consulta, uma devolutiva mostra o que pesou no raciocínio.
 
 ![A sala de espera](docs/sala_de_espera.png)
 ![A consulta](docs/perguntas.png)

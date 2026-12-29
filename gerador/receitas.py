@@ -36,7 +36,7 @@ R={
  "Amoxicilina":r(CAPS,[("500 mg",500)],"500 mg de 8 em 8 horas. Garganta: 10 dias. Pneumonia: 5 a 7. H. pylori: 1 g de 12 em 12 horas, por 14 dias.",
   curso("garganta",m(1,H8,dias=10),(1000,3000),(10,10)),curso("pulmão",m(1,H8,dias=7),(1500,3000),(5,10)),curso("pylori",m(2,H12,dias=14),(2000,3000),(14,14)),curso("urina",m(1,H8,dias=7),(1500,3000),(5,7)),unica("dentista",m(4,UNICA),(2000,2000)),tarja="antibiótico"),
  "Amoxicilina-clavulanato":r(COMP,[("500 + 125 mg",500)],"Um comprimido de 8 em 8 horas, por 5 a 10 dias.",curso("infecção",m(1,H8,dias=7,comida="com"),(1500,3000),(5,10)),tarja="antibiótico"),
- "Penicilina benzatina":r(["frasco","frascos"],[("1.200.000 UI",1.2)],"Uma injeção de 1.200.000 UI no músculo, em dose única.",unica("injeção",m(1,UNICA),(1.2,2.4)),via="no músculo",tarja="antibiótico",un="mi"),
+ "Penicilina benzatina":r(["frasco","frascos"],[("1.200.000 UI",1.2)],"Uma injeção de 1.200.000 UI no músculo, em dose única. Sífilis recente: 2.400.000 UI, metade em cada nádega.",unica("injeção",m(1,UNICA),(1.2,2.4)),unica("sífilis",m(2,UNICA),(2.4,2.4)),via="no músculo",tarja="antibiótico",un="mi"),
  "Cefalexina":r(CAPS,[("500 mg",500)],"500 mg de 6 em 6 horas, por 7 dias. Na pele infectada, 500 mg a 1 g por vez.",curso("urina",m(1,H6,dias=7),(2000,4000),(7,10)),curso("pele",m(2,H6,dias=7),(2000,4000),(5,10)),tarja="antibiótico"),
  "Ceftriaxona":r(["frasco","frascos"],[("500 mg",500),("1 g",1000)],"500 mg a 1 g no músculo, aplicada na UBS.",unica("injeção",m(1,UNICA),(500,1000)),unica("rim",m(1,UNICA,ap=1),(1000,1000)),via="no músculo",tarja="antibiótico"),
  "Azitromicina":r(COMP,[("500 mg",500)],"500 mg uma vez por dia, por 3 a 5 dias. Na uretrite, 1 g em dose única.",curso("garganta",m(1,MANHA,dias=5),(500,500),(5,5)),curso("pulmão",m(1,MANHA,dias=5),(500,500),(3,5)),unica("uretrite",m(2,UNICA),(1000,1000)),tarja="antibiótico"),
@@ -49,6 +49,7 @@ R={
  "Sulfametoxazol com trimetoprima":r(COMP,[("400 + 80 mg",400)],"Dois comprimidos de 12 em 12 horas. Bexiga: 3 dias.",curso("bexiga",m(2,H12,dias=3),(1600,1600),(3,5)),tarja="antibiótico"),
  "Miconazol vaginal":r(["aplicador cheio","aplicadores cheios"],[("creme a 2%",1)],"Um aplicador cheio, dentro da vagina, ao deitar, por 7 noites.",curso("candidíase",m(1,NOITE,dias=7),(1,1),(7,14),hora=NOITE),via="dentro da vagina",un="ap"),
  "Fluconazol":r(CAPS,[("150 mg",150)],"150 mg em dose única.",unica("candidíase",m(1,UNICA),(150,150))),
+ "Aciclovir":r(COMP,[("200 mg",200),("400 mg",400)],"Herpes-zóster: 800 mg cinco vezes por dia, de 4 em 4 horas, pulando a da madrugada, por 7 dias. Beber água. Rende mais nos primeiros dias.",curso("herpes-zóster",m(4,H4,dias=7),(4000,4800),(7,7))),
  # ---------- pressão e coração
  "Hidroclorotiazida":r(COMP,[("25 mg",25),("12,5 mg",12.5)],"12,5 a 50 mg uma vez por dia, de manhã.",diario(m(1,MANHA,dias=30),(12.5,50),hora=MANHA)),
  "Furosemida":r(COMP,[("40 mg",40)],"Começar com 40 mg por dia, de manhã: a urina vem nas horas seguintes.",diario(m(1,MANHA,dias=30),(40,160),hora=MANHA)),

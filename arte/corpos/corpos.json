@@ -251,10 +251,34 @@
  ],
  "caio": [
   {
-   "passo": 36,
+   "passo": 39,
    "manca": 0.0,
    "linha": 6,
+   "volta": 1.051
+  },
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 9,
    "volta": 0.97
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 12,
+   "volta": 0.808
+  },
+  {
+   "passo": 36,
+   "manca": 1.0,
+   "linha": 15,
+   "volta": 0.97
+  },
+  {
+   "passo": 30,
+   "manca": 1.0,
+   "linha": 19,
+   "volta": 0.808
   }
  ],
  "julia": [
@@ -2112,9 +2136,21 @@
  ],
  "caio_sarou": [
   {
-   "passo": 36,
+   "passo": 39,
    "manca": 0.0,
    "linha": 6,
+   "volta": 1.051
+  },
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.97
+  },
+  {
+   "passo": 36,
+   "manca": 1.0,
+   "linha": 12,
    "volta": 0.97
   }
  ],
@@ -2158,6 +2194,36 @@
    "manca": 0.5,
    "linha": 12,
    "volta": 0.97
+  }
+ ],
+ "jorge_palido": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.808
+  }
+ ],
+ "diego_magro": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  }
+ ],
+ "priscila_febre": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
   }
  ]
 }

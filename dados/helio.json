@@ -437,6 +437,7 @@
                 "Nitrofurantoína",
                 "Sulfametoxazol com trimetoprima",
                 "Miconazol vaginal",
+                "Aciclovir",
                 "Omeprazol",
                 "Flunarizina"
               ]
@@ -516,6 +517,564 @@
       "r_tomou": "o que tomou, e como"
     },
     "versoes": [
+      {
+        "nome": "subiu_de_novo",
+        "quando": {
+          "sem_volta": 140,
+          "depois_de": [
+            "dorme",
+            "parou_bem"
+          ],
+          "sem_remedio": [
+            "Omeprazol"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Fiquei meses sem o remédio, e bem."
+          ],
+          [
+            "baixo",
+            "Agora voltou a subir de noite."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "m_desde",
+            "rotulo": "Desde quando",
+            "curto": "Desde quando?",
+            "pergunta": "Quando isso começou?",
+            "outras": [
+              [
+                "O começo",
+                "E isso vem desde quando?"
+              ],
+              [
+                "Primeiro dia",
+                "Lembra do primeiro dia?"
+              ]
+            ]
+          },
+          {
+            "id": "m_tomando",
+            "rotulo": "O que toma hoje",
+            "curto": "Remédios de hoje",
+            "pergunta": "O que está tomando hoje?",
+            "outras": [
+              [
+                "Tomando algo?",
+                "Está tomando alguma coisa, com ou sem receita?"
+              ],
+              [
+                "O que tem em casa",
+                "Que remédio anda tomando em casa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_parou",
+            "rotulo": "O que parou ou trocou",
+            "curto": "Parou algum?",
+            "pergunta": "Parou ou trocou algum remédio desde a última vez?",
+            "outras": [
+              [
+                "Trocou algum?",
+                "De lá para cá, algum remédio mudou?"
+              ],
+              [
+                "Largou algum?",
+                "Deixou de tomar alguma coisa nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_lugar",
+            "rotulo": "Outros serviços",
+            "curto": "Foi a outro lugar?",
+            "pergunta": "Passou em outro lugar nesse tempo?",
+            "outras": [
+              [
+                "Outro médico?",
+                "Alguém mais viu isso antes de mim?"
+              ],
+              [
+                "Pronto-socorro?",
+                "Precisou de pronto-socorro ou de farmácia nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_antes",
+            "rotulo": "Já sentiu antes",
+            "curto": "Já teve isso?",
+            "pergunta": "Já tinha sentido isso antes?",
+            "outras": [
+              [
+                "Igual a antes?",
+                "É igual a alguma coisa que já teve?"
+              ],
+              [
+                "Primeira vez?",
+                "É a primeira vez que acontece?"
+              ]
+            ]
+          },
+          {
+            "id": "m_corpo",
+            "rotulo": "O resto do corpo",
+            "curto": "E o resto?",
+            "pergunta": "Mais alguma coisa mudou no corpo?",
+            "outras": [
+              [
+                "O corpo todo",
+                "Febre, peso, sangue, fezes: alguma coisa mudou?"
+              ],
+              [
+                "Outra coisa?",
+                "Notou mais alguma coisa diferente no corpo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_reacao",
+            "rotulo": "Reação a remédio",
+            "curto": "Reação a remédio",
+            "pergunta": "Algum remédio já fez mal?",
+            "outras": [
+              [
+                "Alergia?",
+                "Já teve alergia a algum remédio?"
+              ],
+              [
+                "Já passou mal?",
+                "Já passou mal com remédio ou injeção?"
+              ]
+            ]
+          },
+          {
+            "id": "m_dito",
+            "rotulo": "O que ficou combinado",
+            "curto": "O combinado",
+            "pergunta": "O que lembra do que ficou combinado aqui?",
+            "outras": [
+              [
+                "Da última vez",
+                "Da última vez, o que ficou combinado?"
+              ],
+              [
+                "O que eu disse",
+                "O que ficou na cabeça da nossa última conversa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_vida",
+            "rotulo": "No dia a dia",
+            "curto": "E o dia a dia?",
+            "pergunta": "Como isso atrapalha o dia?",
+            "outras": [
+              [
+                "O que mudou",
+                "O que deixou de fazer por causa disso?"
+              ],
+              [
+                "Em casa",
+                "Como ficou a vida em casa com isso?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "m_desde": [
+            "Umas três semanas. Janto cedo, do mesmo jeito.",
+            "neutro"
+          ],
+          "m_tomando": [
+            "Sal de fruta.",
+            "neutro"
+          ],
+          "m_parou": [
+            "O omeprazol, naquela vez. Foi combinado.",
+            "neutro"
+          ],
+          "m_lugar": [
+            "Não.",
+            "neutro"
+          ],
+          "m_antes": [
+            "É a mesma queimação. Sobe até a garganta.",
+            "baixo"
+          ],
+          "m_corpo": [
+            "Engulo bem. Emagrecer, infelizmente, não.",
+            "neutro"
+          ],
+          "m_reacao": [
+            "Não.",
+            "neutro"
+          ],
+          "m_dito": [
+            "Jantar cedo, e contar se voltasse. Voltou.",
+            "neutro"
+          ],
+          "m_vida": [
+            "Voltei para o sofá. O cachorro nem discute mais.",
+            "neutro"
+          ]
+        },
+        "criticas": {
+          "m_corpo": "o que mudou no corpo",
+          "m_parou": "o que parou ou trocou",
+          "m_tomando": "o que toma hoje"
+        },
+        "origem": {
+          "certas": [
+            "curso"
+          ],
+          "aceita": [],
+          "texto": "O remédio foi tomado pelo tempo certo e parado na hora certa. Refluxo é doença que vai e volta, e nenhuma escolha sua trouxe esta noite no sofá.",
+          "fez": [],
+          "faltou": [],
+          "porque": {
+            "volta": "Marcar volta teria mostrado isto antes. Não teria evitado.",
+            "sem_fim": "Desta vez o prazo existiu e foi cumprido. Sem ele, estaria tomando até hoje sem saber se precisa.",
+            "explicar": "Ele sabia que podia voltar, e veio por isso."
+          }
+        },
+        "avaliacao": {
+          "dados": [
+            "m_desde",
+            "m_tomando",
+            "m_parou",
+            "m_corpo",
+            "m_antes"
+          ],
+          "principal": {
+            "Refluxo": {
+              "vale": 1
+            }
+          },
+          "porque": "Mesma queimação, que sobe quando ele deita, meses depois de um tratamento que funcionou. É o refluxo de antes. Voltar depois de parar o remédio é comum, e não quer dizer que se tratou errado.",
+          "seguranca": [
+            {
+              "texto": "perguntar o que mais mudou no corpo",
+              "porque": "É onde apareceria o que muda a pressa.",
+              "quando": {
+                "perguntou": [
+                  "m_corpo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "tratar de novo, por um tempo",
+              "porque": "O que funcionou uma vez costuma funcionar de novo.",
+              "quando": {
+                "remedio": [
+                  "Omeprazol"
+                ]
+              }
+            },
+            {
+              "texto": "dizer até quando",
+              "porque": "De quatro a oito semanas, e depois a menor dose que segura.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Combinar o prazo do tratamento",
+                      "Retirada aos poucos, com plano"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Omeprazol"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "rever a janta e a cabeceira",
+              "porque": "Ajudam pouco, e são de graça.",
+              "quando": {
+                "cuidado": [
+                  "Cabeceira alta e jantar cedo",
+                  "Peso, sono e atividade física"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "diferenciais": {
+            "Doença coronariana": {
+              "porque": "Aparece deitado, e não com esforço. Ainda assim, aos 41 anos, pergunta-se.",
+              "pista": [
+                "m_desde"
+              ]
+            },
+            "Úlcera péptica": {
+              "porque": "Não toma anti-inflamatório, e a dor não muda com a comida.",
+              "pista": [
+                "m_tomando"
+              ]
+            }
+          },
+          "nota": "Aqui as orientações se dividem. A americana, de 2022, propõe endoscopia para quem recai ao parar o remédio. A britânica aceita voltar ao tratamento, com a menor dose que segura, se não há sinal de alarme. As duas condutas valem.",
+          "dados_do_exame": [
+            "Abdome"
+          ]
+        },
+        "desfecho": "igual"
+      },
+      {
+        "nome": "cama_de_novo",
+        "quando": {
+          "depois_de": [
+            "subiu_de_novo",
+            "sofa_de_novo",
+            "cama_de_novo"
+          ],
+          "remedio": [
+            "Omeprazol"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Dormi na cama. O cachorro ficou com o sofá."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "Em cinco dias parou de subir.",
+            "sorriso"
+          ],
+          "v_tomou": [
+            "O omeprazol, antes do café.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo"
+          ],
+          "principal": {
+            "Refluxo": {
+              "vale": 1
+            }
+          },
+          "porque": "Respondeu como da primeira vez.",
+          "seguranca": [
+            {
+              "texto": "perguntar o que apareceu de novo",
+              "porque": "Uma volta serve também para isso.",
+              "quando": {
+                "perguntou": [
+                  "v_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "combinar a menor dose que segura",
+              "porque": "Pode ser só nos dias ruins. Quem decide é o sintoma, com ele.",
+              "quando": {
+                "cuidado": [
+                  "Decidir o tratamento junto",
+                  "Combinar o prazo do tratamento",
+                  "Retirada aos poucos, com plano"
+                ]
+              }
+            }
+          ],
+          "evitar": []
+        }
+      },
+      {
+        "nome": "sofa_de_novo",
+        "quando": {
+          "depois_de": [
+            "subiu_de_novo",
+            "sofa_de_novo"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Continuo no sofá."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "Igual. Sobe toda noite.",
+            "baixo"
+          ],
+          "v_tomou": [
+            "Sal de fruta. Já é a segunda caixa.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo"
+          ],
+          "principal": {
+            "Refluxo": {
+              "vale": 1
+            }
+          },
+          "porque": "Cama alta e janta cedo ele já faz. Sozinhas, não bastaram.",
+          "seguranca": [
+            {
+              "texto": "perguntar o que apareceu de novo",
+              "porque": "Uma volta serve também para isso.",
+              "quando": {
+                "perguntou": [
+                  "v_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "tratar de novo, por um tempo",
+              "porque": "O omeprazol funcionou da outra vez.",
+              "quando": {
+                "remedio": [
+                  "Omeprazol"
+                ]
+              }
+            }
+          ],
+          "evitar": []
+        }
+      },
       {
         "nome": "parou_bem",
         "quando": {
@@ -659,6 +1218,7 @@
                       "Nitrofurantoína",
                       "Sulfametoxazol com trimetoprima",
                       "Miconazol vaginal",
+                      "Aciclovir",
                       "Omeprazol",
                       "Flunarizina"
                     ]

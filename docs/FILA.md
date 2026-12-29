@@ -27,7 +27,7 @@ Falta do exame físico, com os textos prontos em `docs/casos/torax-e-abdome.md`:
 
 - **Conferência clínica.** Os textos novos dos lotes 4, 5, 12, 13 e 14 seguem `docs/casos/`, mas falas, exames e retornos foram escritos sem leitura de médico ou docente. A parte "O que falta conferir" de cada lote continua valendo.
 - **Acompanhante fora de Caio.** O sistema existe (`acompanhante`, `quem_fala` e `altura` no caso) e Caio e Lívia usam. Conceição também, desde 29/12, com a filha respondendo só o que é dela. No retorno em que outra pessoa responde pelo paciente, ela ainda não aparece na cena.
-- **Quem sarou muda de cara** desde 29/12, em 23 pacientes: `gerador/trajes.py` diz qual retorno usa qual desenho. O ícone do prontuário continua o da chegada. Quem piora com um sinal novo, como um gesso, ainda não tem desenho próprio.
+- **Quem sarou muda de cara** desde 29/12, em 23 pacientes: `gerador/trajes.py` diz qual retorno usa qual desenho. O ícone do prontuário continua o da chegada. Três que voltam pior também têm desenho: Jorge pálido, Diego mais magro e Priscila com febre. Um gesso, por exemplo, ainda não tem.
 - **Jogar os 18.** O teste atende todos sozinho; ninguém jogou os 18 com calma.
 
 ## 2. Alterações da marcha
@@ -60,7 +60,7 @@ Os textos estão em `docs/casos/`, nos arquivos `receitas.md`, `ausculta.md`, `u
 
 - **Receita escrita:** pronta em 29/12. Você preenche a linha, assina a folha, e a pessoa segue ao pé da letra. Dezessete erros têm volta própria, e os outros a farmácia pega. Está em `docs/casos/receita-escrita.md`. Falta a leitura de um médico ou farmacêutico, sobretudo na tabela de doses, e escrever também o que se faz com o remédio que a pessoa já usa.
 - **Exames que demoram dias:** prontos em 29/12. O resultado chega à bandeja da mesa no seu dia, a folha vem sem destaque, você circula e decide: esperar, chamar, colher de novo ou hospital. Está em `docs/casos/exames.md`. Falta a leitura de um médico, sobretudo na tabela do que fazer com cada resultado. Ideias que ficaram: o traçado do ECG e a imagem do raio X para ler, e os testes rápidos feitos na hora.
-- **Pacientes que voltam por causa de um erro**, inclusive meses depois.
+- **Pacientes que voltam por causa de um erro:** prontos em 29/12. Quem sai sem volta marcada e piora aparece sozinho, e em treze pacientes algo acontece até 200 dias depois: dez voltas por erro e cinco que não são. O jogo pergunta de onde veio a volta, sem nota, e a devolutiva abre numa linha do tempo. Está em `docs/casos/voltas-tardias.md`. Falta a leitura de um médico, sobretudo em Caio, Diego, Rafael e Cida.
 - **Urgência na sala de espera.**
 - **Famílias**, em que uma pessoa muda a história da outra.
 

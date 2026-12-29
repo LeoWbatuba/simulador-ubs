@@ -411,6 +411,8 @@ func _rodar() -> void:
 	await _devolutivas()
 	_guardar_jogo()
 	_versoes()
+	_por_conta_propria()
+	await _voltas_tardias()
 	await _modo_desenvolvedor()
 	await _duas_vozes()
 	limpar()
@@ -1202,7 +1204,12 @@ func _dados_dos_casos() -> void:
 		var visto := {}
 		for v: Dictionary in r.versoes:
 			visto[v.nome] = true
-			for q: String in ids_r:
+			var ids_v: Array = v.get("perguntas", r.perguntas).map(func(q: Dictionary) -> String: return q.id) # quem volta meses depois traz as próprias perguntas
+			for q: Dictionary in v.get("perguntas", []):
+				for dito: Array in q.outras + [[q.curto, q.pergunta]]:
+					if dito[0] == "" or dito[1] == "" or Painel.criar_tema().get_font("font", "Label").get_string_size("Você: " + dito[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x > 1190:
+						confere("%s/%s: redação de %s" % [id, v.nome, q.id], false)
+			for q: String in ids_v:
 				if not v.respostas.has(q) or not Corpo.EXPRESSAO.has(v.respostas[q][1]):
 					confere("%s/%s responde %s" % [id, v.nome, q], false)
 			for dito: Array in v.falas + v.respostas.values() + f.caso.falas:
@@ -1211,7 +1218,16 @@ func _dados_dos_casos() -> void:
 			for fala: Array in v.falas:
 				if not Corpo.EXPRESSAO.has(fala[0]):
 					confere("%s/%s fala" % [id, v.nome], false)
-			_avaliacao_integra(id + "/" + v.nome, v.avaliacao, ids + ids_r + f.caso.exame.keys(), nomes, condutas)
+			_avaliacao_integra(id + "/" + v.nome, v.avaliacao, ids + ids_v + f.caso.exame.keys(), nomes, condutas)
+			if v.quando.has("segue") and not v.quando.segue.all(func(n: String) -> bool: return r.versoes.any(func(x: Dictionary) -> bool: return x.nome == n)):
+				confere("%s/%s: segue uma versão que existe" % [id, v.nome], false)
+			if v.has("origem"):
+				var o: Dictionary = v.origem
+				var menu: Dictionary = condutas.origens
+				if not v.quando.has("sem_volta") or o.certas.is_empty() or o.texto == "" or not (o.certas + o.aceita + o.porque.keys()).all(func(x: String) -> bool: return menu.has(x)) or o.certas.any(func(x: String) -> bool: return x in o.aceita):
+					confere("%s/%s: de onde veio" % [id, v.nome], false)
+				if ("curso" in o.certas) != (o.fez + o.faltou).is_empty(): # ou foi algo que se fez, ou não foi
+					confere("%s/%s: o que se fez ou faltou combina com a origem" % [id, v.nome], false)
 			_condicao_integra(id + "/" + v.nome, v.quando, ids, condutas)
 		confere("%s: a última versão vale sempre" % id, r.versoes[-1].quando.is_empty())
 		for q: Dictionary in f.todas_as_perguntas(): # a resposta curta e as redações cabem na tela
@@ -1498,12 +1514,12 @@ func _redacoes() -> void:
 	var volta := Ficha.new(caminho, RAIZ + "/combinados", 2, "2027-02-01")
 	confere("no retorno, dá para cobrar o combinado e os exames", volta.caso.perguntas.has("Combinados") and volta.caso.perguntas.Combinados.size() == 2)
 	confere("quem manteve o tratamento cumpriu o prazo", volta.caso.perguntas.Combinados[0].resposta == falas.cuidados["Combinar o prazo do tratamento"].sim)
-	for par: Array in [["marlene", 1, false], ["marlene", 8, true], ["marlene", 4, true]]: # largou; piorou sem culpa; melhorou
+	for par: Array in [["marlene", "parou", false], ["marlene", "sem_tratamento", true], ["marlene", "isrs_boa", true]]: # largou; piorou sem culpa; melhorou
 		var f := Ficha.new(Agenda.caminho(par[0]), RAIZ + "/combinados", 1, "2027-01-04")
 		f.encerrar({"remedios": {}, "em_uso": {}, "exames": [], "cuidados": ["Envolver alguém da família"], "retorno": 28})
 		f = Ficha.new(Agenda.caminho(par[0]), RAIZ + "/combinados", 2, "2027-02-01")
-		var ditos := f._combinados(f.caso.retorno.versoes[par[1]])
-		confere("cumprir não depende de ter melhorado: " + f.caso.retorno.versoes[par[1]].nome, (ditos[0].resposta == falas.cuidados["Envolver alguém da família"].sim) == par[2])
+		var ditos := f._combinados(f.caso.retorno.versoes.filter(func(v: Dictionary) -> bool: return v.nome == par[1])[0])
+		confere("cumprir não depende de ter melhorado: " + par[1], (ditos[0].resposta == falas.cuidados["Envolver alguém da família"].sim) == par[2])
 	for visto in [true, false]: # a volta pode depender do que foi examinado antes
 		var f := Ficha.new(Agenda.caminho("raquel"), RAIZ + "/examinou%s" % visto, 1, "2027-01-04")
 		if visto:
@@ -1537,7 +1553,7 @@ func _condicao_integra(onde: String, q: Dictionary, ids: Array, condutas: Dictio
 			"qualquer":
 				for alternativa: Dictionary in x:
 					_condicao_integra(onde, alternativa, ids, condutas)
-			"remedio", "sem_remedio", "usa", "nao_usa": ok = x.all(func(n: String) -> bool: return n in condutas.remedios)
+			"remedio", "sem_remedio", "usa", "nao_usa", "ja_receitou", "nunca_receitou": ok = x.all(func(n: String) -> bool: return n in condutas.remedios)
 			"cuidado", "sem_cuidado": ok = x.all(func(n: String) -> bool: return n in condutas.cuidados)
 			"acao": ok = x.keys().all(func(n: String) -> bool: return n in condutas.remedios and x[n].all(func(y: String) -> bool: return y in ["Manter", "Aumentar", "Reduzir", "Suspender"]))
 			"examinou": ok = x.all(func(n: String) -> bool: return exames.has(n))
@@ -1547,7 +1563,7 @@ func _condicao_integra(onde: String, q: Dictionary, ids: Array, condutas: Dictio
 			"leitura": ok = x.keys().all(func(n: String) -> bool: return Receita.remedios.has(n) and x[n].all(func(t: String) -> bool: return Receita.FALHAS.has(t)))
 			"ritmo": ok = x.all(func(n: String) -> bool: return n in ["reta", "devagar", "rapido"])
 			"tratamento": ok = x.all(func(n: String) -> bool: return n in condutas.remedios or n in condutas.cuidados)
-			"retorno_max", "pressao_certa", "mexeu", "nao_mexeu", "depois_de", "dias_min", "dias_max", "vinculo_max", "primeira", "passou_min", "passou_max", "gotas_max": pass
+			"retorno_max", "pressao_certa", "mexeu", "nao_mexeu", "depois_de", "dias_min", "dias_max", "vinculo_max", "primeira", "passou_min", "passou_max", "gotas_max", "sem_volta", "segue": pass
 			_: ok = false
 		if not ok:
 			confere("%s: condição %s %s" % [onde, chave, x], false)
@@ -1629,7 +1645,7 @@ func _versoes() -> void: # cada conduta leva à volta esperada, inclusive na ter
 			for p: Dictionary in v.passos:
 				var antes := Ficha.new(Agenda.caminho(id), RAIZ + "/v", n, data)
 				TesteRapido.medir(antes, p.conduta.get("mal_medida", false))
-				var c := base.merged(p.conduta, true)
+				var c := base.merged({"retorno": int(p.dias)}, true).merged(p.conduta, true) # sem dias, a pessoa saiu sem volta marcada
 				Receita.completar(c, antes.caso)
 				antes.encerrar(c)
 				data = Agenda.somar(data, TesteRapido.dias_ate_voltar(antes, p)) # o dia em que ela vem, e não o marcado
@@ -1649,12 +1665,107 @@ func _versoes() -> void: # cada conduta leva à volta esperada, inclusive na ter
 		var d := Avaliador.avaliar(f, TesteRapido.conduta_boa(f))
 		confere("%s: a conduta boa tira %d" % [id, d.total], d.total >= 90)
 	for c: Array in [["lourdes", {"remedios": {"Fluoxetina": ""}}, 14, 12], ["marcio", {}, 14, 4], ["tais", {}, 28, 5], ["tais", {"em_uso": {"Fluoxetina": "Suspender"}}, 28, 28], ["osvaldo", {}, 28, 12], ["osvaldo", {"em_uso": {"Diclofenaco": "Suspender"}}, 28, 28], ["leandro", {"remedios": {"Diclofenaco": ""}}, 0, 1],
-		["fabio", {"remedios": {"Diclofenaco": ""}}, 7, 2], ["neide", {"cuidados": ["Chamar o SAMU agora"]}, 1, 10], ["rosa", {}, 28, 28], ["rosa", {}, 0, 0],
+		["fabio", {"remedios": {"Diclofenaco": ""}}, 7, 2], ["neide", {"cuidados": ["Chamar o SAMU agora"]}, 1, 10], ["rosa", {}, 28, 28], ["rosa", {}, 0, 28], ["vanessa", {"exames": ["Ultrassom de abdome"]}, 0, 50], ["neide", {"cuidados": ["Chamar o SAMU agora"]}, 0, 10],
 		["simone", {}, 14, 2], ["odete", {"cuidados": ["Enviar ao hospital hoje"]}, 7, 7], ["odete", {}, 14, 2], ["larissa", {"remedios": {"Fosfomicina": ""}}, 14, 14], ["simone", {"remedios": {"Fosfomicina": ""}}, 7, 3], ["rafael", {"remedios": {"Ceftriaxona": "", "Azitromicina": ""}}, 7, 21], ["rafael", {"remedios": {"Ceftriaxona": "", "Azitromicina": ""}, "cuidados": ["Avisar e tratar as parcerias"]}, 7, 7]]:
 		limpar(RAIZ + "/v")
 		var f := Ficha.new(Agenda.caminho(c[0]), RAIZ + "/v", 1, "2027-01-04")
-		f.encerrar(base.merged(c[1], true))
+		f.encerrar(base.merged({"retorno": c[2]}, true).merged(c[1], true))
 		confere("%s pede %d dias e volta em %d" % [c[0], c[2], c[3]], f.prazo(c[2]) == c[3])
+
+func _por_conta_propria() -> void: # quem saiu sem volta marcada aparece sozinho, e a agenda não conta antes
+	var a := _outra_agenda("sozinha")
+	_pedir(a, "rosa", {"retorno": 0}) # segue igual ou pior: aparece em quatro semanas
+	var v: Dictionary = a.visitas.filter(func(x: Dictionary) -> bool: return not x.feita)[0]
+	confere("saiu sem volta e piorou: vem em quatro semanas, sem hora", v.data == "2027-02-01" and v.veio == "sozinha")
+	confere("a agenda não entrega quem vai aparecer", a.surpresa(v) and a.marcadas(a.visitas).size() == 1 and "rosa" in a.sem_retorno())
+	a.hoje = "2027-01-11"
+	a.chamar_de_volta("rosa")
+	v = a.visitas.filter(func(x: Dictionary) -> bool: return not x.feita)[0]
+	confere("mandar procurar antes troca o dia", v.data == "2027-01-12" and v.veio == "procurada" and not a.surpresa(v))
+	a.hoje = v.data
+	a.minuto = 600.0
+	confere("quem foi procurada diz que foi", a.chamar("rosa").caso.falas[0][1] in Ficha.PROCURADA)
+	a = _outra_agenda("ficou")
+	_pedir(a, "rosa", {"retorno": 0})
+	a.fechar_ubs()
+	confere("o calendário vai até o dia dela", a.hoje == "2027-02-01" and a.marcadas(a.visitas).size() == 1)
+	a.aberta = true
+	a.minuto = 600.0
+	confere("no dia, ela está na sala de espera", a.marcadas(a.visitas).size() == 2 and a.esperando().size() == 1)
+	var f := a.chamar("rosa")
+	confere("e conta por que veio", f.caso.falas[0][1] in Ficha.SOZINHA and f.achados.any(func(t: String) -> bool: return t.contains("Sem hora marcada, 28 dias")))
+	confere("a consulta guarda como ela veio", Ficha.new(Agenda.caminho("rosa"), a.raiz, 2, a.hoje).veio == "sozinha")
+	a = _outra_agenda("sarou")
+	_pedir(a, "rita", {"retorno": 0})
+	confere("quem sarou não volta à toa", a.visitas.all(func(x: Dictionary) -> bool: return x.feita))
+	for x: Array in [["esperar", 28], ["", 14]]: # um resultado grave de quem não tem volta: arquivado, ou nem aberto
+		a = _outra_agenda("grave_" + x[0])
+		_pedir(a, "elza", {"exames": ["Hemograma"], "retorno": 0})
+		a.visitas = a.visitas.filter(func(y: Dictionary) -> bool: return y.feita)
+		a.hoje = "2027-01-06"
+		var r: Dictionary = a.bandeja()[0]
+		if x[0] == "esperar":
+			a.resolver(r, "esperar", [])
+		else:
+			a.fechar_ubs()
+		var ate: Array = a.visitas.filter(func(y: Dictionary) -> bool: return not y.feita)
+		confere("resultado grave %s: aparece em até %d dias" % ["arquivado" if x[0] else "sem ler", x[1]], ate.size() == 1 and ate[0].veio == "sozinha" and Agenda.entre("2027-01-06", ate[0].data) <= x[1] + 3)
+
+func _voltas_tardias() -> void: # quem volta meses depois: a pergunta sem nota, e a linha do tempo
+	var origens: Dictionary = Ficha.ler("res://dados/condutas.json").origens
+	var quantas := {true: 0, false: 0}
+	jogo._fechar_painel() if jogo.painel else null
+	for id: String in jogo.agenda.pacientes:
+		for t: Dictionary in Ficha.ler(Agenda.caminho(id)).retorno.versoes.filter(func(v: Dictionary) -> bool: return v.has("origem")):
+			var a := _outra_agenda("meses")
+			TesteRapido.montar_volta(a, id, TesteRapido.caminhos(id).voltas.filter(func(v: Dictionary) -> bool: return v.versao == t.nome)[0].passos)
+			a.minuto = 600.0
+			var f := a.chamar(id)
+			var onde := "%s/%s" % [id, t.nome]
+			var erro: bool = "curso" not in t.origem.certas
+			quantas[erro] += 1
+			TesteRapido.perguntar_tudo(f)
+			TesteRapido.examinar_tudo(f)
+			var c := TesteRapido.conduta_boa(f)
+			var d := Avaliador.avaliar(f, c)
+			var muda := Avaliador.avaliar(f, c.merged({"origem": []}, true))
+			var troca := Avaliador.avaliar(f, c.merged({"origem": origens.keys().filter(func(o: String) -> bool: return o not in t.origem.certas).slice(0, 2)}, true))
+			confere("%s: a resposta não muda a nota" % onde, f.versao == t.nome and d.total == muda.total and d.total == troca.total and d.prestigio == troca.prestigio)
+			confere("%s: acertar, calar e errar têm comentário" % onde, d.mapa.origens.all(func(o: Dictionary) -> bool: return o.estado == "certa") and muda.mapa.origens.all(func(o: Dictionary) -> bool: return o.estado == "esquecida") and troca.mapa.origens.size() == 2 + t.origem.certas.size() and troca.mapa.origens.all(func(o: Dictionary) -> bool: return o.texto != ""))
+			var marcas: Array = d.mapa.caminho.reduce(func(l: Array, p: Dictionary) -> Array: return l + p.itens, []).filter(func(i: Dictionary) -> bool: return i.estado in ["evitar", "faltou"])
+			confere("%s: a linha do tempo aponta o que houve, e só quando houve" % onde, marcas.is_empty() != erro and d.mapa.caminho.size() == f.numero and int(d.mapa.caminho[-2].dias) >= int(t.quando.sem_volta))
+			confere("%s: o prontuário guarda o comentário" % onde, d.texto.contains("DE ONDE VEIO ESTA VOLTA"))
+			var p: Painel = load("res://scripts/painel_devolutiva.gd").new()
+			p.devolutiva = d
+			p.aba = "Devolutiva"
+			jogo._abrir(p, f)
+			await quadros(2)
+			confere("%s: um cartão por coisa feita, e as abas cabem" % onde, p.cartoes.size() == d.mapa.origens.size() + d.mapa.caminho.reduce(func(s: int, y: Dictionary) -> int: return s + y.itens.size(), 0) and p.corpo.get_children().filter(func(b: Node) -> bool: return b is Button and absf(b.position.y - 80) < 1.0 and b.text != "Continuar").all(func(b: Button) -> bool: return b.position.x + b.size.x <= 520))
+			var ultimo: Cartao = p.cartoes.values()[-1]
+			await clique(ultimo.get_global_rect().get_center())
+			confere("%s: clicar explica" % onde, p.r_texto.get_parsed_text().contains(d.mapa.origens[-1].texto.left(30)))
+			await foto("h_%s" % t.nome)
+			jogo._fechar_painel()
+	confere("nem toda volta tardia é erro: %d por erro, %d não" % [quantas[true], quantas[false]], quantas[true] == 10 and quantas[false] == 5)
+	var ag := _outra_agenda("meses")
+	TesteRapido.montar_volta(ag, "cida", TesteRapido.caminhos("cida").voltas.filter(func(v: Dictionary) -> bool: return v.versao == "receita_vencida")[0].passos)
+	ag.minuto = 600.0
+	var g := ag.chamar("cida")
+	var q: Painel = load("res://scripts/painel_conduta.gd").new()
+	q.aba = "Diagnóstico"
+	jogo._abrir(q, g)
+	await quadros(2)
+	confere("quem volta meses depois abre com a pergunta", q.area == q.ORIGEM and q.lista.find_children("*", "Button", true, false).size() == origens.size())
+	await apertar(origens.volta)
+	await apertar(origens.exame)
+	await apertar(origens.pergunta)
+	confere("duas respostas, e a terceira avisa", q.rascunho.origem == ["volta", "exame"] and q.aviso.text != "")
+	await apertar(origens.exame)
+	confere("apertar de novo tira", q.rascunho.origem == ["volta"])
+	await foto("h_pergunta")
+	await clique(q.menu["Coração e vasos"].get_global_rect().get_center())
+	confere("os diagnósticos continuam no lugar", q.lista.find_children("*", "Button", true, false).all(func(b: Button) -> bool: return b.has_meta("de")))
+	jogo._fechar_painel()
 
 func _modo_desenvolvedor() -> void:
 	var a: Agenda = jogo.agenda

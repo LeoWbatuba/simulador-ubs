@@ -192,6 +192,159 @@
       "dias": 14
      }
     ]
+   },
+   {
+    "versao": "parou_porque_melhorou",
+    "mostra": "Parou porque melhorou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Sertralina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Avisar dos efeitos e da demora"
+       ]
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Sertralina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     }
+    ]
+   },
+   {
+    "versao": "ensaio_na_quinta",
+    "mostra": "Retomou, com prazo",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Sertralina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Avisar dos efeitos e da demora"
+       ]
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Sertralina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Sertralina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Combinar o prazo do tratamento"
+       ]
+      },
+      "dias": 35
+     }
+    ]
+   },
+   {
+    "versao": "comecou_de_novo",
+    "mostra": "Retomou há pouco",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Sertralina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Avisar dos efeitos e da demora"
+       ]
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Sertralina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Sertralina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "na_cama_de_novo",
+    "mostra": "Recaída sem tratamento",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Sertralina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Avisar dos efeitos e da demora"
+       ]
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Sertralina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
    }
   ]
  },
@@ -801,6 +954,195 @@
        "cuidados": []
       },
       "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "viu_chegando",
+    "mostra": "Recaída, e veio cedo",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": [
+        "Retirada aos poucos, com plano"
+       ]
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     }
+    ]
+   },
+   {
+    "versao": "aula_inteira",
+    "mostra": "Tratou o segundo episódio",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": [
+        "Retirada aos poucos, com plano"
+       ]
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Fluoxetina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Decidir o tratamento junto"
+       ]
+      },
+      "dias": 35
+     }
+    ]
+   },
+   {
+    "versao": "ainda_cedo",
+    "mostra": "Tratando há pouco",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": [
+        "Retirada aos poucos, com plano"
+       ]
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Fluoxetina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "tres_da_tarde",
+    "mostra": "Saiu sem tratamento",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": [
+        "Retirada aos poucos, com plano"
+       ]
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Fluoxetina": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
      }
     ]
    }
@@ -2088,6 +2430,150 @@
       "dias": 7
      }
     ]
+   },
+   {
+    "versao": "o_mesmo_de_antes",
+    "mostra": "Pede o antibiótico da outra vez",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Amoxicilina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     }
+    ]
+   },
+   {
+    "versao": "passou_igual",
+    "mostra": "Entendeu por que passou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Amoxicilina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Paracetamol": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Explicar a hipótese e o plano"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "mais_uma_caixa",
+    "mostra": "Levou o antibiótico outra vez",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Amoxicilina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Amoxicilina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "de_uma_hora_para_outra",
+    "mostra": "Agora é bactéria",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     }
+    ]
+   },
+   {
+    "versao": "comeu_pao",
+    "mostra": "Tratou a garganta",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Amoxicilina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Combinar o prazo do tratamento"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "quatro_dias",
+    "mostra": "Ficou sem antibiótico",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Paracetamol": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
    }
   ]
  },
@@ -2201,6 +2687,150 @@
        "cuidados": []
       },
       "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "mudou_de_joelho",
+    "mostra": "A junta que muda de lugar",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     }
+    ]
+   },
+   {
+    "versao": "injecao_de_21_dias",
+    "mostra": "Tratou no hospital",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Penicilina benzatina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Enviar ao hospital hoje",
+        "Explicar a hipótese e o plano"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "cansou_no_recreio",
+    "mostra": "Cansa no recreio",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Ibuprofeno": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "pisou_na_bola",
+    "mostra": "Torceu o pé",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Penicilina benzatina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     }
+    ]
+   },
+   {
+    "versao": "joga_de_novo",
+    "mostra": "O pé sarou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Penicilina benzatina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Gelo, apoio e movimento cedo",
+        "Explicar a hipótese e o plano"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "esperou_cinco_horas",
+    "mostra": "Foi ao hospital pelo pé",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Penicilina benzatina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Enviar ao hospital hoje"
+       ]
+      },
+      "dias": 14
      }
     ]
    }
@@ -2607,6 +3237,115 @@
       "dias": 7
      }
     ]
+   },
+   {
+    "versao": "cobreiro",
+    "mostra": "Herpes-zóster aos 28 anos",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     }
+    ]
+   },
+   {
+    "versao": "primeira_caixa",
+    "mostra": "Começou o tratamento do HIV",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Aciclovir": ""
+       },
+       "em_uso": {},
+       "exames": [
+        "Teste rápido de HIV"
+       ],
+       "cuidados": []
+      },
+      "dias": 14
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Vincular ao serviço de HIV",
+        "Explicar a hipótese e o plano"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "sem_noticia",
+    "mostra": "Veio saber do teste",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Aciclovir": ""
+       },
+       "em_uso": {},
+       "exames": [
+        "Teste rápido de HIV"
+       ],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "secou_por_fora",
+    "mostra": "Ninguém ofereceu o teste",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Aciclovir": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
    }
   ]
  },
@@ -2796,6 +3535,95 @@
       "dias": 42
      }
     ]
+   },
+   {
+    "versao": "cartela_emendada",
+    "mostra": "Cinco meses de omeprazol",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [],
+       "receitas": {
+        "Omeprazol": {
+         "dias": 0
+        }
+       }
+      },
+      "dias": 0
+     }
+    ]
+   },
+   {
+    "versao": "cartela_vencida",
+    "mostra": "Parou o omeprazol em degraus",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [],
+       "receitas": {
+        "Omeprazol": {
+         "dias": 0
+        }
+       }
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Retirada aos poucos, com plano",
+        "Avisar dos efeitos e da demora"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "cartela_na_bolsa",
+    "mostra": "Segue no omeprazol",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [],
+       "receitas": {
+        "Omeprazol": {
+         "dias": 0
+        }
+       }
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
    }
   ]
  },
@@ -2937,6 +3765,88 @@
      {
       "conduta": {
        "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "vizinho_de_novo",
+    "mostra": "Trocou o anti-inflamatório",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": ""
+       },
+       "em_uso": {
+        "Naproxeno": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     }
+    ]
+   },
+   {
+    "versao": "duas_bolsas",
+    "mostra": "Tratou o sangramento no hospital",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": ""
+       },
+       "em_uso": {
+        "Naproxeno": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Diclofenaco": "Suspender"
+       },
+       "exames": [],
+       "cuidados": [
+        "Chamar o SAMU agora",
+        "Avisar: sem anti-inflamatório"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "caiu_no_portao",
+    "mostra": "Sangrou em casa",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": ""
+       },
+       "em_uso": {
+        "Naproxeno": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": ""
+       },
        "em_uso": {},
        "exames": [],
        "cuidados": []
@@ -3267,6 +4177,112 @@
        "em_uso": {},
        "exames": [],
        "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "subiu_de_novo",
+    "mostra": "O refluxo voltou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Ensinar como tomar ou usar"
+       ]
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     }
+    ]
+   },
+   {
+    "versao": "cama_de_novo",
+    "mostra": "Tratou o refluxo de novo",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Ensinar como tomar ou usar"
+       ]
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "sofa_de_novo",
+    "mostra": "Ficou sem tratar o refluxo",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Omeprazol": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Ensinar como tomar ou usar"
+       ]
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Cabeceira alta e jantar cedo"
+       ]
       },
       "dias": 28
      }
@@ -5490,6 +6506,80 @@
       "dias": 28
      }
     ]
+   },
+   {
+    "versao": "oito_milimetros",
+    "mostra": "A manchinha da tomografia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Ultrassom de abdome"
+       ],
+       "cuidados": []
+      },
+      "dias": 0
+     }
+    ]
+   },
+   {
+    "versao": "fechou_as_abas",
+    "mostra": "Ganhou um nome",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Ultrassom de abdome"
+       ],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Explicar a hipótese e o plano",
+        "Decidir o tratamento junto"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "cisto_no_rim",
+    "mostra": "Fez outra tomografia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Ultrassom de abdome"
+       ],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Encaminhar ao especialista"
+       ]
+      },
+      "dias": 28
+     }
+    ]
    }
   ]
  },
@@ -6751,6 +7841,108 @@
        "cuidados": []
       },
       "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "receita_vencida",
+    "mostra": "A receita venceu",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Ensinar como tomar ou usar"
+       ]
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     }
+    ]
+   },
+   {
+    "versao": "data_no_calendario",
+    "mostra": "Recomeçou os três",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Ensinar como tomar ou usar"
+       ]
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Hidroclorotiazida": "",
+        "Anlodipino": "",
+        "Losartana": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Visita do agente de saúde"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "sem_sentir_nada",
+    "mostra": "Ficou sem remédio",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Ensinar como tomar ou usar"
+       ]
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
      }
     ]
    }
@@ -8937,6 +10129,79 @@
       "dias": 7
      }
     ]
+   },
+   {
+    "versao": "de_novo_igual",
+    "mostra": "Outra cistite",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Fosfomicina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     }
+    ]
+   },
+   {
+    "versao": "nem_contei",
+    "mostra": "Tratou a segunda",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Fosfomicina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Nitrofurantoína": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Explicar a hipótese e o plano"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "na_porta",
+    "mostra": "Ficou sem tratar",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Fosfomicina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
    }
   ]
  },
@@ -9411,6 +10676,91 @@
       "dias": 7
      }
     ]
+   },
+   {
+    "versao": "descasca_a_mao",
+    "mostra": "As palmas que descascam",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ceftriaxona": "",
+        "Azitromicina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Avisar e tratar as parcerias"
+       ]
+      },
+      "dias": 0
+     }
+    ]
+   },
+   {
+    "versao": "aperta_a_mao",
+    "mostra": "Tratou a sífilis",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ceftriaxona": "",
+        "Azitromicina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Avisar e tratar as parcerias"
+       ]
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Penicilina benzatina": ""
+       },
+       "em_uso": {},
+       "exames": [
+        "Teste rápido de sífilis"
+       ],
+       "cuidados": [
+        "Avisar e tratar as parcerias",
+        "Notificar a vigilância"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "sumiu_sozinha",
+    "mostra": "As manchas sumiram sozinhas",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ceftriaxona": "",
+        "Azitromicina": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Avisar e tratar as parcerias"
+       ]
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
    }
   ]
  },
@@ -9481,6 +10831,114 @@
        "cuidados": []
       },
       "dias": 9
+     }
+    ]
+   },
+   {
+    "versao": "agora_arde",
+    "mostra": "Agora é cistite",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ciprofloxacino": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Explicar a hipótese e o plano"
+       ]
+      },
+      "dias": 0
+     }
+    ]
+   },
+   {
+    "versao": "viu_o_fim",
+    "mostra": "Tratou com o que poupa",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ciprofloxacino": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Explicar a hipótese e o plano"
+       ]
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Fosfomicina": ""
+       },
+       "em_uso": {},
+       "exames": [
+        "Urocultura"
+       ],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "arde_igual",
+    "mostra": "A bactéria resistiu",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ciprofloxacino": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Explicar a hipótese e o plano"
+       ]
+      },
+      "dias": 0
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Ciprofloxacino": ""
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
      }
     ]
    }

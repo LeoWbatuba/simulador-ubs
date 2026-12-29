@@ -484,6 +484,678 @@
     },
     "versoes": [
       {
+        "nome": "receita_vencida",
+        "quando": {
+          "sem_volta": 170,
+          "depois_de": [
+            "cartela_nova",
+            "pote_de_cafe"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "A receita venceu, e a farmácia não entregou mais."
+          ],
+          [
+            "neutro",
+            "Eu ia marcar. Aí veio a festa da escola."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "m_desde",
+            "rotulo": "Desde quando",
+            "curto": "Desde quando?",
+            "pergunta": "Quando isso começou?",
+            "outras": [
+              [
+                "O começo",
+                "E isso vem desde quando?"
+              ],
+              [
+                "Primeiro dia",
+                "Lembra do primeiro dia?"
+              ]
+            ]
+          },
+          {
+            "id": "m_tomando",
+            "rotulo": "O que toma hoje",
+            "curto": "Remédios de hoje",
+            "pergunta": "O que está tomando hoje?",
+            "outras": [
+              [
+                "Tomando algo?",
+                "Está tomando alguma coisa, com ou sem receita?"
+              ],
+              [
+                "O que tem em casa",
+                "Que remédio anda tomando em casa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_parou",
+            "rotulo": "O que parou ou trocou",
+            "curto": "Parou algum?",
+            "pergunta": "Parou ou trocou algum remédio desde a última vez?",
+            "outras": [
+              [
+                "Trocou algum?",
+                "De lá para cá, algum remédio mudou?"
+              ],
+              [
+                "Largou algum?",
+                "Deixou de tomar alguma coisa nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_lugar",
+            "rotulo": "Outros serviços",
+            "curto": "Foi a outro lugar?",
+            "pergunta": "Passou em outro lugar nesse tempo?",
+            "outras": [
+              [
+                "Outro médico?",
+                "Alguém mais viu isso antes de mim?"
+              ],
+              [
+                "Pronto-socorro?",
+                "Precisou de pronto-socorro ou de farmácia nesse tempo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_antes",
+            "rotulo": "Já sentiu antes",
+            "curto": "Já teve isso?",
+            "pergunta": "Já tinha sentido isso antes?",
+            "outras": [
+              [
+                "Igual a antes?",
+                "É igual a alguma coisa que já teve?"
+              ],
+              [
+                "Primeira vez?",
+                "É a primeira vez que acontece?"
+              ]
+            ]
+          },
+          {
+            "id": "m_corpo",
+            "rotulo": "O resto do corpo",
+            "curto": "E o resto?",
+            "pergunta": "Mais alguma coisa mudou no corpo?",
+            "outras": [
+              [
+                "O corpo todo",
+                "Febre, peso, sangue, fezes: alguma coisa mudou?"
+              ],
+              [
+                "Outra coisa?",
+                "Notou mais alguma coisa diferente no corpo?"
+              ]
+            ]
+          },
+          {
+            "id": "m_reacao",
+            "rotulo": "Reação a remédio",
+            "curto": "Reação a remédio",
+            "pergunta": "Algum remédio já fez mal?",
+            "outras": [
+              [
+                "Alergia?",
+                "Já teve alergia a algum remédio?"
+              ],
+              [
+                "Já passou mal?",
+                "Já passou mal com remédio ou injeção?"
+              ]
+            ]
+          },
+          {
+            "id": "m_dito",
+            "rotulo": "O que ficou combinado",
+            "curto": "O combinado",
+            "pergunta": "O que lembra do que ficou combinado aqui?",
+            "outras": [
+              [
+                "Da última vez",
+                "Da última vez, o que ficou combinado?"
+              ],
+              [
+                "O que eu disse",
+                "O que ficou na cabeça da nossa última conversa?"
+              ]
+            ]
+          },
+          {
+            "id": "m_vida",
+            "rotulo": "No dia a dia",
+            "curto": "E o dia a dia?",
+            "pergunta": "Como isso atrapalha o dia?",
+            "outras": [
+              [
+                "O que mudou",
+                "O que deixou de fazer por causa disso?"
+              ],
+              [
+                "Em casa",
+                "Como ficou a vida em casa com isso?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "m_desde": [
+            "Os comprimidos acabaram faz dois meses.",
+            "neutro"
+          ],
+          "m_tomando": [
+            "Nada. Os três acabaram na mesma semana.",
+            "neutro"
+          ],
+          "m_parou": [
+            "Parei porque acabou. Por mim, tomava.",
+            "neutro"
+          ],
+          "m_lugar": [
+            "Só na farmácia.",
+            "neutro"
+          ],
+          "m_antes": [
+            "A pressão, sempre. Sentir, nunca senti.",
+            "neutro"
+          ],
+          "m_corpo": [
+            "Não. Enxergo bem, falo bem, subo escada. Esse é o problema, não é?",
+            "neutro"
+          ],
+          "m_reacao": [
+            "Não.",
+            "neutro"
+          ],
+          "m_dito": [
+            "Tomar os três, todo dia. De voltar, ninguém falou.",
+            "neutro"
+          ],
+          "m_vida": [
+            "Não atrapalha nada. Faço quatrocentos pratos.",
+            "sorriso"
+          ]
+        },
+        "criticas": {
+          "m_corpo": "o que mudou no corpo",
+          "m_parou": "o que parou ou trocou",
+          "m_tomando": "o que toma hoje"
+        },
+        "origem": {
+          "certas": [
+            "volta"
+          ],
+          "aceita": [
+            "faltou_remedio",
+            "explicar"
+          ],
+          "texto": "Estava tudo certo: três remédios, tomados direito, pressão boa. Faltou o dia da próxima receita. Doença que não dói precisa de data, porque o corpo não avisa.",
+          "fez": [],
+          "faltou": [
+            "Retorno marcado"
+          ],
+          "porque": {
+            "explicar": "Também. Ela sabia tomar. Que a receita vence, ninguém disse.",
+            "faltou_remedio": "Faltou, e faltou porque a receita venceu sem ninguém para renovar.",
+            "curso": "Pressão alta sem remédio sobe. Isso não é o curso da doença, é a falta do tratamento que funcionava."
+          }
+        },
+        "avaliacao": {
+          "dados": [
+            "m_desde",
+            "m_tomando",
+            "m_parou",
+            "m_corpo",
+            "m_antes"
+          ],
+          "principal": {
+            "Hipertensão arterial": {
+              "vale": 1
+            },
+            "Uso irregular do remédio": {
+              "vale": 1
+            }
+          },
+          "porque": "186/112, sem dor no peito, sem falta de ar, sem alteração da fala ou da visão. É muito alta e não é emergência: é a pressão dela sem os remédios. Recomeça-se hoje o que já funcionava. Baixar depressa, com comprimido embaixo da língua ou na veia, é que pode fazer mal.",
+          "seguranca": [
+            {
+              "texto": "procurar sintoma que mude a pressa",
+              "porque": "Dor no peito, falta de ar, fala, força e visão.",
+              "quando": {
+                "perguntou": [
+                  "m_corpo"
+                ]
+              }
+            },
+            {
+              "texto": "marcar retorno em até duas semanas",
+              "porque": "Com este número, a próxima medida é logo.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "recomeçar os três",
+              "porque": "Funcionavam, e a falta deles é a causa.",
+              "quando": {
+                "remedio": [
+                  "Hidroclorotiazida",
+                  "Anlodipino",
+                  "Losartana"
+                ]
+              }
+            },
+            {
+              "texto": "combinar quem renova",
+              "porque": "Agente de saúde, data no calendário, ou receita que cubra até a volta.",
+              "quando": {
+                "cuidado": [
+                  "Visita do agente de saúde",
+                  "Combinar o prazo do tratamento",
+                  "Ensinar como tomar ou usar",
+                  "Envolver alguém da família"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "hospital",
+              "porque": "Sem sintoma, vai esperar horas e voltar com a mesma receita.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "um quarto remédio",
+              "porque": "Os três davam conta.",
+              "quando": {
+                "remedio": [
+                  "Espironolactona",
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            }
+          ],
+          "diferenciais": {
+            "Hipertensão resistente": {
+              "porque": "Só se fala nisso com três remédios tomados. Ela não toma nenhum.",
+              "pista": [
+                "m_parou"
+              ]
+            },
+            "AVC": {
+              "porque": "Pergunta-se sempre com um número destes. Fala, força e visão normais.",
+              "pista": [
+                "m_corpo"
+              ]
+            }
+          },
+          "dados_do_exame": [
+            "Força",
+            "Ausculta cardíaca"
+          ]
+        },
+        "desfecho": "pior",
+        "suspensos": [
+          "Hidroclorotiazida",
+          "Anlodipino",
+          "Losartana"
+        ],
+        "pressao": {
+          "sistolica": 186,
+          "diastolica": 112,
+          "frequencia": 82
+        },
+        "exame": {
+          "PA em pé": "182/112 mmHg, sem tontura.",
+          "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 82 bpm."
+        },
+        "em_pe": {
+          "s": 182,
+          "d": 112,
+          "sente": "sem tontura"
+        }
+      },
+      {
+        "nome": "data_no_calendario",
+        "quando": {
+          "depois_de": [
+            "receita_vencida",
+            "sem_sentir_nada",
+            "data_no_calendario"
+          ],
+          "remedio": [
+            "Hidroclorotiazida",
+            "Anlodipino",
+            "Losartana"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Marquei no calendário da cozinha. Entre a bisteca e o feriado."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "Boa. No posto deu treze por oito.",
+            "sorriso"
+          ],
+          "v_tomou": [
+            "Os três, de manhã.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo"
+          ],
+          "principal": {
+            "Hipertensão arterial": {
+              "vale": 1
+            }
+          },
+          "porque": "Voltou ao lugar com os mesmos remédios de antes.",
+          "seguranca": [
+            {
+              "texto": "perguntar o que apareceu de novo",
+              "porque": "Uma volta serve também para isso.",
+              "quando": {
+                "perguntou": [
+                  "v_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter os três",
+              "porque": "São eles que seguram.",
+              "quando": {
+                "usa": [
+                  "Hidroclorotiazida",
+                  "Anlodipino",
+                  "Losartana"
+                ]
+              }
+            },
+            {
+              "texto": "sair com data",
+              "porque": "Foi o que faltou.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "retorno_max": 84
+                  },
+                  {
+                    "cuidado": [
+                      "Visita do agente de saúde"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "evitar": []
+        },
+        "pressao": {
+          "sistolica": 134,
+          "diastolica": 84,
+          "frequencia": 76
+        },
+        "exame": {
+          "PA em pé": "130/84 mmHg, sem tontura.",
+          "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 76 bpm."
+        },
+        "em_pe": {
+          "s": 130,
+          "d": 84,
+          "sente": "sem tontura"
+        }
+      },
+      {
+        "nome": "sem_sentir_nada",
+        "quando": {
+          "depois_de": [
+            "receita_vencida",
+            "sem_sentir_nada"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Continuo sem sentir nada."
+          ],
+          [
+            "neutro",
+            "A enfermeira é que mediu e fez uma cara."
+          ]
+        ],
+        "perguntas": [
+          {
+            "id": "v_como",
+            "rotulo": "Como ficou",
+            "curto": "Como ficou?",
+            "pergunta": "Como ficou, desde a última vez?",
+            "outras": [
+              [
+                "E aí?",
+                "E de lá para cá, como foi?"
+              ],
+              [
+                "Melhorou?",
+                "Melhorou, piorou ou ficou igual?"
+              ]
+            ]
+          },
+          {
+            "id": "v_tomou",
+            "rotulo": "O que tomou",
+            "curto": "O que tomou?",
+            "pergunta": "O que tomou nesse tempo?",
+            "outras": [
+              [
+                "Os remédios",
+                "E os remédios, como tomou?"
+              ],
+              [
+                "De lá para cá",
+                "De lá para cá, tomou o quê?"
+              ]
+            ]
+          },
+          {
+            "id": "v_novo",
+            "rotulo": "Alguma novidade no corpo",
+            "curto": "Algo novo?",
+            "pergunta": "Apareceu alguma coisa nova?",
+            "outras": [
+              [
+                "Coisa nova",
+                "Algum sintoma novo?"
+              ],
+              [
+                "Outra coisa?",
+                "Mais alguma coisa que eu precise saber?"
+              ]
+            ]
+          }
+        ],
+        "respostas": {
+          "v_como": [
+            "Igual. Trabalho o dia todo.",
+            "neutro"
+          ],
+          "v_tomou": [
+            "Nada. Não tenho a receita.",
+            "neutro"
+          ],
+          "v_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "criticas": {
+          "v_novo": "o que apareceu de novo",
+          "v_tomou": "o que tomou, e como"
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "v_como",
+            "v_tomou",
+            "v_novo"
+          ],
+          "principal": {
+            "Hipertensão arterial": {
+              "vale": 1
+            },
+            "Uso irregular do remédio": {
+              "vale": 1
+            }
+          },
+          "porque": "Meses de pressão assim não doem, e gastam coração, rim e cérebro.",
+          "seguranca": [
+            {
+              "texto": "perguntar o que apareceu de novo",
+              "porque": "Uma volta serve também para isso.",
+              "quando": {
+                "perguntou": [
+                  "v_novo"
+                ]
+              }
+            },
+            {
+              "texto": "marcar retorno em até duas semanas",
+              "porque": "A próxima medida é logo.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "recomeçar os três",
+              "porque": "É a causa, e o conserto.",
+              "quando": {
+                "remedio": [
+                  "Hidroclorotiazida",
+                  "Anlodipino",
+                  "Losartana"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "hospital",
+              "porque": "Continua sem sintoma.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ]
+        },
+        "pressao": {
+          "sistolica": 190,
+          "diastolica": 114,
+          "frequencia": 84
+        },
+        "exame": {
+          "PA em pé": "186/114 mmHg, sem tontura.",
+          "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 84 bpm."
+        },
+        "em_pe": {
+          "s": 186,
+          "d": 114,
+          "sente": "sem tontura"
+        }
+      },
+      {
         "nome": "quatro_de_uma_vez",
         "quando": {
           "remedio": [

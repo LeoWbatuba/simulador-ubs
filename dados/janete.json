@@ -630,6 +630,7 @@
                       "Nitrofurantoína",
                       "Sulfametoxazol com trimetoprima",
                       "Miconazol vaginal",
+                      "Aciclovir",
                       "Omeprazol",
                       "Flunarizina"
                     ]
@@ -769,6 +770,7 @@
                       "Nitrofurantoína",
                       "Sulfametoxazol com trimetoprima",
                       "Miconazol vaginal",
+                      "Aciclovir",
                       "Omeprazol",
                       "Flunarizina"
                     ]
@@ -1201,7 +1203,8 @@
         "andar": {
           "vel": 0.75,
           "folego": 3
-        }
+        },
+        "calada": true
       }
     ],
     "perguntas": [
