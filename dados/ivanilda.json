@@ -29,6 +29,7 @@
     "Ausculta pulmonar": "Estalos finos nas bases ao puxar o ar.",
     "Pernas": "Marca leve nos tornozelos.",
     "Temperatura e SpO2": "Temperatura 36,6 °C. FR 22 irpm. Saturação 94% em ar ambiente.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -73,6 +74,15 @@
       "Objetivo"
     ],
     "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
       "Objetivo"
     ],
     "Abdome": [
@@ -1044,6 +1054,7 @@
   "pescoco": {
     "veias": 3
   },
+  "boca": {},
   "torax": [
     {
       "ponto": "base_costas_direito",

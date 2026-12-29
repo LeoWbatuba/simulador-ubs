@@ -80,6 +80,12 @@
     ],
     "Pescoço": [
       "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
     ]
   },
   "criticas": {
@@ -566,6 +572,17 @@
           "folego": 2.2
         },
         "na_cadeira": "Dei... tado... não...",
+        "boca": {
+          "cor": 2,
+          "amigdalas": [
+            3,
+            2
+          ],
+          "abaulado": "direita",
+          "uvula": 14,
+          "abre": 3,
+          "lingua": 1
+        },
         "torax": [
           {
             "ponto": "pescoco",
@@ -809,6 +826,9 @@
               "dor": 0
             }
           ]
+        },
+        "boca": {
+          "corte": "direita"
         }
       },
       {
@@ -882,7 +902,8 @@
         "andar": {
           "vel": 1
         },
-        "pescoco": {}
+        "pescoco": {},
+        "boca": {}
       }
     ],
     "perguntas": [
@@ -946,6 +967,21 @@
         "dor": 2
       }
     ]
+  },
+  "boca": {
+    "cor": 2,
+    "amigdalas": [
+      3,
+      2
+    ],
+    "placas": [
+      1,
+      0
+    ],
+    "abaulado": "direita",
+    "uvula": 12,
+    "abre": 2,
+    "lingua": 1
   },
   "torax": [],
   "abdome": []

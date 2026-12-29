@@ -31,7 +31,8 @@
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Exame íntimo": "Explicado e aceito, com acompanhante. Toque: próstata grande, lisa e elástica, sem dor.",
     "Urina, testada na hora": "Saem gotas, sem ardência. Fita sem sinais de infecção.",
-    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 18 irpm. Saturação 97% em ar ambiente."
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 18 irpm. Saturação 97% em ar ambiente.",
+    "Garganta": "Rosada, sem placas. Úvula no meio."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -87,6 +88,15 @@
       "Objetivo"
     ],
     "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
       "Objetivo"
     ]
   },
@@ -964,6 +974,7 @@
   },
   "pernas": {},
   "pescoco": {},
+  "boca": {},
   "torax": [],
   "abdome": [
     {

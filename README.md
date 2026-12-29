@@ -10,6 +10,7 @@ Jogo de estudo em pixel art sobre a consulta na atenção primária brasileira. 
 ![O exame da barriga](docs/barriga.png)
 ![O exame das pernas](docs/pernas.png)
 ![O exame do pescoço](docs/pescoco.png)
+![O exame da garganta](docs/garganta.png)
 
 ## Antes de usar
 

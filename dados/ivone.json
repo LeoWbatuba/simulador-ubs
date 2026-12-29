@@ -31,6 +31,7 @@
     "PHQ-9": "2 de 27.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
     "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos a mais.",
     "Abdome": "Plano, indolor, sem massas."
   },
@@ -114,6 +115,12 @@
       "Objetivo"
     ],
     "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
       "Objetivo"
     ],
     "Coluna": [
@@ -1156,6 +1163,7 @@
   },
   "pernas": {},
   "pescoco": {},
+  "boca": {},
   "torax": [],
   "abdome": [],
   "andar": {}

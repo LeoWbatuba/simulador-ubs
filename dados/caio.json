@@ -80,6 +80,12 @@
     ],
     "Pescoço": [
       "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
     ]
   },
   "criticas": {
@@ -530,7 +536,21 @@
             }
           },
           "porque": "A dose única completou o tratamento. Ninguém esquece uma injeção já aplicada."
-        }
+        },
+        "exame": {
+          "Garganta": "Sem alterações.",
+          "Pescoço e axilas": "Sem linfonodos aumentados.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 88 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 18 irpm. Saturação 98% em ar ambiente.",
+          "Estado geral": "Bom estado geral, mexe em tudo. Orientado."
+        },
+        "pressao": {
+          "sistolica": 98,
+          "diastolica": 60,
+          "frequencia": 88
+        },
+        "pescoco": {},
+        "boca": {}
       },
       {
         "nome": "parou_cedo",
@@ -642,6 +662,17 @@
           "sistolica": 100,
           "diastolica": 62,
           "frequencia": 104
+        },
+        "boca": {
+          "cor": 2,
+          "amigdalas": [
+            2,
+            3
+          ],
+          "placas": [
+            0,
+            1
+          ]
         }
       },
       {
@@ -710,6 +741,39 @@
             }
           },
           "porque": "A febre passou antes do fim do remédio, como quase sempre. O prazo é que protege o coração."
+        },
+        "exame": {
+          "Garganta": "Amígdalas um pouco aumentadas, sem placas. Úvula no meio.",
+          "Pescoço e axilas": "Linfonodos pequenos na frente do pescoço, sem dor.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 88 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 18 irpm. Saturação 98% em ar ambiente.",
+          "Estado geral": "Bom estado geral, colabora com o exame. Orientado."
+        },
+        "pressao": {
+          "sistolica": 98,
+          "diastolica": 60,
+          "frequencia": 88
+        },
+        "pescoco": {
+          "nodulos": [
+            {
+              "onde": "frente_direita",
+              "cm": 1,
+              "dor": 0
+            },
+            {
+              "onde": "frente_esquerda",
+              "cm": 1,
+              "dor": 0
+            }
+          ]
+        },
+        "boca": {
+          "cor": 1,
+          "amigdalas": [
+            2,
+            2
+          ]
         }
       },
       {
@@ -783,7 +847,21 @@
             }
           },
           "porque": "Ele melhorou. Isso não torna a escolha boa: há estreptococo resistente a azitromicina, e ela é a reserva de quem não pode usar penicilina."
-        }
+        },
+        "exame": {
+          "Garganta": "Sem alterações.",
+          "Pescoço e axilas": "Sem linfonodos aumentados.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 88 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 18 irpm. Saturação 98% em ar ambiente.",
+          "Estado geral": "Bom estado geral, mexe em tudo. Orientado."
+        },
+        "pressao": {
+          "sistolica": 98,
+          "diastolica": 60,
+          "frequencia": 88
+        },
+        "pescoco": {},
+        "boca": {}
       },
       {
         "nome": "sem_tratamento",
@@ -854,6 +932,39 @@
             }
           },
           "porque": "A garganta costuma sarar sem remédio. O que não se vê é o risco de febre reumática, que o antibiótico reduz mesmo se dado até o nono dia."
+        },
+        "exame": {
+          "Garganta": "Amígdalas um pouco aumentadas, sem placas. Úvula no meio.",
+          "Pescoço e axilas": "Linfonodos pequenos na frente do pescoço, sem dor.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 92 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,8 °C. FR 20 irpm. Saturação 98% em ar ambiente.",
+          "Estado geral": "Bom estado geral, um pouco cansado. Orientado."
+        },
+        "pressao": {
+          "sistolica": 98,
+          "diastolica": 60,
+          "frequencia": 92
+        },
+        "pescoco": {
+          "nodulos": [
+            {
+              "onde": "frente_direita",
+              "cm": 1,
+              "dor": 0
+            },
+            {
+              "onde": "frente_esquerda",
+              "cm": 1,
+              "dor": 0
+            }
+          ]
+        },
+        "boca": {
+          "cor": 1,
+          "amigdalas": [
+            2,
+            2
+          ]
         }
       }
     ],
@@ -921,6 +1032,17 @@
         "cm": 2,
         "dor": 2
       }
+    ]
+  },
+  "boca": {
+    "cor": 2,
+    "amigdalas": [
+      3,
+      3
+    ],
+    "placas": [
+      1,
+      1
     ]
   },
   "torax": [],

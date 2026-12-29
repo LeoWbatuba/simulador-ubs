@@ -351,6 +351,7 @@ func _rodar() -> void:
 	_a_barriga()
 	_pernas()
 	_pescocos()
+	_gargantas()
 	await _na_maca()
 	await usar("armario")
 	await apertar("Fluoxetina")
@@ -2014,6 +2015,124 @@ func _pescocos() -> void: # o mesmo com o pescoço, exame por exame
 	confere("inventar caroço custa", Pescoco.corrigir(Pescoco.PESCOCO, {"onde": ["tras_direita", "tras_esquerda"]}, {}, {}).vale < 0.5)
 	confere("medir muito longe do fim da coluna custa", Pescoco.corrigir(Pescoco.VEIAS, {"altura": "alta", "medida": {"cm": 4.0, "graus": 45}}, {"veias": 9}, {}).vale < 0.9)
 
+func _gargantas() -> void: # o mesmo com a garganta
+	var casos := []
+	var gente := Ficha.ler("res://dados/pacientes.json")
+	for id: String in gente.longos + gente.curtos:
+		var c := Ficha.ler(Agenda.caminho(id))
+		var deles := Garganta.TODOS.filter(func(e: String) -> bool: return e in c.exame)
+		if deles.size() != 1 or c.exame[deles[0]] == "" or not c.exame_secoes.has(deles[0]):
+			confere("%s tem um exame da garganta na lista" % id, false)
+			continue
+		casos.append([id, c.boca, deles[0]])
+		for v: Dictionary in c.retorno.versoes:
+			casos.append([id + "/" + v.nome, v.get("boca", c.boca), deles[0]])
+	for g: Dictionary in Ficha.ler("res://dados/coracao.json").treino:
+		for t: Dictionary in g.itens:
+			if t.has("boca"):
+				casos.append([t.nome, t.boca, Garganta.NARIZ])
+	var alteradas := 0
+	for c: Array in casos:
+		var v := Garganta.verdade(c[1])
+		var tem := Garganta.alteradas(c[1])
+		alteradas += int(not tem.is_empty())
+		var certa := Garganta.corrigir(c[2], v, c[1])
+		if certa.vale < 0.999 or Garganta.em_texto(v).contains("null"):
+			confere("%s: descrição da garganta (%s)" % [c[0], certa], false)
+		var no_pior: float = Garganta.corrigir(c[2], Garganta.normal(), c[1]).vale
+		var so_a_boca_seca: bool = tem == ["geral"] and v.geral == ["seca"] and c[2] != Garganta.BOCA
+		if (no_pior < 0.85) != (not tem.is_empty() and not so_a_boca_seca):
+			confere("%s: dizer que a garganta está normal (%.2f)" % [c[0], no_pior], false)
+	confere("em todas as pessoas, descrever a garganta que há vale tudo (%d, %d alteradas)" % [casos.size(), alteradas], casos.size() > 150 and alteradas > 15)
+	var com_placa := {"cor": 2, "amigdalas": [3, 3], "placas": [1, 1]}
+	confere("inventar placa custa mais do que errar a cor", Garganta.corrigir(Garganta.GARGANTA, Garganta.normal().merged({"placas": "as_duas"}, true), {}).vale < Garganta.corrigir(Garganta.GARGANTA, Garganta.normal().merged({"cor": "vermelha"}, true), {}).vale)
+	confere("trocar o lado custa menos do que não ver", Garganta.corrigir(Garganta.GARGANTA, Garganta.verdade(com_placa).merged({"placas": "direita"}, true), com_placa).vale > Garganta.corrigir(Garganta.GARGANTA, Garganta.verdade(com_placa).merged({"placas": "nao"}, true), com_placa).vale)
+	confere("o que ficou sem descrever é cobrado", Garganta.corrigir(Garganta.GARGANTA, {"cor": "vermelha"}, com_placa).texto.contains("Faltou descrever"))
+	confere("o nariz só é cobrado de quem tem o nariz na lista", Garganta.corrigir(Garganta.GARGANTA, {"cor": "rosada"}, {"nariz": "palido"}).vale > 0.99 and Garganta.corrigir(Garganta.NARIZ, {"cor": "rosada"}, {"nariz": "palido"}).vale < 0.8)
+
+func _na_garganta(f: Ficha) -> void: # a luz, o abaixador, a ânsia, o "aaah", as bochechas e o nariz
+	var s: Sala = jogo.sala
+	var guarda: Dictionary = f.caso.boca
+	var exames: Dictionary = f.caso.exame
+	f.caso.exame = exames.duplicate()
+	for e: String in Garganta.TODOS:
+		f.caso.exame.erase(e)
+	f.caso.exame["Garganta e nariz"] = ""
+	f.caso.boca = {"cor": 2, "amigdalas": [2, 3], "placas": [0, 1], "ulceras": 2, "pontos": true, "nariz": "vermelho", "lingua": 3}
+	jogo._examinar_em("Garganta e nariz")
+	await quadros(60)
+	var p: Painel = jogo.painel
+	p._saida = null
+	confere("para a garganta, a pessoa fica sentada e abre a boca", s.maca.posicao == "sentado" and p.aberta == 0.0)
+	p.dizer_que_esta_normal()
+	confere("sem olhar, não dá para dizer que a garganta está normal", jogo.painel == p)
+	p.por(p.FUNDO)
+	await quadros(60)
+	confere("só com a luz, a língua esconde o fundo", not p.viu.has("fundo") and p.viu.boca > 0.4)
+	p.dizer_aaah()
+	await quadros(30)
+	await foto("6l_garganta_aaah")
+	await quadros(160)
+	confere("o \"aaah\" não basta quando a língua é alta", p.viu.get("fundo", 0.0) < 0.6)
+	p.pegar("abaixador")
+	p.por(Vector2(118, 215))
+	confere("na ponta, a língua não desce", not p._apertando)
+	p.por(Vector2(118, 166))
+	await quadros(70)
+	confere("com o abaixador no meio da língua, o fundo aparece", p._apertando and p.viu.fundo > 0.6)
+	await foto("6l_garganta_abaixador")
+	p.arrastar(Vector2(118, 110))
+	await quadros(20)
+	confere("atrás demais, dá ânsia e a boca se fecha", p.ansias == 1 and not p._apertando and p.aberta > 3.0 and p.cara == "incomodo")
+	p.por(Vector2(118, 166))
+	confere("e é preciso esperar", not p._apertando)
+	await quadros(110)
+	confere("depois ela abre de novo", p.aberta == 0.0)
+	p.pegar("bochecha")
+	p.por(Vector2(60, 150))
+	await quadros(4)
+	await foto("6l_garganta_bochecha")
+	p.por(Vector2(60, 150))
+	p._abrir_pagina("descrever")
+	p._escolher("palato", "pontos")
+	p._escolher("bochechas", "feridas")
+	p._escolher("nariz", "normal")
+	confere("não se descreve o que não se viu", not p.descricao.has("palato") and not p.descricao.has("bochechas") and not p.descricao.has("nariz"))
+	p._abrir_pagina("examinar")
+	p.pegar("bochecha")
+	p.por(Vector2(170, 150))
+	p.pegar("luz")
+	p.por(Vector2(118, 76))
+	await quadros(40)
+	p.virar()
+	for l: String in ["direita", "esquerda"]:
+		p.por(p.NARINA[l])
+		await quadros(30)
+	await foto("6l_nariz")
+	p.virar()
+	p._abrir_pagina("descrever")
+	for par: Array in [["cor", "vermelha"], ["palato", "pontos"], ["amigdalas", "inchadas"], ["placas", "esquerda"], ["abaulado", "nao"], ["uvula", "meio"], ["bochechas", "feridas"], ["nariz", "vermelho"]]:
+		p._escolher(par[0], par[1])
+	await foto("6l_garganta_descrever")
+	p.registrar(p.descricao)
+	await quadros(3)
+	confere("a descrição da garganta vira achado", jogo.painel == null and f.achados.has("Garganta e nariz: Vermelha, com placas à esquerda. Pontos vermelhos no céu da boca. Amígdalas inchadas. Úvula no meio. Úlceras rasas por dentro da bochecha. Mucosa do nariz vermelha, com secreção amarela."))
+	confere("e acertar tudo vale tudo na garganta", f.comparar_descrito("Garganta e nariz").vale > 0.99)
+	f.caso.boca = {"cor": 2, "abre": 3, "abaulado": "direita", "uvula": 14}
+	jogo._examinar_em("Garganta e nariz")
+	await quadros(60)
+	p = jogo.painel
+	p._saida = null
+	p.pegar("abaixador")
+	p.por(Vector2(118, 150))
+	confere("em quem mal abre a boca, o abaixador não passa", not p._apertando and p.ansias == 0)
+	p.fechar()
+	f.caso.boca = guarda
+	f.caso.exame = exames
+	f.descritos.erase("Garganta e nariz")
+	f.achados.assign(f.achados.filter(func(a: String) -> bool: return not a.begins_with("Garganta e nariz: ")))
+	await quadros(3)
+
 func _no_pescoco(f: Ficha) -> void: # a luz, a cabeceira, a régua, a barriga, o pulso, a traqueia e os caroços
 	var s: Sala = jogo.sala
 	var guarda: Dictionary = f.caso.pescoco
@@ -2140,6 +2259,7 @@ func _na_maca() -> void: # a cena inteira uma vez, a ausculta com o estetoscópi
 	await _no_abdome(f)
 	await _nas_pernas(f)
 	await _no_pescoco(f)
+	await _na_garganta(f)
 	jogo.usar("balanca")
 	confere("quem está na maca não se pesa", s.pesagem == null)
 	if jogo.caixa_fala.visible:

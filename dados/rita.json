@@ -80,6 +80,12 @@
     ],
     "Pescoço": [
       "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
     ]
   },
   "criticas": {
@@ -795,7 +801,21 @@
             }
           },
           "porque": "Recuperou-se. O registro é o que evita a terceira vez."
-        }
+        },
+        "exame": {
+          "Garganta": "Sem alterações.",
+          "Pescoço e axilas": "Sem linfonodos aumentados.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+          "Estado geral": "Bom estado geral, sem inchaço no rosto. Orientada."
+        },
+        "pressao": {
+          "sistolica": 116,
+          "diastolica": 74,
+          "frequencia": 76
+        },
+        "pescoco": {},
+        "boca": {}
       },
       {
         "nome": "copia",
@@ -881,7 +901,8 @@
           "diastolica": 74,
           "frequencia": 76
         },
-        "pescoco": {}
+        "pescoco": {},
+        "boca": {}
       },
       {
         "nome": "sem_tratamento",
@@ -954,6 +975,39 @@
             }
           },
           "porque": "A garganta costuma sarar sem remédio. O antibiótico serve para reduzir o risco de febre reumática, menor na idade dela, mas não nulo."
+        },
+        "exame": {
+          "Garganta": "Amígdalas um pouco aumentadas, sem placas. Úvula no meio.",
+          "Pescoço e axilas": "Linfonodos pequenos na frente do pescoço, sem dor.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 82 bpm.",
+          "Temperatura e SpO2": "Temperatura 37,0 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+          "Estado geral": "Um pouco cansada. Orientada."
+        },
+        "pressao": {
+          "sistolica": 116,
+          "diastolica": 74,
+          "frequencia": 82
+        },
+        "pescoco": {
+          "nodulos": [
+            {
+              "onde": "frente_direita",
+              "cm": 1,
+              "dor": 0
+            },
+            {
+              "onde": "frente_esquerda",
+              "cm": 1,
+              "dor": 0
+            }
+          ]
+        },
+        "boca": {
+          "cor": 1,
+          "amigdalas": [
+            2,
+            2
+          ]
         }
       }
     ],
@@ -1021,6 +1075,17 @@
         "cm": 2,
         "dor": 2
       }
+    ]
+  },
+  "boca": {
+    "cor": 2,
+    "amigdalas": [
+      3,
+      3
+    ],
+    "placas": [
+      1,
+      1
     ]
   },
   "torax": [],

@@ -30,7 +30,8 @@
     "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
     "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 99% em ar ambiente.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
-    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços."
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Garganta": "Rosada, sem placas. Úvula no meio."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -83,6 +84,15 @@
       "Objetivo"
     ],
     "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
       "Objetivo"
     ]
   },
@@ -1059,6 +1069,7 @@
   },
   "pernas": {},
   "pescoco": {},
+  "boca": {},
   "torax": [],
   "abdome": [
     {

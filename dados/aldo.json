@@ -31,7 +31,8 @@
     "Pernas": "Marca leve do dedo nos dois tornozelos.",
     "Exame íntimo": "Explicado. Não há motivo para fazer hoje.",
     "Urina, testada na hora": "Pouca e escura. Fita com bilirrubina.",
-    "Temperatura e SpO2": "Temperatura 37,8 °C. FR 20 irpm. Saturação 96% em ar ambiente."
+    "Temperatura e SpO2": "Temperatura 37,8 °C. FR 20 irpm. Saturação 96% em ar ambiente.",
+    "Garganta": "Rosada, sem placas. Úvula no meio."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -87,6 +88,15 @@
       "Objetivo"
     ],
     "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
       "Objetivo"
     ]
   },
@@ -992,6 +1002,7 @@
     }
   },
   "pescoco": {},
+  "boca": {},
   "torax": [],
   "abdome": [
     {

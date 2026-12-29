@@ -74,6 +74,12 @@
     "Pescoço": [
       "Objetivo"
     ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
     "Abdome": [
       "Objetivo"
     ]
@@ -736,6 +742,7 @@
   },
   "pernas": {},
   "pescoco": {},
+  "boca": {},
   "torax": [
     {
       "ponto": "apice_costas_direito",

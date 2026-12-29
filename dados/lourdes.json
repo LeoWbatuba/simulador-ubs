@@ -120,6 +120,12 @@
     "Pescoço": [
       "Inspeção",
       "Ex. Cardio"
+    ],
+    "Garganta": [
+      "Inspeção"
+    ],
+    "Garganta e nariz": [
+      "Inspeção"
     ]
   },
   "criticas": {
@@ -3085,6 +3091,11 @@
   },
   "pernas": {},
   "pescoco": {},
+  "boca": {
+    "lingua": 1,
+    "seca": true,
+    "fita": 33
+  },
   "torax": [],
   "abdome": [
     {

@@ -123,14 +123,6 @@ func _pagina_de_descrever() -> void:
 	_b.voltar = botao("Voltar", Rect2(458, 282, 154, 24), _abrir_pagina.bind("examinar"))
 	_b.anotar = botao("Anotar", Rect2(458, 310, 154, 24), func() -> void: registrar(descricao))
 
-func _fila(titulo: String, y: float, opcoes: Array) -> void: # opções: [texto, nome do botão, o que faz]
-	rotulo(titulo, Vector2(260, y + 3))
-	var x := 322.0
-	for o: Array in opcoes:
-		var largo: float = 18.0 + 6.6 * o[0].length()
-		_b[o[1]] = botao(o[0], Rect2(x, y, largo, 24), o[2])
-		x += largo + 3.0
-
 # ---------- descrever
 func _falta_fazer(campo: String, valor := "") -> String: # não se descreve o que não se procurou
 	match campo:

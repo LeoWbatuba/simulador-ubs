@@ -31,7 +31,8 @@
     "Pernas": "Sem inchaço. Joelho direito estala ao dobrar.",
     "Exame íntimo": "Explicado e aceito, com acompanhante. Toque: fezes duras e paradas logo na entrada.",
     "Urina, testada na hora": "Fita sem alterações.",
-    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 97% em ar ambiente."
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 97% em ar ambiente.",
+    "Garganta": "Rosada, sem placas. Úvula no meio."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -87,6 +88,15 @@
       "Objetivo"
     ],
     "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
       "Objetivo"
     ]
   },
@@ -1062,6 +1072,7 @@
     "esquerda": {}
   },
   "pescoco": {},
+  "boca": {},
   "torax": [],
   "abdome": [
     {

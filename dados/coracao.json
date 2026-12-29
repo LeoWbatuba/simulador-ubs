@@ -2093,6 +2093,103 @@
      "porque": "Caroço ali, duro e sem dor, é sinal de alerta em qualquer idade: pode vir do abdome ou do tórax. Pede investigação rápida, não antibiótico."
     }
    ]
+  },
+  {
+   "grupo": "Garganta e nariz",
+   "itens": [
+    {
+     "nome": "Garganta normal",
+     "boca": {},
+     "procure": "Primeiro só a luz. Depois peça \"aaah\". Por último, o abaixador.",
+     "porque": "Rosada e úmida, com as amígdalas atrás dos arcos e a úvula no meio. Muita gente abre a garganta inteira só com o \"aaah\", e o abaixador nem é preciso."
+    },
+    {
+     "nome": "Vermelha, sem placas",
+     "boca": {
+      "cor": 2
+     },
+     "procure": "Olhe a parede de trás e as amígdalas. Há placa?",
+     "porque": "Garganta vermelha sem placas é, quase sempre, de vírus. Tosse, coriza e rouquidão reforçam. Antibiótico não encurta."
+    },
+    {
+     "nome": "Placas dos dois lados",
+     "boca": {
+      "cor": 2,
+      "amigdalas": [
+       3,
+       3
+      ],
+      "placas": [
+       1,
+       1
+      ]
+     },
+     "procure": "Conte os lados com placa e veja onde está a úvula.",
+     "porque": "Placa aumenta a chance de estreptococo, mas não separa bactéria de vírus: a mononucleose faz a mesma imagem. Some a febre, os caroços na frente e a falta de tosse."
+    },
+    {
+     "nome": "Pontos no céu da boca",
+     "boca": {
+      "cor": 2,
+      "amigdalas": [
+       3,
+       3
+      ],
+      "placas": [
+       1,
+       1
+      ],
+      "pontos": true
+     },
+     "procure": "Antes do fundo, passe a luz no céu da boca.",
+     "porque": "Pontinhos de sangue no palato aparecem na mononucleose e também no estreptococo. No estudo que os contou, aumentaram em cinco vezes a chance de mononucleose."
+    },
+    {
+     "nome": "Um lado empurra o outro",
+     "boca": {
+      "cor": 2,
+      "amigdalas": [
+       2,
+       3
+      ],
+      "placas": [
+       0,
+       1
+      ],
+      "abaulado": "esquerda",
+      "uvula": -12,
+      "abre": 2,
+      "lingua": 1
+     },
+     "procure": "Quanto ela abre a boca? Para que lado foi a úvula?",
+     "porque": "O inchaço ao lado da amígdala empurra a úvula para o lado sadio. Com dor de um lado, voz abafada e boca que mal abre, sugere abscesso. Vai ao hospital para drenar: antibiótico sozinho pode não bastar."
+    },
+    {
+     "nome": "Feridas na bochecha",
+     "boca": {
+      "cor": 2,
+      "ulceras": 2
+     },
+     "procure": "O fundo não explica tudo. Afaste as bochechas.",
+     "porque": "Úlceras rasas com febre e garganta vermelha abrem uma lista: herpes, aftas, reação a remédio, sífilis e a infecção recente por HIV. O teste cabe na mesma consulta."
+    },
+    {
+     "nome": "A língua tampa o fundo",
+     "boca": {
+      "lingua": 4
+     },
+     "procure": "Só a luz, sem \"aaah\" e sem abaixador. O que dá para ver?",
+     "porque": "Quando só aparece o céu da boca, a passagem do ar é estreita. É o grau 4 de Mallampati, e cada grau a mais aumenta a chance de apneia do sono."
+    },
+    {
+     "nome": "Nariz pálido e inchado",
+     "boca": {
+      "nariz": "palido"
+     },
+     "procure": "Olhe o nariz dos dois lados, com a luz.",
+     "porque": "A mucosa pálida e inchada, com secreção clara, sugere rinite alérgica. Quem respira mal pelo nariz abre a boca, pigarreia e tosse."
+    }
+   ]
   }
  ]
 }

@@ -108,4 +108,4 @@ def por(caso):
         if _texto(cor): v.setdefault("exame",{})[n]=f"{_texto(cor)} FC {fc} bpm."
         elif _texto(base) and n not in v.get("exame",{}): v.setdefault("exame",{})[n]=f"Ritmo regular em 2 tempos, sem sopros. FC {fc} bpm."
 def escrever(pasta):
-    assert set(NOMES)|{"reforco_no_fim"}==set(SONS); json.dump(dict(sons=SONS,nomes=NOMES,treino=[dict(grupo=g,itens=l) for g,l in TREINO+torax.TREINO+torax.pernas.TREINO+torax.pescoco.TREINO]),open(pasta+"coracao.json","w",encoding="utf-8",newline="\n"),ensure_ascii=False,indent=1)
+    assert set(NOMES)|{"reforco_no_fim"}==set(SONS); json.dump(dict(sons=SONS,nomes=NOMES,treino=[dict(grupo=g,itens=l) for g,l in TREINO+torax.TREINO+torax.pernas.TREINO+torax.pescoco.TREINO+torax.boca.TREINO]),open(pasta+"coracao.json","w",encoding="utf-8",newline="\n"),ensure_ascii=False,indent=1)

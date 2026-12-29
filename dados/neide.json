@@ -31,7 +31,8 @@
     "Temperatura e SpO2": "Temperatura 36,2 °C. FR 20 irpm. Saturação 98% em ar ambiente.",
     "Prova do laço": "Negativa: 3 petéquias no quadrado.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
-    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços."
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Garganta": "Rosada, sem placas. Úvula no meio."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -113,6 +114,12 @@
       "Objetivo"
     ],
     "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
       "Objetivo"
     ],
     "Coluna": [
@@ -1170,6 +1177,7 @@
   },
   "pernas": {},
   "pescoco": {},
+  "boca": {},
   "torax": [],
   "abdome": [
     {

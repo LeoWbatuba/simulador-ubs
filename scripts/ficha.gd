@@ -130,8 +130,8 @@ func _virar_retorno() -> void: # troca falas, respostas e exame pela versão que
 	caso.pressao = v.get("pressao", caso.pressao)
 	for c: String in ["braco", "andar", "coracao"]:
 		caso[c] = caso.get(c, {}).merged(v.get(c, {}), true)
-	for c: String in ["torax", "abdome", "pernas", "pescoco"]: # aqui a volta traz tudo, e o vazio quer dizer que normalizou
-		caso[c] = v.get(c, caso.get(c, {} if c in ["pernas", "pescoco"] else []))
+	for c: String in ["torax", "abdome", "pernas", "pescoco", "boca"]: # aqui a volta traz tudo, e o vazio quer dizer que normalizou
+		caso[c] = v.get(c, caso.get(c, [] if c in ["torax", "abdome"] else {}))
 	caso.balanca = v.get("balanca", caso.balanca)
 	caso.doses = caso.get("doses", {}).merged(v.get("doses", {}), true)
 	caso.erase("nao_deita") # era daquele dia
@@ -423,6 +423,7 @@ func descrever(e: String, d: Dictionary) -> void: # o achado é o que você desc
 		Pernas.FITA: texto = Pernas.fita_em_texto(d)
 		Pernas.PULSOS: texto = Pernas.pulsos_em_texto(d)
 		_ when e in Pescoco.TODOS: texto = Pescoco.em_texto(e, d)
+		_ when e in Garganta.TODOS: texto = Garganta.em_texto(d)
 	achar("%s: %s" % [e, texto])
 
 func _partes_das_pernas(d: Dictionary) -> Dictionary: # a fita e os pulsos viram achados à parte em quem tem esses exames na lista
@@ -446,6 +447,7 @@ func comparar_descrito(e: String) -> Dictionary: # {vale: 0 a 1, texto}
 		Pernas.FITA: return Pernas.corrigir_fita(descritos[e], caso.get("pernas", {}), PainelExame.tipo_de_corpo(caso))
 		Pernas.PULSOS: return Pernas.corrigir_pulsos(descritos[e], caso.get("pernas", {}), PainelExame.tipo_de_corpo(caso))
 		_ when e in Pescoco.TODOS: return Pescoco.corrigir(e, descritos[e], caso.get("pescoco", {}), caso.get("coracao", {}))
+		_ when e in Garganta.TODOS: return Garganta.corrigir(e, descritos[e], caso.get("boca", {}))
 	return Abdome.corrigir(descritos[e], caso.get("abdome", []), caso.get("gestante", false))
 
 func pressao_medida() -> String:

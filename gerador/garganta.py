@@ -193,3 +193,14 @@ F_.pares=[(("caio","rita"),"Caio e Rita tinham a mesma doença, o mesmo exame e 
  (("julia","diego"),"Júlia e Diego tinham febre arrastada, cansaço e linfonodos. Nela, os caroços ficavam atrás do pescoço e o namorado adoeceu antes. Nele, havia manchas no tronco, úlceras na boca e uma exposição há três semanas. Os quadros se sobrepõem tanto que o teste de HIV cabia nos dois."),
  (("caio","julia"),"As placas de Caio e de Júlia eram iguais. O tempo separou: um dia nele, dez nela. O mesmo antibiótico que protegia o coração dele cobriria o corpo dela de manchas."),
  (("rita","wesley"),"Rita e Wesley somavam quatro pontos no escore. Ela precisava de antibiótico, ele precisava de drenagem. O escore responde se é estreptococo, e não pergunta se há pus.")]
+# Quem já sarou, ou quase, não repete a febre nem as placas da chegada.
+def _hoje(quem,versao,garganta,caroco,t,fr,pressao,**mais):
+    c=next(c for c in F_.gente if c["id"]==quem); v=next(v for v in c["retorno"]["versoes"] if v["nome"]==versao); assert "exame" not in v,(quem,versao)
+    v["exame"]={G:garganta,PX:caroco,"Ausculta cardíaca":cor(pressao["frequencia"]),"Temperatura e SpO2":temp(t,fr,98),**mais}; v["pressao"]=pressao
+SEM="Sem linfonodos aumentados."; MENOR="Linfonodos pequenos na frente do pescoço, sem dor."; QUASE="Amígdalas um pouco aumentadas, sem placas. Úvula no meio."
+for n_ in ("dose_unica","outro_antibiotico"): _hoje("caio",n_,"Sem alterações.",SEM,"36,5",18,pa(98,60,88),**{"Estado geral":"Bom estado geral, mexe em tudo. Orientado."})
+_hoje("caio","dez_dias",QUASE,MENOR,"36,6",18,pa(98,60,88),**{"Estado geral":"Bom estado geral, colabora com o exame. Orientado."})
+_hoje("caio","sem_tratamento",QUASE,MENOR,"36,8",20,pa(98,60,92),**{"Estado geral":"Bom estado geral, um pouco cansado. Orientado."})
+_hoje("rita","depois_da_reacao","Sem alterações.",SEM,"36,5",16,pa(116,74,76),**{"Estado geral":"Bom estado geral, sem inchaço no rosto. Orientada."})
+_hoje("rita","sem_tratamento",QUASE,MENOR,"37,0",16,pa(116,74,82),**{"Estado geral":"Um pouco cansada. Orientada."})
+_hoje("diego","esperando","Menos vermelha, sem placas. Uma úlcera rasa por dentro da bochecha, fechando.","Linfonodos aumentados no pescoço e nas axilas, pouco dolorosos.","37,3",16,pa(118,74,86),**{"Estado geral":"Cansado. Orientado.","Pele":"Manchas mais claras no peito."})

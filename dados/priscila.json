@@ -80,6 +80,12 @@
     ],
     "Pescoço": [
       "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
     ]
   },
   "criticas": {
@@ -525,7 +531,8 @@
         "exame": {
           "Estado geral": "Bom estado geral. Orientada.",
           "Garganta": "Sem alterações."
-        }
+        },
+        "boca": {}
       },
       {
         "nome": "ainda_rouca",
@@ -610,6 +617,9 @@
         },
         "exame": {
           "Garganta": "Menos vermelha, sem placas."
+        },
+        "boca": {
+          "cor": 1
         }
       },
       {
@@ -690,7 +700,8 @@
         "exame": {
           "Estado geral": "Bom estado geral. Orientada.",
           "Garganta": "Sem alterações."
-        }
+        },
+        "boca": {}
       }
     ],
     "perguntas": [
@@ -748,6 +759,9 @@
   },
   "pernas": {},
   "pescoco": {},
+  "boca": {
+    "cor": 2
+  },
   "torax": [],
   "abdome": []
 }

@@ -31,7 +31,8 @@
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Exame íntimo": "Explicado. Ela prefere não fazer hoje, e não muda a conduta.",
     "Urina, testada na hora": "Fita sem alterações. Teste de gravidez negativo.",
-    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 14 irpm. Saturação 99% em ar ambiente."
+    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 14 irpm. Saturação 99% em ar ambiente.",
+    "Garganta": "Rosada, sem placas. Úvula no meio."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -87,6 +88,15 @@
       "Objetivo"
     ],
     "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
       "Objetivo"
     ]
   },
@@ -902,6 +912,7 @@
   },
   "pernas": {},
   "pescoco": {},
+  "boca": {},
   "torax": [],
   "abdome": []
 }

@@ -1224,6 +1224,12 @@
     "Pescoço": [
       "Inspeção",
       "Ex. Cardio"
+    ],
+    "Garganta": [
+      "Inspeção"
+    ],
+    "Garganta e nariz": [
+      "Inspeção"
     ]
   },
   "criticas": {
@@ -2629,5 +2635,9 @@
     }
   ],
   "pernas": {},
-  "pescoco": {}
+  "pescoco": {},
+  "boca": {
+    "lingua": 1,
+    "fita": 34
+  }
 }

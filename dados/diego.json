@@ -80,6 +80,12 @@
     ],
     "Pescoço": [
       "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
     ]
   },
   "criticas": {
@@ -577,7 +583,8 @@
         },
         "andar": {
           "vel": 0.85
-        }
+        },
+        "boca": {}
       },
       {
         "nome": "esperando",
@@ -670,6 +677,23 @@
             }
           },
           "porque": "A carga viral ainda está na fila. O teste rápido negativo não encerra nada."
+        },
+        "exame": {
+          "Garganta": "Menos vermelha, sem placas. Uma úlcera rasa por dentro da bochecha, fechando.",
+          "Pescoço e axilas": "Linfonodos aumentados no pescoço e nas axilas, pouco dolorosos.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 86 bpm.",
+          "Temperatura e SpO2": "Temperatura 37,3 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+          "Estado geral": "Cansado. Orientado.",
+          "Pele": "Manchas mais claras no peito."
+        },
+        "pressao": {
+          "sistolica": 118,
+          "diastolica": 74,
+          "frequencia": 86
+        },
+        "boca": {
+          "cor": 1,
+          "ulceras": 1
         }
       },
       {
@@ -768,7 +792,8 @@
         },
         "andar": {
           "vel": 1.05
-        }
+        },
+        "boca": {}
       },
       {
         "nome": "sarou",
@@ -862,7 +887,8 @@
         },
         "andar": {
           "vel": 1.05
-        }
+        },
+        "boca": {}
       }
     ],
     "perguntas": [
@@ -952,6 +978,10 @@
       }
     ],
     "axilas": true
+  },
+  "boca": {
+    "cor": 2,
+    "ulceras": 2
   },
   "torax": [],
   "abdome": []

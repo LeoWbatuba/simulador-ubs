@@ -86,9 +86,9 @@ func _pagina_de_descrever() -> void:
 	for l: Array in [["as_duas", "As duas", 110], ["direita", "Direita", 112], ["esquerda", "Esquerda", 112]]:
 		_b["lado_" + l[0]] = botao(l[1], Rect2(x, 32, l[2], 24), _falar_de.bind(l[0]))
 		x += l[2] + 9
-	_fila("Inchaço: até onde sobe", "inchaco", Pernas.INCHACO, 260, 60, 71)
-	_fila("Marca do dedo", "marca", Pernas.MARCA, 260, 104, 58)
-	_fila("Cor da pele", "cor", Pernas.COR, 440, 104, 58)
+	_grade("Inchaço: até onde sobe", "inchaco", Pernas.INCHACO, 260, 60, 71)
+	_grade("Marca do dedo", "marca", Pernas.MARCA, 260, 104, 58)
+	_grade("Cor da pele", "cor", Pernas.COR, 440, 104, 58)
 	rotulo("E mais", Vector2(260, 148))
 	x = 260.0
 	var y := 165.0
@@ -99,12 +99,12 @@ func _pagina_de_descrever() -> void:
 			y += 26.0
 		_b["outro_" + o] = botao(Pernas.OUTROS[o][0], Rect2(x, y, largo, 24), _marcar.bind(o))
 		x += largo + 3.0
-	_fila("Pulsos do pé", "pulso", Pernas.PULSO, 260, 219, 71)
+	_grade("Pulsos do pé", "pulso", Pernas.PULSO, 260, 219, 71)
 	_r_aviso = rotulo("", Vector2(14, 278), 436)
 	_b.voltar = botao("Voltar", Rect2(458, 282, 154, 24), _abrir_pagina.bind("examinar"))
 	_b.anotar = botao("Anotar", Rect2(458, 310, 154, 24), func() -> void: registrar(descricao))
 
-func _fila(titulo: String, campo: String, opcoes: Dictionary, x: float, y: float, passo: float) -> void:
+func _grade(titulo: String, campo: String, opcoes: Dictionary, x: float, y: float, passo: float) -> void:
 	rotulo(titulo, Vector2(x, y))
 	for o: String in opcoes:
 		_escolha(campo, o, opcoes[o][0], Rect2(x, y + 17, passo - 2, 24))

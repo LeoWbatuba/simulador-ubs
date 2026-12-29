@@ -54,8 +54,8 @@ func montar(titulo: String, lugar: Rect2) -> void:
 	size = lugar.size
 	rotulo(titulo, Vector2(12, 8)).add_theme_color_override("font_color", Color("9c4f3f"))
 	r_hora = rotulo("", Vector2(size.x - 134, 11))
-	botao("X", Rect2(size.x - 32, 8, 22, 22), fechar)
-	botao("?", Rect2(size.x - 58, 8, 22, 22), pediu_ajuda.emit)
+	justo(botao("X", Rect2(size.x - 32, 8, 22, 22), fechar)) # sem isto, a margem os estica e eles cobrem o que vem embaixo
+	justo(botao("?", Rect2(size.x - 58, 8, 22, 22), pediu_ajuda.emit))
 
 func fechar() -> void:
 	fechado.emit()

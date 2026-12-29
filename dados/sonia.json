@@ -30,6 +30,7 @@
     "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
     "Fita de urina": "Sem proteína, sem sangue.",
     "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -74,6 +75,15 @@
       "Objetivo"
     ],
     "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
       "Objetivo"
     ],
     "Abdome": [
@@ -1039,6 +1049,7 @@
     }
   },
   "pescoco": {},
+  "boca": {},
   "torax": [],
   "abdome": []
 }

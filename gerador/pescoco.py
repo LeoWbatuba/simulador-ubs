@@ -7,8 +7,8 @@ FRENTE=("frente_direita","frente_esquerda"); TRAS=("tras_direita","tras_esquerda
 DADOS={
  "geraldo":dict(pescoco=dict(veias=9,refluxo=True),voltas=dict(compensado={},do_hospital=dict(veias=3),melhor=dict(veias=3))),
  "ivanilda":dict(pescoco=dict(veias=3),voltas=dict(anticoagulada={})),
- "caio":dict(pescoco=dict(nodulos=no(2,2,*FRENTE))),
- "rita":dict(pescoco=dict(nodulos=no(2,2,*FRENTE)),voltas=dict(copia={})),
+ "caio":dict(pescoco=dict(nodulos=no(2,2,*FRENTE)),voltas=dict(dose_unica={},outro_antibiotico={},dez_dias=dict(nodulos=no(1,0,*FRENTE)),sem_tratamento=dict(nodulos=no(1,0,*FRENTE)))),
+ "rita":dict(pescoco=dict(nodulos=no(2,2,*FRENTE)),voltas=dict(copia={},depois_da_reacao={},sem_tratamento=dict(nodulos=no(1,0,*FRENTE)))),
  "julia":dict(pescoco=dict(nodulos=no(1.5,1,*TRAS),axilas=True)),
  "diego":dict(pescoco=dict(nodulos=no(1.5,1,*FRENTE,*TRAS),axilas=True)),
  "wesley":dict(pescoco=dict(nodulos=no(2.5,2,"frente_direita")),voltas=dict(drenado=dict(nodulos=no(1,0,"frente_direita")),bem={})),

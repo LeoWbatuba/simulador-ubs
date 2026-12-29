@@ -165,6 +165,14 @@ func _mexer_o_rosto(delta: float, preso := false) -> void: # a cada quadro; pres
 func _escolha(campo: String, valor: String, texto: String, area: Rect2) -> void:
 	_b["%s=%s" % [campo, valor]] = botao(texto, area, _escolher.bind(campo, valor))
 
+func _fila(titulo: String, y: float, opcoes: Array) -> void: # opções: [texto, nome do botão, o que faz]
+	rotulo(titulo, Vector2(260, y + 3))
+	var x := 322.0
+	for o: Array in opcoes:
+		var largo: float = 18.0 + 6.6 * o[0].length()
+		_b[o[1]] = botao(o[0], Rect2(x, y, largo, 24), o[2])
+		x += largo + 3.0
+
 func _escolher(_campo: String, _valor: String) -> void:
 	pass
 
