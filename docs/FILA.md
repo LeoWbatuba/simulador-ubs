@@ -13,11 +13,12 @@ Pronto em 28/12:
 - **Exame da barriga.** Deitada, com os joelhos dobrados: ouvir, bater, apertar de leve e fundo, medir o fígado com a caneta, virar de lado para ver se o líquido escorre e bater com o punho nas costas. O rosto responde antes do texto. Todos os pacientes têm uma barriga própria, o treino tem dez, e entraram os seis do lote 14.
 
 - **Exame das pernas.** Uma ao lado da outra, de frente e por trás, em pé: apertar e ver se a marca fica, passar a fita na mesma altura, comparar o calor, sentir os pulsos no ritmo do coração da pessoa e abrir os dedos do pé. Todos os pacientes têm pernas próprias, e o treino tem seis.
+- **Exame do pescoço.** De lado, com a cabeceira em cinco inclinações: a luz rasante mostra as veias, a régua mede a coluna na vertical, a mão aperta a barriga e dois dedos sentem o pulso. De frente: a traqueia, os caroços em seis lugares e as axilas. Todos os pacientes têm um pescoço próprio, e o treino tem sete.
 
-Falta do exame físico, nesta ordem, com os textos prontos em `docs/casos/torax-e-abdome.md`:
+Falta do exame físico, com os textos prontos em `docs/casos/torax-e-abdome.md`:
 
-1. **Pescoço**: veias, pulso, traqueia e linfonodos.
-2. **Garganta**, com lanterna e abaixador.
+1. **Garganta**, com lanterna e abaixador.
+2. **Gestos menores**, que ainda são texto: PA em pé, mucosas, apertar o osso e dar quatro passos, prova do laço, martelo.
 
 ## 1. O que sobrou dos 18 pacientes
 

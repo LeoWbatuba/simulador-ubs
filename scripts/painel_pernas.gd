@@ -21,17 +21,13 @@ var achou := {} # "direita pe": true
 var abriu := {}
 var marcas: Array = [] # as covas que o dedo deixou: {p, funda, idade}
 var forca := 0.0
-var cara := "neutro"
 var escolhidos := ["direita", "esquerda"] # de que perna você está falando ao descrever
 var _apertando := false
 var _doeu := false
-var _cara_dura := 0.0
-var _tempo := 0.0
 var _aberto := "" # o pé que está com os dedos abertos
 var _contou := 0.0
 var _desenho: Control
 var _maos: Control
-var _face: AtlasTexture
 var _folhas := {}
 var _figuras := {}
 
@@ -52,8 +48,6 @@ func _ready() -> void:
 		_folhas[d.get_file() + "_mao"] = load("res://arte/%s.png" % d)
 	_desenho = _tela_por_cima(_desenhar_pernas)
 	_maos = _tela_por_cima(_desenhar_maos)
-	_face = AtlasTexture.new()
-	_face.atlas = load("res://arte/maca/%s_rosto.png" % ficha.caso.id)
 	_abrir_pagina("examinar")
 	posicionar.emit("sentado" if _sentada() else "deitado")
 	ligar_som()
@@ -66,18 +60,7 @@ func paginas() -> Dictionary:
 
 func _pagina_de_examinar() -> void:
 	_janela_ao_vivo("Treino: nada daqui gasta o dia nem entra em prontuário. Compare sempre uma perna com a outra.")
-	var j := Panel.new()
-	j.position = Vector2(470, 34)
-	j.size = Vector2(142, 116)
-	j.clip_contents = true
-	j.add_theme_stylebox_override("panel", caixa(Color("6a7590"), 2))
-	_direita.add_child(j)
-	var t := TextureRect.new()
-	t.texture = _face
-	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	t.position = Vector2(-1, 2)
-	t.size = Vector2(144, 116)
-	j.add_child(t)
+	_janela_do_rosto()
 	_tela_do_traco.show()
 	var x := 260.0
 	for g: String in GESTOS:
@@ -340,7 +323,6 @@ func fechar() -> void:
 
 # ---------- o tempo passa
 func _process(delta: float) -> void:
-	_tempo += delta
 	motor.forca = 0.0
 	if gesto == "pulso" and ponto.x > 0.0 and _pagina == "examinar":
 		var l := lado_em(ponto)
@@ -368,11 +350,7 @@ func _process(delta: float) -> void:
 	for m: Dictionary in marcas:
 		m.idade += delta
 	marcas = marcas.filter(func(m: Dictionary) -> bool: return m.idade < DURA[m.funda])
-	_cara_dura = maxf(_cara_dura - delta, 0.0)
-	if _cara_dura <= 0.0:
-		cara = "neutro"
-	var coluna: int = {"neutro": 1 if fmod(_tempo, 3.8) > 3.65 else 0, "incomodo": 2, "dor": 3}[cara]
-	_face.region = Rect2(72 * coluna, 0, 72, 58)
+	_mexer_o_rosto(delta)
 	_desenho.queue_redraw()
 	_maos.queue_redraw()
 	_tela_do_traco.queue_redraw()

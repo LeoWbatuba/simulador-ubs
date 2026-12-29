@@ -28,24 +28,20 @@ var arisca := 0.0
 var mexeu_antes := false
 var comecou_pela_dor := false
 var forca := 0.0 # quanto a mão afundou
-var cara := "neutro"
 var regiao := "" # a parte escolhida para descrever
 var _apertando := false
 var _sentiu := 0 # 1 já sentiu de leve, 2 já sentiu fundo
-var _cara_dura := 0.0
 var _depois := "" # o texto que vem depois do rosto
 var _falta := 0.0
 var _aponta := ""
 var _apontando := 0.0
 var _socou := 9.0
 var _salto := 0.0
-var _tempo := 0.0
 var _frente: Array = []
 var _costas: Array = []
 var _mapa: Control
 var _maos: Control
 var _desenhos := {}
-var _face: AtlasTexture
 var _r_regiao: Label
 var _onde_apertou := Vector2.ZERO
 var _ares: Array = [] # a curva do ar, um ponto por quadro: a respiração que para fica reta
@@ -81,8 +77,6 @@ func _ready() -> void:
 		_mostrar_corpo())
 	usou_ossos = ficha.dificuldade == "simples"
 	_fixos = ["costelas"]
-	_face = AtlasTexture.new()
-	_face.atlas = load("res://arte/maca/%s_rosto.png" % ficha.caso.id)
 	_abrir_pagina("examinar")
 	posicionar.emit("sentado" if sentada else "joelhos")
 	_mostrar_corpo()
@@ -100,18 +94,7 @@ func paginas() -> Dictionary:
 
 func _pagina_de_examinar() -> void:
 	_janela_ao_vivo("Treino: nada daqui gasta o dia nem entra em prontuário. Ouça antes de mexer.")
-	var j := Panel.new()
-	j.position = Vector2(470, 34)
-	j.size = Vector2(142, 116)
-	j.clip_contents = true
-	j.add_theme_stylebox_override("panel", caixa(Color("6a7590"), 2))
-	_direita.add_child(j)
-	var t := TextureRect.new()
-	t.texture = _face
-	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	t.position = Vector2(-1, 2)
-	t.size = Vector2(144, 116)
-	j.add_child(t)
+	_janela_do_rosto()
 	var x := 260.0
 	for g: String in GESTOS:
 		_b["gesto_" + g] = botao(GESTOS[g][0], Rect2(x, 156, GESTOS[g][1], 24), pegar.bind(g))
@@ -405,7 +388,6 @@ func fechar() -> void:
 
 # ---------- o tempo passa
 func _process(delta: float) -> void:
-	_tempo += delta
 	seguir_batendo(delta)
 	arisca = maxf(arisca - delta, 0.0)
 	_apontando = maxf(_apontando - delta, 0.0)
@@ -428,12 +410,8 @@ func _process(delta: float) -> void:
 		if _falta <= 0.0 and _depois != "":
 			avisar(_depois)
 			_depois = ""
-	_cara_dura = maxf(_cara_dura - delta, 0.0)
-	if _cara_dura <= 0.0 and not _apertando and not barriga.preso:
-		cara = "neutro"
+	_mexer_o_rosto(delta, _apertando or barriga.preso)
 	_corpo.position = Vector2(2, 2.0 - roundf(1.4 * barriga.respiracao(_ouvindo_agora())) - roundf(5.0 * _salto))
-	var coluna: int = {"neutro": 1 if fmod(_tempo, 3.8) > 3.65 else 0, "incomodo": 2, "dor": 3, "ar_preso": 4}[cara]
-	_face.region = Rect2(72 * coluna, 0, 72, 58)
 	_tela_do_traco.queue_redraw()
 	_mapa.queue_redraw()
 	_maos.queue_redraw()

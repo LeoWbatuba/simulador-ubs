@@ -66,6 +66,15 @@
     "Pulsos dos pés": [
       "Objetivo"
     ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
     "Abdome": [
       "Objetivo"
     ]
@@ -643,6 +652,7 @@
           "direita": {},
           "esquerda": {}
         },
+        "pescoco": {},
         "torax": []
       },
       {
@@ -1030,6 +1040,9 @@
       "inchaco": 1,
       "marca": 1
     }
+  },
+  "pescoco": {
+    "veias": 3
   },
   "torax": [
     {

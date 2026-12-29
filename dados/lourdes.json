@@ -100,6 +100,26 @@
     "Pulsos dos pés": [
       "Inspeção",
       "Ex. Cardio"
+    ],
+    "Veias do pescoço": [
+      "Inspeção",
+      "Ex. Cardio"
+    ],
+    "Pulso do pescoço": [
+      "Inspeção",
+      "Ex. Cardio"
+    ],
+    "Traqueia e pescoço": [
+      "Inspeção",
+      "Ex. Cardio"
+    ],
+    "Pescoço e axilas": [
+      "Inspeção",
+      "Ex. Cardio"
+    ],
+    "Pescoço": [
+      "Inspeção",
+      "Ex. Cardio"
     ]
   },
   "criticas": {
@@ -123,7 +143,8 @@
     "PHQ-9": "16 de 27. Interesse 3, humor 2, sono 3, cansaço 2, apetite 2, culpa 1, concentração 2, lentidão 0, morte 1.",
     "Epworth": "6 de 24.",
     "Mini-Exame": "24 de 30, com quatro anos de estudo. Diz \"não sei\" antes de tentar e acerta quando recebe uma pista.",
-    "Pernas": "Sem inchaço, iguais dos dois lados."
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços."
   },
   "exames": {
     "Sódio": "134 mEq/L (referência 135 a 145).",
@@ -3063,6 +3084,7 @@
     "achados": []
   },
   "pernas": {},
+  "pescoco": {},
   "torax": [],
   "abdome": [
     {

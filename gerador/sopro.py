@@ -106,7 +106,7 @@ F_.pessoa("arlindo","Seu Arlindo",74,"sapateiro aposentado","masculino",N,[("O m
  exames={ECG:"ritmo sinusal, voltagens altas, ST rebaixado em V5 e V6, FC 72 bpm.",ECO:"valva aórtica com área de 0,7 cm², ventrículo esquerdo espesso."})
 
 F_.pessoa("norma","Norma",72,"professora aposentada","feminino",N,[("A geriatra do convênio da minha irmã.",N),("Não. Ando cinco quilômetros por dia.",F),("Nunca.",N),SIM,("Durmo. Um travesseiro, dos finos.",N),SIM,SIM,("O da pressão. Losartana.",N)],
- {"Estado geral":"Ótimo estado geral, tênis de caminhada. Orientada.",AC:"",PULSO:"Cheio, sobe rápido, dos dois lados.","Temperatura e SpO2":temp("36,5",16,98)},pa(134,78,70),imc(61,1.59),
+ {"Estado geral":"Ótimo estado geral, tênis de caminhada. Orientada.",AC:"",PULSO:"Cheio, sem demora para subir, dos dois lados.","Temperatura e SpO2":temp("36,5",16,98)},pa(134,78,70),imc(61,1.59),
  "Agosto de 2026, outra médica da UBS: pressão controlada. Losartana 50 mg.",
  aval(["quem","cansa","desmaio"],um(ESCL,ESCLARECER),"O sopro é curto, com o pico cedo, e não apaga nada: a segunda bulha se divide como numa pessoa jovem, e isso praticamente exclui a estenose grave. Ela anda cinco quilômetros. A valva espessou com a idade e ainda abre bem, o que acontece com 25 a 45% das pessoas depois dos 65 anos.",
   {EAO:d("É para onde a esclerose às vezes caminha. O sopro iria ao pescoço, com a segunda bulha apagada, e o esforço cobraria.","cansa",AC,PULSO),IMI:d("Seria na ponta, em toda a sístole, e iria para a axila.",AC)},

@@ -8,6 +8,8 @@ Jogo de estudo em pixel art sobre a consulta na atenção primária brasileira. 
 ![A ausculta do coração](docs/ausculta.png)
 ![O exame do pulmão](docs/pulmao.png)
 ![O exame da barriga](docs/barriga.png)
+![O exame das pernas](docs/pernas.png)
+![O exame do pescoço](docs/pescoco.png)
 
 ## Antes de usar
 

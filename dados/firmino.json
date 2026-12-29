@@ -26,7 +26,8 @@
     "Abdome": "Abaulado embaixo, cicatriz antiga sob a costela direita. A batida é surda do púbis até perto do umbigo, sobre uma bola lisa. Apertar dá vontade de urinar.",
     "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 92 bpm.",
     "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
-    "Mãos e pescoço": "Mãos estendidas, firmes. Veias do pescoço que não aparecem com o tronco a 45 graus.",
+    "Mãos estendidas": "Firmes.",
+    "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Exame íntimo": "Explicado e aceito, com acompanhante. Toque: próstata grande, lisa e elástica, sem dor.",
     "Urina, testada na hora": "Saem gotas, sem ardência. Fita sem sinais de infecção.",
@@ -49,7 +50,10 @@
     "Ausculta pulmonar": [
       "Objetivo"
     ],
-    "Mãos e pescoço": [
+    "Mãos estendidas": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
       "Objetivo"
     ],
     "Pernas": [
@@ -71,6 +75,18 @@
       "Objetivo"
     ],
     "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
       "Objetivo"
     ]
   },
@@ -947,6 +963,7 @@
     "achados": []
   },
   "pernas": {},
+  "pescoco": {},
   "torax": [],
   "abdome": [
     {

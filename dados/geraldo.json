@@ -64,6 +64,18 @@
       "FR",
       "Sat"
     ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
     "Abdome": [
       "Objetivo"
     ]
@@ -675,6 +687,7 @@
             "medida": 37
           }
         },
+        "pescoco": {},
         "torax": []
       },
       {
@@ -828,6 +841,9 @@
             "medida": 38
           }
         },
+        "pescoco": {
+          "veias": 3
+        },
         "torax": []
       },
       {
@@ -977,6 +993,9 @@
             "marca": 1,
             "medida": 38
           }
+        },
+        "pescoco": {
+          "veias": 3
         },
         "torax": [
           {
@@ -1412,6 +1431,10 @@
       "marca": 3,
       "medida": 41
     }
+  },
+  "pescoco": {
+    "veias": 9,
+    "refluxo": true
   },
   "torax": [
     {

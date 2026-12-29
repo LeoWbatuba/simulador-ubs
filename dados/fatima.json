@@ -64,6 +64,18 @@
       "FR",
       "Sat"
     ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
     "Abdome": [
       "Objetivo"
     ]
@@ -1113,6 +1125,7 @@
       "rachadura": true
     }
   },
+  "pescoco": {},
   "torax": [],
   "abdome": []
 }

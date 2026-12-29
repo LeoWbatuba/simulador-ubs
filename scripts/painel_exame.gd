@@ -37,6 +37,10 @@ var _bateu := 9.0 # segundos desde o último golpe
 var _bateu_em := Vector2(-99, -99)
 var _faltam := 0 # golpes que ainda vão sair, no ritmo
 var _pagina := ""
+var cara := "neutro" # do rosto de perto: neutro, incomodo, dor ou ar_preso
+var _cara_dura := 0.0
+var _tempo := 0.0
+var _face := AtlasTexture.new()
 
 func comecar(titulo: String, com_som := true) -> void: # antes de desenhar o corpo
 	gasta_tempo = treino.is_empty()
@@ -134,6 +138,30 @@ func _janela_ao_vivo(texto_do_treino: String) -> void: # a pessoa examinada, na 
 		l.reparent(janela, false)
 		l.add_theme_color_override("font_color", PAPEL)
 
+func _janela_do_rosto() -> void: # é nele que a dor aparece
+	if _face.atlas == null:
+		_face.atlas = load("res://arte/maca/%s_rosto.png" % ficha.caso.id)
+	var j := Panel.new()
+	j.position = Vector2(470, 34)
+	j.size = Vector2(142, 116)
+	j.clip_contents = true
+	j.add_theme_stylebox_override("panel", caixa(Color("6a7590"), 2))
+	_direita.add_child(j)
+	var t := TextureRect.new()
+	t.texture = _face
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.position = Vector2(-1, 2)
+	t.size = Vector2(144, 116)
+	j.add_child(t)
+
+func _mexer_o_rosto(delta: float, preso := false) -> void: # a cada quadro; preso, a cara não passa sozinha
+	_tempo += delta
+	_cara_dura = maxf(_cara_dura - delta, 0.0)
+	if _cara_dura <= 0.0 and not preso:
+		cara = "neutro"
+	var coluna: int = {"neutro": 1 if fmod(_tempo, 3.8) > 3.65 else 0, "incomodo": 2, "dor": 3, "ar_preso": 4}[cara]
+	_face.region = Rect2(72 * coluna, 0, 72, 58)
+
 func _escolha(campo: String, valor: String, texto: String, area: Rect2) -> void:
 	_b["%s=%s" % [campo, valor]] = botao(texto, area, _escolher.bind(campo, valor))
 
@@ -175,9 +203,6 @@ func _no_corpo(ev: InputEvent) -> void:
 			por(ev.position - Vector2(2, 2))
 		else:
 			soltar()
-		_moldura.accept_event()
-	elif ev is InputEventMouseMotion and ev.button_mask & MOUSE_BUTTON_MASK_LEFT:
-		arrastar(ev.position - Vector2(2, 2))
 		_moldura.accept_event()
 	elif ev is InputEventMouseMotion and ev.button_mask & MOUSE_BUTTON_MASK_LEFT:
 		arrastar(ev.position - Vector2(2, 2))

@@ -26,7 +26,8 @@
     "Abdome": "Plano, ruídos presentes, macio, sem dor em lugar nenhum.",
     "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 72 bpm.",
     "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
-    "Mãos e pescoço": "Mãos estendidas, firmes. Veias do pescoço que não aparecem com o tronco a 45 graus.",
+    "Mãos estendidas": "Firmes.",
+    "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Exame íntimo": "Explicado. Ela prefere não fazer hoje, e não muda a conduta.",
     "Urina, testada na hora": "Fita sem alterações. Teste de gravidez negativo.",
@@ -49,7 +50,10 @@
     "Ausculta pulmonar": [
       "Objetivo"
     ],
-    "Mãos e pescoço": [
+    "Mãos estendidas": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
       "Objetivo"
     ],
     "Pernas": [
@@ -71,6 +75,18 @@
       "Objetivo"
     ],
     "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
       "Objetivo"
     ]
   },
@@ -885,6 +901,7 @@
     "achados": []
   },
   "pernas": {},
+  "pescoco": {},
   "torax": [],
   "abdome": []
 }

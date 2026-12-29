@@ -61,8 +61,8 @@ def folhas(p,ap,forma='plana',torso=12):
     p=tira_a_roupa(p,ap); a=em_pe_ou_sentado(p); f=Image.new('RGBA',(K.CW*9,K.CH*2))
     for i,x in enumerate(a):
         for k,q in enumerate(x): f.paste(q,(K.CW*k,K.CH*i))
-    g=Image.new('RGBA',(LW*3,LH*4)); alto=BARRIGA.get(forma,0)
-    for i,x in enumerate(((deitado(p),deitado(p,sobe=1),deitado(p,54)),(de_lado_esquerdo(p),de_lado_esquerdo(p,sobe=1),deitado(p,78)),(de_costas(p),de_costas(p,2),de_costas(p,0,5)),(joelhos_dobrados(p,0,alto,torso),joelhos_dobrados(p,2,alto,torso),deitado(p,45)))):
+    g=Image.new('RGBA',(LW*3,LH*5)); alto=BARRIGA.get(forma,0)
+    for i,x in enumerate(((deitado(p),deitado(p,sobe=1),deitado(p,54)),(de_lado_esquerdo(p),de_lado_esquerdo(p,sobe=1),deitado(p,78)),(de_costas(p),de_costas(p,2),de_costas(p,0,5)),(joelhos_dobrados(p,0,alto,torso),joelhos_dobrados(p,2,alto,torso),deitado(p,45)),(deitado(p,3),deitado(p,3,sobe=1),deitado(p,60)))):
         for k,q in enumerate(x): g.paste(q,(LW*k,LH*i))
     return f,g
 CARAS=[('neutro',0),('neutro',1),('incomodo',0),('dor',0),('ar_preso',0)]; CORTE=(12,3,84,61) # o rosto de perto, para a barriga que dói

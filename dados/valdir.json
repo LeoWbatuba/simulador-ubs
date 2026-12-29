@@ -101,6 +101,26 @@
     "Pulsos dos pés": [
       "Inspeção",
       "Ex. Cardio"
+    ],
+    "Veias do pescoço": [
+      "Inspeção",
+      "Ex. Cardio"
+    ],
+    "Pulso do pescoço": [
+      "Inspeção",
+      "Ex. Cardio"
+    ],
+    "Traqueia e pescoço": [
+      "Inspeção",
+      "Ex. Cardio"
+    ],
+    "Pescoço e axilas": [
+      "Inspeção",
+      "Ex. Cardio"
+    ],
+    "Pescoço": [
+      "Inspeção",
+      "Ex. Cardio"
     ]
   },
   "criticas": {
@@ -123,7 +143,8 @@
     "PHQ-9": "10 de 27. Interesse 0, humor 1, sono 3, cansaço 3, apetite 1, culpa 0, concentração 2, lentidão 0, morte 0.",
     "Epworth": "15 de 24.",
     "Mini-Exame": "29 de 30.",
-    "Pernas": "Sem inchaço, iguais dos dois lados."
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços."
   },
   "exames": {
     "Glicemia de jejum": "96 mg/dL (referência 70 a 99).",
@@ -2641,6 +2662,7 @@
     "volume": 0.7
   },
   "pernas": {},
+  "pescoco": {},
   "torax": [],
   "abdome": [
     {

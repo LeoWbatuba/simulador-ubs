@@ -1987,6 +1987,112 @@
      "porque": "Quase todo mundo tem os quatro. Faltar o de cima do pé acontece em cerca de 2 em cada 100 pessoas sadias; faltar o de trás do tornozelo é raríssimo. Aqui os dois estão ruins do mesmo lado: é artéria."
     }
    ]
+  },
+  {
+   "grupo": "Pescoço",
+   "itens": [
+    {
+     "nome": "Pescoço normal",
+     "pescoco": {},
+     "fc": 74,
+     "coracao": {
+      "achados": []
+     },
+     "procure": "Comece com a cabeceira reta e vá subindo. Onde a veia some?",
+     "porque": "Deitada, a veia de todo mundo enche. A 45 graus, a coluna de sangue fica escondida atrás da clavícula. Ela mostra a pressão no átrio direito, como um termômetro."
+    },
+    {
+     "nome": "Veias cheias a 45 graus",
+     "pescoco": {
+      "veias": 9,
+      "refluxo": true
+     },
+     "fc": 74,
+     "coracao": {
+      "achados": []
+     },
+     "procure": "Ponha a luz de lado, ache onde a coluna acaba e meça com a régua. Depois aperte a barriga.",
+     "porque": "Mais de 3 cm acima do ângulo de Louis é pressão alta no lado direito do coração, em qualquer inclinação. Se a coluna sobe com a mão na barriga e não volta, o coração não dá conta do sangue a mais."
+    },
+    {
+     "nome": "Veia até a metade",
+     "pescoco": {
+      "veias": 5
+     },
+     "fc": 74,
+     "coracao": {
+      "achados": []
+     },
+     "procure": "Meça a 45 graus. Depois a 30 e a 60. A altura mudou?",
+     "porque": "A altura em centímetros é a mesma em toda inclinação; o que muda é o pedaço de pescoço que ela alcança. Por isso se mede na vertical, a partir do ângulo de Louis. Cinco centímetros passam do limite, que é 3."
+    },
+    {
+     "nome": "Pulso fraco e lento",
+     "pescoco": {},
+     "fc": 70,
+     "coracao": {
+      "achados": [],
+      "pulso": "fraco e lento para subir"
+     },
+     "procure": "Dois dedos, de um lado só, junto da cartilagem.",
+     "porque": "O pulso sobe devagar e chega fraco quando a saída do coração está apertada. Junto com um sopro rude no foco aórtico, sugere estenose aórtica."
+    },
+    {
+     "nome": "Traqueia desviada",
+     "pescoco": {
+      "traqueia": 9
+     },
+     "fc": 74,
+     "coracao": {
+      "achados": []
+     },
+     "procure": "De frente, um dedo na fossa acima do esterno. Sobra o mesmo espaço dos dois lados?",
+     "porque": "Algo empurra ou puxa. Ar ou líquido em grande volume empurram para o lado sadio; pulmão murcho puxa para o lado doente. Com falta de ar, é urgência."
+    },
+    {
+     "nome": "Caroços atrás do pescoço",
+     "pescoco": {
+      "nodulos": [
+       {
+        "onde": "tras_direita",
+        "cm": 1.5,
+        "dor": 1
+       },
+       {
+        "onde": "tras_esquerda",
+        "cm": 1.5,
+        "dor": 1
+       }
+      ],
+      "axilas": true
+     },
+     "fc": 74,
+     "coracao": {
+      "achados": []
+     },
+     "procure": "Dedos em círculo, na frente e atrás do músculo, embaixo da mandíbula e acima da clavícula. Depois as axilas.",
+     "porque": "Atrás do pescoço e em mais de uma região, com dor de garganta e cansaço, lembra mononucleose e a infecção recente por HIV. Na faringite por estreptococo, costumam ser os da frente."
+    },
+    {
+     "nome": "Caroço acima da clavícula",
+     "pescoco": {
+      "nodulos": [
+       {
+        "onde": "clavicula_esquerda",
+        "cm": 2.5,
+        "dor": 0,
+        "rola": false
+       }
+      ]
+     },
+     "fc": 74,
+     "coracao": {
+      "achados": []
+     },
+     "procure": "Não pule a fossa acima da clavícula.",
+     "porque": "Caroço ali, duro e sem dor, é sinal de alerta em qualquer idade: pode vir do abdome ou do tórax. Pede investigação rápida, não antibiótico."
+    }
+   ]
   }
  ]
 }

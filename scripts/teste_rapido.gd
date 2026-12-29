@@ -48,7 +48,7 @@ static func som_seguinte(nome: String) -> String:
 	return nomes[(nomes.find(nome) + 1) % nomes.size()]
 
 static func lista_de_sons(p: Painel, topo: float, ouvir: Callable) -> void: # ouvir recebe o nome do som, ou vazio para sortear
-	p.rotulo("Corações, pulmões, barrigas e pernas para examinar, fora da consulta. Os sons são sintéticos e ainda não foram conferidos por quem ausculta.", Vector2(14, topo), 590).add_theme_color_override("font_color", Color("5a6478"))
+	p.rotulo("Corações, pulmões, barrigas, pernas e pescoços para examinar, fora da consulta. Os sons são sintéticos e ainda não foram conferidos por quem ausculta.", Vector2(14, topo), 590).add_theme_color_override("font_color", Color("5a6478"))
 	var lista := p.coluna(Rect2(12, topo + 36, 400, 336 - topo - 36))
 	for g: Dictionary in sons_de_treino():
 		p.linha(g.grupo, lista, Color("9c4f3f"))

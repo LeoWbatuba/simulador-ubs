@@ -20,7 +20,6 @@ var caminho: Array = [] # a ordem em que passou por eles
 var bateu := {}
 var sentiu := {}
 var usou := {}
-var _tempo := 0.0
 var _tonta := false
 var _camadas := {}
 var _mapa: Control

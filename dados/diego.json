@@ -68,6 +68,18 @@
     ],
     "Pulsos dos pés": [
       "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
     ]
   },
   "criticas": {
@@ -916,6 +928,31 @@
     "achados": []
   },
   "pernas": {},
+  "pescoco": {
+    "nodulos": [
+      {
+        "onde": "frente_direita",
+        "cm": 1.5,
+        "dor": 1
+      },
+      {
+        "onde": "frente_esquerda",
+        "cm": 1.5,
+        "dor": 1
+      },
+      {
+        "onde": "tras_direita",
+        "cm": 1.5,
+        "dor": 1
+      },
+      {
+        "onde": "tras_esquerda",
+        "cm": 1.5,
+        "dor": 1
+      }
+    ],
+    "axilas": true
+  },
   "torax": [],
   "abdome": []
 }

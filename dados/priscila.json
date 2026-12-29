@@ -68,6 +68,18 @@
     ],
     "Pulsos dos pés": [
       "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
     ]
   },
   "criticas": {
@@ -735,6 +747,7 @@
     ]
   },
   "pernas": {},
+  "pescoco": {},
   "torax": [],
   "abdome": []
 }

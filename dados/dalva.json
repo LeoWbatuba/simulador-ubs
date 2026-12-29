@@ -29,7 +29,8 @@
     "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 88 bpm.",
     "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
     "Temperatura e SpO2": "Temperatura 36,3 °C. FR 16 irpm. Saturação 97% em ar ambiente.",
-    "Pernas": "Sem inchaço, iguais dos dois lados."
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -67,6 +68,21 @@
       "Objetivo"
     ],
     "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
       "Objetivo"
     ]
   },
@@ -811,6 +827,7 @@
     "achados": []
   },
   "pernas": {},
+  "pescoco": {},
   "torax": [],
   "abdome": [
     {

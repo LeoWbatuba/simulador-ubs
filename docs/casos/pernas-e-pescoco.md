@@ -52,3 +52,56 @@ A altura em pontos do desenho, o tempo que a marca leva para sumir (4, 9 e 18 se
 - O critério de 3 cm, medido 10 cm abaixo da tuberosidade, é o texto corrente do escore de Wells. Do artigo de 2003 li só o resumo, que não o traz.
 - O tempo da marca é menor que o real, para não travar o jogo.
 - Ninguém no jogo tem pulso ausente ainda. Está pronto no treino e entra com o lote 11.
+
+## Pescoço
+
+### A coluna
+
+O número que o jogo guarda é um só: a altura da coluna de sangue, em centímetros, na vertical, acima do ângulo de Louis. Ela não muda com a cabeceira. A tela calcula, para cada inclinação, até que ponto do pescoço essa altura chega. Por isso a mesma pessoa mostra a veia cheia deitada, só o começo dela a 30 graus e nada a 45, sem nenhuma regra à parte.
+
+Passa a ser alta acima de 3 cm. É o corte da revisão de [McGee](https://doi.org/10.1016/s0002-8703(98)70175-9), que aceita o topo da jugular externa ou da interna e diz que quem examina costuma estimar para menos. [Vinayak](https://doi.org/10.1001/archinte.166.19.2132) comparou o exame da jugular externa com o cateter e achou que ela separa bem a pressão alta e a baixa. [Constant](https://doi.org/10.1159/000006998) discorda e só confia na pulsação da interna. O jogo ficou com os dois primeiros e desenha as duas veias: a externa como um cordão, a interna como pulsação difusa.
+
+A coluna desce meio centímetro quando a pessoa puxa o ar e ondula duas vezes por batida. Na fibrilação atrial falta a primeira ondulação. É fisiologia corrente; as amplitudes são inventadas.
+
+### A mão na barriga
+
+[Ewy](https://doi.org/10.7326/0003-4819-109-6-456) padronizou: dez segundos de pressão firme no meio do abdome. Positivo é a pressão que sobe, se mantém e cai de uma vez, pelo menos 4 cm, ao soltar. Em quem não tem infarto do ventrículo direito, isso sugere pressão de 15 mmHg ou mais no lado esquerdo. O jogo conta quatro segundos, para não travar, e diz isso na tela.
+
+### Os caroços
+
+| Achado | Fonte |
+| --- | --- |
+| Atrás do pescoço: razão de verossimilhança de 3,1 para mononucleose. Axila ou virilha: 3,0 a 3,1 | [Ebell, 2016](https://doi.org/10.1001/jama.2016.2111) |
+| Acima da clavícula, sem explicação e encaminhado: 50% com câncer. Mais de 40 anos: 4%. Qualquer caroço sem explicação na atenção primária: 1 a 2% | [Fijten, 1988](https://doi.org/10.1080/09503158808416945) |
+| Idade, dureza, estar preso, mais de duas semanas e a clavícula pesam a favor de câncer | [Bazemore, 2002](https://pubmed.ncbi.nlm.nih.gov/12484692/) |
+
+Os 50% vieram de 82 biópsias, na Holanda, de 1982 a 1984. A ordem de grandeza ensina; o número não se leva para outra população.
+
+### O que há em cada pessoa
+
+A tabela está em `gerador/pescoco.py`. Tudo veio dos textos que os casos já tinham.
+
+| Quem | Na chegada |
+| --- | --- |
+| Geraldo | 9 cm, com a mão na barriga positiva. A 45 graus a veia vai até a mandíbula, como o texto dizia |
+| Ivanilda | 3 cm, no limite, e pulso irregular |
+| Arlindo | Pulso fraco e lento |
+| Thiago | Pulso que sobe rápido |
+| Caio, Rita | Caroços doloridos na frente, dos dois lados |
+| Júlia | Atrás do pescoço e axilas |
+| Diego | Na frente, atrás e axilas |
+| Wesley | Um, na frente, à direita |
+
+O pulso sai do coração de cada um, em `gerador/coracao.py`. Ninguém tem traqueia desviada nem caroço na clavícula; os dois estão no treino.
+
+Nos seis do lote 14, "Mãos e pescoço" virou "Mãos estendidas" e "Veias do pescoço", para cada gesto ter o seu lugar.
+
+### Inventado
+
+O tamanho dos caroços em centímetros, os quatro segundos da mão na barriga, as amplitudes da onda, o som do pulso e as falas.
+
+### O que falta conferir
+
+- Um docente precisa olhar os desenhos, em especial o trajeto das veias e onde ficam os seis lugares dos caroços.
+- Os artigos foram lidos pelo resumo.
+- Davi, e quem volta sem conseguir se deitar, é examinado sentado. Sentada, só aparece a veia muito cheia, e o texto anotado diz que a pessoa estava sentada.

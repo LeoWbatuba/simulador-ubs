@@ -26,7 +26,8 @@
     "Abdome": "Distendido, umbigo saltado, ruídos presentes. A batida é surda dos lados e oca no meio, e muda de lugar quando ele vira. Tenso, dor leve e espalhada, sem endurecer.",
     "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 94 bpm.",
     "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
-    "Mãos e pescoço": "Mãos estendidas dão quedas rápidas, como um bater de asas. Veias do pescoço que não aparecem.",
+    "Mãos estendidas": "Dão quedas rápidas, como um bater de asas.",
+    "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
     "Pernas": "Marca leve do dedo nos dois tornozelos.",
     "Exame íntimo": "Explicado. Não há motivo para fazer hoje.",
     "Urina, testada na hora": "Pouca e escura. Fita com bilirrubina.",
@@ -49,7 +50,10 @@
     "Ausculta pulmonar": [
       "Objetivo"
     ],
-    "Mãos e pescoço": [
+    "Mãos estendidas": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
       "Objetivo"
     ],
     "Pernas": [
@@ -71,6 +75,18 @@
       "Objetivo"
     ],
     "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
       "Objetivo"
     ]
   },
@@ -438,7 +454,7 @@
       "Insuficiência cardíaca": {
         "porque": "Também enche de líquido. Começaria pelas pernas, com as veias do pescoço cheias.",
         "pista": [
-          "Mãos e pescoço",
+          "Veias do pescoço",
           "Pernas"
         ]
       },
@@ -469,11 +485,11 @@
         "+peso",
         "+Abdome",
         "+Pele e mucosas",
-        "+Mãos e pescoço"
+        "+Mãos estendidas"
       ],
       "Insuficiência cardíaca": [
         "+Pernas",
-        "-Mãos e pescoço"
+        "-Veias do pescoço"
       ],
       "Câncer": [
         "+peso"
@@ -613,7 +629,7 @@
           "Pele e mucosas": "Olhos brancos. Os pontos vermelhos do peito continuam.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
           "Abdome": "Menor, macio, ruídos presentes, sem dor. A batida nos lados é quase toda oca.",
-          "Mãos e pescoço": "Mãos estendidas, firmes. Veias do pescoço que não aparecem.",
+          "Mãos estendidas": "Firmes.",
           "Pernas": "Sem inchaço.",
           "Urina, testada na hora": "Fita sem alterações.",
           "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente."
@@ -751,7 +767,7 @@
           "Pele e mucosas": "Olhos levemente amarelados.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 84 bpm.",
           "Abdome": "Crescido, macio, ruídos presentes, sem dor. A batida é surda dos lados e muda de lugar quando ele vira.",
-          "Mãos e pescoço": "Mãos estendidas, firmes. Veias do pescoço que não aparecem.",
+          "Mãos estendidas": "Firmes.",
           "Temperatura e SpO2": "Temperatura 36,6 °C. FR 18 irpm. Saturação 97% em ar ambiente."
         },
         "pressao": {
@@ -885,7 +901,7 @@
           "Pele e mucosas": "Olhos levemente amarelados.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 82 bpm.",
           "Abdome": "Crescido, macio, ruídos presentes, sem dor. A batida é surda dos lados e muda de lugar quando ele vira.",
-          "Mãos e pescoço": "Mãos estendidas, com uma queda ou outra. Veias do pescoço que não aparecem.",
+          "Mãos estendidas": "Uma queda ou outra.",
           "Temperatura e SpO2": "Temperatura 36,6 °C. FR 18 irpm. Saturação 97% em ar ambiente."
         },
         "pressao": {
@@ -975,6 +991,7 @@
       "marca": 1
     }
   },
+  "pescoco": {},
   "torax": [],
   "abdome": [
     {

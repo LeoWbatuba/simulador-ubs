@@ -23,7 +23,7 @@
   "exame": {
     "Estado geral": "Ótimo estado geral, tênis de caminhada. Orientada.",
     "Mucosas": "Coradas e hidratadas.",
-    "Pulso do pescoço": "Cheio, sobe rápido, dos dois lados.",
+    "Pulso do pescoço": "Cheio, sem demora para subir, dos dois lados.",
     "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
     "Ausculta cardíaca": "Ritmo regular em 2 tempos. Sopro suave e curto na sístole, no segundo espaço à direita, sem ir para o pescoço. A segunda bulha se divide ao puxar o ar. FC 70 bpm.",
     "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
@@ -64,6 +64,15 @@
       "Objetivo"
     ],
     "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
       "Objetivo"
     ],
     "Abdome": [
@@ -870,6 +879,7 @@
     ]
   },
   "pernas": {},
+  "pescoco": {},
   "torax": [],
   "abdome": []
 }

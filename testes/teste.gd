@@ -350,6 +350,7 @@ func _rodar() -> void:
 	_o_pulmao()
 	_a_barriga()
 	_pernas()
+	_pescocos()
 	await _na_maca()
 	await usar("armario")
 	await apertar("Fluoxetina")
@@ -1969,6 +1970,130 @@ func _nas_pernas(f: Ficha) -> void: # apertar e ver a marca, comparar o calor, a
 	f.descritos.erase("Pernas")
 	f.achados.assign(f.achados.filter(func(a: String) -> bool: return not a.begins_with("Pernas: ")))
 
+func _pescocos() -> void: # o mesmo com o pescoço, exame por exame
+	var casos := []
+	var gente := Ficha.ler("res://dados/pacientes.json")
+	for id: String in gente.longos + gente.curtos:
+		var c := Ficha.ler(Agenda.caminho(id))
+		casos.append([id, c.pescoco, c.get("coracao", {}), c.exame.keys()])
+		for v: Dictionary in c.retorno.versoes:
+			casos.append([id + "/" + v.nome, v.get("pescoco", c.pescoco), v.get("coracao", c.get("coracao", {})), c.exame.keys()])
+	for g: Dictionary in Ficha.ler("res://dados/coracao.json").treino:
+		for t: Dictionary in g.itens:
+			if t.has("pescoco"):
+				casos.append([t.nome, t.pescoco, t.coracao, [Pescoco.PESCOCO]])
+	var alteradas := 0
+	for c: Array in casos:
+		var v := Pescoco.verdade(c[1], c[2])
+		var d := {"altura": v.altura, "refluxo": v.refluxo, "medida": {"cm": Pescoco.de(c[1]).veias, "graus": 45}, "pulso": v.pulso, "traqueia": v.traqueia, "axilas": v.axilas}
+		if v.onde:
+			d.onde = v.onde
+			d.dor = v.doi > 1
+		else:
+			d.carocos = "nao"
+		alteradas += int(not v.alteradas.is_empty())
+		var no_pior := 1.0 # dizer que está normal, exame por exame
+		for e: String in Pescoco.por_exame(d, c[3]):
+			var certa := Pescoco.corrigir(e, Pescoco.por_exame(d, c[3])[e], c[1], c[2])
+			no_pior = minf(no_pior, Pescoco.corrigir(e, Pescoco.por_exame(Pescoco.normal(), c[3])[e], c[1], c[2]).vale)
+			if certa.vale < 0.999 or Pescoco.em_texto(e, Pescoco.por_exame(d, c[3])[e]).contains("<null>"):
+				confere("%s: descrição do pescoço, %s (%s)" % [c[0], e, certa], false)
+		if (no_pior < 0.85) != not v.alteradas.is_empty():
+			confere("%s: dizer que o pescoço está normal (%.2f)" % [c[0], no_pior], false)
+	confere("em todas as pessoas, descrever o pescoço que há vale tudo (%d, %d alterados)" % [casos.size(), alteradas], casos.size() > 100 and alteradas > 10)
+	for cm: float in [5.0, 9.0]: # a altura na vertical não depende da cabeceira
+		for g: int in [45, 60]:
+			var pontos := Pescoco.caminho(Pescoco.EXTERNA, g)
+			var n := Pescoco.cheia_ate(pontos, cm, g)
+			if n < pontos.size() and absf(Pescoco.altura(pontos[n], g) - cm) > 0.3:
+				confere("a %d graus, a coluna de %d cm para no lugar" % [g, cm], false)
+	confere("a veia normal enche deitada e some a 45 graus", Pescoco.cheia_ate(Pescoco.caminho(Pescoco.EXTERNA, 0), 0.5, 0) > 50 and Pescoco.cheia_ate(Pescoco.caminho(Pescoco.EXTERNA, 45), 0.5, 45) < 6)
+	confere("a veia muito cheia passa do alto do pescoço a 45 e aparece inteira a 60", Pescoco.cheia_ate(Pescoco.caminho(Pescoco.EXTERNA, 45), 9.0, 45) > 60 and Pescoco.cheia_ate(Pescoco.caminho(Pescoco.EXTERNA, 60), 9.0, 60) < 60)
+	var so := Pescoco.por_exame({"altura": "nao", "pulso": "normal", "carocos": "nao"}, ["Veias do pescoço", "Pulso do pescoço"])
+	confere("cada parte vai para o exame da lista que a cobre", so.keys() == ["Veias do pescoço", "Pulso do pescoço"] and so["Veias do pescoço"].has("carocos") and not so["Veias do pescoço"].has("pulso"))
+	confere("inventar caroço custa", Pescoco.corrigir(Pescoco.PESCOCO, {"onde": ["tras_direita", "tras_esquerda"]}, {}, {}).vale < 0.5)
+	confere("medir muito longe do fim da coluna custa", Pescoco.corrigir(Pescoco.VEIAS, {"altura": "alta", "medida": {"cm": 4.0, "graus": 45}}, {"veias": 9}, {}).vale < 0.9)
+
+func _no_pescoco(f: Ficha) -> void: # a luz, a cabeceira, a régua, a barriga, o pulso, a traqueia e os caroços
+	var s: Sala = jogo.sala
+	var guarda: Dictionary = f.caso.pescoco
+	var exames: Dictionary = f.caso.exame
+	f.caso.exame = exames.duplicate()
+	f.caso.exame.erase("Pescoço")
+	f.caso.exame.merge({"Veias do pescoço": "", "Pescoço e axilas": ""})
+	f.caso.pescoco = {"veias": 9, "refluxo": true, "traqueia": 9, "nodulos": [{"onde": "tras_esquerda", "cm": 2, "dor": 2}], "axilas": true}
+	jogo._examinar_em("Veias do pescoço")
+	await quadros(40)
+	var p: Painel = jogo.painel
+	p._saida = null
+	confere("para as veias, a cabeceira fica a 45 graus", s.maca.posicao == "cabeceira_45" and absf(s.cabeceira.rotation.x - deg_to_rad(45.0)) < 0.3)
+	p.dizer_que_esta_normal()
+	confere("sem examinar, não dá para dizer que está normal", jogo.painel == p)
+	p.por(Pescoco.na_tela(Vector2(62, -20), 45))
+	await quadros(80)
+	confere("a luz de lado conta como olhar as veias", p.viu > 1.0)
+	await foto("6k_pescoco_luz")
+	p.soltar()
+	p.inclinar(60)
+	p.pegar("regua")
+	var pontos: PackedVector2Array = p._pontos[60][0]
+	p.por(pontos[Pescoco.cheia_ate(pontos, 9.0, 60)])
+	confere("a régua mede a coluna na vertical (%.1f)" % p.medida.cm, absf(p.medida.cm - 9.0) < 0.5)
+	await foto("6k_pescoco_regua")
+	p.pegar("barriga")
+	p.por(Vector2(100, 150))
+	await quadros(60)
+	p.soltar()
+	confere("apertar a barriga por pouco tempo não conta", not p.testou_a_barriga)
+	p.por(Vector2(100, 150))
+	await quadros(260)
+	confere("com a mão na barriga, a coluna sobe e fica", p.testou_a_barriga and p.altura_da_coluna() > 11.5)
+	p.soltar()
+	await quadros(60)
+	confere("e cai ao soltar", p.altura_da_coluna() < 10.5)
+	p.pegar("dedos")
+	p.por(Pescoco.na_tela(Pescoco.CAROTIDA, 60))
+	await quadros(150)
+	confere("entre a cartilagem e o músculo, os dedos sentem o pulso", p.palpou > 2.0 and p.motor.forca > 0.9)
+	p.por(p._pontos[60][0][4])
+	await quadros(40)
+	confere("na veia não há pulso, e ela enche acima do dedo", p.motor.forca == 0.0 and p.tapou > 0.9)
+	p.virar()
+	await quadros(30)
+	confere("de frente, a pessoa se senta", s.maca.posicao == "sentado" and p.gesto == "traqueia")
+	p.por(Pescoco.FURCULA)
+	await quadros(4)
+	await foto("6k_pescoco_traqueia")
+	p.pegar("carocos")
+	for lugar: String in Pescoco.REGIOES:
+		if lugar != "clavicula_direita":
+			p.por(Pescoco.REGIOES[lugar])
+			await quadros(30)
+			if lugar == "tras_esquerda":
+				confere("o caroço que dói aparece no rosto", p.cara == "dor")
+				await foto("6k_pescoco_carocos")
+	p.pegar("axilas")
+	p.por(Vector2(118, 190))
+	p._abrir_pagina("descrever")
+	p._escolher("carocos", "nao")
+	confere("sem tatear tudo, não se diz que não há caroços", not p.descricao.has("carocos"))
+	p._marcar("clavicula_direita")
+	confere("nem se descreve o lugar que ninguém tateou", not p.descricao.has("onde"))
+	p._marcar("tras_esquerda")
+	p._marcar("dor")
+	for par: Array in [["altura", "alta"], ["refluxo", "sim"], ["traqueia", "esquerda"], ["axilas", "sim"]]:
+		p._escolher(par[0], par[1])
+	await foto("6k_pescoco_descrever")
+	p.registrar(p.descricao)
+	await quadros(3)
+	confere("cada parte vira achado no exame que a cobre", jogo.painel == null and f.achados.has("Veias do pescoço: Cheias, mais de 3 cm acima do ângulo de Louis. O topo, a 9 cm, com a cabeceira a 60 graus. Sobem e ficam altas enquanto se aperta a barriga.") and f.achados.any(func(a: String) -> bool: return a.begins_with("Pescoço e axilas: ") and a.contains("atrás do músculo do pescoço, à esquerda, dolorosos, e nas axilas")))
+	confere("e acertar tudo vale tudo", f.comparar_descrito("Veias do pescoço").vale > 0.99 and f.comparar_descrito("Pescoço e axilas").vale > 0.99)
+	f.caso.pescoco = guarda
+	f.caso.exame = exames
+	for e: String in ["Veias do pescoço", "Pescoço e axilas"]:
+		f.descritos.erase(e)
+		f.achados.assign(f.achados.filter(func(a: String) -> bool: return not a.begins_with(e + ": ")))
+
 func _na_maca() -> void: # a cena inteira uma vez, a ausculta com o estetoscópio na mão, e a volta à cadeira
 	var s: Sala = jogo.sala
 	var f: Ficha = jogo.ficha
@@ -2014,6 +2139,7 @@ func _na_maca() -> void: # a cena inteira uma vez, a ausculta com o estetoscópi
 	await _no_torax(f)
 	await _no_abdome(f)
 	await _nas_pernas(f)
+	await _no_pescoco(f)
 	jogo.usar("balanca")
 	confere("quem está na maca não se pesa", s.pesagem == null)
 	if jogo.caixa_fala.visible:

@@ -64,6 +64,18 @@
       "FR",
       "Sat"
     ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
     "Abdome": [
       "Objetivo"
     ]
@@ -1026,6 +1038,7 @@
       "medida": 36
     }
   },
+  "pescoco": {},
   "torax": [],
   "abdome": []
 }

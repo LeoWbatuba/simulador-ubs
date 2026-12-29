@@ -26,7 +26,8 @@
     "Abdome": "Plano, ruídos presentes. Embaixo, à direita, a batida leve já dói e a barriga endurece sozinha. Apertar à esquerda dói à direita.",
     "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 98 bpm.",
     "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
-    "Mãos e pescoço": "Mãos estendidas, firmes. Veias do pescoço que não aparecem com o tronco a 45 graus.",
+    "Mãos estendidas": "Firmes.",
+    "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Exame íntimo": "Explicado e aceito, com acompanhante. Testículos no lugar, sem dor nem inchaço.",
     "Urina, testada na hora": "Fita sem alterações.",
@@ -49,7 +50,10 @@
     "Ausculta pulmonar": [
       "Objetivo"
     ],
-    "Mãos e pescoço": [
+    "Mãos estendidas": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
       "Objetivo"
     ],
     "Pernas": [
@@ -71,6 +75,18 @@
       "Objetivo"
     ],
     "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
       "Objetivo"
     ]
   },
@@ -918,6 +934,7 @@
     "achados": []
   },
   "pernas": {},
+  "pescoco": {},
   "torax": [],
   "abdome": [
     {
