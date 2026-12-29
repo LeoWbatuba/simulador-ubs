@@ -63,8 +63,8 @@ BOAS = {
 }
 SAIDA = os.environ.get("SAIDA", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dados"))
 if __name__ == "__main__":
-    import garganta, queimacao, inchaco, sopro, tosse, barriga, caminhada, pressao, ar, inicio
-    for f in (garganta.F_, queimacao.F_, inchaco.F_, sopro.F_, tosse.F_, barriga.F_, caminhada.F_, pressao.F_, ar.F_, inicio.F_):
+    import garganta, queimacao, inchaco, sopro, tosse, barriga, caminhada, pressao, ar, inicio, ardencia
+    for f in (garganta.F_, queimacao.F_, inchaco.F_, sopro.F_, tosse.F_, barriga.F_, caminhada.F_, pressao.F_, ar.F_, inicio.F_, ardencia.F_):
         CAMINHOS.update(f.caminhos); BOAS.update(f.boas)
     json.dump({p: dict(boa=BOAS[p], voltas=[dict(versao=v, mostra=m, passos=[dict(conduta=x, dias=d) for x, d in passos]) for v, m, passos in l]) for p, l in CAMINHOS.items()},
               open(SAIDA + "/caminhos.json",'w',encoding='utf-8',newline='\n'), ensure_ascii=False, indent=1)

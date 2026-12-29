@@ -89,6 +89,7 @@ As perguntas ficam em grupos, como “Consulta”:
 - `acompanhante` (`id`, `nome`, `retrato`, `aparencia` e `andar`): quem veio junto. Senta na cadeira, enquanto o paciente fica de pé ao lado e é quem se pesa. Na sala de espera, ocupa a cadeira vizinha.
 - `senta`: verdadeiro quando a própria pessoa responde e fica com a cadeira. Quem veio junto fica em pé. Lívia usa.
 - `quem_fala`: o nome que aparece nas falas, quando não é o paciente que responde. Vale também nas voltas, salvo se a versão trouxer outro.
+- `quem`, numa pergunta: o nome de quem veio junto, quando é essa pessoa que responde aquela pergunta. Numa fala ou numa resposta do retorno, é o terceiro item da lista: `["neutro", "Levei ao pronto-socorro.", "Filha"]`. O nome tem de ser o do `acompanhante`. A expressão continua sendo a do paciente, que ouve. O olhar vai para quem fala, e o achado guarda quem contou. Conceição usa, com `quem=` em `gerador/ardencia.py`.
 - `altura`: tamanho do corpo em relação ao de um adulto. Caio usa 0,84.
 - `exame_depois`: `{"Eletro repetido": "Eletro na hora"}` deixa o primeiro apagado até o segundo ser feito.
 
@@ -116,7 +117,7 @@ Em `dados/condutas.json`, cada exame tem um `grupo`, que é o título que abre e
 | `desfecho` | Como ela está: melhor, igual ou pior. |
 | `avaliacao`, `criticas` | O que a devolutiva cobra nessa consulta. |
 | `exame`, `exames`, `pressao`, `balanca`, `braco`, `andar` | Só o que mudou desde a consulta anterior. |
-| `antecipa`, `demora` | Dias antes ou depois do combinado em que ela aparece. |
+| `antecipa`, `demora` | O dia em que ela aparece, se for antes ou depois do combinado. Vale o da primeira versão que serviria: quem foi bem tratado volta na data marcada. |
 | `parou` | Largou o tratamento. |
 | `quem_fala` | Outra pessoa responde por ela. |
 | `coracao` | Só os campos do coração que mudaram. |

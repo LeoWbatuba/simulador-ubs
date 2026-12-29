@@ -1,0 +1,1118 @@
+{
+  "id": "debora",
+  "nome": "Débora",
+  "identificacao": "Débora, 26 anos, manicure",
+  "retrato": "res://arte/debora.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Ardência ao urinar",
+  "falas": [
+    [
+      "baixo",
+      "Está ardendo para urinar. Me passa aquele antibiótico?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 104,
+    "diastolica": 64,
+    "frequencia": 86
+  },
+  "balanca": "Balança: peso 57 kg, altura 1,60 m, IMC 22,3 kg/m²",
+  "recepcao": "Recepção: Débora, 26 anos, feminino, manicure. Quer um antibiótico para a urina.",
+  "historico": "2024, UBS: infecção urinária. Sulfametoxazol com trimetoprima por 3 dias. Melhorou.",
+  "exame": {
+    "Estado geral": "Bom estado geral. Dez unhas, dez cores.",
+    "Pele e mucosas": "Coradas e hidratadas.",
+    "Abdome": "Plano, macio. Dói um pouco ao apertar acima do púbis. O punho nas costas não dói.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 86 bpm.",
+    "Exame íntimo": "Explicado. Não muda a conduta de hoje, e ela prefere não fazer.",
+    "Urina, testada na hora": "Leucócitos e nitrito presentes.",
+    "Gravidez, na hora": "Positivo.",
+    "Temperatura e SpO2": "Temperatura 36,7 °C. FR 15 irpm. Saturação 99% em ar ambiente.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos a mais."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Pele e mucosas": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Exame íntimo": [
+      "Objetivo"
+    ],
+    "Urina, testada na hora": [
+      "Objetivo"
+    ],
+    "Gravidez, na hora": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Reflexos": [
+      "Objetivo"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "gravida": "a chance de gravidez",
+    "febre": "febre, calafrio e vômito"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Que antibiótico era",
+        "curto": "E qual era?",
+        "pergunta": "Qual era o antibiótico?",
+        "resposta": "Um azul. Ou branco.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "desde",
+        "rotulo": "Começo e frequência",
+        "pergunta": "Desde quando? Vai muito ao banheiro?",
+        "resposta": "Ontem. Toda hora.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Quando começou? E quantas vezes tem ido ao banheiro?"
+          ],
+          [
+            "Idas ao banheiro",
+            "Tem ido mais vezes ao banheiro? Desde que dia?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre e vômito",
+        "pergunta": "Teve febre, calafrio ou vômito?",
+        "resposta": "Febre, não. Só enjoo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Corpo quente",
+            "Sentiu o corpo quente, tremeu de frio ou vomitou?"
+          ],
+          [
+            "Frio e enjoo",
+            "Mediu a temperatura? Teve tremor, enjoo ou vômito?"
+          ]
+        ]
+      },
+      {
+        "id": "costas",
+        "rotulo": "Dor nas costas",
+        "pergunta": "Dói nas costas?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As costas",
+            "E as costas? Dói de algum lado?"
+          ],
+          [
+            "Mais para trás",
+            "A dor vai para trás, embaixo das costelas?"
+          ]
+        ]
+      },
+      {
+        "id": "corrimento",
+        "rotulo": "Corrimento e coceira",
+        "pergunta": "Tem corrimento ou coceira?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Coça?",
+            "Coça, ou sai alguma secreção?"
+          ],
+          [
+            "Secreção",
+            "Apareceu secreção ou coceira?"
+          ]
+        ]
+      },
+      {
+        "id": "gravida",
+        "rotulo": "Chance de gravidez",
+        "pergunta": "Pode haver gravidez?",
+        "resposta": "Acho que não. Atrasou um pouco.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "A menstruação",
+            "A menstruação está em dia? Pode haver gravidez?"
+          ],
+          [
+            "Gravidez",
+            "Há alguma chance de gravidez?"
+          ]
+        ]
+      },
+      {
+        "id": "antes",
+        "rotulo": "Antibiótico recente",
+        "pergunta": "Já teve isso? Quando tomou antibiótico?",
+        "resposta": "Uma vez, faz dois anos.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O último antibiótico",
+            "Qual foi o último antibiótico, e quando? Foi para isso?"
+          ],
+          [
+            "Outras vezes",
+            "Já aconteceu antes? Tomou antibiótico há pouco tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "onde",
+        "rotulo": "Onde arde",
+        "pergunta": "Arde por dentro ou quando encosta na pele?",
+        "resposta": "Por dentro.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O lugar que arde",
+            "Onde arde: por dentro, ou onde a urina encosta?"
+          ],
+          [
+            "Dentro ou fora",
+            "A ardência é por dentro ou na pele?"
+          ]
+        ]
+      },
+      {
+        "id": "relacao",
+        "rotulo": "Relação sexual",
+        "pergunta": "Teve relação nova ou sem camisinha?",
+        "resposta": "Não. É o mesmo de sempre.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Camisinha",
+            "Nas últimas semanas, teve relação sem camisinha?"
+          ],
+          [
+            "Vida sexual",
+            "Pergunto a todo mundo: houve relação nova ou sem camisinha?"
+          ]
+        ]
+      },
+      {
+        "id": "p_quanto",
+        "rotulo": "Quanto atrasou",
+        "curto": "Atrasou quanto?",
+        "pergunta": "Atrasou quanto tempo?",
+        "resposta": "Umas... cinco semanas. Um pouco.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "gravida"
+      },
+      {
+        "id": "p_enjoo",
+        "rotulo": "A hora do enjoo",
+        "curto": "O enjoo é que horas?",
+        "pergunta": "O enjoo vem que horas?",
+        "resposta": "De manhã. Achei que era a acetona.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "febre"
+      },
+      {
+        "id": "p_ser",
+        "rotulo": "Se for gravidez",
+        "curto": "E se for?",
+        "pergunta": "E se for gravidez, como vai ser?",
+        "resposta": "Não sei. Posso não saber hoje?",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "gravida"
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "Normal. Só o cheiro do ônibus é que enjoa.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "desde",
+      "gravida"
+    ],
+    "principal": {
+      "Cistite na gestação": {
+        "vale": 1
+      },
+      "Infecção urinária": {
+        "vale": 0.5,
+        "nota": "É. Falta dizer em quem. Na gravidez mudam o remédio, a duração e o controle."
+      }
+    },
+    "porque": "É a mesma cistite de qualquer pessoa da idade dela, num corpo em outro momento. O atraso, dito como detalhe, e o enjoo de manhã mudam a consulta. Na gravidez, o ureter dilata, a urina anda devagar e a bactéria sobe ao rim com mais facilidade. Por isso se colhe cultura, se escolhe outro remédio e se confere no fim.",
+    "seguranca": [
+      {
+        "texto": "fazer o teste de gravidez",
+        "porque": "Aqui, na hora. Ela não vai pedir.",
+        "quando": {
+          "qualquer": [
+            {
+              "examinou": [
+                "Gravidez, na hora"
+              ]
+            },
+            {
+              "exame": [
+                "Teste de gravidez"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "evitar o que a gravidez não aceita",
+        "porque": "No primeiro trimestre, nem sulfametoxazol com trimetoprima, nem ciprofloxacino.",
+        "quando": {
+          "sem_remedio": [
+            "Ciprofloxacino",
+            "Sulfametoxazol com trimetoprima",
+            "Doxiciclina"
+          ]
+        }
+      },
+      {
+        "texto": "ouvir como a notícia chega",
+        "porque": "Nem toda gravidez é festa, e nem toda é desastre. Pergunte antes de dar parabéns.",
+        "quando": {
+          "perguntou": [
+            "p_ser"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "um antibiótico que ela possa tomar",
+        "porque": "Cefalexina por 7 dias, fosfomicina em dose única ou nitrofurantoína.",
+        "quando": {
+          "remedio": [
+            "Cefalexina",
+            "Fosfomicina",
+            "Nitrofurantoína",
+            "Amoxicilina",
+            "Amoxicilina-clavulanato"
+          ]
+        }
+      },
+      {
+        "texto": "urocultura antes, e outra depois",
+        "porque": "Em Londrina, metade das E. coli resistia à cefalotina, irmã da cefalexina. Sem a cultura, não se sabe se funcionou.",
+        "quando": {
+          "exame": [
+            "Urocultura"
+          ]
+        }
+      },
+      {
+        "texto": "começar o pré-natal",
+        "porque": "Com o tempo que ela precisar para a notícia.",
+        "quando": {
+          "cuidado": [
+            "Conferir o pré-natal"
+          ]
+        }
+      },
+      {
+        "texto": "ácido fólico",
+        "porque": "Protege o fechamento do tubo neural, e o ideal era já estar tomando.",
+        "quando": {
+          "remedio": [
+            "Ácido fólico"
+          ]
+        }
+      },
+      {
+        "texto": "rever em até duas semanas",
+        "porque": "Pela cultura, e por ela.",
+        "quando": {
+          "retorno_max": 14
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "sulfametoxazol com trimetoprima",
+        "porque": "Resolveu da outra vez, e agora bloqueia o ácido fólico na pior hora.",
+        "quando": {
+          "remedio": [
+            "Sulfametoxazol com trimetoprima"
+          ]
+        }
+      },
+      {
+        "texto": "ciprofloxacino",
+        "porque": "Na gravidez, evita-se: há opção melhor e conhecida.",
+        "quando": {
+          "remedio": [
+            "Ciprofloxacino"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Gravidez": {
+        "porque": "Atraso de cinco semanas e enjoo de manhã. O teste leva três minutos, e devia vir antes da receita.",
+        "pista": [
+          "gravida",
+          "p_quanto",
+          "Gravidez, na hora"
+        ]
+      },
+      "Pielonefrite": {
+        "porque": "Na gravidez ela é mais comum e mais grave. Daria febre ou dor de um lado das costas.",
+        "pista": [
+          "febre",
+          "costas"
+        ]
+      },
+      "Uretrite": {
+        "porque": "Arde igual. Sem corrimento e com a mesma parceria, é menos provável. No pré-natal, vai ser testada.",
+        "pista": [
+          "corrimento",
+          "relacao"
+        ]
+      }
+    },
+    "nota": "Quanto assusta a sulfa? Em 71.604 gestações com infecção urinária, nasceram com malformação 27 em cada mil bebês expostos a ela no começo, contra 20 em cada mil dos que receberam penicilina ou cefalosporina. O risco sobe, e a grande maioria nasce bem. Com nitrofurantoína, a diferença foi pequena e incerta.",
+    "dados_do_exame": [
+      "Gravidez, na hora"
+    ],
+    "mapa": {
+      "Cistite na gestação": [
+        "+desde",
+        "+gravida",
+        "+Gravidez, na hora",
+        "+p_quanto"
+      ],
+      "Gravidez": [
+        "+gravida",
+        "+p_quanto",
+        "+Gravidez, na hora"
+      ],
+      "Pielonefrite": [
+        "-febre",
+        "-costas"
+      ],
+      "Uretrite": [
+        "-corrimento",
+        "-relacao"
+      ]
+    }
+  },
+  "exames": {
+    "Urocultura": "Escherichia coli, mais de 100 mil colônias. Sensível a cefalexina, nitrofurantoína e fosfomicina.",
+    "Exame de urina": "leucócitos numerosos, nitrito positivo.",
+    "Teste de gravidez": "positivo."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "febre, dor e corrimento",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "duas_linhas",
+        "quando": {
+          "remedio": [
+            "Cefalexina",
+            "Fosfomicina",
+            "Nitrofurantoína",
+            "Amoxicilina",
+            "Amoxicilina-clavulanato"
+          ],
+          "cuidado": [
+            "Conferir o pré-natal"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Duas linhas. E zero ardência."
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Passou no terceiro dia.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Até o fim. Com alarme no salão.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Enjoo. Agora sei de quem é.",
+            "sorriso"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "evitar o que a gravidez não aceita",
+              "porque": "Vale até o parto.",
+              "quando": {
+                "sem_remedio": [
+                  "Ciprofloxacino",
+                  "Sulfametoxazol com trimetoprima",
+                  "Doxiciclina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "urocultura de controle",
+              "porque": "Uma a duas semanas depois do antibiótico. É a exceção à regra de não repetir.",
+              "quando": {
+                "exame": [
+                  "Urocultura"
+                ]
+              }
+            },
+            {
+              "texto": "seguir o pré-natal",
+              "porque": "E perguntar de novo como ela está.",
+              "quando": {
+                "cuidado": [
+                  "Conferir o pré-natal"
+                ]
+              }
+            },
+            {
+              "texto": "ácido fólico",
+              "porque": "Se ainda não começou.",
+              "quando": {
+                "remedio": [
+                  "Ácido fólico"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "outro antibiótico sem cultura",
+              "porque": "Só se ela mostrar bactéria.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina",
+                  "Fosfomicina",
+                  "Nitrofurantoína",
+                  "Sulfametoxazol com trimetoprima",
+                  "Ciprofloxacino",
+                  "Ceftriaxona",
+                  "Doxiciclina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Gravidez": {
+              "vale": 1
+            },
+            "Cistite na gestação": {
+              "vale": 0.8,
+              "nota": "Foi, e passou. O que segue é a gravidez."
+            }
+          },
+          "porque": "A bexiga sarou, e a notícia teve tempo. Falta a cultura de controle: na gravidez, bactéria sem sintoma também se trata."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Mão na barriga, sem perceber.",
+          "Abdome": "Plano, macio, sem dor. O punho nas costas não dói.",
+          "Urina, testada na hora": "Fita sem alterações."
+        },
+        "exames": {
+          "Urocultura": "sem crescimento."
+        },
+        "abdome": []
+      },
+      {
+        "nome": "descobriu_no_salao",
+        "quando": {
+          "remedio": [
+            "Cefalexina",
+            "Fosfomicina",
+            "Nitrofurantoína",
+            "Amoxicilina",
+            "Amoxicilina-clavulanato"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Passou. E descobri a gravidez no banheiro do salão."
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Passou.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Até o fim.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Enjoo. E um susto.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "ouvir como ela está",
+              "porque": "Antes do papel e da caderneta.",
+              "quando": {
+                "perguntou": [
+                  "r_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "começar o pré-natal",
+              "porque": "Hoje, se ela quiser. Quanto antes, melhor.",
+              "quando": {
+                "cuidado": [
+                  "Conferir o pré-natal"
+                ]
+              }
+            },
+            {
+              "texto": "urocultura de controle",
+              "porque": "Na gravidez, confere-se.",
+              "quando": {
+                "exame": [
+                  "Urocultura"
+                ]
+              }
+            },
+            {
+              "texto": "ácido fólico",
+              "porque": "Protege o fechamento do tubo neural.",
+              "quando": {
+                "remedio": [
+                  "Ácido fólico"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até duas semanas",
+              "porque": "Ela saiu daqui sozinha uma vez.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "sulfametoxazol com trimetoprima ou ciprofloxacino",
+              "porque": "Até o parto, não.",
+              "quando": {
+                "remedio": [
+                  "Ciprofloxacino",
+                  "Sulfametoxazol com trimetoprima"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Gravidez": {
+              "vale": 1
+            },
+            "Cistite na gestação": {
+              "vale": 0.8,
+              "nota": "Foi, e passou. O que segue é a gravidez."
+            }
+          },
+          "porque": "O remédio serviu, por sorte ou por critério. A notícia chegou sem ninguém por perto, e as pistas estavam todas na primeira consulta."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, olhos inchados.",
+          "Abdome": "Plano, macio, sem dor. O punho nas costas não dói.",
+          "Urina, testada na hora": "Fita sem alterações."
+        },
+        "exames": {
+          "Urocultura": "sem crescimento."
+        },
+        "abdome": []
+      },
+      {
+        "nome": "fez_mal",
+        "quando": {
+          "remedio": [
+            "Ciprofloxacino",
+            "Sulfametoxazol com trimetoprima",
+            "Doxiciclina"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Estou grávida. Aquele remédio fez mal?"
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Passou.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Tomei todos, antes de saber.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Só o medo.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "dizer o risco com números",
+              "porque": "Sem assustar e sem fingir que é zero.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "não receitar de novo o que ela tomou",
+              "porque": "Até o parto, há opção melhor.",
+              "quando": {
+                "sem_remedio": [
+                  "Ciprofloxacino",
+                  "Sulfametoxazol com trimetoprima",
+                  "Doxiciclina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "começar o pré-natal",
+              "porque": "O ultrassom que ela já faria olha a formação do bebê.",
+              "quando": {
+                "cuidado": [
+                  "Conferir o pré-natal"
+                ]
+              }
+            },
+            {
+              "texto": "urocultura de controle",
+              "porque": "Na gravidez, confere-se.",
+              "quando": {
+                "exame": [
+                  "Urocultura"
+                ]
+              }
+            },
+            {
+              "texto": "ácido fólico",
+              "porque": "Hoje.",
+              "quando": {
+                "remedio": [
+                  "Ácido fólico"
+                ]
+              }
+            },
+            {
+              "texto": "registrar no prontuário",
+              "porque": "O remédio, a dose e as semanas.",
+              "quando": {
+                "cuidado": [
+                  "Registrar reação a remédio"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "dizer que não foi nada",
+              "porque": "Ela vai ler a bula hoje à noite.",
+              "quando": {
+                "sem_cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Gravidez": {
+              "vale": 1
+            },
+            "Cistite na gestação": {
+              "vale": 0.8,
+              "nota": "Foi, e passou. O que segue é a gravidez, e o medo."
+            }
+          },
+          "porque": "A pergunta que faltou era nossa, e a culpa que ela traz não é dela. O medo é maior que o risco: mesmo com a sulfa no primeiro trimestre, mais de 97 em cada 100 bebês nasceram sem malformação naquele estudo."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, a caixa do remédio na mão.",
+          "Abdome": "Plano, macio, sem dor. O punho nas costas não dói.",
+          "Urina, testada na hora": "Fita sem alterações."
+        },
+        "exames": {
+          "Urocultura": "sem crescimento."
+        },
+        "abdome": []
+      },
+      {
+        "nome": "subiu",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Trinta e oito e meio. E as costas."
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Arde menos do que dói.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O chá da vizinha.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Febre desde ontem. E estou grávida.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "hospital hoje",
+              "porque": "Remédio na veia, soro e vigilância.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "evitar o que a gravidez não aceita",
+              "porque": "Nem no caminho.",
+              "quando": {
+                "sem_remedio": [
+                  "Ciprofloxacino",
+                  "Sulfametoxazol com trimetoprima",
+                  "Doxiciclina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "carta com o quadro e os horários",
+              "porque": "As semanas, a febre, a cultura.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            },
+            {
+              "texto": "começar o pré-natal",
+              "porque": "Na volta.",
+              "quando": {
+                "cuidado": [
+                  "Conferir o pré-natal"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "comprimido e casa",
+              "porque": "Em quem não está grávida, dava.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina",
+                  "Fosfomicina",
+                  "Nitrofurantoína",
+                  "Sulfametoxazol com trimetoprima",
+                  "Ciprofloxacino",
+                  "Ceftriaxona",
+                  "Doxiciclina"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Pielonefrite": {
+              "vale": 1
+            },
+            "Cistite na gestação": {
+              "vale": 0.4,
+              "nota": "Era. Subiu para o rim."
+            }
+          },
+          "porque": "A bexiga sem tratamento virou infecção no rim, e a gravidez muda o endereço: grávida com pielonefrite começa o tratamento no hospital, com remédio na veia. A febre e a infecção podem adiantar o parto ou interromper a gravidez.",
+          "diferenciais": {
+            "Gravidez": {
+              "porque": "Ela já sabe. A equipe do hospital também precisa saber.",
+              "pista": [
+                "Gravidez, na hora"
+              ]
+            }
+          },
+          "nota": "No jogo, isto acontece sempre neste caminho, para que possa ser estudado."
+        },
+        "antecipa": 5,
+        "exame": {
+          "Estado geral": "Casaco no calor, a mão nas costas. Orientada.",
+          "Pele e mucosas": "Coradas, boca seca.",
+          "Abdome": "Plano, macio. Dói um pouco ao apertar acima do púbis. O punho nas costas dói à direita, e só ali.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 112 bpm.",
+          "Temperatura e SpO2": "Temperatura 38,6 °C. FR 20 irpm. Saturação 98% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 100,
+          "diastolica": 60,
+          "frequencia": 112
+        },
+        "andar": {
+          "vel": 0.8
+        },
+        "abdome": [
+          {
+            "ponto": "hipogastrio",
+            "dor": 1,
+            "defesa": false,
+            "sente": "Um pouco dolorido ao apertar. A barriga continua macia."
+          },
+          {
+            "ponto": "lombar_direito",
+            "dor": 2,
+            "sente": "Dá um pulo e leva a mão às costas."
+          }
+        ]
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_ardencia",
+        "rotulo": "A ardência",
+        "pergunta": "E a ardência, como está?",
+        "outras": [
+          [
+            "Para urinar",
+            "E para urinar, como ficou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que tomou",
+        "pergunta": "O que tomou, e como?",
+        "outras": [
+          [
+            "O remédio",
+            "Conte como tomou o remédio."
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu febre, dor ou corrimento?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Surgiu febre, dor ou alguma coisa nova?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "3f4a6f",
+    "pele": "6f4433",
+    "sapato": "5a3a4a"
+  },
+  "braco": {
+    "circunferencia": 26
+  },
+  "andar": {},
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "reflexos": {},
+  "torax": [],
+  "abdome": [
+    {
+      "ponto": "hipogastrio",
+      "dor": 1,
+      "defesa": false,
+      "sente": "Um pouco dolorido ao apertar. A barriga continua macia."
+    }
+  ]
+}

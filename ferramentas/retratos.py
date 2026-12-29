@@ -36,7 +36,9 @@ def frame(p,expr,blink=False,b=0,pe=None): # pe: em pé, com os braços soltos; 
     # antebracos e maos juntas no colo
     if pe is None:
         B_=('s','sl','sh','o') if p.get('roupa')=='avental' or p.get('manga_curta') else ('b','bl','bd','bo') # de manga curta, o antebraço é pele
-        P([(13,131),(16,118),(30,112),(44,118),(44,131)],B_[3]); P([(15,131),(18,120),(30,114),(42,120),(42,131)],B_[0]); L([(18,120),(30,114),(40,118)],B_[1])
+        if p.get('mao_nas_costas'): # o cotovelo sai para o lado, e a mão some atrás
+            P([(16,84+dy),(7,92+dy),(1,108),(2,118),(10,122),(20,116),(22,100)],'bo'); P([(16,86+dy),(8,93+dy),(3,108),(4,116),(10,120),(18,114),(20,100)],'b'); L([(9,95+dy),(5,108),(6,115)],'bl')
+        else: P([(13,131),(16,118),(30,112),(44,118),(44,131)],B_[3]); P([(15,131),(18,120),(30,114),(42,120),(42,131)],B_[0]); L([(18,120),(30,114),(40,118)],B_[1])
         P([(83,131),(80,118),(66,112),(52,118),(52,131)],B_[3]); P([(81,131),(78,120),(66,114),(54,120),(54,131)],B_[2])
         if p.get('roxo'): E(65,116,76,124,'rx'); E(68,117,74,122,'rxd') # a mancha no braço esquerdo
         if p.get('caderno'): # no colo, sob as mãos
@@ -44,6 +46,8 @@ def frame(p,expr,blink=False,b=0,pe=None): # pe: em pé, com os braços soltos; 
             for a in range(4): L([(33+a,111+a*3),(62+a,109+a*3)],'g')
         E(37,115,60,130,'o'); E(38,116,59,129,'s'); E(40,117,54,123,'sl')
         for x in (43,47,51,55): L([(x,120),(x+1,127)],'sh')
+        if p.get('unhas'):
+            for x,c in ((41,'u1'),(45,'u2'),(49,'u3'),(53,'u4')): R(x,126-(x in (41,53)),x+1,128-(x in (41,53)),c)
     # cabelo atras + coque
     hy=dy+(1 if expr=='baixo' else 0)
     if cab in ('raspado','calvo'): pass
@@ -64,6 +68,8 @@ def frame(p,expr,blink=False,b=0,pe=None): # pe: em pé, com os braços soltos; 
     elif cab=='rabo':
         P([(66,16+hy),(78,22+hy),(82,42+hy),(78,66+dy),(70,72+dy),(73,46+hy),(68,30+hy)],'o'); P([(67,18+hy),(77,23+hy),(80,42+hy),(77,64+dy),(72,68+dy),(75,46+hy),(69,30+hy)],'h'); L([(76,26+hy),(78,44+hy),(76,60+dy)],'hl'); E(65,17+hy,71,25+hy,'lip')
         E(26,9+hy,70,50+hy,'o'); E(27,10+hy,69,49+hy,'h')
+    elif cab=='lenco' and p.get('turbante'):
+        E(25,8+hy,71,54+hy,'o'); E(26,9+hy,70,53+hy,'h')
     elif cab=='lenco':
         P([(66,34+hy),(78,30+hy),(80,38+hy),(70,42+hy)],'o'); P([(68,35+hy),(77,31+hy),(78,37+hy),(70,40+hy)],'lk'); P([(66,40+hy),(76,46+hy),(72,54+hy),(66,46+hy)],'o'); P([(67,42+hy),(74,47+hy),(71,51+hy)],'lkd')
         E(25,8+hy,71,54+hy,'o'); E(26,9+hy,70,53+hy,'h')
@@ -111,6 +117,9 @@ def frame(p,expr,blink=False,b=0,pe=None): # pe: em pé, com os braços soltos; 
         for a in range(3): L([(47-a*4,12+hy+a),(36-a*3,20+hy+a*2),(29,34+hy+a)],'hl')
     elif cab=='lenco':
         P([(27,31+hy),(28,18+hy),(37,9+hy),(48,7+hy),(59,9+hy),(68,18+hy),(69,31+hy),(58,23+hy),(48,21+hy),(38,23+hy)],'o'); P([(28,28+hy),(29,18+hy),(38,10+hy),(48,8+hy),(58,10+hy),(67,18+hy),(68,28+hy),(58,21+hy),(48,19+hy),(38,21+hy)],'lk'); P([(59,10+hy),(67,18+hy),(68,28+hy),(61,23+hy)],'lkd')
+        if p.get('turbante'): # o pano enrolado no alto da cabeça
+            P([(33,13+hy),(30,6+hy),(36,0+hy),(48,-2+hy),(60,0+hy),(66,6+hy),(63,13+hy),(48,17+hy)],'o'); P([(34,12+hy),(31,6+hy),(37,1+hy),(48,-1+hy),(59,1+hy),(65,6+hy),(62,12+hy),(48,15+hy)],'lk'); P([(52,-1+hy),(59,1+hy),(65,6+hy),(62,12+hy),(54,14+hy),(58,6+hy)],'lkd')
+            L([(34,9+hy),(42,5+hy),(52,4+hy),(62,8+hy)],'fl'); L([(32,6+hy),(40,2+hy),(50,1+hy)],'lkd'); L([(30,22+hy),(40,13+hy),(48,17+hy),(57,13+hy),(66,22+hy)],'lkd'); L([(31,26+hy),(42,17+hy),(54,17+hy),(65,26+hy)],'fl')
         for x,y in ((36,14),(44,11),(53,13),(61,17),(33,21),(48,15)): R(x,y+hy,x+1,y+1+hy,'fl')
     elif cab=='rabo':
         P([(27,34+hy),(28,20+hy),(37,11+hy),(48,9+hy),(59,11+hy),(68,20+hy),(69,34+hy),(65,30+hy),(61,21+hy),(48,16+hy),(35,21+hy),(31,30+hy)],'h'); P([(59,11+hy),(68,20+hy),(69,34+hy),(65,30+hy),(61,21+hy)],'hd')
@@ -373,6 +382,14 @@ PESSOAS={
  'odete': dict(baixo='saia',saia=.75,calcado='chinelo',corpo='magro',cabelo='coque',rugas=True,oculos=True,avesso=True,roupa='camiseta',cor=cores('ecd0b8','dcd8d4','8f7fb0',v='f3ece2',ocu='6a4a5a')),
  'wagner': dict(calcado='sapato',cabelo='cheio',homem=True,rugas=True,manga_curta=True,roxo=True,roupa='polo',cor=cores('e8bfa0','8a8288','e9e4d8',v='3a5a8f',rx='8a5a86',rxd='5f3566')),
  'murilo': dict(calcado='tenis',corpo='magro',cabelo='franja',homem=True,fone=True,roupa='estampada',cor=cores('b8835c','2a1f22','3a7f8f',v='f2c14e',fl='e4574c',x1='f3ece2',x2='7ac07a',fn='c9454f')),
+ # consultas curtas: a ardência para urinar. O casaco e a mão nas costas de Simone são achados
+ 'larissa': dict(calcado='tenis',cabelo='rabo',maquiagem=True,roupa='uniforme',cor=cores('b8835c','2f2024','c9454f',mq='8a5fa0')),
+ 'simone': dict(calcado='tenis',cabelo='chanel',febre=True,suor=True,mao_nas_costas=True,inclina=6,sem_joias=True,roupa='moletom',cor=cores('ecc9b0','5a3426','4a6f7f')),
+ 'debora': dict(calcado='sapatilha',cabelo='trancas',unhas=True,roupa='social',cor=cores('6f4433','2a1f24','e3a7c0',u1='f2c14e',u2='4fb3a8',u3='e4574c',u4='8f6fd0')),
+ 'rafael': dict(calcado='tenis',cabelo='raspado',homem=True,barba=True,roupa='polo',cor=cores('c08a62','2c2222','2f3a4a',v='c9a24a')),
+ 'conceicao': dict(baixo='saia',saia=.75,calcado='sapatilha',cabelo='lenco',turbante=True,rugas=True,maquiagem=True,roupa='estampada',cor=cores('5f3b2c','8d8a90','e08a3c',lk='c9454f',lkd='8f2c38',fl='f2c14e',v='f2c14e',x1='3f8f8a',x2='7a3f6b',mq='4f8a9a',lip='b8384a',lipd='6f2430')),
+ 'filha_da_conceicao': dict(calcado='sapato',cabelo='chanel',oculos=True,roupa='cardiga',aparencia=dict(calca='4a4f63',pele='6f4433',sapato='2b2838'),cor=cores('6f4433','2c2024','5a6a8f',v='f3ece2',ocu='f2c14e')),
+ 'tania': dict(calcado='tenis',cabelo='coque',roupa='polo',cor=cores('efc9ae','a8683a','9fd0c8',v='f7f7f2')),
 }
 QUADROS=[('neutro',0),('neutro',1),('baixo',0),('choro',0),('sorriso',0)]
 ARTE=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','arte')

@@ -62,7 +62,7 @@ Depois de cada mudança: `verificar`, `testar` e, se mexeu no que se vê, olhe a
 ### Um paciente novo
 
 1. Escreva o caso em `docs/casos/`, pelo guia `docs/casos/formato-e-regras.md`.
-2. Ponha-o no gerador. O lote 8 (`gerador/inicio.py`, com os ajudantes de `gerador/molde.py`) é o modelo mais novo.
+2. Ponha-o no gerador. O lote 9 (`gerador/ardencia.py`, com os ajudantes de `gerador/molde.py`) é o modelo mais novo.
 3. Acrescente a aparência em `PESSOAS`, em `ferramentas/retratos.py`. Depois rode `python tarefas.py desenhar <id>`, que refaz o retrato, o corpo e o avental.
 4. `corpos.py` lê o campo `andar` de `dados/`. **Se mudar o jeito de andar de alguém, redesenhe essa pessoa.** O teste avisa com "sem caminhada desenhada".
 5. Rode o teste. Ele joga todos os caminhos de cada caso e confere nomes, concordância de gênero, largura dos textos e se a conduta boa passa de 90 pontos.

@@ -116,6 +116,8 @@ func _virar_retorno() -> void: # troca falas, respostas e exame pela versão que
 		var nova := q.merged({"resposta": v.respostas[q.id][0], "expressao": v.respostas[q.id][1], "secoes": ["Subjetivo"]})
 		if v.get("fechadas", {}).has(q.id):
 			nova.fechada = v.fechadas[q.id]
+		if v.respostas[q.id].size() > 2: # quem veio junto responde esta
+			nova.quem = v.respostas[q.id][2]
 		return nova)}
 	for tema: String in r.temas: # o que não muda de uma consulta para outra
 		caso.perguntas[tema] = perguntas_do_caso[tema].filter(func(q: Dictionary) -> bool: return not q.id.begins_with("p_")).map(func(q: Dictionary) -> Dictionary: return q.merged({"secoes": ["Subjetivo"]}, true))
@@ -167,27 +169,29 @@ func chegada(exame: String, pedido: String) -> String: # o dia em que o resultad
 
 func _versao(versoes: Array) -> Dictionary: # vale a primeira que servir; a última não tem condição
 	var tudo := _historico()
-	var antes: String = ler(_caminho(numero - 1)).get("versao", "")
-	var passou := Agenda.entre(_data_de(numero - 1), data)
 	for v: Dictionary in versoes:
-		var q: Dictionary = v.quando
-		if q.has("depois_de") and antes not in q.depois_de:
-			continue
-		if q.get("primeira", false) and numero > 2:
-			continue
-		if passou < int(q.get("passou_min", 0)) or passou > int(q.get("passou_max", 100000)):
-			continue
-		if q.has("tratamento"):
-			var dias: int = q.tratamento.map(dias_de_uso).max()
-			if dias < int(q.get("dias_min", 1)) or dias > int(q.get("dias_max", 100000)):
-				continue
-		if q.has("desde_exame") and _dias_desde_exame(q.desde_exame[0]) < int(q.desde_exame[1]):
-			continue
-		if q.has("vinculo_max") and _vinculo_anterior() > int(q.vinculo_max):
-			continue
-		if Regra.vale(q, tudo, perguntas_anteriores()):
+		if _serve(v.quando, tudo):
 			return v
 	return versoes[-1]
+
+func _serve(q: Dictionary, tudo: Dictionary) -> bool: # se, na data desta consulta, a pessoa volta assim
+	var antes: String = ler(_caminho(numero - 1)).get("versao", "")
+	var passou := Agenda.entre(_data_de(numero - 1), data)
+	if q.has("depois_de") and antes not in q.depois_de:
+		return false
+	if q.get("primeira", false) and numero > 2:
+		return false
+	if passou < int(q.get("passou_min", 0)) or passou > int(q.get("passou_max", 100000)):
+		return false
+	if q.has("tratamento"):
+		var dias: int = q.tratamento.map(dias_de_uso).max()
+		if dias < int(q.get("dias_min", 1)) or dias > int(q.get("dias_max", 100000)):
+			return false
+	if q.has("desde_exame") and _dias_desde_exame(q.desde_exame[0]) < int(q.desde_exame[1]):
+		return false
+	if q.has("vinculo_max") and _vinculo_anterior() > int(q.vinculo_max):
+		return false
+	return Regra.vale(q, tudo, perguntas_anteriores())
 
 func _historico() -> Dictionary: # o remédio é o da última consulta; exames, cuidados e retiradas se acumulam
 	var tudo := {"remedios": _conduta_de(numero - 1).get("remedios", {}), "exames": [], "cuidados": [], "em_uso": {}, "examinou": [], "pressao_certa": ler(_caminho(numero - 1)).get("pressao_certa", false)}
@@ -218,13 +222,21 @@ func _dias_desde_exame(exame: String) -> int: # -1 se nunca foi pedido
 			return Agenda.entre(_data_de(n), data)
 	return -1
 
-func prazo(dias: int) -> int: # o retorno pedido, a menos que a pessoa piore antes ou esteja internada até depois; 0 é sem retorno
+func prazo(dias: int) -> int: # já encerrada: o retorno pedido, a menos que a pessoa piore antes ou esteja internada até depois; 0 é sem retorno
+	var hoje := data
+	var saida := dias
+	numero += 1 # como se já fosse a próxima, cada jeito de voltar no seu dia; vale o primeiro que servir
+	var tudo := _historico()
 	for v: Dictionary in ler(caminho_do_caso).retorno.versoes:
-		if (v.has("antecipa") or v.has("demora")) and not (retorno() and v.quando.get("primeira", false)) \
-				and (not v.quando.has("depois_de") or versao in v.quando.depois_de) and Regra.vale(v.quando, completa(conduta), perguntas):
-			var limite := int(v.get("antecipa", v.get("demora", 0)))
-			return limite if dias == 0 else mini(dias, limite) if v.has("antecipa") else maxi(dias, limite)
-	return dias
+		var limite := int(v.get("antecipa", v.get("demora", 0)))
+		var quando := dias if limite == 0 else limite if dias == 0 else mini(dias, limite) if v.has("antecipa") else maxi(dias, limite)
+		data = Agenda.somar(hoje, quando if quando > 0 else 28)
+		if _serve(v.quando, tudo):
+			saida = quando
+			break
+	numero -= 1
+	data = hoje
+	return saida
 
 func completa(c: Dictionary) -> Dictionary: # a conduta, com o que a pessoa segue tomando e o que você examinou
 	return c.merged({"usando": c.remedios.keys() + ja_usa().filter(func(r: String) -> bool: return c.em_uso.get(r, "") != "Suspender"),
@@ -360,7 +372,11 @@ func achar(texto: String) -> void:
 		salvar()
 
 func ouvir() -> void: # a fala com que a pessoa chega
-	achar("Ao chegar: \"%s\"" % " ".join(caso.falas.map(func(f: Array) -> String: return f[1])))
+	var de_outra: bool = caso.falas.all(func(f: Array) -> bool: return f.size() > 2)
+	achar("Ao chegar: \"%s\"%s" % [" ".join(caso.falas.map(func(f: Array) -> String: return f[1])), _fonte(caso.falas[0][2]) if de_outra else ""])
+
+static func _fonte(quem: String) -> String: # quem contou, quando não foi a pessoa atendida
+	return " (%s)" % quem.to_lower() if quem != "" else ""
 
 func cabe(achado: String) -> Array: # seções do prontuário onde um achado costuma entrar
 	if achado == caso.recepcao or achado.begins_with("Recepção:"):
@@ -397,7 +413,7 @@ func perguntar(q: Dictionary, jeito := {}) -> Dictionary: # devolve o que foi di
 	if not q.get("sem_tempo", false): # o cadastro não gasta consulta
 		gastou.emit(float(q.get("minutos", Agenda.tempo.minutos_por_pergunta)))
 	# Guarda a fala, não a interpretação: traduzir para linguagem técnica é tarefa de quem escreve.
-	achar("%s: \"%s\"" % [q.rotulo, r.resposta])
+	achar("%s: \"%s\"%s" % [q.rotulo, r.resposta, _fonte(q.get("quem", ""))])
 	return r
 
 func medir_pressao(m: Dictionary) -> void: # valem as duas últimas de três; o achado é um só e se atualiza

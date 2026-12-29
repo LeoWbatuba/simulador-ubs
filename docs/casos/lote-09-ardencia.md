@@ -182,3 +182,49 @@ Exames íntimos devem aparecer como texto, sem desenho. O jogo pede consentiment
 - O nível da nitrofurantoína no rim, a urina parada na gestação e o papel dos lactobacilos são conhecimento geral, sem fonte aberta aqui.
 - Se o esquema de uretrite mudou depois de 2022. A nota de 2025 trata do teste e remete ao protocolo daquele ano.
 - As fontes foram lidas por trechos em 28/12/2026.
+
+## Como ficou no jogo
+
+- **Conceição não veio sozinha, e as duas falam.** A filha abre a consulta e responde duas das oito perguntas. O olhar vai para quem fala, e o achado guarda quem contou. A pergunta que resolve o caso é a que se faz à própria Conceição.
+- **As respostas da filha** a "desde quando" e a "antibiótico recente" foram escritas agora: "Faz uma semana que a urina está forte" e "Três vezes só este ano". O plano dava essas duas à mãe.
+- **Febre não é o desfecho de Larissa sem tratamento.** O plano dizia "agora com febre". É possível e pouco provável, e ensinaria que toda cistite vira pielonefrite. Ela volta com cinco dias de ardência e um fio de sangue.
+- **Larissa com ibuprofeno sara**, em seis dias. No jogo é certo, para poder ser estudado. No ensaio alemão, um terço precisou de antibiótico, e houve mais infecção no rim.
+- **Larissa com ciprofloxacino também sara**, e guarda onze comprimidos. O castigo não é a doença piorar: é o plano que ela faz com a sobra.
+- **Simone tem oito voltas.** Hospital vale tanto quanto casa. Sulfametoxazol com trimetoprima sem cultura é aposta: a bactéria dela resiste. Fosfomicina e nitrofurantoína tiram a ardência e deixam a febre. Sem antibiótico, chega em sepse, com a irmã, e ninguém morre: volta oito dias depois, cansada e esquecendo palavras.
+- **Débora tem quatro voltas.** Quem trata sem perguntar pode acertar o remédio por sorte, e mesmo assim ela descobre a gravidez sozinha. Quem dá a sulfa precisa responder com números, sem assustar e sem fingir que o risco é zero.
+- **O teste de gravidez está na lista de todos**, na hora, e a pergunta também. Em Rafael ela vira "dói o testículo?".
+- **Rafael sem ceftriaxona volta com epididimite.** A torção do testículo entra nos diferenciais dessa volta.
+- **Conceição tratada** volta com diarreia de doze vezes por dia. A bactéria resistente, que o plano punha meses depois, já está na urocultura de hoje: foram três ciprofloxacinos este ano.
+- **Conceição sem antibiótico e sem explicação** é levada a outro serviço, que receita. O que faltou foi a conversa.
+- **Tânia sai sem receita e compra uma pomada de três nomes**, com corticoide, antibiótico e antifúngico, passada só por fora.
+- **Entraram na lista, para todos:** ceftriaxona, doxiciclina, ciprofloxacino, nitrofurantoína, fosfomicina, sulfametoxazol com trimetoprima, miconazol vaginal e fluconazol; urocultura (3 dias), teste molecular de gonococo e clamídia (5 dias) e toxina do *C. difficile*; os diagnósticos cistite na gestação, candidíase vaginal, vaginose bacteriana, bactéria na urina sem sintoma, uretrite, epididimite, prostatite e sepse; e o cuidado "Avisar e tratar as parcerias".
+- **A fosfomicina não está na Rename 2024.** No jogo, é preciso comprar.
+
+## Decisões sobre as dúvidas
+
+| Ponto | O que o jogo faz | Por quê |
+| --- | --- | --- |
+| Sulfa e quinolona na gestação | Nenhuma das duas vale | Em 71.604 gestações com infecção urinária, malformações em 26,9 de cada mil expostos à sulfa no primeiro trimestre, contra 19,8 com penicilina ou cefalosporina. O manual de São Paulo evita quinolonas e deixa a sulfa fora do primeiro trimestre e do fim. |
+| Nitrofurantoína no primeiro trimestre | Vale | No mesmo estudo, 21,2 em cada mil, sem diferença clara. **É controverso:** há guias que preferem outra opção nesse período, sem fonte aberta aqui. |
+| Pielonefrite em casa | Ciprofloxacino por 7 dias | Num ensaio com 248 mulheres, 7 dias curaram 97%, e 14 dias, 96%. Só vale para quem bebe, urina e tem a pressão boa. |
+| Ceftriaxona em Simone | Vale | É opção aceita. O jogo ainda não lê a dose: a do rim é 1 g por dia, e não 500 mg uma vez. |
+| Confusão em idoso com bactéria na urina | Conceição não tem confusão | Para não ensinar o atalho errado |
+
+## Fontes lidas em 29/12/2026, pelo resumo ou por trechos
+
+- **A história vale mais que a fita.** Ardência e frequência, sem corrimento nem irritação, passam de 90% de chance: [Bent e colaboradores, 2002](https://doi.org/10.1001/jama.287.20.2701).
+- **Resistência no Brasil.** Mulheres atendidas em UBS de Londrina: mais de 30% das *E. coli* resistentes a sulfametoxazol com trimetoprima, cerca de 14% ao ciprofloxacino, metade à cefalotina e menos de 10% à nitrofurantoína: [Tano e colaboradores, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9217753/).
+- **Ibuprofeno ou fosfomicina.** [Gágyor e colaboradores, 2015](https://doi.org/10.1136/bmj.h6544), com 494 mulheres.
+- **Sete dias no rim.** [Sandberg e colaboradores, 2012](https://doi.org/10.1016/S0140-6736%2812%2960608-4).
+- **Quinolona só sem alternativa na cistite.** [Aviso da FDA](https://www.fda.gov/drugs/information-drug-class/fda-approves-safety-labeling-changes-fluoroquinolones).
+- **Bactéria sem sintoma.** [Nicolle e colaboradores, 2019](https://doi.org/10.1093/cid/ciy1121), e [Köves e colaboradores, 2017](https://doi.org/10.1016/j.eururo.2017.07.014).
+- **Antibiótico na gravidez.** [Osmundson e colaboradores, 2025](https://doi.org/10.1001/jamanetworkopen.2025.19544).
+- **Uretrite.** Ceftriaxona 500 mg com azitromicina 1 g, ou doxiciclina por 7 dias; parcerias das últimas 8 semanas; retorno em 7 dias: [protocolo brasileiro de IST, 2020](https://scielosp.org/pdf/ress/2021.v30nspe1/e2020633/pt).
+- **Epididimite.** Ceftriaxona 500 mg com doxiciclina por 10 dias, reavaliar se não melhorar em 72 horas, pensar sempre em torção: [CDC, 2021](https://www.cdc.gov/std/treatment-guidelines/epididymitis.htm). É a fonte americana. **O esquema brasileiro não foi aberto.**
+- **Prevenção do HIV depois da exposição** até 72 horas, com teste de novo em 30 e 90 dias: [Silva e colaboradores, 2024](https://scielosp.org/pdf/ress/2024.v33/e2023642/pt).
+- **Candidíase depois de antibiótico.** 55 de 235 mulheres, e o lactobacilo não preveniu: [Pirotta e colaboradores, 2004](https://doi.org/10.1136/bmj.38210.494977.DE). Parceria sem sintoma não se trata: [CDC, 2021](https://www.cdc.gov/std/treatment-guidelines/candidiasis.htm).
+- ***C. difficile* fora do hospital.** Razão de chances de 6,9 para qualquer antibiótico: [Deshpande e colaboradores, 2013](https://doi.org/10.1093/jac/dkt129).
+
+**Sem fonte aberta:** o cansaço e a memória depois da sepse, a pomada com corticoide que esconde a candidíase, o tempo do nitrito e o ureter na gravidez. São ideias correntes.
+
+**Falta a leitura de um médico**, sobretudo em tratar Simone em casa, no antibiótico de Débora e no que se diz à filha de Conceição.

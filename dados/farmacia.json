@@ -49,7 +49,14 @@
     "Haloperidol": "Antipsicótico. Comprimidos de 1 mg e 5 mg, solução oral de 2 mg/mL.",
     "Metoclopramida": "Contra enjoo e vômito. Comprimido de 10 mg.",
     "Espironolactona": "Diurético que poupa potássio. Comprimidos de 25 mg e 100 mg.",
-    "Budesonida nasal": "Corticoide em jato para o nariz, de 32, 50 ou 64 mcg por dose."
+    "Budesonida nasal": "Corticoide em jato para o nariz, de 32, 50 ou 64 mcg por dose.",
+    "Ceftriaxona": "Cefalosporina de terceira geração. Injeção de 250 mg, 500 mg e 1 g. Você aplica na hora.",
+    "Doxiciclina": "Tetraciclina. Comprimido de 100 mg.",
+    "Ciprofloxacino": "Quinolona. Comprimidos de 250 mg e 500 mg.",
+    "Nitrofurantoína": "Age na urina, e quase não chega ao tecido. Cápsula de 100 mg.",
+    "Sulfametoxazol com trimetoprima": "Sulfa. Comprimido de 400 mg com 80 mg: a dose de 800/160 são dois.",
+    "Miconazol vaginal": "Antifúngico. Creme vaginal a 2%, com aplicador.",
+    "Fluconazol": "Antifúngico. Cápsula de 150 mg."
   },
   "fora": {
     "Sertralina": "ISRS. Não está na Rename 2024.",
@@ -63,7 +70,8 @@
     "Antigripal": "Mistura com descongestionante e antialérgico. Vendido sem receita.",
     "Flunarizina": "Usada em tontura e enxaqueca. Não está na Rename 2024.",
     "Cloreto de potássio": "Repõe potássio. Na UBS, a Rename 2024 traz só a injeção; o comprimido e o xarope são comprados.",
-    "Dexclorfeniramina com betametasona": "Antialérgico com corticoide. A mistura não está na Rename 2024."
+    "Dexclorfeniramina com betametasona": "Antialérgico com corticoide. A mistura não está na Rename 2024.",
+    "Fosfomicina": "Age na urina, em dose única de 3 g. Não está na Rename 2024."
   },
   "estoque": {
     "Fluoxetina": {
@@ -310,9 +318,45 @@
       "tem": 4,
       "cabe": 10,
       "saida": 0.4
+    },
+    "Ceftriaxona": {
+      "tem": 6,
+      "cabe": 12,
+      "saida": 0.4
+    },
+    "Doxiciclina": {
+      "tem": 5,
+      "cabe": 12,
+      "saida": 0.4
+    },
+    "Ciprofloxacino": {
+      "tem": 8,
+      "cabe": 16,
+      "saida": 0.8
+    },
+    "Nitrofurantoína": {
+      "tem": 6,
+      "cabe": 14,
+      "saida": 0.7
+    },
+    "Sulfametoxazol com trimetoprima": {
+      "tem": 8,
+      "cabe": 16,
+      "saida": 0.7
+    },
+    "Miconazol vaginal": {
+      "tem": 5,
+      "cabe": 12,
+      "saida": 0.5
+    },
+    "Fluconazol": {
+      "tem": 6,
+      "cabe": 14,
+      "saida": 0.5
     }
   },
   "na_hora": [
-    "Adrenalina"
+    "Adrenalina",
+    "Ceftriaxona"
   ]
 }

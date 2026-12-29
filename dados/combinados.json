@@ -78,6 +78,12 @@
       "sim": "Vieram todos. Um reclamou, mas veio.",
       "nao": "Dizem que vêm na semana que vem."
     },
+    "Avisar e tratar as parcerias": {
+      "curto": "As parcerias",
+      "pergunta": "Conseguiu avisar as parcerias?",
+      "sim": "Avisei todo mundo. Uma conversa pior que a outra.",
+      "nao": "Escrevi a mensagem. Está no rascunho."
+    },
     "Mudar a hora do remédio": {
       "curto": "A hora do remédio",
       "pergunta": "Conseguiu mudar a hora do remédio?",

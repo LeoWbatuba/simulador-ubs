@@ -27,7 +27,7 @@ Leia [Formato e regras dos casos](formato-e-regras.md) antes de escrever ou prog
 | [Lote 6](lote-06-pressao-alta.md) | Pressão que não baixa: Cida, Roberto, Iracema, Sandra, Joel, Marta | Sim |
 | [Lote 7](lote-07-falta-de-ar.md) | Falta de ar: Zilda, Otávio, Elza, Gilberto, Patrícia, Bete | Sim |
 | [Lote 8](lote-08-inicio-da-fluoxetina.md) | Primeiras semanas de fluoxetina: Helena, Sérgio, Odete, Wagner, Nádia, Murilo | Cinco. Nádia, não |
-| [Lote 9](lote-09-ardencia.md) | Ardência para urinar: Larissa, Simone, Débora, Rafael, Conceição, Tânia | Não |
+| [Lote 9](lote-09-ardencia.md) | Ardência para urinar: Larissa, Simone, Débora, Rafael, Conceição, Tânia | Sim |
 | [Lote 10](lote-10-clonazepam.md) | Clonazepam: Marilene, Dirce, Ademir, Rogério, Kelly, Nelson | Não |
 | [Lote 11](lote-11-marcha.md) | Alterações da marcha: Amélia, Benedito, Everaldo, Armando, Judite, Olavo | Sim |
 | [Lote 12](lote-12-sopro.md) | Sopro no coração: Lívia, Thiago, Seu Arlindo, Norma, Ivanilda, Regina | Sim |

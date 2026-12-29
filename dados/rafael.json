@@ -1,0 +1,1081 @@
+{
+  "id": "rafael",
+  "nome": "Rafael",
+  "identificacao": "Rafael, 24 anos, barbeiro",
+  "retrato": "res://arte/rafael.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Ardência ao urinar",
+  "falas": [
+    [
+      "baixo",
+      "Está ardendo para urinar. Me passa aquele antibiótico?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 122,
+    "diastolica": 78,
+    "frequencia": 74
+  },
+  "balanca": "Balança: peso 73 kg, altura 1,76 m, IMC 23,6 kg/m²",
+  "recepcao": "Recepção: Rafael, 24 anos, masculino, barbeiro. Quer um antibiótico para a urina.",
+  "historico": "Sem consultas anteriores.",
+  "exame": {
+    "Estado geral": "Fala olhando para o chão. Bom estado geral.",
+    "Pele e mucosas": "Coradas e hidratadas.",
+    "Abdome": "Plano, macio, sem dor. O punho nas costas não dói.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 74 bpm.",
+    "Exame íntimo": "Com licença e explicação: secreção amarelada na ponta da uretra, sem feridas. Testículos sem dor.",
+    "Urina, testada na hora": "Leucócitos presentes. Nitrito negativo.",
+    "Gravidez, na hora": "Não se aplica.",
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 14 irpm. Saturação 99% em ar ambiente.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos a mais."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Pele e mucosas": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Exame íntimo": [
+      "Objetivo"
+    ],
+    "Urina, testada na hora": [
+      "Objetivo"
+    ],
+    "Gravidez, na hora": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Reflexos": [
+      "Objetivo"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "corrimento": "corrimento e coceira",
+    "relacao": "a vida sexual"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Que antibiótico era",
+        "curto": "E qual era?",
+        "pergunta": "Qual era o antibiótico?",
+        "resposta": "O do meu colega. Serve pra tudo, ele diz.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "desde",
+        "rotulo": "Começo e frequência",
+        "pergunta": "Desde quando? Vai muito ao banheiro?",
+        "resposta": "Três dias. Vou normal.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Quando começou? E quantas vezes tem ido ao banheiro?"
+          ],
+          [
+            "Idas ao banheiro",
+            "Tem ido mais vezes ao banheiro? Desde que dia?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre e vômito",
+        "pergunta": "Teve febre, calafrio ou vômito?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Corpo quente",
+            "Sentiu o corpo quente, tremeu de frio ou vomitou?"
+          ],
+          [
+            "Frio e enjoo",
+            "Mediu a temperatura? Teve tremor, enjoo ou vômito?"
+          ]
+        ]
+      },
+      {
+        "id": "costas",
+        "rotulo": "Dor nas costas",
+        "pergunta": "Dói nas costas?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As costas",
+            "E as costas? Dói de algum lado?"
+          ],
+          [
+            "Mais para trás",
+            "A dor vai para trás, embaixo das costelas?"
+          ]
+        ]
+      },
+      {
+        "id": "corrimento",
+        "rotulo": "Corrimento e coceira",
+        "pergunta": "Tem corrimento ou coceira?",
+        "resposta": "Sai um pus. De manhã.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Coça?",
+            "Coça, ou sai alguma secreção?"
+          ],
+          [
+            "Secreção",
+            "Apareceu secreção ou coceira?"
+          ]
+        ]
+      },
+      {
+        "id": "gravida",
+        "rotulo": "Dor no testículo",
+        "pergunta": "Dói o testículo ou a virilha?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Mais embaixo",
+            "E mais embaixo, no testículo ou na virilha: dói?"
+          ],
+          [
+            "Testículo",
+            "Tem dor ou inchaço no testículo?"
+          ]
+        ]
+      },
+      {
+        "id": "antes",
+        "rotulo": "Antibiótico recente",
+        "pergunta": "Já teve isso? Quando tomou antibiótico?",
+        "resposta": "Nunca.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O último antibiótico",
+            "Qual foi o último antibiótico, e quando? Foi para isso?"
+          ],
+          [
+            "Outras vezes",
+            "Já aconteceu antes? Tomou antibiótico há pouco tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "onde",
+        "rotulo": "Onde arde",
+        "pergunta": "Arde por dentro ou quando encosta na pele?",
+        "resposta": "Na ponta.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O lugar que arde",
+            "Onde arde: por dentro, ou onde a urina encosta?"
+          ],
+          [
+            "Dentro ou fora",
+            "A ardência é por dentro ou na pele?"
+          ]
+        ]
+      },
+      {
+        "id": "relacao",
+        "rotulo": "Relação sexual",
+        "pergunta": "Teve relação nova ou sem camisinha?",
+        "resposta": "Faz uma semana.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Camisinha",
+            "Nas últimas semanas, teve relação sem camisinha?"
+          ],
+          [
+            "Vida sexual",
+            "Pergunto a todo mundo: houve relação nova ou sem camisinha?"
+          ]
+        ]
+      },
+      {
+        "id": "p_quantas",
+        "rotulo": "Outras parcerias",
+        "curto": "E outras pessoas?",
+        "pergunta": "Nos últimos dois meses, teve outras pessoas?",
+        "resposta": "Duas. Uma eu só sei o apelido.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "relacao"
+      },
+      {
+        "id": "p_avisa",
+        "rotulo": "Avisar",
+        "curto": "Consegue avisar?",
+        "pergunta": "Consegue avisar essas pessoas?",
+        "resposta": "Dá para avisar sem assinar?",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "relacao"
+      },
+      {
+        "id": "p_teste",
+        "rotulo": "Teste de HIV",
+        "curto": "Já fez teste de HIV?",
+        "pergunta": "Já fez teste de HIV alguma vez?",
+        "resposta": "Nunca. Precisa?",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "relacao"
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "Normal. Sentar é que incomoda.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "corrimento",
+      "relacao",
+      "onde"
+    ],
+    "principal": {
+      "Uretrite": {
+        "vale": 1
+      }
+    },
+    "porque": "Secreção amarela, ardência na ponta, relação sem camisinha há uma semana e idas normais ao banheiro. É o canal que está inflamado, e a bexiga está quieta. O gonococo é o mais provável, pela secreção e pelos poucos dias, e a clamídia costuma vir junto sem se anunciar. Tratam-se os dois.",
+    "seguranca": [
+      {
+        "texto": "tratar hoje, sem esperar resultado",
+        "porque": "Quem sai daqui sem remédio continua transmitindo.",
+        "quando": {
+          "remedio": [
+            "Ceftriaxona"
+          ]
+        }
+      },
+      {
+        "texto": "examinar, com licença",
+        "porque": "Secreção, ferida e testículo mudam o diagnóstico. Explique antes, e ofereça alguém junto.",
+        "quando": {
+          "examinou": [
+            "Exame íntimo"
+          ]
+        }
+      },
+      {
+        "texto": "avisar e tratar as parcerias",
+        "porque": "As das últimas oito semanas. Tratar só ele é devolver a infecção pelo correio.",
+        "quando": {
+          "cuidado": [
+            "Avisar e tratar as parcerias"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "ceftriaxona no músculo, em dose única",
+        "porque": "Pega o gonococo.",
+        "quando": {
+          "remedio": [
+            "Ceftriaxona"
+          ]
+        }
+      },
+      {
+        "texto": "azitromicina ou doxiciclina junto",
+        "porque": "Pega a clamídia.",
+        "quando": {
+          "remedio": [
+            "Azitromicina",
+            "Doxiciclina"
+          ]
+        }
+      },
+      {
+        "texto": "testes de HIV, sífilis e hepatites",
+        "porque": "Hoje, e o de HIV de novo em 30 dias.",
+        "quando": {
+          "exames": [
+            "Teste rápido de HIV",
+            "Teste rápido de sífilis",
+            "Testes de hepatite B e C"
+          ]
+        }
+      },
+      {
+        "texto": "teste molecular da secreção",
+        "porque": "Colhido antes do remédio, sem atrasar o remédio.",
+        "quando": {
+          "exame": [
+            "Teste molecular de gonococo e clamídia"
+          ]
+        }
+      },
+      {
+        "texto": "camisinha, e uma semana sem relação desprotegida",
+        "porque": "O remédio leva sete dias para tirar a infecção de circulação.",
+        "quando": {
+          "cuidado": [
+            "Camisinha até o resultado"
+          ]
+        }
+      },
+      {
+        "texto": "rever em até uma semana",
+        "porque": "Sintoma, resultados e parcerias.",
+        "quando": {
+          "retorno_max": 7
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "ciprofloxacino",
+        "porque": "O gonococo aprendeu a escapar dessa classe.",
+        "quando": {
+          "remedio": [
+            "Ciprofloxacino"
+          ]
+        }
+      },
+      {
+        "texto": "tratar como infecção de urina",
+        "porque": "Fosfomicina e nitrofurantoína não resolvem uretrite.",
+        "quando": {
+          "remedio": [
+            "Fosfomicina",
+            "Nitrofurantoína",
+            "Sulfametoxazol com trimetoprima"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Infecção urinária": {
+        "porque": "Em homem jovem, infecção de bexiga é rara. Ele não vai mais vezes ao banheiro, e os leucócitos da fita vieram do canal.",
+        "pista": [
+          "desde",
+          "Urina, testada na hora"
+        ]
+      },
+      "Sífilis": {
+        "porque": "Passa pelo mesmo caminho, e muitas vezes calada. Testa-se hoje.",
+        "pista": [
+          "relacao",
+          "Exame íntimo"
+        ]
+      },
+      "HIV": {
+        "porque": "Quem teve uma infecção sexual se testa para as outras. Ele nunca fez.",
+        "pista": [
+          "p_teste",
+          "relacao"
+        ]
+      }
+    },
+    "nota": "O teste de HIV de hoje fala do passado. Uma relação de uma semana atrás ainda não aparece nele, e por isso ele se repete em 30 dias. O remédio que previne depois da exposição só serve nas primeiras 72 horas: vale ele saber, para a próxima.",
+    "dados_do_exame": [
+      "Exame íntimo"
+    ],
+    "mapa": {
+      "Uretrite": [
+        "+corrimento",
+        "+relacao",
+        "+onde",
+        "+Exame íntimo"
+      ],
+      "Infecção urinária": [
+        "-desde",
+        "-Urina, testada na hora"
+      ],
+      "Sífilis": [
+        "+relacao",
+        "-Exame íntimo"
+      ],
+      "HIV": [
+        "+relacao",
+        "+p_teste"
+      ]
+    }
+  },
+  "exames": {
+    "Teste molecular de gonococo e clamídia": "gonococo detectado. Clamídia detectada.",
+    "Urocultura": "sem crescimento."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "febre, dor e corrimento",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "vieram_juntos",
+        "quando": {
+          "remedio": [
+            "Ceftriaxona"
+          ],
+          "qualquer": [
+            {
+              "remedio": [
+                "Azitromicina",
+                "Doxiciclina"
+              ]
+            }
+          ],
+          "cuidado": [
+            "Avisar e tratar as parcerias"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Secou. Vim acompanhado, aliás."
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Passou no segundo dia.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "A injeção, e o resto na hora.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "repetir o teste de HIV em 30 dias",
+              "porque": "O de hoje fala do passado.",
+              "quando": {
+                "exame": [
+                  "Teste rápido de HIV"
+                ]
+              }
+            },
+            {
+              "texto": "falar de camisinha sem sermão",
+              "porque": "Pergunte o que dificulta, e ofereça.",
+              "quando": {
+                "cuidado": [
+                  "Camisinha até o resultado"
+                ]
+              }
+            },
+            {
+              "texto": "vacina de hepatite B em dia",
+              "porque": "Passa pelo mesmo caminho, e tem vacina.",
+              "quando": {
+                "cuidado": [
+                  "Pôr as vacinas em dia"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "outro antibiótico",
+              "porque": "Sem sintoma, acabou.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina",
+                  "Fosfomicina",
+                  "Nitrofurantoína",
+                  "Sulfametoxazol com trimetoprima",
+                  "Ciprofloxacino",
+                  "Ceftriaxona",
+                  "Doxiciclina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Uretrite": {
+              "vale": 1
+            }
+          },
+          "porque": "Curou ele, e curou o caminho. A consulta que resolve uretrite é a que termina com mais de um paciente."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, olha de frente.",
+          "Exame íntimo": "Com licença e explicação: sem secreção, sem feridas.",
+          "Urina, testada na hora": "Fita sem alterações."
+        },
+        "exames": {
+          "Teste molecular de gonococo e clamídia": "gonococo detectado. Clamídia detectada."
+        }
+      },
+      {
+        "nome": "uma_aguinha",
+        "quando": {
+          "remedio": [
+            "Ceftriaxona"
+          ],
+          "cuidado": [
+            "Avisar e tratar as parcerias"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "O pus parou. Ficou uma aguinha."
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Um pouco, ainda.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "A injeção. Só ela.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Essa aguinha. Clara, de manhã.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "tratar a clamídia",
+              "porque": "Azitromicina em dose única ou doxiciclina por 7 dias.",
+              "quando": {
+                "remedio": [
+                  "Azitromicina",
+                  "Doxiciclina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "avisar as parcerias de novo",
+              "porque": "Elas também só trataram metade.",
+              "quando": {
+                "cuidado": [
+                  "Avisar e tratar as parcerias"
+                ]
+              }
+            },
+            {
+              "texto": "camisinha, e uma semana sem relação desprotegida",
+              "porque": "O relógio recomeça.",
+              "quando": {
+                "cuidado": [
+                  "Camisinha até o resultado"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até uma semana",
+              "porque": "Agora, para acabar.",
+              "quando": {
+                "retorno_max": 7
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "repetir só a injeção",
+              "porque": "Já fez a parte dela.",
+              "quando": {
+                "remedio": [
+                  "Ceftriaxona"
+                ],
+                "sem_remedio": [
+                  "Azitromicina",
+                  "Doxiciclina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Uretrite": {
+              "vale": 1
+            }
+          },
+          "porque": "A ceftriaxona tirou o gonococo e deixou a outra. A clamídia arde pouco, escorre pouco e segue adiante."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral.",
+          "Exame íntimo": "Com licença e explicação: secreção clara, pouca. Sem feridas."
+        },
+        "exames": {
+          "Teste molecular de gonococo e clamídia": "gonococo não detectado. Clamídia detectada."
+        }
+      },
+      {
+        "nome": "voltou_no_sabado",
+        "quando": {
+          "remedio": [
+            "Ceftriaxona"
+          ],
+          "sem_cuidado": [
+            "Avisar e tratar as parcerias"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Tinha sarado. Voltou no sábado, igualzinho."
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Igual à primeira vez.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Tudo o que me deram, na hora.",
+            "neutro"
+          ],
+          "r_novo": [
+            "O pus. De novo.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "avisar e tratar as parcerias",
+              "porque": "É o que faltou.",
+              "quando": {
+                "cuidado": [
+                  "Avisar e tratar as parcerias"
+                ]
+              }
+            },
+            {
+              "texto": "tratar de novo",
+              "porque": "Os dois remédios.",
+              "quando": {
+                "remedio": [
+                  "Ceftriaxona"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "azitromicina ou doxiciclina junto",
+              "porque": "Pela clamídia.",
+              "quando": {
+                "remedio": [
+                  "Azitromicina",
+                  "Doxiciclina"
+                ]
+              }
+            },
+            {
+              "texto": "oferecer jeitos de avisar",
+              "porque": "Um bilhete, uma mensagem, ou a UBS chama sem dizer quem mandou.",
+              "quando": {
+                "cuidado": [
+                  "Avisar e tratar as parcerias"
+                ]
+              }
+            },
+            {
+              "texto": "testes de HIV, sífilis e hepatites",
+              "porque": "Foi mais uma exposição.",
+              "quando": {
+                "exames": [
+                  "Teste rápido de HIV",
+                  "Teste rápido de sífilis",
+                  "Testes de hepatite B e C"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até uma semana",
+              "porque": "Com quem vier.",
+              "quando": {
+                "retorno_max": 7
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "ciprofloxacino",
+              "porque": "Trocar de remédio não resolve quem ficou sem tratar.",
+              "quando": {
+                "remedio": [
+                  "Ciprofloxacino"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Uretrite": {
+              "vale": 1
+            }
+          },
+          "porque": "O remédio funcionou. Ele pegou de novo, da mesma pessoa, que ninguém avisou. Antes de pensar em bactéria resistente, pergunte por quem ficou de fora."
+        },
+        "demora": 21,
+        "exame": {
+          "Exame íntimo": "Com licença e explicação: secreção amarelada na ponta da uretra, sem feridas. Testículos sem dor."
+        },
+        "exames": {
+          "Teste molecular de gonococo e clamídia": "gonococo detectado. Clamídia não detectada."
+        }
+      },
+      {
+        "nome": "agora_incha",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Agora incha. Do lado esquerdo."
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Arde, e ainda sai pus.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O que me passaram. E água.",
+            "neutro"
+          ],
+          "r_novo": [
+            "O testículo. Dói para sentar na moto.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "pensar em torção",
+              "porque": "Perguntar há quantas horas, e examinar com licença.",
+              "quando": {
+                "examinou": [
+                  "Exame íntimo"
+                ]
+              }
+            },
+            {
+              "texto": "tratar hoje",
+              "porque": "Ceftriaxona no músculo.",
+              "quando": {
+                "remedio": [
+                  "Ceftriaxona"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "doxiciclina por 10 dias",
+              "porque": "Aqui a dose única de azitromicina não basta.",
+              "quando": {
+                "remedio": [
+                  "Doxiciclina"
+                ]
+              }
+            },
+            {
+              "texto": "avisar e tratar as parcerias",
+              "porque": "Continuam sem saber.",
+              "quando": {
+                "cuidado": [
+                  "Avisar e tratar as parcerias"
+                ]
+              }
+            },
+            {
+              "texto": "repouso e apoio para o testículo",
+              "porque": "E remédio para a dor.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Repouso absoluto"
+                    ]
+                  },
+                  {
+                    "remedio": [
+                      "Paracetamol",
+                      "Dipirona"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "testes de HIV, sífilis e hepatites",
+              "porque": "Se ainda não fez.",
+              "quando": {
+                "exames": [
+                  "Teste rápido de HIV",
+                  "Teste rápido de sífilis",
+                  "Testes de hepatite B e C"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até três dias",
+              "porque": "Se não melhorar em 72 horas, o diagnóstico é outro.",
+              "quando": {
+                "retorno_max": 3
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "ciprofloxacino",
+              "porque": "O gonococo escapa.",
+              "quando": {
+                "remedio": [
+                  "Ciprofloxacino"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Epididimite": {
+              "vale": 1
+            },
+            "Uretrite": {
+              "vale": 0.6,
+              "nota": "Foi por onde começou. Agora subiu até o epidídimo."
+            }
+          },
+          "porque": "A infecção andou do canal até o epidídimo, atrás do testículo. A dor veio em dias, com febre baixa e secreção. Se tivesse vindo em horas, de repente e com o testículo alto, seria torção, e o relógio seria outro.",
+          "diferenciais": {
+            "Torção do testículo": {
+              "porque": "Dor súbita e testículo alto, em horas. Na dúvida, é cirurgia, e não antibiótico. A dele veio em dias.",
+              "pista": [
+                "r_novo",
+                "Exame íntimo"
+              ]
+            }
+          }
+        },
+        "antecipa": 8,
+        "criticas": {
+          "r_novo": "a dor, e desde quando"
+        },
+        "exame": {
+          "Estado geral": "Anda de pernas abertas, senta de lado. Orientado.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 92 bpm.",
+          "Exame íntimo": "Com licença e explicação: secreção amarelada. Testículo esquerdo na altura de sempre, com inchaço quente e doloroso atrás dele.",
+          "Temperatura e SpO2": "Temperatura 37,9 °C. FR 16 irpm. Saturação 99% em ar ambiente.",
+          "Marcha": "Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "pressao": {
+          "sistolica": 126,
+          "diastolica": 80,
+          "frequencia": 92
+        },
+        "andar": {
+          "vel": 0.7
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_ardencia",
+        "rotulo": "A ardência",
+        "pergunta": "E a ardência, como está?",
+        "outras": [
+          [
+            "Para urinar",
+            "E para urinar, como ficou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que tomou",
+        "pergunta": "O que tomou, e como?",
+        "outras": [
+          [
+            "O remédio",
+            "Conte como tomou o remédio."
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu febre, dor ou corrimento?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Surgiu febre, dor ou alguma coisa nova?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "2f3a4a",
+    "pele": "c08a62",
+    "sapato": "2b2838"
+  },
+  "braco": {
+    "circunferencia": 31
+  },
+  "andar": {},
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "reflexos": {},
+  "torax": [],
+  "abdome": []
+}

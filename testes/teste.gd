@@ -405,6 +405,7 @@ func _rodar() -> void:
 	_guardar_jogo()
 	_versoes()
 	await _modo_desenvolvedor()
+	await _duas_vozes()
 	limpar()
 	print("falhas: ", falhas)
 	quit(1 if falhas else 0)
@@ -919,6 +920,42 @@ func _do_hospital() -> void: # o que outro serviço tirou não volta para a list
 	f = Ficha.new(Agenda.caminho("murilo"), RAIZ + "/h", 2, "2027-01-11")
 	confere("o remédio da psiquiatria entra na lista", f.versao == "acompanhado" and f.ja_usa() == ["Carbonato de lítio"])
 
+func _duas_vozes() -> void: # quem veio junto responde só o que é seu, e o olhar vai de uma para a outra
+	jogo._testar("atender", ["conceicao", []])
+	jogo._calar()
+	jogo._conversar()
+	confere("quem abre a consulta é a filha", jogo.nome_fala.text == "Filha" and jogo.texto_fala.text.contains("dela"))
+	await quadros(90)
+	var virada: float = jogo.sala.giro.x
+	jogo._conversar()
+	var consulta: Array = jogo.ficha.caso.perguntas.Consulta
+	var faz := func(id: String) -> void: jogo.painel.perguntar(consulta.filter(func(q: Dictionary) -> bool: return q.id == id)[0])
+	faz.call("p_ela")
+	confere("Conceição responde por si", jogo.painel.r_nome.text == "Conceição:")
+	await quadros(90)
+	var de_frente: float = jogo.sala.giro.x
+	faz.call("desde")
+	confere("a filha responde o que é dela", jogo.painel.r_nome.text == "Filha:")
+	await quadros(90)
+	await foto("k9_duas_vozes")
+	confere("o olhar vai para quem fala", absf(virada - de_frente) > 8.0 and absf(jogo.sala.giro.x - virada) < 1.5)
+	var f: Ficha = jogo.ficha
+	confere("o achado diz quem contou", f.achados.any(func(a: String) -> bool: return a.begins_with("Começo e frequência") and a.ends_with("\" (filha)")) and f.achados.any(func(a: String) -> bool: return a.begins_with("O que ela sente") and a.ends_with("ela.\"")))
+	confere("e continua cabendo no prontuário", f.achados.all(func(a: String) -> bool: return f.cabe(a) == ["Subjetivo"]))
+	jogo._testar("atender", ["conceicao", TesteRapido.caminhos("conceicao").voltas[1].passos])
+	f = jogo.ficha
+	confere("na volta, também", f.versao == "passaram_la" and f.caso.falas[0][2] == "Filha" and f.caso.perguntas.Retorno.filter(func(q: Dictionary) -> bool: return q.id == "r_novo")[0].quem == "Filha" and not f.caso.perguntas.Retorno[0].has("quem"))
+	jogo._testar("atender", ["larissa", []])
+	jogo._calar()
+	var antes: Vector2 = jogo.sala.giro
+	jogo.avisar("Você", "Larissa?")
+	jogo.aviso = 0.1
+	jogo._conversar()
+	await quadros(20)
+	confere("sem ninguém junto, o olhar fica onde você deixou", jogo.sala.giro == antes)
+	confere("um recado antigo não apaga a fala", jogo.caixa_fala.visible)
+	jogo._calar()
+
 func _devolutivas() -> void: # cada caso, na primeira e na segunda consulta, monta o mapa sem erro
 	var base := {"principal": "Lombalgia", "certeza": "Hipótese", "diferenciais": ["Anemia", "Asma"], "remedios": {}, "em_uso": {}, "exames": [], "cuidados": ["Explicar a hipótese e o plano"], "retorno": 14}
 	jogo._fechar_painel() if jogo.painel else null
@@ -1135,6 +1172,9 @@ func _dados_dos_casos() -> void:
 			for q: String in ids_r:
 				if not v.respostas.has(q) or not Corpo.EXPRESSAO.has(v.respostas[q][1]):
 					confere("%s/%s responde %s" % [id, v.nome, q], false)
+			for dito: Array in v.falas + v.respostas.values() + f.caso.falas:
+				if dito.size() > 2 and dito[2] != f.caso.get("acompanhante", {}).get("nome", ""):
+					confere("%s/%s: quem fala veio junto" % [id, v.nome], false)
 			for fala: Array in v.falas:
 				if not Corpo.EXPRESSAO.has(fala[0]):
 					confere("%s/%s fala" % [id, v.nome], false)
@@ -1293,7 +1333,7 @@ func _versoes() -> void: # cada conduta leva à volta esperada, inclusive na ter
 				var antes := Ficha.new(Agenda.caminho(id), RAIZ + "/v", n, data)
 				TesteRapido.medir(antes, p.conduta.get("mal_medida", false))
 				antes.encerrar(base.merged(p.conduta, true))
-				data = Agenda.somar(data, int(p.dias))
+				data = Agenda.somar(data, antes.prazo(int(p.dias))) # o dia em que ela vem, e não o marcado
 				n += 1
 			var volta := Ficha.new(Agenda.caminho(id), RAIZ + "/v", n, data)
 			vistas.append(volta.versao)
@@ -1310,7 +1350,8 @@ func _versoes() -> void: # cada conduta leva à volta esperada, inclusive na ter
 		var d := Avaliador.avaliar(f, TesteRapido.conduta_boa(f))
 		confere("%s: a conduta boa tira %d" % [id, d.total], d.total >= 90)
 	for c: Array in [["lourdes", {"remedios": {"Fluoxetina": ""}}, 14, 12], ["marcio", {}, 14, 4], ["tais", {}, 28, 5], ["tais", {"em_uso": {"Fluoxetina": "Suspender"}}, 28, 28], ["osvaldo", {}, 28, 12], ["osvaldo", {"em_uso": {"Diclofenaco": "Suspender"}}, 28, 28], ["leandro", {"remedios": {"Diclofenaco": ""}}, 0, 1],
-		["fabio", {"remedios": {"Diclofenaco": ""}}, 7, 2], ["neide", {"cuidados": ["Chamar o SAMU agora"]}, 1, 10], ["rosa", {}, 28, 28], ["rosa", {}, 0, 0]]:
+		["fabio", {"remedios": {"Diclofenaco": ""}}, 7, 2], ["neide", {"cuidados": ["Chamar o SAMU agora"]}, 1, 10], ["rosa", {}, 28, 28], ["rosa", {}, 0, 0],
+		["simone", {}, 14, 2], ["odete", {"cuidados": ["Enviar ao hospital hoje"]}, 7, 7], ["odete", {}, 14, 2], ["larissa", {"remedios": {"Fosfomicina": ""}}, 14, 14], ["simone", {"remedios": {"Fosfomicina": ""}}, 7, 3], ["rafael", {"remedios": {"Ceftriaxona": "", "Azitromicina": ""}}, 7, 21], ["rafael", {"remedios": {"Ceftriaxona": "", "Azitromicina": ""}, "cuidados": ["Avisar e tratar as parcerias"]}, 7, 7]]:
 		limpar(RAIZ + "/v")
 		var f := Ficha.new(Agenda.caminho(c[0]), RAIZ + "/v", 1, "2027-01-04")
 		f.encerrar(base.merged(c[1], true))

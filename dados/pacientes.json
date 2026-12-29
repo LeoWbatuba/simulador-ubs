@@ -76,7 +76,13 @@
     "sergio",
     "odete",
     "wagner",
-    "murilo"
+    "murilo",
+    "larissa",
+    "simone",
+    "debora",
+    "rafael",
+    "conceicao",
+    "tania"
   ],
   "pares": [
     {
@@ -491,6 +497,41 @@
         "lourdes"
       ],
       "texto": "Odete e Lourdes somaram um antidepressivo a um diurético depois dos 70. O sódio delas é pergunta obrigatória, e não lembrança de rodapé."
+    },
+    {
+      "ids": [
+        "larissa",
+        "conceicao"
+      ],
+      "texto": "Larissa tem sintoma e não precisa de exame. Conceição tem exame e não precisa de remédio. Quem decide é a pessoa, e não o papel."
+    },
+    {
+      "ids": [
+        "larissa",
+        "debora"
+      ],
+      "texto": "Larissa e Débora têm a mesma cistite. Uma pergunta de três palavras separa uma receita da outra: pode haver gravidez?"
+    },
+    {
+      "ids": [
+        "larissa",
+        "tania"
+      ],
+      "texto": "Larissa e Tânia reclamaram da mesma ardência, com a mesma fita. Em Larissa, arde por dentro, e o banheiro chama de dez em dez minutos. Em Tânia, arde quando encosta, e coça."
+    },
+    {
+      "ids": [
+        "larissa",
+        "simone"
+      ],
+      "texto": "Larissa e Simone têm a mesma bactéria em andares diferentes. A fosfomicina resolve a primeira e engana a segunda."
+    },
+    {
+      "ids": [
+        "rafael",
+        "diego"
+      ],
+      "texto": "Rafael e Diego quase não disseram o que importava. Nos dois, a pergunta sobre camisinha, feita sem susto, valeu mais que o exame."
     }
   ]
 }

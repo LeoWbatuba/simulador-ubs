@@ -11,6 +11,8 @@ const LARGURA := 0.2 # folga do corpo até os móveis
 const ASSENTO := Vector3(0, 0, -1.3)
 const AO_LADO := Vector3(-0.62, 0, -1.35) # de onde se senta na cadeira do paciente
 const JUNTO := Vector3(-0.62, 0, -1.5) # onde fica de pé quem veio com alguém
+const BUSTO := 0.02 # para onde se olha na conversa: abaixo do rosto, que fica acima da caixa de fala
+const BUSTO_EM_PE := 1.3
 const VAO := Rect2(-1.65, -3.2, 0.9, 0.7) # a passagem da porta
 const DE_LONGE := 6.0 # até onde o olhar alcança um objeto do consultório
 # Onde não se pisa: mesa, cadeiras, maca, armário e balança (x, z, largura, profundidade).
@@ -38,6 +40,7 @@ var giro := Vector2(0, -10)
 var abertura := FOV # para 180 linhas; com mais linhas a câmera abre junto
 var objetos := {}
 var ambiente: Environment
+var _atencao := "" # para quem o olhar está virando
 var pulo := 0.0 # altura acima do chão
 var _subindo := 0.0
 var regua: Node3D # da balança, desce até a cabeça
@@ -183,6 +186,21 @@ func olhar_para(nome: String) -> void:
 	var d: Vector3 = (objetos[nome].area.global_position - cam.global_position).normalized()
 	giro = Vector2(rad_to_deg(atan2(-d.x, -d.z)), rad_to_deg(asin(d.y)))
 
+func virar_para(quem: String) -> void: # "paciente" ou "ao_lado": o olhar vai sem tranco, e solta quando chega
+	_atencao = quem if quem == "paciente" or ao_lado else ""
+
+func _prestar_atencao(delta: float) -> void:
+	if paciente == null or (_atencao == "ao_lado" and ao_lado == null):
+		_atencao = ""
+		return
+	var ponto: Vector3 = objetos.paciente.area.global_position + Vector3(0, BUSTO, 0)
+	if _atencao == "ao_lado": # sem perder de vista quem está sentado: a cara que faz também responde
+		ponto = ponto.lerp(ao_lado.global_position + Vector3(0, BUSTO_EM_PE, 0), 0.6)
+	var antes := giro
+	_acompanhar(ponto, delta)
+	if giro.distance_to(antes) < delta * 1.5:
+		_atencao = ""
+
 func _acompanhar(ponto: Vector3, delta: float) -> void: # o olhar vai atrás, sem tranco
 	var d := (ponto - cam.global_position).normalized()
 	var quanto := minf(delta * 5.0, 1.0)
@@ -227,6 +245,8 @@ func _process(delta: float) -> void:
 		quer = perto if perto > 0.0 else quer
 	if maca and (maca.mostrando() or maca.em_exame):
 		_acompanhar(maca.olhar(), delta)
+	if _atencao != "":
+		_prestar_atencao(delta)
 	abertura = move_toward(abertura, quer, delta * 40.0)
 	cam.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(abertura / 2.0)) * size.y / 180.0))
 	folha.rotation.y = move_toward(folha.rotation.y, deg_to_rad(100.0) if porta_aberta else 0.0, delta * 4.0)

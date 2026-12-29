@@ -26,7 +26,8 @@ Falta do exame físico, com os textos prontos em `docs/casos/torax-e-abdome.md`:
 
 - **Conferência clínica.** Os textos novos dos lotes 4, 5, 12, 13 e 14 seguem `docs/casos/`, mas falas, exames e retornos foram escritos sem leitura de médico ou docente. A parte "O que falta conferir" de cada lote continua valendo.
 - **Receita ao pé da letra.** A tabela de cada lote está em `docs/casos/`, e o jogo ainda não lê a dose escrita. Entra com a "Receita escrita", no item 4.
-- **Acompanhante fora de Caio.** O sistema existe (`acompanhante`, `quem_fala` e `altura` no caso) e hoje só Caio e Lívia usam. No retorno em que outra pessoa responde pelo paciente, ela ainda não aparece na cena.
+- **Acompanhante fora de Caio.** O sistema existe (`acompanhante`, `quem_fala` e `altura` no caso) e Caio e Lívia usam. Conceição também, desde 29/12, com a filha respondendo só o que é dela. No retorno em que outra pessoa responde pelo paciente, ela ainda não aparece na cena.
+- **Quem sarou continua com cara de doente.** A febre, o suor e a mão no lugar da dor fazem parte do desenho e não somem na volta em que a pessoa está bem.
 - **Jogar os 18.** O teste atende todos sozinho; ninguém jogou os 18 com calma.
 
 ## 2. Alterações da marcha
@@ -47,9 +48,9 @@ Ficou faltando:
 
 **Primeiras semanas de fluoxetina** estão no jogo desde 29/12, com cinco dos seis: `docs/casos/lote-08-inicio-da-fluoxetina.md`. Falta a leitura de um médico, sobretudo na conduta da Odete e no lítio do Murilo. **Nádia fica de fora** até a leitura de um docente ou profissional de saúde mental.
 
-Faltam: ardência para urinar e clonazepam.
+**Ardência para urinar** está no jogo desde 29/12, com os seis: `docs/casos/lote-09-ardencia.md`. Falta a leitura de um médico, sobretudo na conduta da Simone em casa, no antibiótico da Débora e no que dizer à filha da Conceição.
 
-Um detalhe pede código novo: no lote 9, Conceição chega com a filha, que fala primeiro.
+Falta: clonazepam.
 
 ## 4. Consulta mais completa
 
@@ -63,7 +64,7 @@ Os textos estão em `docs/casos/`, nos arquivos `receitas.md`, `ausculta.md`, `u
 
 ## 5. Verbetes
 
-O "?" tem dezenove textos: onze do primeiro caso e um para cada tela do exame físico. Os pacientes seguintes quase não têm verbete.
+O "?" tem vinte textos: onze do primeiro caso, um para cada tela do exame físico e o da infecção urinária. Os pacientes seguintes quase não têm verbete.
 
 ## 6. O que nunca foi conferido
 

@@ -1,0 +1,1114 @@
+{
+  "id": "larissa",
+  "nome": "Larissa",
+  "identificacao": "Larissa, 27 anos, operadora de caixa",
+  "retrato": "res://arte/larissa.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Ardência ao urinar",
+  "falas": [
+    [
+      "baixo",
+      "Está ardendo para urinar. Me passa aquele antibiótico?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 116,
+    "diastolica": 74,
+    "frequencia": 78
+  },
+  "balanca": "Balança: peso 60 kg, altura 1,63 m, IMC 22,6 kg/m²",
+  "recepcao": "Recepção: Larissa, 27 anos, feminino, operadora de caixa. Quer um antibiótico para a urina.",
+  "historico": "2024, UBS: infecção urinária. Fosfomicina em dose única. Melhorou.",
+  "exame": {
+    "Estado geral": "Pernas cruzadas, olho na porta do banheiro. Bom estado geral.",
+    "Pele e mucosas": "Coradas e hidratadas.",
+    "Abdome": "Plano, macio. Dói um pouco ao apertar acima do púbis. O punho nas costas não dói.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 78 bpm.",
+    "Exame íntimo": "Explicado. Sem corrimento nem coceira, não muda a conduta, e ela prefere não fazer.",
+    "Urina, testada na hora": "Leucócitos presentes. Nitrito negativo.",
+    "Gravidez, na hora": "Negativo.",
+    "Temperatura e SpO2": "Temperatura 36,6 °C. FR 14 irpm. Saturação 99% em ar ambiente.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos a mais."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Pele e mucosas": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Exame íntimo": [
+      "Objetivo"
+    ],
+    "Urina, testada na hora": [
+      "Objetivo"
+    ],
+    "Gravidez, na hora": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Reflexos": [
+      "Objetivo"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "desde": "quantas vezes vai ao banheiro",
+    "corrimento": "corrimento e coceira",
+    "gravida": "a chance de gravidez"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Que antibiótico era",
+        "curto": "E qual era?",
+        "pergunta": "Qual era o antibiótico?",
+        "resposta": "Um pozinho. Misturava na água.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "desde",
+        "rotulo": "Começo e frequência",
+        "pergunta": "Desde quando? Vai muito ao banheiro?",
+        "resposta": "Ontem. De dez em dez minutos.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Quando começou? E quantas vezes tem ido ao banheiro?"
+          ],
+          [
+            "Idas ao banheiro",
+            "Tem ido mais vezes ao banheiro? Desde que dia?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre e vômito",
+        "pergunta": "Teve febre, calafrio ou vômito?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Corpo quente",
+            "Sentiu o corpo quente, tremeu de frio ou vomitou?"
+          ],
+          [
+            "Frio e enjoo",
+            "Mediu a temperatura? Teve tremor, enjoo ou vômito?"
+          ]
+        ]
+      },
+      {
+        "id": "costas",
+        "rotulo": "Dor nas costas",
+        "pergunta": "Dói nas costas?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As costas",
+            "E as costas? Dói de algum lado?"
+          ],
+          [
+            "Mais para trás",
+            "A dor vai para trás, embaixo das costelas?"
+          ]
+        ]
+      },
+      {
+        "id": "corrimento",
+        "rotulo": "Corrimento e coceira",
+        "pergunta": "Tem corrimento ou coceira?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Coça?",
+            "Coça, ou sai alguma secreção?"
+          ],
+          [
+            "Secreção",
+            "Apareceu secreção ou coceira?"
+          ]
+        ]
+      },
+      {
+        "id": "gravida",
+        "rotulo": "Chance de gravidez",
+        "pergunta": "Pode haver gravidez?",
+        "resposta": "Não. Uso DIU.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "A menstruação",
+            "A menstruação está em dia? Pode haver gravidez?"
+          ],
+          [
+            "Gravidez",
+            "Há alguma chance de gravidez?"
+          ]
+        ]
+      },
+      {
+        "id": "antes",
+        "rotulo": "Antibiótico recente",
+        "pergunta": "Já teve isso? Quando tomou antibiótico?",
+        "resposta": "Uma vez, faz dois anos.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O último antibiótico",
+            "Qual foi o último antibiótico, e quando? Foi para isso?"
+          ],
+          [
+            "Outras vezes",
+            "Já aconteceu antes? Tomou antibiótico há pouco tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "onde",
+        "rotulo": "Onde arde",
+        "pergunta": "Arde por dentro ou quando encosta na pele?",
+        "resposta": "Por dentro. No fim é pior.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O lugar que arde",
+            "Onde arde: por dentro, ou onde a urina encosta?"
+          ],
+          [
+            "Dentro ou fora",
+            "A ardência é por dentro ou na pele?"
+          ]
+        ]
+      },
+      {
+        "id": "relacao",
+        "rotulo": "Relação sexual",
+        "pergunta": "Teve relação nova ou sem camisinha?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Camisinha",
+            "Nas últimas semanas, teve relação sem camisinha?"
+          ],
+          [
+            "Vida sexual",
+            "Pergunto a todo mundo: houve relação nova ou sem camisinha?"
+          ]
+        ]
+      },
+      {
+        "id": "p_trabalho",
+        "rotulo": "No trabalho",
+        "curto": "Segura a urina?",
+        "pergunta": "Segura a urina no trabalho?",
+        "resposta": "O banheiro é por escala. A bexiga não leu.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "desde"
+      },
+      {
+        "id": "p_sangue",
+        "rotulo": "Sangue na urina",
+        "curto": "Viu sangue?",
+        "pergunta": "Viu sangue na urina?",
+        "resposta": "Não. Está só feia.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "desde"
+      },
+      {
+        "id": "p_pressa",
+        "rotulo": "O que mais atrapalha",
+        "curto": "O que mais atrapalha?",
+        "pergunta": "O que mais atrapalha?",
+        "resposta": "Fechar o caixa correndo. Ontem deu diferença.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "antes"
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "Normal. Ultimamente, correndo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "desde",
+      "onde",
+      "corrimento"
+    ],
+    "principal": {
+      "Infecção urinária": {
+        "vale": 1
+      }
+    },
+    "porque": "Arde por dentro, vai ao banheiro de dez em dez minutos e não tem corrimento nem coceira. Juntas, essas respostas já passam de nove em dez de chance de infecção na bexiga. A fita com nitrito negativo não desmente: a bactéria leva horas para produzir o nitrito, e a urina dela não fica dez minutos parada.",
+    "seguranca": [
+      {
+        "texto": "perguntar por febre e dor nas costas",
+        "porque": "São elas que dizem se já subiu para o rim.",
+        "quando": {
+          "perguntou": [
+            "febre",
+            "costas"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar por gravidez",
+        "porque": "Muda o remédio, a duração e o controle. Vale para toda mulher que pode engravidar, com DIU ou sem.",
+        "quando": {
+          "qualquer": [
+            {
+              "perguntou": [
+                "gravida"
+              ]
+            },
+            {
+              "examinou": [
+                "Gravidez, na hora"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "um antibiótico de primeira escolha",
+        "porque": "Fosfomicina em dose única, nitrofurantoína por 5 dias ou sulfametoxazol com trimetoprima por 3. Num estudo com E. coli de mulheres atendidas em Londrina, mais de 30% resistiam à última, e menos de 10% à nitrofurantoína.",
+        "quando": {
+          "remedio": [
+            "Fosfomicina",
+            "Nitrofurantoína",
+            "Sulfametoxazol com trimetoprima"
+          ]
+        }
+      },
+      {
+        "texto": "dizer o intervalo e os dias",
+        "porque": "Nitrofurantoína é de 6 em 6 horas. Tomada uma vez por dia, não trata.",
+        "quando": {
+          "cuidado": [
+            "Ensinar como tomar ou usar"
+          ]
+        }
+      },
+      {
+        "texto": "combinar quando voltar",
+        "porque": "Se não melhorar em 48 horas, ou se vier febre.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "ciprofloxacino",
+        "porque": "Funciona, e é forte demais para uma bexiga. Pode ferir tendão e nervo, e é o remédio que se guarda para o rim.",
+        "quando": {
+          "remedio": [
+            "Ciprofloxacino"
+          ]
+        }
+      },
+      {
+        "texto": "esperar a urocultura para tratar",
+        "porque": "São dias de ardência por um resultado que quase nunca muda o remédio de uma cistite simples.",
+        "quando": {
+          "exame": [
+            "Urocultura"
+          ],
+          "sem_remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina",
+            "Fosfomicina",
+            "Nitrofurantoína",
+            "Sulfametoxazol com trimetoprima",
+            "Ciprofloxacino",
+            "Ceftriaxona",
+            "Doxiciclina"
+          ]
+        }
+      },
+      {
+        "texto": "amoxicilina",
+        "porque": "Em Londrina, quase metade das E. coli resistia à ampicilina, irmã dela.",
+        "quando": {
+          "remedio": [
+            "Amoxicilina"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Pielonefrite": {
+        "porque": "A mesma bactéria, um andar acima. Daria febre, calafrio ou dor de um lado das costas.",
+        "pista": [
+          "febre",
+          "costas"
+        ]
+      },
+      "Uretrite": {
+        "porque": "Também arde. Costuma vir com secreção e com relação recente sem camisinha.",
+        "pista": [
+          "corrimento",
+          "relacao"
+        ]
+      },
+      "Candidíase vaginal": {
+        "porque": "Arde quando a urina encosta na pele, e coça.",
+        "pista": [
+          "onde",
+          "corrimento"
+        ]
+      }
+    },
+    "nota": "Dá para tratar sem antibiótico? Num ensaio alemão com 494 mulheres, dois terços das que começaram só com ibuprofeno sararam sem ele. Em troca, sofreram mais dias, e mais delas tiveram infecção no rim. É opção para conversar, e não para impor.",
+    "dados_do_exame": [
+      "Abdome"
+    ],
+    "mapa": {
+      "Infecção urinária": [
+        "+desde",
+        "+onde",
+        "+corrimento",
+        "+Abdome"
+      ],
+      "Pielonefrite": [
+        "-febre",
+        "-costas"
+      ],
+      "Uretrite": [
+        "-corrimento",
+        "-relacao"
+      ],
+      "Candidíase vaginal": [
+        "-onde",
+        "-corrimento"
+      ]
+    }
+  },
+  "exames": {
+    "Urocultura": "Escherichia coli, mais de 100 mil colônias. Sensível a nitrofurantoína, fosfomicina e ciprofloxacino. Resistente a sulfametoxazol com trimetoprima.",
+    "Exame de urina": "leucócitos numerosos, nitrito negativo."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "febre, dor e corrimento",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "nem_lembrava",
+        "quando": {
+          "remedio": [
+            "Fosfomicina",
+            "Nitrofurantoína",
+            "Sulfametoxazol com trimetoprima",
+            "Cefalexina"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "No segundo dia eu já nem lembrava."
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Sumiu na segunda noite.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Certinho, até o fim. Com alarme no caixa.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "explicar o que fazer se voltar",
+              "porque": "Uma ou duas por ano é comum. Muitas pedem outra conversa.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "falar da água e do banheiro no trabalho",
+              "porque": "Ela segura a urina por escala. Isso se conversa com a chefia, não com a farmácia.",
+              "quando": {
+                "cuidado": [
+                  "Hidratação oral com volume",
+                  "Peso, sono e atividade física"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "urocultura de controle",
+              "porque": "Sem sintoma, a bactéria que aparecer ali não é doença. É assim que se começa a tratar papel.",
+              "quando": {
+                "exame": [
+                  "Urocultura",
+                  "Exame de urina"
+                ]
+              }
+            },
+            {
+              "texto": "outro antibiótico",
+              "porque": "Já sarou.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina",
+                  "Fosfomicina",
+                  "Nitrofurantoína",
+                  "Sulfametoxazol com trimetoprima",
+                  "Ciprofloxacino",
+                  "Ceftriaxona",
+                  "Doxiciclina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Infecção urinária": {
+              "vale": 1
+            }
+          },
+          "porque": "Com o remédio certo, a bexiga inflamada melhora depressa. Sem sintoma, acabou, e não há o que conferir em laboratório."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, sem pressa.",
+          "Abdome": "Plano, macio, sem dor. O punho nas costas não dói.",
+          "Urina, testada na hora": "Fita sem alterações."
+        },
+        "abdome": []
+      },
+      {
+        "nome": "onze_guardados",
+        "quando": {
+          "remedio": [
+            "Ciprofloxacino"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Passou no mesmo dia! Guardei o resto para a próxima."
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Nada. Sumiu.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Três comprimidos. Sobraram onze.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "combinar o que fazer com a sobra",
+              "porque": "Se ninguém falar disso hoje, ela não pergunta da próxima vez.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "registrar no prontuário",
+              "porque": "Para que a próxima receita seja outra.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "outro antibiótico",
+              "porque": "Já sarou.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina",
+                  "Fosfomicina",
+                  "Nitrofurantoína",
+                  "Sulfametoxazol com trimetoprima",
+                  "Ciprofloxacino",
+                  "Ceftriaxona",
+                  "Doxiciclina"
+                ]
+              }
+            },
+            {
+              "texto": "urocultura de controle",
+              "porque": "Sem sintoma, não ajuda.",
+              "quando": {
+                "exame": [
+                  "Urocultura",
+                  "Exame de urina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Infecção urinária": {
+              "vale": 1
+            }
+          },
+          "porque": "Funcionou, e aí está o problema: ela agora tem onze comprimidos e um plano. A agência americana de remédios pede que essa classe fique para quem não tem outra opção na cistite simples, pelo risco para tendão, músculo e nervo."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, sem pressa.",
+          "Abdome": "Plano, macio, sem dor. O punho nas costas não dói.",
+          "Urina, testada na hora": "Fita sem alterações."
+        },
+        "abdome": []
+      },
+      {
+        "nome": "o_do_dente",
+        "quando": {
+          "remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina",
+            "Ceftriaxona",
+            "Doxiciclina"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Tomei direitinho. Continua ardendo."
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Melhorou um dia, e voltou.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Até o último. E o estômago reclamou.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar por febre e dor nas costas",
+              "porque": "Já são muitos dias. Pode ter subido.",
+              "quando": {
+                "perguntou": [
+                  "r_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "trocar por um de primeira escolha",
+              "porque": "Fosfomicina ou nitrofurantoína, que falham menos.",
+              "quando": {
+                "remedio": [
+                  "Fosfomicina",
+                  "Nitrofurantoína"
+                ]
+              }
+            },
+            {
+              "texto": "urocultura, desta vez",
+              "porque": "Um tratamento falhou. O resultado agora muda a escolha.",
+              "quando": {
+                "exame": [
+                  "Urocultura"
+                ]
+              }
+            },
+            {
+              "texto": "dizer o intervalo e os dias",
+              "porque": "Para que o erro não seja de horário.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "ciprofloxacino",
+              "porque": "Ainda há dois remédios melhores na frente.",
+              "quando": {
+                "remedio": [
+                  "Ciprofloxacino"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Infecção urinária": {
+              "vale": 1
+            }
+          },
+          "porque": "O diagnóstico estava certo, e o remédio, não. É antibiótico bom, para bactéria de outro lugar. Agora que um tratamento falhou, a urocultura passa a ajudar."
+        },
+        "exame": {
+          "Estado geral": "Pernas cruzadas. Bom estado geral."
+        },
+        "exames": {
+          "Urocultura": "Escherichia coli, mais de 100 mil colônias. Sensível a nitrofurantoína, fosfomicina e ciprofloxacino. Resistente a ampicilina."
+        }
+      },
+      {
+        "nome": "so_ibuprofeno",
+        "quando": {
+          "remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Naproxeno",
+            "Ácido acetilsalicílico"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Levou seis dias. Passou."
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Sumiu ontem. As primeiras noites foram longas.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O da dor, de 8 em 8 horas.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "explicar o que fazer se voltar",
+              "porque": "E que a próxima pode não ser igual.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "outro antibiótico",
+              "porque": "Já passou.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina",
+                  "Fosfomicina",
+                  "Nitrofurantoína",
+                  "Sulfametoxazol com trimetoprima",
+                  "Ciprofloxacino",
+                  "Ceftriaxona",
+                  "Doxiciclina"
+                ]
+              }
+            },
+            {
+              "texto": "continuar o anti-inflamatório",
+              "porque": "Acabou a dor, acabou o motivo.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Infecção urinária": {
+              "vale": 1
+            }
+          },
+          "porque": "A bexiga venceu sozinha, como em dois terços das mulheres daquele ensaio. Levou mais tempo, e ela pagou em noites. Se foi escolha dela, com o risco explicado, foi uma escolha.",
+          "nota": "No jogo, este caminho sempre dá certo, para que possa ser estudado. Na vida real, uma em cada três precisa do antibiótico."
+        },
+        "exame": {
+          "Estado geral": "Olheiras. Bom estado geral.",
+          "Abdome": "Plano, macio, sem dor. O punho nas costas não dói.",
+          "Urina, testada na hora": "Fita sem alterações."
+        },
+        "abdome": []
+      },
+      {
+        "nome": "todo_banheiro",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Cinco dias. Já conheço todo banheiro do bairro."
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Igual. Troquei de caixa, para ficar mais perto.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Água. Litros.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Um fio de sangue, ontem.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar por febre e dor nas costas",
+              "porque": "Cinco dias depois, vale repetir a pergunta.",
+              "quando": {
+                "perguntou": [
+                  "r_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "um antibiótico de primeira escolha",
+              "porque": "O mesmo que cabia no primeiro dia.",
+              "quando": {
+                "remedio": [
+                  "Fosfomicina",
+                  "Nitrofurantoína",
+                  "Sulfametoxazol com trimetoprima"
+                ]
+              }
+            },
+            {
+              "texto": "dizer o intervalo e os dias",
+              "porque": "Para que funcione.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            },
+            {
+              "texto": "combinar quando voltar",
+              "porque": "Se não melhorar em 48 horas.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "ciprofloxacino",
+              "porque": "Continua sendo forte demais.",
+              "quando": {
+                "remedio": [
+                  "Ciprofloxacino"
+                ]
+              }
+            },
+            {
+              "texto": "ultrassom",
+              "porque": "Sangue na cistite passa com ela. Só se procura outra causa se ele ficar.",
+              "quando": {
+                "exame": [
+                  "Ultrassom de abdome"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Infecção urinária": {
+              "vale": 1
+            }
+          },
+          "porque": "São cinco dias de ardência que a história já tinha explicado no primeiro. O sangue é da bexiga inflamada, e some com ela."
+        },
+        "antecipa": 5,
+        "exame": {
+          "Estado geral": "Pernas cruzadas, olheiras.",
+          "Urina, testada na hora": "Leucócitos e sangue presentes. Nitrito negativo."
+        },
+        "exames": {
+          "Urocultura": "Escherichia coli, mais de 100 mil colônias. Sensível a nitrofurantoína, fosfomicina e ciprofloxacino. Resistente a sulfametoxazol com trimetoprima."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_ardencia",
+        "rotulo": "A ardência",
+        "pergunta": "E a ardência, como está?",
+        "outras": [
+          [
+            "Para urinar",
+            "E para urinar, como ficou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que tomou",
+        "pergunta": "O que tomou, e como?",
+        "outras": [
+          [
+            "O remédio",
+            "Conte como tomou o remédio."
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu febre, dor ou corrimento?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Surgiu febre, dor ou alguma coisa nova?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "3a4a5e",
+    "pele": "b8835c",
+    "sapato": "2f3a4a"
+  },
+  "braco": {
+    "circunferencia": 28
+  },
+  "andar": {
+    "vel": 1.3
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "reflexos": {},
+  "torax": [],
+  "abdome": [
+    {
+      "ponto": "hipogastrio",
+      "dor": 1,
+      "defesa": false,
+      "sente": "Um pouco dolorido ao apertar. A barriga continua macia."
+    }
+  ]
+}

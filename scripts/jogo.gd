@@ -853,12 +853,20 @@ func _conversar() -> void:
 		sala.giro.y += 1.0 # o rosto fica acima da caixa de fala
 		var p: Painel = load("res://scripts/painel_conversa.gd").new()
 		p.expressao.connect(func(cara: String) -> void: sala.expressao = cara)
+		p.falou.connect(_olhar_para_quem_fala)
 		_abrir(p)
 		return
-	sala.expressao = ficha.caso.falas[fala][0]
-	texto_fala.text = ficha.caso.falas[fala][1]
-	nome_fala.text = ficha.caso.get("quem_fala", ficha.caso.nome)
+	aviso = 0.0 # o recado que ainda estava na tela não leva a fala embora
+	var f: Array = ficha.caso.falas[fala]
+	sala.expressao = f[0]
+	texto_fala.text = f[1]
+	nome_fala.text = f[2] if f.size() > 2 else ficha.caso.get("quem_fala", ficha.caso.nome)
+	_olhar_para_quem_fala(nome_fala.text)
 	caixa_fala.show()
+
+func _olhar_para_quem_fala(quem: String) -> void: # só quando duas pessoas conversam com você
+	if sala.ao_lado and not Pessoa.de_pe(ficha.caso):
+		sala.virar_para("ao_lado" if quem == ficha.caso.acompanhante.nome else "paciente")
 
 func _calar() -> void:
 	fala = -1

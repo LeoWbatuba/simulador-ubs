@@ -103,7 +103,8 @@ def costas(p,passo=0,sentado=False,um_braco=False): # um_braco: deitado de lado,
         t=T(); t.P([(28,28),(29,15),(38,7),(48,6),(58,7),(67,15),(68,28)],'cap'); t.P([(58,7),(67,15),(68,28),(60,28)],'capd'); t.E(41,20,55,34,'h'); t.L([(41,28),(55,28)],'capd',2); t.em(tela)
     if cab=='palha':
         t=T(); t.E(14,14,82,30,'cap'); t.P([(34,24),(62,24),(66,29),(30,29)],'capd'); t.em(tela); t=T(); t.P([(33,22),(34,10),(40,4),(56,4),(62,10),(63,22)],'cap'); t.P([(55,4),(62,10),(63,22),(57,22)],'capd'); t.R(33,15,63,20,'fita'); t.em(tela)
-    if cab=='lenco': t=T(); t.P([(40,38),(56,38),(54,46),(42,46)],'lk'); t.P([(44,45),(36,58),(42,60),(48,47)],'lkd'); t.P([(50,45),(60,57),(54,60),(47,47)],'lk'); t.em(tela)
+    if p.get('turbante'): t=T(); t.P([(34,14),(31,6),(37,1),(48,-1),(59,1),(65,6),(62,14),(48,18)],'lk'); t.P([(52,-1),(59,1),(65,6),(62,14),(54,16),(58,6)],'lkd'); t.L([(34,10),(44,6),(62,9)],'fl'); t.em(tela)
+    elif cab=='lenco': t=T(); t.P([(40,38),(56,38),(54,46),(42,46)],'lk'); t.P([(44,45),(36,58),(42,60),(48,47)],'lkd'); t.P([(50,45),(60,57),(54,60),(47,47)],'lk'); t.em(tela)
     return tela
 def braco(p,angulo,cot=0): # de lado, preso no ombro; o cotovelo dobra um pouco e mais quando o braço vai à frente; cot: quanto a mais ele fica dobrado
     a=math.radians(angulo); f=a+math.radians(10+cot+max(angulo,0)*.7); o=(46,80); c=(o[0]+27*math.sin(a),o[1]+27*math.cos(a)); m=(c[0]+26*math.sin(f),c[1]+26*math.cos(f))
@@ -179,7 +180,8 @@ def lado(p,angulo=0,sentado=False,de_la=None,cot=(0,0)): # olhando para a direit
         t=T(); t.P([(65,24),(63,13),(54,7),(42,6),(32,11),(27,24),(46,27)],'cap'); t.P([(32,11),(27,24),(36,26),(37,9)],'capd'); t.P([(60,21),(80,25),(80,28),(62,27)],'capd'); t.em(tela)
     if cab=='palha':
         t=T(); t.P([(12,22),(30,18),(66,18),(84,23),(82,27),(64,25),(32,25),(14,26)],'cap'); t.P([(14,25),(32,24),(64,24),(82,26),(64,27),(32,27)],'capd'); t.em(tela); t=T(); t.P([(31,20),(33,9),(39,4),(55,4),(61,9),(63,20)],'cap'); t.P([(31,20),(33,9),(39,4),(40,20)],'capd'); t.R(31,14,63,19,'fita'); t.em(tela)
-    if cab=='lenco': t=T(); t.P([(28,28),(16,24),(14,32),(27,36)],'lk'); t.P([(27,34),(17,42),(20,50),(29,38)],'lkd'); t.em(tela)
+    if p.get('turbante'): t=T(); t.P([(30,14),(26,7),(31,1),(42,-1),(53,1),(58,7),(56,13),(42,16)],'lk'); t.P([(30,14),(26,7),(31,1),(37,0),(34,8),(36,15)],'lkd'); t.L([(34,9),(44,5),(56,8)],'fl'); t.em(tela)
+    elif cab=='lenco': t=T(); t.P([(28,28),(16,24),(14,32),(27,36)],'lk'); t.P([(27,34),(17,42),(20,50),(29,38)],'lkd'); t.em(tela)
     q=Risco(tela)
     if p.get('oculos'): q.rounded_rectangle((57,30,66,39),2,outline=C['ocu']); q.line([(56,33),(46,34)],fill=C['ocu'])
     if not homem and not p.get('sem_joias') and cab not in ('chanel','solto','trancas'): q.rectangle((46,43,47,44),fill=C['gold'])

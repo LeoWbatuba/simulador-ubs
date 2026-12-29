@@ -1,0 +1,1468 @@
+{
+  "id": "simone",
+  "nome": "Simone",
+  "identificacao": "Simone, 34 anos, fisioterapeuta",
+  "retrato": "res://arte/simone.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Ardência ao urinar",
+  "falas": [
+    [
+      "baixo",
+      "Está ardendo para urinar. Me passa aquele antibiótico?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 112,
+    "diastolica": 68,
+    "frequencia": 108
+  },
+  "balanca": "Balança: peso 65 kg, altura 1,68 m, IMC 23,0 kg/m²",
+  "recepcao": "Recepção: Simone, 34 anos, feminino, fisioterapeuta. Quer um antibiótico para a urina.",
+  "historico": "Sem consultas nos últimos três anos.",
+  "exame": {
+    "Estado geral": "Casaco fechado, a mão nas costas, treme de frio. Orientada.",
+    "Pele e mucosas": "Coradas, boca um pouco seca.",
+    "Abdome": "Plano, macio. Dói um pouco ao apertar acima do púbis. O punho nas costas dói à direita, e só ali.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 108 bpm.",
+    "Exame íntimo": "Explicado. Não muda a conduta de hoje, e ela prefere não fazer.",
+    "Urina, testada na hora": "Leucócitos e nitrito presentes.",
+    "Gravidez, na hora": "Negativo.",
+    "Temperatura e SpO2": "Temperatura 39,0 °C. FR 20 irpm. Saturação 98% em ar ambiente.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos a mais."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Pele e mucosas": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Exame íntimo": [
+      "Objetivo"
+    ],
+    "Urina, testada na hora": [
+      "Objetivo"
+    ],
+    "Gravidez, na hora": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Reflexos": [
+      "Objetivo"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "febre": "febre, calafrio e vômito",
+    "costas": "dor nas costas",
+    "gravida": "a chance de gravidez"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Que antibiótico era",
+        "curto": "E qual era?",
+        "pergunta": "Qual era o antibiótico?",
+        "resposta": "O da minha irmã. Um azul.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "desde",
+        "rotulo": "Começo e frequência",
+        "pergunta": "Desde quando? Vai muito ao banheiro?",
+        "resposta": "Três dias. Toda hora.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Quando começou? E quantas vezes tem ido ao banheiro?"
+          ],
+          [
+            "Idas ao banheiro",
+            "Tem ido mais vezes ao banheiro? Desde que dia?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre e vômito",
+        "pergunta": "Teve febre, calafrio ou vômito?",
+        "resposta": "Trinta e nove. E enjoo.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Corpo quente",
+            "Sentiu o corpo quente, tremeu de frio ou vomitou?"
+          ],
+          [
+            "Frio e enjoo",
+            "Mediu a temperatura? Teve tremor, enjoo ou vômito?"
+          ]
+        ]
+      },
+      {
+        "id": "costas",
+        "rotulo": "Dor nas costas",
+        "pergunta": "Dói nas costas?",
+        "resposta": "Do lado direito. Muito.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As costas",
+            "E as costas? Dói de algum lado?"
+          ],
+          [
+            "Mais para trás",
+            "A dor vai para trás, embaixo das costelas?"
+          ]
+        ]
+      },
+      {
+        "id": "corrimento",
+        "rotulo": "Corrimento e coceira",
+        "pergunta": "Tem corrimento ou coceira?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Coça?",
+            "Coça, ou sai alguma secreção?"
+          ],
+          [
+            "Secreção",
+            "Apareceu secreção ou coceira?"
+          ]
+        ]
+      },
+      {
+        "id": "gravida",
+        "rotulo": "Chance de gravidez",
+        "pergunta": "Pode haver gravidez?",
+        "resposta": "Não. Menstruei semana passada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "A menstruação",
+            "A menstruação está em dia? Pode haver gravidez?"
+          ],
+          [
+            "Gravidez",
+            "Há alguma chance de gravidez?"
+          ]
+        ]
+      },
+      {
+        "id": "antes",
+        "rotulo": "Antibiótico recente",
+        "pergunta": "Já teve isso? Quando tomou antibiótico?",
+        "resposta": "Uma vez, na faculdade.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O último antibiótico",
+            "Qual foi o último antibiótico, e quando? Foi para isso?"
+          ],
+          [
+            "Outras vezes",
+            "Já aconteceu antes? Tomou antibiótico há pouco tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "onde",
+        "rotulo": "Onde arde",
+        "pergunta": "Arde por dentro ou quando encosta na pele?",
+        "resposta": "Por dentro.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O lugar que arde",
+            "Onde arde: por dentro, ou onde a urina encosta?"
+          ],
+          [
+            "Dentro ou fora",
+            "A ardência é por dentro ou na pele?"
+          ]
+        ]
+      },
+      {
+        "id": "relacao",
+        "rotulo": "Relação sexual",
+        "pergunta": "Teve relação nova ou sem camisinha?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Camisinha",
+            "Nas últimas semanas, teve relação sem camisinha?"
+          ],
+          [
+            "Vida sexual",
+            "Pergunto a todo mundo: houve relação nova ou sem camisinha?"
+          ]
+        ]
+      },
+      {
+        "id": "p_agua",
+        "rotulo": "Água e comprimido",
+        "curto": "Segura água?",
+        "pergunta": "Consegue beber água e segurar?",
+        "resposta": "Aos golinhos. Fica.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "febre"
+      },
+      {
+        "id": "p_trabalho",
+        "rotulo": "O que pensou que era",
+        "curto": "Achou que era o quê?",
+        "pergunta": "Achou que era o quê?",
+        "resposta": "Contratura. Vício de profissão.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "costas"
+      },
+      {
+        "id": "p_pedra",
+        "rotulo": "Pedra no rim",
+        "curto": "Já teve pedra no rim?",
+        "pergunta": "Já teve pedra no rim?",
+        "resposta": "Nunca.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "antes"
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "Normal. Hoje, dobrada para a direita.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "febre",
+      "costas",
+      "desde"
+    ],
+    "principal": {
+      "Pielonefrite": {
+        "vale": 1
+      },
+      "Infecção urinária": {
+        "vale": 0.5,
+        "nota": "É, e já subiu. O nome certo muda o remédio, a duração e o prazo para rever."
+      }
+    },
+    "porque": "Três dias de ardência, e agora febre de 39, frio que treme e dor de um lado das costas, com o punho que confirma. A bactéria subiu da bexiga para o rim. O que era incômodo virou infecção de órgão, e o remédio precisa chegar ao tecido, e não só à urina.",
+    "seguranca": [
+      {
+        "texto": "medir pressão, pulso e temperatura",
+        "porque": "São eles que dizem se dá para tratar em casa. A pressão dela está boa.",
+        "quando": {
+          "examinou": [
+            "Temperatura e SpO2"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar se segura água e comprimido",
+        "porque": "Quem vomita o remédio não está tratado. Vai para o hospital.",
+        "quando": {
+          "perguntou": [
+            "p_agua"
+          ]
+        }
+      },
+      {
+        "texto": "rever em até três dias",
+        "porque": "Febre que não cede em 48 horas pede hospital e imagem.",
+        "quando": {
+          "retorno_max": 3
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "um antibiótico que chegue ao rim",
+        "porque": "Ciprofloxacino por 7 dias, ou ceftriaxona. Hospital também serve, e nela não é obrigatório.",
+        "quando": {
+          "qualquer": [
+            {
+              "remedio": [
+                "Ciprofloxacino",
+                "Ceftriaxona"
+              ]
+            },
+            {
+              "cuidado": [
+                "Chamar o SAMU agora",
+                "Enviar ao hospital hoje"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "urocultura antes da primeira dose",
+        "porque": "No rim ela muda conduta: em Londrina, uma em cada sete E. coli resistia ao ciprofloxacino.",
+        "quando": {
+          "exame": [
+            "Urocultura"
+          ]
+        }
+      },
+      {
+        "texto": "aliviar a febre e a dor",
+        "porque": "Dipirona ou paracetamol. Quem sente menos dor bebe mais água.",
+        "quando": {
+          "remedio": [
+            "Paracetamol",
+            "Dipirona"
+          ]
+        }
+      },
+      {
+        "texto": "dizer o que é piorar, e com prazo",
+        "porque": "Vômito, confusão, desmaio, ou febre depois de 48 horas.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "fosfomicina ou nitrofurantoína",
+        "porque": "Concentram-se na urina e quase não chegam ao tecido do rim. A ardência passa, e a febre, não.",
+        "quando": {
+          "remedio": [
+            "Fosfomicina",
+            "Nitrofurantoína"
+          ],
+          "sem_remedio": [
+            "Ciprofloxacino",
+            "Ceftriaxona"
+          ]
+        }
+      },
+      {
+        "texto": "sulfametoxazol com trimetoprima, sem a cultura",
+        "porque": "Chega ao rim, mas mais de 30% das bactérias já resistem. Só com o antibiograma na mão.",
+        "quando": {
+          "remedio": [
+            "Sulfametoxazol com trimetoprima"
+          ]
+        }
+      },
+      {
+        "texto": "anti-inflamatório",
+        "porque": "Rim inflamado e pouca água é a pior hora para ele.",
+        "quando": {
+          "remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Naproxeno",
+            "Ácido acetilsalicílico"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Lombalgia": {
+        "porque": "Foi o que ela pensou primeiro, pelo trabalho. Músculo não faz febre de 39.",
+        "pista": [
+          "p_trabalho",
+          "febre"
+        ]
+      },
+      "Cálculo renal": {
+        "porque": "Dor em onda, sem posição que sirva. Pedra e infecção juntas são urgência, e por isso se pergunta.",
+        "pista": [
+          "p_pedra",
+          "costas"
+        ]
+      },
+      "Gravidez": {
+        "porque": "Mudaria o remédio e o lugar: grávida com infecção no rim se trata no hospital.",
+        "pista": [
+          "gravida",
+          "Gravidez, na hora"
+        ]
+      }
+    },
+    "nota": "Sete dias bastam? Num ensaio sueco com 248 mulheres, sete dias de ciprofloxacino curaram 97%, e quatorze dias, 96%. Vale para o ciprofloxacino, e não para qualquer antibiótico.",
+    "dados_do_exame": [
+      "Abdome"
+    ],
+    "mapa": {
+      "Pielonefrite": [
+        "+febre",
+        "+costas",
+        "+desde",
+        "+Abdome",
+        "+Temperatura e SpO2"
+      ],
+      "Lombalgia": [
+        "-febre",
+        "-Abdome"
+      ],
+      "Cálculo renal": [
+        "+costas",
+        "-p_pedra"
+      ],
+      "Gravidez": [
+        "-gravida",
+        "-Gravidez, na hora"
+      ]
+    }
+  },
+  "exames": {
+    "Urocultura": "Escherichia coli, mais de 100 mil colônias. Sensível a ciprofloxacino e ceftriaxona. Resistente a sulfametoxazol com trimetoprima.",
+    "Exame de urina": "leucócitos numerosos, nitrito positivo.",
+    "Hemograma": "leucócitos 16.400 (referência 4.000 a 11.000), hemoglobina 13,0 g/dL.",
+    "Creatinina": "0,8 mg/dL (referência 0,6 a 1,1)."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "febre, dor e corrimento",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "com_fome",
+        "quando": {
+          "depois_de": [
+            "sem_febre",
+            "dois_dias_no_soro",
+            "com_fome",
+            "oito_dias",
+            "a_irma_levou"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Sem febre, sem dor, com fome. Atendi três hoje."
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Passou.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Os sete dias. Terminei.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "explicar o que fazer se voltar",
+              "porque": "Febre com dor nas costas: no mesmo dia.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "outro antibiótico",
+              "porque": "Já terminou.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina",
+                  "Fosfomicina",
+                  "Nitrofurantoína",
+                  "Sulfametoxazol com trimetoprima",
+                  "Ciprofloxacino",
+                  "Ceftriaxona",
+                  "Doxiciclina"
+                ]
+              }
+            },
+            {
+              "texto": "urocultura de controle",
+              "porque": "Sem sintoma, não muda nada.",
+              "quando": {
+                "exame": [
+                  "Urocultura",
+                  "Exame de urina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Pielonefrite": {
+              "vale": 1
+            }
+          },
+          "porque": "Curou. Quem sarou de uma pielonefrite não precisa repetir a urocultura, salvo na gravidez."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, sem casaco.",
+          "Pele e mucosas": "Coradas e hidratadas.",
+          "Abdome": "Plano, macio, sem dor. O punho nas costas não dói.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 72 bpm.",
+          "Urina, testada na hora": "Fita sem alterações.",
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 14 irpm. Saturação 99% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 116,
+          "diastolica": 72,
+          "frequencia": 72
+        },
+        "abdome": []
+      },
+      {
+        "nome": "oito_dias",
+        "quando": {
+          "depois_de": [
+            "com_frio"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Oito dias internada. De três, eu não lembro."
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Nenhuma.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Tudo na veia. Terminei lá.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Canso para subir a escada. E esqueço palavra.",
+            "baixo"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "explicar o que ainda vai acontecer",
+              "porque": "Fraqueza e esquecimento melhoram aos poucos. Sem aviso, ela acha que é outra doença.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "voltar ao movimento aos poucos",
+              "porque": "Ela sabe prescrever isso para os outros.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia",
+                  "Peso, sono e atividade física"
+                ]
+              }
+            },
+            {
+              "texto": "combinar quando voltar antes",
+              "porque": "Febre ou confusão: no mesmo dia.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "outro antibiótico",
+              "porque": "Já terminou.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina",
+                  "Fosfomicina",
+                  "Nitrofurantoína",
+                  "Sulfametoxazol com trimetoprima",
+                  "Ciprofloxacino",
+                  "Ceftriaxona",
+                  "Doxiciclina"
+                ]
+              }
+            },
+            {
+              "texto": "urocultura de controle",
+              "porque": "Sem sintoma, não muda nada.",
+              "quando": {
+                "exame": [
+                  "Urocultura",
+                  "Exame de urina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Pielonefrite": {
+              "vale": 1
+            }
+          },
+          "porque": "A infecção acabou. O corpo demora mais: cansaço, memória falhando e medo são comuns por semanas depois de uma sepse, e quase ninguém avisa."
+        },
+        "demora": 10,
+        "exame": {
+          "Estado geral": "Magra, anda devagar. Orientada.",
+          "Pele e mucosas": "Um pouco pálidas, hidratadas.",
+          "Abdome": "Plano, macio, sem dor. O punho nas costas não dói.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 84 bpm.",
+          "Urina, testada na hora": "Fita sem alterações.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 15 irpm. Saturação 98% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 108,
+          "diastolica": 68,
+          "frequencia": 84
+        },
+        "balanca": "Balança: peso 61 kg, altura 1,68 m, IMC 21,6 kg/m²"
+      },
+      {
+        "nome": "dois_dias_no_soro",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Dois dias no soro. A comida, nem conto."
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Passou no primeiro dia.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Lá, na veia. Agora, comprimido até domingo.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "terminar os dias que faltam",
+              "porque": "O alívio vem antes da cura.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "dizer o que é piorar, e com prazo",
+              "porque": "Se a febre voltar, no mesmo dia.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "trocar por fosfomicina",
+              "porque": "Não chega ao rim.",
+              "quando": {
+                "remedio": [
+                  "Fosfomicina",
+                  "Nitrofurantoína"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Pielonefrite": {
+              "vale": 1
+            }
+          },
+          "porque": "O hospital é escolha segura. Custou dois dias a quem bebia água, urinava e tinha a pressão boa. Dava para tratar em casa, com hora marcada para rever."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, pálida de hospital.",
+          "Abdome": "Plano, macio, sem dor. O punho nas costas não dói.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
+          "Urina, testada na hora": "Leucócitos presentes. Nitrito negativo.",
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 15 irpm. Saturação 99% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 114,
+          "diastolica": 70,
+          "frequencia": 76
+        },
+        "abdome": []
+      },
+      {
+        "nome": "a_irma_levou",
+        "quando": {
+          "depois_de": [
+            "a_bexiga_sarou"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Desmaiei no banheiro. Minha irmã me levou."
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Passou.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Cinco dias na veia. Agora, comprimido.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Nada mais. Só fraqueza.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "terminar os dias que faltam",
+              "porque": "O alívio vem antes da cura.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "dizer o que é piorar, e com prazo",
+              "porque": "Se a febre voltar, no mesmo dia.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "trocar por fosfomicina",
+              "porque": "Não chega ao rim. Já se viu.",
+              "quando": {
+                "remedio": [
+                  "Fosfomicina",
+                  "Nitrofurantoína"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Pielonefrite": {
+              "vale": 1
+            }
+          },
+          "porque": "Ela já vomitava e a pressão já caía. O hospital que não foi pedido aqui aconteceu do mesmo jeito, pela porta de trás."
+        },
+        "demora": 7,
+        "exame": {
+          "Estado geral": "Bom estado geral, abatida.",
+          "Abdome": "Plano, macio, sem dor. O punho nas costas não dói.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm.",
+          "Urina, testada na hora": "Leucócitos presentes. Nitrito negativo.",
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 15 irpm. Saturação 98% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 110,
+          "diastolica": 68,
+          "frequencia": 80
+        }
+      },
+      {
+        "nome": "sem_febre",
+        "quando": {
+          "remedio": [
+            "Ciprofloxacino",
+            "Ceftriaxona"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Acordei sem febre. E com fome!"
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Sumiu ontem.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "De doze em doze. Faltam uns dias.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "terminar os dias que faltam",
+              "porque": "O alívio vem antes da cura.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "dizer o que é piorar, e com prazo",
+              "porque": "Se a febre voltar, no mesmo dia.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "trocar por fosfomicina",
+              "porque": "Não chega ao rim.",
+              "quando": {
+                "remedio": [
+                  "Fosfomicina",
+                  "Nitrofurantoína"
+                ]
+              }
+            },
+            {
+              "texto": "ultrassom",
+              "porque": "Só se a febre passar de 48 a 72 horas.",
+              "quando": {
+                "exame": [
+                  "Ultrassom de abdome"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Pielonefrite": {
+              "vale": 1
+            }
+          },
+          "porque": "A febre cedeu em menos de 48 horas: o remédio chegou aonde devia. O pior erro agora é parar no terceiro dia, porque já está boa."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, sem casaco.",
+          "Abdome": "Plano, macio, sem dor na frente. O punho nas costas incomoda à direita.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm.",
+          "Urina, testada na hora": "Leucócitos presentes. Nitrito negativo.",
+          "Temperatura e SpO2": "Temperatura 36,8 °C. FR 15 irpm. Saturação 99% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 116,
+          "diastolica": 72,
+          "frequencia": 80
+        },
+        "abdome": [
+          {
+            "ponto": "lombar_direito",
+            "dor": 1,
+            "sente": "Incomoda um pouco."
+          }
+        ]
+      },
+      {
+        "nome": "a_aposta",
+        "quando": {
+          "remedio": [
+            "Sulfametoxazol com trimetoprima"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Melhorei um dia. A febre voltou inteira."
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Ainda arde.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "De doze em doze, sem falhar.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Trinta e nove e dois. E vomitei hoje.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "hospital hoje, ou injeção e volta amanhã",
+              "porque": "Dois dias de febre com o remédio errado, e já vomitou.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Chamar o SAMU agora",
+                      "Enviar ao hospital hoje"
+                    ]
+                  },
+                  {
+                    "remedio": [
+                      "Ceftriaxona"
+                    ],
+                    "retorno_max": 1
+                  }
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "urocultura, se não foi feita",
+              "porque": "Uma já teria avisado.",
+              "quando": {
+                "exame": [
+                  "Urocultura"
+                ]
+              }
+            },
+            {
+              "texto": "aliviar a febre e a dor",
+              "porque": "Dipirona ou paracetamol.",
+              "quando": {
+                "remedio": [
+                  "Paracetamol",
+                  "Dipirona"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "dobrar a dose",
+              "porque": "A bactéria resiste ao remédio, e não à dose.",
+              "quando": {
+                "remedio": [
+                  "Sulfametoxazol com trimetoprima"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Pielonefrite": {
+              "vale": 1
+            }
+          },
+          "porque": "O remédio chega ao rim. A bactéria é que não liga para ele. Sem a cultura, foi uma aposta com três chances em dez de perder."
+        },
+        "antecipa": 3,
+        "exame": {
+          "Estado geral": "Casaco fechado, a mão nas costas. Orientada.",
+          "Pele e mucosas": "Coradas, boca seca.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 114 bpm.",
+          "Temperatura e SpO2": "Temperatura 39,2 °C. FR 22 irpm. Saturação 97% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 106,
+          "diastolica": 64,
+          "frequencia": 114
+        }
+      },
+      {
+        "nome": "a_bexiga_sarou",
+        "quando": {
+          "remedio": [
+            "Fosfomicina",
+            "Nitrofurantoína"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Parou de arder. E eu estou pior."
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Não arde mais.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Certinho.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Febre, todo dia. Vomitei a noite inteira.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "hospital hoje",
+              "porque": "Vomita, e a pressão começou a cair. Precisa de remédio na veia.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "carta com o quadro e os horários",
+              "porque": "O que tomou, quando, e a cultura, se foi colhida.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            },
+            {
+              "texto": "urocultura, se não foi feita",
+              "porque": "Antes da próxima dose.",
+              "quando": {
+                "exame": [
+                  "Urocultura"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "mais uma dose do mesmo",
+              "porque": "O problema é o endereço.",
+              "quando": {
+                "remedio": [
+                  "Fosfomicina",
+                  "Nitrofurantoína"
+                ]
+              }
+            },
+            {
+              "texto": "ciprofloxacino em casa",
+              "porque": "Ela não segura comprimido.",
+              "quando": {
+                "remedio": [
+                  "Ciprofloxacino"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Pielonefrite": {
+              "vale": 1
+            }
+          },
+          "porque": "Os dois remédios se concentram na urina e quase não entram no tecido do rim. Limparam a bexiga e deixaram a infecção onde ela estava. O alívio da ardência enganou por dois dias."
+        },
+        "antecipa": 3,
+        "exame": {
+          "Estado geral": "Curvada, a mão nas costas. Orientada.",
+          "Pele e mucosas": "Pálidas, boca seca.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 120 bpm.",
+          "Urina, testada na hora": "Leucócitos presentes. Nitrito negativo.",
+          "Temperatura e SpO2": "Temperatura 39,4 °C. FR 22 irpm. Saturação 96% em ar ambiente.",
+          "Marcha": "Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "pressao": {
+          "sistolica": 98,
+          "diastolica": 60,
+          "frequencia": 120
+        },
+        "andar": {
+          "vel": 0.7
+        }
+      },
+      {
+        "nome": "com_frio",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Ela treme e não fala coisa com coisa."
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Ela parou de reclamar. Parou de tudo.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Dipirona. Só isso.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não urina desde ontem.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "chamar o SAMU",
+              "porque": "Precisa de soro e antibiótico na veia já.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora"
+                ]
+              }
+            },
+            {
+              "texto": "não deixar que vá sozinha",
+              "porque": "A irmã fica junto até o socorro.",
+              "quando": {
+                "cuidado": [
+                  "Repouso e companhia até o socorro",
+                  "Chamar alguém para ficar junto",
+                  "Envolver alguém da família"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "carta com o quadro e os horários",
+              "porque": "Quando começou, a última urina, o que tomou.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "comprimido e casa",
+              "porque": "Não absorve, e não espera.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina",
+                  "Fosfomicina",
+                  "Nitrofurantoína",
+                  "Sulfametoxazol com trimetoprima",
+                  "Ciprofloxacino",
+                  "Ceftriaxona",
+                  "Doxiciclina"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Sepse": {
+              "vale": 1
+            },
+            "Pielonefrite": {
+              "vale": 0.7,
+              "nota": "É de onde veio. O nome da urgência é a sepse, que é quando a infecção derruba o corpo inteiro."
+            }
+          },
+          "porque": "Pressão de 84 por 50, pulso de 128, confusão e pouca urina. A infecção saiu do rim e está no sangue. Aqui cada hora conta, e nenhuma delas é de esperar resultado.",
+          "nota": "No jogo, isto acontece sempre neste caminho, para que possa ser estudado. Na vida real, é a minoria, e chega sem aviso."
+        },
+        "antecipa": 2,
+        "quem_fala": "Irmã",
+        "exame": {
+          "Estado geral": "Treme, responde fora do assunto.",
+          "Pele e mucosas": "Pálidas, frias, boca seca.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 128 bpm.",
+          "Urina, testada na hora": "Não conseguiu urinar.",
+          "Temperatura e SpO2": "Temperatura 39,8 °C. FR 28 irpm. Saturação 94% em ar ambiente.",
+          "Marcha": "Hoje não é hora de pedir que ande."
+        },
+        "pressao": {
+          "sistolica": 84,
+          "diastolica": 50,
+          "frequencia": 128
+        },
+        "andar": {
+          "vel": 0.5,
+          "tonteia": 2
+        },
+        "na_cadeira": "Não... não sei. Que frio."
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_ardencia",
+        "rotulo": "A ardência",
+        "pergunta": "E a ardência, como está?",
+        "outras": [
+          [
+            "Para urinar",
+            "E para urinar, como ficou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que tomou",
+        "pergunta": "O que tomou, e como?",
+        "outras": [
+          [
+            "O remédio",
+            "Conte como tomou o remédio."
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu febre, dor ou corrimento?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Surgiu febre, dor ou alguma coisa nova?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "4a4f63",
+    "pele": "ecc9b0",
+    "sapato": "3a2c28"
+  },
+  "braco": {
+    "circunferencia": 29
+  },
+  "andar": {
+    "vel": 0.85
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "reflexos": {},
+  "torax": [],
+  "abdome": [
+    {
+      "ponto": "hipogastrio",
+      "dor": 1,
+      "defesa": false,
+      "sente": "Um pouco dolorido ao apertar. A barriga continua macia."
+    },
+    {
+      "ponto": "lombar_direito",
+      "dor": 2,
+      "sente": "Dá um pulo e leva a mão às costas."
+    }
+  ]
+}

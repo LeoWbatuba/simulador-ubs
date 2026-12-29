@@ -97,7 +97,7 @@
     "Abscesso peritonsilar",
     "Laringite"
   ],
-  "Digestivo e urinário": [
+  "Digestivo": [
     "Refluxo",
     "Dispepsia não investigada",
     "Dispepsia por anti-inflamatório",
@@ -117,9 +117,15 @@
     "Hérnia inguinal",
     "Obstrução intestinal",
     "Doença do fígado",
-    "Cirrose com ascite",
+    "Cirrose com ascite"
+  ],
+  "Rins e urina": [
     "Infecção urinária",
     "Pielonefrite",
+    "Bactéria na urina sem sintoma",
+    "Uretrite",
+    "Epididimite",
+    "Prostatite",
     "Cálculo renal",
     "Lesão renal aguda",
     "Aumento da próstata",
@@ -131,6 +137,9 @@
   ],
   "Gestação e ginecologia": [
     "Gravidez",
+    "Cistite na gestação",
+    "Candidíase vaginal",
+    "Vaginose bacteriana",
     "Gravidez ectópica",
     "Ameaça de aborto",
     "Cisto ou torção do ovário",
@@ -156,6 +165,7 @@
     "Toxoplasmose",
     "Erisipela",
     "Celulite",
+    "Sepse",
     "Câncer"
   ],
   "Ossos e músculos": [

@@ -1697,5 +1697,91 @@
    "linha": 12,
    "volta": 0.97
   }
+ ],
+ "larissa": [
+  {
+   "passo": 42,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.132
+  }
+ ],
+ "simone": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.808
+  },
+  {
+   "passo": 27,
+   "manca": 0.0,
+   "linha": 12,
+   "volta": 0.727
+  }
+ ],
+ "debora": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  },
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.889
+  }
+ ],
+ "rafael": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.808
+  }
+ ],
+ "conceicao": [
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.889
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.808
+  }
+ ],
+ "filha_da_conceicao": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "tania": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
  ]
 }

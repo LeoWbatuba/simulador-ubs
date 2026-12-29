@@ -93,10 +93,16 @@ static func conduta_boa(f: Ficha) -> Dictionary: # na volta, repete o que já es
 		"em_uso": {}, "exames": [], "cuidados": ["Explicar a hipótese e o plano"], "retorno": 14}
 
 static func montar_volta(agenda: Agenda, id: String, passos: Array) -> void: # as consultas anteriores, encerradas, e a de hoje na fila
-	var dias: int = passos.reduce(func(s: int, p: Dictionary) -> int: return s + int(p.dias), 0)
-	var data := Agenda.somar(agenda.hoje, -dias)
-	var n := 1
-	for p: Dictionary in passos:
+	var dias := _percorrer(agenda, id, passos, agenda.hoje) # quanto tudo demora, porque a pessoa pode voltar antes ou depois do marcado
+	for a in DirAccess.get_files_at("%s/%s" % [agenda.raiz, id]) if passos else PackedStringArray():
+		DirAccess.remove_absolute("%s/%s/%s" % [agenda.raiz, id, a])
+	_percorrer(agenda, id, passos, Agenda.somar(agenda.hoje, -dias))
+	agenda.receber_ja(id, passos.size() + 1)
+
+static func _percorrer(agenda: Agenda, id: String, passos: Array, desde: String) -> int:
+	var data := desde
+	for n in range(1, passos.size() + 1):
+		var p: Dictionary = passos[n - 1]
 		var f := Ficha.new(Agenda.caminho(id), agenda.raiz, n, data)
 		perguntar_tudo(f)
 		examinar_tudo(f, p.conduta.get("mal_medida", false))
@@ -104,6 +110,5 @@ static func montar_volta(agenda: Agenda, id: String, passos: Array) -> void: # a
 		var c: Dictionary = {"principal": f.caso.avaliacao.principal.keys()[0].trim_suffix(" (confirmado)"), "certeza": "Hipótese", "diferenciais": [], "retorno": int(p.dias)}.merged(p.conduta.duplicate(true))
 		c.devolutiva = Avaliador.avaliar(f, c)
 		f.encerrar(c)
-		data = Agenda.somar(data, int(p.dias))
-		n += 1
-	agenda.receber_ja(id, n)
+		data = Agenda.somar(data, f.prazo(int(p.dias)))
+	return Agenda.entre(desde, data)

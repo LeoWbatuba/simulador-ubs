@@ -161,6 +161,7 @@ COMBINADOS = {
  "Visita do agente de saúde": ("A visita em casa", "O agente de saúde passou em casa?", "Passou na terça. Tomou café e tudo.", "Ninguém apareceu ainda."),
  "Apoiar a parada do cigarro": ("E o cigarro?", "E o cigarro, como ficou?", "Três dias sem. Estou insuportável.", "Diminuí. Parar, ainda não."),
  "Examinar quem mora junto": ("Quem mora junto", "Quem mora com você veio ser examinado?", "Vieram todos. Um reclamou, mas veio.", "Dizem que vêm na semana que vem."),
+ "Avisar e tratar as parcerias": ("As parcerias", "Conseguiu avisar as parcerias?", "Avisei todo mundo. Uma conversa pior que a outra.", "Escrevi a mensagem. Está no rascunho."),
  "Mudar a hora do remédio": ("A hora do remédio", "Conseguiu mudar a hora do remédio?", "Consegui. Agora vai junto com o café.", "Esqueci dois dias, e aí voltei ao que era."),
  "Combinar o prazo do tratamento": ("O prazo do remédio", "Lembra até quando combinamos o remédio?", "Lembro. Marquei no calendário.", "Não lembro mais. Me explica de novo?"),
 }

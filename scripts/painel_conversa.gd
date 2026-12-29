@@ -2,6 +2,7 @@ extends Painel
 # A conversa, com a pessoa no centro da tela: assuntos à esquerda, poucas falas suas à direita, a resposta embaixo.
 # Os assuntos são sempre os mesmos. O que ela responde abre perguntas de aprofundamento, que vêm primeiro.
 signal expressao(cara: String)
+signal falou(quem: String) # o nome de quem respondeu: a pessoa atendida ou quem veio junto
 
 const POR_VEZ := 4
 const DIREITA := 420.0
@@ -80,7 +81,7 @@ func _dizer(q: Dictionary, jeito: Dictionary) -> void:
 	ultima = q.id
 	inicio = 0
 	expressao.emit(r.expressao)
-	_falar("Você: " + r.pergunta, r.resposta)
+	_falar("Você: " + r.pergunta, r.resposta, r.get("quem", ""))
 	if r.get("reacoes", []) and q.id not in ficha.reagidas:
 		_limpar()
 		for reacao: Dictionary in r.reacoes:
@@ -95,9 +96,12 @@ func _reagir(q: Dictionary, reacao: Dictionary) -> void:
 	expressao.emit(reacao.get("expressao", "baixo"))
 	_listar()
 
-func _falar(voce: String, resposta: String) -> void:
+func _falar(voce: String, resposta: String, quem := "") -> void:
+	if quem == "":
+		quem = ficha.caso.get("quem_fala", ficha.caso.nome)
+	falou.emit(quem)
 	r_voce.text = voce
-	r_nome.text = str(ficha.caso.get("quem_fala", ficha.caso.nome)) + ":"
+	r_nome.text = quem + ":"
 	r_nome.reset_size()
 	r_resposta.text = resposta
 	r_resposta.position.x = 28 + r_nome.get_minimum_size().x

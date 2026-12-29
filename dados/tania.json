@@ -1,0 +1,914 @@
+{
+  "id": "tania",
+  "nome": "Tânia",
+  "identificacao": "Tânia, 30 anos, dentista",
+  "retrato": "res://arte/tania.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Ardência ao urinar",
+  "falas": [
+    [
+      "neutro",
+      "Está ardendo para urinar. Me passa aquele antibiótico?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 118,
+    "diastolica": 76,
+    "frequencia": 72
+  },
+  "balanca": "Balança: peso 59 kg, altura 1,66 m, IMC 21,4 kg/m²",
+  "recepcao": "Recepção: Tânia, 30 anos, feminino, dentista. Quer um antibiótico para a urina.",
+  "historico": "Dezembro de 2026: atendimento odontológico. Amoxicilina por 7 dias.",
+  "exame": {
+    "Estado geral": "Muda de posição na cadeira. Bom estado geral.",
+    "Pele e mucosas": "Coradas e hidratadas.",
+    "Abdome": "Plano, macio, sem dor. O punho nas costas não dói.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 72 bpm.",
+    "Exame íntimo": "Com licença e explicação: vulva vermelha, com fissuras finas. Corrimento branco em grumos, sem cheiro.",
+    "Urina, testada na hora": "Leucócitos presentes. Nitrito negativo.",
+    "Gravidez, na hora": "Negativo.",
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 14 irpm. Saturação 99% em ar ambiente.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos a mais."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Pele e mucosas": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Exame íntimo": [
+      "Objetivo"
+    ],
+    "Urina, testada na hora": [
+      "Objetivo"
+    ],
+    "Gravidez, na hora": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Reflexos": [
+      "Objetivo"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "corrimento": "corrimento e coceira",
+    "onde": "onde arde"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Que antibiótico era",
+        "curto": "E qual era?",
+        "pergunta": "Qual era o antibiótico?",
+        "resposta": "O do dente deu tão certo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "desde",
+        "rotulo": "Começo e frequência",
+        "pergunta": "Desde quando? Vai muito ao banheiro?",
+        "resposta": "Dois dias. Vou normal.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Quando começou? E quantas vezes tem ido ao banheiro?"
+          ],
+          [
+            "Idas ao banheiro",
+            "Tem ido mais vezes ao banheiro? Desde que dia?"
+          ]
+        ]
+      },
+      {
+        "id": "febre",
+        "rotulo": "Febre e vômito",
+        "pergunta": "Teve febre, calafrio ou vômito?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Corpo quente",
+            "Sentiu o corpo quente, tremeu de frio ou vomitou?"
+          ],
+          [
+            "Frio e enjoo",
+            "Mediu a temperatura? Teve tremor, enjoo ou vômito?"
+          ]
+        ]
+      },
+      {
+        "id": "costas",
+        "rotulo": "Dor nas costas",
+        "pergunta": "Dói nas costas?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As costas",
+            "E as costas? Dói de algum lado?"
+          ],
+          [
+            "Mais para trás",
+            "A dor vai para trás, embaixo das costelas?"
+          ]
+        ]
+      },
+      {
+        "id": "corrimento",
+        "rotulo": "Corrimento e coceira",
+        "pergunta": "Tem corrimento ou coceira?",
+        "resposta": "Coça. Muito.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Coça?",
+            "Coça, ou sai alguma secreção?"
+          ],
+          [
+            "Secreção",
+            "Apareceu secreção ou coceira?"
+          ]
+        ]
+      },
+      {
+        "id": "gravida",
+        "rotulo": "Chance de gravidez",
+        "pergunta": "Pode haver gravidez?",
+        "resposta": "Não. Menstruei semana passada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "A menstruação",
+            "A menstruação está em dia? Pode haver gravidez?"
+          ],
+          [
+            "Gravidez",
+            "Há alguma chance de gravidez?"
+          ]
+        ]
+      },
+      {
+        "id": "antes",
+        "rotulo": "Antibiótico recente",
+        "pergunta": "Já teve isso? Quando tomou antibiótico?",
+        "resposta": "Tomei um semana passada. Para o dente.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O último antibiótico",
+            "Qual foi o último antibiótico, e quando? Foi para isso?"
+          ],
+          [
+            "Outras vezes",
+            "Já aconteceu antes? Tomou antibiótico há pouco tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "onde",
+        "rotulo": "Onde arde",
+        "pergunta": "Arde por dentro ou quando encosta na pele?",
+        "resposta": "Quando encosta.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O lugar que arde",
+            "Onde arde: por dentro, ou onde a urina encosta?"
+          ],
+          [
+            "Dentro ou fora",
+            "A ardência é por dentro ou na pele?"
+          ]
+        ]
+      },
+      {
+        "id": "relacao",
+        "rotulo": "Relação sexual",
+        "pergunta": "Teve relação nova ou sem camisinha?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Camisinha",
+            "Nas últimas semanas, teve relação sem camisinha?"
+          ],
+          [
+            "Vida sexual",
+            "Pergunto a todo mundo: houve relação nova ou sem camisinha?"
+          ]
+        ]
+      },
+      {
+        "id": "p_como",
+        "rotulo": "Como é o corrimento",
+        "curto": "Como ele é?",
+        "pergunta": "Como é o corrimento?",
+        "resposta": "Branco. Parece nata.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "corrimento"
+      },
+      {
+        "id": "p_dente",
+        "rotulo": "O antibiótico do dente",
+        "curto": "Qual, e quantos dias?",
+        "pergunta": "Qual antibiótico, e por quantos dias?",
+        "resposta": "Amoxicilina, sete dias. Eu mesma receitei.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "antes"
+      },
+      {
+        "id": "p_diabetes",
+        "rotulo": "Diabetes",
+        "curto": "Tem diabetes?",
+        "pergunta": "Tem diabetes, ou alguém em casa?",
+        "resposta": "Não que eu saiba.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "antes"
+      },
+      {
+        "id": "p_primeira",
+        "rotulo": "Outras vezes assim",
+        "curto": "Primeira vez?",
+        "pergunta": "É a primeira vez que coça assim?",
+        "resposta": "É. Estreia.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "corrimento"
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "Normal. Sentar é que é difícil.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "corrimento",
+      "onde",
+      "antes"
+    ],
+    "principal": {
+      "Candidíase vaginal": {
+        "vale": 1
+      },
+      "Efeito adverso de remédio": {
+        "vale": 0.5,
+        "nota": "O antibiótico abriu a porta. Falta o nome de quem entrou."
+      }
+    },
+    "porque": "Arde quando a urina encosta na pele, coça e tem corrimento em grumos, dias depois de um antibiótico. A inflamação está do lado de fora, e a bexiga está quieta. Os leucócitos da fita vieram do corrimento, que cai no mesmo potinho. Quem trata pela fita erra aqui.",
+    "seguranca": [
+      {
+        "texto": "examinar, com licença",
+        "porque": "O que ela conta sugere, e o que se vê confirma. Explique antes, e ofereça alguém junto.",
+        "quando": {
+          "examinou": [
+            "Exame íntimo"
+          ]
+        }
+      },
+      {
+        "texto": "nenhum antibiótico",
+        "porque": "Foi ele que começou.",
+        "quando": {
+          "sem_remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina",
+            "Fosfomicina",
+            "Nitrofurantoína",
+            "Sulfametoxazol com trimetoprima",
+            "Ciprofloxacino",
+            "Ceftriaxona",
+            "Doxiciclina"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "um antifúngico",
+        "porque": "Creme de miconazol por 7 noites, ou fluconazol em dose única.",
+        "quando": {
+          "remedio": [
+            "Miconazol vaginal",
+            "Fluconazol"
+          ]
+        }
+      },
+      {
+        "texto": "ensinar a usar",
+        "porque": "Por dentro, à noite, com o aplicador. Quem lê só creme passa por fora.",
+        "quando": {
+          "cuidado": [
+            "Ensinar como tomar ou usar"
+          ]
+        }
+      },
+      {
+        "texto": "explicar o que aconteceu",
+        "porque": "Da próxima vez que precisar de antibiótico, ela vai saber reconhecer.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "tratar a parceria",
+        "porque": "Candidíase não se trata a dois, salvo se a outra pessoa tiver sintoma.",
+        "quando": {
+          "cuidado": [
+            "Avisar e tratar as parcerias"
+          ]
+        }
+      },
+      {
+        "texto": "urocultura",
+        "porque": "A pergunta não é sobre a bexiga.",
+        "quando": {
+          "exame": [
+            "Urocultura",
+            "Exame de urina"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Infecção urinária": {
+        "porque": "Coceira e irritação afastam a bexiga mais do que qualquer fita. E ela vai ao banheiro como sempre.",
+        "pista": [
+          "corrimento",
+          "desde"
+        ]
+      },
+      "Uretrite": {
+        "porque": "Também dá corrimento. Sem relação nova, e com coceira, é menos provável.",
+        "pista": [
+          "relacao",
+          "corrimento"
+        ]
+      },
+      "Diabetes tipo 2": {
+        "porque": "Candidíase que volta pede glicemia. A primeira, com antibiótico na véspera, já tem explicação.",
+        "pista": [
+          "p_diabetes",
+          "p_primeira"
+        ]
+      }
+    },
+    "nota": "Acontece com uma em cada quatro: de 235 mulheres que tomaram antibiótico num estudo australiano, 55 tiveram isto. O mesmo estudo testou lactobacilo, em cápsula e vaginal, para prevenir. Não preveniu.",
+    "dados_do_exame": [
+      "Exame íntimo"
+    ],
+    "mapa": {
+      "Candidíase vaginal": [
+        "+corrimento",
+        "+onde",
+        "+antes",
+        "+Exame íntimo"
+      ],
+      "Infecção urinária": [
+        "-corrimento",
+        "-desde"
+      ],
+      "Uretrite": [
+        "-relacao"
+      ],
+      "Diabetes tipo 2": [
+        "-p_diabetes",
+        "-p_primeira"
+      ]
+    }
+  },
+  "exames": {
+    "Urocultura": "flora mista, abaixo de 10 mil colônias.",
+    "Glicemia de jejum": "86 mg/dL (referência até 99).",
+    "Teste molecular de gonococo e clamídia": "não detectado."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_novo": "febre, dor e corrimento",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "a_tarde_sentada",
+        "quando": {
+          "remedio": [
+            "Miconazol vaginal",
+            "Fluconazol"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Atendi a tarde inteira sentada. Parada!"
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Nada. Nem coça.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Por dentro, à noite. Até o fim.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "explicar quando voltar",
+              "porque": "Se repetir quatro vezes no ano, aí se procura motivo.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "mais antifúngico por garantia",
+              "porque": "Já sarou.",
+              "quando": {
+                "remedio": [
+                  "Miconazol vaginal",
+                  "Fluconazol"
+                ]
+              }
+            },
+            {
+              "texto": "outro antibiótico",
+              "porque": "Recomeçaria tudo.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina",
+                  "Fosfomicina",
+                  "Nitrofurantoína",
+                  "Sulfametoxazol com trimetoprima",
+                  "Ciprofloxacino",
+                  "Ceftriaxona",
+                  "Doxiciclina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Candidíase vaginal": {
+              "vale": 1
+            }
+          },
+          "porque": "Tirou-se o fungo, e a pele fechou. Não há o que conferir em laboratório."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, quieta na cadeira.",
+          "Exame íntimo": "Explicado. Sem sintoma, ela prefere não repetir.",
+          "Urina, testada na hora": "Fita sem alterações."
+        }
+      },
+      {
+        "nome": "fissuras",
+        "quando": {
+          "remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina",
+            "Fosfomicina",
+            "Nitrofurantoína",
+            "Sulfametoxazol com trimetoprima",
+            "Ciprofloxacino",
+            "Ceftriaxona",
+            "Doxiciclina"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Piorou. Agora dói até para sentar."
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Arde o tempo todo.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O antibiótico, os dias todos.",
+            "neutro"
+          ],
+          "r_novo": [
+            "O corrimento dobrou.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "nenhum antibiótico",
+              "porque": "O terceiro, não.",
+              "quando": {
+                "sem_remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina",
+                  "Fosfomicina",
+                  "Nitrofurantoína",
+                  "Sulfametoxazol com trimetoprima",
+                  "Ciprofloxacino",
+                  "Ceftriaxona",
+                  "Doxiciclina"
+                ]
+              }
+            },
+            {
+              "texto": "examinar, com licença",
+              "porque": "Se foi feito da outra vez, não bastou.",
+              "quando": {
+                "examinou": [
+                  "Exame íntimo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "um antifúngico",
+              "porque": "Miconazol por dentro, ou fluconazol em dose única.",
+              "quando": {
+                "remedio": [
+                  "Miconazol vaginal",
+                  "Fluconazol"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar a usar",
+              "porque": "Por dentro, à noite.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até duas semanas",
+              "porque": "Desta vez, para dar certo.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "creme com corticoide",
+              "porque": "Alivia hoje e piora amanhã.",
+              "quando": {
+                "remedio": [
+                  "Prednisona"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Candidíase vaginal": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 0.5,
+              "nota": "É a causa. O nome do que ela tem é a candidíase."
+            }
+          },
+          "porque": "Mais antibiótico, menos lactobacilo, mais cândida. O remédio que trata a bexiga alimentou o problema da vulva."
+        },
+        "antecipa": 5,
+        "exame": {
+          "Estado geral": "Senta de lado. Bom estado geral.",
+          "Exame íntimo": "Com licença e explicação: vulva inchada e vermelha, fissuras que sangram ao toque. Corrimento branco em grumos."
+        }
+      },
+      {
+        "nome": "tres_nomes",
+        "quando": {},
+        "falas": [
+          [
+            "neutro",
+            "Comprei uma pomada com três nomes."
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Melhora meia hora. Depois volta.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Três nomes e nenhum funcionou.",
+            "neutro"
+          ],
+          "r_novo": [
+            "A coceira ficou esperta.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "examinar, com licença",
+              "porque": "Para não ficar no palpite outra vez.",
+              "quando": {
+                "examinou": [
+                  "Exame íntimo"
+                ]
+              }
+            },
+            {
+              "texto": "nenhum antibiótico",
+              "porque": "Nem em pomada.",
+              "quando": {
+                "sem_remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina",
+                  "Fosfomicina",
+                  "Nitrofurantoína",
+                  "Sulfametoxazol com trimetoprima",
+                  "Ciprofloxacino",
+                  "Ceftriaxona",
+                  "Doxiciclina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "um antifúngico",
+              "porque": "Um só, por dentro.",
+              "quando": {
+                "remedio": [
+                  "Miconazol vaginal",
+                  "Fluconazol"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar a usar",
+              "porque": "Com o aplicador, à noite, por 7 noites.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            },
+            {
+              "texto": "explicar o que aconteceu",
+              "porque": "E pedir que largue a pomada.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "outra pomada com corticoide",
+              "porque": "Repete o ciclo.",
+              "quando": {
+                "remedio": [
+                  "Prednisona"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Candidíase vaginal": {
+              "vale": 1
+            }
+          },
+          "porque": "A pomada de três nomes junta corticoide, antibiótico e antifúngico, passada só por fora. O corticoide alivia a coceira e segura a defesa da pele, e a cândida continua lá dentro."
+        },
+        "exame": {
+          "Exame íntimo": "Com licença e explicação: vulva vermelha e fina. Corrimento branco em grumos, sem cheiro."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_ardencia",
+        "rotulo": "A ardência",
+        "pergunta": "E a ardência, como está?",
+        "outras": [
+          [
+            "Para urinar",
+            "E para urinar, como ficou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que tomou",
+        "pergunta": "O que tomou, e como?",
+        "outras": [
+          [
+            "O remédio",
+            "Conte como tomou o remédio."
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu febre, dor ou corrimento?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Surgiu febre, dor ou alguma coisa nova?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "e8e6df",
+    "pele": "efc9ae",
+    "sapato": "f3ece2"
+  },
+  "braco": {
+    "circunferencia": 27
+  },
+  "andar": {},
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "reflexos": {},
+  "torax": [],
+  "abdome": []
+}

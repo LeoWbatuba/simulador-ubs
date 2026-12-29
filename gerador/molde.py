@@ -21,7 +21,7 @@ PENIC=[AMOX,CLAV,BENZ]; BETA=PENIC+[CEFA]; MACRO=[AZI,CLARI]; ATB=BETA+MACRO+[CL
 OME="Omeprazol"; NAP="Naproxeno"; IBU="Ibuprofeno"; AAS="Ácido acetilsalicílico"; NITRATO="Isossorbida sublingual"; FURO="Furosemida"; HCTZ="Hidroclorotiazida"; ADRE="Adrenalina"; PILULA="Pílula combinada"
 DIUR=[FURO,HCTZ]
 COMO="Ensinar como tomar ou usar"; CARTA="Carta com o quadro e os horários"; COMPANHIA="Repouso e companhia até o socorro"; PRESSA_EX="Pedir com prioridade e acompanhar"
-ESPORTE="Sem esporte de contato"; CAMISINHA="Camisinha até o resultado"; SAE="Vincular ao serviço de HIV"
+ESPORTE="Sem esporte de contato"; CAMISINHA="Camisinha até o resultado"; SAE="Vincular ao serviço de HIV"; PARC="Avisar e tratar as parcerias"
 PARAR="Parar o esporte até a avaliação"; LIBERA="Liberar o esporte por escrito"; EVITA="Evitar esforço e direção"; PARENTES="Avaliar pais, irmãos e filhos"; CDENT="Carta para o dentista"; ADIA="Adiar o dentista até o exame"
 MEL="Mel e líquidos mornos"; MASC="Máscara e janela aberta"; CONTATO="Examinar quem mora junto"; FUMO="Apoiar a parada do cigarro"
 JANTAR="Cabeceira alta e jantar cedo"; MEIA="Meia de compressão"; ELEVAR="Elevar as pernas"; PESAR="Pesar-se todo dia"; CANETA="Marcar a borda com caneta"; FRIEIRA="Tratar a micose dos pés"; METODO="Trocar o método contraceptivo"
@@ -35,7 +35,7 @@ class Familia:
         s.tema,s.fala,s.pede,s.perguntas,s.porque,s.retorno,s.critica,s.exame,s.depois=tema,fala,pede,perguntas,porque,retorno,critica_retorno,exame,depois or {}
         s.gente=[]; s.caminhos={}; s.boas={}; s.pares=[]
     def pessoa(s,id,nome,idade,prof,gen,cara,respostas,exame,pressao,balanca,historico,avaliacao,mapa,versoes,criticas,porque,proprias,aparencia,caminhos,boa,
-               troca={},r_extra=(),r_criticas=None,revela={},r_revela={},braco=None,andar=None,fala=None,recepcao="",**k):
+               troca={},r_extra=(),r_criticas=None,revela={},r_revela={},braco=None,andar=None,fala=None,recepcao="",quem={},**k):
         assert len(respostas)==len(s.perguntas),(id,len(respostas))
         P=[troca.get(p[0],p) for p in s.perguntas]
         ex={**s.exame,**exame}; assert set(ex)==set(s.exame),(id,set(ex)^set(s.exame))
@@ -49,6 +49,11 @@ class Familia:
         c['aparencia']=dict(zip(("calca","pele","sapato"),aparencia)); c['braco']=braco or dict(circunferencia=30); c['andar']=andar or {}
         falas.por_familia(c,{p[0]:p[3] for p in P},{'r_'+a:o for a,_,_,o in R_},(("p_porque",)+tuple(s.porque)+(porque,)),proprias)
         ids={x['id'] for t in c['perguntas'].values() for x in t}|set(ex)|{'PA'}; esperados={list(avaliacao['principal'])[0]}|set(avaliacao.get('diferenciais',{}))
+        for t in c['perguntas'].values(): # quem veio junto responde só o que está em "quem"; "fala" é a frase de entrada
+            for x in t:
+                if x['id'] in quem: x['quem']=quem[x['id']]
+        if 'fala' in quem: c['falas'][0].append(quem['fala'])
+        assert set(quem)<=ids|{'fala'},(id,set(quem)-ids)
         assert set(mapa)==esperados,(id,set(mapa)^esperados)
         assert all(x[1:] in ids and x[0] in '+-' for l in mapa.values() for x in l),(id,[x for l in mapa.values() for x in l if x[1:] not in ids])
         avaliacao['mapa']=mapa

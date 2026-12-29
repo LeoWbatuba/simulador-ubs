@@ -8153,5 +8153,756 @@
     ]
    }
   ]
+ },
+ "larissa": {
+  "boa": {
+   "remedios": {
+    "Nitrofurantoína": "100 mg de 6 em 6 horas, por 5 dias"
+   },
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Ensinar como tomar ou usar",
+    "Combinar sinais para voltar antes",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Infecção urinária",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Pielonefrite",
+    "Uretrite",
+    "Candidíase vaginal"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "nem_lembrava",
+    "mostra": "Tomou nitrofurantoína",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Nitrofurantoína": "100 mg de 6 em 6 horas, por 5 dias"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Ensinar como tomar ou usar",
+        "Combinar sinais para voltar antes"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "nem_lembrava",
+    "mostra": "Esperou a cultura, depois tratou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Urocultura"
+       ],
+       "cuidados": []
+      },
+      "dias": 7
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Fosfomicina": "3 g, dose única, à noite"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Ensinar como tomar ou usar",
+        "Combinar sinais para voltar antes"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "onze_guardados",
+    "mostra": "Tomou ciprofloxacino",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ciprofloxacino": "500 mg de 12 em 12 horas, por 7 dias"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "o_do_dente",
+    "mostra": "Tomou amoxicilina",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Amoxicilina": "500 mg de 8 em 8 horas, por 7 dias"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "so_ibuprofeno",
+    "mostra": "Só ibuprofeno",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ibuprofeno": "400 mg de 8 em 8 horas, por 3 dias"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Combinar sinais para voltar antes"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "todo_banheiro",
+    "mostra": "Saiu sem tratamento",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Urocultura"
+       ],
+       "cuidados": []
+      },
+      "dias": 5
+     }
+    ]
+   }
+  ]
+ },
+ "simone": {
+  "boa": {
+   "remedios": {
+    "Ciprofloxacino": "500 mg de 12 em 12 horas, por 7 dias",
+    "Dipirona": "500 mg de 6 em 6 horas, se doer"
+   },
+   "em_uso": {},
+   "exames": [
+    "Urocultura"
+   ],
+   "cuidados": [
+    "Combinar sinais para voltar antes",
+    "Ensinar como tomar ou usar",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Pielonefrite",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Lombalgia",
+    "Cálculo renal",
+    "Gravidez"
+   ],
+   "retorno": 3
+  },
+  "voltas": [
+   {
+    "versao": "com_fome",
+    "mostra": "Tratou o rim, e seguiu",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ciprofloxacino": "500 mg de 12 em 12 horas, por 7 dias",
+        "Dipirona": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {},
+       "exames": [
+        "Urocultura"
+       ],
+       "cuidados": [
+        "Combinar sinais para voltar antes",
+        "Ensinar como tomar ou usar"
+       ]
+      },
+      "dias": 3
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Ensinar como tomar ou usar",
+        "Explicar a hipótese e o plano"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "dois_dias_no_soro",
+    "mostra": "Foi para o hospital",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Urocultura"
+       ],
+       "cuidados": [
+        "Enviar ao hospital hoje",
+        "Carta com o quadro e os horários"
+       ]
+      },
+      "dias": 3
+     }
+    ]
+   },
+   {
+    "versao": "sem_febre",
+    "mostra": "Tomou ciprofloxacino",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ciprofloxacino": "500 mg de 12 em 12 horas, por 7 dias",
+        "Dipirona": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {},
+       "exames": [
+        "Urocultura"
+       ],
+       "cuidados": [
+        "Combinar sinais para voltar antes",
+        "Ensinar como tomar ou usar"
+       ]
+      },
+      "dias": 3
+     }
+    ]
+   },
+   {
+    "versao": "a_aposta",
+    "mostra": "Tomou sulfametoxazol com trimetoprima",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Sulfametoxazol com trimetoprima": "800/160 mg de 12 em 12 horas, por 3 dias"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 3
+     }
+    ]
+   },
+   {
+    "versao": "a_bexiga_sarou",
+    "mostra": "Tomou fosfomicina",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Fosfomicina": "3 g, dose única, à noite"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 3
+     }
+    ]
+   },
+   {
+    "versao": "com_frio",
+    "mostra": "Foi para casa com dipirona",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Dipirona": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 2
+     }
+    ]
+   },
+   {
+    "versao": "oito_dias",
+    "mostra": "Dipirona, depois o SAMU",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Dipirona": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 2
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Chamar o SAMU agora",
+        "Chamar alguém para ficar junto",
+        "Carta com o quadro e os horários"
+       ]
+      },
+      "dias": 10
+     }
+    ]
+   },
+   {
+    "versao": "a_irma_levou",
+    "mostra": "Fosfomicina, e nem depois o hospital",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Fosfomicina": "3 g, dose única, à noite"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 3
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Fosfomicina": "3 g, dose única, à noite"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   }
+  ]
+ },
+ "debora": {
+  "boa": {
+   "remedios": {
+    "Cefalexina": "500 mg de 6 em 6 horas, por 7 dias",
+    "Ácido fólico": "5 mg por dia"
+   },
+   "em_uso": {},
+   "exames": [
+    "Urocultura"
+   ],
+   "cuidados": [
+    "Conferir o pré-natal",
+    "Explicar a hipótese e o plano",
+    "Ensinar como tomar ou usar",
+    "Combinar sinais para voltar antes"
+   ],
+   "principal": "Cistite na gestação",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Gravidez",
+    "Pielonefrite",
+    "Uretrite"
+   ],
+   "retorno": 14
+  },
+  "voltas": [
+   {
+    "versao": "duas_linhas",
+    "mostra": "Tratou e começou o pré-natal",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Cefalexina": "500 mg de 6 em 6 horas, por 7 dias",
+        "Ácido fólico": "5 mg por dia"
+       },
+       "em_uso": {},
+       "exames": [
+        "Urocultura"
+       ],
+       "cuidados": [
+        "Conferir o pré-natal",
+        "Explicar a hipótese e o plano",
+        "Ensinar como tomar ou usar"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "descobriu_no_salao",
+    "mostra": "Tratou sem perguntar",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Cefalexina": "500 mg de 6 em 6 horas, por 7 dias"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "fez_mal",
+    "mostra": "Tomou o mesmo da outra vez",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Sulfametoxazol com trimetoprima": "800/160 mg de 12 em 12 horas, por 3 dias"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "subiu",
+    "mostra": "Saiu sem tratamento",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Urocultura"
+       ],
+       "cuidados": []
+      },
+      "dias": 5
+     }
+    ]
+   }
+  ]
+ },
+ "rafael": {
+  "boa": {
+   "remedios": {
+    "Ceftriaxona": "500 mg no músculo, dose única",
+    "Azitromicina": "1 g, dose única"
+   },
+   "em_uso": {},
+   "exames": [
+    "Teste rápido de HIV",
+    "Teste rápido de sífilis",
+    "Testes de hepatite B e C",
+    "Teste molecular de gonococo e clamídia"
+   ],
+   "cuidados": [
+    "Avisar e tratar as parcerias",
+    "Camisinha até o resultado",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Uretrite",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Infecção urinária",
+    "Sífilis",
+    "HIV"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "vieram_juntos",
+    "mostra": "Tratou tudo e todos",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ceftriaxona": "500 mg no músculo, dose única",
+        "Azitromicina": "1 g, dose única"
+       },
+       "em_uso": {},
+       "exames": [
+        "Teste rápido de HIV",
+        "Teste rápido de sífilis",
+        "Testes de hepatite B e C",
+        "Teste molecular de gonococo e clamídia"
+       ],
+       "cuidados": [
+        "Avisar e tratar as parcerias",
+        "Camisinha até o resultado"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "uma_aguinha",
+    "mostra": "Só a injeção",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ceftriaxona": "500 mg no músculo, dose única"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Avisar e tratar as parcerias"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "voltou_no_sabado",
+    "mostra": "Não avisou ninguém",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ceftriaxona": "500 mg no músculo, dose única",
+        "Azitromicina": "1 g, dose única"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 21
+     }
+    ]
+   },
+   {
+    "versao": "agora_incha",
+    "mostra": "Levou o antibiótico da urina",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Nitrofurantoína": "100 mg de 6 em 6 horas, por 5 dias"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 8
+     }
+    ]
+   }
+  ]
+ },
+ "conceicao": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Explicar a hipótese e o plano",
+    "Combinar sinais para voltar antes",
+    "Decidir o tratamento junto"
+   ],
+   "principal": "Bactéria na urina sem sintoma",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Infecção urinária",
+    "Pielonefrite",
+    "Delirium"
+   ],
+   "retorno": 28
+  },
+  "voltas": [
+   {
+    "versao": "audio_no_grupo",
+    "mostra": "Não tratou, e explicou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Explicar a hipótese e o plano",
+        "Combinar sinais para voltar antes"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "passaram_la",
+    "mostra": "Não tratou, nem explicou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "perdi_a_novela",
+    "mostra": "Tratou o papel",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ciprofloxacino": "500 mg de 12 em 12 horas, por 7 dias"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 9
+     }
+    ]
+   }
+  ]
+ },
+ "tania": {
+  "boa": {
+   "remedios": {
+    "Miconazol vaginal": "1 aplicador à noite, por 7 noites"
+   },
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Ensinar como tomar ou usar",
+    "Explicar a hipótese e o plano",
+    "Combinar sinais para voltar antes"
+   ],
+   "principal": "Candidíase vaginal",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Infecção urinária",
+    "Uretrite",
+    "Diabetes tipo 2"
+   ],
+   "retorno": 14
+  },
+  "voltas": [
+   {
+    "versao": "a_tarde_sentada",
+    "mostra": "Usou o antifúngico",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Miconazol vaginal": "1 aplicador à noite, por 7 noites"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Ensinar como tomar ou usar",
+        "Explicar a hipótese e o plano"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "fissuras",
+    "mostra": "Tomou antibiótico",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Nitrofurantoína": "100 mg de 6 em 6 horas, por 5 dias"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 5
+     }
+    ]
+   },
+   {
+    "versao": "a_tarde_sentada",
+    "mostra": "Antibiótico, depois antifúngico",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Nitrofurantoína": "100 mg de 6 em 6 horas, por 5 dias"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 5
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Miconazol vaginal": "1 aplicador à noite, por 7 noites"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Ensinar como tomar ou usar",
+        "Explicar a hipótese e o plano"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "tres_nomes",
+    "mostra": "Saiu sem receita",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   }
+  ]
  }
 }
