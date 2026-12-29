@@ -2267,9 +2267,12 @@ func _nos_reflexos(f: Ficha) -> void: # erguer e soltar, bater no lugar errado, 
 	await quadros(40)
 	await foto("6n_reflexo_martelo")
 	p.soltar()
-	await quadros(8)
-	await foto("6n_reflexo_joelho")
+	for i in 30: # a foto sai no alto do chute, que dura menos de um décimo de segundo
+		await process_frame
+		if p.angulo > 25.0:
+			break
 	confere("o joelho exaltado sobe muito", p.angulo > 25.0 and p.bateu.has("direita joelho"))
+	await foto("6n_reflexo_joelho")
 	await quadros(40)
 	confere("o tornozelo também responde", await bate.call(Reflexos.TENDAO.tornozelo, 40) > 10.0 and p.bateu.has("direita tornozelo"))
 	p.virar("esquerda")
