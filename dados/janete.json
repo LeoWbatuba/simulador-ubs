@@ -28,6 +28,7 @@
     "Ausculta pulmonar": "Base esquerda: não se ouve o ar, a batida é surda e a voz não chega à mão. Logo acima, a voz sai anasalada. À direita, limpo.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Temperatura e SpO2": "Temperatura 37,8 °C. FR 20 irpm. Saturação 95% em ar ambiente.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -78,6 +79,9 @@
       "Objetivo"
     ],
     "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
       "Objetivo"
     ],
     "Abdome": [
@@ -754,7 +758,8 @@
           "Estado geral": "Muito magra, cansa ao falar. Orientada.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 104 bpm.",
           "Ausculta pulmonar": "À esquerda, até o meio das costas, não se ouve o ar, a batida é surda e a voz não chega à mão. À direita, limpo.",
-          "Temperatura e SpO2": "Temperatura 37,6 °C. FR 24 irpm. Saturação 93% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 37,6 °C. FR 24 irpm. Saturação 93% em ar ambiente.",
+          "Marcha": "Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar."
         },
         "pressao": {
           "sistolica": 104,
@@ -921,7 +926,8 @@
         "exame": {
           "Estado geral": "Muito magra, para no meio da frase. Orientada.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 102 bpm.",
-          "Temperatura e SpO2": "Temperatura 37,9 °C. FR 22 irpm. Saturação 94% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 37,9 °C. FR 22 irpm. Saturação 94% em ar ambiente.",
+          "Marcha": "Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar."
         },
         "pressao": {
           "sistolica": 102,

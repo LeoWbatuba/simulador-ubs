@@ -31,7 +31,8 @@
     "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 99% em ar ambiente.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
-    "Garganta": "Rosada, sem placas. Úvula no meio."
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -93,6 +94,9 @@
       "Objetivo"
     ],
     "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
       "Objetivo"
     ]
   },
@@ -682,7 +686,8 @@
           "Estado geral": "Abatida, mão do lado direito da barriga. Orientada.",
           "Abdome": "Dor forte à direita, sob as costelas. Ao apertar, interrompe a respiração.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 106 bpm.",
-          "Temperatura e SpO2": "Temperatura 38,5 °C. FR 20 irpm. Saturação 97% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 38,5 °C. FR 20 irpm. Saturação 97% em ar ambiente.",
+          "Marcha": "Levanta-se devagar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade."
         },
         "pressao": {
           "sistolica": 118,

@@ -127,6 +127,9 @@
     ],
     "Garganta e nariz": [
       "Inspeção"
+    ],
+    "Marcha": [
+      "Inspeção"
     ]
   },
   "criticas": {
@@ -150,7 +153,8 @@
     "Epworth": "15 de 24.",
     "Mini-Exame": "29 de 30.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
-    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços."
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
   },
   "exames": {
     "Glicemia de jejum": "96 mg/dL (referência 70 a 99).",
@@ -1687,7 +1691,8 @@
         "exame": {
           "Estado geral": "Fala arrastada, olhos pesados. Orientado.",
           "Epworth": "18 de 24.",
-          "PHQ-9": "12 de 27."
+          "PHQ-9": "12 de 27.",
+          "Marcha": "Levanta-se devagar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade."
         },
         "pressao": {
           "sistolica": 152,
@@ -2156,13 +2161,13 @@
           "frequencia": 78
         },
         "balanca": "Balança: peso 98 kg, altura 1,72 m, IMC 33,1 kg/m²",
+        "andar": {
+          "vel": 1
+        },
         "falhou": [
           "Peso, sono e atividade física",
           "Orientar sobre o álcool"
-        ],
-        "andar": {
-          "vel": 1
-        }
+        ]
       },
       {
         "nome": "exame_pronto",
@@ -2658,6 +2663,9 @@
       }
     ]
   },
+  "andar": {
+    "vel": 0.88
+  },
   "braco": {
     "circunferencia": 37,
     "som": 0.75
@@ -2688,8 +2696,5 @@
       "percussao": "timpanico",
       "dor": 0
     }
-  ],
-  "andar": {
-    "vel": 0.88
-  }
+  ]
 }

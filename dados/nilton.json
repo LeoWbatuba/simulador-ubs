@@ -31,7 +31,8 @@
     "Temperatura e SpO2": "Temperatura 36,1 °C. FR 20 irpm. Saturação 95% em ar ambiente.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
-    "Garganta": "Rosada, sem placas. Úvula no meio."
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -93,6 +94,9 @@
       "Objetivo"
     ],
     "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
       "Objetivo"
     ]
   },
@@ -620,7 +624,8 @@
           "Eletro na hora": "Ritmo sinusal. Onda Q em D3 e aVF, segmento ST na linha de base.",
           "Eletro repetido": "Igual ao primeiro.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 64 bpm.",
-          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
         },
         "pressao": {
           "sistolica": 122,
@@ -861,7 +866,8 @@
           "Eletro na hora": "Ritmo sinusal. Onda Q em D3 e aVF, segmento ST na linha de base.",
           "Eletro repetido": "Igual ao primeiro.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 66 bpm.",
-          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 97% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 97% em ar ambiente.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
         },
         "pressao": {
           "sistolica": 124,

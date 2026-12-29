@@ -31,6 +31,7 @@
     "Fita de urina": "Sem proteína, sem sangue.",
     "Temperatura e SpO2": "Temperatura 38,4 °C. FR 18 irpm. Saturação 97% em ar ambiente.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -84,6 +85,9 @@
       "Objetivo"
     ],
     "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
       "Objetivo"
     ],
     "Abdome": [
@@ -1039,7 +1043,8 @@
           "Pernas": "Esquerda vermelha até o joelho, com bolhas pequenas. Rachadura entre dois dedos do pé.",
           "Medida das panturrilhas": "42 cm à esquerda, 38 cm à direita.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 114 bpm.",
-          "Temperatura e SpO2": "Temperatura 39,2 °C. FR 22 irpm. Saturação 96% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 39,2 °C. FR 22 irpm. Saturação 96% em ar ambiente.",
+          "Marcha": "Passo lento. Apoia pouco a perna esquerda. Os braços balançam dos dois lados. Vira sem dificuldade."
         },
         "pressao": {
           "sistolica": 112,
@@ -1114,7 +1119,8 @@
   },
   "andar": {
     "vel": 0.85,
-    "manca": 0.3
+    "manca": 0.3,
+    "doente": "esquerda"
   },
   "coracao": {
     "ritmo": "regular",

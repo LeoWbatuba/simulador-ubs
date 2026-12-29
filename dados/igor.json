@@ -31,6 +31,7 @@
     "Fita de urina": "Proteína 4+. Sem sangue.",
     "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -84,6 +85,9 @@
       "Objetivo"
     ],
     "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
       "Objetivo"
     ],
     "Abdome": [
@@ -724,7 +728,8 @@
         "exame": {
           "Pernas": "Direita inchada até a coxa, dolorida atrás do joelho. Esquerda com inchaço leve.",
           "Medida das panturrilhas": "42 cm à direita, 38 cm à esquerda.",
-          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 96 bpm."
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 96 bpm.",
+          "Marcha": "Passo lento. Apoia pouco a perna direita. Os braços balançam dos dois lados. Vira sem dificuldade."
         },
         "pressao": {
           "sistolica": 118,

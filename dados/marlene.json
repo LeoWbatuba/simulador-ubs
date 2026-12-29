@@ -39,7 +39,8 @@
     "Epworth": "4 de 24.",
     "Mini-Exame": "28 de 30.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
-    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços."
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
   },
   "perguntas": {
     "Cadastro": [
@@ -1230,6 +1231,9 @@
     ],
     "Garganta e nariz": [
       "Inspeção"
+    ],
+    "Marcha": [
+      "Inspeção"
     ]
   },
   "criticas": {
@@ -2071,12 +2075,12 @@
             "resposta": "Nada demais."
           }
         },
-        "falhou": [
-          "Peso, sono e atividade física"
-        ],
         "andar": {
           "vel": 1.05
-        }
+        },
+        "falhou": [
+          "Peso, sono e atividade física"
+        ]
       },
       {
         "nome": "triciclico",
@@ -2189,7 +2193,8 @@
         },
         "exame": {
           "PA em pé": "98/64 mmHg, com tontura.",
-          "Mucosas": "Coradas, boca seca."
+          "Mucosas": "Coradas, boca seca.",
+          "Marcha": "Sente tontura ao se levantar. Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
         },
         "andar": {
           "tonteia": 0.9

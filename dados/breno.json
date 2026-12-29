@@ -28,6 +28,7 @@
     "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos. Batida clara. A voz chega igual nas duas mãos. Tossiu no meio do exame, e continuou limpo.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -78,6 +79,9 @@
       "Objetivo"
     ],
     "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
       "Objetivo"
     ],
     "Abdome": [

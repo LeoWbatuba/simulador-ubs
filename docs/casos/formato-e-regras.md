@@ -154,8 +154,9 @@ O campo `andar` é informação clínica. Ele vale na chegada e pode mudar em ca
 | `folego` | Distância andada entre uma parada para respirar e a seguinte |
 | `treme` | Tremor do corpo |
 | `bambeia` | Balança ao andar |
+| `doente` | `"esquerda"` quando a perna doente é a esquerda. Sem o campo, é a direita |
 
-Para o [lote 11](lote-11-marcha.md) faltavam: balanço de cada braço em separado, tamanho do passo independente da velocidade, tipo de pausa, virada em vários passos, tronco inclinado e tremor só da mão. Sem isso, o parkinsonismo vira apenas lentidão, e a pista se perde.
+Passo curto, braços separados, tronco, pés, virada, hesitação e tipo de pausa estão em [marcha.md](marcha.md). O exame "Marcha" de cada pessoa é escrito por `gerador/marcha.py` a partir destes campos, então não se escreve à mão. Todos os pacientes têm esse exame.
 
 ## Os 11 moldes que faltam
 

@@ -10,6 +10,7 @@ const Z1 := -2.95 # parede das portas
 const ALTO := 2.6
 const CAMADA := 2 # as luzes daqui não entram no consultório, nem as de lá saem
 const ENTRADA := Vector3(-3.2, 0, -10.3)
+const VAOS := [Vector3(-3.2, 0, -10.0), Vector3(X1 + 1.2, 0, Z1)] # quem trava em passagem estreita trava aqui
 const RUA := Vector3(-3.2, 0, -12.2) # a calçada, logo depois da porta
 const FARMACIA := Rect2(-14.6, -9.5, 3.1, 3.8) # a sala atrás do guichê (x, z)
 const AO_LADO_NO_BALCAO := Vector3(0.55, 0, 0.3) # atrás de quem fala no guichê
@@ -270,6 +271,7 @@ func _process(delta: float) -> void:
 	var todos: Array = esperando.values() + _acompanhantes.values() + saindo + [chamada, com_ela].filter(func(p: Pessoa) -> bool: return p != null)
 	for p: Pessoa in todos:
 		p.esperando = p.fazendo == Pessoa.ANDA and barrada(p)
+		p.vaos = VAOS
 		p.passar(delta)
 		p.mostrar(sala.cam)
 	jornal.passar(delta, visible)

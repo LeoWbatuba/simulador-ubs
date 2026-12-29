@@ -28,6 +28,7 @@
     "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos. Batida clara. A voz chega igual nas duas mãos.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -78,6 +79,9 @@
       "Objetivo"
     ],
     "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
       "Objetivo"
     ],
     "Abdome": [
@@ -625,7 +629,8 @@
         },
         "exame": {
           "Estado geral": "Pálido ao levantar, pigarreia. Orientado.",
-          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm."
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm.",
+          "Marcha": "Sente tontura ao se levantar. Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
         },
         "pressao": {
           "sistolica": 98,

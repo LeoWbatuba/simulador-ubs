@@ -32,7 +32,8 @@
     "Prova do laço": "Negativa: 3 petéquias no quadrado.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
-    "Garganta": "Rosada, sem placas. Úvula no meio."
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -120,6 +121,9 @@
       "Objetivo"
     ],
     "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Marcha": [
       "Objetivo"
     ],
     "Coluna": [
@@ -902,6 +906,9 @@
     "pele": "c8926b",
     "sapato": "8f8fb8"
   },
+  "andar": {
+    "vel": 0.95
+  },
   "braco": {
     "circunferencia": 29,
     "ate_zero": true
@@ -937,8 +944,5 @@
       "dor": 0
     }
   ],
-  "cabeceira": 30,
-  "andar": {
-    "vel": 0.95
-  }
+  "cabeceira": 30
 }

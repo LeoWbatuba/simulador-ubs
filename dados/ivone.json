@@ -32,6 +32,7 @@
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
     "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos a mais.",
     "Abdome": "Plano, indolor, sem massas."
   },
@@ -121,6 +122,9 @@
       "Objetivo"
     ],
     "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Marcha": [
       "Objetivo"
     ],
     "Coluna": [
@@ -1154,6 +1158,7 @@
     "pele": "e8bfa0",
     "sapato": "6d4a55"
   },
+  "andar": {},
   "braco": {
     "circunferencia": 32
   },
@@ -1165,6 +1170,5 @@
   "pescoco": {},
   "boca": {},
   "torax": [],
-  "abdome": [],
-  "andar": {}
+  "abdome": []
 }

@@ -36,6 +36,7 @@ Leia [Formato e regras dos casos](formato-e-regras.md) antes de escrever ou prog
 | [Tórax e abdome](torax-e-abdome.md) | O que cada paciente tem no pulmão, no abdome e nas pernas | O pulmão, sim |
 | [Pernas e pescoço](pernas-e-pescoco.md) | O que cada paciente tem nas pernas e no pescoço, e de onde vieram os cortes | Sim |
 | [Garganta e nariz](garganta-e-nariz.md) | O que cada paciente tem na boca, na garganta e no nariz | Sim |
+| [Marcha](marcha.md) | Como cada jeito de andar é desenhado, descrito e corrigido | Sim |
 | [Receitas, urgências, família e ausculta](receitas-urgencias-familia-ausculta.md) | Visão geral e lista de fontes dos quatro arquivos abaixo | Referência |
 | [Receitas](receitas.md) | A folha esperada de 15 pacientes e o efeito de cada erro de escrita | Não |
 | [Urgências](urgencias.md) | Anafilaxia e hipoglicemia, cada uma com um caso parecido | Não |

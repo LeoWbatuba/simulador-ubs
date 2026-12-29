@@ -31,6 +31,7 @@
     "Fita de urina": "Sem proteína, sem sangue.",
     "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -84,6 +85,9 @@
       "Objetivo"
     ],
     "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
       "Objetivo"
     ],
     "Abdome": [
@@ -744,6 +748,9 @@
         },
         "andar": {
           "tonteia": 0.8
+        },
+        "exame": {
+          "Marcha": "Sente tontura ao se levantar. Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
         }
       },
       {

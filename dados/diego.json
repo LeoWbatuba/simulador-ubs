@@ -29,7 +29,8 @@
     "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
     "Abdome": "Indolor. Baço não palpável.",
     "Temperatura e SpO2": "Temperatura 38,1 °C. FR 18 irpm. Saturação 98% em ar ambiente.",
-    "Pernas": "Sem inchaço, iguais dos dois lados."
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -85,6 +86,9 @@
       "Objetivo"
     ],
     "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
       "Objetivo"
     ]
   },

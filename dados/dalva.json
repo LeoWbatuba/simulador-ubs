@@ -31,7 +31,8 @@
     "Temperatura e SpO2": "Temperatura 36,3 °C. FR 16 irpm. Saturação 97% em ar ambiente.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
-    "Garganta": "Rosada, sem placas. Úvula no meio."
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -93,6 +94,9 @@
       "Objetivo"
     ],
     "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
       "Objetivo"
     ]
   },
@@ -693,7 +697,8 @@
         "exame": {
           "Estado geral": "Muito magra, cansada. Orientada.",
           "Mucosas": "Pálidas, boca seca.",
-          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 100 bpm."
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 100 bpm.",
+          "Marcha": "Sente tontura ao se levantar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade."
         },
         "exames": {
           "Hemograma": "hemoglobina 8,4 g/dL (referência 12 a 16)."

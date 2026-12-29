@@ -29,7 +29,8 @@
     "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
     "Abdome": "Indolor. Baço não palpável.",
     "Temperatura e SpO2": "Temperatura 38,7 °C. FR 18 irpm. Saturação 98% em ar ambiente.",
-    "Pernas": "Sem inchaço, iguais dos dois lados."
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -85,6 +86,9 @@
       "Objetivo"
     ],
     "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
       "Objetivo"
     ]
   },
@@ -569,7 +573,8 @@
           "Pele": "Placas vermelhas elevadas no pescoço e nos braços.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 128 bpm.",
           "Ausculta pulmonar": "Chiado nos dois pulmões.",
-          "Temperatura e SpO2": "Temperatura 37,9 °C. FR 28 irpm. Saturação 91% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 37,9 °C. FR 28 irpm. Saturação 91% em ar ambiente.",
+          "Marcha": "Hoje não é hora de pedir que ande."
         },
         "andar": {
           "vel": 0.55,

@@ -32,7 +32,8 @@
     "Exame íntimo": "Explicado e aceito, com acompanhante. Testículos no lugar, sem dor nem inchaço.",
     "Urina, testada na hora": "Fita sem alterações.",
     "Temperatura e SpO2": "Temperatura 37,9 °C. FR 18 irpm. Saturação 98% em ar ambiente.",
-    "Garganta": "Rosada, sem placas. Úvula no meio."
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Levanta-se devagar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -97,6 +98,9 @@
       "Objetivo"
     ],
     "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
       "Objetivo"
     ]
   },
@@ -637,7 +641,8 @@
           "Estado geral": "Bom estado geral. Orientado.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 74 bpm.",
           "Abdome": "Plano, macio. Três cortes pequenos, limpos e secos. Dor leve perto deles.",
-          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 14 irpm. Saturação 99% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 14 irpm. Saturação 99% em ar ambiente.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
         },
         "pressao": {
           "sistolica": 118,

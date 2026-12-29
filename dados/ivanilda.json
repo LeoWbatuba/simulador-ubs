@@ -30,6 +30,7 @@
     "Pernas": "Marca leve nos tornozelos.",
     "Temperatura e SpO2": "Temperatura 36,6 °C. FR 22 irpm. Saturação 94% em ar ambiente.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -83,6 +84,9 @@
       "Objetivo"
     ],
     "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
       "Objetivo"
     ],
     "Abdome": [
@@ -629,7 +633,8 @@
           "Pernas": "Sem inchaço.",
           "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
           "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 97% em ar ambiente.",
-          "Ausculta cardíaca": "Ritmo irregular, sem padrão. Primeira bulha forte. Um estalo logo depois da segunda e um sopro grave na diástole, na ponta, só com a campânula. FC 76 bpm."
+          "Ausculta cardíaca": "Ritmo irregular, sem padrão. Primeira bulha forte. Um estalo logo depois da segunda e um sopro grave na diástole, na ponta, só com a campânula. FC 76 bpm.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
         },
         "pressao": {
           "sistolica": 110,
@@ -792,7 +797,8 @@
         "exame": {
           "Ausculta pulmonar": "Estalos finos e poucos nas bases.",
           "Temperatura e SpO2": "Temperatura 36,5 °C. FR 18 irpm. Saturação 96% em ar ambiente.",
-          "Ausculta cardíaca": "Ritmo irregular, sem padrão. Primeira bulha forte. Um estalo logo depois da segunda e um sopro grave na diástole, na ponta, só com a campânula. FC 80 bpm."
+          "Ausculta cardíaca": "Ritmo irregular, sem padrão. Primeira bulha forte. Um estalo logo depois da segunda e um sopro grave na diástole, na ponta, só com a campânula. FC 80 bpm.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar."
         },
         "pressao": {
           "sistolica": 106,

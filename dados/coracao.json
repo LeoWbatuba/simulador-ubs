@@ -2190,6 +2190,181 @@
      "porque": "A mucosa pálida e inchada, com secreção clara, sugere rinite alérgica. Quem respira mal pelo nariz abre a boca, pigarreia e tosse."
     }
    ]
+  },
+  {
+   "grupo": "Marcha",
+   "itens": [
+    {
+     "id": "normal",
+     "nome": "Marcha normal",
+     "andar": {},
+     "procure": "Comece pelo que é normal: o calcanhar toca primeiro, e cada braço vai com a perna do outro lado.",
+     "porque": "O calcanhar toca o chão, o corpo passa por cima do pé e a ponta empurra. Os braços balançam soltos, um de cada lado, e a virada sai em um ou dois passos. É contra isto que você compara todas as outras."
+    },
+    {
+     "id": "antalgica",
+     "nome": "Foge da dor",
+     "andar": {
+      "vel": 0.65,
+      "passo": 0.75,
+      "manca": 1,
+      "pende": 2,
+      "levanta": 1.6
+     },
+     "procure": "De frente: em que perna ele se demora menos, e para que lado o tronco cai?",
+     "porque": "O apoio na perna que dói é o mais curto possível, e a outra passa depressa. Quando a dor vem do quadril, o tronco cai para o lado doente na hora de apoiar: assim o músculo que segura a bacia faz menos força, e a articulação é menos apertada. Dói desde o primeiro passo."
+    },
+    {
+     "id": "arterial",
+     "nome": "Para em pé e segue",
+     "andar": {
+      "vel": 0.95,
+      "folego": 5.5,
+      "longe": 1,
+      "para": "perna",
+      "descansa": 2.6,
+      "muda": {
+       "passo": 0.7,
+       "vel": 0.7,
+       "manca": 0.5
+      },
+      "muda_em": "antes_da_pausa"
+     },
+     "procure": "Peça duas quadras. Ele começa bem? O que faz para melhorar?",
+     "porque": "Começa normal. Depois de uma distância que é sempre a mesma, a panturrilha dói, ele encurta o passo, para em pé, e em minutos segue. O músculo pede mais sangue do que a artéria estreita entrega; parado, a conta fecha. A marcha não tem desenho próprio: o que se vê é a parada. Confirme com os pulsos do pé e o índice tornozelo-braço."
+    },
+    {
+     "id": "neurogenica",
+     "nome": "Curva-se para seguir",
+     "andar": {
+      "vel": 0.7,
+      "passo": 0.8,
+      "tronco": 15,
+      "levanta": 1.2,
+      "folego": 5.5,
+      "longe": 1,
+      "para": "curvada",
+      "descansa": 3.2
+     },
+     "procure": "Peça duas quadras. Parar em pé resolve? Compare os braços com os de quem anda curto e curvado.",
+     "porque": "Anda com o tronco à frente e os braços soltos. Depois de um tempo as pernas pesam e formigam, e parar em pé não basta: precisa curvar-se ou sentar. O canal da coluna estreito aperta mais os nervos com a coluna esticada e folga com ela curvada. Por isso o carrinho do mercado ajuda e a ladeira abaixo piora."
+    },
+    {
+     "id": "parkinson_dois",
+     "nome": "Passos curtos, braços parados",
+     "andar": {
+      "vel": 0.5,
+      "passo": 0.45,
+      "bracos": [
+       0.1,
+       0.1
+      ],
+      "cotovelo": [
+       30,
+       30
+      ],
+      "tronco": 12,
+      "joelhos": 0.8,
+      "raspa": [
+       0.8,
+       0.8
+      ],
+      "hesita": 1.2,
+      "vira": 6,
+      "levanta": 1.8
+     },
+     "procure": "De frente, compare um braço com o outro. Depois conte os passos da virada.",
+     "porque": "Passo curto, pés que quase raspam, tronco à frente, joelhos e cotovelos um pouco dobrados, e os dois braços quase parados. Demora a dar o primeiro passo e vira em bloco, com muitos passinhos. Igual dos dois lados, pergunte antes de tudo pelos remédios que bloqueiam a dopamina: metoclopramida, flunarizina, cinarizina, haloperidol."
+    },
+    {
+     "id": "parkinson_um",
+     "nome": "Um braço parado",
+     "andar": {
+      "vel": 0.6,
+      "passo": 0.55,
+      "bracos": [
+       0,
+       0.9
+      ],
+      "cotovelo": [
+       35,
+       5
+      ],
+      "tronco": 8,
+      "joelhos": 0.5,
+      "raspa": [
+       0.9,
+       0.3
+      ],
+      "treme_mao": [
+       1,
+       0
+      ],
+      "hesita": 0.8,
+      "trava": 1.1,
+      "vira": 5,
+      "levanta": 1.5,
+      "muda": {
+       "passo": 0.34,
+       "vel": 0.72
+      },
+      "muda_em": "fim"
+     },
+     "procure": "De frente: os dois braços balançam igual? Olhe também a mão parada, a passagem pela porta e o fim do caminho.",
+     "porque": "A mesma postura, mais discreta e de um lado só: um braço balança e o outro não, com a mão tremendo em repouso. Na porta, os pés podem travar por um instante. No fim, os passos encurtam e aceleram, como quem corre atrás do próprio peso. Começar de um lado aponta para a doença de Parkinson, e o diagnóstico é clínico."
+    },
+    {
+     "id": "ceifante",
+     "nome": "A perna faz um arco",
+     "andar": {
+      "vel": 0.5,
+      "passo": 0.6,
+      "bracos": [
+       0,
+       0.8
+      ],
+      "cotovelo": [
+       65,
+       5
+      ],
+      "ceifa": 1,
+      "base": 1,
+      "levanta": 1.6
+     },
+     "procure": "De frente: por onde passa o pé na hora de avançar? E o braço do mesmo lado?",
+     "porque": "A perna vai esticada, com a ponta do pé para baixo, e para não arrastar ela dá a volta por fora, como uma foice. O braço do mesmo lado fica dobrado, colado ao corpo. É a sequela mais comum do AVC: a lesão solta os músculos que esticam a perna e os que dobram o braço. Se apareceu hoje, é urgência."
+    },
+    {
+     "id": "escarvante",
+     "nome": "O joelho sobe demais",
+     "andar": {
+      "vel": 0.8,
+      "passo": 0.8,
+      "caido": 1
+     },
+     "procure": "De lado: o que toca o chão primeiro, o calcanhar ou a ponta?",
+     "porque": "Falta força para levantar a ponta do pé. A pessoa ergue o joelho mais do que o normal para a ponta não arrastar, e o pé bate no chão pela frente. De um lado só, pense no nervo fibular, apertado na altura do joelho, e na raiz L5. Dos dois lados, em neuropatia. Peça que ande só nos calcanhares: ela não consegue."
+    },
+    {
+     "id": "ataxica",
+     "nome": "Pés afastados, passos desiguais",
+     "andar": {
+      "vel": 0.7,
+      "passo": 0.75,
+      "base": 9,
+      "oscila": 5,
+      "varia": 0.35,
+      "bracos": [
+       0.7,
+       0.7
+      ],
+      "vira": 4,
+      "levanta": 1
+     },
+     "procure": "De frente: quanto espaço há entre os pés? Os passos são iguais?",
+     "porque": "Base larga, tronco que oscila, passos cada um de um tamanho, pior ao virar. O cerebelo perdeu a medida do movimento. Álcool, remédio para convulsão em dose alta e AVC do cerebelo fazem isso. Quem perdeu a sensibilidade dos pés anda parecido, e piora muito de olhos fechados ou no escuro."
+    }
+   ]
   }
  ]
 }

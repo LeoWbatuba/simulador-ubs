@@ -14,6 +14,7 @@ Pronto em 28/12:
 
 - **Exame das pernas.** Uma ao lado da outra, de frente e por trás, em pé: apertar e ver se a marca fica, passar a fita na mesma altura, comparar o calor, sentir os pulsos no ritmo do coração da pessoa e abrir os dedos do pé. Todos os pacientes têm pernas próprias, e o treino tem seis.
 - **Exame do pescoço.** De lado, com a cabeceira em cinco inclinações: a luz rasante mostra as veias, a régua mede a coluna na vertical, a mão aperta a barriga e dois dedos sentem o pulso. De frente: a traqueia, os caroços em seis lugares e as axilas. Todos os pacientes têm um pescoço próprio, e o treino tem sete.
+- **Exame da marcha.** Num corredor, de lado e de frente ao mesmo tempo: levantar, andar, passar pela porta, virar e, se for o caso, duas quadras. O jeito de andar é o mesmo que se vê na sala de espera. Todos os pacientes têm o exame, e o treino tem nove marchas. Os números estão em `docs/casos/marcha.md`.
 - **Exame da garganta.** Sentada, de boca aberta: a luz segue a mão, o abaixador baixa a língua ou dá ânsia, o "aaah" levanta o céu da boca, as bochechas se afastam e o nariz tem a sua vista. Todos os pacientes têm uma boca própria, e o treino tem oito.
 
 Falta do exame físico, com os textos prontos em `docs/casos/torax-e-abdome.md`:
@@ -29,18 +30,9 @@ Falta do exame físico, com os textos prontos em `docs/casos/torax-e-abdome.md`:
 
 ## 2. Alterações da marcha
 
-Pedido de 28/12. Os casos são o lote 11, e a tabela de valores está em `docs/casos/lote-11-marcha.md`, em "O que falta na animação". Primeiro o sistema, com todas as marchas visíveis no modo desenvolvedor para serem avaliadas. Depois os casos.
+Pedido de 28/12. O sistema está pronto, com as nove marchas no Modo desenvolvedor, em Exame, para serem avaliadas. Falta pôr no jogo os seis casos do lote 11, em `docs/casos/lote-11-marcha.md`.
 
-O essencial, sem o qual o parkinsonismo só parece lentidão:
-
-- **Balanço separado de cada braço.**
-- **Comprimento do passo independente da velocidade.** Hoje `Corpo.passo_de` calcula um a partir do outro.
-
-Em seguida: tipo de pausa (em pé, curvada ou sentada), virada em vários passos, tronco inclinado, hesitação na porta e tremor só da mão. Hoje `treme` move o corpo todo.
-
-Marchas a preparar: antálgica, claudicação que aparece ao andar e melhora parado, parkinsoniana, ceifante, escarvante e atáxica. As três últimas ainda precisam de fonte de semiologia.
-
-A pergunta "Como está para andar?" deve existir para todos os pacientes, para não entregar a resposta.
+Para os casos, ainda falta desenhar o tremor da mão com a pessoa sentada, no consultório. A pergunta "Como está para andar?" deve existir para todos os pacientes, para não entregar a resposta.
 
 ## 3. Lotes 6 a 10
 
@@ -60,7 +52,7 @@ Os textos estão em `docs/casos/`, nos arquivos `receitas.md`, `ausculta.md`, `u
 
 ## 5. Verbetes
 
-O "?" tem treze textos: onze do primeiro caso, a ausculta do coração e o exame do pulmão. Os pacientes seguintes quase não têm verbete.
+O "?" tem dezoito textos: onze do primeiro caso e um para cada tela do exame físico. Os pacientes seguintes quase não têm verbete.
 
 ## 6. O que nunca foi conferido
 

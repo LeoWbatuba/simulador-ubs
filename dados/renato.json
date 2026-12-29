@@ -32,7 +32,8 @@
     "Prova do laço": "Negativa: 3 petéquias no quadrado.",
     "Pernas": "Tornozelo direito inchado e roxo por fora. O resto, igual dos dois lados.",
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
-    "Garganta": "Rosada, sem placas. Úvula no meio."
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo lento. Apoia pouco a perna direita. Os braços balançam dos dois lados. Vira sem dificuldade."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -120,6 +121,9 @@
       "Objetivo"
     ],
     "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Marcha": [
       "Objetivo"
     ],
     "Coluna": [
@@ -674,7 +678,12 @@
         "exame": {
           "Estado geral": "Bom estado geral. Anda sem mancar.",
           "Local da dor": "Sem inchaço nem dor óssea.",
-          "Pernas": "Sem inchaço, iguais dos dois lados."
+          "Pernas": "Sem inchaço, iguais dos dois lados.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "andar": {
+          "vel": 1.1,
+          "manca": 0
         },
         "falhou": [
           "Combinar sinais para voltar antes"
@@ -682,10 +691,6 @@
         "pernas": {
           "direita": {},
           "esquerda": {}
-        },
-        "andar": {
-          "vel": 1.1,
-          "manca": 0
         }
       },
       {
@@ -754,7 +759,12 @@
         },
         "exame": {
           "Local da dor": "Menos inchado. Sem dor óssea.",
-          "Pernas": "Tornozelo direito um pouco inchado por fora."
+          "Pernas": "Tornozelo direito um pouco inchado por fora.",
+          "Marcha": "Passo firme. Apoia pouco a perna direita. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "andar": {
+          "vel": 0.85,
+          "manca": 0.5
         },
         "pernas": {
           "direita": {
@@ -763,10 +773,6 @@
             "torcao": true
           },
           "esquerda": {}
-        },
-        "andar": {
-          "vel": 0.85,
-          "manca": 0.5
         }
       }
     ],
@@ -816,6 +822,10 @@
     "pele": "b07a54",
     "sapato": "e8e6df"
   },
+  "andar": {
+    "vel": 0.72,
+    "manca": 1
+  },
   "braco": {
     "circunferencia": 29
   },
@@ -838,9 +848,5 @@
   "pescoco": {},
   "boca": {},
   "torax": [],
-  "abdome": [],
-  "andar": {
-    "vel": 0.72,
-    "manca": 1
-  }
+  "abdome": []
 }

@@ -822,5 +822,195 @@
    "linha": 9,
    "volta": 0.889
   }
+ ],
+ "marcha_normal": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "marcha_antalgica": [
+  {
+   "passo": 28,
+   "manca": 1.0,
+   "linha": 6,
+   "volta": 0.754,
+   "jeito": {
+    "passo": 0.75,
+    "pende": 2
+   },
+   "parada": 10
+  }
+ ],
+ "marcha_arterial": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97,
+   "jeito": {
+    "para": "perna"
+   },
+   "parada": 10,
+   "pausa": 11
+  },
+  {
+   "passo": 27,
+   "manca": 0.5,
+   "linha": 12,
+   "volta": 0.727,
+   "jeito": {
+    "para": "perna",
+    "passo": 0.7
+   },
+   "parada": 16,
+   "pausa": 17
+  }
+ ],
+ "marcha_neurogenica": [
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.808,
+   "jeito": {
+    "para": "curvada",
+    "passo": 0.8,
+    "tronco": 15
+   },
+   "parada": 10,
+   "pausa": 11
+  }
+ ],
+ "marcha_parkinson_dois": [
+  {
+   "passo": 17,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.458,
+   "jeito": {
+    "passo": 0.45,
+    "bracos": [
+     0.1,
+     0.1
+    ],
+    "cotovelo": [
+     30,
+     30
+    ],
+    "tronco": 12,
+    "joelhos": 0.8,
+    "raspa": [
+     0.8,
+     0.8
+    ]
+   },
+   "parada": 10
+  }
+ ],
+ "marcha_parkinson_um": [
+  {
+   "passo": 21,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.566,
+   "jeito": {
+    "passo": 0.55,
+    "bracos": [
+     0,
+     0.9
+    ],
+    "cotovelo": [
+     35,
+     5
+    ],
+    "tronco": 8,
+    "joelhos": 0.5,
+    "raspa": [
+     0.9,
+     0.3
+    ]
+   },
+   "parada": 10
+  },
+  {
+   "passo": 13,
+   "manca": 0.0,
+   "linha": 11,
+   "volta": 0.35,
+   "jeito": {
+    "passo": 0.34,
+    "bracos": [
+     0,
+     0.9
+    ],
+    "cotovelo": [
+     35,
+     5
+    ],
+    "tronco": 8,
+    "joelhos": 0.5,
+    "raspa": [
+     0.9,
+     0.3
+    ]
+   },
+   "parada": 15
+  }
+ ],
+ "marcha_ceifante": [
+  {
+   "passo": 23,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.62,
+   "jeito": {
+    "passo": 0.6,
+    "bracos": [
+     0,
+     0.8
+    ],
+    "cotovelo": [
+     65,
+     5
+    ],
+    "base": 1,
+    "ceifa": 1
+   },
+   "parada": 10
+  }
+ ],
+ "marcha_escarvante": [
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.808,
+   "jeito": {
+    "passo": 0.8,
+    "caido": 1
+   },
+   "parada": 10
+  }
+ ],
+ "marcha_ataxica": [
+  {
+   "passo": 28,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.754,
+   "jeito": {
+    "passo": 0.75,
+    "bracos": [
+     0.7,
+     0.7
+    ],
+    "base": 9,
+    "oscila": 5
+   },
+   "parada": 10
+  }
  ]
 }

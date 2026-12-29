@@ -32,7 +32,8 @@
     "Prova do laço": "Negativa: 3 petéquias no quadrado.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
-    "Garganta": "Rosada, sem placas. Úvula no meio."
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -120,6 +121,9 @@
       "Objetivo"
     ],
     "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Marcha": [
       "Objetivo"
     ],
     "Coluna": [
@@ -630,7 +634,12 @@
           "Estado geral": "Cansado, fala em frases curtas. Orientado.",
           "Ausculta pulmonar": "Sibilos nos dois pulmões.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 104 bpm.",
-          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 24 irpm. Saturação 94% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 24 irpm. Saturação 94% em ar ambiente.",
+          "Marcha": "Hoje não é hora de pedir que ande."
+        },
+        "andar": {
+          "vel": 0.74,
+          "folego": 2.6
         },
         "na_cadeira": "Deitado eu não respiro.",
         "torax": [
@@ -774,11 +783,7 @@
               }
             ]
           }
-        ],
-        "andar": {
-          "vel": 0.74,
-          "folego": 2.6
-        }
+        ]
       },
       {
         "nome": "sem_dentista",
@@ -1038,6 +1043,7 @@
     "pele": "e6bd94",
     "sapato": "e8e6df"
   },
+  "andar": {},
   "braco": {
     "circunferencia": 29
   },
@@ -1049,6 +1055,5 @@
   "pescoco": {},
   "boca": {},
   "torax": [],
-  "abdome": [],
-  "andar": {}
+  "abdome": []
 }

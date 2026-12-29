@@ -14,6 +14,8 @@ const OLHOS_FECHADOS := 6
 const PISCA_EM_PE := 7 # fica na linha de quem está sentado
 const EXPRESSAO := {"neutro": 0, "baixo": 2, "choro": 3, "sorriso": 4}
 const PISCAR := 1
+const JEITO := ["para", "passo", "bracos", "cotovelo", "tronco", "joelhos", "pende", "base", "oscila", "ceifa", "caido", "raspa"] # o que muda o desenho; os mesmos de corpos.py
+const PARADA := {"frente": 0, "lado": 1, "costas": 2} # nas linhas próprias de um jeito; de lado, a 3 é a vista do outro lado, e as quatro seguintes são o mesmo com um movimento
 
 static var _caminhadas := {}
 static var _alturas := {}
@@ -36,17 +38,27 @@ static func altura(id: String) -> float: # do chão ao alto da cabeça, em metro
 	return _alturas[id]
 
 static func passo_de(jeito: Dictionary) -> float: # meio passo, em pontos do desenho; a mesma conta de corpos.py
+	if jeito.has("passo"): # passo curto não é o mesmo que andar devagar
+		return 38.0 * float(jeito.passo)
 	return clampf(38.0 * (0.42 + 0.58 * float(jeito.get("vel", 1.0))), 16.0, 43.0)
 
-static func caminhada(id: String, jeito: Dictionary) -> Dictionary: # a folha desenhada para este passo: {linha, volta, manca}
+static func desenho_de(jeito: Dictionary) -> Dictionary: # só o que muda o desenho
+	var d := {}
+	for c: String in JEITO:
+		if jeito.get(c):
+			d[c] = jeito[c]
+	return d
+
+static func caminhada(id: String, jeito: Dictionary) -> Dictionary: # a folha desenhada para este passo: {linha, volta, manca} e, em quem tem jeito próprio, {parada, pausa}
 	if _caminhadas.is_empty():
 		_caminhadas = JSON.parse_string(FileAccess.get_file_as_string("res://arte/corpos/corpos.json"))
 	var passo := passo_de(jeito)
 	var manca: float = jeito.get("manca", 0.0)
+	var proprio := desenho_de(jeito)
 	var melhor := {}
 	var menor := INF
 	for c: Dictionary in _caminhadas[id]:
-		var d := absf(c.passo - passo) + absf(c.manca - manca) * 100.0
+		var d := absf(c.passo - passo) + absf(c.manca - manca) * 100.0 + (0.0 if c.get("jeito", {}) == proprio else 1000.0)
 		if d < menor:
 			menor = d
 			melhor = c

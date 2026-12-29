@@ -32,6 +32,7 @@
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Levanta-se devagar. Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
     "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos a mais.",
     "Abdome": "Plano, indolor, sem massas."
   },
@@ -121,6 +122,9 @@
       "Objetivo"
     ],
     "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Marcha": [
       "Objetivo"
     ],
     "Coluna": [
@@ -840,7 +844,8 @@
           "Estado geral": "Agitado, sudorese. Orientado.",
           "Neurológico": "Tremor fino. Reflexos exaltados nas pernas, clônus no tornozelo.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 112 bpm.",
-          "Temperatura e SpO2": "Temperatura 38,1 °C. FR 20 irpm. Saturação 97% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 38,1 °C. FR 20 irpm. Saturação 97% em ar ambiente.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
         },
         "andar": {
           "vel": 1.1,
@@ -961,7 +966,8 @@
         "exame": {
           "PHQ-9": "3 de 27.",
           "Coluna": "Sem dor à palpação, mobilidade preservada.",
-          "Estado geral": "Senta e levanta sem careta. Orientado."
+          "Estado geral": "Senta e levanta sem careta. Orientado.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
         },
         "andar": {
           "vel": 1,
@@ -1071,7 +1077,8 @@
           "porque": "Os sintomas começam a voltar sem o remédio que os segurava."
         },
         "exame": {
-          "PHQ-9": "8 de 27."
+          "PHQ-9": "8 de 27.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
         },
         "parou": true,
         "andar": {
@@ -1145,6 +1152,10 @@
     "pele": "d9946c",
     "sapato": "6b4a35"
   },
+  "andar": {
+    "vel": 0.8,
+    "levanta": 1.7
+  },
   "braco": {
     "circunferencia": 31
   },
@@ -1156,9 +1167,5 @@
   "pescoco": {},
   "boca": {},
   "torax": [],
-  "abdome": [],
-  "andar": {
-    "vel": 0.8,
-    "levanta": 1.7
-  }
+  "abdome": []
 }

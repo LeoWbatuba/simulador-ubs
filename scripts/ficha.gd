@@ -424,6 +424,7 @@ func descrever(e: String, d: Dictionary) -> void: # o achado é o que você desc
 		Pernas.PULSOS: texto = Pernas.pulsos_em_texto(d)
 		_ when e in Pescoco.TODOS: texto = Pescoco.em_texto(e, d)
 		_ when e in Garganta.TODOS: texto = Garganta.em_texto(d)
+		Marcha.MARCHA: texto = Marcha.em_texto(d)
 	achar("%s: %s" % [e, texto])
 
 func _partes_das_pernas(d: Dictionary) -> Dictionary: # a fita e os pulsos viram achados à parte em quem tem esses exames na lista
@@ -448,6 +449,7 @@ func comparar_descrito(e: String) -> Dictionary: # {vale: 0 a 1, texto}
 		Pernas.PULSOS: return Pernas.corrigir_pulsos(descritos[e], caso.get("pernas", {}), PainelExame.tipo_de_corpo(caso))
 		_ when e in Pescoco.TODOS: return Pescoco.corrigir(e, descritos[e], caso.get("pescoco", {}), caso.get("coracao", {}))
 		_ when e in Garganta.TODOS: return Garganta.corrigir(e, descritos[e], caso.get("boca", {}))
+		Marcha.MARCHA: return Marcha.corrigir(descritos[e], caso.get("andar", {}))
 	return Abdome.corrigir(descritos[e], caso.get("abdome", []), caso.get("gestante", false))
 
 func pressao_medida() -> String:

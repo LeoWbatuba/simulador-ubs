@@ -32,7 +32,8 @@
     "Prova do laço": "Negativa: 3 petéquias no quadrado.",
     "Pernas": "Marca leve do dedo nos dois tornozelos.",
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
-    "Garganta": "Rosada, sem placas. Úvula no meio."
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Levanta-se devagar. Passo lento. Apoia pouco a perna direita. Os braços balançam dos dois lados. Vira sem dificuldade."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -120,6 +121,9 @@
       "Objetivo"
     ],
     "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Marcha": [
       "Objetivo"
     ],
     "Coluna": [
@@ -786,12 +790,12 @@
           "Creatinina": "1,3 mg/dL (referência 0,7 a 1,3).",
           "Potássio": "4,8 mEq/L (referência 3,5 a 5,0)."
         },
+        "andar": {
+          "vel": 0.72
+        },
         "pernas": {
           "direita": {},
           "esquerda": {}
-        },
-        "andar": {
-          "vel": 0.72
         }
       },
       {
@@ -928,11 +932,16 @@
         "exame": {
           "Estado geral": "Abatido. Edema até os joelhos.",
           "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 88 bpm.",
-          "Pernas": "Inchaço dos dois lados, até o joelho. O dedo deixa marca."
+          "Pernas": "Inchaço dos dois lados, até o joelho. O dedo deixa marca.",
+          "Marcha": "Sente tontura ao se levantar. Passo lento. Apoia pouco a perna direita. Os braços balançam dos dois lados. Vira sem dificuldade."
         },
         "exames": {
           "Creatinina": "2,3 mg/dL (referência 0,7 a 1,3).",
           "Potássio": "5,8 mEq/L (referência 3,5 a 5,0)."
+        },
+        "andar": {
+          "vel": 0.6,
+          "tonteia": 1.6
         },
         "pernas": {
           "direita": {
@@ -943,10 +952,6 @@
             "inchaco": 3,
             "marca": 2
           }
-        },
-        "andar": {
-          "vel": 0.6,
-          "tonteia": 1.6
         }
       },
       {
@@ -1138,6 +1143,11 @@
     "pele": "e3b594",
     "sapato": "3a2a26"
   },
+  "andar": {
+    "vel": 0.76,
+    "manca": 0.5,
+    "levanta": 1.2
+  },
   "braco": {
     "circunferencia": 33,
     "hiato": [
@@ -1166,10 +1176,5 @@
   "pescoco": {},
   "boca": {},
   "torax": [],
-  "abdome": [],
-  "andar": {
-    "vel": 0.76,
-    "manca": 0.5,
-    "levanta": 1.2
-  }
+  "abdome": []
 }

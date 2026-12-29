@@ -307,7 +307,7 @@ lou['retorno']=dict(temas=["Saúde","Vida"],perguntas=rl,criticas=dict(r_remedio
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import mapas, falas, bracos, coracao, torax, passos
 for c in (m,val,lou):
-    limpa(c); falas.por(c); mapas.por(c); bracos.por(c); coracao.por(c); torax.por(c); passos.por(c)
+    limpa(c); passos.por(c); falas.por(c); mapas.por(c); bracos.por(c); coracao.por(c); torax.por(c)
     json.dump(c,open(D+c['id']+'.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)
 coracao.escrever(D)
 # pacientes.json é escrito por curtas.py

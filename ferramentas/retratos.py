@@ -167,9 +167,11 @@ def frame(p,expr,blink=False,b=0,pe=None): # pe: em pé, com os braços soltos; 
         E(21,46+hy,37,66+hy,'o'); P([(20,64+hy),(22,76),(30,77),(35,62+hy)],'o'); E(22,47+hy,36,65+hy,'s'); P([(22,64+hy),(23,75),(29,76),(33,62+hy)],'s')
         for a in range(3): L([(25+a*3,49+hy),(26+a*3,57+hy)],'sh')
     return im
-def bracos_soltos(d,passo): # vistos de frente ou de costas
-    for lado,desce in ((0,passo),(1,-passo)):
-        X=lambda pts: [((95-x if lado else x),y+(desce if y>100 else 0)) for x,y in pts]
+def bracos_soltos(d,passo): # vistos de frente ou de costas; passo: quanto um desce e o outro sobe, ou, da esquerda para a direita do desenho, (quanto desce, graus do cotovelo) de cada um
+    for lado,(desce,cot) in enumerate(passo if isinstance(passo,tuple) else ((passo,0),(-passo,0))):
+        if cot>60: # o antebraço vai na frente do corpo: daqui só se vê até o cotovelo
+            Y=lambda pts: [((95-x if lado else x),y) for x,y in pts]; d.polygon(Y([(20,76),(13,82),(9,94),(7,108),(10,118),(19,118),(24,94)]),fill=C['o']); d.polygon(Y([(20,78),(14,83),(10,95),(8,108),(11,117),(18,117),(23,94)]),fill=C['bd' if lado else 'b']); continue
+        X=lambda pts: [((95-x if lado else x)+(-1 if lado else 1)*max(0,y-100)/43*(cot/45*5+desce*.45),y+max(0,min(1,(y-80)/40))*desce-max(0,y-104)/39*min(cot,45)/45*13) for x,y in pts]
         d.polygon(X([(20,76),(13,82),(9,94),(6,110),(6,130),(18,130),(20,110),(24,94)]),fill=C['o'])
         caixa=X([(6,128),(18,143)]); xs=sorted(q[0] for q in caixa); d.ellipse((xs[0],caixa[0][1],xs[1],caixa[1][1]),fill=C['o']); d.ellipse((xs[0]+1,caixa[0][1]+1,xs[1]-1,caixa[1][1]-1),fill=C['sh' if lado else 's'])
         d.polygon(X([(20,78),(14,83),(10,95),(7,110),(7,130),(17,130),(19,110),(23,94)]),fill=C['bd' if lado else 'b'])

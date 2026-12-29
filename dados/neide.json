@@ -32,7 +32,8 @@
     "Prova do laço": "Negativa: 3 petéquias no quadrado.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
-    "Garganta": "Rosada, sem placas. Úvula no meio."
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Sente tontura ao se levantar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -120,6 +121,9 @@
       "Objetivo"
     ],
     "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Marcha": [
       "Objetivo"
     ],
     "Coluna": [
@@ -827,7 +831,13 @@
           "Estado geral": "Bom estado geral, ainda pálida. Orientada.",
           "Mucosas": "Descoradas +/4.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 82 bpm.",
-          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "andar": {
+          "vel": 0.88,
+          "tonteia": 0,
+          "folego": 0
         },
         "braco": {
           "som": 1
@@ -835,11 +845,6 @@
         "coracao": {
           "ritmo": "regular",
           "achados": []
-        },
-        "andar": {
-          "vel": 0.88,
-          "tonteia": 0,
-          "folego": 0
         }
       },
       {
@@ -990,6 +995,11 @@
           "Ausculta cardíaca": "Ritmo regular em 2 tempos. Sopro suave e curto no meio da sístole, no segundo espaço à esquerda. FC 90 bpm.",
           "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente."
         },
+        "andar": {
+          "vel": 0.72,
+          "tonteia": 0.8,
+          "folego": 4.5
+        },
         "braco": {
           "som": 0.8
         },
@@ -1001,11 +1011,6 @@
               "grau": 1
             }
           ]
-        },
-        "andar": {
-          "vel": 0.72,
-          "tonteia": 0.8,
-          "folego": 4.5
         }
       },
       {
@@ -1095,10 +1100,16 @@
           "Estado geral": "Bom estado geral. Orientada.",
           "Mucosas": "Coradas.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
-          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
         },
         "exames": {
           "Hemograma": "hemoglobina 11,4 g/dL (referência 12 a 16)."
+        },
+        "andar": {
+          "vel": 1,
+          "tonteia": 0,
+          "folego": 0
         },
         "braco": {
           "som": 1
@@ -1106,11 +1117,6 @@
         "coracao": {
           "ritmo": "regular",
           "achados": []
-        },
-        "andar": {
-          "vel": 1,
-          "tonteia": 0,
-          "folego": 0
         }
       }
     ],
@@ -1163,6 +1169,11 @@
     "pele": "7b5140",
     "sapato": "6d4a55"
   },
+  "andar": {
+    "vel": 0.62,
+    "tonteia": 1.6,
+    "folego": 2.6
+  },
   "braco": {
     "circunferencia": 32,
     "som": 0.35
@@ -1187,10 +1198,5 @@
       "defesa": false,
       "solta": "não piora"
     }
-  ],
-  "andar": {
-    "vel": 0.62,
-    "tonteia": 1.6,
-    "folego": 2.6
-  }
+  ]
 }

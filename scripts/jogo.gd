@@ -9,7 +9,7 @@ const DICAS := {
 const EXAMES_NA_MACA := {"Ausculta cardíaca": "ausculta", "Ausculta pulmonar": "torax", "Abdome": "abdome",
 	"Pernas": "pernas", "Medida das panturrilhas": "pernas", "Pulsos dos pés": "pernas",
 	"Veias do pescoço": "pescoco", "Pulso do pescoço": "pescoco", "Traqueia e pescoço": "pescoco", "Pescoço e axilas": "pescoco", "Pescoço": "pescoco",
-	"Garganta": "garganta", "Garganta e nariz": "garganta", "Boca e pescoço": "garganta"} # exame: a tela em que se faz
+	"Garganta": "garganta", "Garganta e nariz": "garganta", "Boca e pescoço": "garganta", "Marcha": "marcha"} # exame: a tela em que se faz
 const PRECISA_DE_GENTE := ["papel", "esfigmo", "estetoscopio", "balanca", "maca"]
 const TELAS := {"Agenda": "agenda", "Prontuário": "prontuario", "Exames": "exames", "Diagnóstico": "conduta", "Plano": "conduta", "Devolutiva": "devolutiva"}
 const TECLAS := {KEY_W: Vector2(0, -1), KEY_UP: Vector2(0, -1), KEY_S: Vector2(0, 1), KEY_DOWN: Vector2(0, 1),
@@ -667,6 +667,8 @@ func usar(nome: String) -> void:
 func _examinar() -> void:
 	_abrir_lista("Exame físico e escalas", ficha.caso.exame, "Vai para os achados do prontuário. As escalas demoram mais.", true, ficha.caso.get("exame_depois", {}))
 	for e: String in EXAMES_NA_MACA: # estes se fazem com as mãos e o ouvido
+		if e == Marcha.MARCHA and ficha.caso.has("na_cadeira"): # quem mal se aguenta sentado não anda para ser visto
+			continue
 		painel.telas[e] = func() -> void:
 			_fechar_painel()
 			_examinar_em(e)
@@ -697,10 +699,18 @@ func _pular_a_maca() -> void:
 	_transicao("", _voltar_da_maca if sala.maca.etapa > Maca.EXAMINA else sala.maca.deitar_ja, 0.3)
 
 func _examinar_em(e: String) -> void:
-	if sala.maca == null and not ficha.caso.has("na_cadeira"):
+	if e == Marcha.MARCHA: # em pé, no corredor
+		_abrir_marcha()
+	elif sala.maca == null and not ficha.caso.has("na_cadeira"):
 		_deitar(_abrir_exame.bind(e))
 	else:
 		_abrir_exame(e)
+
+func _abrir_marcha(treino := {}, f := ficha) -> void:
+	var p: Painel = load("res://scripts/painel_marcha.gd").new()
+	p.sala = sala
+	p.treino = treino
+	_abrir(p, f)
 
 func _abrir_exame(e: String) -> void:
 	var p: Painel = load("res://scripts/painel_%s.gd" % EXAMES_NA_MACA[e]).new()
@@ -721,6 +731,12 @@ func _abrir_exame(e: String) -> void:
 
 func treinar_ausculta(qual: String) -> void: # fora de consulta; vazio sorteia sem dizer o nome
 	var som := TesteRapido.som_de_treino(qual)
+	if som.has("andar"):
+		som.pediu_outro = func() -> void:
+			_fechar_painel()
+			treinar_ausculta(qual if qual == "" else TesteRapido.som_seguinte(qual))
+		_abrir_marcha(som, TesteRapido.coracao_de_treino(agenda.raiz + "/treino"))
+		return
 	var p: Painel = load("res://scripts/painel_%s.gd" % ("torax" if som.has("torax") else "abdome" if som.has("abdome") else "pernas" if som.has("pernas") else "pescoco" if som.has("pescoco") else "garganta" if som.has("boca") else "ausculta")).new()
 	var f := TesteRapido.coracao_de_treino(agenda.raiz + "/treino")
 	p.treino = som

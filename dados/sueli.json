@@ -28,6 +28,7 @@
     "Ausculta pulmonar": "Assobio fino no fim da saída do ar, dos dois lados. Soprando com força, aumenta. Batida clara.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Temperatura e SpO2": "Temperatura 36,5 °C. FR 18 irpm. Saturação 97% em ar ambiente.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -78,6 +79,9 @@
       "Objetivo"
     ],
     "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
       "Objetivo"
     ],
     "Abdome": [

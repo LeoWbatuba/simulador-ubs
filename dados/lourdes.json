@@ -126,6 +126,9 @@
     ],
     "Garganta e nariz": [
       "Inspeção"
+    ],
+    "Marcha": [
+      "Inspeção"
     ]
   },
   "criticas": {
@@ -150,7 +153,8 @@
     "Epworth": "6 de 24.",
     "Mini-Exame": "24 de 30, com quatro anos de estudo. Diz \"não sei\" antes de tentar e acerta quando recebe uma pista.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
-    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços."
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Marcha": "Sente tontura ao se levantar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade."
   },
   "exames": {
     "Sódio": "134 mEq/L (referência 135 a 145).",
@@ -1979,6 +1983,10 @@
           "PHQ-9": "15 de 27.",
           "Mini-Exame": "22 de 30."
         },
+        "andar": {
+          "vel": 0.65,
+          "tonteia": 1.8
+        },
         "abdome": [
           {
             "ponto": "geral",
@@ -2012,11 +2020,7 @@
             "dor": 1,
             "defesa": false
           }
-        ],
-        "andar": {
-          "vel": 0.65,
-          "tonteia": 1.8
-        }
+        ]
       },
       {
         "nome": "confusa",
@@ -2178,7 +2182,8 @@
           "Estado geral": "Sonolenta, desorientada no tempo e no espaço.",
           "Neurológico": "Sem sinais focais. Não colabora com o resto.",
           "PHQ-9": "Não se aplica: está confusa.",
-          "Mini-Exame": "Não se aplica em confusão aguda."
+          "Mini-Exame": "Não se aplica em confusão aguda.",
+          "Marcha": "Sente tontura ao se levantar. Passo lento, com o tronco que oscila. Os braços balançam dos dois lados. Vira sem dificuldade."
         },
         "andar": {
           "vel": 0.55,
@@ -2356,7 +2361,8 @@
           "PA em pé": "128/78 mmHg, sem tontura.",
           "Mucosas": "Coradas, boca menos seca.",
           "PHQ-9": "15 de 27.",
-          "Mini-Exame": "24 de 30."
+          "Mini-Exame": "24 de 30.",
+          "Marcha": "Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade."
         },
         "andar": {
           "tonteia": 0
@@ -2531,7 +2537,8 @@
           "PA em pé": "128/76 mmHg, sem tontura.",
           "Estado geral": "Sorri, roupa ajustada. Orientada.",
           "PHQ-9": "8 de 27.",
-          "Mini-Exame": "27 de 30."
+          "Mini-Exame": "27 de 30.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
         },
         "andar": {
           "vel": 0.85,
@@ -2895,7 +2902,8 @@
           "PA em pé": "126/76 mmHg, sem tontura.",
           "Mucosas": "Coradas, boca menos seca.",
           "PHQ-9": "16 de 27.",
-          "Mini-Exame": "25 de 30."
+          "Mini-Exame": "25 de 30.",
+          "Marcha": "Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade."
         },
         "andar": {
           "tonteia": 0
@@ -3082,6 +3090,11 @@
       }
     ]
   },
+  "andar": {
+    "vel": 0.72,
+    "levanta": 1.0,
+    "tonteia": 1.4
+  },
   "braco": {
     "circunferencia": 26
   },
@@ -3123,10 +3136,5 @@
       "percussao": "timpanico_alto",
       "dor": 0
     }
-  ],
-  "andar": {
-    "vel": 0.72,
-    "levanta": 1.0,
-    "tonteia": 1.4
-  }
+  ]
 }

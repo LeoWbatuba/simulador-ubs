@@ -19,6 +19,7 @@ PEDESTRES={
  'rua_4': dict(aparencia=dict(calca='2f3550',sapato='2b2838'),andar=[0.95, 1.1],cabelo='chanel',roupa='social',cor=dict(s='e8bfa0',sl='f5d6bc',sh='c4937a',sd='9f6f5c',ch='dd9384',h='7a3b2a',hl='a05a40',hd='54261c',g='a05a40',b='7d5a9c',bl='a07fc0',bd='5d4180',bo='3b2a55',lip='b5615c',lipd='854441')),
  'rua_5': dict(aparencia=dict(calca='6a7590',sapato='2b2838'),andar=[0.8],cabelo='raspado',homem=True,barba=True,roupa='camiseta',cor=dict(s='7b5140',sl='946655',sh='5f3d32',sd='482d26',ch='80564a',h='2c2027',hl='4a3a42',hd='1f161b',g='4a3a42',b='d1495b',bl='e58fa0',bd='a3344e',bo='5f1d28',lip='7a3d3c',lipd='54272a')),
 }
+ANDADOR=dict(aparencia=dict(calca='39405a',sapato='b8835c'),baixo='bermuda',calcado='descalco',cabelo='curto',homem=True,roupa='camiseta',cor=dict(s='b8835c',sl='cf9d75',sh='936347',sd='754c38',ch='bb765c',h='33262a',hl='57434a',hd='231a1e',g='57434a',b='f2c14e',bl='f7d98a',bd='d1933f',bo='7d5a1d',lip='99594a',lipd='6b3a33'))
 CURTOS=('curto','cheio','raspado','calvo','bone','palha','franja')
 def contorno(im,cor): # um ponto em volta do que está pintado
     a=im.getchannel('A').point(lambda v: 255 if v else 0); w,h=im.size; m=Image.new('L',(w,h))
@@ -104,8 +105,8 @@ def costas(p,passo=0,sentado=False,um_braco=False): # um_braco: deitado de lado,
         t=T(); t.E(14,14,82,30,'cap'); t.P([(34,24),(62,24),(66,29),(30,29)],'capd'); t.em(tela); t=T(); t.P([(33,22),(34,10),(40,4),(56,4),(62,10),(63,22)],'cap'); t.P([(55,4),(62,10),(63,22),(57,22)],'capd'); t.R(33,15,63,20,'fita'); t.em(tela)
     if cab=='lenco': t=T(); t.P([(40,38),(56,38),(54,46),(42,46)],'lk'); t.P([(44,45),(36,58),(42,60),(48,47)],'lkd'); t.P([(50,45),(60,57),(54,60),(47,47)],'lk'); t.em(tela)
     return tela
-def braco(p,angulo): # de lado, preso no ombro; o cotovelo dobra um pouco e mais quando o braço vai à frente
-    a=math.radians(angulo); f=a+math.radians(10+max(angulo,0)*.7); o=(46,80); c=(o[0]+27*math.sin(a),o[1]+27*math.cos(a)); m=(c[0]+26*math.sin(f),c[1]+26*math.cos(f))
+def braco(p,angulo,cot=0): # de lado, preso no ombro; o cotovelo dobra um pouco e mais quando o braço vai à frente; cot: quanto a mais ele fica dobrado
+    a=math.radians(angulo); f=a+math.radians(10+cot+max(angulo,0)*.7); o=(46,80); c=(o[0]+27*math.sin(a),o[1]+27*math.cos(a)); m=(c[0]+26*math.sin(f),c[1]+26*math.cos(f))
     t=T(); mao=(m[0]+5*math.sin(f),m[1]+5*math.cos(f)); t.E(mao[0]-5,mao[1]-6,mao[0]+5,mao[1]+6,'s')
     membro(t,o,c,7.5,6.8,'b','bd','bl'); t.E(o[0]-7,o[1]-8,o[0]+7,o[1]+6,'b'); t.E(c[0]-6.5,c[1]-6.5,c[0]+6.5,c[1]+6.5,'b'); membro(t,c,m,6.6,5.4,*(('s','sh','sl') if p.get('roupa')=='avental' else ('b','bd','bl')))
     if p.get('roupa')=='avental': membro(t,o,corta(o,c,1.02),7.6,7.6,'b','bd','bl'); return t
@@ -120,9 +121,9 @@ def braco_no_colo(p):
     return t
 def braco_no_rosto(p):
     t=T(); t.P([(39,78),(46,72),(53,80),(56,98),(60,72),(67,74),(64,108),(54,112),(42,104)],'b'); t.P([(39,78),(42,76),(45,102),(54,112),(42,104)],'bd'); t.P([(60,72),(58,52),(63,46),(68,50),(68,74)],'s'); t.L([(61,52),(62,60)],'sh'); return t
-def lado(p,angulo=0,sentado=False,de_la=None): # olhando para a direita; devolve o braço de lá e o resto
+def lado(p,angulo=0,sentado=False,de_la=None,cot=(0,0)): # olhando para a direita; devolve o braço de lá e o resto
     atras=nova(); tela=nova(); cab=p.get('cabelo','coque'); r=p.get('roupa'); homem=p.get('homem',False)
-    if not sentado and not p.get('mao_no_rosto'): braco(p,-angulo if de_la is None else de_la).em(atras)
+    if not sentado and not p.get('mao_no_rosto'): braco(p,-angulo if de_la is None else de_la,cot[1]).em(atras)
     b=5 if p.get('largo') else 0
     t=T(); t.P([(41,64),(34,70),(28,80),(26,96),(29,112),(29,133),(66+b//2,133),(68+b,114),(68+b,100),(66,84),(60,71),(54,65)],'b')
     t.P([(41,64),(34,70),(28,80),(26,96),(29,112),(29,133),(38,133),(37,100),(40,76)],'bd'); t.P([(58,71),(64,84),(66+b,100),(62,100),(56,80)],'bl')
@@ -182,7 +183,7 @@ def lado(p,angulo=0,sentado=False,de_la=None): # olhando para a direita; devolve
     q=Risco(tela)
     if p.get('oculos'): q.rounded_rectangle((57,30,66,39),2,outline=C['ocu']); q.line([(56,33),(46,34)],fill=C['ocu'])
     if not homem and not p.get('sem_joias') and cab not in ('chanel','solto','trancas'): q.rectangle((46,43,47,44),fill=C['gold'])
-    (braco_no_rosto(p) if p.get('mao_no_rosto') else braco_no_colo(p) if sentado else braco(p,angulo)).em(tela)
+    (braco_no_rosto(p) if p.get('mao_no_rosto') else braco_no_colo(p) if sentado else braco(p,angulo,cot[0])).em(tela)
     return atras,tela
 # ---------------------------------------------------------------- pernas
 CW,CH,CHAO,MEIO=144,276,253,72 # o quadro, a linha do chão e o centro
@@ -226,13 +227,19 @@ def saia_de_lado(tela,p,q,pernas,sentado): # pernas: (joelho, tornozelo) de cada
     t.L([(x0,y),(x1,y)],'kdd'); t.em(tela)
 def passo_do_pe(f): # f: 0 é o calcanhar tocando o chão; devolve avanço, altura e giro do pé
     T_=[(1,1,14),(.5,0,0),(0,0,0),(-.5,0,0),(-1,5,-18),(-.72,13,-38),(.1,13,-8),(.8,7,10)]; return T_[round(f*8)%8]
-def andar(k,S,manca): # quadro k de 8: quadril e as duas pernas (a boa e a que dói) vistas de lado, com o quadril em x=0
+# O que o campo "andar" muda no desenho, além do tamanho do passo e de mancar. Os pares são (direita, esquerda) da pessoa; ceifa e caido são da perna direita.
+JEITO=('para','passo','bracos','cotovelo','tronco','joelhos','pende','base','oscila','ceifa','caido','raspa')
+CAIDO=[(.9,4,-16),(.5,0,0),(0,0,0),(-.5,0,0),(-1,5,-18),(-.72,18,-40),(.1,28,-40),(.8,17,-34)] # a ponta do pé não sobe: o joelho sobe por ela
+CEIFA=[(.8,0,-6),(.45,0,0),(0,0,0),(-.45,0,0),(-.8,2,-16),(-.55,4,-22),(.1,5,-20),(.65,3,-14)] # a perna vai dura, e quem dá a volta é o quadril
+def andar(k,S,manca,j={}): # quadro k de 8: quadril e as duas pernas (a boa e a que dói) vistas de lado, com o quadril em x=0
     alto=-3.5 if k%4==0 else -1.5 if k%2 else 0; h=108.5+alto-(4*manca if k in (5,6,7) else 0)+(2*manca if k in (1,2,3) else 0)
     r=[]
     for i,f in enumerate((k/8,k/8+.5)):
         x,y,g=passo_do_pe(f%1); m=manca*i; e=min(S/38,1.1)
-        r.append((x*S,-(y*(1-.55*m)*(.45+.55*e)),g*(1-.7*m)*(.4+.6*e)))
-    return h,r
+        especial=CAIDO if j.get('caido') and i else CEIFA if j.get('ceifa') and i else None; rz=j.get('raspa',(0,0))[1-i]
+        if especial: x,y,g=especial[round(f*8)%8]; r.append((x*S,-y,g))
+        else: r.append((x*S,-(y*(1-.55*m)*(.45+.55*e)*(1-.8*rz)),g*(1-.7*m)*(.4+.6*e)*(1-.7*rz)))
+    return h-7*j.get('joelhos',0),r
 def alarga(im,k): # tipo físico: repete ou tira colunas do tronco, sem mexer na cabeça
     if not k: return im
     w,h=im.size; o=im.copy(); y0=70; x0,x1=MEIO-18,MEIO+18; corpo=im.crop((0,y0,w,h)); q=Image.new('RGBA',(w,h-y0)); n=abs(k)
@@ -253,19 +260,20 @@ def tomba(im,graus,base=131): # inclina sem girar os pontos: cada linha escorreg
 def quadro(): return Image.new('RGBA',(CW,CH))
 def no_quadro(im,y,x=0): # o tronco, com a barra da roupa na altura do quadril
     q=quadro(); q.paste(im,(MEIO-48+x,round(y)-131)); return q
-def de_lado(p,h,pes,angulo=0,de_la=None,inclina=0,sentado=False,qx=0,troca=False): # pes: boa e a que dói; troca: a que dói é a de lá
-    tela=quadro(); q=(MEIO+qx,CHAO-PE-h); atras,frente=lado(p,angulo,sentado,de_la); inc=inclina+p.get('inclina',0)
-    y=q[1]+5; X=lambda im: tomba(no_quadro(im,y,qx),inc,round(y))
+def de_lado(p,h,pes,angulo=0,de_la=None,inclina=0,sentado=False,qx=0,troca=False,cot=(0,0),gira=False): # pes: boa e a que dói; troca: a que dói é a de lá; gira: inclina o desenho antes de pintar, sem serrilhar (não serve para roupa estampada)
+    tela=quadro(); q=(MEIO+qx,CHAO-PE-h); inc=inclina+p.get('inclina',0); y=q[1]+5; gira=gira and p.get('roupa') not in ('xadrez','time') and not p.get('manchas')
+    if gira: T.giro=(-inc,(48,131),(MEIO+qx,round(y)),(CW,CH))
+    atras,frente=lado(p,angulo,sentado,de_la,cot); T.giro=None; X=(lambda im: im) if gira else lambda im: tomba(no_quadro(im,y,qx),inc,round(y))
     tela.alpha_composite(X(atras)); ordem=[pes[1],pes[0]] if troca else pes; js=[]
     for i,(x,alto,giro) in enumerate(ordem): a=(MEIO+x,CHAO-PE+alto); js.append((perna_de_lado(tela,p,q,a,giro,i==0),a))
     if p.get('baixo')=='saia': saia_de_lado(tela,p,q,js,sentado)
     tela.alpha_composite(X(frente)); return tela
-def de_frente(p,tronco,h,pes,c=.2,encurta=0,inclina=0,costas=False,abre=0,sentado=False): # c: quanto o que está à frente desce no desenho, por ser visto de cima
+def de_frente(p,tronco,h,pes,c=.2,encurta=0,inclina=0,costas=False,abre=0,sentado=False,base=0,volta=0): # base: pés afastados; volta: a perna que ceifa vai por fora; c: quanto o que está à frente desce no desenho, por ser visto de cima
     tela=quadro(); tam=(CW,CH); v=p.get('baixo','calca'); g=p.get('_k',0); sinal=-1 if costas else 1; q=(0,CHAO-PE-h); ps=[]
     for i,(x,alto,giro) in enumerate(pes):
         a=(x,CHAO-PE+alto); j=dobra(q,a); e=(1 if i==0 else -1)*sinal # de frente, a perna esquerda fica à direita do desenho
         Y=lambda pt: pt[1]+c*pt[0]*sinal
-        ps.append((x*sinal,dict(q=(MEIO+e*(13+g*.6),Y(q)),j=(MEIO+e*(12+g*.5+(4 if sentado else 0)),Y(j)),a=(MEIO+e*(10+g*.4+(2 if sentado else 0)+abre*(i==1)*(alto<-3)),Y(a)),giro=giro,frente=j[0]*sinal)))
+        ps.append((x*sinal,dict(q=(MEIO+e*(13+g*.6),Y(q)),j=(MEIO+e*(12+g*.5+(4 if sentado else 0)),Y(j)),a=(MEIO+e*(10+g*.4+(2 if sentado else 0)+abre*(i==1)*(alto<-3)+base+volta*(i==1)),Y(a)),giro=giro,frente=j[0]*sinal)))
     for _,d in sorted(ps,key=lambda t:t[0]):
         q_,j,a=d['q'],d['j'],d['a']; longe=d is not sorted(ps,key=lambda t:t[0])[-1][1] and not sentado; c1,c2,c3=('kd','kdd',None) if longe and abs(ps[0][0]-ps[1][0])>8 else ('k','kd','kl'); s1,s2=('sh','sd') if c1=='kd' else ('s','sh')
         # calçado: visto pela ponta, ou pelo calcanhar
@@ -304,10 +312,26 @@ def no_colo(p,expr,pisca): # o retrato, com os cotovelos arredondados para não 
     for x in (0,1):
         X=lambda pts: [(95-a if x else a,b) for a,b in pts]; d.polygon(X([(0,117),(8,122),(15,128),(24,131),(24,132),(0,132)]),fill=0)
     im.putalpha(ImageChops.multiply(im.getchannel('A'),m)); o=Image.new('RGBA',im.size); o.alpha_composite(contorno(im,C['o'])); o.alpha_composite(im); return o
-def caminhadas(casos): # as que a pessoa usa, no caso e nos retornos: (meio passo em pontos, quanto manca)
-    r=set()
-    for a in casos: v=a.get('vel',1); r.add((round(max(16,min(43,38*(.42+.58*v)))/3)*3,round(a.get('manca',0)*2)/2))
-    return sorted(r,key=lambda x:(x[1],-x[0]))
+def pausa(p,como): # o que a pessoa faz quando para no caminho, na mesma ordem de parada(): em pé, com a mão na coxa direita, ou curvada, com as duas mãos nas coxas
+    r=[]; um=como=='perna'; h,pes,qx,inc=(109,[(4,0,0),(-5,-1,-12)],-3,12) if um else (99,[(6,0,0),(-2,0,0)],-22,36)
+    for t in (0,1):
+        fr=frame(p,'neutro' if um else 'baixo',False,pe=((5+t*2,0),(0,0)) if um else ((4,15),(4,15))); a,b=(inc+14+t*4,inc-4) if um else (inc-14,inc-16); y=dict(encurta=5 if um else 18+t)
+        r+=[de_frente(p,fr,h,pes,**y),de_lado(p,h-t*(not um),pes,a,b,inc,qx=qx,gira=True),de_frente(p,costas(p,((0,0),(5+t*2,0)) if um else ((4,15),(4,15))),h,pes,costas=True,**y),de_lado(p,h-t*(not um),pes,b,a,inc,qx=qx,troca=True,gira=True)]
+    return r
+def caminhadas(casos): # as que a pessoa usa, no caso e nos retornos: (meio passo em pontos, quanto manca, o resto do jeito)
+    r={}
+    for a in casos:
+        v=a.get('vel',1); j={k:a[k] for k in JEITO if a.get(k)}; S=round(38*a['passo']) if 'passo' in a else round(max(16,min(43,38*(.42+.58*v)))/3)*3
+        r[(S,round(a.get('manca',0)*2)/2,json.dumps(j,sort_keys=True))]=j
+    return [(S,m,j) for (S,m,_),j in sorted(r.items(),key=lambda x:(x[0][2]!='{}',x[0][1],-x[0][0],x[0][2]))]
+def antebraco(p,im,lado_): # dobrado na frente do corpo, visto de frente; lado_: 0 é a esquerda do desenho
+    t=T(im.size); X=lambda q: (95-q[0],q[1]) if lado_ else q; curta=C.get('curta'); m=X((44,113)); t.E(m[0]-5,m[1]-5,m[0]+6,m[1]+5,'sh' if lado_ else 's'); membro(t,X((13,112)),X((40,112)),5.5,5,*(('s','sh','sl') if curta else ('b','bd','bl'))); t.E(X((13,112))[0]-6,106,X((13,112))[0]+6,118,'bd' if lado_ else 'b'); t.em(im); return im
+def parada(p,j): # em pé, com a postura de quem anda assim: de frente, de lado (vê-se a direita), de costas, de lado (vê-se a esquerda); depois os mesmos com a mão que treme um ponto fora do lugar
+    (bd,be),(cd,ce)=j.get('bracos',(1,1)),j.get('cotovelo',(0,0)); tr=j.get('tronco',0); b=j.get('base',0); h=111-7*j.get('joelhos',0); pes=[(2,0,0),(-2,0,0)]; r=[]
+    for t in (0,1):
+        fr=frame(p,'neutro',False,pe=((t*2,cd),(0,ce))); [antebraco(p,fr,i) for i,c in enumerate((cd,ce)) if c>60]
+        r+=[de_frente(p,fr,h,pes,encurta=tr*.6,base=b),de_lado(p,h,pes,2+t*4,2,tr,cot=(cd,ce),gira=True),de_frente(p,costas(p,((0,ce),(t*2,cd))),h,pes,encurta=tr*.6,costas=True,base=b),de_lado(p,h,pes,2,2+t*4,tr,cot=(ce,cd),troca=True,gira=True)]
+    return r
 def respira(im,y): # o peito sobe um ponto e a cintura fica onde está
     o=im.copy(); y=round(y); o.paste(Image.new('RGBA',(CW,y)),(0,0)); o.paste(im.crop((0,1,CW,y)),(0,0)); o.paste(im.crop((0,y-1,CW,y)),(0,y-1)); return o
 SENTA=(64,[(44,0,0),(41,0,0)]); LEVANTA=[(70,[(38,0,0),(34,0,0)],19,.38,16,-6),(86,[(14,0,0),(4,0,0)],15,.3,12,-8),(104,[(3,0,0),(-12,0,0)],8,.2,6,-1)]
@@ -318,24 +342,39 @@ def folha(p,ap,andares):
     l=[l[0],[respira(q,155 if k<7 else 105) for k,q in enumerate(l[0])],l[1],[respira(q,105) for q in l[1]]]
     l.append([de_frente(p,no_colo(p,'neutro',False) if i==0 else pe(),h,ps,c=c,encurta=e,sentado=i==0) for i,(h,ps,inc,c,e,qx) in enumerate(LEVANTA)]+[de_lado(p,h,ps,20-6*i,14-4*i,inc,sentado=False,qx=qx) for i,(h,ps,inc,c,e,qx) in enumerate(LEVANTA)])
     l.append([de_frente(p,costas(p),h,ps,c=.1,encurta=e,costas=True) for h,ps,inc,c,e,qx in LEVANTA]); info=[]
-    for S,m in caminhadas(andares):
+    for S,m,j in caminhadas(andares):
         info.append(dict(passo=S,manca=m,linha=len(l),volta=round(4*S*METRO,3))); ang=lambda k: 24*S/38*math.cos(k*math.pi/4); fr=[];co=[];la=[];lb=[]
+        if j:
+            info[-1]['jeito']=j; (bd,be),(cd,ce)=j.get('bracos',(1,1)),j.get('cotovelo',(0,0)); tr=j.get('tronco',0); S2=max(S,24) # quem anda curto por outro motivo ainda balança os braços
+            for k in range(8):
+                h,ps=andar(k,S,m,j); no_apoio={4:.4,5:1,6:1,7:1,0:.4}.get(k,0); pende=no_apoio*(5.5*m+j.get('pende',0))-(1.5*m if k in (1,2,3) else 0)+j.get('oscila',0)*math.cos((k-1)*math.pi/4); onda=math.cos(k*math.pi/4)*S2/38
+                gira=j.get('ceifa',0)*{1:7,2:17,3:13,4:4}.get(k,0); d,e=(7*onda*bd,cd),(-7*onda*be,ce); tb=dict(encurta=tr*.6,base=j.get('base',0),volta=gira,abre=5*m) # na metade em que a direita vai à frente, k de 1 a 4
+                q=frame(p,'neutro',False,pe=(d,e)); [antebraco(p,q,i) for i,c in enumerate((cd,ce)) if c>60]
+                fr.append(de_frente(p,q,h,ps,inclina=-pende*.8,**tb)); co.append(de_frente(p,costas(p,((-e[0],ce),(-d[0],cd))),h,ps,inclina=pende*.8,costas=True,**tb))
+                AD,AE=24*onda*bd+(14 if cd>60 else 0),-24*onda*be; inc=2+4*m+tr
+                la.append(de_lado(p,h,ps,AD,AE,inc,cot=(cd,ce),gira=True)); lb.append(de_lado(p,h,ps,AE,AD,inc,cot=(ce,cd),troca=True,gira=True))
+            info[-1]['parada']=len(l)+4; l+=[fr,co,la,lb,parada(p,j)]
+            if j.get('para'): info[-1]['pausa']=len(l); l.append(pausa(p,j['para']))
+            continue
         for k in range(8):
-            h,ps=andar(k,S,m); lado_=(5.5*m if k in (5,6,7) else -1.5*m if k in (1,2,3) else 0); b=round(4*S/38*math.cos(k*math.pi/4)) # os braços vão ao contrário das pernas
-            fr.append(de_frente(p,pe(b),h,ps,inclina=-lado_*.8,abre=5*m)); co.append(de_frente(p,costas(p,-b),h,ps,inclina=lado_*.8,costas=True,abre=5*m))
+            h,ps=andar(k,S,m); lado_=(5.5*m if k in (5,6,7) else -1.5*m if k in (1,2,3) else 0); b=round(7*S/38*math.cos(k*math.pi/4)) # os braços vão ao contrário das pernas
+            fr.append(de_frente(p,pe(b),h,ps,inclina=-lado_*.8,abre=5*m)); co.append(de_frente(p,costas(p,b),h,ps,inclina=lado_*.8,costas=True,abre=5*m))
             la.append(de_lado(p,h,ps,ang(k),-ang(k),2+4*m)); lb.append(de_lado(p,h,ps,-ang(k),ang(k),2+4*m,troca=True))
         l+=[fr,co,la]+([lb] if m else [])
     f=Image.new('RGBA',(CW*8,CH*len(l)))
     for i,x in enumerate(l):
         for k,q in enumerate(x): f.paste(q,(CW*k,CH*i))
     return f,info
-def acha(d): # todos os campos "andar" do caso, somados ao de base como o jogo faz
-    base=d.get('andar',{}); return [base]+[{**base,**v['andar']} for v in d['retorno']['versoes'] if 'andar' in v]
+def acha(d): # todos os campos "andar" do caso, somados ao de base como o jogo faz; "muda" é o jeito de uma parte do caminho
+    base=d.get('andar',{}); t=[base]+[{**base,**v['andar']} for v in d['retorno']['versoes'] if 'andar' in v]; return t+[{**a,**a['muda']} for a in t if 'muda' in a]
+def andadores(): # um corpo só, de bermuda e descalço, para mostrar cada marcha no treino
+    c=os.path.join(CASOS,'marcha.json')
+    return {'marcha_'+m['id']:dict(ANDADOR,andar=[m['andar']]) for m in json.load(open(c,encoding='utf-8'))['treino']} if os.path.exists(c) else {}
 if __name__=='__main__':
     os.makedirs(ARTE,exist_ok=True); J=os.path.join(ARTE,'corpos.json'); info=json.load(open(J,encoding='utf-8')) if os.path.exists(J) else {}; so=sys.argv[1:]
-    for n,p in {**PESSOAS,**EQUIPE,**PEDESTRES}.items():
+    for n,p in {**PESSOAS,**EQUIPE,**PEDESTRES,**andadores()}.items():
         if so and n not in so: continue
-        c=os.path.join(CASOS,n+'.json'); d=json.load(open(c,encoding='utf-8')) if os.path.exists(c) else dict(aparencia=p.get('aparencia'),retorno=dict(versoes=[dict(andar=dict(vel=v)) for v in p.get('andar',[])]))
+        c=os.path.join(CASOS,n+'.json'); d=json.load(open(c,encoding='utf-8')) if os.path.exists(c) else dict(aparencia=p.get('aparencia'),andar=p['andar'][0] if n.startswith('marcha_') else {},retorno=dict(versoes=[dict(andar=dict(vel=v)) for v in p.get('andar',[]) if not isinstance(v,dict)]))
         if not d['aparencia']: continue
         f,info[n]=folha(p,d['aparencia'],acha(d)); f.save(os.path.join(ARTE,n+'.png'))
     json.dump(info,open(J,'w',encoding='utf-8',newline='\n'),indent=1)

@@ -32,7 +32,8 @@
     "Exame íntimo": "Explicado e aceito, com acompanhante. Sem sangramento agora. O resto fica para o hospital.",
     "Urina, testada na hora": "Fita sem alterações. Teste de gravidez positivo.",
     "Temperatura e SpO2": "Temperatura 36,6 °C. FR 18 irpm. Saturação 99% em ar ambiente.",
-    "Garganta": "Rosada, sem placas. Úvula no meio."
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -97,6 +98,9 @@
       "Objetivo"
     ],
     "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
       "Objetivo"
     ]
   },

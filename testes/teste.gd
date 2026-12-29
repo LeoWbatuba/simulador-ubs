@@ -352,6 +352,7 @@ func _rodar() -> void:
 	_pernas()
 	_pescocos()
 	_gargantas()
+	_marchas()
 	await _na_maca()
 	await usar("armario")
 	await apertar("Fluoxetina")
@@ -2133,6 +2134,100 @@ func _na_garganta(f: Ficha) -> void: # a luz, o abaixador, a ânsia, o "aaah", a
 	f.achados.assign(f.achados.filter(func(a: String) -> bool: return not a.begins_with("Garganta e nariz: ")))
 	await quadros(3)
 
+func _marchas() -> void: # o mesmo com a marcha, e o texto de Python tem de ser o de quem descreve certo
+	var casos := []
+	var gente := Ficha.ler("res://dados/pacientes.json")
+	for id: String in gente.longos + gente.curtos:
+		var c := Ficha.ler(Agenda.caminho(id))
+		casos.append([id, c.andar, "" if c.has("na_cadeira") else c.exame.get("Marcha", "")])
+		for v: Dictionary in c.retorno.versoes:
+			casos.append([id + "/" + v.nome, c.andar.merged(v.get("andar", {}), true), "" if c.has("na_cadeira") or v.has("na_cadeira") else v.get("exame", {}).get("Marcha", c.exame.get("Marcha", ""))])
+	for t: Dictionary in Ficha.ler("res://dados/marcha.json").treino:
+		casos.append([t.nome, t.andar, ""])
+		var folhas := Corpo.caminhada("marcha_" + t.id, t.andar)
+		if folhas.get("jeito", {}) != Corpo.desenho_de(t.andar) or (t.andar.has("para") and not folhas.has("pausa")):
+			confere("%s: tem a folha do seu jeito" % t.nome, false)
+	var alteradas := 0
+	for c: Array in casos:
+		var v := Marcha.verdade(c[1])
+		var tem := Marcha.alteradas(c[1])
+		alteradas += int(not tem.is_empty())
+		var certa := Marcha.corrigir(v, c[1])
+		if certa.vale < 0.999 or Marcha.em_texto(v).contains("null"):
+			confere("%s: descrição da marcha (%s)" % [c[0], certa], false)
+		if c[2] and c[2] != Marcha.em_texto(v):
+			confere("%s: o texto do caso é o da descrição certa (%s | %s)" % [c[0], c[2], Marcha.em_texto(v)], false)
+		var no_pior: float = Marcha.corrigir(Marcha.normal(), c[1]).vale
+		if (no_pior < 0.85) != not tem.is_empty():
+			confere("%s: dizer que a marcha está normal (%.2f, %s)" % [c[0], no_pior, tem], false)
+	confere("em todas as pessoas, descrever a marcha que há vale tudo (%d, %d alteradas)" % [casos.size(), alteradas], casos.size() > 200 and alteradas > 25)
+	confere("trocar o braço que não balança custa", Marcha.corrigir({"braco_esquerda": "parado", "braco_direita": "balanca"}, {"bracos": [0, 1]}).vale < 0.5)
+	confere("quem tem a perna esquerda doente foge da esquerda", Marcha.verdade({"manca": 1, "doente": "esquerda"}).apoio == "esquerda" and Marcha.verdade({"manca": 1}).apoio == "direita")
+
+func _na_marcha() -> void: # as nove do treino vão, viram e voltam; as que param, param; e a descrição só aceita o que se viu
+	var g: Array = Ficha.ler("res://dados/marcha.json").treino
+	for t: Dictionary in g:
+		if jogo.painel:
+			jogo._fechar_painel()
+		jogo.treinar_ausculta(t.nome)
+		await quadros(3)
+		var p: Painel = jogo.painel
+		var gente: Pessoa = p.corredor.pessoa
+		p._escolher("passo", "normal")
+		var antes: bool = p.descricao.is_empty()
+		p.pedir_que_ande()
+		var fez := {}
+		var q := 0
+		while not p.viu.has("volta") and q < 60 * 60:
+			fez[gente.fazendo] = fez.get(gente.fazendo, 0) + 1
+			q += 1
+			await process_frame
+		var a: Dictionary = t.andar
+		var fotos := {"parkinson_dois": "6m_marcha_curta", "ceifante": "6m_marcha_arco"}
+		if not (antes and p.viu.has("ida") and p.viu.has("volta") and fez.has(Pessoa.HESITA) == (a.has("hesita") or a.has("trava")) and fez.has(Pessoa.VIRA) == a.has("vira") and not fez.has(Pessoa.DESCANSA)):
+			confere("%s: vai, vira e volta (%s, %s)" % [t.nome, fez, p.viu], false)
+		p.pedir_duas_quadras()
+		q = 0
+		while not p.viu.has("quadras") and q < 60 * 60:
+			q += 1
+			if q == 200 and t.id in fotos:
+				await foto(fotos[t.id])
+			await process_frame
+		if (gente.paradas > 0) != a.has("folego"):
+			confere("%s: nas duas quadras, para só quem para (%d)" % [t.nome, gente.paradas], false)
+	confere("as nove marchas do treino vão, viram, voltam e param quando devem", g.size() == 9)
+	jogo.painel.fechar()
+	await quadros(2)
+
+func _na_marcha_do_paciente(f: Ficha) -> void:
+	var guarda: Dictionary = f.caso.andar
+	f.caso.andar = {"vel": 0.7, "manca": 1, "doente": "esquerda"}
+	f.caso.exame["Marcha"] = ""
+	jogo._examinar_em("Marcha")
+	await quadros(3)
+	var p: Painel = jogo.painel
+	confere("a marcha se examina sem ir à maca", p.corredor.pessoa.id == f.caso.id)
+	p.dizer_que_esta_normal()
+	confere("sem ver a pessoa andar, não dá para dizer que a marcha é normal", jogo.painel == p)
+	p.pedir_que_ande()
+	for i in 60 * 40:
+		if not p.viu.has("volta"):
+			await process_frame
+	p._abrir_pagina("descrever")
+	p._escolher("pausa", "nao")
+	confere("sem as duas quadras, não se diz se a pessoa para", not p.descricao.has("pausa"))
+	for par: Array in [["passo", "lento"], ["apoio", "esquerda"], ["braco_direita", "balanca"], ["braco_esquerda", "balanca"], ["virada", "facil"]]:
+		p._escolher(par[0], par[1])
+	await foto("6m_marcha_descrever")
+	p.registrar(p.descricao)
+	await quadros(3)
+	confere("a descrição da marcha vira achado", jogo.painel == null and f.achados.has("Marcha: Passo lento. Apoia pouco a perna esquerda. Os braços balançam dos dois lados. Vira sem dificuldade."))
+	confere("e acertar tudo vale tudo na marcha", f.comparar_descrito("Marcha").vale > 0.99)
+	f.caso.andar = guarda
+	f.descritos.erase("Marcha")
+	f.achados.assign(f.achados.filter(func(a: String) -> bool: return not a.begins_with("Marcha: ")))
+	await quadros(3)
+
 func _no_pescoco(f: Ficha) -> void: # a luz, a cabeceira, a régua, a barriga, o pulso, a traqueia e os caroços
 	var s: Sala = jogo.sala
 	var guarda: Dictionary = f.caso.pescoco
@@ -2260,6 +2355,8 @@ func _na_maca() -> void: # a cena inteira uma vez, a ausculta com o estetoscópi
 	await _nas_pernas(f)
 	await _no_pescoco(f)
 	await _na_garganta(f)
+	await _na_marcha_do_paciente(f)
+	await _na_marcha()
 	jogo.usar("balanca")
 	confere("quem está na maca não se pesa", s.pesagem == null)
 	if jogo.caixa_fala.visible:

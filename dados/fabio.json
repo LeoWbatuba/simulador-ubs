@@ -32,7 +32,8 @@
     "Prova do laço": "Positiva: 24 petéquias no quadrado (a partir de 20).",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
-    "Garganta": "Rosada, sem placas. Úvula no meio."
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -120,6 +121,9 @@
       "Objetivo"
     ],
     "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Marcha": [
       "Objetivo"
     ],
     "Coluna": [
@@ -702,10 +706,15 @@
           "Abdome": "Dor à palpação, fígado a 3 cm do rebordo.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 108 bpm.",
           "Temperatura e SpO2": "Temperatura 36,6 °C. FR 20 irpm. Saturação 97% em ar ambiente.",
+          "Marcha": "Sente tontura ao se levantar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade.",
           "Ausculta pulmonar": "Na base direita quase não se ouve o ar, a batida é surda e a voz mal chega à mão. No resto, limpo."
         },
         "exames": {
           "Hemograma": "hematócrito 51%, plaquetas 48 mil (referência 150 a 450 mil)."
+        },
+        "andar": {
+          "vel": 0.6,
+          "tonteia": 1.6
         },
         "braco": {
           "som": 0.55
@@ -732,11 +741,7 @@
             "dor": 2,
             "defesa": false
           }
-        ],
-        "andar": {
-          "vel": 0.6,
-          "tonteia": 1.6
-        }
+        ]
       },
       {
         "nome": "desidratado",
@@ -853,17 +858,18 @@
         "exame": {
           "Mucosas": "Boca seca.",
           "Temperatura e SpO2": "Temperatura 37,6 °C. FR 18 irpm. Saturação 98% em ar ambiente.",
-          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 102 bpm."
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 102 bpm.",
+          "Marcha": "Sente tontura ao se levantar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade."
         },
         "exames": {
           "Hemograma": "hematócrito 48%, plaquetas 104 mil (referência 150 a 450 mil)."
         },
-        "braco": {
-          "som": 0.7
-        },
         "andar": {
           "vel": 0.7,
           "tonteia": 2.2
+        },
+        "braco": {
+          "som": 0.7
         }
       },
       {
@@ -1126,6 +1132,10 @@
     "pele": "edb69b",
     "sapato": "2b2838"
   },
+  "andar": {
+    "vel": 0.78,
+    "levanta": 1.0
+  },
   "braco": {
     "circunferencia": 28
   },
@@ -1137,9 +1147,5 @@
   "pescoco": {},
   "boca": {},
   "torax": [],
-  "abdome": [],
-  "andar": {
-    "vel": 0.78,
-    "levanta": 1.0
-  }
+  "abdome": []
 }
