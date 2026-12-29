@@ -4,6 +4,8 @@ Ninguém aqui se queixa de andar. Os seis trazem um exame de sangue normal e que
 
 Os pacientes são fictícios. Falas, medidas e desfechos foram inventados. Este arquivo revela as respostas.
 
+**Os seis estão no jogo desde 29/12/2026**, em `gerador/caminhada.py`. O texto abaixo é o plano que os originou. O que mudou no caminho está em "Como ficou no jogo", no fim.
+
 ## A ideia que une os seis
 
 A marcha é um exame que a pessoa faz sem saber. Para andar, o cérebro precisa iniciar o movimento, a medula conduzir, o músculo receber sangue e a articulação aceitar o peso. Cada falha deixa um desenho diferente.
@@ -167,7 +169,7 @@ Fuma, tem diabetes e para sempre na mesma distância. O músculo pede mais sangu
 - **Vascular com prioridade:** dor em repouso, ferida ou pele escura. Perna fria e pálida de repente é urgência.
 - **Inadequado:** “evite caminhar”; tratar como varizes.
 - **Perigoso:** meia de compressão. Aqui ela reduz o sangue que já falta.
-- **Retorno, se orientou:** quatro quadras, seis cigarros por dia.
+- **Retorno, se orientou:** três quadras, seis cigarros por dia.
 - **Retorno, se mandou repousar:** uma quadra, e uma ferida no dedo.
 
 ### Judite, 69: o carrinho do mercado
@@ -248,7 +250,29 @@ Gilberto e Armando fazem a mesma coisa: param no mesmo ponto e disfarçam. Um es
 ## O que falta conferir
 
 - A posição da bengala em relação ao lado doente, que não achei no trecho lido da diretriz. Por isso não a incluí para Olavo.
-- O perigo da compressão na doença arterial, a síndrome neuroléptica maligna e o efeito da postura no canal da coluna são conhecimento geral, sem fonte aberta aqui.
+- **O caso de Everaldo precisa ser lido por um profissional de saúde mental** antes de valer como estudo.
+- A síndrome neuroléptica maligna e o efeito da postura no canal da coluna são conhecimento geral, sem fonte aberta aqui.
 - Quem inicia a levodopa na rede.
 - O valor de 0,68 no índice é inventado. A fonte considera doença um valor de até 0,90.
+- As melhoras em número de quadras e de semanas nos retornos são invenção, dentro do que as fontes permitem.
 - As fontes foram lidas por trechos em 28/12/2026. Duas das descrições de marcha estão em inglês, e não achei uma brasileira equivalente.
+
+## Como ficou no jogo
+
+- **A marcha se vê três vezes:** da porta à cadeira, na volta para casa e no exame "Marcha", em que a pessoa anda no corredor, de lado e de frente. O jogo não comenta em nenhuma delas.
+- **"Como está para andar?" existe para os 57 pacientes**, com uma resposta de acordo com o corpo de cada um. As respostas estão em `gerador/marcha.py`.
+- **Benedito treme também sentado.** As mãos ficam uma sobre a outra, e o punho sobe e desce quase cinco vezes por segundo. Vê-se na borda da mesa antes de abrir a conversa.
+- **A perna fria de Armando se sente com a mão**, no exame das pernas, do meio da canela para baixo. Os pulsos do pé direito não aparecem.
+- **Todos têm os mesmos catorze exames**, com ou sem achado. Rigidez, empurrão nos ombros, coluna e quadril ainda são texto.
+- **Diagnóstico parcial vale parte.** "Dificuldade para andar a esclarecer" e "Efeito adverso de remédio" pontuam, porque são honestos, e a devolutiva diz o que faltou.
+- Cada pessoa tem quatro ou cinco voltas, e o corpo muda com a conduta.
+
+## Fontes lidas em 28 e 29/12/2026, só pelo resumo
+
+- **Doença arterial periférica.** Pele fria de um lado e pulso ausente aumentam a chance de doença (razões de verossimilhança de 5,9 e 4,7), e pulso presente não a exclui: [Khan e colaboradores, JAMA, 2006](https://doi.org/10.1001/jama.295.5.536).
+- **Caminhar trata.** Em revisão da Cochrane, quem fez exercício andou cerca de 82 metros a mais sem dor e 120 metros a mais no total, sem mudar o índice tornozelo-braço: [Lane e colaboradores, 2017](https://doi.org/10.1002/14651858.CD000990.pub4).
+- **Meia de compressão.** O consenso de 2020 lista a doença arterial grave entre as contraindicações: [Rabe e colaboradores](https://doi.org/10.1177/0268355520909066). O caso ensina a regra prática: sem pulso e sem índice medido, não se aperta.
+- **Estenose lombar.** Não ter dor sentado (7,4) e melhorar ao curvar o tronco (6,4) são os dados de conversa que mais pesam a favor; a marcha de base larga pesa mais (13), e **não foi desenhada em Judite**: [Suri e colaboradores, JAMA, 2010](https://doi.org/10.1001/jama.2010.1833).
+- **Parkinsonismo por remédio.** Costuma ser mais simétrico, mas a simetria não separa os dois em uma pessoa só, e em até 10% o quadro continua ou demora a sair: [López-Sendón e colaboradores, 2012](https://doi.org/10.2165/11598540-000000000-00000). Com antipsicótico, reduz-se ou troca-se; anticolinérgico não se usa por prevenção: [Conn e Jankovic, 2024](https://doi.org/10.1080/14740338.2024.2418950).
+- **Marchas em geral:** [Pirker e Katzenschlager, 2017](https://doi.org/10.1007/s00508-016-1096-4).
+- **Remédios do SUS:** Rename 2024, componente básico, para levodopa com benserazida, biperideno, haloperidol e metoclopramida. A flunarizina não está na lista.

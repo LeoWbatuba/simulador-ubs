@@ -1,0 +1,1247 @@
+{
+  "id": "everaldo",
+  "nome": "Everaldo",
+  "identificacao": "Everaldo, 42 anos, auxiliar de estoque",
+  "retrato": "res://arte/everaldo.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Exame para mostrar",
+  "falas": [
+    [
+      "neutro",
+      "Está tudo bem. Só vim mostrar o exame."
+    ]
+  ],
+  "pressao": {
+    "sistolica": 122,
+    "diastolica": 80,
+    "frequencia": 78
+  },
+  "balanca": "Balança: peso 84 kg, altura 1,75 m, IMC 27,4 kg/m²",
+  "recepcao": "Recepção: Everaldo, 42 anos, masculino, auxiliar de estoque. Mostrar resultado de exame.",
+  "historico": "Dezembro de 2026, laboratório: hemograma, glicemia, creatinina e TSH normais.\nOutubro de 2026, CAPS: esquizofrenia, estável há seis anos. Dormiu mal por duas semanas. Haloperidol de 5 para 10 mg.",
+  "exame": {
+    "Estado geral": "Rosto parado. Responde com calma e clareza. Orientado.",
+    "Braços e mãos": "Duros do começo ao fim do movimento, iguais dos dois lados. Tremor fino e leve nas duas mãos.",
+    "Força e reflexos": "Força e reflexos iguais dos dois lados.",
+    "Equilíbrio": "Com um empurrão leve nos ombros, dá dois passos para trás e se firma.",
+    "Coluna": "Dobra e estica sem piorar. Sem dor ao apertar.",
+    "Quadril": "Os dois rodam para dentro e para fora sem dor.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 78 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Temperatura e SpO2": "Temperatura 36,6 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+    "Marcha": "Levanta-se devagar. Passos curtos, com o tronco inclinado para a frente. Os dois braços quase não balançam. Custa a dar o primeiro passo. Vira em bloco, com muitos passos.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Braços e mãos": [
+      "Objetivo"
+    ],
+    "Força e reflexos": [
+      "Objetivo"
+    ],
+    "Equilíbrio": [
+      "Objetivo"
+    ],
+    "Coluna": [
+      "Objetivo"
+    ],
+    "Quadril": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "remedios": "os remédios, e quando a dose mudou",
+    "p_sente": "como se sente com o remédio",
+    "Braços e mãos": "os braços, para ver se estão duros",
+    "Marcha": "o andar"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Fora o exame",
+        "curto": "E fora o exame?",
+        "pergunta": "O exame eu já vejo. Fora ele, alguma coisa incomoda?",
+        "resposta": "Não. Trabalhei hoje cedo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "Fiquei duro. Tipo robô.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      },
+      {
+        "id": "distancia",
+        "rotulo": "Distância",
+        "pergunta": "Quanto consegue andar antes de incomodar?",
+        "resposta": "Ando. Só que devagar.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Até onde vai",
+            "Até onde vai sem precisar parar?"
+          ],
+          [
+            "Quantas quadras",
+            "Quantas quadras anda de uma vez?"
+          ]
+        ]
+      },
+      {
+        "id": "melhora",
+        "rotulo": "O que alivia",
+        "pergunta": "O que faz para melhorar?",
+        "resposta": "Nada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Para aliviar",
+            "Quando incomoda, o que resolve?"
+          ],
+          [
+            "Parar ou sentar",
+            "Parar em pé basta, ou precisa sentar?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios",
+        "pergunta": "Que remédios toma? Até os de tontura, enjoo ou sono.",
+        "resposta": "Haloperidol. Aumentaram em outubro.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Haloperidol"
+        ],
+        "outras": [
+          [
+            "A caixa de remédios",
+            "Na caixa de remédios de casa, o que tem?"
+          ],
+          [
+            "Remédio antigo",
+            "Tem algum remédio que começou e nunca mais parou?"
+          ]
+        ]
+      },
+      {
+        "id": "tremor",
+        "rotulo": "Mãos e letra",
+        "pergunta": "As mãos tremem? A letra mudou?",
+        "resposta": "Um pouco. As duas.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As mãos",
+            "Tem tremor? Em que hora?"
+          ],
+          [
+            "Botão e caneta",
+            "Ficou difícil abotoar ou escrever?"
+          ]
+        ]
+      },
+      {
+        "id": "sentidos",
+        "rotulo": "Cheiro, sono, intestino",
+        "pergunta": "Como estão o olfato, o sono e o intestino?",
+        "resposta": "Normais.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Nariz, sono e banheiro",
+            "Sente o cheiro do café? Como dorme? E o intestino?"
+          ]
+        ]
+      },
+      {
+        "id": "risco",
+        "rotulo": "Cigarro e diabetes",
+        "pergunta": "Fuma? Tem diabetes?",
+        "resposta": "Fumo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Açúcar e cigarro",
+            "Já teve açúcar alto? E cigarro?"
+          ],
+          [
+            "Outros riscos",
+            "Cigarro, diabetes, colesterol: tem algum?"
+          ]
+        ]
+      },
+      {
+        "id": "alarme",
+        "rotulo": "Quedas, força e urina",
+        "pergunta": "Caiu? Perdeu força ou o controle da urina?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Sinais de pressa",
+            "Teve queda, perna fraca ou urina que escapa?"
+          ]
+        ]
+      },
+      {
+        "id": "p_contou",
+        "rotulo": "Por que não disse",
+        "curto": "Por que não disse?",
+        "pergunta": "Por que não me contou do andar?",
+        "resposta": "Achei que era da minha doença.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "andar"
+      },
+      {
+        "id": "p_sente",
+        "rotulo": "Como se sente",
+        "curto": "Como se sente com ele?",
+        "pergunta": "Como se sente com esse remédio?",
+        "resposta": "A cabeça, bem. O corpo é que não é meu.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "remedios"
+      },
+      {
+        "id": "p_deixou",
+        "rotulo": "O que deixou de fazer",
+        "curto": "Deixou de fazer algo?",
+        "pergunta": "O que deixou de fazer por causa disso?",
+        "resposta": "Tocar caixa na escola de samba. A mão não solta.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "andar"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "andar",
+      "remedios",
+      "p_sente"
+    ],
+    "principal": {
+      "Parkinsonismo por remédio": {
+        "vale": 1
+      },
+      "Efeito adverso de remédio": {
+        "vale": 0.8,
+        "nota": "É isso, e vale dizer o que ele causou: um parkinsonismo."
+      },
+      "Doença de Parkinson": {
+        "vale": 0.2,
+        "nota": "Aos 42, igual dos dois lados e logo depois de dobrar a dose, o remédio vem muito antes."
+      },
+      "Dificuldade para andar a esclarecer": {
+        "vale": 0.3,
+        "nota": "A data em que a dose dobrou já responde."
+      }
+    },
+    "porque": "O haloperidol bloqueia a dopamina onde ela atrapalha, e também onde ela move o corpo. A dose dobrou em outubro, e a rigidez veio em seguida, igual dos dois lados. A doença dele está controlada, e é o que não se pode perder ao mexer no remédio.",
+    "seguranca": [
+      {
+        "texto": "não suspender hoje",
+        "porque": "Sem ele, a crise pode voltar em semanas. Quem ajusta é quem o acompanha.",
+        "quando": {
+          "acao": {
+            "Haloperidol": [
+              "Manter",
+              "Reduzir"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "falar com o CAPS nesta semana",
+        "porque": "Baixar a dose ou trocar é decisão conjunta, e não espera a consulta de rotina.",
+        "quando": {
+          "cuidado": [
+            "Falar com o CAPS nesta semana",
+            "Psiquiatria no mesmo dia"
+          ]
+        }
+      },
+      {
+        "texto": "medir a temperatura",
+        "porque": "Rigidez com febre ou confusão é hospital.",
+        "quando": {
+          "examinou": [
+            "Temperatura e SpO2"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "perguntar como se sente com o remédio",
+        "porque": "Quem tem vergonha do próprio corpo para de tomar sem avisar.",
+        "quando": {
+          "perguntou": [
+            "p_sente"
+          ]
+        }
+      },
+      {
+        "texto": "dizer que a rigidez é do remédio",
+        "porque": "Ele achava que era da doença.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano",
+            "Decidir o tratamento junto"
+          ]
+        }
+      },
+      {
+        "texto": "rever em até duas semanas",
+        "porque": "Para saber se o CAPS respondeu.",
+        "quando": {
+          "retorno_max": 14
+        }
+      },
+      {
+        "texto": "combinar o que faz voltar no mesmo dia",
+        "porque": "Febre com o corpo duro, confusão, ou noites sem dormir.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "suspender por aqui",
+        "porque": "Troca um corpo duro por uma crise.",
+        "quando": {
+          "acao": {
+            "Haloperidol": [
+              "Suspender"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "levodopa",
+        "porque": "Repor dopamina em quem tem esquizofrenia pode trazer a crise de volta.",
+        "quando": {
+          "remedio": [
+            "Levodopa com benserazida"
+          ]
+        }
+      },
+      {
+        "texto": "metoclopramida ou flunarizina",
+        "porque": "Somam o mesmo bloqueio.",
+        "quando": {
+          "remedio": [
+            "Metoclopramida",
+            "Flunarizina"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Síndrome neuroléptica maligna": {
+        "porque": "É a forma grave: rigidez intensa, febre, confusão e pulso rápido. Ele está sem febre e conversa bem.",
+        "pista": [
+          "Temperatura e SpO2",
+          "alarme"
+        ]
+      },
+      "Doença de Parkinson": {
+        "porque": "Rara aos 42, e costuma começar de um lado.",
+        "pista": [
+          "tremor",
+          "remedios"
+        ]
+      },
+      "Episódio depressivo": {
+        "porque": "Também apaga o rosto. Ele conta a vida com interesse, e é o corpo que não acompanha.",
+        "pista": [
+          "p_sente"
+        ]
+      }
+    },
+    "nota": "O biperideno pode soltar o corpo enquanto o CAPS não ajusta a dose. Não é o tratamento: a causa continua, e ele seca a boca, prende o intestino e atrapalha a memória.",
+    "dados_do_exame": [
+      "Marcha",
+      "Braços e mãos",
+      "Temperatura e SpO2"
+    ],
+    "mapa": {
+      "Parkinsonismo por remédio": [
+        "+andar",
+        "+remedios",
+        "+Marcha",
+        "+Braços e mãos"
+      ],
+      "Síndrome neuroléptica maligna": [
+        "-Temperatura e SpO2",
+        "-alarme"
+      ],
+      "Doença de Parkinson": [
+        "-remedios",
+        "-tremor"
+      ],
+      "Episódio depressivo": [
+        "-p_sente"
+      ]
+    }
+  },
+  "exames": {
+    "Tomografia de crânio": "normal.",
+    "Ressonância": "normal."
+  },
+  "doses": {
+    "Haloperidol": {
+      "Manter": "10 mg à noite",
+      "Reduzir": "5 mg à noite"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_tomou": "o que tomou, e como",
+      "r_andar": "como está para andar"
+    },
+    "versoes": [
+      {
+        "nome": "sem_dormir",
+        "quando": {
+          "acao": {
+            "Haloperidol": [
+              "Suspender"
+            ]
+          }
+        },
+        "falas": [
+          [
+            "baixo",
+            "Fiquei sem dormir. Comecei a desconfiar da vizinha."
+          ]
+        ],
+        "respostas": {
+          "r_andar": [
+            "O corpo soltou. A cabeça é que não aguentou.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Nada por três semanas. O CAPS me fez voltar, com metade.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Já estou dormindo. Pedi desculpa para a vizinha.",
+            "neutro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_andar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "manter a dose do CAPS",
+              "porque": "Metade da dose segura a doença e solta o corpo.",
+              "quando": {
+                "acao": {
+                  "Haloperidol": [
+                    "Manter"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "combinar com o CAPS quem mexe em quê",
+              "porque": "Foi a parte que faltou.",
+              "quando": {
+                "cuidado": [
+                  "Falar com o CAPS nesta semana",
+                  "Psiquiatria no mesmo dia"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "reconhecer o erro com ele",
+              "porque": "Ele confiou na orientação.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            },
+            {
+              "texto": "combinar os primeiros sinais",
+              "porque": "Duas noites sem dormir já são motivo.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes",
+                  "Envolver alguém da família"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "suspender de novo",
+              "porque": "Já se viu o que acontece.",
+              "quando": {
+                "acao": {
+                  "Haloperidol": [
+                    "Suspender"
+                  ]
+                }
+              }
+            }
+          ],
+          "principal": {
+            "Parkinsonismo por remédio": {
+              "vale": 1
+            }
+          },
+          "porque": "A rigidez era do remédio, e tirá-lo de uma vez trouxe a crise de volta. O CAPS o viu a tempo. Com metade da dose, ele está dormindo e menos duro."
+        },
+        "demora": 21,
+        "em_uso": [
+          "Haloperidol"
+        ],
+        "doses": {
+          "Haloperidol": {
+            "Manter": "5 mg à noite"
+          }
+        },
+        "exame": {
+          "Estado geral": "Cansado, conversa com calma. Orientado.",
+          "Braços e mãos": "Um pouco duros, iguais dos dois lados. Quase sem tremor.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "andar": {
+          "vel": 0.85,
+          "passo": 0.8,
+          "bracos": [
+            0.5,
+            0.5
+          ],
+          "cotovelo": [
+            14,
+            14
+          ],
+          "tronco": 3,
+          "joelhos": 0.2,
+          "raspa": [
+            0.2,
+            0.2
+          ],
+          "hesita": 0,
+          "vira": 2,
+          "levanta": 0.9
+        }
+      },
+      {
+        "nome": "voltou_a_tocar",
+        "quando": {
+          "cuidado": [
+            "Falar com o CAPS nesta semana",
+            "Psiquiatria no mesmo dia"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Voltei para a bateria da escola. A mão soltou!"
+          ]
+        ],
+        "respostas": {
+          "r_andar": [
+            "Solto. Até sambei, mal.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Metade da dose. O CAPS combinou comigo.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Durmo bem. A cabeça está quieta.",
+            "sorriso"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_andar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "manter a dose combinada",
+              "porque": "Está funcionando nas duas pontas.",
+              "quando": {
+                "acao": {
+                  "Haloperidol": [
+                    "Manter"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "combinar os primeiros sinais",
+              "porque": "Sono ruim por duas noites é hora de ligar.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter a conversa com o CAPS",
+              "porque": "O próximo ajuste também é junto.",
+              "quando": {
+                "cuidado": [
+                  "Falar com o CAPS nesta semana",
+                  "Psiquiatria no mesmo dia"
+                ]
+              }
+            },
+            {
+              "texto": "falar do cigarro",
+              "porque": "Agora sobra espaço para isso.",
+              "quando": {
+                "cuidado": [
+                  "Apoiar a parada do cigarro"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "suspender porque melhorou",
+              "porque": "Melhorou com a dose certa, e não sem ela.",
+              "quando": {
+                "acao": {
+                  "Haloperidol": [
+                    "Suspender"
+                  ]
+                }
+              }
+            }
+          ],
+          "principal": {
+            "Parkinsonismo por remédio": {
+              "vale": 1
+            }
+          },
+          "porque": "Com metade da dose, combinada com quem o acompanha, o corpo soltou e a doença continua controlada."
+        },
+        "demora": 14,
+        "em_uso": [
+          "Haloperidol"
+        ],
+        "doses": {
+          "Haloperidol": {
+            "Manter": "5 mg à noite"
+          }
+        },
+        "exame": {
+          "Estado geral": "Sorri, conversa à vontade. Orientado.",
+          "Braços e mãos": "Soltos, sem resistência ao dobrar. Sem tremor no colo.",
+          "Equilíbrio": "De olhos fechados, não sai do lugar.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "andar": {
+          "passo": 1,
+          "bracos": [
+            1,
+            1
+          ],
+          "cotovelo": [
+            0,
+            0
+          ],
+          "tronco": 0,
+          "joelhos": 0,
+          "raspa": [
+            0,
+            0
+          ],
+          "hesita": 0,
+          "vira": 0,
+          "trava": 0,
+          "muda": {},
+          "treme_mao": [],
+          "vel": 1,
+          "levanta": 0.6
+        }
+      },
+      {
+        "nome": "reduziu_por_aqui",
+        "quando": {
+          "acao": {
+            "Haloperidol": [
+              "Reduzir"
+            ]
+          }
+        },
+        "falas": [
+          [
+            "neutro",
+            "Soltei um pouco. O CAPS ligou perguntando o que houve."
+          ]
+        ],
+        "respostas": {
+          "r_andar": [
+            "Melhor.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Metade, como falou.",
+            "neutro"
+          ],
+          "r_novo": [
+            "O sono está mais leve. Só isso.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_andar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "falar com o CAPS agora",
+              "porque": "Sono mais leve foi como a última crise começou.",
+              "quando": {
+                "cuidado": [
+                  "Falar com o CAPS nesta semana",
+                  "Psiquiatria no mesmo dia"
+                ]
+              }
+            },
+            {
+              "texto": "não reduzir mais por aqui",
+              "porque": "O próximo passo é conjunto.",
+              "quando": {
+                "acao": {
+                  "Haloperidol": [
+                    "Manter"
+                  ]
+                }
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "combinar os primeiros sinais",
+              "porque": "Noites sem dormir são o aviso.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes",
+                  "Envolver alguém da família"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "suspender",
+              "porque": "Está no limite.",
+              "quando": {
+                "acao": {
+                  "Haloperidol": [
+                    "Suspender"
+                  ]
+                }
+              }
+            }
+          ],
+          "principal": {
+            "Parkinsonismo por remédio": {
+              "vale": 1
+            }
+          },
+          "porque": "A dose menor foi na direção certa. O CAPS soube depois, e quem conhece as crises dele precisava saber antes."
+        },
+        "em_uso": [
+          "Haloperidol"
+        ],
+        "doses": {
+          "Haloperidol": {
+            "Manter": "5 mg à noite"
+          }
+        },
+        "exame": {
+          "Braços e mãos": "Um pouco duros, iguais dos dois lados. Quase sem tremor.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "andar": {
+          "vel": 0.85,
+          "passo": 0.8,
+          "bracos": [
+            0.5,
+            0.5
+          ],
+          "cotovelo": [
+            14,
+            14
+          ],
+          "tronco": 3,
+          "joelhos": 0.2,
+          "raspa": [
+            0.2,
+            0.2
+          ],
+          "hesita": 0,
+          "vira": 2,
+          "levanta": 0.9
+        }
+      },
+      {
+        "nome": "boca_de_farinha",
+        "quando": {
+          "remedio": [
+            "Biperideno"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Soltou um pouco. A boca é que virou farinha."
+          ]
+        ],
+        "respostas": {
+          "r_andar": [
+            "Um pouco mais solto.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Os dois. O de sempre e o novo.",
+            "neutro"
+          ],
+          "r_novo": [
+            "O intestino prendeu. E ando esquecendo recado.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_andar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "falar com o CAPS",
+              "porque": "A dose que causou isso continua igual.",
+              "quando": {
+                "cuidado": [
+                  "Falar com o CAPS nesta semana",
+                  "Psiquiatria no mesmo dia"
+                ]
+              }
+            },
+            {
+              "texto": "não suspender o haloperidol",
+              "porque": "Continua valendo.",
+              "quando": {
+                "acao": {
+                  "Haloperidol": [
+                    "Manter",
+                    "Reduzir"
+                  ]
+                }
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "combinar um fim para o biperideno",
+              "porque": "É ponte, e não casa.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Combinar o prazo do tratamento",
+                      "Retirada aos poucos, com plano"
+                    ]
+                  },
+                  {
+                    "nao_usa": [
+                      "Biperideno"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "explicar de onde vem a boca seca",
+              "porque": "Ele pode parar o remédio errado.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Avisar dos efeitos e da demora"
+                ]
+              }
+            }
+          ],
+          "evitar": [],
+          "principal": {
+            "Parkinsonismo por remédio": {
+              "vale": 1
+            }
+          },
+          "porque": "O biperideno aliviou, e a causa continua na mesma dose. Agora há um remédio para o efeito do outro."
+        },
+        "exame": {
+          "Braços e mãos": "Menos duros, iguais dos dois lados. Sem tremor.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "andar": {
+          "vel": 0.8,
+          "passo": 0.72,
+          "bracos": [
+            0.4,
+            0.4
+          ],
+          "cotovelo": [
+            18,
+            18
+          ],
+          "tronco": 4,
+          "joelhos": 0.3,
+          "raspa": [
+            0.3,
+            0.3
+          ],
+          "hesita": 0,
+          "vira": 3,
+          "levanta": 1
+        }
+      },
+      {
+        "nome": "parou_por_vergonha",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Parei. Cansei de andar assim na frente dos outros."
+          ]
+        ],
+        "respostas": {
+          "r_andar": [
+            "Solto. Mas não saio de casa.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Nada, faz duas semanas.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não durmo direito desde sexta.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_andar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "CAPS hoje ou amanhã",
+              "porque": "Duas semanas sem remédio e sem sono é o começo de uma crise.",
+              "quando": {
+                "cuidado": [
+                  "Psiquiatria no mesmo dia",
+                  "Falar com o CAPS nesta semana"
+                ]
+              }
+            },
+            {
+              "texto": "retomar, em dose menor, com o CAPS",
+              "porque": "A dose cheia o fez parar.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Haloperidol"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Psiquiatria no mesmo dia",
+                      "Falar com o CAPS nesta semana"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "reconhecer o que ele passou",
+              "porque": "A vergonha era do remédio.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            },
+            {
+              "texto": "chamar alguém de confiança",
+              "porque": "As próximas noites importam.",
+              "quando": {
+                "cuidado": [
+                  "Envolver alguém da família",
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "só esperar",
+              "porque": "A crise não espera.",
+              "quando": {
+                "sem_cuidado": [
+                  "Psiquiatria no mesmo dia",
+                  "Falar com o CAPS nesta semana",
+                  "Enviar ao hospital hoje",
+                  "Chamar o SAMU agora"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Parkinsonismo por remédio": {
+              "vale": 1
+            }
+          },
+          "porque": "Ninguém disse a ele que a rigidez tinha causa e conserto. Ele resolveu do jeito que podia. O sono ruim é o primeiro aviso."
+        },
+        "parou": true,
+        "exame": {
+          "Estado geral": "Olheiras, responde depressa. Orientado.",
+          "Braços e mãos": "Soltos, sem resistência ao dobrar. Sem tremor no colo.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "andar": {
+          "passo": 1,
+          "bracos": [
+            1,
+            1
+          ],
+          "cotovelo": [
+            0,
+            0
+          ],
+          "tronco": 0,
+          "joelhos": 0,
+          "raspa": [
+            0,
+            0
+          ],
+          "hesita": 0,
+          "vira": 0,
+          "trava": 0,
+          "muda": {},
+          "treme_mao": [],
+          "vel": 1.05,
+          "levanta": 0.6
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_andar",
+        "rotulo": "O andar",
+        "pergunta": "Como está para andar?",
+        "outras": [
+          [
+            "As pernas",
+            "E as pernas, como foram?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "O que mudou",
+        "pergunta": "Caiu, sentiu dor ou notou algo novo?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu alguma coisa que não existia?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "3a4a6a",
+    "pele": "b07a54",
+    "sapato": "2b2838"
+  },
+  "braco": {
+    "circunferencia": 32
+  },
+  "andar": {
+    "vel": 0.65,
+    "passo": 0.55,
+    "bracos": [
+      0.15,
+      0.15
+    ],
+    "cotovelo": [
+      28,
+      28
+    ],
+    "tronco": 6,
+    "joelhos": 0.4,
+    "raspa": [
+      0.5,
+      0.5
+    ],
+    "hesita": 0.5,
+    "vira": 4,
+    "levanta": 1.3
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "torax": [],
+  "abdome": []
+}

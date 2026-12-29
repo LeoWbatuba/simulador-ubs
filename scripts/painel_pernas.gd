@@ -75,7 +75,7 @@ func _pagina_de_examinar() -> void:
 	else:
 		_b.descrever = botao("Descrever o que achei", Rect2(458, 282, 154, 24), _abrir_pagina.bind("descrever"))
 		_b.normal = botao("Pernas normais", Rect2(458, 310, 154, 24), func() -> void: registrar(Pernas.normal()))
-		avisar(GESTOS.apertar[2])
+		avisar(GESTOS[gesto][2])
 
 func _pagina_de_descrever() -> void:
 	soltar()
@@ -117,7 +117,7 @@ func _falar_de(l: String) -> void:
 func _falta_fazer(campo: String) -> String: # não se descreve o que não se procurou
 	match campo:
 		"marca": return "" if escolhidos.all(func(l: String) -> bool: return apertou.has(l)) else "Você ainda não apertou %s por uns segundos." % _essas()
-		"quente": return "" if sentiu_calor.size() == 2 else "Encoste a mão nas duas pernas, para comparar."
+		"quente", "fria": return "" if sentiu_calor.size() == 2 else "Encoste a mão nas duas pernas, para comparar."
 		"dor": return "" if escolhidos.all(func(l: String) -> bool: return apertou.has(l)) else "Você ainda não apertou %s." % _essas()
 		"rachadura": return "" if escolhidos.all(func(l: String) -> bool: return abriu.has(l)) else "Você ainda não abriu os dedos %s." % ("dos dois pés" if escolhidos.size() == 2 else "desse pé")
 		"pulso": return "" if escolhidos.all(func(l: String) -> bool: return palpou.get(l, 0.0) > 1.5) else "Você ainda não pôs o dedo %s." % ("nos dois pés" if escolhidos.size() == 2 else "nesse pé")
@@ -204,7 +204,9 @@ func _vermelha(p: Vector2) -> bool:
 	var d: Dictionary = pernas[lado_em(p)]
 	return d.cor in ["vermelha", "rosada", "difusa"] and p.y > (62.0 if d.inchaco >= 3 else 112.0) and p.y < 212.0
 
-func calor_em(p: Vector2) -> int:
+func calor_em(p: Vector2) -> int: # -1 é mais fria que a outra, do meio da perna para baixo
+	if pernas[lado_em(p)].fria and p.y > 112.0:
+		return -1
 	return int(pernas[lado_em(p)].quente) if _vermelha(p) or inchada(p) and p.y < 200.0 else 0
 
 func dor_em(p: Vector2) -> int:
@@ -261,7 +263,7 @@ func por(onde: Vector2) -> void:
 			sentiu_calor[l] = true
 			var quente := calor_em(onde)
 			if ficha.dificuldade != "dificil" or treino:
-				avisar(["Morna, como o resto do corpo.", "Um pouco mais quente.", "Bem mais quente que a pele em volta."][quente])
+				avisar(["Mais fria daqui para baixo.", "Morna, como o resto do corpo.", "Um pouco mais quente.", "Bem mais quente que a pele em volta."][quente + 1])
 		"fita":
 			_passar_a_fita(l, onde.y)
 		"dedos":
@@ -443,12 +445,12 @@ func _desenhar_maos() -> void:
 		"calor":
 			_maos.draw_texture(MAO_ENCOSTADA, (ponto - Vector2(12, 18)).round())
 			var quente := calor_em(ponto)
-			for k in quente + 1: # o calor que sobe
+			for k in maxi(quente, 0) + 1: # o calor que sobe
 				var x := ponto.x - 4.0 + 12.0 * k
 				var onda := PackedVector2Array()
 				for j in 9:
 					onda.append(Vector2(x + 2.0 * sin(j * 0.9 + _tempo * (6.0 if quente else 2.5)), ponto.y - 20.0 - j * 2.0))
-				_maos.draw_polyline(onda, Color(Color("ff8a5c") if quente else PAPEL, 0.9 if quente else 0.45), 2.0 if quente else 1.0)
+				_maos.draw_polyline(onda, Color(Color("ff8a5c") if quente > 0 else Color("8fc8e8") if quente < 0 else PAPEL, 0.9 if quente else 0.45), 2.0 if quente else 1.0)
 		"pulso":
 			var b: float = motor.bate(_ouvindo_agora())
 			_maos.draw_texture(_folhas.dedos_mao, (ponto - Vector2(4, 17) + Vector2(1.0, -2.5) * b).round())

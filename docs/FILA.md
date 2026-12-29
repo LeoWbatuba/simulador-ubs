@@ -30,9 +30,13 @@ Falta do exame físico, com os textos prontos em `docs/casos/torax-e-abdome.md`:
 
 ## 2. Alterações da marcha
 
-Pedido de 28/12. O sistema está pronto, com as nove marchas no Modo desenvolvedor, em Exame, para serem avaliadas. Falta pôr no jogo os seis casos do lote 11, em `docs/casos/lote-11-marcha.md`.
+Pedido de 28/12, pronto em 29/12: o exame, com nove marchas no Modo desenvolvedor, e os seis pacientes do lote 11, em `docs/casos/lote-11-marcha.md`.
 
-Para os casos, ainda falta desenhar o tremor da mão com a pessoa sentada, no consultório. A pergunta "Como está para andar?" deve existir para todos os pacientes, para não entregar a resposta.
+Ficou faltando:
+
+- **Leitura de um profissional de saúde mental** no caso do Everaldo, e de um neurologista nas marchas.
+- **Gestos que ainda são texto:** rigidez dos braços, empurrão nos ombros, esticar a coluna, rodar o quadril, reflexos.
+- **Marcha de base larga na Judite**, que a literatura descreve e o desenho não tem.
 
 ## 3. Lotes 6 a 10
 

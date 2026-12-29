@@ -1,0 +1,1048 @@
+{
+  "id": "judite",
+  "nome": "Judite",
+  "identificacao": "Judite, 69 anos, cozinheira aposentada",
+  "retrato": "res://arte/judite.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Exame para mostrar",
+  "falas": [
+    [
+      "neutro",
+      "Está tudo bem. Só vim mostrar o exame."
+    ]
+  ],
+  "pressao": {
+    "sistolica": 132,
+    "diastolica": 80,
+    "frequencia": 74
+  },
+  "balanca": "Balança: peso 72 kg, altura 1,59 m, IMC 28,5 kg/m²",
+  "recepcao": "Recepção: Judite, 69 anos, feminino, cozinheira aposentada. Mostrar resultado de exame.",
+  "historico": "Dezembro de 2026, laboratório: hemograma, glicemia, creatinina, TSH e vitamina B12 normais.",
+  "exame": {
+    "Estado geral": "Bom estado geral. Senta com os cotovelos nos joelhos. Orientada.",
+    "Braços e mãos": "Soltos, sem resistência ao dobrar. Sem tremor no colo.",
+    "Força e reflexos": "Força igual dos dois lados, anda nas pontas e nos calcanhares. O reflexo do tornozelo quase não aparece, dos dois lados.",
+    "Equilíbrio": "De olhos fechados, balança um pouco e se firma.",
+    "Coluna": "Esticar para trás traz o peso nas pernas em meio minuto. Dobrar para a frente alivia.",
+    "Quadril": "Os dois rodam para dentro e para fora sem dor.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 74 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 97% em ar ambiente.",
+    "Marcha": "Levanta-se devagar. Passo lento, com o tronco inclinado para a frente. Os braços balançam dos dois lados. Vira sem dificuldade. Em duas quadras, para, curva-se e segue.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Braços e mãos": [
+      "Objetivo"
+    ],
+    "Força e reflexos": [
+      "Objetivo"
+    ],
+    "Equilíbrio": [
+      "Objetivo"
+    ],
+    "Coluna": [
+      "Objetivo"
+    ],
+    "Quadril": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "melhora": "se parar em pé basta",
+    "alarme": "força, urina e quedas",
+    "Coluna": "a coluna, para trás e para a frente",
+    "Pernas": "os pulsos dos pés"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Fora o exame",
+        "curto": "E fora o exame?",
+        "pergunta": "O exame eu já vejo. Fora ele, alguma coisa incomoda?",
+        "resposta": "Coisa de idade.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "As pernas pesam e formigam.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      },
+      {
+        "id": "distancia",
+        "rotulo": "Distância",
+        "pergunta": "Quanto consegue andar antes de incomodar?",
+        "resposta": "Umas duas quadras. Tem dia que mais.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Até onde vai",
+            "Até onde vai sem precisar parar?"
+          ],
+          [
+            "Quantas quadras",
+            "Quantas quadras anda de uma vez?"
+          ]
+        ]
+      },
+      {
+        "id": "melhora",
+        "rotulo": "O que alivia",
+        "pergunta": "O que faz para melhorar?",
+        "resposta": "Só sentando. Ou no carrinho do mercado.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Para aliviar",
+            "Quando incomoda, o que resolve?"
+          ],
+          [
+            "Parar ou sentar",
+            "Parar em pé basta, ou precisa sentar?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios",
+        "pergunta": "Que remédios toma? Até os de tontura, enjoo ou sono.",
+        "resposta": "Nenhum.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "A caixa de remédios",
+            "Na caixa de remédios de casa, o que tem?"
+          ],
+          [
+            "Remédio antigo",
+            "Tem algum remédio que começou e nunca mais parou?"
+          ]
+        ]
+      },
+      {
+        "id": "tremor",
+        "rotulo": "Mãos e letra",
+        "pergunta": "As mãos tremem? A letra mudou?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As mãos",
+            "Tem tremor? Em que hora?"
+          ],
+          [
+            "Botão e caneta",
+            "Ficou difícil abotoar ou escrever?"
+          ]
+        ]
+      },
+      {
+        "id": "sentidos",
+        "rotulo": "Cheiro, sono, intestino",
+        "pergunta": "Como estão o olfato, o sono e o intestino?",
+        "resposta": "Normais.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Nariz, sono e banheiro",
+            "Sente o cheiro do café? Como dorme? E o intestino?"
+          ]
+        ]
+      },
+      {
+        "id": "risco",
+        "rotulo": "Cigarro e diabetes",
+        "pergunta": "Fuma? Tem diabetes?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Açúcar e cigarro",
+            "Já teve açúcar alto? E cigarro?"
+          ],
+          [
+            "Outros riscos",
+            "Cigarro, diabetes, colesterol: tem algum?"
+          ]
+        ]
+      },
+      {
+        "id": "alarme",
+        "rotulo": "Quedas, força e urina",
+        "pergunta": "Caiu? Perdeu força ou o controle da urina?",
+        "resposta": "Não. Urino normal.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Sinais de pressa",
+            "Teve queda, perna fraca ou urina que escapa?"
+          ]
+        ]
+      },
+      {
+        "id": "p_contou",
+        "rotulo": "Por que não disse",
+        "curto": "Por que não disse?",
+        "pergunta": "Por que não me contou do andar?",
+        "resposta": "Velho anda torto.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "andar"
+      },
+      {
+        "id": "p_ladeira",
+        "rotulo": "Ladeira",
+        "curto": "Subir ou descer?",
+        "pergunta": "Subir ou descer ladeira é pior?",
+        "resposta": "Descer. Todo mundo acha que é mentira.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "melhora"
+      },
+      {
+        "id": "p_sela",
+        "rotulo": "Dormência embaixo",
+        "curto": "Fica dormente ao sentar?",
+        "pergunta": "Fica dormente entre as pernas quando senta no vaso?",
+        "resposta": "Não. Que pergunta específica.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "alarme"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "andar",
+      "distancia",
+      "melhora",
+      "alarme"
+    ],
+    "principal": {
+      "Estenose do canal lombar": {
+        "vale": 1
+      },
+      "Hérnia de disco": {
+        "vale": 0.4,
+        "nota": "Também vem da coluna e aperta nervo. A dor da hérnia costuma piorar com a pessoa sentada e curvada, e a dela melhora."
+      },
+      "Lombalgia": {
+        "vale": 0.3,
+        "nota": "A origem é a coluna. O que ela sente é nas pernas, e muda com a posição."
+      },
+      "Dificuldade para andar a esclarecer": {
+        "vale": 0.3,
+        "nota": "O carrinho do mercado já explicou."
+      }
+    },
+    "porque": "O peso e o formigamento vêm andando e só passam quando ela senta ou se curva. O canal da coluna estreitou com os anos: esticada, ele aperta mais os nervos, e dobrada, folga. Por isso o carrinho ajuda e a ladeira abaixo piora. Os pulsos cheios tiram a artéria da conta.",
+    "seguranca": [
+      {
+        "texto": "perguntar pela urina e pela dormência na região íntima",
+        "porque": "Se houver, o nervo está sofrendo hoje, e o lugar é o hospital.",
+        "quando": {
+          "perguntou": [
+            "alarme",
+            "p_sela"
+          ]
+        }
+      },
+      {
+        "texto": "sentir os pulsos dos pés",
+        "porque": "É o que tira a artéria da conta.",
+        "quando": {
+          "examinou": [
+            "Pernas"
+          ]
+        }
+      },
+      {
+        "texto": "testar força e reflexos",
+        "porque": "Perna que perde força muda a pressa.",
+        "quando": {
+          "examinou": [
+            "Força e reflexos"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "exercício que dobra a coluna",
+        "porque": "Bicicleta e fisioterapia. É a caminhada longa e reta que piora.",
+        "quando": {
+          "cuidado": [
+            "Exercício ou fisioterapia",
+            "Peso, sono e atividade física"
+          ]
+        }
+      },
+      {
+        "texto": "explicar por que o carrinho ajuda",
+        "porque": "Ela acha que é manha. É mecânica.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano",
+            "Decidir o tratamento junto"
+          ]
+        }
+      },
+      {
+        "texto": "paracetamol nos dias ruins",
+        "porque": "Alivia pouco, e é o que menos cobra nessa idade.",
+        "quando": {
+          "remedio": [
+            "Paracetamol",
+            "Dipirona"
+          ]
+        }
+      },
+      {
+        "texto": "combinar o que faz voltar no mesmo dia",
+        "porque": "Perna fraca, urina presa ou solta, dormência ao se limpar.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      },
+      {
+        "texto": "rever em até quatro semanas",
+        "porque": "Se perder força ou parar de sair de casa, especialista em coluna.",
+        "quando": {
+          "retorno_max": 28
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "AAS e vascular",
+        "porque": "Tratam a artéria, e a dela é boa.",
+        "quando": {
+          "remedio": [
+            "Ácido acetilsalicílico"
+          ]
+        }
+      },
+      {
+        "texto": "anti-inflamatório",
+        "porque": "Aos 69, o estômago, o rim e a pressão pagam.",
+        "quando": {
+          "remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Naproxeno"
+          ]
+        }
+      },
+      {
+        "texto": "ressonância de saída",
+        "porque": "Canal estreito aparece em muita gente dessa idade que não sente nada. O exame serve para quem pode operar.",
+        "quando": {
+          "exame": [
+            "Ressonância"
+          ]
+        }
+      },
+      {
+        "texto": "meia de compressão",
+        "porque": "As veias dela estão bem.",
+        "quando": {
+          "cuidado": [
+            "Meia de compressão"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Doença arterial periférica": {
+        "porque": "Também para depois de duas quadras. Passaria só de parar em pé, e faltaria pulso no pé.",
+        "pista": [
+          "melhora",
+          "Pernas"
+        ]
+      },
+      "Falta de vitamina B12": {
+        "porque": "Também formiga, o dia todo, e não só andando. O exame que ela trouxe está normal.",
+        "pista": [
+          "andar"
+        ]
+      },
+      "Artrose do quadril": {
+        "porque": "Também dói ao andar, na virilha e desde o primeiro passo. O quadril dela roda livre.",
+        "pista": [
+          "distancia",
+          "Quadril"
+        ]
+      }
+    },
+    "nota": "Não doer sentada e melhorar curvada são os dois achados que mais apontam para o canal estreito: cada um multiplica a chance por cerca de 7. A bengala e o carrinho são tratamento, e não derrota.",
+    "dados_do_exame": [
+      "Coluna",
+      "Pernas",
+      "Força e reflexos"
+    ],
+    "mapa": {
+      "Estenose do canal lombar": [
+        "+andar",
+        "+distancia",
+        "+melhora",
+        "+Coluna"
+      ],
+      "Doença arterial periférica": [
+        "-melhora",
+        "-Pernas"
+      ],
+      "Falta de vitamina B12": [
+        "-andar"
+      ],
+      "Artrose do quadril": [
+        "-distancia",
+        "-Quadril"
+      ]
+    }
+  },
+  "exames": {
+    "Índice tornozelo-braço": "1,08 à direita e 1,10 à esquerda (até 0,90 sugere doença da artéria).",
+    "Ressonância": "canal estreito entre a quarta e a quinta vértebras lombares.",
+    "Radiografia": "desgaste da coluna, comum na idade.",
+    "Doppler das pernas": "sem trombose. Fluxo normal."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_tomou": "o que tomou, e como",
+      "r_andar": "como está para andar"
+    },
+    "versoes": [
+      {
+        "nome": "azia_nova",
+        "quando": {
+          "remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Naproxeno"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "As pernas, iguais. Agora o estômago também."
+          ]
+        ],
+        "respostas": {
+          "r_andar": [
+            "Igual.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O comprimido, três vezes ao dia.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Queima aqui. E a pressão deu alta na farmácia.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_andar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "parar o anti-inflamatório",
+              "porque": "Não ajudou, e já cobra.",
+              "quando": {
+                "nao_usa": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno"
+                ]
+              }
+            },
+            {
+              "texto": "perguntar de novo pela urina e pela força",
+              "porque": "A urgência não avisa duas vezes.",
+              "quando": {
+                "perguntou": [
+                  "r_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "exercício que dobra a coluna",
+              "porque": "Ainda não começou.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia",
+                  "Peso, sono e atividade física"
+                ]
+              }
+            },
+            {
+              "texto": "avisar: sem anti-inflamatório",
+              "porque": "Para o próximo balcão de farmácia.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            },
+            {
+              "texto": "medir a pressão de novo",
+              "porque": "Deve baixar sem o remédio.",
+              "quando": {
+                "cuidado": [
+                  "Repetir a pressão em outro dia"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "trocar por outro anti-inflamatório",
+              "porque": "Troca o nome.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Estenose do canal lombar": {
+              "vale": 1
+            }
+          },
+          "porque": "O anti-inflamatório não abre o canal. Trouxe azia e subiu a pressão."
+        },
+        "exame": {
+          "Estado geral": "A mão no estômago, senta com os cotovelos nos joelhos. Orientada."
+        },
+        "pressao": {
+          "sistolica": 152,
+          "diastolica": 90,
+          "frequencia": 76
+        }
+      },
+      {
+        "nome": "fila_errada",
+        "quando": {
+          "qualquer": [
+            {
+              "remedio": [
+                "Ácido acetilsalicílico"
+              ]
+            },
+            {
+              "cuidado": [
+                "Meia de compressão"
+              ]
+            },
+            {
+              "exame": [
+                "Doppler das pernas"
+              ]
+            }
+          ],
+          "sem_cuidado": [
+            "Exercício ou fisioterapia",
+            "Peso, sono e atividade física"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "O exame da circulação deu ótimo. As pernas é que não leram."
+          ]
+        ],
+        "respostas": {
+          "r_andar": [
+            "Pior. Agora é uma quadra.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O da circulação. Dois meses na fila para ouvir que não era.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_andar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "testar força e reflexos de novo",
+              "porque": "Dois meses é tempo de mudar.",
+              "quando": {
+                "examinou": [
+                  "Força e reflexos"
+                ]
+              }
+            },
+            {
+              "texto": "combinar os sinais de pressa",
+              "porque": "Perna fraca, urina presa, dormência ao se limpar.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "exercício que dobra a coluna",
+              "porque": "É por onde devia ter começado.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia",
+                  "Peso, sono e atividade física"
+                ]
+              }
+            },
+            {
+              "texto": "explicar por que o carrinho ajuda",
+              "porque": "Ela já ouviu que era circulação e que não era nada.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "continuar o AAS",
+              "porque": "Risco de sangrar sem nada em troca.",
+              "quando": {
+                "remedio": [
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Estenose do canal lombar": {
+              "vale": 1
+            }
+          },
+          "porque": "Ela esperou dois meses na fila da artéria, e a artéria era boa. Os pulsos cheios diriam isso em um minuto."
+        },
+        "demora": 60,
+        "andar": {
+          "vel": 0.62,
+          "passo": 0.72,
+          "tronco": 18,
+          "folego": 3.5
+        }
+      },
+      {
+        "nome": "pedala",
+        "quando": {
+          "cuidado": [
+            "Exercício ou fisioterapia",
+            "Peso, sono e atividade física"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Pedalo na sala, vendo a novela. Já acabei duas."
+          ]
+        ],
+        "respostas": {
+          "r_andar": [
+            "Três quadras, com parada. No mercado, eu voo.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "A bicicleta, todo dia. E o exercício da barriga, reclamando.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Voltei a fazer o almoço de domingo.",
+            "sorriso"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_andar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "testar força e reflexos",
+              "porque": "É o que muda o rumo.",
+              "quando": {
+                "examinou": [
+                  "Força e reflexos"
+                ]
+              }
+            },
+            {
+              "texto": "combinar os sinais de pressa",
+              "porque": "Perna fraca, urina presa, dormência ao se limpar.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter a bicicleta",
+              "porque": "Parou, volta.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia",
+                  "Peso, sono e atividade física"
+                ]
+              }
+            },
+            {
+              "texto": "liberar o carrinho e a bengala",
+              "porque": "Sem vergonha.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "ressonância porque melhorou",
+              "porque": "Não mudaria nada.",
+              "quando": {
+                "exame": [
+                  "Ressonância"
+                ]
+              }
+            },
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Continua custando caro.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Estenose do canal lombar": {
+              "vale": 1
+            }
+          },
+          "porque": "O canal continua estreito. Com a coluna dobrada ela treina sem sintoma, e a musculatura segura melhor o resto. É o que se espera, e muita gente fica assim por anos."
+        },
+        "exame": {
+          "Força e reflexos": "Força igual dos dois lados. O reflexo do tornozelo quase não aparece, como antes.",
+          "Marcha": "Passo firme, com o tronco inclinado para a frente. Os braços balançam dos dois lados. Vira sem dificuldade. Em duas quadras, para, curva-se e segue."
+        },
+        "andar": {
+          "vel": 0.85,
+          "passo": 0.92,
+          "tronco": 9,
+          "folego": 8,
+          "levanta": 0.9
+        }
+      },
+      {
+        "nome": "mercado_longe",
+        "quando": {},
+        "falas": [
+          [
+            "neutro",
+            "Igual. Parei de ir ao mercado a pé."
+          ]
+        ],
+        "respostas": {
+          "r_andar": [
+            "Uma quadra e meia. Depois, banco de praça.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O que passou. E paciência.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Meu mundo encolheu um quarteirão.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_andar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo pela urina e pela força",
+              "porque": "A cada consulta.",
+              "quando": {
+                "perguntou": [
+                  "r_novo"
+                ]
+              }
+            },
+            {
+              "texto": "testar força e reflexos",
+              "porque": "É o que muda o rumo.",
+              "quando": {
+                "examinou": [
+                  "Força e reflexos"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "exercício que dobra a coluna",
+              "porque": "Bicicleta, fisioterapia.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia",
+                  "Peso, sono e atividade física"
+                ]
+              }
+            },
+            {
+              "texto": "explicar por que o carrinho ajuda",
+              "porque": "Saber o motivo devolve caminhos.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até quatro semanas",
+              "porque": "Se não andar, especialista em coluna.",
+              "quando": {
+                "retorno_max": 28
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Não abre o canal.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Estenose do canal lombar": {
+              "vale": 1
+            }
+          },
+          "porque": "Sem exercício e sem explicação, ela foi cortando os caminhos. O canal é o mesmo. A vida ficou menor."
+        },
+        "andar": {
+          "vel": 0.66,
+          "folego": 4.2
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_andar",
+        "rotulo": "O andar",
+        "pergunta": "Como está para andar?",
+        "outras": [
+          [
+            "As pernas",
+            "E as pernas, como foram?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "O que mudou",
+        "pergunta": "Caiu, sentiu dor ou notou algo novo?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu alguma coisa que não existia?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "5f3f52",
+    "pele": "5f3b2c",
+    "sapato": "7a4a3a"
+  },
+  "braco": {
+    "circunferencia": 32
+  },
+  "andar": {
+    "vel": 0.7,
+    "passo": 0.8,
+    "tronco": 15,
+    "levanta": 1.2,
+    "folego": 5.5,
+    "longe": 1,
+    "para": "curvada",
+    "descansa": 3.2
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "torax": [],
+  "abdome": []
+}

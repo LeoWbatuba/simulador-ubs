@@ -334,6 +334,9 @@ def parada(p,j): # em pé, com a postura de quem anda assim: de frente, de lado 
     return r
 def respira(im,y): # o peito sobe um ponto e a cintura fica onde está
     o=im.copy(); y=round(y); o.paste(Image.new('RGBA',(CW,y)),(0,0)); o.paste(im.crop((0,1,CW,y)),(0,0)); o.paste(im.crop((0,y-1,CW,y)),(0,y-1)); return o
+MAO_NO_COLO=(44,161)
+def treme(im): # as mãos ficam uma sobre a outra, e o que se vê é o punho subir e descer
+    x,y=MAO_NO_COLO; o=im.copy(); o.paste(im.crop((x,y+1,x+42,y+22)),(x,y)); return o
 SENTA=(64,[(44,0,0),(41,0,0)]); LEVANTA=[(70,[(38,0,0),(34,0,0)],19,.38,16,-6),(86,[(14,0,0),(4,0,0)],15,.3,12,-8),(104,[(3,0,0),(-12,0,0)],8,.2,6,-1)]
 def folha(p,ap,andares):
     pintar(p); vestir(p,ap); p=dict(p); p['_k']={'largo':4,'magro':-3}.get(p.get('corpo','largo' if p.get('largo') else ''),0); pe=lambda k=0,e='neutro',b=False: frame(p,e,b,pe=k); em_pe=[(2,0,0),(-2,0,0)]; l=[]
@@ -361,12 +364,15 @@ def folha(p,ap,andares):
             fr.append(de_frente(p,pe(b),h,ps,inclina=-lado_*.8,abre=5*m)); co.append(de_frente(p,costas(p,b),h,ps,inclina=lado_*.8,costas=True,abre=5*m))
             la.append(de_lado(p,h,ps,ang(k),-ang(k),2+4*m)); lb.append(de_lado(p,h,ps,-ang(k),ang(k),2+4*m,troca=True))
         l+=[fr,co,la]+([lb] if m else [])
+    if any(any(a.get('treme_mao') or []) for a in andares): # sentada, a mão treme no colo: as duas primeiras linhas de novo, com as mãos um ponto acima
+        for i in info: i['senta']=len(l)
+        l+=[[treme(q) for q in x] for x in l[:2]]
     f=Image.new('RGBA',(CW*8,CH*len(l)))
     for i,x in enumerate(l):
         for k,q in enumerate(x): f.paste(q,(CW*k,CH*i))
     return f,info
 def acha(d): # todos os campos "andar" do caso, somados ao de base como o jogo faz; "muda" é o jeito de uma parte do caminho
-    base=d.get('andar',{}); t=[base]+[{**base,**v['andar']} for v in d['retorno']['versoes'] if 'andar' in v]; return t+[{**a,**a['muda']} for a in t if 'muda' in a]
+    base=d.get('andar',{}); t=[base]+[{**base,**v['andar']} for v in d['retorno']['versoes'] if 'andar' in v]; return t+[{**a,**a['muda']} for a in t if a.get('muda')]
 def andadores(): # um corpo só, de bermuda e descalço, para mostrar cada marcha no treino
     c=os.path.join(CASOS,'marcha.json')
     return {'marcha_'+m['id']:dict(ANDADOR,andar=[m['andar']]) for m in json.load(open(c,encoding='utf-8'))['treino']} if os.path.exists(c) else {}

@@ -213,6 +213,8 @@ def roupa(p,P,L,R,E,dy,d,pe=None):
         for y in (86,96,106): R(47,y,48,y+1,'w')
         R(60,90+dy,72,103+dy,'bo'); R(61,91+dy,71,102+dy,'b'); L([(61,94+dy),(71,94+dy)],'bo')
         R(24,90+dy,35,94+dy,'w'); L([(25,92+dy),(33,92+dy)],'bo')
+    if p.get('maco'): # o maço no bolso da camisa
+        R(60,92+dy,71,104+dy,'bd'); R(62,87+dy,69,95+dy,'o'); R(63,88+dy,68,94+dy,'w'); R(63,88+dy,68,90+dy,'lip'); L([(60,95+dy),(71,95+dy)],'bo')
     if p.get('roupa')=='florido': # vestido florido sob o casaco de lã
         P([(37,67+dy),(48,84+dy),(59,67+dy),(63,80+dy),(62,118),(34,118),(33,80+dy)],'v'); P([(39,66+dy),(48,82+dy),(57,66+dy)],'s'); P([(48,82+dy),(57,66+dy),(50,66+dy)],'sh')
         L([(33,72+dy),(34,118)],'bo'); L([(63,72+dy),(62,118)],'bo')
@@ -288,6 +290,13 @@ PESSOAS={
  'aldo': dict(calcado='sapato',cabelo='curto',homem=True,largo=True,corpo='',bigode=True,rugas=True,roupa='social',cor=cores('dfc08a','6a6468','f3f1ea',bo='5f5a6a',sh='b5945f',sd='8d7048')),
  'firmino': dict(calcado='bota',cabelo='palha',homem=True,rugas=True,suor=True,roupa='xadrez',cor=cores('5f3b2c','d8d5d0','5f8a4f',cap='e0bf72',capd='b8924a',fita='8a3a34',v='d9cfa0')),
  'raquel': dict(calcado='sapatilha',cabelo='lenco',roupa='cardiga',cor=cores('6f4433','2a1f22','e0a03c',lk='f3ece2',lkd='c9c2b8',fl='e4574c',v='f7f7f2')),
+ # consultas curtas: o exame na mão. O que elas têm aparece andando
+ 'amelia': dict(baixo='saia',saia=.55,calcado='sapatilha',corpo='magro',cabelo='chanel',oculos=True,rugas=True,roupa='cardiga',cor=cores('ecd0b8','d6d2cd','7a6a9a',v='f3ece2',ocu='5a4a63')),
+ 'benedito': dict(calcado='sapato',cabelo='curto',homem=True,bigode=True,rugas=True,roupa='social',cor=cores('6f4433','b9b4b2','c9d8e8',bo='5a6a88')),
+ 'everaldo': dict(calcado='bota',cabelo='raspado',homem=True,largo=True,barba=True,roupa='uniforme',cor=cores('b07a54','2c2024','d9743a')),
+ 'armando': dict(calcado='sapato',cabelo='cheio',homem=True,rugas=True,maco=True,roupa='polo',cor=cores('e2b594','a9a5ab','8a3a44',v='f3ece2')),
+ 'judite': dict(baixo='saia',saia=.7,calcado='chinelo',cabelo='trancas',largo=True,rugas=True,roupa='camiseta',cor=cores('5f3b2c','8d8a90','e0b83c')),
+ 'olavo': dict(calcado='bota',cabelo='palha',homem=True,largo=True,rugas=True,manchas=True,roupa='camiseta',cor=cores('a8714e','4a4446','4f7f8a',cap='d9b56a',capd='b08a42',fita='3a5a3f')),
  'nair': dict(baixo='saia',saia=.75,calcado='chinelo',cabelo='solto',rugas=True,roupa='florido',cor=cores('b8835c','b9a89f','7a4a63',hx='9a8a82',v='2f7f88',fl='f2c14e')),
 }
 QUADROS=[('neutro',0),('neutro',1),('baixo',0),('choro',0),('sorriso',0)]

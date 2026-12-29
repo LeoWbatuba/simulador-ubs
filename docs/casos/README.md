@@ -29,7 +29,7 @@ Leia [Formato e regras dos casos](formato-e-regras.md) antes de escrever ou prog
 | [Lote 8](lote-08-inicio-da-fluoxetina.md) | Primeiras semanas de fluoxetina: Helena, Sérgio, Odete, Wagner, Nádia, Murilo | Não |
 | [Lote 9](lote-09-ardencia.md) | Ardência para urinar: Larissa, Simone, Débora, Rafael, Conceição, Tânia | Não |
 | [Lote 10](lote-10-clonazepam.md) | Clonazepam: Marilene, Dirce, Ademir, Rogério, Kelly, Nelson | Não |
-| [Lote 11](lote-11-marcha.md) | Alterações da marcha: Amélia, Benedito, Everaldo, Armando, Judite, Olavo | Não |
+| [Lote 11](lote-11-marcha.md) | Alterações da marcha: Amélia, Benedito, Everaldo, Armando, Judite, Olavo | Sim |
 | [Lote 12](lote-12-sopro.md) | Sopro no coração: Lívia, Thiago, Seu Arlindo, Norma, Ivanilda, Regina | Sim |
 | [Lote 13](lote-13-tosse.md) | Tosse: Breno, Célio, Janete, Ismael, Sueli, Davi | Sim |
 | [Ausculta cardíaca](ausculta-cardiaca.md) | O que cada paciente tem no coração, focos, manobras e avaliação | Sim |

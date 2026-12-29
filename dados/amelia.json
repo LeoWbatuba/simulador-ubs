@@ -1,0 +1,1025 @@
+{
+  "id": "amelia",
+  "nome": "Amélia",
+  "identificacao": "Amélia, 71 anos, bordadeira aposentada",
+  "retrato": "res://arte/amelia.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Exame para mostrar",
+  "falas": [
+    [
+      "neutro",
+      "Está tudo bem. Só vim mostrar o exame."
+    ]
+  ],
+  "pressao": {
+    "sistolica": 124,
+    "diastolica": 74,
+    "frequencia": 70
+  },
+  "balanca": "Balança: peso 58 kg, altura 1,56 m, IMC 23,8 kg/m²",
+  "recepcao": "Recepção: Amélia, 71 anos, feminino, bordadeira aposentada. Mostrar resultado de exame.",
+  "historico": "Dezembro de 2026, laboratório: hemograma, glicemia, creatinina e TSH normais.\nAbril de 2026, pronto-atendimento: tontura havia três dias. Foi para casa com receita.",
+  "exame": {
+    "Estado geral": "Fala baixo, pisca pouco, o rosto quase não se mexe. Orientada.",
+    "Braços e mãos": "Duros do começo ao fim do movimento, iguais dos dois lados. Os dedos abrem e fecham cada vez menos, nas duas mãos. Sem tremor no colo.",
+    "Força e reflexos": "Força e reflexos iguais dos dois lados.",
+    "Equilíbrio": "Com um empurrão leve nos ombros, dá quatro passinhos para trás.",
+    "Coluna": "Dobra e estica sem piorar. Sem dor ao apertar.",
+    "Quadril": "Os dois rodam para dentro e para fora sem dor.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 70 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 97% em ar ambiente.",
+    "Marcha": "Levanta-se devagar. Passos curtos, com o tronco inclinado para a frente. Os dois braços quase não balançam. Os pés raspam o chão. Custa a dar o primeiro passo. Vira em bloco, com muitos passos.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Braços e mãos": [
+      "Objetivo"
+    ],
+    "Força e reflexos": [
+      "Objetivo"
+    ],
+    "Equilíbrio": [
+      "Objetivo"
+    ],
+    "Coluna": [
+      "Objetivo"
+    ],
+    "Quadril": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "remedios": "os remédios, até os de tontura",
+    "Braços e mãos": "os braços, para ver se estão duros",
+    "Marcha": "o andar"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Fora o exame",
+        "curto": "E fora o exame?",
+        "pergunta": "O exame eu já vejo. Fora ele, alguma coisa incomoda?",
+        "resposta": "Não. É que eu ando devagar, mas chego.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "Fiquei lerda. É a idade.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      },
+      {
+        "id": "distancia",
+        "rotulo": "Distância",
+        "pergunta": "Quanto consegue andar antes de incomodar?",
+        "resposta": "Ando. Só que devagar.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Até onde vai",
+            "Até onde vai sem precisar parar?"
+          ],
+          [
+            "Quantas quadras",
+            "Quantas quadras anda de uma vez?"
+          ]
+        ]
+      },
+      {
+        "id": "melhora",
+        "rotulo": "O que alivia",
+        "pergunta": "O que faz para melhorar?",
+        "resposta": "Nada. É assim o dia todo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Para aliviar",
+            "Quando incomoda, o que resolve?"
+          ],
+          [
+            "Parar ou sentar",
+            "Parar em pé basta, ou precisa sentar?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios",
+        "pergunta": "Que remédios toma? Até os de tontura, enjoo ou sono.",
+        "resposta": "Um da tontura, de noite. Faz oito meses.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Flunarizina"
+        ],
+        "outras": [
+          [
+            "A caixa de remédios",
+            "Na caixa de remédios de casa, o que tem?"
+          ],
+          [
+            "Remédio antigo",
+            "Tem algum remédio que começou e nunca mais parou?"
+          ]
+        ]
+      },
+      {
+        "id": "tremor",
+        "rotulo": "Mãos e letra",
+        "pergunta": "As mãos tremem? A letra mudou?",
+        "resposta": "Não tremem. A agulha é que não anda.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As mãos",
+            "Tem tremor? Em que hora?"
+          ],
+          [
+            "Botão e caneta",
+            "Ficou difícil abotoar ou escrever?"
+          ]
+        ]
+      },
+      {
+        "id": "sentidos",
+        "rotulo": "Cheiro, sono, intestino",
+        "pergunta": "Como estão o olfato, o sono e o intestino?",
+        "resposta": "Normais.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Nariz, sono e banheiro",
+            "Sente o cheiro do café? Como dorme? E o intestino?"
+          ]
+        ]
+      },
+      {
+        "id": "risco",
+        "rotulo": "Cigarro e diabetes",
+        "pergunta": "Fuma? Tem diabetes?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Açúcar e cigarro",
+            "Já teve açúcar alto? E cigarro?"
+          ],
+          [
+            "Outros riscos",
+            "Cigarro, diabetes, colesterol: tem algum?"
+          ]
+        ]
+      },
+      {
+        "id": "alarme",
+        "rotulo": "Quedas, força e urina",
+        "pergunta": "Caiu? Perdeu força ou o controle da urina?",
+        "resposta": "Quase. Segurei na pia.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Sinais de pressa",
+            "Teve queda, perna fraca ou urina que escapa?"
+          ]
+        ]
+      },
+      {
+        "id": "p_contou",
+        "rotulo": "Por que não disse",
+        "curto": "Por que não disse?",
+        "pergunta": "Por que não me contou do andar?",
+        "resposta": "Não vim por isso.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "andar"
+      },
+      {
+        "id": "p_tontura",
+        "rotulo": "A tontura",
+        "curto": "Ainda tem tontura?",
+        "pergunta": "E a tontura, ainda vem?",
+        "resposta": "Não. Durou uma semana. O remédio é que ficou.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "remedios"
+      },
+      {
+        "id": "p_antes",
+        "rotulo": "Antes disso",
+        "curto": "E antes, como andava?",
+        "pergunta": "E antes desse remédio, como andava?",
+        "resposta": "Ia à missa a pé. Chegava antes do padre.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "andar"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "andar",
+      "remedios",
+      "tremor"
+    ],
+    "principal": {
+      "Parkinsonismo por remédio": {
+        "vale": 1
+      },
+      "Efeito adverso de remédio": {
+        "vale": 0.8,
+        "nota": "É isso, e vale dizer o que ele causou: um parkinsonismo."
+      },
+      "Doença de Parkinson": {
+        "vale": 0.4,
+        "nota": "O desenho é o mesmo. Com flunarizina há oito meses e os dois lados iguais, o remédio vem primeiro, porque é a causa que se retira."
+      },
+      "Dificuldade para andar a esclarecer": {
+        "vale": 0.3,
+        "nota": "Os braços parados, a rigidez e o remédio da tontura já dizem mais do que isso."
+      }
+    },
+    "porque": "Passos curtos, corpo inclinado, os dois braços parados e o rosto que quase não se mexe, depois de oito meses de flunarizina. Ela bloqueia a dopamina, como fazem alguns remédios de enjoo e os antipsicóticos. A tontura durou uma semana. O remédio ficou.",
+    "seguranca": [
+      {
+        "texto": "parar a flunarizina hoje",
+        "porque": "É a causa, e a tontura acabou há meses. Enquanto ela continua, nada melhora.",
+        "quando": {
+          "acao": {
+            "Flunarizina": [
+              "Suspender"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "nenhum remédio que bloqueie a dopamina",
+        "porque": "Metoclopramida, para um enjoo qualquer, repete o problema.",
+        "quando": {
+          "sem_remedio": [
+            "Metoclopramida",
+            "Flunarizina",
+            "Haloperidol"
+          ]
+        }
+      },
+      {
+        "texto": "vê-la andar",
+        "porque": "O exame de sangue estava normal. A resposta veio pelo corredor.",
+        "quando": {
+          "examinou": [
+            "Marcha"
+          ]
+        }
+      },
+      {
+        "texto": "prevenir a queda",
+        "porque": "Ela já quase caiu. Tapete, luz e barra no banheiro.",
+        "quando": {
+          "cuidado": [
+            "Prevenir quedas em casa"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "explicar que foi o remédio, e que demora a sair",
+        "porque": "Leva semanas ou meses. Sem esse aviso, a tontura volta e a caixa também.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano",
+            "Avisar dos efeitos e da demora"
+          ]
+        }
+      },
+      {
+        "texto": "exercício ou fisioterapia",
+        "porque": "Treina o passo e o equilíbrio enquanto o remédio sai do corpo.",
+        "quando": {
+          "cuidado": [
+            "Exercício ou fisioterapia",
+            "Peso, sono e atividade física"
+          ]
+        }
+      },
+      {
+        "texto": "rever em até oito semanas",
+        "porque": "É quando a melhora começa a aparecer.",
+        "quando": {
+          "retorno_max": 56
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "levodopa agora",
+        "porque": "Trata uma doença que talvez não exista, e a causa continua na gaveta.",
+        "quando": {
+          "remedio": [
+            "Levodopa com benserazida"
+          ]
+        }
+      },
+      {
+        "texto": "biperideno",
+        "porque": "Aos 71, custa boca seca, urina presa e confusão.",
+        "quando": {
+          "remedio": [
+            "Biperideno"
+          ]
+        }
+      },
+      {
+        "texto": "tomografia ou ressonância",
+        "porque": "Nenhuma das duas mostra um remédio.",
+        "quando": {
+          "exame": [
+            "Tomografia de crânio",
+            "Ressonância"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Doença de Parkinson": {
+        "porque": "O remédio pode ter mostrado uma doença que já vinha. Se não passar em meses sem ele, é a próxima pergunta.",
+        "pista": [
+          "tremor",
+          "sentidos"
+        ]
+      },
+      "Hipotireoidismo": {
+        "porque": "Também deixa o corpo lento e o rosto parado. O TSH do exame que ela trouxe está normal.",
+        "pista": [
+          "andar"
+        ]
+      },
+      "Episódio depressivo": {
+        "porque": "Também apaga o rosto e a voz. Não endurece os braços.",
+        "pista": [
+          "andar",
+          "Braços e mãos"
+        ]
+      }
+    },
+    "nota": "Os dois lados iguais ajudam, e não decidem sozinhos: remédio também pode pegar mais um lado. A prova é tirar e olhar de novo. Em até uma de cada dez pessoas, o quadro fica ou demora muito a sair.",
+    "dados_do_exame": [
+      "Marcha",
+      "Braços e mãos"
+    ],
+    "mapa": {
+      "Parkinsonismo por remédio": [
+        "+andar",
+        "+remedios",
+        "-tremor",
+        "+Marcha",
+        "+Braços e mãos"
+      ],
+      "Doença de Parkinson": [
+        "+Marcha",
+        "-tremor",
+        "-sentidos"
+      ],
+      "Hipotireoidismo": [
+        "+andar"
+      ],
+      "Episódio depressivo": [
+        "+andar",
+        "-Braços e mãos"
+      ]
+    }
+  },
+  "exames": {
+    "Tomografia de crânio": "normal para a idade.",
+    "Ressonância": "normal para a idade."
+  },
+  "doses": {
+    "Flunarizina": {
+      "Manter": "10 mg à noite"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_tomou": "o que tomou, e como",
+      "r_andar": "como está para andar"
+    },
+    "versoes": [
+      {
+        "nome": "chegou_antes",
+        "quando": {
+          "depois_de": [
+            "braco_voltou",
+            "chegou_antes"
+          ],
+          "nao_usa": [
+            "Flunarizina"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Cheguei antes da minha filha. Ela ainda está estacionando."
+          ]
+        ],
+        "respostas": {
+          "r_andar": [
+            "Ando como gente. Fui à missa a pé.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Nada. A caixa foi para o lixo.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Bordei uma toalha inteira.",
+            "sorriso"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_andar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "combinar o que faz voltar",
+              "porque": "Se a lentidão reaparecer sem remédio, a conversa é outra.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            },
+            {
+              "texto": "registrar a reação",
+              "porque": "Para que o próximo pronto-atendimento não comece tudo de novo.",
+              "quando": {
+                "cuidado": [
+                  "Registrar reação a remédio"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "remédio para a tontura que não existe mais",
+              "porque": "Foi assim que começou.",
+              "quando": {
+                "remedio": [
+                  "Flunarizina",
+                  "Metoclopramida"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Parkinsonismo por remédio": {
+              "vale": 1
+            }
+          },
+          "porque": "Sem a flunarizina, os braços e o passo voltaram. Isso confirma que era o remédio."
+        },
+        "demora": 60,
+        "exame": {
+          "Estado geral": "Fala firme, ri com o rosto inteiro. Orientada.",
+          "Braços e mãos": "Soltos, sem resistência ao dobrar. Sem tremor no colo.",
+          "Equilíbrio": "De olhos fechados, não sai do lugar.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "andar": {
+          "passo": 1,
+          "bracos": [
+            1,
+            1
+          ],
+          "cotovelo": [
+            0,
+            0
+          ],
+          "tronco": 0,
+          "joelhos": 0,
+          "raspa": [
+            0,
+            0
+          ],
+          "hesita": 0,
+          "vira": 0,
+          "trava": 0,
+          "muda": {},
+          "treme_mao": [],
+          "vel": 0.92,
+          "levanta": 0.8
+        }
+      },
+      {
+        "nome": "braco_voltou",
+        "quando": {
+          "acao": {
+            "Flunarizina": [
+              "Suspender"
+            ]
+          }
+        },
+        "falas": [
+          [
+            "neutro",
+            "Dois meses sem o remédio. Minha filha diz que eu já reclamo mais alto."
+          ]
+        ],
+        "respostas": {
+          "r_andar": [
+            "Melhor. Mais comprido, o passo.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Larguei o da tontura. E ela nem voltou.",
+            "neutro"
+          ],
+          "r_novo": [
+            "O braço direito acordou antes do outro.",
+            "sorriso"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_andar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "continuar sem flunarizina",
+              "porque": "Vai aparecer quem ofereça de novo.",
+              "quando": {
+                "sem_remedio": [
+                  "Flunarizina",
+                  "Metoclopramida"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter o exercício",
+              "porque": "O passo ainda está curto.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia",
+                  "Peso, sono e atividade física"
+                ]
+              }
+            },
+            {
+              "texto": "registrar a reação",
+              "porque": "No prontuário e na carteira dela.",
+              "quando": {
+                "cuidado": [
+                  "Registrar reação a remédio"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até doze semanas",
+              "porque": "Se parar de melhorar, neurologia.",
+              "quando": {
+                "retorno_max": 84
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "levodopa para apressar",
+              "porque": "Ela está melhorando sozinha.",
+              "quando": {
+                "remedio": [
+                  "Levodopa com benserazida",
+                  "Biperideno"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Parkinsonismo por remédio": {
+              "vale": 1
+            }
+          },
+          "porque": "Está saindo. O corpo leva meses para se livrar do bloqueio, e um lado pode vir antes do outro."
+        },
+        "demora": 60,
+        "exame": {
+          "Estado geral": "Fala mais alto, já sorri. Orientada.",
+          "Braços e mãos": "Um pouco duros, menos à direita. Sem tremor no colo.",
+          "Equilíbrio": "Com um empurrão leve nos ombros, dá um passo e se firma.",
+          "Marcha": "Passo firme, com o tronco inclinado para a frente. O braço esquerdo não balança. Vira sem dificuldade."
+        },
+        "andar": {
+          "vel": 0.8,
+          "passo": 0.75,
+          "bracos": [
+            0.8,
+            0.25
+          ],
+          "cotovelo": [
+            8,
+            22
+          ],
+          "tronco": 6,
+          "joelhos": 0.4,
+          "raspa": [
+            0.2,
+            0.3
+          ],
+          "hesita": 0,
+          "vira": 2,
+          "levanta": 1
+        }
+      },
+      {
+        "nome": "mais_um_remedio",
+        "quando": {
+          "remedio": [
+            "Levodopa com benserazida",
+            "Biperideno"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Agora são dois remédios. E eu continuo lerda."
+          ]
+        ],
+        "respostas": {
+          "r_andar": [
+            "Do mesmo jeito.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Os dois, direitinho. O novo me dá um enjoo.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Só o enjoo.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_andar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "parar a flunarizina",
+              "porque": "Continua sendo a causa.",
+              "quando": {
+                "acao": {
+                  "Flunarizina": [
+                    "Suspender"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "nenhum remédio que bloqueie a dopamina",
+              "porque": "O enjoo novo é a armadilha.",
+              "quando": {
+                "sem_remedio": [
+                  "Metoclopramida",
+                  "Flunarizina",
+                  "Haloperidol"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "retirar o segundo remédio",
+              "porque": "Entrou para tratar o primeiro.",
+              "quando": {
+                "nao_usa": [
+                  "Levodopa com benserazida",
+                  "Biperideno"
+                ]
+              }
+            },
+            {
+              "texto": "explicar o que aconteceu",
+              "porque": "Ela acha que é a idade.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "aumentar a dose do novo",
+              "porque": "Mais força contra a causa errada.",
+              "quando": {
+                "acao": {
+                  "Levodopa com benserazida": [
+                    "Aumentar"
+                  ]
+                }
+              }
+            }
+          ],
+          "principal": {
+            "Parkinsonismo por remédio": {
+              "vale": 1
+            }
+          },
+          "porque": "O segundo remédio foi dado para o efeito do primeiro, e o primeiro continuou. É assim que uma pessoa sai de um comprimido e chega a cinco."
+        }
+      },
+      {
+        "nome": "caiu",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Caí no banheiro. Não quebrou nada, foi só o susto."
+          ]
+        ],
+        "respostas": {
+          "r_andar": [
+            "Pior. Agora ando segurando nas paredes.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O da tontura, de noite. Como sempre.",
+            "neutro"
+          ],
+          "r_novo": [
+            "A queda. E um roxo desse tamanho.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_andar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "parar a flunarizina",
+              "porque": "É a causa, e ela ainda toma.",
+              "quando": {
+                "acao": {
+                  "Flunarizina": [
+                    "Suspender"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "prevenir a próxima queda",
+              "porque": "A próxima pode ser o quadril.",
+              "quando": {
+                "cuidado": [
+                  "Prevenir quedas em casa"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar que não é a idade",
+              "porque": "Ela já se conformou.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            },
+            {
+              "texto": "fisioterapia",
+              "porque": "Passo e equilíbrio.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "remédio para tontura",
+              "porque": "Ela não caiu de tontura.",
+              "quando": {
+                "remedio": [
+                  "Flunarizina",
+                  "Metoclopramida"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Parkinsonismo por remédio": {
+              "vale": 1
+            }
+          },
+          "porque": "A causa continua sendo tomada toda noite. A primeira queda sem fratura é um aviso."
+        },
+        "exame": {
+          "Estado geral": "Fala baixo, pisca pouco, um roxo no braço esquerdo. Orientada."
+        },
+        "andar": {
+          "vel": 0.42,
+          "passo": 0.4,
+          "hesita": 1.6,
+          "vira": 7,
+          "levanta": 2.2
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_andar",
+        "rotulo": "O andar",
+        "pergunta": "Como está para andar?",
+        "outras": [
+          [
+            "As pernas",
+            "E as pernas, como foram?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "O que mudou",
+        "pergunta": "Caiu, sentiu dor ou notou algo novo?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu alguma coisa que não existia?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "6d5a7a",
+    "pele": "ecd0b8",
+    "sapato": "4a3a44"
+  },
+  "braco": {
+    "circunferencia": 25
+  },
+  "andar": {
+    "vel": 0.5,
+    "passo": 0.45,
+    "bracos": [
+      0.1,
+      0.1
+    ],
+    "cotovelo": [
+      30,
+      30
+    ],
+    "tronco": 12,
+    "joelhos": 0.8,
+    "raspa": [
+      0.8,
+      0.8
+    ],
+    "hesita": 1.2,
+    "vira": 5,
+    "levanta": 1.8
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "torax": [],
+  "abdome": []
+}

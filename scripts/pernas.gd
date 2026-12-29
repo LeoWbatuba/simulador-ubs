@@ -19,11 +19,11 @@ const INCHACO := {"nao": ["Nada", "sem inchaço"], "1": ["Tornozelo", "inchaço 
 const MARCA := {"nao": ["Não fica", "o dedo não deixa marca"], "leve": ["Leve", "o dedo deixa marca leve"], "funda": ["Funda", "o dedo deixa marca funda"]}
 const COR := {"nao": ["Normal", "cor normal"], "vermelha": ["Vermelha", "pele vermelha"], "escura": ["Escura", "pele escura perto do tornozelo"]}
 const PULSO := {"cheio": ["Cheio", "cheios"], "fraco": ["Fraco", "fracos"], "nao": ["Não acho", "não encontrados"]}
-const OUTROS := {"dor": ["Dói", "dói ao apertar"], "quente": ["Mais quente", "mais quente que a outra"], "borda": ["Borda nítida", "borda nítida"], "varizes": ["Veias saltadas", "veias saltadas"], "bolhas": ["Bolhas", "bolhas"],
-	"descama": ["Descama", "pele descamando"], "rachadura": ["Rachadura no pé", "rachadura entre os dedos do pé"], "roxo": ["Roxo", "roxo no tornozelo"]}
+const OUTROS := {"dor": ["Dói", "dói ao apertar"], "quente": ["Mais quente", "mais quente que a outra"], "fria": ["Mais fria", "mais fria que a outra"], "varizes": ["Veias saltadas", "veias saltadas"], "borda": ["Borda nítida", "borda nítida"], "bolhas": ["Bolhas", "bolhas"],
+	"descama": ["Descama", "pele descamando"], "rachadura": ["Rachadura", "rachadura entre os dedos do pé"], "roxo": ["Roxo", "roxo no tornozelo"]}
 
 static func de(pernas: Dictionary, lado: String, tipo := "homem") -> Dictionary: # tudo o que há naquela perna, com o normal já preenchido
-	var p := {"inchaco": 0, "marca": 0, "medida": {"homem": 37, "crianca": 28}.get(tipo, 36), "cor": "normal", "dor": 0, "pe": 1.0, "tornozelo": 1.0, "quente": 0, "borda": false, "varizes": false, "bolhas": false, "descama": false, "rachadura": false, "torcao": false, "joelho": ""}
+	var p := {"inchaco": 0, "marca": 0, "medida": {"homem": 37, "crianca": 28}.get(tipo, 36), "cor": "normal", "dor": 0, "pe": 1.0, "tornozelo": 1.0, "quente": 0, "fria": false, "borda": false, "varizes": false, "bolhas": false, "descama": false, "rachadura": false, "torcao": false, "joelho": ""}
 	p.merge(pernas.get(lado, {}), true)
 	return p
 
@@ -96,7 +96,7 @@ static func nome(d: Dictionary, e: Dictionary, a: Dictionary, b: Dictionary) -> 
 	if "roxo" in d.outros + e.outros:
 		t.append("Tornozelo torcido incha e fica roxo por fora. Se os ossos não doem e a pessoa dá quatro passos, as regras de Ottawa dispensam a radiografia.")
 	if d.pulso != "cheio" or e.pulso != "cheio":
-		t.append("Pulso fraco ou ausente no pé sugere artéria doente. Compare com a virilha e com o outro lado, e meça o índice tornozelo-braço.")
+		t.append("Pulso fraco ou ausente no pé sugere artéria doente. Pele fria do mesmo lado reforça. Compare com a virilha e com o outro lado, e meça o índice tornozelo-braço.")
 	return " ".join(t)
 
 static func corrigir(d: Dictionary, pernas: Dictionary, tipo := "homem") -> Dictionary: # {vale: 0 a 1, texto}
@@ -141,7 +141,7 @@ static func corrigir(d: Dictionary, pernas: Dictionary, tipo := "homem") -> Dict
 					certo.append(OUTROS[o][1])
 				elif tem and not (o == "dor" and "roxo" in ha.outros):
 					falta.append(OUTROS[o][1] + na)
-				elif marcou and not (o == "dor" and ha.inchaco > 0) and not (o == "quente" and int((a if l == "direita" else b).quente) > 0):
+				elif marcou and not (o == "dor" and ha.inchaco > 0) and not (o == "quente" and (int((a if l == "direita" else b).quente) > 0 or (b if l == "direita" else a).fria)):
 					sobra.append(OUTROS[o][1] + na)
 			if disse.has("pulso") and disse.pulso != ha.pulso:
 				vale -= 0.2

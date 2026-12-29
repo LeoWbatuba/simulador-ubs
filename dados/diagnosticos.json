@@ -27,6 +27,8 @@
     "Demência",
     "Delirium",
     "Doença de Parkinson",
+    "Parkinsonismo por remédio",
+    "Tremor essencial",
     "AVC",
     "Epilepsia"
   ],
@@ -52,6 +54,7 @@
     "Arritmia",
     "Fibrilação atrial",
     "Varizes e má circulação",
+    "Doença arterial periférica",
     "Trombose venosa profunda",
     "Embolia pulmonar"
   ],
@@ -104,6 +107,7 @@
     "Doença celíaca",
     "Doença inflamatória intestinal",
     "Apendicite",
+    "Hérnia inguinal",
     "Obstrução intestinal",
     "Doença do fígado",
     "Cirrose com ascite",
@@ -150,8 +154,11 @@
     "Entorse",
     "Fratura",
     "Hérnia de disco",
+    "Estenose do canal lombar",
     "Fibromialgia",
     "Artrose",
+    "Artrose do quadril",
+    "Necrose da cabeça do fêmur",
     "Artrite reumatoide",
     "Osteoporose",
     "Tendinite"
@@ -163,6 +170,7 @@
     "Interação entre remédios",
     "Uso irregular do remédio",
     "Síndrome serotoninérgica",
+    "Síndrome neuroléptica maligna",
     "Uso de benzodiazepínico",
     "Uso nocivo de álcool",
     "Dependência de álcool",
@@ -179,6 +187,7 @@
     "Pressão a confirmar",
     "Tosse a esclarecer",
     "Dor a esclarecer",
+    "Dificuldade para andar a esclarecer",
     "Sopro a esclarecer"
   ]
 }

@@ -23,6 +23,8 @@ const FOV_EM_PE := 62.0
 
 var cam: Camera3D
 var paciente: Sprite3D
+var _jeito := {} # o de andar de quem está sentado: a mão que treme em pé treme no colo
+var _passo := {}
 var assento: Node3D # gira com quem está sentado
 var _sombra: MeshInstance3D
 var ao_lado: Pessoa # a criança de pé, ou quem a trouxe, sentado enquanto ela se pesa
@@ -86,6 +88,8 @@ func sentar(caso: Dictionary) -> void:
 		add_child(ao_lado)
 		ao_lado.position = JUNTO
 	paciente = Corpo.folha(senta.id)
+	_jeito = senta.get("andar", {})
+	_passo = Corpo.caminhada(senta.id, _jeito)
 	assento.add_child(paciente)
 	_sombra = Corpo.sombra(Vector2(0.56, 0.5))
 	_sombra.position.z = 0.2
@@ -233,6 +237,7 @@ func _process(delta: float) -> void:
 	if paciente:
 		var pisca := expressao == "neutro" and fmod(_tempo, 3.6) > 3.45
 		var linha := Corpo.Linha.SENTADO_RESPIRA if fmod(_tempo, 3.2) > 1.6 else Corpo.Linha.SENTADO
+		linha += Corpo.tremor(_passo, _jeito, _tempo)
 		paciente.frame = linha * Corpo.COLUNAS + (Corpo.PISCAR if pisca else Corpo.EXPRESSAO[expressao])
 		Corpo.virar(paciente, ASSENTO, cam.global_position, 0.3)
 

@@ -64,6 +64,10 @@ static func caminhada(id: String, jeito: Dictionary) -> Dictionary: # a folha de
 			melhor = c
 	return melhor
 
+# Quem tem tremor em repouso treme também sentado, com as mãos no colo: as linhas SENTADO repetidas com as mãos um ponto acima. Diz quantas linhas descer agora.
+static func tremor(folha: Dictionary, jeito: Dictionary, vida: float) -> int:
+	return int(folha.get("senta", 0)) if jeito.get("treme_mao", []) and fmod(vida, 0.22) < 0.11 else 0 # quase cinco vezes por segundo
+
 # Põe o desenho virado para a câmera. Adiantar aproxima e encolhe na mesma medida: na tela fica igual, mas passa à frente da cadeira.
 static func virar(s: Sprite3D, onde: Vector3, cam: Vector3, adianta := 0.0, tomba := 0.0) -> void:
 	var olhar := (cam - onde) * Vector3(1, 0, 1)

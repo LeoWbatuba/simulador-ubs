@@ -933,7 +933,8 @@
      0.3
     ]
    },
-   "parada": 10
+   "parada": 10,
+   "senta": 16
   },
   {
    "passo": 13,
@@ -957,7 +958,8 @@
      0.3
     ]
    },
-   "parada": 15
+   "parada": 15,
+   "senta": 16
   }
  ],
  "marcha_ceifante": [
@@ -1011,6 +1013,445 @@
     "oscila": 5
    },
    "parada": 10
+  }
+ ],
+ "amelia": [
+  {
+   "passo": 38,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.024,
+   "jeito": {
+    "passo": 1,
+    "bracos": [
+     1,
+     1
+    ],
+    "cotovelo": [
+     0,
+     0
+    ],
+    "raspa": [
+     0,
+     0
+    ]
+   },
+   "parada": 10
+  },
+  {
+   "passo": 28,
+   "manca": 0.0,
+   "linha": 11,
+   "volta": 0.754,
+   "jeito": {
+    "passo": 0.75,
+    "bracos": [
+     0.8,
+     0.25
+    ],
+    "cotovelo": [
+     8,
+     22
+    ],
+    "tronco": 6,
+    "joelhos": 0.4,
+    "raspa": [
+     0.2,
+     0.3
+    ]
+   },
+   "parada": 15
+  },
+  {
+   "passo": 17,
+   "manca": 0.0,
+   "linha": 16,
+   "volta": 0.458,
+   "jeito": {
+    "passo": 0.45,
+    "bracos": [
+     0.1,
+     0.1
+    ],
+    "cotovelo": [
+     30,
+     30
+    ],
+    "tronco": 12,
+    "joelhos": 0.8,
+    "raspa": [
+     0.8,
+     0.8
+    ]
+   },
+   "parada": 20
+  },
+  {
+   "passo": 15,
+   "manca": 0.0,
+   "linha": 21,
+   "volta": 0.404,
+   "jeito": {
+    "passo": 0.4,
+    "bracos": [
+     0.1,
+     0.1
+    ],
+    "cotovelo": [
+     30,
+     30
+    ],
+    "tronco": 12,
+    "joelhos": 0.8,
+    "raspa": [
+     0.8,
+     0.8
+    ]
+   },
+   "parada": 25
+  }
+ ],
+ "benedito": [
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.889,
+   "jeito": {
+    "passo": 0.88,
+    "bracos": [
+     0.7,
+     1
+    ],
+    "cotovelo": [
+     10,
+     0
+    ],
+    "tronco": 4,
+    "joelhos": 0.2,
+    "raspa": [
+     0.3,
+     0
+    ]
+   },
+   "parada": 10,
+   "senta": 31
+  },
+  {
+   "passo": 21,
+   "manca": 0.0,
+   "linha": 11,
+   "volta": 0.566,
+   "jeito": {
+    "passo": 0.55,
+    "bracos": [
+     0,
+     0.9
+    ],
+    "cotovelo": [
+     35,
+     5
+    ],
+    "tronco": 8,
+    "joelhos": 0.5,
+    "raspa": [
+     0.9,
+     0.3
+    ]
+   },
+   "parada": 15,
+   "senta": 31
+  },
+  {
+   "passo": 17,
+   "manca": 0.0,
+   "linha": 16,
+   "volta": 0.458,
+   "jeito": {
+    "passo": 0.45,
+    "bracos": [
+     0,
+     0.9
+    ],
+    "cotovelo": [
+     42,
+     10
+    ],
+    "tronco": 11,
+    "joelhos": 0.5,
+    "raspa": [
+     0.9,
+     0.3
+    ]
+   },
+   "parada": 20,
+   "senta": 31
+  },
+  {
+   "passo": 13,
+   "manca": 0.0,
+   "linha": 21,
+   "volta": 0.35,
+   "jeito": {
+    "passo": 0.34,
+    "bracos": [
+     0,
+     0.9
+    ],
+    "cotovelo": [
+     35,
+     5
+    ],
+    "tronco": 8,
+    "joelhos": 0.5,
+    "raspa": [
+     0.9,
+     0.3
+    ]
+   },
+   "parada": 25,
+   "senta": 31
+  },
+  {
+   "passo": 13,
+   "manca": 0.0,
+   "linha": 26,
+   "volta": 0.35,
+   "jeito": {
+    "passo": 0.34,
+    "bracos": [
+     0,
+     0.9
+    ],
+    "cotovelo": [
+     42,
+     10
+    ],
+    "tronco": 11,
+    "joelhos": 0.5,
+    "raspa": [
+     0.9,
+     0.3
+    ]
+   },
+   "parada": 30,
+   "senta": 31
+  }
+ ],
+ "everaldo": [
+  {
+   "passo": 38,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.024,
+   "jeito": {
+    "passo": 1,
+    "bracos": [
+     1,
+     1
+    ],
+    "cotovelo": [
+     0,
+     0
+    ],
+    "raspa": [
+     0,
+     0
+    ]
+   },
+   "parada": 10
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 11,
+   "volta": 0.808,
+   "jeito": {
+    "passo": 0.8,
+    "bracos": [
+     0.5,
+     0.5
+    ],
+    "cotovelo": [
+     14,
+     14
+    ],
+    "tronco": 3,
+    "joelhos": 0.2,
+    "raspa": [
+     0.2,
+     0.2
+    ]
+   },
+   "parada": 15
+  },
+  {
+   "passo": 27,
+   "manca": 0.0,
+   "linha": 16,
+   "volta": 0.727,
+   "jeito": {
+    "passo": 0.72,
+    "bracos": [
+     0.4,
+     0.4
+    ],
+    "cotovelo": [
+     18,
+     18
+    ],
+    "tronco": 4,
+    "joelhos": 0.3,
+    "raspa": [
+     0.3,
+     0.3
+    ]
+   },
+   "parada": 20
+  },
+  {
+   "passo": 21,
+   "manca": 0.0,
+   "linha": 21,
+   "volta": 0.566,
+   "jeito": {
+    "passo": 0.55,
+    "bracos": [
+     0.15,
+     0.15
+    ],
+    "cotovelo": [
+     28,
+     28
+    ],
+    "tronco": 6,
+    "joelhos": 0.4,
+    "raspa": [
+     0.5,
+     0.5
+    ]
+   },
+   "parada": 25
+  }
+ ],
+ "armando": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051,
+   "jeito": {
+    "para": "perna"
+   },
+   "parada": 10,
+   "pausa": 11
+  },
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 12,
+   "volta": 0.97,
+   "jeito": {
+    "para": "perna"
+   },
+   "parada": 16,
+   "pausa": 17
+  },
+  {
+   "passo": 30,
+   "manca": 0.5,
+   "linha": 18,
+   "volta": 0.808,
+   "jeito": {
+    "para": "perna"
+   },
+   "parada": 22,
+   "pausa": 23
+  },
+  {
+   "passo": 27,
+   "manca": 0.5,
+   "linha": 24,
+   "volta": 0.727,
+   "jeito": {
+    "para": "perna",
+    "passo": 0.7
+   },
+   "parada": 28,
+   "pausa": 29
+  }
+ ],
+ "judite": [
+  {
+   "passo": 35,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.943,
+   "jeito": {
+    "para": "curvada",
+    "passo": 0.92,
+    "tronco": 9
+   },
+   "parada": 10,
+   "pausa": 11
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 12,
+   "volta": 0.808,
+   "jeito": {
+    "para": "curvada",
+    "passo": 0.8,
+    "tronco": 15
+   },
+   "parada": 16,
+   "pausa": 17
+  },
+  {
+   "passo": 27,
+   "manca": 0.0,
+   "linha": 18,
+   "volta": 0.727,
+   "jeito": {
+    "para": "curvada",
+    "passo": 0.72,
+    "tronco": 18
+   },
+   "parada": 22,
+   "pausa": 23
+  }
+ ],
+ "olavo": [
+  {
+   "passo": 34,
+   "manca": 0.5,
+   "linha": 6,
+   "volta": 0.916,
+   "jeito": {
+    "passo": 0.9,
+    "bracos": [
+     0.8,
+     0.8
+    ],
+    "pende": 1
+   },
+   "parada": 10
+  },
+  {
+   "passo": 28,
+   "manca": 1.0,
+   "linha": 11,
+   "volta": 0.754,
+   "jeito": {
+    "passo": 0.75,
+    "bracos": [
+     0.8,
+     0.8
+    ],
+    "pende": 2
+   },
+   "parada": 15
   }
  ]
 }

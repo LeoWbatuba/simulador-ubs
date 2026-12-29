@@ -5495,5 +5495,633 @@
     ]
    }
   ]
+ },
+ "amelia": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {
+    "Flunarizina": "Suspender"
+   },
+   "exames": [],
+   "cuidados": [
+    "Explicar a hipótese e o plano",
+    "Avisar dos efeitos e da demora",
+    "Prevenir quedas em casa",
+    "Exercício ou fisioterapia",
+    "Combinar sinais para voltar antes"
+   ],
+   "principal": "Parkinsonismo por remédio",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Doença de Parkinson",
+    "Hipotireoidismo",
+    "Episódio depressivo"
+   ],
+   "retorno": 56
+  },
+  "voltas": [
+   {
+    "versao": "chegou_antes",
+    "mostra": "Largou a flunarizina: cinco meses",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Flunarizina": "Suspender"
+       },
+       "exames": [],
+       "cuidados": [
+        "Explicar a hipótese e o plano",
+        "Prevenir quedas em casa",
+        "Exercício ou fisioterapia"
+       ]
+      },
+      "dias": 56
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Exercício ou fisioterapia",
+        "Registrar reação a remédio"
+       ]
+      },
+      "dias": 84
+     }
+    ]
+   },
+   {
+    "versao": "braco_voltou",
+    "mostra": "Largou a flunarizina: dois meses",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Flunarizina": "Suspender"
+       },
+       "exames": [],
+       "cuidados": [
+        "Explicar a hipótese e o plano",
+        "Prevenir quedas em casa",
+        "Exercício ou fisioterapia"
+       ]
+      },
+      "dias": 56
+     }
+    ]
+   },
+   {
+    "versao": "mais_um_remedio",
+    "mostra": "Ganhou levodopa por cima",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Levodopa com benserazida": "meio comprimido, 3 vezes ao dia"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "caiu",
+    "mostra": "Ouviu que era a idade",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 56
+     }
+    ]
+   }
+  ]
+ },
+ "benedito": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Encaminhar ao especialista",
+    "Explicar a hipótese e o plano",
+    "Decidir o tratamento junto",
+    "Exercício ou fisioterapia",
+    "Combinar sinais para voltar antes"
+   ],
+   "principal": "Doença de Parkinson",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Tremor essencial",
+    "Parkinsonismo por remédio",
+    "AVC"
+   ],
+   "retorno": 28
+  },
+  "voltas": [
+   {
+    "versao": "viu_um_gato",
+    "mostra": "Levou biperideno para o tremor",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Biperideno": "2 mg, 2 vezes ao dia"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "abotoou",
+    "mostra": "Começou a levodopa na UBS",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Levodopa com benserazida": "meio comprimido de 200 + 50 mg, 3 vezes ao dia"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Explicar a hipótese e o plano",
+        "Ensinar como tomar ou usar"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "neurologia",
+    "mostra": "Foi à neurologia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Encaminhar ao especialista",
+        "Explicar a hipótese e o plano",
+        "Exercício ou fisioterapia"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "segunda_queda",
+    "mostra": "Ninguém deu nome",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 56
+     }
+    ]
+   }
+  ]
+ },
+ "everaldo": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Falar com o CAPS nesta semana",
+    "Explicar a hipótese e o plano",
+    "Decidir o tratamento junto",
+    "Combinar sinais para voltar antes"
+   ],
+   "principal": "Parkinsonismo por remédio",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Síndrome neuroléptica maligna",
+    "Doença de Parkinson",
+    "Episódio depressivo"
+   ],
+   "retorno": 14
+  },
+  "voltas": [
+   {
+    "versao": "sem_dormir",
+    "mostra": "Parou o haloperidol de uma vez",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Haloperidol": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "voltou_a_tocar",
+    "mostra": "CAPS ajustou a dose",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Falar com o CAPS nesta semana",
+        "Explicar a hipótese e o plano",
+        "Combinar sinais para voltar antes"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "reduziu_por_aqui",
+    "mostra": "Reduziu sem avisar o CAPS",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Haloperidol": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "boca_de_farinha",
+    "mostra": "Levou biperideno",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Biperideno": "2 mg, 2 vezes ao dia"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "parou_por_vergonha",
+    "mostra": "Saiu sem explicação",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "armando": {
+  "boa": {
+   "remedios": {
+    "Ácido acetilsalicílico": "100 mg por dia",
+    "Sinvastatina": "40 mg à noite",
+    "Metformina": "500 mg no jantar"
+   },
+   "em_uso": {},
+   "exames": [
+    "Índice tornozelo-braço",
+    "Perfil lipídico"
+   ],
+   "cuidados": [
+    "Caminhar até a dor, parar e seguir",
+    "Apoiar a parada do cigarro",
+    "Olhar os pés todo dia",
+    "Explicar a hipótese e o plano",
+    "Combinar sinais para voltar antes"
+   ],
+   "principal": "Doença arterial periférica",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Estenose do canal lombar",
+    "Hérnia de disco",
+    "Trombose venosa profunda"
+   ],
+   "retorno": 28
+  },
+  "voltas": [
+   {
+    "versao": "meia_apertou",
+    "mostra": "Levou meia de compressão",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Meia de compressão"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "parou_de_andar",
+    "mostra": "Ouviu que era para não andar",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ácido acetilsalicílico": "100 mg por dia"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Evitar esforço e direção"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "tres_quadras",
+    "mostra": "Caminhou até a dor",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ácido acetilsalicílico": "100 mg por dia",
+        "Sinvastatina": "40 mg à noite",
+        "Metformina": "500 mg no jantar"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Caminhar até a dor, parar e seguir",
+        "Apoiar a parada do cigarro",
+        "Olhar os pés todo dia"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "no_mesmo_poste",
+    "mostra": "Só levou remédio",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ácido acetilsalicílico": "100 mg por dia"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "judite": {
+  "boa": {
+   "remedios": {
+    "Paracetamol": "500 mg de 6 em 6 horas, se doer"
+   },
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Exercício ou fisioterapia",
+    "Peso, sono e atividade física",
+    "Explicar a hipótese e o plano",
+    "Combinar sinais para voltar antes"
+   ],
+   "principal": "Estenose do canal lombar",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Doença arterial periférica",
+    "Falta de vitamina B12",
+    "Artrose do quadril"
+   ],
+   "retorno": 28
+  },
+  "voltas": [
+   {
+    "versao": "azia_nova",
+    "mostra": "Levou anti-inflamatório",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ibuprofeno": "600 mg de 8 em 8 horas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "fila_errada",
+    "mostra": "Tratada como circulação",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ácido acetilsalicílico": "100 mg por dia"
+       },
+       "em_uso": {},
+       "exames": [
+        "Doppler das pernas"
+       ],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "pedala",
+    "mostra": "Bicicleta e fisioterapia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Paracetamol": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Exercício ou fisioterapia",
+        "Peso, sono e atividade física",
+        "Explicar a hipótese e o plano",
+        "Combinar sinais para voltar antes"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "mercado_longe",
+    "mostra": "Só levou analgésico",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Paracetamol": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "olavo": {
+  "boa": {
+   "remedios": {
+    "Paracetamol": "500 mg de 6 em 6 horas, se doer"
+   },
+   "em_uso": {
+    "Diclofenaco": "Suspender"
+   },
+   "exames": [
+    "Radiografia"
+   ],
+   "cuidados": [
+    "Exercício ou fisioterapia",
+    "Peso, sono e atividade física",
+    "Explicar a hipótese e o plano",
+    "Avisar: sem anti-inflamatório"
+   ],
+   "principal": "Artrose do quadril",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Hérnia inguinal",
+    "Necrose da cabeça do fêmur",
+    "Hérnia de disco"
+   ],
+   "retorno": 56
+  },
+  "voltas": [
+   {
+    "versao": "pressao_subiu",
+    "mostra": "Continuou com o diclofenaco",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Diclofenaco": "50 mg de 8 em 8 horas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "voltou_a_horta",
+    "mostra": "Exercício e peso",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Paracetamol": "500 mg de 6 em 6 horas, se doer"
+       },
+       "em_uso": {
+        "Diclofenaco": "Suspender"
+       },
+       "exames": [
+        "Radiografia"
+       ],
+       "cuidados": [
+        "Exercício ou fisioterapia",
+        "Peso, sono e atividade física"
+       ]
+      },
+      "dias": 42
+     }
+    ]
+   },
+   {
+    "versao": "nada_na_virilha",
+    "mostra": "Tratado como hérnia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Diclofenaco": "Suspender"
+       },
+       "exames": [
+        "Ultrassom de abdome"
+       ],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "faltou_a_feira",
+    "mostra": "Só largou o diclofenaco",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Diclofenaco": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
  }
 }

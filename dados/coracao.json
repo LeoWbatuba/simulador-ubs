@@ -1975,7 +1975,8 @@
      "pernas": {
       "direita": {
        "pe": 0,
-       "tornozelo": 0.35
+       "tornozelo": 0.35,
+       "fria": true
       },
       "esquerda": {
        "pe": 1,

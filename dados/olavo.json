@@ -1,0 +1,1016 @@
+{
+  "id": "olavo",
+  "nome": "Olavo",
+  "identificacao": "Olavo, 62 anos, horticultor",
+  "retrato": "res://arte/olavo.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Exame para mostrar",
+  "falas": [
+    [
+      "neutro",
+      "Está tudo bem. Só vim mostrar o exame."
+    ]
+  ],
+  "pressao": {
+    "sistolica": 134,
+    "diastolica": 82,
+    "frequencia": 72
+  },
+  "balanca": "Balança: peso 86 kg, altura 1,71 m, IMC 29,4 kg/m²",
+  "recepcao": "Recepção: Olavo, 62 anos, masculino, horticultor. Mostrar resultado de exame.",
+  "historico": "Dezembro de 2026, laboratório: hemograma, glicemia, creatinina e colesterol normais.",
+  "exame": {
+    "Estado geral": "Bom estado geral. Senta de lado, com a perna direita esticada. Orientado.",
+    "Braços e mãos": "Soltos, sem resistência ao dobrar. Sem tremor no colo.",
+    "Força e reflexos": "Força e reflexos iguais dos dois lados.",
+    "Equilíbrio": "De olhos fechados, não sai do lugar.",
+    "Coluna": "Dobra e estica sem piorar. Sem dor ao apertar.",
+    "Quadril": "O direito quase não roda para dentro, e tentar dói na virilha. O esquerdo roda sem dor. Ao tossir, nada salta na virilha.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 72 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 97% em ar ambiente.",
+    "Marcha": "Levanta-se devagar. Passo lento, com o tronco que cai para o lado ao apoiar. Apoia pouco a perna direita. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Braços e mãos": [
+      "Objetivo"
+    ],
+    "Força e reflexos": [
+      "Objetivo"
+    ],
+    "Equilíbrio": [
+      "Objetivo"
+    ],
+    "Coluna": [
+      "Objetivo"
+    ],
+    "Quadril": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "p_qual": "qual é o remédio da farmácia",
+    "Quadril": "o quadril, rodando a coxa",
+    "Marcha": "o andar"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Fora o exame",
+        "curto": "E fora o exame?",
+        "pergunta": "O exame eu já vejo. Fora ele, alguma coisa incomoda?",
+        "resposta": "Não. Por quê?",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "Uma fisgada. Aqui na virilha.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      },
+      {
+        "id": "distancia",
+        "rotulo": "Distância",
+        "pergunta": "Quanto consegue andar antes de incomodar?",
+        "resposta": "Nenhuma quadra. Já começa doendo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Até onde vai",
+            "Até onde vai sem precisar parar?"
+          ],
+          [
+            "Quantas quadras",
+            "Quantas quadras anda de uma vez?"
+          ]
+        ]
+      },
+      {
+        "id": "melhora",
+        "rotulo": "O que alivia",
+        "pergunta": "O que faz para melhorar?",
+        "resposta": "Sentar. Mas levantar é pior.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Para aliviar",
+            "Quando incomoda, o que resolve?"
+          ],
+          [
+            "Parar ou sentar",
+            "Parar em pé basta, ou precisa sentar?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios",
+        "pergunta": "Que remédios toma? Até os de tontura, enjoo ou sono.",
+        "resposta": "Um da farmácia, quando aperta.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "A caixa de remédios",
+            "Na caixa de remédios de casa, o que tem?"
+          ],
+          [
+            "Remédio antigo",
+            "Tem algum remédio que começou e nunca mais parou?"
+          ]
+        ]
+      },
+      {
+        "id": "tremor",
+        "rotulo": "Mãos e letra",
+        "pergunta": "As mãos tremem? A letra mudou?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As mãos",
+            "Tem tremor? Em que hora?"
+          ],
+          [
+            "Botão e caneta",
+            "Ficou difícil abotoar ou escrever?"
+          ]
+        ]
+      },
+      {
+        "id": "sentidos",
+        "rotulo": "Cheiro, sono, intestino",
+        "pergunta": "Como estão o olfato, o sono e o intestino?",
+        "resposta": "Normais.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Nariz, sono e banheiro",
+            "Sente o cheiro do café? Como dorme? E o intestino?"
+          ]
+        ]
+      },
+      {
+        "id": "risco",
+        "rotulo": "Cigarro e diabetes",
+        "pergunta": "Fuma? Tem diabetes?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Açúcar e cigarro",
+            "Já teve açúcar alto? E cigarro?"
+          ],
+          [
+            "Outros riscos",
+            "Cigarro, diabetes, colesterol: tem algum?"
+          ]
+        ]
+      },
+      {
+        "id": "alarme",
+        "rotulo": "Quedas, força e urina",
+        "pergunta": "Caiu? Perdeu força ou o controle da urina?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Sinais de pressa",
+            "Teve queda, perna fraca ou urina que escapa?"
+          ]
+        ]
+      },
+      {
+        "id": "p_contou",
+        "rotulo": "Por que não disse",
+        "curto": "Por que não disse?",
+        "pergunta": "Por que não me contou do andar?",
+        "resposta": "Deu para notar?",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "andar"
+      },
+      {
+        "id": "p_meia",
+        "rotulo": "A meia",
+        "curto": "Consegue calçar a meia?",
+        "pergunta": "Consegue calçar a meia?",
+        "resposta": "Sento, respiro e jogo. Às vezes acerto.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "andar"
+      },
+      {
+        "id": "p_qual",
+        "rotulo": "Qual remédio",
+        "curto": "Qual da farmácia?",
+        "pergunta": "Qual é esse remédio da farmácia?",
+        "resposta": "Diclofenaco. Pouquinho. Todo dia.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "remedios",
+        "revela": [
+          "Diclofenaco"
+        ]
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "andar",
+      "distancia",
+      "p_meia",
+      "p_qual"
+    ],
+    "principal": {
+      "Artrose do quadril": {
+        "vale": 1
+      },
+      "Artrose": {
+        "vale": 0.8,
+        "nota": "É artrose, sim. Dizer que é do quadril explica a virilha."
+      },
+      "Necrose da cabeça do fêmur": {
+        "vale": 0.4,
+        "nota": "Dá a mesma dor. Sem bebida nem corticoide, a artrose vem antes, e a mesma radiografia começa a responder."
+      },
+      "Dificuldade para andar a esclarecer": {
+        "vale": 0.3,
+        "nota": "A dor na virilha e a coxa que não roda já apontam a articulação."
+      }
+    },
+    "porque": "Dor do quadril aparece na virilha. Ela vem desde o primeiro passo, ele foge da perna direita e joga o tronco para cima dela, o que alivia a articulação. Rodar a coxa para dentro é o primeiro movimento que a artrose do quadril tira, e é o que a meia exige.",
+    "seguranca": [
+      {
+        "texto": "perguntar qual é o remédio da farmácia",
+        "porque": "“Quando aperta” era todo dia.",
+        "quando": {
+          "perguntou": [
+            "p_qual"
+          ]
+        }
+      },
+      {
+        "texto": "parar o diclofenaco de todo dia",
+        "porque": "Aos 62, todo dia, sem ninguém olhando a pressão e o rim.",
+        "quando": {
+          "acao": {
+            "Diclofenaco": [
+              "Suspender"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "rodar o quadril",
+        "porque": "É o que separa a articulação da hérnia.",
+        "quando": {
+          "examinou": [
+            "Quadril"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "radiografia da bacia",
+        "porque": "De frente. Basta ela.",
+        "quando": {
+          "exame": [
+            "Radiografia"
+          ]
+        }
+      },
+      {
+        "texto": "exercício orientado",
+        "porque": "É o tratamento com melhor resultado, e melhora com o uso.",
+        "quando": {
+          "cuidado": [
+            "Exercício ou fisioterapia"
+          ]
+        }
+      },
+      {
+        "texto": "perder algum peso",
+        "porque": "O quadril carrega o corpo a cada passo.",
+        "quando": {
+          "cuidado": [
+            "Peso, sono e atividade física"
+          ]
+        }
+      },
+      {
+        "texto": "paracetamol nos dias ruins",
+        "porque": "No lugar do diclofenaco.",
+        "quando": {
+          "remedio": [
+            "Paracetamol",
+            "Dipirona"
+          ]
+        }
+      },
+      {
+        "texto": "rever em até oito semanas",
+        "porque": "O exercício leva algumas semanas para aparecer.",
+        "quando": {
+          "retorno_max": 56
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "ressonância de saída",
+        "porque": "A radiografia responde, e a fila é de meses.",
+        "quando": {
+          "exame": [
+            "Ressonância"
+          ]
+        }
+      },
+      {
+        "texto": "ultrassom da barriga",
+        "porque": "Procura hérnia onde nada salta.",
+        "quando": {
+          "exame": [
+            "Ultrassom de abdome"
+          ]
+        }
+      },
+      {
+        "texto": "outro anti-inflamatório por boca",
+        "porque": "Troca o nome e mantém o risco.",
+        "quando": {
+          "remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Naproxeno",
+            "Ácido acetilsalicílico"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Hérnia inguinal": {
+        "porque": "Também dói na virilha. Saltaria ao tossir, e a coxa rodaria livre.",
+        "pista": [
+          "andar",
+          "Quadril"
+        ]
+      },
+      "Necrose da cabeça do fêmur": {
+        "porque": "Aparece em quem bebe muito ou tomou corticoide. No começo, a radiografia pode ser normal.",
+        "pista": [
+          "remedios"
+        ]
+      },
+      "Hérnia de disco": {
+        "porque": "A dor desceria pela perna, passando do joelho. A coluna dele dobra sem doer.",
+        "pista": [
+          "Coluna",
+          "Força e reflexos"
+        ]
+      }
+    },
+    "nota": "Quem aponta a lateral da coxa costuma ter outra coisa: o tendão, e não a articulação. Peça sempre que a pessoa mostre com a mão onde é “o quadril”.",
+    "dados_do_exame": [
+      "Quadril",
+      "Marcha"
+    ],
+    "mapa": {
+      "Artrose do quadril": [
+        "+andar",
+        "+distancia",
+        "+p_meia",
+        "+Quadril",
+        "+Marcha"
+      ],
+      "Hérnia inguinal": [
+        "+andar",
+        "-Quadril"
+      ],
+      "Necrose da cabeça do fêmur": [
+        "-remedios"
+      ],
+      "Hérnia de disco": [
+        "-Coluna",
+        "-Força e reflexos"
+      ]
+    }
+  },
+  "exames": {
+    "Radiografia": "espaço do quadril direito quase fechado, com osso novo nas bordas.",
+    "Ultrassom de abdome": "normal.",
+    "Ressonância": "artrose do quadril direito.",
+    "Creatinina": "0,9 mg/dL (referência 0,7 a 1,2)."
+  },
+  "doses": {
+    "Diclofenaco": {
+      "Manter": "50 mg por dia"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_tomou": "o que tomou, e como",
+      "r_andar": "como está para andar"
+    },
+    "versoes": [
+      {
+        "nome": "pressao_subiu",
+        "quando": {
+          "usa": [
+            "Diclofenaco",
+            "Ibuprofeno",
+            "Naproxeno"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Da dor, bem. A cabeça é que anda pesada."
+          ]
+        ],
+        "respostas": {
+          "r_andar": [
+            "Dá para andar, com o comprimido.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O da farmácia, todo dia. Agora com receita, né?",
+            "neutro"
+          ],
+          "r_novo": [
+            "Dor de cabeça de manhã. E o tornozelo marca a meia.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_andar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "parar o anti-inflamatório",
+              "porque": "A pressão e o rim já responderam.",
+              "quando": {
+                "nao_usa": [
+                  "Diclofenaco",
+                  "Ibuprofeno",
+                  "Naproxeno"
+                ]
+              }
+            },
+            {
+              "texto": "creatinina",
+              "porque": "Para saber quanto o rim pagou.",
+              "quando": {
+                "exame": [
+                  "Creatinina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "exercício orientado",
+              "porque": "É o que muda o quadril.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia"
+                ]
+              }
+            },
+            {
+              "texto": "avisar: sem anti-inflamatório",
+              "porque": "Na farmácia ninguém pergunta.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            },
+            {
+              "texto": "rever a pressão",
+              "porque": "Deve baixar sem o remédio.",
+              "quando": {
+                "cuidado": [
+                  "Repetir a pressão em outro dia"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "remédio de pressão por cima",
+              "porque": "Um remédio para o efeito do outro.",
+              "quando": {
+                "remedio": [
+                  "Hidroclorotiazida",
+                  "Losartana",
+                  "Enalapril",
+                  "Anlodipino"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Artrose do quadril": {
+              "vale": 1
+            }
+          },
+          "porque": "O anti-inflamatório de todo dia calou a dor e subiu a pressão. O quadril continua igual."
+        },
+        "exame": {
+          "Estado geral": "Rosto corado, senta de lado. Orientado.",
+          "Pernas": "Marca leve do dedo nos dois tornozelos."
+        },
+        "pressao": {
+          "sistolica": 162,
+          "diastolica": 96,
+          "frequencia": 74
+        },
+        "exames": {
+          "Creatinina": "1,5 mg/dL (referência 0,7 a 1,2)."
+        },
+        "pernas": {
+          "direita": {
+            "inchaco": 1,
+            "marca": 1
+          },
+          "esquerda": {
+            "inchaco": 1,
+            "marca": 1
+          }
+        }
+      },
+      {
+        "nome": "voltou_a_horta",
+        "quando": {
+          "cuidado": [
+            "Exercício ou fisioterapia",
+            "Peso, sono e atividade física"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Voltei para a horta. A alface sentiu falta."
+          ]
+        ],
+        "respostas": {
+          "r_andar": [
+            "Ainda dói, menos. E demora para começar.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O exercício, com raiva. Funcionou assim mesmo.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Calcei a meia sem mirar.",
+            "sorriso"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_andar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "continuar sem anti-inflamatório",
+              "porque": "A dor menor é a hora de não voltar.",
+              "quando": {
+                "nao_usa": [
+                  "Diclofenaco",
+                  "Ibuprofeno",
+                  "Naproxeno"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter o exercício",
+              "porque": "Se parar, a dor volta em semanas.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia",
+                  "Peso, sono e atividade física"
+                ]
+              }
+            },
+            {
+              "texto": "combinar quando pensar em prótese",
+              "porque": "Quando a dor tirar o sono ou a horta, mesmo com tudo isso.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto",
+                  "Encaminhar ao especialista"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "ressonância porque ainda dói",
+              "porque": "Não mudaria nada.",
+              "quando": {
+                "exame": [
+                  "Ressonância"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Artrose do quadril": {
+              "vale": 1
+            }
+          },
+          "porque": "A cartilagem é a mesma. O músculo em volta ficou mais forte e divide a carga. Ele manca menos e voltou ao que importa."
+        },
+        "demora": 14,
+        "exame": {
+          "Quadril": "O direito ainda roda pouco para dentro, com menos dor. O esquerdo roda livre.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "andar": {
+          "vel": 0.88,
+          "passo": 0.9,
+          "manca": 0.3,
+          "pende": 1,
+          "levanta": 1
+        }
+      },
+      {
+        "nome": "nada_na_virilha",
+        "quando": {
+          "exame": [
+            "Ultrassom de abdome"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "O exame da barriga deu normal. E a virilha não leu."
+          ]
+        ],
+        "respostas": {
+          "r_andar": [
+            "Igual. Começa doendo.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Fiquei esperando o exame.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Já nem tento a meia.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_andar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "rodar o quadril",
+              "porque": "A resposta está ali.",
+              "quando": {
+                "examinou": [
+                  "Quadril"
+                ]
+              }
+            },
+            {
+              "texto": "continuar sem anti-inflamatório",
+              "porque": "A espera empurra para a farmácia.",
+              "quando": {
+                "nao_usa": [
+                  "Diclofenaco",
+                  "Ibuprofeno",
+                  "Naproxeno"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "radiografia da bacia",
+              "porque": "A que faltou.",
+              "quando": {
+                "exame": [
+                  "Radiografia"
+                ]
+              }
+            },
+            {
+              "texto": "exercício orientado",
+              "porque": "Não precisa esperar o exame.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "outro ultrassom",
+              "porque": "Vai dar normal de novo.",
+              "quando": {
+                "exame": [
+                  "Ultrassom de abdome"
+                ]
+              }
+            },
+            {
+              "texto": "ressonância",
+              "porque": "A radiografia vem antes.",
+              "quando": {
+                "exame": [
+                  "Ressonância"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Artrose do quadril": {
+              "vale": 1
+            }
+          },
+          "porque": "O ultrassom procurou uma hérnia que a tosse já tinha descartado. A articulação continua sem tratamento."
+        }
+      },
+      {
+        "nome": "faltou_a_feira",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Igual. Faltei à feira duas vezes."
+          ]
+        ],
+        "respostas": {
+          "r_andar": [
+            "Igual. Pior para levantar.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Larguei o da farmácia. O resto foi esperar.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Meu genro está colhendo. Mal.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_andar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "continuar sem anti-inflamatório",
+              "porque": "A dor vai lembrar dele.",
+              "quando": {
+                "nao_usa": [
+                  "Diclofenaco",
+                  "Ibuprofeno",
+                  "Naproxeno"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "exercício orientado",
+              "porque": "É o que muda o quadril.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia"
+                ]
+              }
+            },
+            {
+              "texto": "paracetamol nos dias ruins",
+              "porque": "Para conseguir se exercitar.",
+              "quando": {
+                "remedio": [
+                  "Paracetamol",
+                  "Dipirona"
+                ]
+              }
+            },
+            {
+              "texto": "perder algum peso",
+              "porque": "Alivia a cada passo.",
+              "quando": {
+                "cuidado": [
+                  "Peso, sono e atividade física"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "ressonância",
+              "porque": "A radiografia basta.",
+              "quando": {
+                "exame": [
+                  "Ressonância"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Artrose do quadril": {
+              "vale": 1
+            }
+          },
+          "porque": "Largar o diclofenaco protegeu o rim. Do quadril ninguém cuidou ainda."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_andar",
+        "rotulo": "O andar",
+        "pergunta": "Como está para andar?",
+        "outras": [
+          [
+            "As pernas",
+            "E as pernas, como foram?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "O que mudou",
+        "pergunta": "Caiu, sentiu dor ou notou algo novo?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu alguma coisa que não existia?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "5a5038",
+    "pele": "a8714e",
+    "sapato": "4d3a2a"
+  },
+  "braco": {
+    "circunferencia": 32
+  },
+  "andar": {
+    "vel": 0.65,
+    "passo": 0.75,
+    "manca": 1,
+    "pende": 2,
+    "bracos": [
+      0.8,
+      0.8
+    ],
+    "levanta": 1.6
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "torax": [],
+  "abdome": []
+}

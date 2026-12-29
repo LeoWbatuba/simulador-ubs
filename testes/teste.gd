@@ -1891,6 +1891,11 @@ func _pernas() -> void: # descrever o que há vale tudo, em todo mundo; errar de
 	var trocada := Pernas.corrigir({"esquerda": {"inchaco": "nao"}, "direita": {"inchaco": "3", "marca": "funda", "outros": ["dor"]}}, uma)
 	confere("dizer a perna errada custa metade, e a devolutiva explica os lados", trocada.vale <= 0.5 and trocada.texto.contains("outra perna"))
 	confere("dizer que está normal quando não está perde quase tudo", Pernas.corrigir(Pernas.normal(), uma).vale < 0.4)
+	var fria := {"esquerda": {"pe": 0, "tornozelo": 0, "fria": true}}
+	var disse := {"direita": {"inchaco": "nao", "pulso": "cheio"}, "esquerda": {"inchaco": "nao", "pulso": "nao", "outros": ["fria"]}}
+	confere("perna fria e sem pulso, dita assim, vale tudo; calar o frio custa", Pernas.corrigir(disse, fria).vale > 0.99 and Pernas.corrigir({"direita": disse.direita, "esquerda": {"inchaco": "nao", "pulso": "nao"}}, fria).vale < 0.99)
+	disse = {"direita": {"inchaco": "nao", "pulso": "cheio", "outros": ["quente"]}, "esquerda": disse.esquerda}
+	confere("dizer que a outra está mais quente é dizer o mesmo", Pernas.corrigir(disse, fria).vale > 0.99)
 	confere("inventar inchaço custa", Pernas.corrigir({"esquerda": {"inchaco": "1"}, "direita": {"inchaco": "1"}}, {}).vale < 0.5)
 	confere("fita em alturas diferentes não vale", Pernas.corrigir_fita({"direita": {"cm": 34, "abaixo": 16.0}, "esquerda": {"cm": 40, "abaixo": 10.0}}, uma).vale < 0.7)
 
@@ -2161,6 +2166,11 @@ func _marchas() -> void: # o mesmo com a marcha, e o texto de Python tem de ser 
 		if (no_pior < 0.85) != not tem.is_empty():
 			confere("%s: dizer que a marcha está normal (%.2f, %s)" % [c[0], no_pior, tem], false)
 	confere("em todas as pessoas, descrever a marcha que há vale tudo (%d, %d alteradas)" % [casos.size(), alteradas], casos.size() > 200 and alteradas > 25)
+	for t: Dictionary in Ficha.ler("res://dados/marcha.json").treino + [Ficha.ler(Agenda.caminho("benedito"))]:
+		var treme: bool = t.andar.get("treme_mao", []) != []
+		var folha := Corpo.caminhada("marcha_" + t.id if not t.has("falas") else t.id, t.andar)
+		if (Corpo.tremor(folha, t.andar, 0.05) > 0) != treme or Corpo.tremor(folha, t.andar, 0.15) != 0:
+			confere("%s: a mão que treme em pé treme também no colo" % t.id, false)
 	confere("trocar o braço que não balança custa", Marcha.corrigir({"braco_esquerda": "parado", "braco_direita": "balanca"}, {"bracos": [0, 1]}).vale < 0.5)
 	confere("quem tem a perna esquerda doente foge da esquerda", Marcha.verdade({"manca": 1, "doente": "esquerda"}).apoio == "esquerda" and Marcha.verdade({"manca": 1}).apoio == "direita")
 

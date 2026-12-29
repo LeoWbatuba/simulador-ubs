@@ -27,6 +27,7 @@ Tudo fica no campo `andar` do caso. Os pares são direita e esquerda da pessoa.
 | `ceifa`, `caido`, `raspa` | A perna que faz o arco, a ponta que cai e o pé que mal sai do chão |
 | `doente` | Qual perna é a doente. Sem o campo, é a direita. Com `"esquerda"`, o desenho é espelhado e os pares passam a ser doente e boa |
 | `folego`, `longe`, `para`, `descansa` | De quanto em quanto a pessoa para, se isso só aparece nas duas quadras, como para e por quanto tempo |
+| `treme_mao` | Qual mão treme em repouso, de pé e também sentada, com as mãos no colo |
 | `hesita`, `trava`, `vira` | Segundos para o primeiro passo, segundos parada na porta e número de passos para virar |
 | `varia`, `muda`, `muda_em` | Passos desiguais, e o que muda no fim do caminho ou antes da pausa |
 

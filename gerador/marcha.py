@@ -31,7 +31,7 @@ def verdade(a): # a mesma leitura de scripts/marcha.gd
     braco=lambda k: "dobrado" if c[k]>60 else "parado" if b[k]<.35 else "balanca"
     v=dict(levantar="tonteia" if g("tonteia",0)>0 else "devagar" if g("levanta",.6)>=1.2 else "facil",passo="desigual" if g("varia") else "curto" if g("passo",1)<.65 else "lento" if g("vel",1)<.78 else "normal",apoio=um if g("manca",0)>=.4 else "igual",
       base="larga" if g("base",0)>=5 else "normal",tronco="frente" if g("tronco",0)>=6 else "lado" if g("pende",0)>=2 else "balanca" if g("oscila") or g("bambeia") else "reto",virada="bloco" if g("vira",0)>=4 else "facil",
-      pausa="nao" if not g("folego") else {"perna":"em_pe","curvada":"curvada"}.get(g("para"),"sem_ar"),caminho=[k for k,x in (("hesita",g("hesita",0)>=.5),("trava",g("trava",0)>0),("corre","muda" in a and g("muda_em","fim")=="fim")) if x])
+      pausa="nao" if not g("folego") else {"perna":"em_pe","curvada":"curvada"}.get(g("para"),"sem_ar"),caminho=[k for k,x in (("hesita",g("hesita",0)>=.5),("trava",g("trava",0)>0),("corre",g("muda") and g("muda_em","fim")=="fim")) if x])
     v["braco_"+um],v["braco_"+outro]=braco(0),braco(1); v["pe_"+um]="arco" if g("ceifa") else "ponta" if g("caido") else "raspa" if r[0]>=.6 else "normal"; v["pe_"+outro]="raspa" if r[1]>=.6 else "normal"; return v
 def texto(a): # o que se escreve de quem anda assim; igual a Marcha.em_texto(Marcha.verdade(a))
     v=verdade(a); f=[]; dois=lambda c,x: v[c+"_direita"]==x and v[c+"_esquerda"]==x; L=("direita","esquerda"); mf=dict(direita="direito",esquerda="esquerdo")
@@ -50,7 +50,24 @@ def texto(a): # o que se escreve de quem anda assim; igual a Marcha.em_texto(Mar
     f.append("vira em bloco, com muitos passos" if v["virada"]=="bloco" else "vira sem dificuldade")
     if v["pausa"]!="nao": f.append(dict(em_pe="em duas quadras, para em pé, com a mão na perna, e segue",curvada="em duas quadras, para, curva-se e segue",sem_ar="para no caminho, sem ar")[v["pausa"]])
     return ". ".join(x[0].upper()+x[1:] for x in f)+"."
+N,F,B="neutro","sorriso","baixo"
+# "Como está para andar?" existe para todo mundo. Se só aparecesse em quem anda diferente, entregaria a resposta. Os seis do lote 11 trazem a deles em caminhada.py.
+ANDA={"marlene":("Normal. Subo o morro todo dia.",N),"valdir":("Normal. Ando pouco, passo o dia no volante.",N),"lourdes":("Devagar. Levantar é que é um custo.",N),
+ "rosa":("Ando, danço, tudo.",F),"ivone":("Normal. Dou aula em pé.",N),"edson":("Normal. Bato perna o dia inteiro.",N),"claudia":("Normal. Cansa, mas vai.",N),"marcio":("Travado. É a coluna.",N),"tais":("Rápido! O povo é que fica para trás.",F),
+ "renato":("Mancando. É o tornozelo.",N),"osvaldo":("O joelho manda. Eu obedeço.",N),"neide":("Canso rápido. Paro no meio da ladeira.",N),"fabio":("Ando. O corpo todo dói.",B),"camila":("Com essa barriga, devagar.",N),"leandro":("Normal. Ando pouco, trabalho em casa.",N),
+ "priscila":("Normal. É só a garganta.",N),"caio":("Normal. Correndo, quando não está doente.",N),"julia":("Normal. Só canso mais.",N),"wesley":("Ando bem. Falar é que custa.",B),"rita":("Normal. Vim a pé.",N),"diego":("Normal. Carrego bandeja o dia todo.",N),
+ "lucia":("Normal. Ando pouco, é escritório.",N),"jorge":("Normal. Ando pouco, é carro o dia todo.",N),"dalva":("Normal, para a idade.",N),"nilton":("Hoje a ladeira me cansou.",N),"helio":("Normal. Fico em pé na cozinha.",N),"tereza":("Normal. Fico em pé no salão.",N),
+ "sonia":("Normal. O sapato é que não serve mais.",N),"geraldo":("Devagar. Paro para respirar.",N),"vera":("Ando. De tarde a perna pesa.",N),"luana":("Dói para pisar com a esquerda.",N),"igor":("Normal. O tênis é que apertou.",N),"fatima":("Ando. A esquerda arde quando piso.",N),
+ "livia":("Normal. Corro na educação física.",F),"thiago":("Normal. Carrego caixa no mercado.",N),"arlindo":("Devagar. Na subida, paro.",N),"norma":("Ando todo dia, às seis. O cachorro exige.",F),"ivanilda":("Canso. Paro para respirar.",N),"regina":("Normal. De salto, inclusive.",F),
+ "breno":("Normal. Passo o dia no carro.",N),"celio":("Fraco. Vim devagar.",N),"janete":("Canso na subida.",N),"ismael":("Normal. Só não subo mais ao sino correndo.",N),"sueli":("Normal. Vou a pé para o trabalho.",N),"davi":("Normal. Entrego de bicicleta.",N),
+ "vanessa":("Normal. Ando pouco, estudo muito.",N),"kaua":("Cada passo repuxa aqui.",B),"aldo":("Devagar. A barriga pesa.",N),"firmino":("Ando. De pernas fechadas.",B),"raquel":("Devagar hoje, por causa da dor.",N),"nair":("O joelho reclama. Eu vou.",N)}
+def perguntar(caso):
+    if caso["id"] not in ANDA: return
+    for l in caso["perguntas"].values(): l[:]=[q for q in l if q["id"]!="andar"] # a Marlene é lida do próprio arquivo
+    curta="Consulta" in caso["perguntas"]; r,cara=ANDA[caso["id"]]
+    caso["perguntas"]["Consulta" if curta else "Saúde"].append(dict(id="andar",rotulo="Andar",pergunta="Como está para andar?",resposta=r,expressao=cara,secoes=["Subjetivo"] if curta else ["HDA","Neurológico"],outras=[["As pernas no dia a dia","E as pernas, no dia a dia, como vão?"],["Andando na rua","E andando na rua, como tem sido?"]]))
 def por(caso):
+    perguntar(caso)
     a=caso.setdefault("andar",{})
     if caso["id"] in ESQUERDA: a["doente"]="esquerda"
     caso["exame"][MARCHA]=SEM if "na_cadeira" in caso else texto(a); caso["exame_secoes"][MARCHA]=["Inspeção"] if "Ex. Cardio" in caso["exame_secoes"]["Ausculta cardíaca"] else ["Objetivo"]

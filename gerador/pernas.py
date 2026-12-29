@@ -17,6 +17,8 @@ DADOS={
    recuou=so(dict(medida=38),dict(medida=39,cor="rosada",quente=1,rachadura=True)),avancou=so(dict(medida=38),cm(3,1,42,dor=2,bolhas=True,**ERI)))),
  "ivanilda":dict(pernas=duas(1,1),voltas=dict(anticoagulada=NADA)),
  "aldo":dict(pernas=duas(1,1),voltas=dict(puncionado=NADA)),
+ "armando":dict(pernas=so(dict(pe=0,tornozelo=0,fria=True)),voltas=dict()),
+ "olavo":dict(voltas=dict(pressao_subiu=duas(1,1))),
  "osvaldo":dict(pernas=duas(1,1),texto="Marca leve do dedo nos dois tornozelos.",voltas=dict(rim=(duas(3,2),"Inchaço dos dois lados, até o joelho. O dedo deixa marca."),recuperou=(NADA,"Sem inchaço."),depois_do_hospital=(NADA,"Sem inchaço."),suspendeu=(NADA,"Sem inchaço."))),
  "renato":dict(pernas=so(cm(1,torcao=True)),texto="Tornozelo direito inchado e roxo por fora. O resto, igual dos dois lados.",voltas=dict(rigido=(NADA,"Sem inchaço, iguais dos dois lados."),bem=(NADA,"Sem inchaço, iguais dos dois lados."),cedo=(so(cm(1,torcao=True)),"Tornozelo direito um pouco inchado por fora."))),
  "nair":dict(pernas=so(dict(joelho="Estala ao dobrar, sem dor."))),
@@ -40,4 +42,4 @@ TREINO=[("Pernas e pulsos",[
   t("Uma perna só",so(dict(medida=36),cm(3,2,40,dor=2,quente=1)),"Passe a fita nas duas, na mesma altura. Depois aperte atrás.","Quatro centímetros de diferença, inchaço e dor de um lado só pedem pensar em trombose. Perna nenhuma confirma nem afasta: é o escore de Wells, e depois o dímero-D ou o Doppler."),
   t("Vermelha com borda",so(dict(medida=38),cm(2,1,40,dor=1,**ERI)),"Encoste o dorso da mão nas duas. Abra os dedos do pé.","Vermelha, quente e com borda nítida sugere erisipela. A rachadura entre os dedos é a porta por onde a bactéria entrou, e tratá-la evita a próxima."),
   t("Veias e pele escura",so(cm(1,1,37,**VASO),cm(1,1,38,**VASO)),"Olhe por trás, com a pessoa em pé. Sinta os pulsos dos dois pés.","Em pé, a veia doente enche e aparece. O sangue parado mancha a pele acima do tornozelo. Antes de apertar com meia, confirme que chega sangue: sinta os pulsos."),
-  t("Pulso que não se acha",so(dict(pe=0,tornozelo=.35),dict(pe=1,tornozelo=1)),"Dois dedos na parte de cima do pé e atrás do osso de dentro. Espere algumas batidas em cada lugar.","Quase todo mundo tem os quatro. Faltar o de cima do pé acontece em cerca de 2 em cada 100 pessoas sadias; faltar o de trás do tornozelo é raríssimo. Aqui os dois estão ruins do mesmo lado: é artéria.")])]
+  t("Pulso que não se acha",so(dict(pe=0,tornozelo=.35,fria=True),dict(pe=1,tornozelo=1)),"Dois dedos na parte de cima do pé e atrás do osso de dentro. Espere algumas batidas em cada lugar.","Quase todo mundo tem os quatro. Faltar o de cima do pé acontece em cerca de 2 em cada 100 pessoas sadias; faltar o de trás do tornozelo é raríssimo. Aqui os dois estão ruins do mesmo lado: é artéria.")])]

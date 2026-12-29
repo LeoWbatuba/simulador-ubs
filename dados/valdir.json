@@ -893,6 +893,27 @@
           "Antecedentes Patológicos"
         ],
         "depende_de": "remedio"
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "Normal. Ando pouco, passo o dia no volante.",
+        "expressao": "neutro",
+        "secoes": [
+          "HDA",
+          "Neurológico"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
       }
     ],
     "Sistemas": [

@@ -53,7 +53,13 @@
     "aldo",
     "firmino",
     "raquel",
-    "nair"
+    "nair",
+    "amelia",
+    "benedito",
+    "everaldo",
+    "armando",
+    "judite",
+    "olavo"
   ],
   "pares": [
     {
@@ -321,6 +327,41 @@
         "helio"
       ],
       "texto": "Hélio e Aldo têm a barriga crescida. A de Hélio soa oca em toda parte e não muda quando ele vira. A de Aldo é surda nos lados e muda."
+    },
+    {
+      "ids": [
+        "amelia",
+        "benedito"
+      ],
+      "texto": "Amélia e Benedito andam curvados, com passos curtos. Nela, os dois braços pararam. Nele, só o direito. Os dois lados iguais fazem procurar o remédio. Um lado só, com tremor em repouso, faz pensar em Parkinson."
+    },
+    {
+      "ids": [
+        "amelia",
+        "everaldo"
+      ],
+      "texto": "Amélia e Everaldo ficaram duros por causa de um remédio. O dela já não servia para nada, e saiu no mesmo dia. O dele segura uma doença, e só muda junto com o CAPS."
+    },
+    {
+      "ids": [
+        "armando",
+        "judite"
+      ],
+      "texto": "Armando e Judite param depois de duas quadras. Ele melhora em pé, e é a artéria. Ela precisa sentar ou se curvar, e é a coluna. Os pulsos do pé conferem."
+    },
+    {
+      "ids": [
+        "armando",
+        "olavo"
+      ],
+      "texto": "Armando e Olavo têm dor na perna direita. Um anda bem até travar, e melhora parado. O outro foge da perna desde o primeiro passo. Artéria cobra a distância, e articulação cobra o peso."
+    },
+    {
+      "ids": [
+        "olavo",
+        "osvaldo"
+      ],
+      "texto": "Olavo e seu Osvaldo tomavam diclofenaco da farmácia, todo dia, por causa de uma junta gasta. Nos dois, “quando aperta” queria dizer sempre."
     }
   ]
 }

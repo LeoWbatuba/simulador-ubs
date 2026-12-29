@@ -1,0 +1,1102 @@
+{
+  "id": "benedito",
+  "nome": "Benedito",
+  "identificacao": "Benedito, 68 anos, relojoeiro",
+  "retrato": "res://arte/benedito.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Exame para mostrar",
+  "falas": [
+    [
+      "neutro",
+      "Está tudo bem. Só vim mostrar o exame."
+    ]
+  ],
+  "pressao": {
+    "sistolica": 128,
+    "diastolica": 78,
+    "frequencia": 72
+  },
+  "balanca": "Balança: peso 70 kg, altura 1,70 m, IMC 24,2 kg/m²",
+  "recepcao": "Recepção: Benedito, 68 anos, masculino, relojoeiro. Mostrar resultado de exame.",
+  "historico": "Dezembro de 2026, laboratório: hemograma, glicemia, creatinina, TSH e vitamina B12 normais.",
+  "exame": {
+    "Estado geral": "Fala baixo, o rosto mexe pouco, a mão esquerda segura a direita. Orientado.",
+    "Braços e mãos": "À direita, duro do começo ao fim do movimento, e os dedos abrem cada vez menos. A mão direita treme no colo e para quando pega a caneta. À esquerda, solto.",
+    "Força e reflexos": "Força e reflexos iguais dos dois lados.",
+    "Equilíbrio": "Com um empurrão leve nos ombros, dá dois passos para trás e se firma.",
+    "Coluna": "Dobra e estica sem piorar. Sem dor ao apertar.",
+    "Quadril": "Os dois rodam para dentro e para fora sem dor.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 72 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 97% em ar ambiente.",
+    "Marcha": "Levanta-se devagar. Passos curtos, com o tronco inclinado para a frente. O braço direito não balança. O pé direito raspa o chão. Custa a dar o primeiro passo. Trava ao passar pela porta. No fim, os passos encurtam e aceleram. Vira em bloco, com muitos passos.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Braços e mãos": [
+      "Objetivo"
+    ],
+    "Força e reflexos": [
+      "Objetivo"
+    ],
+    "Equilíbrio": [
+      "Objetivo"
+    ],
+    "Coluna": [
+      "Objetivo"
+    ],
+    "Quadril": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "tremor": "o tremor, a letra e o lado",
+    "sentidos": "o olfato e o sono",
+    "Braços e mãos": "um braço comparado com o outro",
+    "Marcha": "o andar"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Fora o exame",
+        "curto": "E fora o exame?",
+        "pergunta": "O exame eu já vejo. Fora ele, alguma coisa incomoda?",
+        "resposta": "Minha mulher acha que sim.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "A perna direita arrasta.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      },
+      {
+        "id": "distancia",
+        "rotulo": "Distância",
+        "pergunta": "Quanto consegue andar antes de incomodar?",
+        "resposta": "Ando. Só que devagar.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Até onde vai",
+            "Até onde vai sem precisar parar?"
+          ],
+          [
+            "Quantas quadras",
+            "Quantas quadras anda de uma vez?"
+          ]
+        ]
+      },
+      {
+        "id": "melhora",
+        "rotulo": "O que alivia",
+        "pergunta": "O que faz para melhorar?",
+        "resposta": "Nada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Para aliviar",
+            "Quando incomoda, o que resolve?"
+          ],
+          [
+            "Parar ou sentar",
+            "Parar em pé basta, ou precisa sentar?"
+          ]
+        ]
+      },
+      {
+        "id": "remedios",
+        "rotulo": "Remédios",
+        "pergunta": "Que remédios toma? Até os de tontura, enjoo ou sono.",
+        "resposta": "Nenhum.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "A caixa de remédios",
+            "Na caixa de remédios de casa, o que tem?"
+          ],
+          [
+            "Remédio antigo",
+            "Tem algum remédio que começou e nunca mais parou?"
+          ]
+        ]
+      },
+      {
+        "id": "tremor",
+        "rotulo": "Mãos e letra",
+        "pergunta": "As mãos tremem? A letra mudou?",
+        "resposta": "A direita, vendo TV. A letra encolheu.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As mãos",
+            "Tem tremor? Em que hora?"
+          ],
+          [
+            "Botão e caneta",
+            "Ficou difícil abotoar ou escrever?"
+          ]
+        ]
+      },
+      {
+        "id": "sentidos",
+        "rotulo": "Cheiro, sono, intestino",
+        "pergunta": "Como estão o olfato, o sono e o intestino?",
+        "resposta": "Não sinto cheiro faz anos. E chuto dormindo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Nariz, sono e banheiro",
+            "Sente o cheiro do café? Como dorme? E o intestino?"
+          ]
+        ]
+      },
+      {
+        "id": "risco",
+        "rotulo": "Cigarro e diabetes",
+        "pergunta": "Fuma? Tem diabetes?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Açúcar e cigarro",
+            "Já teve açúcar alto? E cigarro?"
+          ],
+          [
+            "Outros riscos",
+            "Cigarro, diabetes, colesterol: tem algum?"
+          ]
+        ]
+      },
+      {
+        "id": "alarme",
+        "rotulo": "Quedas, força e urina",
+        "pergunta": "Caiu? Perdeu força ou o controle da urina?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Sinais de pressa",
+            "Teve queda, perna fraca ou urina que escapa?"
+          ]
+        ]
+      },
+      {
+        "id": "p_contou",
+        "rotulo": "Por que não disse",
+        "curto": "Por que não disse?",
+        "pergunta": "Por que não me contou do andar?",
+        "resposta": "Minha mulher conta por mim.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "andar"
+      },
+      {
+        "id": "p_uso",
+        "rotulo": "Tremor no uso",
+        "curto": "E usando a mão?",
+        "pergunta": "O tremor melhora quando usa a mão?",
+        "resposta": "Some. Por isso ninguém acredita.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tremor"
+      },
+      {
+        "id": "p_chute",
+        "rotulo": "Chutes no sono",
+        "curto": "Chuta dormindo?",
+        "pergunta": "Como é isso de chutar dormindo?",
+        "resposta": "Briguei com um jacaré. Quem apanhou foi ela.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "sentidos"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "andar",
+      "tremor",
+      "sentidos",
+      "remedios"
+    ],
+    "principal": {
+      "Doença de Parkinson": {
+        "vale": 1
+      },
+      "Parkinsonismo por remédio": {
+        "vale": 0.2,
+        "nota": "Ele não toma nada que explique, e é de um lado só."
+      },
+      "Dificuldade para andar a esclarecer": {
+        "vale": 0.3,
+        "nota": "O lado direito duro, lento e com tremor em repouso já tem nome."
+      }
+    },
+    "porque": "Lentidão, rigidez e tremor de repouso, tudo do lado direito, sem remédio que explique. O braço que não balança e a letra que encolheu são a mesma lentidão. O cheiro que sumiu e os chutes no sono costumam vir anos antes. O diagnóstico é feito na consulta, e a neurologia confirma.",
+    "seguranca": [
+      {
+        "texto": "perguntar pelos remédios antes de dar o nome",
+        "porque": "É a única causa que se resolve tirando.",
+        "quando": {
+          "perguntou": [
+            "remedios"
+          ]
+        }
+      },
+      {
+        "texto": "comparar um braço com o outro",
+        "porque": "Um lado solto e outro duro é o achado que mais pesa.",
+        "quando": {
+          "examinou": [
+            "Braços e mãos"
+          ]
+        }
+      },
+      {
+        "texto": "nenhum remédio que bloqueie a dopamina",
+        "porque": "Metoclopramida, flunarizina e haloperidol pioram tudo o que ele tem.",
+        "quando": {
+          "sem_remedio": [
+            "Metoclopramida",
+            "Flunarizina",
+            "Haloperidol"
+          ]
+        }
+      },
+      {
+        "texto": "nenhum biperideno",
+        "porque": "Aos 68, troca um tremor leve por confusão, boca seca e urina presa.",
+        "quando": {
+          "sem_remedio": [
+            "Biperideno"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "neurologia",
+        "porque": "Confirma e acompanha um tratamento que é para a vida toda.",
+        "quando": {
+          "cuidado": [
+            "Encaminhar ao especialista"
+          ]
+        }
+      },
+      {
+        "texto": "contar sem pressa",
+        "porque": "A notícia muda a ideia de futuro. Vale chamar a esposa.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano",
+            "Decidir o tratamento junto",
+            "Envolver alguém da família"
+          ]
+        }
+      },
+      {
+        "texto": "exercício desde já",
+        "porque": "Ajuda o passo e o equilíbrio, com remédio ou sem.",
+        "quando": {
+          "cuidado": [
+            "Exercício ou fisioterapia",
+            "Peso, sono e atividade física"
+          ]
+        }
+      },
+      {
+        "texto": "rever em até quatro semanas",
+        "porque": "A pergunta dele vem depois, em casa.",
+        "quando": {
+          "retorno_max": 28
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "tomografia ou ressonância",
+        "porque": "O diagnóstico é clínico. Normal, o exame não afasta nada, e a fila atrasa o que importa.",
+        "quando": {
+          "exame": [
+            "Tomografia de crânio",
+            "Ressonância"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Tremor essencial": {
+        "porque": "Treme ao usar as mãos, quase sempre as duas, e não deixa o corpo lento. O dele aparece parado e some no uso.",
+        "pista": [
+          "tremor",
+          "p_uso"
+        ]
+      },
+      "Parkinsonismo por remédio": {
+        "porque": "Faz o mesmo desenho, mais vezes igual dos dois lados. Por isso o remédio se pergunta primeiro.",
+        "pista": [
+          "remedios",
+          "Marcha"
+        ]
+      },
+      "AVC": {
+        "porque": "Pega um lado de uma vez, com fraqueza. O dele veio aos poucos, e a força é igual.",
+        "pista": [
+          "alarme",
+          "Força e reflexos"
+        ]
+      }
+    },
+    "nota": "Começar a levodopa aqui ou esperar a neurologia depende da rede e de quanto a doença atrapalha. Uma resposta boa a ela também apoia o diagnóstico. Quedas logo no primeiro ano, ou nenhuma resposta, fazem pensar nas doenças que imitam Parkinson.",
+    "dados_do_exame": [
+      "Marcha",
+      "Braços e mãos"
+    ],
+    "mapa": {
+      "Doença de Parkinson": [
+        "+andar",
+        "+tremor",
+        "+sentidos",
+        "-remedios",
+        "+Marcha",
+        "+Braços e mãos"
+      ],
+      "Tremor essencial": [
+        "-tremor",
+        "-p_uso"
+      ],
+      "Parkinsonismo por remédio": [
+        "-remedios",
+        "-Marcha"
+      ],
+      "AVC": [
+        "-alarme",
+        "-Força e reflexos"
+      ]
+    }
+  },
+  "exames": {
+    "Tomografia de crânio": "normal para a idade.",
+    "Ressonância": "normal para a idade."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_tomou": "o que tomou, e como",
+      "r_andar": "como está para andar"
+    },
+    "versoes": [
+      {
+        "nome": "viu_um_gato",
+        "quando": {
+          "remedio": [
+            "Biperideno"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Vi um gato na cozinha. A gente não tem gato."
+          ]
+        ],
+        "respostas": {
+          "r_andar": [
+            "Do mesmo jeito.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O comprimido, por dez dias. Minha mulher mandou parar.",
+            "neutro"
+          ],
+          "r_novo": [
+            "A boca seca, e urinar virou um serviço.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_andar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "não repetir o biperideno",
+              "porque": "A confusão volta com ele.",
+              "quando": {
+                "sem_remedio": [
+                  "Biperideno"
+                ]
+              }
+            },
+            {
+              "texto": "nenhum remédio que bloqueie a dopamina",
+              "porque": "Haloperidol para o gato pioraria todo o resto.",
+              "quando": {
+                "sem_remedio": [
+                  "Metoclopramida",
+                  "Flunarizina",
+                  "Haloperidol"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "neurologia",
+              "porque": "Continua faltando.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            },
+            {
+              "texto": "explicar o que aconteceu",
+              "porque": "Ele achou que estava perdendo a razão.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            },
+            {
+              "texto": "exercício",
+              "porque": "Passo e equilíbrio.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia",
+                  "Peso, sono e atividade física"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "tomografia ou ressonância",
+              "porque": "O gato veio do comprimido.",
+              "quando": {
+                "exame": [
+                  "Tomografia de crânio",
+                  "Ressonância"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Doença de Parkinson": {
+              "vale": 1
+            }
+          },
+          "porque": "O biperideno mexe na memória e na bexiga, e depois dos 65 isso aparece cedo. O gato foi embora com o comprimido."
+        },
+        "em_uso": [],
+        "exame": {
+          "Estado geral": "Fala baixo, cansado, a esposa ao lado. Orientado.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 88 bpm."
+        },
+        "pressao": {
+          "sistolica": 130,
+          "diastolica": 78,
+          "frequencia": 88
+        }
+      },
+      {
+        "nome": "abotoou",
+        "quando": {
+          "remedio": [
+            "Levodopa com benserazida"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Abotoei a camisa. Os seis botões."
+          ]
+        ],
+        "respostas": {
+          "r_andar": [
+            "O pé direito levanta. A porta da farmácia já não me segura.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O comprimido, longe da comida, como disse.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Um enjoo nos primeiros dias. Passou.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_andar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "manter a levodopa",
+              "porque": "Parar de repente pode travar o corpo inteiro.",
+              "quando": {
+                "usa": [
+                  "Levodopa com benserazida"
+                ]
+              }
+            },
+            {
+              "texto": "nenhum remédio que bloqueie a dopamina",
+              "porque": "O enjoo do começo é a armadilha.",
+              "quando": {
+                "sem_remedio": [
+                  "Metoclopramida",
+                  "Flunarizina",
+                  "Haloperidol"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "neurologia",
+              "porque": "Os ajustes dos próximos anos são finos.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            },
+            {
+              "texto": "manter o exercício",
+              "porque": "O remédio solta. O treino mantém.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia",
+                  "Peso, sono e atividade física"
+                ]
+              }
+            },
+            {
+              "texto": "combinar os horários",
+              "porque": "A proteína da comida atrapalha a entrada do remédio.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar",
+                  "Avisar dos efeitos e da demora"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "biperideno para o resto do tremor",
+              "porque": "Aos 68, custa mais do que dá.",
+              "quando": {
+                "remedio": [
+                  "Biperideno"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Doença de Parkinson": {
+              "vale": 1
+            }
+          },
+          "porque": "O braço voltou a balançar com a levodopa. Uma resposta assim apoia o diagnóstico, e não cura a doença."
+        },
+        "exame": {
+          "Estado geral": "Fala mais alto, mostra os botões. Orientado.",
+          "Braços e mãos": "À direita, um pouco duro. Tremor leve, só quando conta de trás para a frente. À esquerda, solto.",
+          "Equilíbrio": "De olhos fechados, não sai do lugar.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "andar": {
+          "passo": 0.88,
+          "bracos": [
+            0.7,
+            1
+          ],
+          "cotovelo": [
+            10,
+            0
+          ],
+          "tronco": 4,
+          "joelhos": 0.2,
+          "raspa": [
+            0.3,
+            0
+          ],
+          "hesita": 0,
+          "vira": 2,
+          "trava": 0,
+          "muda": {},
+          "treme_mao": [
+            0.4,
+            0
+          ],
+          "vel": 0.88,
+          "levanta": 0.9
+        }
+      },
+      {
+        "nome": "neurologia",
+        "quando": {
+          "cuidado": [
+            "Encaminhar ao especialista"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "A neurologista ficou uma hora comigo. O braço voltou."
+          ]
+        ],
+        "respostas": {
+          "r_andar": [
+            "Melhor. Passo pela porta sem parar.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Um comprimido, três vezes ao dia. Ela que começou.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Escrevi uma carta. Dá para ler.",
+            "sorriso"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_andar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "manter a levodopa",
+              "porque": "Parar de repente pode travar o corpo inteiro.",
+              "quando": {
+                "usa": [
+                  "Levodopa com benserazida"
+                ]
+              }
+            },
+            {
+              "texto": "nenhum remédio que bloqueie a dopamina",
+              "porque": "Agora isso vale para qualquer médico que ele encontre.",
+              "quando": {
+                "sem_remedio": [
+                  "Metoclopramida",
+                  "Flunarizina",
+                  "Haloperidol"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter o exercício",
+              "porque": "O remédio solta. O treino mantém.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia",
+                  "Peso, sono e atividade física"
+                ]
+              }
+            },
+            {
+              "texto": "perguntar pela esposa",
+              "porque": "Ela leva chutes há anos e cuida dele.",
+              "quando": {
+                "cuidado": [
+                  "Envolver alguém da família",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "biperideno para o resto do tremor",
+              "porque": "Aos 68, custa mais do que dá.",
+              "quando": {
+                "remedio": [
+                  "Biperideno"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Doença de Parkinson": {
+              "vale": 1
+            }
+          },
+          "porque": "A neurologia confirmou pelo exame e começou a levodopa. O braço voltou a balançar."
+        },
+        "demora": 42,
+        "em_uso": [
+          "Levodopa com benserazida"
+        ],
+        "doses": {
+          "Levodopa com benserazida": {
+            "Manter": "100 mg + 25 mg, 3 vezes ao dia"
+          }
+        },
+        "exame": {
+          "Estado geral": "Fala mais alto, conta da consulta. Orientado.",
+          "Braços e mãos": "À direita, um pouco duro. Tremor leve, só quando conta de trás para a frente. À esquerda, solto.",
+          "Equilíbrio": "De olhos fechados, não sai do lugar.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "andar": {
+          "passo": 0.88,
+          "bracos": [
+            0.7,
+            1
+          ],
+          "cotovelo": [
+            10,
+            0
+          ],
+          "tronco": 4,
+          "joelhos": 0.2,
+          "raspa": [
+            0.3,
+            0
+          ],
+          "hesita": 0,
+          "vira": 2,
+          "trava": 0,
+          "muda": {},
+          "treme_mao": [
+            0.4,
+            0
+          ],
+          "vel": 0.88,
+          "levanta": 0.9
+        }
+      },
+      {
+        "nome": "segunda_queda",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Caí duas vezes. Minha mulher filmou, para mostrar aqui."
+          ]
+        ],
+        "respostas": {
+          "r_andar": [
+            "Pior. Na porta, o pé gruda.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Nada. Ninguém me passou nada.",
+            "neutro"
+          ],
+          "r_novo": [
+            "As quedas. E não consigo mais trocar bateria de relógio.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_andar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "dizer o que é",
+              "porque": "Ele acha que é preguiça da perna.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            },
+            {
+              "texto": "prevenir a próxima queda",
+              "porque": "Porta, tapete e banheiro.",
+              "quando": {
+                "cuidado": [
+                  "Prevenir quedas em casa"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "neurologia, com prioridade",
+              "porque": "Duas quedas.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista",
+                  "Pedir com prioridade e acompanhar"
+                ]
+              }
+            },
+            {
+              "texto": "tratar a lentidão",
+              "porque": "Pode começar aqui, se a fila for longa.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Levodopa com benserazida"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Encaminhar ao especialista"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "fisioterapia",
+              "porque": "Passar pela porta também se treina.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "tomografia ou ressonância",
+              "porque": "O vídeo já respondeu.",
+              "quando": {
+                "exame": [
+                  "Tomografia de crânio",
+                  "Ressonância"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Doença de Parkinson": {
+              "vale": 1
+            }
+          },
+          "porque": "A doença andou, e ninguém disse o nome dela. A esposa trouxe em vídeo o que já passava pelo corredor."
+        },
+        "demora": 90,
+        "exame": {
+          "Estado geral": "Fala baixo, curativo na testa. Orientado.",
+          "Equilíbrio": "Com um empurrão leve nos ombros, dá quatro passos para trás."
+        },
+        "andar": {
+          "vel": 0.5,
+          "passo": 0.45,
+          "cotovelo": [
+            42,
+            10
+          ],
+          "tronco": 11,
+          "trava": 1.8,
+          "hesita": 1.2,
+          "vira": 6,
+          "levanta": 1.9
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_andar",
+        "rotulo": "O andar",
+        "pergunta": "Como está para andar?",
+        "outras": [
+          [
+            "As pernas",
+            "E as pernas, como foram?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "O que mudou",
+        "pergunta": "Caiu, sentiu dor ou notou algo novo?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu alguma coisa que não existia?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "3a3f52",
+    "pele": "6f4433",
+    "sapato": "2b2838"
+  },
+  "braco": {
+    "circunferencia": 28
+  },
+  "andar": {
+    "vel": 0.6,
+    "passo": 0.55,
+    "bracos": [
+      0,
+      0.9
+    ],
+    "cotovelo": [
+      35,
+      5
+    ],
+    "tronco": 8,
+    "joelhos": 0.5,
+    "raspa": [
+      0.9,
+      0.3
+    ],
+    "treme_mao": [
+      1,
+      0
+    ],
+    "hesita": 0.8,
+    "trava": 1.1,
+    "vira": 5,
+    "levanta": 1.5,
+    "muda": {
+      "passo": 0.34,
+      "vel": 0.72
+    },
+    "muda_em": "fim"
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "torax": [],
+  "abdome": []
+}

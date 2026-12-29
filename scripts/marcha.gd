@@ -39,7 +39,7 @@ static func verdade(a: Dictionary) -> Dictionary: # a mesma leitura de gerador/m
 		v.caminho.append("hesita")
 	if a.get("trava", 0) > 0:
 		v.caminho.append("trava")
-	if a.has("muda") and a.get("muda_em", "fim") == "fim":
+	if a.get("muda") and a.get("muda_em", "fim") == "fim":
 		v.caminho.append("corre")
 	return v
 

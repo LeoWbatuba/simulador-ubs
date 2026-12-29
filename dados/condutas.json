@@ -60,6 +60,13 @@
       "Doxazosina",
       "Sais para reidratação oral"
     ],
+    "Movimento e tontura": [
+      "Levodopa com benserazida",
+      "Biperideno",
+      "Haloperidol",
+      "Metoclopramida",
+      "Flunarizina"
+    ],
     "Outros": [
       "Levotiroxina",
       "Sulfato ferroso",
@@ -174,6 +181,18 @@
       "normal": "Sem alterações.",
       "grupo": "Imagem, coração e sono"
     },
+    "Índice tornozelo-braço": {
+      "normal": "Sem alterações.",
+      "grupo": "Imagem, coração e sono"
+    },
+    "Tomografia de crânio": {
+      "normal": "Sem alterações.",
+      "grupo": "Imagem, coração e sono"
+    },
+    "Ressonância": {
+      "normal": "Sem alterações.",
+      "grupo": "Imagem, coração e sono"
+    },
     "Endoscopia": {
       "normal": "Sem alterações.",
       "grupo": "Imagem, coração e sono"
@@ -213,7 +232,8 @@
       "Parar o esporte até a avaliação",
       "Evitar esforço e direção",
       "Liberar o esporte por escrito",
-      "Avaliar pais, irmãos e filhos"
+      "Avaliar pais, irmãos e filhos",
+      "Prevenir quedas em casa"
     ],
     "Corpo e rotina": [
       "Psicoterapia ou grupo",
@@ -223,6 +243,7 @@
       "Gelo, apoio e movimento cedo",
       "Repouso absoluto",
       "Exercício ou fisioterapia",
+      "Caminhar até a dor, parar e seguir",
       "Calor local e postura",
       "Hidratação oral com volume",
       "Cabeceira alta e jantar cedo",
@@ -231,6 +252,7 @@
       "Pesar-se todo dia",
       "Marcar a borda com caneta",
       "Tratar a micose dos pés",
+      "Olhar os pés todo dia",
       "Trocar o método contraceptivo",
       "Mel e líquidos mornos",
       "Apoiar a parada do cigarro",
@@ -246,6 +268,7 @@
       "Conferir o pré-natal",
       "Notificar a vigilância",
       "Encaminhar ao especialista",
+      "Falar com o CAPS nesta semana",
       "Psiquiatria no mesmo dia",
       "Vincular ao serviço de HIV",
       "Pedir com prioridade e acompanhar"

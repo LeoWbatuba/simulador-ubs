@@ -42,7 +42,7 @@ func _init(caso: Dictionary) -> void:
 	jeito = caso.get("andar", {})
 	expressao = caso.falas[0][0] if caso.has("falas") else "neutro"
 	_passo = Corpo.caminhada(id, jeito)
-	if jeito.has("muda"):
+	if jeito.get("muda"):
 		_outro = Corpo.caminhada(id, jeito.merged(jeito.muda, true))
 	desenho = Corpo.folha(id, caso.get("altura", 1.0))
 	add_child(desenho)
@@ -213,6 +213,7 @@ func mostrar(cam: Camera3D) -> void:
 		coluna = Corpo.SENTADO[vista]
 		if vista == "frente":
 			coluna = Corpo.PISCAR if pisca and expressao == "neutro" else Corpo.EXPRESSAO[expressao]
+			linha += Corpo.tremor(_passo, jeito, _vida)
 	elif sentada > 0.05:
 		var quanto := 0 if sentada > 0.55 else 1 if sentada > 0.25 else 2
 		linha = Corpo.Linha.LEVANTA_DE_COSTAS if vista == "costas" else Corpo.Linha.LEVANTA
@@ -220,7 +221,7 @@ func mostrar(cam: Camera3D) -> void:
 	elif propria and fazendo != TONTEIA and (fazendo != DESCANSA or folha.has("pausa")):
 		linha = int(folha.pausa if fazendo == DESCANSA else folha.parada)
 		coluna = 3 if outro_lado else int(Corpo.PARADA[vista])
-		if (respira if fazendo == DESCANSA else jeito.has("treme_mao") and fmod(_vida, 0.22) < 0.11):
+		if (respira if fazendo == DESCANSA else Corpo.tremor(_passo, jeito, _vida) > 0):
 			coluna += 4
 	else:
 		linha = Corpo.Linha.EM_PE_RESPIRA if respira else Corpo.Linha.EM_PE
