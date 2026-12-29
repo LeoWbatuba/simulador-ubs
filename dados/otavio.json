@@ -1,0 +1,1398 @@
+{
+  "id": "otavio",
+  "nome": "Otávio",
+  "identificacao": "Otávio, 63 anos, feirante",
+  "retrato": "res://arte/otavio.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Falta de ar",
+  "falas": [
+    [
+      "neutro",
+      "Subo a ladeira e fico sem ar. É normal, né?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 134,
+    "diastolica": 80,
+    "frequencia": 84
+  },
+  "balanca": "Balança: peso 55 kg, altura 1,72 m, IMC 18,6 kg/m²",
+  "recepcao": "Recepção: Otávio, 63 anos, masculino, feirante. Cansaço na ladeira.",
+  "historico": "Março de 2025, enfermagem da UBS: vacina da gripe. Não quis falar do cigarro.",
+  "exame": {
+    "Estado geral": "Magro, sopra com os lábios quase fechados. Orientado.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
+    "Ausculta cardíaca": "Bulhas abafadas, difíceis de achar. Ritmo regular em 2 tempos. FC 84 bpm.",
+    "Ausculta pulmonar": "O ar entra pouco e demora a sair, com um assobio fraco no fim. Igual dos dois lados.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Andar com o oxímetro": "No corredor, de 92% para 86%. Parou na segunda volta.",
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 20 irpm. Saturação 92% em ar ambiente.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Andar com o oxímetro": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "fuma": "o cigarro",
+    "tosse": "a tosse e o catarro",
+    "Ausculta pulmonar": "o som do pulmão"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "A explicação",
+        "curto": "E o que acha que é?",
+        "pergunta": "O que acha que é?",
+        "resposta": "O pigarro.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Desde quando",
+        "pergunta": "Desde quando? Foi aos poucos ou de repente?",
+        "resposta": "Anos. Este ano piorou.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Quando começou? Veio devagar ou de uma vez?"
+          ],
+          [
+            "Dias ou meses",
+            "Faz dias, meses, anos? Como veio?"
+          ]
+        ]
+      },
+      {
+        "id": "para",
+        "rotulo": "Quando para",
+        "pergunta": "O que acontece quando para?",
+        "resposta": "Demora a voltar.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Depois de parar",
+            "Parou, e aí? Em quanto tempo passa?"
+          ],
+          [
+            "No alto da ladeira",
+            "Chegando lá em cima, demora a voltar?"
+          ]
+        ]
+      },
+      {
+        "id": "deita",
+        "rotulo": "Travesseiros",
+        "pergunta": "Dorme com quantos travesseiros?",
+        "resposta": "Com um só.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "A altura da cama",
+            "Dorme com a cama reta, ou precisa de mais travesseiro?"
+          ],
+          [
+            "Para dormir",
+            "E para dormir, quantos travesseiros usa?"
+          ]
+        ]
+      },
+      {
+        "id": "tosse",
+        "rotulo": "Tosse e chiado",
+        "pergunta": "Tem tosse, catarro ou chiado?",
+        "resposta": "Catarro toda manhã.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O peito",
+            "E no peito: tosse, catarro, chiado?"
+          ],
+          [
+            "Barulho no peito",
+            "O peito faz barulho? Tosse alguma hora?"
+          ]
+        ]
+      },
+      {
+        "id": "fuma",
+        "rotulo": "Cigarro e fumaça",
+        "pergunta": "Fuma ou já fumou? Cozinhou com lenha?",
+        "resposta": "Uma carteira por dia. Quarenta anos.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fumaça",
+            "Já viveu com fumaça: cigarro, fogão a lenha?"
+          ],
+          [
+            "Quanto fumou",
+            "Já fumou? Quanto, e por quanto tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "peito",
+        "rotulo": "Peito e desmaio",
+        "pergunta": "Sente aperto no peito? Já desmaiou?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O peito aperta",
+            "Junto com o ar, vem dor, aperto ou desmaio?"
+          ],
+          [
+            "Dor no peito",
+            "Sente alguma coisa no peito além da falta de ar?"
+          ]
+        ]
+      },
+      {
+        "id": "sangue",
+        "rotulo": "Sangue e fezes",
+        "pergunta": "Teve sangramento? Como estão as fezes?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O intestino",
+            "E o intestino? Viu sangue, ou fezes pretas?"
+          ],
+          [
+            "Perda de sangue",
+            "Perdeu sangue por algum lugar, inclusive nas fezes?"
+          ]
+        ]
+      },
+      {
+        "id": "parou",
+        "rotulo": "Cama e cirurgia",
+        "pergunta": "Operou, viajou ou ficou de cama?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As últimas semanas",
+            "Nas últimas semanas, operou ou ficou muito tempo sem andar?"
+          ],
+          [
+            "Tempo sem andar",
+            "Passou por cirurgia, viagem longa, cama?"
+          ]
+        ]
+      },
+      {
+        "id": "p_parar",
+        "rotulo": "Já tentou",
+        "curto": "Já tentou parar?",
+        "pergunta": "Já tentou parar?",
+        "resposta": "Onze vezes. Sou experiente.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "fuma"
+      },
+      {
+        "id": "p_sangue",
+        "rotulo": "Sangue e peso",
+        "curto": "Sangue? Peso?",
+        "pergunta": "Tossiu sangue ou emagreceu?",
+        "resposta": "Sangue, não. E engordar eu nunca engordei.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tosse"
+      },
+      {
+        "id": "p_primeiro",
+        "rotulo": "O primeiro do dia",
+        "curto": "E o primeiro do dia?",
+        "pergunta": "Quanto tempo depois de acordar acende o primeiro?",
+        "resposta": "Antes do café. O café é que vem depois.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "fuma"
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "No plano, vou. Carrego caixa menor.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "fuma",
+      "tosse"
+    ],
+    "principal": {
+      "DPOC": {
+        "vale": 1
+      },
+      "Falta de ar a esclarecer": {
+        "vale": 0.4,
+        "nota": "Quarenta anos de cigarro, catarro de manhã e o ar que demora a sair já têm nome provável."
+      }
+    },
+    "porque": "São quarenta anos de uma carteira por dia. O ar demora a sair porque o cigarro estreitou os canais e afrouxou o pulmão. Pigarro de fumante é o nome que o costume deu a isso.",
+    "seguranca": [
+      {
+        "texto": "provar com a espirometria",
+        "porque": "Sem ela não se fecha o diagnóstico: é soprar antes e depois da bombinha.",
+        "quando": {
+          "exame": [
+            "Espirometria"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar por sangue e peso",
+        "porque": "São os sinais que mudam a pressa.",
+        "quando": {
+          "perguntou": [
+            "p_sangue"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "apoiar a parada do cigarro",
+        "porque": "É o que mais muda o rumo da doença, em qualquer fase.",
+        "quando": {
+          "cuidado": [
+            "Apoiar a parada do cigarro"
+          ]
+        }
+      },
+      {
+        "texto": "bombinha de alívio, mostrando como usa",
+        "porque": "Metade das pessoas erra um passo. Mostrar, pedir para repetir e mostrar de novo.",
+        "quando": {
+          "remedio": [
+            "Salbutamol"
+          ],
+          "cuidado": [
+            "Ensinar como tomar ou usar"
+          ]
+        }
+      },
+      {
+        "texto": "radiografia de tórax",
+        "porque": "Procura o que também mora em pulmão de fumante.",
+        "quando": {
+          "exame": [
+            "Radiografia"
+          ]
+        }
+      },
+      {
+        "texto": "teste do escarro",
+        "porque": "Tosse de meses.",
+        "quando": {
+          "exame": [
+            "Teste molecular para tuberculose"
+          ]
+        }
+      },
+      {
+        "texto": "pôr as vacinas em dia",
+        "porque": "Infecção é o gatilho mais comum das pioras.",
+        "quando": {
+          "cuidado": [
+            "Pôr as vacinas em dia"
+          ]
+        }
+      },
+      {
+        "texto": "rever em até quatro semanas",
+        "porque": "Com a espirometria e a contagem de cigarros.",
+        "quando": {
+          "retorno_max": 28
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "bombinha sem mostrar como usa",
+        "porque": "Vai para qualquer lugar, menos para o pulmão.",
+        "quando": {
+          "remedio": [
+            "Salbutamol"
+          ],
+          "sem_cuidado": [
+            "Ensinar como tomar ou usar"
+          ]
+        }
+      },
+      {
+        "texto": "antibiótico",
+        "porque": "Catarro de toda manhã, sempre igual, é da doença, não de bactéria.",
+        "quando": {
+          "remedio": [
+            "Amoxicilina",
+            "Amoxicilina-clavulanato",
+            "Penicilina benzatina",
+            "Cefalexina",
+            "Azitromicina",
+            "Claritromicina",
+            "Clindamicina"
+          ]
+        }
+      },
+      {
+        "texto": "xarope",
+        "porque": "Não abre canal nenhum.",
+        "quando": {
+          "remedio": [
+            "Xarope de guaco"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Insuficiência cardíaca": {
+        "porque": "Também tira o fôlego e faz tosse. Ele dorme com um travesseiro só.",
+        "pista": [
+          "deita"
+        ]
+      },
+      "Câncer": {
+        "porque": "Mora no mesmo pulmão e na mesma idade. A radiografia é o começo, não o fim, dessa procura.",
+        "pista": [
+          "fuma"
+        ]
+      },
+      "Tuberculose": {
+        "porque": "Tosse de mais de três semanas pede o teste do escarro, com ou sem cigarro.",
+        "pista": [
+          "tosse"
+        ]
+      },
+      "Asma": {
+        "porque": "Também assobia. Costuma ir e vir, e a falta dele não vai embora.",
+        "pista": [
+          "tempo"
+        ]
+      }
+    },
+    "nota": "Em quarenta anos de estudos, só cerca de um terço das pessoas usava a bombinha do jeito certo. O número não melhorou com o tempo.",
+    "dados_do_exame": [
+      "Ausculta pulmonar"
+    ],
+    "mapa": {
+      "DPOC": [
+        "+fuma",
+        "+tosse",
+        "+tempo",
+        "+Ausculta pulmonar"
+      ],
+      "Insuficiência cardíaca": [
+        "-deita"
+      ],
+      "Câncer": [
+        "+fuma"
+      ],
+      "Tuberculose": [
+        "+tosse"
+      ],
+      "Asma": [
+        "-tempo"
+      ]
+    }
+  },
+  "exames": {
+    "Espirometria": "relação VEF1/CVF de 0,58 depois da bombinha (referência acima de 0,70). VEF1 de 48% do previsto.",
+    "Radiografia": "pulmões inflados, diafragma baixo. Sem nódulos.",
+    "Ecocardiograma": "dentro do esperado."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_ar": "o fôlego",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "quarenta_e_um_dias",
+        "quando": {
+          "depois_de": [
+            "quatro_por_dia",
+            "quarenta_e_um_dias"
+          ],
+          "cuidado": [
+            "Apoiar a parada do cigarro"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Quarenta e um dias. Domingo, eu quase."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Subo com uma parada. Antes eram três.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "A bombinha antes da ladeira. E bala de gengibre.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "falar da recaída antes que ela venha",
+              "porque": "Domingo, eu quase. O próximo domingo também vem.",
+              "quando": {
+                "cuidado": [
+                  "Apoiar a parada do cigarro"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "exercício ou fisioterapia",
+              "porque": "Treinar o músculo devolve o fôlego que o pulmão não devolve.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia"
+                ]
+              }
+            },
+            {
+              "texto": "conferir a bombinha",
+              "porque": "A técnica se perde.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            },
+            {
+              "texto": "vacinas em dia",
+              "porque": "Todo ano.",
+              "quando": {
+                "cuidado": [
+                  "Pôr as vacinas em dia"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "antibiótico",
+              "porque": "Não há infecção.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "DPOC": {
+              "vale": 1
+            }
+          },
+          "porque": "O pulmão perdido não volta, e a queda fica mais lenta. “Eu quase” é a parte mais importante da frase."
+        },
+        "demora": 41,
+        "pressao": {
+          "sistolica": 130,
+          "diastolica": 78,
+          "frequencia": 78
+        },
+        "balanca": "Balança: peso 57 kg, altura 1,72 m, IMC 19,3 kg/m²",
+        "exame": {
+          "Estado geral": "Magro, respira melhor. Orientado.",
+          "Andar com o oxímetro": "No corredor, de 94% para 90%.",
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 17 irpm. Saturação 94% em ar ambiente."
+        },
+        "andar": {
+          "vel": 0.88,
+          "folego": 1
+        }
+      },
+      {
+        "nome": "quatro_por_dia",
+        "quando": {
+          "remedio": [
+            "Salbutamol"
+          ],
+          "cuidado": [
+            "Apoiar a parada do cigarro"
+          ],
+          "qualquer": [
+            {
+              "cuidado": [
+                "Ensinar como tomar ou usar"
+              ]
+            }
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Quatro por dia. Eu conto os quatro."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Um pouco melhor. A bombinha ajuda.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "A bombinha, do jeito que a gente ensaiou.",
+            "neutro"
+          ],
+          "r_novo": [
+            "O catarro diminuiu.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "marcar a data do zero",
+              "porque": "Quatro por dia ainda é cigarro, e ele já provou que consegue.",
+              "quando": {
+                "cuidado": [
+                  "Apoiar a parada do cigarro"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "conferir a bombinha",
+              "porque": "Pedir para mostrar, sem perguntar se sabe.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            },
+            {
+              "texto": "encaminhar",
+              "porque": "Com sintoma todo dia e a espirometria alterada, falta um remédio de ação longa.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            },
+            {
+              "texto": "exercício ou fisioterapia",
+              "porque": "Devolve fôlego.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "antibiótico",
+              "porque": "O catarro diminuiu.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "DPOC": {
+              "vale": 1
+            }
+          },
+          "porque": "De vinte para quatro. Quem conta está tentando."
+        },
+        "pressao": {
+          "sistolica": 132,
+          "diastolica": 80,
+          "frequencia": 80
+        },
+        "exame": {
+          "Andar com o oxímetro": "No corredor, de 93% para 88%.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 18 irpm. Saturação 93% em ar ambiente."
+        },
+        "andar": {
+          "vel": 0.85,
+          "folego": 1.3
+        }
+      },
+      {
+        "nome": "perfume",
+        "quando": {
+          "remedio": [
+            "Salbutamol"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Esse remédio não presta. Nem cheiro bom tem."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Igual.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Dois jatos por dia. No pescoço, dos dois lados.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "mostrar como se usa",
+              "porque": "Soltar o ar, puxar devagar junto com o jato, segurar dez segundos. Depois, ele mostra.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "apoiar a parada do cigarro",
+              "porque": "Continua uma carteira.",
+              "quando": {
+                "cuidado": [
+                  "Apoiar a parada do cigarro"
+                ]
+              }
+            },
+            {
+              "texto": "espirometria",
+              "porque": "Se ainda não fez.",
+              "quando": {
+                "exame": [
+                  "Espirometria"
+                ]
+              }
+            },
+            {
+              "texto": "radiografia de tórax",
+              "porque": "Idem.",
+              "quando": {
+                "exame": [
+                  "Radiografia"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "trocar de remédio",
+              "porque": "Ele ainda não provou este.",
+              "quando": {
+                "remedio": [
+                  "Xarope de guaco",
+                  "Prednisona",
+                  "Budesonida com formoterol"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "DPOC": {
+              "vale": 1
+            }
+          },
+          "porque": "É um frasco de spray. Sem ninguém mostrar, ele usou como spray."
+        }
+      },
+      {
+        "nome": "catarro_verde",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Três dias que o catarro... ficou verde. E não acaba."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Muito pior. Não durmo.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Nada. Fumo menos, que não dá.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Febre baixa.",
+            "neutro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "hospital hoje",
+              "porque": "Oxigênio com medida, e alguém olhando. Em quem tem DPOC, oxigênio demais também faz mal.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "bombinha agora, enquanto espera",
+              "porque": "Alivia no caminho.",
+              "quando": {
+                "remedio": [
+                  "Salbutamol"
+                ]
+              }
+            },
+            {
+              "texto": "carta com o quadro e os horários",
+              "porque": "Três dias, a saturação parado, os quarenta anos.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            },
+            {
+              "texto": "não esquecer o cigarro",
+              "porque": "Internado, ele vai passar dias sem. É uma porta.",
+              "quando": {
+                "cuidado": [
+                  "Apoiar a parada do cigarro"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "remédio para dormir",
+              "porque": "Ele respira por esforço. Dormindo pesado, respira menos.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam",
+                  "Amitriptilina"
+                ]
+              }
+            },
+            {
+              "texto": "antibiótico e casa",
+              "porque": "O antibiótico cabe. A casa, com essa saturação, não.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "DPOC": {
+              "vale": 1
+            },
+            "Pneumonia": {
+              "vale": 0.4,
+              "nota": "Pode estar junto, e a radiografia responde. O pulmão que não aguenta uma infecção é a história de fundo."
+            }
+          },
+          "porque": "Mais falta de ar, mais catarro, e de outra cor: é uma piora aguda da DPOC. A saturação de 86% parado não deixa tratar em casa."
+        },
+        "antecipa": 18,
+        "pressao": {
+          "sistolica": 142,
+          "diastolica": 86,
+          "frequencia": 108
+        },
+        "exame": {
+          "Estado geral": "Sopra com os lábios, usa o pescoço para respirar. Orientado.",
+          "Ausculta cardíaca": "Bulhas abafadas, difíceis de achar. Ritmo regular em 2 tempos. FC 108 bpm.",
+          "Ausculta pulmonar": "O ar quase não entra e custa a sair, com assobio alto. Igual dos dois lados.",
+          "Andar com o oxímetro": "Não dá para andar.",
+          "Temperatura e SpO2": "Temperatura 37,7 °C. FR 28 irpm. Saturação 86% em ar ambiente.",
+          "Marcha": "Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar."
+        },
+        "andar": {
+          "vel": 0.6,
+          "folego": 2.8
+        },
+        "torax": [
+          {
+            "ponto": "apice_costas_direito",
+            "murmurio": 0.25,
+            "percussao": "hipersonoro",
+            "fremito": 0.7,
+            "expiracao": 2.2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda",
+                "volume": 1.1
+              }
+            ]
+          },
+          {
+            "ponto": "apice_costas_esquerdo",
+            "murmurio": 0.25,
+            "percussao": "hipersonoro",
+            "fremito": 0.7,
+            "expiracao": 2.2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda",
+                "volume": 1.1
+              }
+            ]
+          },
+          {
+            "ponto": "meio_costas_direito",
+            "murmurio": 0.25,
+            "percussao": "hipersonoro",
+            "fremito": 0.7,
+            "expiracao": 2.2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda",
+                "volume": 1.1
+              }
+            ]
+          },
+          {
+            "ponto": "meio_costas_esquerdo",
+            "murmurio": 0.25,
+            "percussao": "hipersonoro",
+            "fremito": 0.7,
+            "expiracao": 2.2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda",
+                "volume": 1.1
+              }
+            ]
+          },
+          {
+            "ponto": "base_costas_direito",
+            "murmurio": 0.25,
+            "percussao": "hipersonoro",
+            "fremito": 0.7,
+            "expiracao": 2.2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda",
+                "volume": 1.1
+              }
+            ]
+          },
+          {
+            "ponto": "base_costas_esquerdo",
+            "murmurio": 0.25,
+            "percussao": "hipersonoro",
+            "fremito": 0.7,
+            "expiracao": 2.2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda",
+                "volume": 1.1
+              }
+            ]
+          },
+          {
+            "ponto": "alto_frente_direito",
+            "murmurio": 0.25,
+            "percussao": "hipersonoro",
+            "fremito": 0.7,
+            "expiracao": 2.2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda",
+                "volume": 1.1
+              }
+            ]
+          },
+          {
+            "ponto": "alto_frente_esquerdo",
+            "murmurio": 0.25,
+            "percussao": "hipersonoro",
+            "fremito": 0.7,
+            "expiracao": 2.2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda",
+                "volume": 1.1
+              }
+            ]
+          },
+          {
+            "ponto": "lado_direito",
+            "murmurio": 0.25,
+            "percussao": "hipersonoro",
+            "fremito": 0.7,
+            "expiracao": 2.2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda",
+                "volume": 1.1
+              }
+            ]
+          },
+          {
+            "ponto": "lado_esquerdo",
+            "murmurio": 0.25,
+            "percussao": "hipersonoro",
+            "fremito": 0.7,
+            "expiracao": 2.2,
+            "sons": [
+              {
+                "tipo": "sibilos",
+                "fase": "expiracao",
+                "inicio": 0,
+                "fim": 1,
+                "altura": "aguda",
+                "volume": 1.1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_ar",
+        "rotulo": "O fôlego",
+        "pergunta": "Como está o fôlego?",
+        "outras": [
+          [
+            "A ladeira",
+            "E a ladeira, como tem sido?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "O que mudou",
+        "pergunta": "Dor no peito, desmaio ou algo novo?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu alguma coisa que não existia?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "4a4a3a",
+    "pele": "b8835c",
+    "sapato": "3a2c28"
+  },
+  "braco": {
+    "circunferencia": 25
+  },
+  "andar": {
+    "vel": 0.8,
+    "folego": 1.8
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": [],
+    "volume": 0.5
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "torax": [
+    {
+      "ponto": "apice_costas_direito",
+      "murmurio": 0.4,
+      "percussao": "hipersonoro",
+      "fremito": 0.7,
+      "expiracao": 2,
+      "sons": [
+        {
+          "tipo": "sibilos",
+          "fase": "expiracao",
+          "inicio": 0,
+          "fim": 1,
+          "altura": "aguda",
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "ponto": "apice_costas_esquerdo",
+      "murmurio": 0.4,
+      "percussao": "hipersonoro",
+      "fremito": 0.7,
+      "expiracao": 2,
+      "sons": [
+        {
+          "tipo": "sibilos",
+          "fase": "expiracao",
+          "inicio": 0,
+          "fim": 1,
+          "altura": "aguda",
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "ponto": "meio_costas_direito",
+      "murmurio": 0.4,
+      "percussao": "hipersonoro",
+      "fremito": 0.7,
+      "expiracao": 2,
+      "sons": [
+        {
+          "tipo": "sibilos",
+          "fase": "expiracao",
+          "inicio": 0,
+          "fim": 1,
+          "altura": "aguda",
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "ponto": "meio_costas_esquerdo",
+      "murmurio": 0.4,
+      "percussao": "hipersonoro",
+      "fremito": 0.7,
+      "expiracao": 2,
+      "sons": [
+        {
+          "tipo": "sibilos",
+          "fase": "expiracao",
+          "inicio": 0,
+          "fim": 1,
+          "altura": "aguda",
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "ponto": "base_costas_direito",
+      "murmurio": 0.4,
+      "percussao": "hipersonoro",
+      "fremito": 0.7,
+      "expiracao": 2,
+      "sons": [
+        {
+          "tipo": "sibilos",
+          "fase": "expiracao",
+          "inicio": 0,
+          "fim": 1,
+          "altura": "aguda",
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "ponto": "base_costas_esquerdo",
+      "murmurio": 0.4,
+      "percussao": "hipersonoro",
+      "fremito": 0.7,
+      "expiracao": 2,
+      "sons": [
+        {
+          "tipo": "sibilos",
+          "fase": "expiracao",
+          "inicio": 0,
+          "fim": 1,
+          "altura": "aguda",
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "ponto": "alto_frente_direito",
+      "murmurio": 0.4,
+      "percussao": "hipersonoro",
+      "fremito": 0.7,
+      "expiracao": 2,
+      "sons": [
+        {
+          "tipo": "sibilos",
+          "fase": "expiracao",
+          "inicio": 0,
+          "fim": 1,
+          "altura": "aguda",
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "ponto": "alto_frente_esquerdo",
+      "murmurio": 0.4,
+      "percussao": "hipersonoro",
+      "fremito": 0.7,
+      "expiracao": 2,
+      "sons": [
+        {
+          "tipo": "sibilos",
+          "fase": "expiracao",
+          "inicio": 0,
+          "fim": 1,
+          "altura": "aguda",
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "ponto": "lado_direito",
+      "murmurio": 0.4,
+      "percussao": "hipersonoro",
+      "fremito": 0.7,
+      "expiracao": 2,
+      "sons": [
+        {
+          "tipo": "sibilos",
+          "fase": "expiracao",
+          "inicio": 0,
+          "fim": 1,
+          "altura": "aguda",
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "ponto": "lado_esquerdo",
+      "murmurio": 0.4,
+      "percussao": "hipersonoro",
+      "fremito": 0.7,
+      "expiracao": 2,
+      "sons": [
+        {
+          "tipo": "sibilos",
+          "fase": "expiracao",
+          "inicio": 0,
+          "fim": 1,
+          "altura": "aguda",
+          "volume": 0.5
+        }
+      ]
+    }
+  ],
+  "abdome": []
+}

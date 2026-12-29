@@ -1513,5 +1513,113 @@
    "linha": 6,
    "volta": 0.97
   }
+ ],
+ "zilda": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  },
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.889
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 12,
+   "volta": 0.808
+  },
+  {
+   "passo": 27,
+   "manca": 0.0,
+   "linha": 15,
+   "volta": 0.727
+  }
+ ],
+ "otavio": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  },
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.889
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 12,
+   "volta": 0.808
+  }
+ ],
+ "elza": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  },
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.889
+  }
+ ],
+ "gilberto": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.808
+  }
+ ],
+ "patricia": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  },
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.97
+  },
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 12,
+   "volta": 0.889
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 15,
+   "volta": 0.808
+  }
+ ],
+ "bete": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
  ]
 }

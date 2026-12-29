@@ -1,0 +1,928 @@
+{
+  "id": "bete",
+  "nome": "Bete",
+  "identificacao": "Bete, 38 anos, tradutora",
+  "retrato": "res://arte/bete.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Falta de ar",
+  "falas": [
+    [
+      "neutro",
+      "Subo a ladeira e fico sem ar. É normal, né?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 118,
+    "diastolica": 76,
+    "frequencia": 80
+  },
+  "balanca": "Balança: peso 78 kg, altura 1,65 m, IMC 28,7 kg/m²",
+  "recepcao": "Recepção: Bete, 38 anos, feminino, tradutora. Cansaço na ladeira.",
+  "historico": "Abril de 2026, outra médica da UBS: começou a trabalhar em casa. Peso 69 kg.",
+  "exame": {
+    "Estado geral": "Bom estado geral, de moletom. Orientada.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Andar com o oxímetro": "No corredor, 99% o tempo todo. O pulso foi de 80 para 112.",
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 14 irpm. Saturação 99% em ar ambiente.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Andar com o oxímetro": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "tempo": "desde quando, e como começou",
+    "parou": "quanto fica sem andar"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "A explicação",
+        "curto": "E o que acha que é?",
+        "pergunta": "O que acha que é?",
+        "resposta": "Preguiça, segundo meu marido.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Desde quando",
+        "pergunta": "Desde quando? Foi aos poucos ou de repente?",
+        "resposta": "Uns oito meses. Aos poucos.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Quando começou? Veio devagar ou de uma vez?"
+          ],
+          [
+            "Dias ou meses",
+            "Faz dias, meses, anos? Como veio?"
+          ]
+        ]
+      },
+      {
+        "id": "para",
+        "rotulo": "Quando para",
+        "pergunta": "O que acontece quando para?",
+        "resposta": "Passa. Fico vermelha.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Depois de parar",
+            "Parou, e aí? Em quanto tempo passa?"
+          ],
+          [
+            "No alto da ladeira",
+            "Chegando lá em cima, demora a voltar?"
+          ]
+        ]
+      },
+      {
+        "id": "deita",
+        "rotulo": "Travesseiros",
+        "pergunta": "Dorme com quantos travesseiros?",
+        "resposta": "Com um só.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "A altura da cama",
+            "Dorme com a cama reta, ou precisa de mais travesseiro?"
+          ],
+          [
+            "Para dormir",
+            "E para dormir, quantos travesseiros usa?"
+          ]
+        ]
+      },
+      {
+        "id": "tosse",
+        "rotulo": "Tosse e chiado",
+        "pergunta": "Tem tosse, catarro ou chiado?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O peito",
+            "E no peito: tosse, catarro, chiado?"
+          ],
+          [
+            "Barulho no peito",
+            "O peito faz barulho? Tosse alguma hora?"
+          ]
+        ]
+      },
+      {
+        "id": "fuma",
+        "rotulo": "Cigarro e fumaça",
+        "pergunta": "Fuma ou já fumou? Cozinhou com lenha?",
+        "resposta": "Nunca.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fumaça",
+            "Já viveu com fumaça: cigarro, fogão a lenha?"
+          ],
+          [
+            "Quanto fumou",
+            "Já fumou? Quanto, e por quanto tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "peito",
+        "rotulo": "Peito e desmaio",
+        "pergunta": "Sente aperto no peito? Já desmaiou?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O peito aperta",
+            "Junto com o ar, vem dor, aperto ou desmaio?"
+          ],
+          [
+            "Dor no peito",
+            "Sente alguma coisa no peito além da falta de ar?"
+          ]
+        ]
+      },
+      {
+        "id": "sangue",
+        "rotulo": "Sangue e fezes",
+        "pergunta": "Teve sangramento? Como estão as fezes?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O intestino",
+            "E o intestino? Viu sangue, ou fezes pretas?"
+          ],
+          [
+            "Perda de sangue",
+            "Perdeu sangue por algum lugar, inclusive nas fezes?"
+          ]
+        ]
+      },
+      {
+        "id": "parou",
+        "rotulo": "Cama e cirurgia",
+        "pergunta": "Operou, viajou ou ficou de cama?",
+        "resposta": "Não. Só trabalho sentada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As últimas semanas",
+            "Nas últimas semanas, operou ou ficou muito tempo sem andar?"
+          ],
+          [
+            "Tempo sem andar",
+            "Passou por cirurgia, viagem longa, cama?"
+          ]
+        ]
+      },
+      {
+        "id": "p_crianca",
+        "rotulo": "Quando criança",
+        "curto": "E quando criança?",
+        "pergunta": "Teve asma ou alergia quando criança?",
+        "resposta": "Não. Fazia natação.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tosse"
+      },
+      {
+        "id": "p_anda",
+        "rotulo": "Num dia comum",
+        "curto": "Quanto anda por dia?",
+        "pergunta": "Quanto anda num dia comum?",
+        "resposta": "Do quarto até a cozinha. Moro em casa pequena.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "parou"
+      },
+      {
+        "id": "p_peso",
+        "rotulo": "O peso",
+        "curto": "E o peso?",
+        "pergunta": "O peso mudou desde então?",
+        "resposta": "Nove quilos. A cadeira também sentiu.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tempo"
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "Normal. Só não ando.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "tempo",
+      "parou"
+    ],
+    "principal": {
+      "Falta de condicionamento": {
+        "vale": 1
+      },
+      "Falta de ar a esclarecer": {
+        "vale": 0.6,
+        "nota": "É honesto, e vale enquanto os exames não chegam."
+      },
+      "Obesidade": {
+        "vale": 0.3,
+        "nota": "O índice é de 28,7: sobrepeso, e não obesidade. E o peso sozinho não explica o fôlego."
+      }
+    },
+    "porque": "Oito meses entre o quarto e a cozinha. Músculo parado usa mal o oxigênio e cansa cedo. O diagnóstico só vale porque o resto foi conferido: mucosas, coração, pulmão, pulso e saturação andando.",
+    "seguranca": [
+      {
+        "texto": "examinar antes de concluir",
+        "porque": "“É o peso”, sem examinar, é palpite.",
+        "quando": {
+          "examinou": [
+            "Ausculta cardíaca",
+            "Ausculta pulmonar"
+          ]
+        }
+      },
+      {
+        "texto": "combinar o que faz voltar antes",
+        "porque": "Chiado, dor no peito ou desmaio mudam a história.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "hemograma e TSH",
+        "porque": "São os dois que mais mudariam o caminho.",
+        "quando": {
+          "exames": [
+            "Hemograma",
+            "TSH"
+          ]
+        }
+      },
+      {
+        "texto": "eletrocardiograma",
+        "porque": "É simples, e é aqui.",
+        "quando": {
+          "exame": [
+            "ECG"
+          ]
+        }
+      },
+      {
+        "texto": "montar com ela um plano de caminhada",
+        "porque": "Pouco no começo, um tanto a mais por semana, por escrito.",
+        "quando": {
+          "cuidado": [
+            "Decidir o tratamento junto"
+          ],
+          "qualquer": [
+            {
+              "cuidado": [
+                "Peso, sono e atividade física",
+                "Exercício ou fisioterapia"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "rever em até dois meses",
+        "porque": "Alguém vai perguntar se ela conseguiu.",
+        "quando": {
+          "retorno_max": 60
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "tomografia, colonoscopia ou teste de isquemia de saída",
+        "porque": "Procurar o improvável também acha o que não existe.",
+        "quando": {
+          "exame": [
+            "Tomografia de crânio",
+            "Colonoscopia",
+            "Teste de isquemia"
+          ]
+        }
+      },
+      {
+        "texto": "remédio",
+        "porque": "Não há o que tratar com comprimido.",
+        "quando": {
+          "remedio": [
+            "Salbutamol",
+            "Sulfato ferroso",
+            "Polivitamínico",
+            "Clonazepam"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Anemia": {
+        "porque": "Comum em quem menstrua, e barata de afastar.",
+        "pista": [
+          "sangue",
+          "Mucosas"
+        ]
+      },
+      "Asma": {
+        "porque": "Traria tosse, chiado ou crises.",
+        "pista": [
+          "tosse"
+        ]
+      },
+      "Hipotireoidismo": {
+        "porque": "Cansa e engorda. O TSH responde.",
+        "pista": [
+          "tempo"
+        ]
+      },
+      "Doença coronariana": {
+        "porque": "Aos 38, sem aperto e sem lugar certo, é improvável.",
+        "pista": [
+          "peito",
+          "para"
+        ]
+      }
+    },
+    "nota": "Este é o único dos seis em que a explicação de casa estava certa. Mesmo assim, era preciso provar.",
+    "dados_do_exame": [
+      "Ausculta cardíaca",
+      "Ausculta pulmonar"
+    ],
+    "mapa": {
+      "Falta de condicionamento": [
+        "+tempo",
+        "+parou",
+        "-Ausculta cardíaca",
+        "-Ausculta pulmonar"
+      ],
+      "Anemia": [
+        "-Mucosas"
+      ],
+      "Asma": [
+        "-tosse"
+      ],
+      "Hipotireoidismo": [
+        "+tempo"
+      ],
+      "Doença coronariana": [
+        "-peito",
+        "-para"
+      ]
+    }
+  },
+  "exames": {
+    "Hemograma": "hemoglobina 13,4 g/dL (referência 12 a 16).",
+    "TSH": "2,1 mUI/L (referência 0,4 a 4,5).",
+    "ECG": "dentro do esperado."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_ar": "o fôlego",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "um_ponto_antes",
+        "quando": {
+          "cuidado": [
+            "Decidir o tratamento junto"
+          ],
+          "qualquer": [
+            {
+              "cuidado": [
+                "Peso, sono e atividade física",
+                "Exercício ou fisioterapia"
+              ]
+            }
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Desço um ponto antes. Já subo sem parar."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Voltou. Eu canto na ladeira.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Um ponto antes na primeira semana. Dois, agora.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "combinar o próximo passo",
+              "porque": "Meta pequena, com data.",
+              "quando": {
+                "cuidado": [
+                  "Decidir o tratamento junto"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter a caminhada",
+              "porque": "O ganho some em poucas semanas de sofá.",
+              "quando": {
+                "cuidado": [
+                  "Peso, sono e atividade física",
+                  "Exercício ou fisioterapia"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "mais exames",
+              "porque": "A resposta já veio andando.",
+              "quando": {
+                "exame": [
+                  "Ecocardiograma",
+                  "Teste de isquemia",
+                  "Espirometria"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Falta de condicionamento": {
+              "vale": 1
+            }
+          },
+          "porque": "Uma meta que cabia no dia dela. O fôlego voltou antes do peso baixar, e é assim que costuma ser."
+        },
+        "demora": 56,
+        "pressao": {
+          "sistolica": 114,
+          "diastolica": 72,
+          "frequencia": 70
+        },
+        "balanca": "Balança: peso 76 kg, altura 1,65 m, IMC 27,9 kg/m²",
+        "exame": {
+          "Estado geral": "Bom estado geral, de tênis. Orientada.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 70 bpm.",
+          "Andar com o oxímetro": "No corredor, 99% o tempo todo. O pulso foi de 70 para 90."
+        }
+      },
+      {
+        "nome": "so_na_segunda",
+        "quando": {
+          "cuidado": [
+            "Peso, sono e atividade física",
+            "Exercício ou fisioterapia"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Comecei na segunda. Parei na terça."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Igual.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Disseram para emagrecer. Eu já sabia essa parte.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "combinar o que faz voltar antes",
+              "porque": "Chiado, dor no peito ou desmaio.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "montar com ela um plano de caminhada",
+              "porque": "Um ponto de ônibus antes já serve.",
+              "quando": {
+                "cuidado": [
+                  "Decidir o tratamento junto"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até dois meses",
+              "porque": "Alguém vai perguntar.",
+              "quando": {
+                "retorno_max": 60
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "bronca",
+              "porque": "Ela já se dá.",
+              "quando": {
+                "sem_cuidado": [
+                  "Decidir o tratamento junto"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Falta de condicionamento": {
+              "vale": 1
+            }
+          },
+          "porque": "“Faça exercício” é um conselho. Faltou o quanto, o quando e o onde."
+        },
+        "demora": 75
+      },
+      {
+        "nome": "tremendo",
+        "quando": {
+          "remedio": [
+            "Salbutamol"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "A bombinha me deixa tremendo. E a ladeira, igual."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Igual.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "A bombinha, antes de subir.",
+            "neutro"
+          ],
+          "r_novo": [
+            "O coração dispara.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "tirar a bombinha",
+              "porque": "Não há asma.",
+              "quando": {
+                "nao_usa": [
+                  "Salbutamol"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "montar com ela um plano de caminhada",
+              "porque": "É o tratamento.",
+              "quando": {
+                "cuidado": [
+                  "Decidir o tratamento junto"
+                ]
+              }
+            },
+            {
+              "texto": "hemograma e TSH",
+              "porque": "Se ainda não vieram.",
+              "quando": {
+                "exames": [
+                  "Hemograma",
+                  "TSH"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "outro remédio de asma",
+              "porque": "Continua sem asma.",
+              "quando": {
+                "remedio": [
+                  "Beclometasona",
+                  "Budesonida com formoterol",
+                  "Prednisona"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Falta de condicionamento": {
+              "vale": 1
+            }
+          },
+          "porque": "O pulmão dela já estava aberto. A bombinha só acelerou o coração."
+        },
+        "pressao": {
+          "sistolica": 122,
+          "diastolica": 76,
+          "frequencia": 96
+        },
+        "exame": {
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 96 bpm."
+        }
+      },
+      {
+        "nome": "pao_por_telefone",
+        "quando": {},
+        "falas": [
+          [
+            "neutro",
+            "Igual. Agora peço o pão pelo telefone."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Não testei mais. Parei de subir.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Nada. Não sei o que era para fazer.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "explicar o que é",
+              "porque": "Ela saiu sem resposta.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "montar com ela um plano de caminhada",
+              "porque": "Pequeno, por escrito, com data.",
+              "quando": {
+                "cuidado": [
+                  "Decidir o tratamento junto"
+                ]
+              }
+            },
+            {
+              "texto": "hemograma e TSH",
+              "porque": "Se ainda não vieram.",
+              "quando": {
+                "exames": [
+                  "Hemograma",
+                  "TSH"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "remédio",
+              "porque": "Não há o que tratar com comprimido.",
+              "quando": {
+                "remedio": [
+                  "Salbutamol",
+                  "Sulfato ferroso",
+                  "Polivitamínico",
+                  "Clonazepam"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Falta de condicionamento": {
+              "vale": 1
+            }
+          },
+          "porque": "Sem saber o que tem, ela resolveu o problema do jeito dela: tirou a ladeira da vida."
+        },
+        "balanca": "Balança: peso 80 kg, altura 1,65 m, IMC 29,4 kg/m²"
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_ar",
+        "rotulo": "O fôlego",
+        "pergunta": "Como está o fôlego?",
+        "outras": [
+          [
+            "A ladeira",
+            "E a ladeira, como tem sido?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "O que mudou",
+        "pergunta": "Dor no peito, desmaio ou algo novo?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu alguma coisa que não existia?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "6a6a72",
+    "pele": "f0cfb8",
+    "sapato": "7a7a84"
+  },
+  "braco": {
+    "circunferencia": 31
+  },
+  "andar": {},
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "torax": [],
+  "abdome": []
+}

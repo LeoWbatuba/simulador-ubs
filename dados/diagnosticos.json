@@ -90,6 +90,7 @@
     "Pneumotórax",
     "Tuberculose",
     "Gripe ou resfriado",
+    "Falta de condicionamento",
     "Tosse pós-viral",
     "Faringite viral",
     "Amigdalite estreptocócica",
@@ -140,6 +141,7 @@
   ],
   "Geral e infecções": [
     "Anemia",
+    "Anemia por falta de ferro",
     "Dengue",
     "Chikungunya",
     "COVID-19",
@@ -189,6 +191,7 @@
     "Sonolência a esclarecer",
     "Memória a esclarecer",
     "Tontura a esclarecer",
+    "Falta de ar a esclarecer",
     "Perda de peso a esclarecer",
     "Pressão a confirmar",
     "Tosse a esclarecer",

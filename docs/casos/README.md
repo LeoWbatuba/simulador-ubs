@@ -25,7 +25,7 @@ Leia [Formato e regras dos casos](formato-e-regras.md) antes de escrever ou prog
 | [Lote 4](lote-04-omeprazol.md) | Queimação e omeprazol: Lúcia, Jorge, Dalva, Nilton, Hélio, Tereza | Sim |
 | [Lote 5](lote-05-inchaco.md) | Inchaço: Sônia, Geraldo, Vera, Luana, Igor, Fátima | Sim |
 | [Lote 6](lote-06-pressao-alta.md) | Pressão que não baixa: Cida, Roberto, Iracema, Sandra, Joel, Marta | Sim |
-| [Lote 7](lote-07-falta-de-ar.md) | Falta de ar: Zilda, Otávio, Elza, Gilberto, Patrícia, Bete | Não |
+| [Lote 7](lote-07-falta-de-ar.md) | Falta de ar: Zilda, Otávio, Elza, Gilberto, Patrícia, Bete | Sim |
 | [Lote 8](lote-08-inicio-da-fluoxetina.md) | Primeiras semanas de fluoxetina: Helena, Sérgio, Odete, Wagner, Nádia, Murilo | Não |
 | [Lote 9](lote-09-ardencia.md) | Ardência para urinar: Larissa, Simone, Débora, Rafael, Conceição, Tânia | Não |
 | [Lote 10](lote-10-clonazepam.md) | Clonazepam: Marilene, Dirce, Ademir, Rogério, Kelly, Nelson | Não |

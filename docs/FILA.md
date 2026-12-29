@@ -42,7 +42,9 @@ Ficou faltando:
 
 **Pressão que não baixa** está no jogo desde 29/12, com repouso antes de medir e pressão em pé: `docs/casos/lote-06-pressao-alta.md`. Falta a leitura de um médico, sobretudo na retirada do corticoide da Sandra e no potássio da Marta.
 
-Faltam: falta de ar, primeiras semanas de fluoxetina, ardência para urinar e clonazepam. **Nádia, do lote 8, fica de fora** até a leitura de um docente ou profissional de saúde mental.
+**Falta de ar** está no jogo desde 29/12, com o exame de andar com o oxímetro: `docs/casos/lote-07-falta-de-ar.md`. Falta a leitura de um médico, sobretudo na furosemida da Zilda e nos remédios do Gilberto antes do teste.
+
+Faltam: primeiras semanas de fluoxetina, ardência para urinar e clonazepam. **Nádia, do lote 8, fica de fora** até a leitura de um docente ou profissional de saúde mental.
 
 Um detalhe pede código novo: no lote 9, Conceição chega com a filha, que fala primeiro.
 

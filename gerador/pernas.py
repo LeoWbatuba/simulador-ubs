@@ -15,6 +15,7 @@ DADOS={
  "igor":dict(pernas=duas(4,3,39),voltas=dict(na_nefro=duas(1,1,37),trombose=so(cm(4,3,42,dor=2),cm(1,1,38)))),
  "fatima":dict(pernas=so(dict(medida=38),cm(2,1,40,dor=1,**ERI)),voltas=dict(sarou=so(dict(medida=38),dict(medida=38,descama=True)),do_hospital=so(dict(medida=38),dict(medida=39,cor="rosada",descama=True,rachadura=True)),
    recuou=so(dict(medida=38),dict(medida=39,cor="rosada",quente=1,rachadura=True)),avancou=so(dict(medida=38),cm(3,1,42,dor=2,bolhas=True,**ERI)))),
+ "patricia":dict(pernas=so(cm(2,1,39,dor=1,quente=1),dict(medida=36)),voltas=dict(a_ladeira_inteira=so(dict(medida=36),dict(medida=36)),alarme_no_celular=so(dict(medida=37),dict(medida=36)),mal_acordava=so(dict(medida=37),dict(medida=36)),ambulancia=so(dict(medida=37),dict(medida=36)))),
  "ivanilda":dict(pernas=duas(1,1),voltas=dict(anticoagulada=NADA)),
  "aldo":dict(pernas=duas(1,1),voltas=dict(puncionado=NADA)),
  "armando":dict(pernas=so(dict(pe=0,tornozelo=0,fria=True)),voltas=dict()),

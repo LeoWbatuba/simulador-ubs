@@ -6794,5 +6794,737 @@
     ]
    }
   ]
+ },
+ "zilda": {
+  "boa": {
+   "remedios": {
+    "Furosemida": "40 mg de manhã"
+   },
+   "em_uso": {},
+   "exames": [
+    "Ecocardiograma",
+    "ECG",
+    "Radiografia",
+    "Creatinina",
+    "Potássio",
+    "Hemograma"
+   ],
+   "cuidados": [
+    "Pesar-se todo dia",
+    "Combinar sinais para voltar antes",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Insuficiência cardíaca",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "DPOC",
+    "Anemia",
+    "Doença coronariana"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "feira",
+    "mostra": "Aliviou, investigou e seguiu",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Furosemida": "40 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [
+        "Ecocardiograma",
+        "ECG",
+        "Radiografia",
+        "Creatinina",
+        "Potássio"
+       ],
+       "cuidados": [
+        "Pesar-se todo dia",
+        "Combinar sinais para voltar antes"
+       ]
+      },
+      "dias": 7
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Furosemida": "40 mg de manhã",
+        "Metoprolol": "25 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [
+        "Creatinina",
+        "Potássio"
+       ],
+       "cuidados": [
+        "Encaminhar ao especialista",
+        "Pesar-se todo dia"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "um_travesseiro",
+    "mostra": "Aliviou e pediu os exames",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Furosemida": "40 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [
+        "Ecocardiograma",
+        "ECG",
+        "Radiografia",
+        "Creatinina",
+        "Potássio"
+       ],
+       "cuidados": [
+        "Pesar-se todo dia",
+        "Combinar sinais para voltar antes"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "esperando_marco",
+    "mostra": "Só pediu o ecocardiograma",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Ecocardiograma"
+       ],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "na_janela",
+    "mostra": "Ouviu que era a idade",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Peso, sono e atividade física"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "otavio": {
+  "boa": {
+   "remedios": {
+    "Salbutamol": "2 jatos, se faltar o ar"
+   },
+   "em_uso": {},
+   "exames": [
+    "Espirometria",
+    "Radiografia",
+    "Teste molecular para tuberculose"
+   ],
+   "cuidados": [
+    "Ensinar como tomar ou usar",
+    "Apoiar a parada do cigarro",
+    "Pôr as vacinas em dia",
+    "Explicar a hipótese e o plano",
+    "Combinar sinais para voltar antes"
+   ],
+   "principal": "DPOC",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Insuficiência cardíaca",
+    "Câncer",
+    "Tuberculose"
+   ],
+   "retorno": 28
+  },
+  "voltas": [
+   {
+    "versao": "quarenta_e_um_dias",
+    "mostra": "Parou de fumar",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Salbutamol": "2 jatos, se faltar o ar"
+       },
+       "em_uso": {},
+       "exames": [
+        "Espirometria",
+        "Radiografia",
+        "Teste molecular para tuberculose"
+       ],
+       "cuidados": [
+        "Ensinar como tomar ou usar",
+        "Apoiar a parada do cigarro",
+        "Pôr as vacinas em dia"
+       ]
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Apoiar a parada do cigarro",
+        "Ensinar como tomar ou usar",
+        "Encaminhar ao especialista"
+       ]
+      },
+      "dias": 41
+     }
+    ]
+   },
+   {
+    "versao": "quatro_por_dia",
+    "mostra": "Bombinha ensinada e apoio",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Salbutamol": "2 jatos, se faltar o ar"
+       },
+       "em_uso": {},
+       "exames": [
+        "Espirometria",
+        "Radiografia",
+        "Teste molecular para tuberculose"
+       ],
+       "cuidados": [
+        "Ensinar como tomar ou usar",
+        "Apoiar a parada do cigarro",
+        "Pôr as vacinas em dia"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "perfume",
+    "mostra": "Bombinha sem explicação",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Salbutamol": "2 jatos, se faltar o ar"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "catarro_verde",
+    "mostra": "Foi embora com um xarope",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Xarope de guaco": "1 colher, 3 vezes ao dia"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "elza": {
+  "boa": {
+   "remedios": {
+    "Sulfato ferroso": "1 comprimido por dia, longe do café"
+   },
+   "em_uso": {},
+   "exames": [
+    "Hemograma",
+    "Ferritina",
+    "Colonoscopia",
+    "Endoscopia"
+   ],
+   "cuidados": [
+    "Ensinar como tomar ou usar",
+    "Pedir com prioridade e acompanhar",
+    "Encaminhar ao especialista",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Anemia por falta de ferro",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Câncer",
+    "Úlcera péptica",
+    "Insuficiência cardíaca"
+   ],
+   "retorno": 28
+  },
+  "voltas": [
+   {
+    "versao": "pequena",
+    "mostra": "Investigou o intestino",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Sulfato ferroso": "1 comprimido por dia, longe do café"
+       },
+       "em_uso": {},
+       "exames": [
+        "Hemograma",
+        "Ferritina",
+        "Colonoscopia",
+        "Endoscopia"
+       ],
+       "cuidados": [
+        "Ensinar como tomar ou usar",
+        "Pedir com prioridade e acompanhar"
+       ]
+      },
+      "dias": 42
+     }
+    ]
+   },
+   {
+    "versao": "a_saia_caiu",
+    "mostra": "Só ferro, duas vezes",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Sulfato ferroso": "1 comprimido por dia, longe do café"
+       },
+       "em_uso": {},
+       "exames": [
+        "Hemograma"
+       ],
+       "cuidados": [
+        "Ensinar como tomar ou usar"
+       ]
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 120
+     }
+    ]
+   },
+   {
+    "versao": "bolo_de_fuba",
+    "mostra": "Só ferro",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Sulfato ferroso": "1 comprimido por dia, longe do café"
+       },
+       "em_uso": {},
+       "exames": [
+        "Hemograma"
+       ],
+       "cuidados": [
+        "Ensinar como tomar ou usar"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "o_neto_busca",
+    "mostra": "Levou vitamina",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Polivitamínico": "1 por dia"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "gilberto": {
+  "boa": {
+   "remedios": {
+    "Ácido acetilsalicílico": "100 mg por dia",
+    "Sinvastatina": "40 mg à noite",
+    "Atenolol": "25 mg de manhã"
+   },
+   "em_uso": {},
+   "exames": [
+    "ECG",
+    "Teste de isquemia",
+    "Hemograma"
+   ],
+   "cuidados": [
+    "Encaminhar ao especialista",
+    "Pedir com prioridade e acompanhar",
+    "Combinar sinais para voltar antes",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Doença coronariana",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Falta de condicionamento",
+    "Insuficiência cardíaca",
+    "DPOC",
+    "Anemia"
+   ],
+   "retorno": 14
+  },
+  "voltas": [
+   {
+    "versao": "pao_de_verdade",
+    "mostra": "Teste, cardiologia e molinha",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ácido acetilsalicílico": "100 mg por dia",
+        "Sinvastatina": "40 mg à noite",
+        "Atenolol": "25 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [
+        "ECG",
+        "Teste de isquemia",
+        "Hemograma"
+       ],
+       "cuidados": [
+        "Encaminhar ao especialista",
+        "Combinar sinais para voltar antes"
+       ]
+      },
+      "dias": 14
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Encaminhar ao especialista",
+        "Combinar sinais para voltar antes"
+       ]
+      },
+      "dias": 56
+     }
+    ]
+   },
+   {
+    "versao": "terceiro_minuto",
+    "mostra": "Pediu o teste",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ácido acetilsalicílico": "100 mg por dia",
+        "Sinvastatina": "40 mg à noite",
+        "Atenolol": "25 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [
+        "ECG",
+        "Teste de isquemia",
+        "Hemograma"
+       ],
+       "cuidados": [
+        "Encaminhar ao especialista",
+        "Combinar sinais para voltar antes"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "um_poste_depois",
+    "mostra": "Tratou sem testar",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ácido acetilsalicílico": "100 mg por dia",
+        "Sinvastatina": "40 mg à noite"
+       },
+       "em_uso": {},
+       "exames": [
+        "ECG"
+       ],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "vendo_televisao",
+    "mostra": "Eletrocardiograma normal, e alta",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "ECG"
+       ],
+       "cuidados": [
+        "Peso, sono e atividade física"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "patricia": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Chamar o SAMU agora",
+    "Repouso e companhia até o socorro",
+    "Carta com o quadro e os horários",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Embolia pulmonar",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Trombose venosa profunda",
+    "Pneumonia",
+    "Pneumotórax",
+    "Ansiedade generalizada"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "a_ladeira_inteira",
+    "mostra": "Três meses de tratamento",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Chamar o SAMU agora",
+        "Repouso e companhia até o socorro",
+        "Carta com o quadro e os horários"
+       ]
+      },
+      "dias": 10
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Combinar o prazo do tratamento",
+        "Avisar: sem anti-inflamatório",
+        "Trocar o método contraceptivo"
+       ]
+      },
+      "dias": 84
+     }
+    ]
+   },
+   {
+    "versao": "alarme_no_celular",
+    "mostra": "SAMU, com a data na carta",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Chamar o SAMU agora",
+        "Repouso e companhia até o socorro",
+        "Carta com o quadro e os horários"
+       ]
+      },
+      "dias": 10
+     }
+    ]
+   },
+   {
+    "versao": "mal_acordava",
+    "mostra": "Ganhou um calmante",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Clonazepam": "1 comprimido à noite"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "ambulancia",
+    "mostra": "Exames pela fila",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Radiografia",
+        "Dímero-D"
+       ],
+       "cuidados": []
+      },
+      "dias": 12
+     }
+    ]
+   }
+  ]
+ },
+ "bete": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [
+    "Hemograma",
+    "TSH",
+    "ECG"
+   ],
+   "cuidados": [
+    "Decidir o tratamento junto",
+    "Peso, sono e atividade física",
+    "Combinar sinais para voltar antes",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Falta de condicionamento",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Anemia",
+    "Asma",
+    "Hipotireoidismo",
+    "Doença coronariana"
+   ],
+   "retorno": 56
+  },
+  "voltas": [
+   {
+    "versao": "um_ponto_antes",
+    "mostra": "Meta pequena, por escrito",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Hemograma",
+        "TSH",
+        "ECG"
+       ],
+       "cuidados": [
+        "Decidir o tratamento junto",
+        "Peso, sono e atividade física",
+        "Combinar sinais para voltar antes"
+       ]
+      },
+      "dias": 56
+     }
+    ]
+   },
+   {
+    "versao": "so_na_segunda",
+    "mostra": "Só mandou emagrecer",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Peso, sono e atividade física"
+       ]
+      },
+      "dias": 75
+     }
+    ]
+   },
+   {
+    "versao": "tremendo",
+    "mostra": "Ganhou uma bombinha",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Salbutamol": "2 jatos antes da ladeira"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "pao_por_telefone",
+    "mostra": "Saiu sem resposta",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Hemograma"
+       ],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
  }
 }

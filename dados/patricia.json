@@ -1,0 +1,1082 @@
+{
+  "id": "patricia",
+  "nome": "Patrícia",
+  "identificacao": "Patrícia, 36 anos, secretária",
+  "retrato": "res://arte/patricia.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Falta de ar",
+  "falas": [
+    [
+      "baixo",
+      "Subo a ladeira e fico sem ar. É normal, né?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 108,
+    "diastolica": 70,
+    "frequencia": 114
+  },
+  "balanca": "Balança: peso 63 kg, altura 1,64 m, IMC 23,4 kg/m²",
+  "recepcao": "Recepção: Patrícia, 36 anos, feminino, secretária. Cansaço na ladeira.",
+  "historico": "Dezembro de 2026, hospital: retirada da vesícula por vídeo, sem problemas. Alta no dia seguinte, com repouso.",
+  "exame": {
+    "Estado geral": "A mão no lado do peito, respira curto. Orientada.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 114 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Pernas": "Direita mais grossa, o dedo deixa marca leve. Dói ao apertar atrás.",
+    "Andar com o oxímetro": "Três passos, e pediu para sentar. De 93% para 88%.",
+    "Temperatura e SpO2": "Temperatura 37,4 °C. FR 24 irpm. Saturação 93% em ar ambiente.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Andar com o oxímetro": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "tempo": "desde quando, e como começou",
+    "parou": "a cirurgia e a cama",
+    "Temperatura e SpO2": "a saturação e a respiração"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "A explicação",
+        "curto": "E o que acha que é?",
+        "pergunta": "O que acha que é?",
+        "resposta": "Nervoso, da cirurgia.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Desde quando",
+        "pergunta": "Desde quando? Foi aos poucos ou de repente?",
+        "resposta": "Anteontem. De repente.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Quando começou? Veio devagar ou de uma vez?"
+          ],
+          [
+            "Dias ou meses",
+            "Faz dias, meses, anos? Como veio?"
+          ]
+        ]
+      },
+      {
+        "id": "para",
+        "rotulo": "Quando para",
+        "pergunta": "O que acontece quando para?",
+        "resposta": "Nem parada passa direito.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Depois de parar",
+            "Parou, e aí? Em quanto tempo passa?"
+          ],
+          [
+            "No alto da ladeira",
+            "Chegando lá em cima, demora a voltar?"
+          ]
+        ]
+      },
+      {
+        "id": "deita",
+        "rotulo": "Travesseiros",
+        "pergunta": "Dorme com quantos travesseiros?",
+        "resposta": "Com um só. Mas durmo mal, dói quando respiro.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "A altura da cama",
+            "Dorme com a cama reta, ou precisa de mais travesseiro?"
+          ],
+          [
+            "Para dormir",
+            "E para dormir, quantos travesseiros usa?"
+          ]
+        ]
+      },
+      {
+        "id": "tosse",
+        "rotulo": "Tosse e chiado",
+        "pergunta": "Tem tosse, catarro ou chiado?",
+        "resposta": "Tosse seca.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O peito",
+            "E no peito: tosse, catarro, chiado?"
+          ],
+          [
+            "Barulho no peito",
+            "O peito faz barulho? Tosse alguma hora?"
+          ]
+        ]
+      },
+      {
+        "id": "fuma",
+        "rotulo": "Cigarro e fumaça",
+        "pergunta": "Fuma ou já fumou? Cozinhou com lenha?",
+        "resposta": "Nunca.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fumaça",
+            "Já viveu com fumaça: cigarro, fogão a lenha?"
+          ],
+          [
+            "Quanto fumou",
+            "Já fumou? Quanto, e por quanto tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "peito",
+        "rotulo": "Peito e desmaio",
+        "pergunta": "Sente aperto no peito? Já desmaiou?",
+        "resposta": "Uma pontada do lado.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O peito aperta",
+            "Junto com o ar, vem dor, aperto ou desmaio?"
+          ],
+          [
+            "Dor no peito",
+            "Sente alguma coisa no peito além da falta de ar?"
+          ]
+        ]
+      },
+      {
+        "id": "sangue",
+        "rotulo": "Sangue e fezes",
+        "pergunta": "Teve sangramento? Como estão as fezes?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O intestino",
+            "E o intestino? Viu sangue, ou fezes pretas?"
+          ],
+          [
+            "Perda de sangue",
+            "Perdeu sangue por algum lugar, inclusive nas fezes?"
+          ]
+        ]
+      },
+      {
+        "id": "parou",
+        "rotulo": "Cama e cirurgia",
+        "pergunta": "Operou, viajou ou ficou de cama?",
+        "resposta": "Operei a vesícula faz dez dias.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As últimas semanas",
+            "Nas últimas semanas, operou ou ficou muito tempo sem andar?"
+          ],
+          [
+            "Tempo sem andar",
+            "Passou por cirurgia, viagem longa, cama?"
+          ]
+        ]
+      },
+      {
+        "id": "p_perna",
+        "rotulo": "As pernas",
+        "curto": "Alguma perna inchou?",
+        "pergunta": "Alguma perna inchou ou doeu?",
+        "resposta": "A direita dói um pouco. Achei que era da cama.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "parou"
+      },
+      {
+        "id": "p_sangue",
+        "rotulo": "Sangue na tosse",
+        "curto": "Tossiu sangue?",
+        "pergunta": "Tossiu sangue?",
+        "resposta": "Não. Era para tossir?",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "peito"
+      },
+      {
+        "id": "p_pilula",
+        "rotulo": "Anticoncepcional",
+        "curto": "Usa pílula?",
+        "pergunta": "Usa anticoncepcional com hormônio?",
+        "resposta": "Pílula. Só esqueci no dia da operação.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "parou"
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "Com medo. A cada passo falta o ar.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "tempo",
+      "parou"
+    ],
+    "principal": {
+      "Embolia pulmonar": {
+        "vale": 1
+      },
+      "Trombose venosa profunda": {
+        "vale": 0.5,
+        "nota": "A perna conta, e é de onde o coágulo veio. O que ameaça a vida agora está no pulmão."
+      }
+    },
+    "porque": "Começou de repente, dez dias depois de uma cirurgia, com pulso de 114 e saturação de 93%. O pulmão está limpo, e é isso que assusta: muita falta de ar e nada para ouvir. O sangue parado na cama coagulou, soltou-se e entupiu uma artéria do pulmão.",
+    "seguranca": [
+      {
+        "texto": "chamar o SAMU",
+        "porque": "Pode piorar no caminho.",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora"
+          ]
+        }
+      },
+      {
+        "texto": "repouso, e não deixar sozinha",
+        "porque": "Andar pode soltar mais coágulo.",
+        "quando": {
+          "cuidado": [
+            "Repouso e companhia até o socorro"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "carta com a data da cirurgia",
+        "porque": "Sem a data, ela espera na fila. Com a data, ela passa na frente.",
+        "quando": {
+          "cuidado": [
+            "Carta com o quadro e os horários"
+          ]
+        }
+      },
+      {
+        "texto": "explicar o motivo da pressa",
+        "porque": "Ela chegou achando que era nervoso.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "exames pela fila, antes do socorro",
+        "porque": "Com essa suspeita, exame é no hospital. E dímero-D dez dias depois de operar vem alto de qualquer jeito.",
+        "quando": {
+          "exame": [
+            "Dímero-D",
+            "Radiografia",
+            "ECG",
+            "Ecocardiograma"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        }
+      },
+      {
+        "texto": "calmante",
+        "porque": "Abafa o aviso.",
+        "quando": {
+          "remedio": [
+            "Clonazepam"
+          ]
+        }
+      },
+      {
+        "texto": "mandar por conta própria",
+        "porque": "Pode desmaiar no ônibus.",
+        "quando": {
+          "cuidado": [
+            "Enviar ao hospital hoje"
+          ],
+          "sem_cuidado": [
+            "Chamar o SAMU agora"
+          ]
+        }
+      },
+      {
+        "texto": "fazer a paciente andar para ver a saturação",
+        "porque": "Aqui, os três passos já foram demais.",
+        "quando": {
+          "sem_cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ],
+          "examinou": [
+            "Andar com o oxímetro"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Trombose venosa profunda": {
+        "porque": "A panturrilha direita é mais grossa e dói. É de onde o coágulo costuma sair.",
+        "pista": [
+          "Pernas",
+          "p_perna"
+        ]
+      },
+      "Pneumonia": {
+        "porque": "Daria febre mais alta e estalos num ponto. O pulmão dela está limpo.",
+        "pista": [
+          "tosse",
+          "Ausculta pulmonar"
+        ]
+      },
+      "Pneumotórax": {
+        "porque": "De repente, com pontada. O ar entra igual dos dois lados, e a batida é igual.",
+        "pista": [
+          "tempo",
+          "Ausculta pulmonar"
+        ]
+      },
+      "Ansiedade generalizada": {
+        "porque": "Também tira o ar. Não baixa a saturação nem engrossa uma perna.",
+        "pista": [
+          "Temperatura e SpO2",
+          "tempo"
+        ]
+      }
+    },
+    "nota": "Cirurgia recente, pulso acima de 100 e nenhuma explicação melhor já somam 6 pontos no escore de Wells. A perna, para quem examina, leva a 9.",
+    "dados_do_exame": [
+      "Temperatura e SpO2",
+      "Pernas"
+    ],
+    "mapa": {
+      "Embolia pulmonar": [
+        "+tempo",
+        "+parou",
+        "+peito",
+        "+Temperatura e SpO2",
+        "+Pernas"
+      ],
+      "Trombose venosa profunda": [
+        "+Pernas",
+        "+p_perna"
+      ],
+      "Pneumonia": [
+        "-Ausculta pulmonar"
+      ],
+      "Pneumotórax": [
+        "-Ausculta pulmonar"
+      ],
+      "Ansiedade generalizada": [
+        "-Temperatura e SpO2"
+      ]
+    }
+  },
+  "exames": {},
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_ar": "o fôlego",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "a_ladeira_inteira",
+        "quando": {
+          "depois_de": [
+            "alarme_no_celular",
+            "ambulancia",
+            "mal_acordava",
+            "a_ladeira_inteira"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Subi. Devagar, mas subi."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Inteiro.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O anticoagulante. O alarme toca até no cinema.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "combinar a data de parar",
+              "porque": "Parar antes é o erro comum, e nunca parar também tem preço.",
+              "quando": {
+                "cuidado": [
+                  "Combinar o prazo do tratamento",
+                  "Encaminhar ao especialista"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "trocar o método",
+              "porque": "Com estrogênio, o risco volta.",
+              "quando": {
+                "cuidado": [
+                  "Trocar o método contraceptivo"
+                ]
+              }
+            },
+            {
+              "texto": "guardar o aviso para a próxima cirurgia",
+              "porque": "Vai precisar de prevenção.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "pílula combinada",
+              "porque": "Está contraindicada.",
+              "quando": {
+                "remedio": [
+                  "Pílula combinada"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Embolia pulmonar": {
+              "vale": 1
+            }
+          },
+          "porque": "Três meses de tratamento. O gatilho foi a cirurgia, que passou, e por isso costuma ser possível parar. Quem decide a data é quem acompanha, não a caixa que acabou."
+        },
+        "demora": 84,
+        "pressao": {
+          "sistolica": 114,
+          "diastolica": 72,
+          "frequencia": 74
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientada.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 74 bpm.",
+          "Pernas": "Sem inchaço, iguais dos dois lados.",
+          "Andar com o oxímetro": "No corredor, 98% o tempo todo.",
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 14 irpm. Saturação 98% em ar ambiente.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "andar": {
+          "vel": 1,
+          "folego": 0
+        },
+        "pernas": {
+          "direita": {
+            "medida": 36
+          },
+          "esquerda": {
+            "medida": 36
+          }
+        }
+      },
+      {
+        "nome": "alarme_no_celular",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ],
+          "depois_de": [
+            ""
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Três coágulos. O médico me mostrou na tela, um por um."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Melhor. A pontada sumiu.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O anticoagulante, de doze em doze horas. Pus alarme.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "combinar o prazo do anticoagulante",
+              "porque": "Pelo menos três meses.",
+              "quando": {
+                "cuidado": [
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            },
+            {
+              "texto": "avisar: sem anti-inflamatório",
+              "porque": "Com anticoagulante, sangra.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "trocar o método",
+              "porque": "Ela usava pílula com estrogênio.",
+              "quando": {
+                "cuidado": [
+                  "Trocar o método contraceptivo"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar os sinais para voltar antes",
+              "porque": "Sangramento, falta de ar, desmaio.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Sangra.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Naproxeno",
+                  "Diclofenaco"
+                ]
+              }
+            },
+            {
+              "texto": "pílula combinada",
+              "porque": "Está contraindicada.",
+              "quando": {
+                "remedio": [
+                  "Pílula combinada"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Embolia pulmonar": {
+              "vale": 1
+            }
+          },
+          "porque": "Chegou a tempo, com a data da cirurgia escrita. Agora o tratamento depende de um alarme e de ninguém receitar o que faz sangrar."
+        },
+        "demora": 10,
+        "pressao": {
+          "sistolica": 114,
+          "diastolica": 72,
+          "frequencia": 84
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientada.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 84 bpm.",
+          "Pernas": "Direita um pouco mais grossa, sem dor.",
+          "Andar com o oxímetro": "No corredor, de 97% para 95%.",
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 16 irpm. Saturação 97% em ar ambiente.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar."
+        },
+        "andar": {
+          "vel": 0.9,
+          "folego": 0.6
+        },
+        "pernas": {
+          "direita": {
+            "medida": 37
+          },
+          "esquerda": {
+            "medida": 36
+          }
+        }
+      },
+      {
+        "nome": "mal_acordava",
+        "quando": {
+          "remedio": [
+            "Clonazepam"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Meu irmão não conseguia me acordar. Chamou a ambulância."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Melhorando. Fiquei nove dias internada.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O calmante, naquela noite. Agora, o anticoagulante.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "combinar o prazo do anticoagulante",
+              "porque": "Pelo menos três meses.",
+              "quando": {
+                "cuidado": [
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            },
+            {
+              "texto": "avisar: sem anti-inflamatório",
+              "porque": "Com anticoagulante, sangra.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "trocar o método",
+              "porque": "Pílula com estrogênio, nunca mais.",
+              "quando": {
+                "cuidado": [
+                  "Trocar o método contraceptivo"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar os sinais para voltar antes",
+              "porque": "Sangramento, falta de ar, desmaio.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "calmante de novo",
+              "porque": "Não havia ansiedade para tratar.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ]
+              }
+            },
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Sangra.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Naproxeno",
+                  "Diclofenaco"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Embolia pulmonar": {
+              "vale": 1
+            }
+          },
+          "porque": "Era embolia, tratada como nervoso. O calmante tirou dela o único aviso que ainda funcionava."
+        },
+        "demora": 14,
+        "pressao": {
+          "sistolica": 110,
+          "diastolica": 70,
+          "frequencia": 88
+        },
+        "exame": {
+          "Estado geral": "Cansada, mais magra. Orientada.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 88 bpm.",
+          "Pernas": "Direita um pouco mais grossa, sem dor.",
+          "Andar com o oxímetro": "No corredor, de 96% para 93%.",
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 17 irpm. Saturação 96% em ar ambiente.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar."
+        },
+        "andar": {
+          "vel": 0.8,
+          "folego": 1
+        },
+        "pernas": {
+          "direita": {
+            "medida": 37
+          },
+          "esquerda": {
+            "medida": 36
+          }
+        }
+      },
+      {
+        "nome": "ambulancia",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Caí na fila da farmácia. Acordei na ambulância."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Melhorando. Fiquei seis dias internada.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O anticoagulante, de doze em doze horas.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "combinar o prazo do anticoagulante",
+              "porque": "Pelo menos três meses.",
+              "quando": {
+                "cuidado": [
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            },
+            {
+              "texto": "avisar: sem anti-inflamatório",
+              "porque": "Com anticoagulante, sangra.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "trocar o método",
+              "porque": "Ela usava pílula com estrogênio.",
+              "quando": {
+                "cuidado": [
+                  "Trocar o método contraceptivo"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar os sinais para voltar antes",
+              "porque": "Sangramento, falta de ar, desmaio.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Sangra.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Naproxeno",
+                  "Diclofenaco"
+                ]
+              }
+            },
+            {
+              "texto": "pílula combinada",
+              "porque": "Está contraindicada.",
+              "quando": {
+                "remedio": [
+                  "Pílula combinada"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Embolia pulmonar": {
+              "vale": 1
+            }
+          },
+          "porque": "Ela não chegou a sair da rua do posto. A equipe da farmácia chamou o SAMU, e o tratamento veio a tempo, mais caro do que precisava."
+        },
+        "demora": 12,
+        "pressao": {
+          "sistolica": 112,
+          "diastolica": 70,
+          "frequencia": 86
+        },
+        "exame": {
+          "Estado geral": "Cansada. Orientada.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 86 bpm.",
+          "Pernas": "Direita um pouco mais grossa, sem dor.",
+          "Andar com o oxímetro": "No corredor, de 96% para 94%.",
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 16 irpm. Saturação 96% em ar ambiente.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar."
+        },
+        "andar": {
+          "vel": 0.85,
+          "folego": 0.8
+        },
+        "pernas": {
+          "direita": {
+            "medida": 37
+          },
+          "esquerda": {
+            "medida": 36
+          }
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_ar",
+        "rotulo": "O fôlego",
+        "pergunta": "Como está o fôlego?",
+        "outras": [
+          [
+            "A ladeira",
+            "E a ladeira, como tem sido?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "O que mudou",
+        "pergunta": "Dor no peito, desmaio ou algo novo?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu alguma coisa que não existia?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "4a5a72",
+    "pele": "c08a62",
+    "sapato": "3a2c34"
+  },
+  "braco": {
+    "circunferencia": 28
+  },
+  "andar": {
+    "vel": 0.7,
+    "folego": 2.4
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "pernas": {
+    "direita": {
+      "inchaco": 2,
+      "marca": 1,
+      "medida": 39,
+      "dor": 1,
+      "quente": 1
+    },
+    "esquerda": {
+      "medida": 36
+    }
+  },
+  "pescoco": {},
+  "boca": {},
+  "torax": [],
+  "abdome": []
+}

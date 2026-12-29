@@ -172,6 +172,11 @@ def frame(p,expr,blink=False,b=0,pe=None): # pe: em pé, com os braços soltos; 
     if p.get('oculos'):
         for x in (34,52): d.rounded_rectangle((x-1,ey-4,x+10,ey+5),3,outline=C['ocu'])
         L([(44,ey-1),(51,ey-1)],'ocu'); L([(33,ey-1),(29,ey)],'ocu'); L([(62,ey-1),(66,ey)],'ocu')
+    if p.get('mao_no_peito'): # do lado direito dela, à esquerda do desenho
+        z=131 if pe is None else 114
+        P([(9,z),(10,112),(16,99),(34,92),(42,96),(40,104),(28,110),(26,z)],'bo'); P([(11,z),(12,113),(17,101),(34,94),(38,102),(26,109),(24,z)],'b'); L([(14,112),(19,102),(32,96)],'bl')
+        E(32,88,48,104,'o'); E(33,89,47,103,'s'); E(34,90,44,98,'sl')
+        for a in range(3): L([(40+a*2,93+a*3),(46,94+a*3)],'sh')
     if p.get('mao_no_rosto'):
         z=131 if pe is None else 114
         P([(12,z),(14,104),(20,72),(31,74),(30,104),(32,z)],'bo'); P([(14,z),(16,104),(22,74),(29,76),(28,104),(30,z)],'b'); L([(18,104),(23,78)],'bl')
@@ -224,6 +229,10 @@ def roupa(p,P,L,R,E,dy,d,pe=None):
         for y in (86,96,106): R(47,y,48,y+1,'w')
         R(60,90+dy,72,103+dy,'bo'); R(61,91+dy,71,102+dy,'b'); L([(61,94+dy),(71,94+dy)],'bo')
         R(24,90+dy,35,94+dy,'w'); L([(25,92+dy),(33,92+dy)],'bo')
+    if p.get('xale'): # por cima dos ombros
+        P([(36,66+dy),(22,72+dy),(10,86+dy),(9,108),(30,112),(47,100),(66,112),(87,108),(86,86+dy),(74,72+dy),(60,66+dy),(48,88+dy)],'o'); P([(37,68+dy),(23,74+dy),(12,87+dy),(11,106),(30,110),(47,98),(48,90+dy)],'v'); P([(59,68+dy),(73,74+dy),(84,87+dy),(85,106),(66,110),(48,98),(48,90+dy)],'vd')
+        for x in range(13,84,5): L([(x,107+(3 if 24<x<72 else 0)-(8 if 40<x<56 else 0)),(x,111+(3 if 24<x<72 else 0)-(8 if 40<x<56 else 0))],'v')
+        for x,y in ((20,84),(26,92),(18,96),(33,100),(74,84),(68,92),(78,96),(62,100)): d.point((x,y+dy),fill=C['fl'])
     if p.get('touca'): # a touca do trabalho, no bolso
         E(60,83+dy,72,95+dy,'bo'); E(61,84+dy,71,94+dy,'w'); L([(63,88+dy),(66,86+dy),(69,88+dy)],'v'); R(60,91+dy,72,103+dy,'bo'); R(61,92+dy,71,102+dy,'b')
     if r=='macacao': # peitilho e alças sobre a camisa
@@ -243,6 +252,12 @@ def roupa(p,P,L,R,E,dy,d,pe=None):
         if pe is None:
             E(37,115,60,130,'o'); E(38,116,59,129,'s'); E(40,117,54,123,'sl')
             for x in (43,47,51,55): L([(x,120),(x+1,127)],'sh')
+    if p.get('leque') and pe is None: # aberto na mão, por cima do vestido
+        P([(48,124),(22,106),(24,95),(33,88),(45,85),(57,87),(67,94),(71,104)],'o'); P([(48,121),(24,105),(26,96),(34,90),(45,87),(56,89),(65,95),(69,104)],'v')
+        P([(48,121),(33,111),(37,103),(47,100),(57,102),(62,109)],'w')
+        for a in ((26,101),(31,92),(40,88),(50,88),(60,92),(67,100)): L([(48,120),a],'lip')
+        E(37,115,60,130,'o'); E(38,116,59,129,'s'); E(40,117,54,123,'sl')
+        for x in (43,47,51,55): L([(x,120),(x+1,127)],'sh')
 def cores(pele,cabelo,roupa,**k): # as sombras saem da cor de base; k troca o que for preciso
     def m(c,f,para=0): return ''.join('%02x'%round(v+(255-v)*f if f>0 else v*(1+f)+para) for v in h(c)[:3])
     r=h(pele)
@@ -324,6 +339,13 @@ PESSOAS={
  'sandra': dict(calcado='sapatilha',corpo='',cabelo='solto',lua=True,roupa='polo',cor=cores('f0cdb4','7a4a2c','4f6f9a',hx='8a5a3a',ch='e59a88',chl='f0b5a2',v='f3ece2')),
  'joel': dict(calcado='bota',cabelo='raspado',homem=True,largo=True,corpo='',olheiras=True,pescoco=True,bigode=True,roupa='uniforme',cor=cores('5a3526','241a1d','3f4f6a')),
  'marta': dict(calcado='sapatilha',cachos=True,oculos=True,roupa='cardiga',cor=cores('b98760','2f2024','4f8a6a',v='f3ece2',ocu='8a2f3a')),
+ # consultas curtas: a falta de ar na ladeira. A palidez de Elza é achado
+ 'zilda': dict(baixo='saia',saia=.7,calcado='chinelo',cabelo='chanel',rugas=True,leque=True,roupa='florido',cor=cores('ecc9b0','c9c4c0','6a4a5a',v='c0564a',fl='f2dca0')),
+ 'otavio': dict(calcado='bota',corpo='magro',cabelo='bone',homem=True,rugas=True,barba=True,maco=True,roupa='xadrez',cor=cores('b8835c','8d8a90','6f7f5a',v='c9c08a',cap='7a3a34',capd='5a2824')),
+ 'elza': dict(baixo='saia',saia=.6,calcado='sapatilha',cabelo='trancas',xale=True,roupa='camiseta',cor=cores('7d5546','4a4248','5a3f5f',v='c97a4a',vd='a05c34',fl='f2dca0',ch='7d5a4c',lip='8f6a60',lipd='5f4238')),
+ 'gilberto': dict(calcado='sapato',cabelo='calvo',homem=True,largo=True,corpo='',oculos=True,rugas=True,roupa='social',cor=cores('e4c0a2','6a5a54','dfe6ee',bo='5a6a88',ocu='2a2630')),
+ 'patricia': dict(calcado='sapatilha',cabelo='solto',suor=True,mao_no_peito=True,roupa='camiseta',cor=cores('c08a62','2c2024','d8c27a',hx='3d2c30')),
+ 'bete': dict(calcado='tenis',cabelo='coque',roupa='moletom',sem_joias=True,cor=cores('f0cfb8','c08a4a','8a8fa5')),
 }
 QUADROS=[('neutro',0),('neutro',1),('baixo',0),('choro',0),('sorriso',0)]
 ARTE=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','arte')

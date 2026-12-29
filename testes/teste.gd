@@ -1129,6 +1129,8 @@ func _dados_dos_casos() -> void:
 				if dito[0] == "" or dito[1] == "" or dito[1].contains("{") or Painel.criar_tema().get_font("font", "Label").get_string_size("Você: " + dito[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x > 1190:
 					confere("%s: redação de %s" % [id, q.id], false)
 		var proprias := f.todas_as_perguntas().filter(func(q: Dictionary) -> bool: return q.id.begins_with("p_"))
+		if not ids.has("andar"): # se só alguns tivessem a pergunta, ela entregaria a resposta
+			confere("%s: tem a pergunta sobre andar" % id, false)
 		if proprias.size() < 4:
 			confere("%s: tem perguntas próprias" % id, false)
 	_redacoes()

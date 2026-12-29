@@ -1,0 +1,1259 @@
+{
+  "id": "zilda",
+  "nome": "Zilda",
+  "identificacao": "Zilda, 71 anos, costureira",
+  "retrato": "res://arte/zilda.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Falta de ar",
+  "falas": [
+    [
+      "neutro",
+      "Subo a ladeira e fico sem ar. É normal, né?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 152,
+    "diastolica": 88,
+    "frequencia": 92
+  },
+  "balanca": "Balança: peso 66 kg, altura 1,56 m, IMC 27,1 kg/m²",
+  "recepcao": "Recepção: Zilda, 71 anos, feminino, costureira. Cansaço na ladeira.",
+  "historico": "Janeiro de 2026, outra médica da UBS: hipertensão há vinte anos. Losartana 50 mg, 1 vez por dia.\nOutubro de 2026, laboratório: creatinina 0,9 mg/dL, potássio 4,4 mmol/L.",
+  "exame": {
+    "Estado geral": "Um leque na mão, para no meio das frases. Orientada.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Veias do pescoço": "Aparecem até a metade do pescoço com o tronco a 45 graus.",
+    "Ausculta cardíaca": "Ritmo regular em 3 tempos. Um som grave logo depois da segunda bulha, na ponta. Sem sopros. FC 92 bpm.",
+    "Ausculta pulmonar": "Estalos finos nas duas bases, no fim da entrada do ar. Não somem com a tosse.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Andar com o oxímetro": "No corredor, de 94% para 89%. Parou na segunda volta.",
+    "Temperatura e SpO2": "Temperatura 36,3 °C. FR 20 irpm. Saturação 94% em ar ambiente.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Andar com o oxímetro": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "deita": "como dorme",
+    "tempo": "desde quando, e como começou",
+    "Ausculta cardíaca": "o som do coração",
+    "Ausculta pulmonar": "o som do pulmão"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "A explicação",
+        "curto": "E o que acha que é?",
+        "pergunta": "O que acha que é?",
+        "resposta": "A idade.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Desde quando",
+        "pergunta": "Desde quando? Foi aos poucos ou de repente?",
+        "resposta": "Uns quatro meses. Aos poucos.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Quando começou? Veio devagar ou de uma vez?"
+          ],
+          [
+            "Dias ou meses",
+            "Faz dias, meses, anos? Como veio?"
+          ]
+        ]
+      },
+      {
+        "id": "para",
+        "rotulo": "Quando para",
+        "pergunta": "O que acontece quando para?",
+        "resposta": "Demora a voltar.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Depois de parar",
+            "Parou, e aí? Em quanto tempo passa?"
+          ],
+          [
+            "No alto da ladeira",
+            "Chegando lá em cima, demora a voltar?"
+          ]
+        ]
+      },
+      {
+        "id": "deita",
+        "rotulo": "Travesseiros",
+        "pergunta": "Dorme com quantos travesseiros?",
+        "resposta": "Com três.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "A altura da cama",
+            "Dorme com a cama reta, ou precisa de mais travesseiro?"
+          ],
+          [
+            "Para dormir",
+            "E para dormir, quantos travesseiros usa?"
+          ]
+        ]
+      },
+      {
+        "id": "tosse",
+        "rotulo": "Tosse e chiado",
+        "pergunta": "Tem tosse, catarro ou chiado?",
+        "resposta": "Uma tossinha, deitada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O peito",
+            "E no peito: tosse, catarro, chiado?"
+          ],
+          [
+            "Barulho no peito",
+            "O peito faz barulho? Tosse alguma hora?"
+          ]
+        ]
+      },
+      {
+        "id": "fuma",
+        "rotulo": "Cigarro e fumaça",
+        "pergunta": "Fuma ou já fumou? Cozinhou com lenha?",
+        "resposta": "Nunca.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fumaça",
+            "Já viveu com fumaça: cigarro, fogão a lenha?"
+          ],
+          [
+            "Quanto fumou",
+            "Já fumou? Quanto, e por quanto tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "peito",
+        "rotulo": "Peito e desmaio",
+        "pergunta": "Sente aperto no peito? Já desmaiou?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O peito aperta",
+            "Junto com o ar, vem dor, aperto ou desmaio?"
+          ],
+          [
+            "Dor no peito",
+            "Sente alguma coisa no peito além da falta de ar?"
+          ]
+        ]
+      },
+      {
+        "id": "sangue",
+        "rotulo": "Sangue e fezes",
+        "pergunta": "Teve sangramento? Como estão as fezes?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O intestino",
+            "E o intestino? Viu sangue, ou fezes pretas?"
+          ],
+          [
+            "Perda de sangue",
+            "Perdeu sangue por algum lugar, inclusive nas fezes?"
+          ]
+        ]
+      },
+      {
+        "id": "parou",
+        "rotulo": "Cama e cirurgia",
+        "pergunta": "Operou, viajou ou ficou de cama?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As últimas semanas",
+            "Nas últimas semanas, operou ou ficou muito tempo sem andar?"
+          ],
+          [
+            "Tempo sem andar",
+            "Passou por cirurgia, viagem longa, cama?"
+          ]
+        ]
+      },
+      {
+        "id": "p_acordou",
+        "rotulo": "De madrugada",
+        "curto": "Já acordou sem ar?",
+        "pergunta": "Já acordou de madrugada sem ar?",
+        "resposta": "Já. Fui pra janela. Achei que fosse o calor.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "deita"
+      },
+      {
+        "id": "p_deixou",
+        "rotulo": "O que deixou",
+        "curto": "O que deixou de fazer?",
+        "pergunta": "O que deixou de fazer por causa disso?",
+        "resposta": "A feira. Digo que enjoei.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tempo"
+      },
+      {
+        "id": "p_peso",
+        "rotulo": "O peso",
+        "curto": "E o peso?",
+        "pergunta": "O peso mudou nessas semanas?",
+        "resposta": "Subiu. E eu comendo menos. Milagre ao contrário.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tosse"
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "Devagar. Paro para respirar.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "deita",
+      "tempo"
+    ],
+    "principal": {
+      "Insuficiência cardíaca": {
+        "vale": 1
+      },
+      "Falta de ar a esclarecer": {
+        "vale": 0.5,
+        "nota": "É honesto, e aqui dava para ir além: o travesseiro e o ouvido já apontam o coração."
+      }
+    },
+    "porque": "Três travesseiros, estalos nas bases e um som a mais no coração. Ele não esvazia direito, a pressão volta para o pulmão, e deitar leva para lá o sangue que estava nas pernas. Tornozelo fino não afasta isso.",
+    "seguranca": [
+      {
+        "texto": "aliviar hoje, com furosemida",
+        "porque": "O protocolo aceita o diurético antes do ecocardiograma quando a suspeita é forte.",
+        "quando": {
+          "remedio": [
+            "Furosemida"
+          ]
+        }
+      },
+      {
+        "texto": "rever em até sete dias",
+        "porque": "Remédio novo, rim, potássio, e um quadro que pode piorar depressa.",
+        "quando": {
+          "retorno_max": 7
+        }
+      },
+      {
+        "texto": "combinar o que faz voltar no mesmo dia",
+        "porque": "Não conseguir deitar, ou acordar sufocando.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "ecocardiograma",
+        "porque": "Diz se o coração bombeia pouco, e disso depende o remédio que prolonga a vida.",
+        "quando": {
+          "exame": [
+            "Ecocardiograma"
+          ]
+        }
+      },
+      {
+        "texto": "eletrocardiograma e radiografia de tórax",
+        "porque": "Ritmo, infarto antigo, água no pulmão.",
+        "quando": {
+          "exames": [
+            "ECG",
+            "Radiografia"
+          ]
+        }
+      },
+      {
+        "texto": "creatinina e potássio",
+        "porque": "O diurético e a losartana mexem nos dois.",
+        "quando": {
+          "exame": [
+            "Creatinina",
+            "Potássio"
+          ]
+        }
+      },
+      {
+        "texto": "pesar-se todo dia",
+        "porque": "Dois quilos em poucos dias são água, não comida.",
+        "quando": {
+          "cuidado": [
+            "Pesar-se todo dia"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "explicar pela idade",
+        "porque": "Idade não põe estalo no pulmão.",
+        "quando": {
+          "sem_exame": [
+            "Ecocardiograma",
+            "ECG",
+            "Radiografia"
+          ],
+          "sem_remedio": [
+            "Furosemida"
+          ]
+        }
+      },
+      {
+        "texto": "esperar o ecocardiograma para aliviar",
+        "porque": "Ele pode levar meses.",
+        "quando": {
+          "exame": [
+            "Ecocardiograma"
+          ],
+          "sem_remedio": [
+            "Furosemida"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "DPOC": {
+        "porque": "Também dá tosse e cansaço. Ela nunca fumou, e o ar não demora a sair.",
+        "pista": [
+          "fuma",
+          "Ausculta pulmonar"
+        ]
+      },
+      "Anemia": {
+        "porque": "Cansa do mesmo jeito. As mucosas estão coradas, e o hemograma confere.",
+        "pista": [
+          "Mucosas"
+        ]
+      },
+      "Doença coronariana": {
+        "porque": "Por trás de um coração fraco costuma haver pressão alta de anos ou artéria entupida. O eletrocardiograma começa a responder.",
+        "pista": [
+          "peito"
+        ]
+      }
+    },
+    "nota": "A terceira bulha é o achado de exame que mais pesou a favor de insuficiência cardíaca em quem chega ao pronto-socorro com falta de ar. Aparece em poucos, e é fácil perdê-la: som grave, na ponta, com a campânula e do lado esquerdo.",
+    "dados_do_exame": [
+      "Ausculta cardíaca",
+      "Ausculta pulmonar",
+      "Veias do pescoço"
+    ],
+    "mapa": {
+      "Insuficiência cardíaca": [
+        "+deita",
+        "+tosse",
+        "+Ausculta cardíaca",
+        "+Ausculta pulmonar",
+        "+Veias do pescoço"
+      ],
+      "DPOC": [
+        "-fuma"
+      ],
+      "Anemia": [
+        "-Mucosas"
+      ],
+      "Doença coronariana": [
+        "-peito"
+      ]
+    }
+  },
+  "exames": {
+    "Ecocardiograma": "fração de ejeção de 34% (referência acima de 50%). Ventrículo esquerdo dilatado.",
+    "ECG": "sobrecarga do ventrículo esquerdo.",
+    "Radiografia": "coração aumentado, vasos cheios nos ápices, traços finos nas bases.",
+    "Creatinina": "0,9 mg/dL (referência 0,5 a 1,1).",
+    "Potássio": "4,2 mmol/L (referência 3,5 a 5,0)."
+  },
+  "em_uso": [
+    "Losartana"
+  ],
+  "doses": {
+    "Losartana": {
+      "Manter": "50 mg de manhã"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_ar": "o fôlego",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "feira",
+        "quando": {
+          "depois_de": [
+            "um_travesseiro",
+            "feira"
+          ],
+          "usa": [
+            "Furosemida"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Voltei à feira. Discuti o preço da manga."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Subo a ladeira com uma parada. Para fofocar.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Tudo. E me peso antes do café.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "manter o diurético",
+              "porque": "Na menor dose que segura.",
+              "quando": {
+                "usa": [
+                  "Furosemida"
+                ]
+              }
+            },
+            {
+              "texto": "combinar o que faz voltar antes",
+              "porque": "Dois quilos em três dias, ou um travesseiro a mais.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "repetir creatinina e potássio",
+              "porque": "A cada mudança de dose.",
+              "quando": {
+                "exame": [
+                  "Creatinina",
+                  "Potássio"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até quatro semanas",
+              "porque": "As doses sobem de consulta em consulta.",
+              "quando": {
+                "retorno_max": 28
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Segura sal e água, e desfaz tudo.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Naproxeno",
+                  "Diclofenaco"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Insuficiência cardíaca": {
+              "vale": 1
+            }
+          },
+          "porque": "Aliviada, pesada e acompanhada. O que muda daqui para a frente é a dose dos remédios que protegem o coração, subindo devagar."
+        },
+        "pressao": {
+          "sistolica": 126,
+          "diastolica": 76,
+          "frequencia": 66
+        },
+        "balanca": "Balança: peso 63 kg, altura 1,56 m, IMC 25,9 kg/m²",
+        "exame": {
+          "Estado geral": "Bom estado geral, conversa sem parar. Orientada.",
+          "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 66 bpm.",
+          "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+          "Andar com o oxímetro": "No corredor, de 97% para 95%.",
+          "Temperatura e SpO2": "Temperatura 36,3 °C. FR 15 irpm. Saturação 97% em ar ambiente.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "andar": {
+          "vel": 0.92,
+          "folego": 0
+        },
+        "coracao": {
+          "ritmo": "regular",
+          "achados": []
+        },
+        "pescoco": {},
+        "torax": []
+      },
+      {
+        "nome": "um_travesseiro",
+        "quando": {
+          "remedio": [
+            "Furosemida"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Um travesseiro só! E meia ladeira."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Já deito. O leque ficou em casa.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O do xixi, de manhã. Vou ao banheiro a novela inteira.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "manter o diurético",
+              "porque": "Na menor dose que segura.",
+              "quando": {
+                "usa": [
+                  "Furosemida"
+                ]
+              }
+            },
+            {
+              "texto": "creatinina e potássio",
+              "porque": "A primeira semana de diurético pede essa conta.",
+              "quando": {
+                "exame": [
+                  "Creatinina",
+                  "Potássio"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "começar um betabloqueador, ou encaminhar",
+              "porque": "Com o coração bombeando pouco, ele diminui mortes. Dose baixa, agora que ela está sem água sobrando.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Metoprolol",
+                      "Atenolol"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Encaminhar ao especialista"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "pesar-se todo dia",
+              "porque": "Avisa antes do pulmão.",
+              "quando": {
+                "cuidado": [
+                  "Pesar-se todo dia"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até duas semanas",
+              "porque": "As doses mudam aos poucos.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Segura sal e água.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Naproxeno",
+                  "Diclofenaco"
+                ]
+              }
+            },
+            {
+              "texto": "parar tudo porque melhorou",
+              "porque": "A água volta.",
+              "quando": {
+                "nao_usa": [
+                  "Furosemida"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Insuficiência cardíaca": {
+              "vale": 1
+            }
+          },
+          "porque": "A água saiu do pulmão. O diurético alivia e não trata a causa: falta o remédio que protege o coração."
+        },
+        "pressao": {
+          "sistolica": 136,
+          "diastolica": 80,
+          "frequencia": 80
+        },
+        "balanca": "Balança: peso 63 kg, altura 1,56 m, IMC 25,9 kg/m²",
+        "exame": {
+          "Estado geral": "Conversa sem parar. Orientada.",
+          "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm.",
+          "Ausculta pulmonar": "Poucos estalos finos nas bases. No resto, limpo.",
+          "Andar com o oxímetro": "No corredor, de 96% para 93%.",
+          "Temperatura e SpO2": "Temperatura 36,3 °C. FR 16 irpm. Saturação 96% em ar ambiente."
+        },
+        "andar": {
+          "vel": 0.85,
+          "folego": 1
+        },
+        "coracao": {
+          "ritmo": "regular",
+          "achados": []
+        },
+        "pescoco": {
+          "veias": 3
+        },
+        "torax": [
+          {
+            "ponto": "base_costas_direito",
+            "sons": [
+              {
+                "tipo": "estalos_finos",
+                "fase": "inspiracao",
+                "inicio": 0.6,
+                "fim": 1,
+                "quantidade": 0.3
+              }
+            ]
+          },
+          {
+            "ponto": "base_costas_esquerdo",
+            "sons": [
+              {
+                "tipo": "estalos_finos",
+                "fase": "inspiracao",
+                "inicio": 0.6,
+                "fim": 1,
+                "quantidade": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "nome": "esperando_marco",
+        "quando": {
+          "exame": [
+            "Ecocardiograma"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "O exame é só em março. Estou dormindo na poltrona."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Pior. Agora falta até calçando a meia.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O da pressão. Fiquei esperando o exame.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Acordo sufocando.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "aliviar hoje",
+              "porque": "Furosemida, ou o hospital, se ela não melhorar logo.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Furosemida"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Chamar o SAMU agora",
+                      "Enviar ao hospital hoje"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "rever em até sete dias",
+              "porque": "De perto.",
+              "quando": {
+                "retorno_max": 7
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "pedir com prioridade",
+              "porque": "Março não serve.",
+              "quando": {
+                "cuidado": [
+                  "Pedir com prioridade e acompanhar",
+                  "Encaminhar ao especialista"
+                ]
+              }
+            },
+            {
+              "texto": "eletrocardiograma hoje",
+              "porque": "Este é na UBS.",
+              "quando": {
+                "exame": [
+                  "ECG"
+                ]
+              }
+            },
+            {
+              "texto": "creatinina e potássio",
+              "porque": "Antes de acertar a dose.",
+              "quando": {
+                "exame": [
+                  "Creatinina",
+                  "Potássio"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "continuar esperando",
+              "porque": "Já se viu no que dá.",
+              "quando": {
+                "sem_remedio": [
+                  "Furosemida"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Insuficiência cardíaca": {
+              "vale": 1
+            }
+          },
+          "porque": "O exame certo foi pedido, e o alívio ficou esperando por ele. O diagnóstico clínico já bastava para começar."
+        },
+        "pressao": {
+          "sistolica": 158,
+          "diastolica": 94,
+          "frequencia": 102
+        },
+        "balanca": "Balança: peso 68 kg, altura 1,56 m, IMC 27,9 kg/m²",
+        "exame": {
+          "Ausculta cardíaca": "Ritmo regular em 3 tempos. Um som grave logo depois da segunda bulha, na ponta. Sem sopros. FC 102 bpm.",
+          "Ausculta pulmonar": "Estalos finos até o meio das costas, dos dois lados. Não somem com a tosse.",
+          "Andar com o oxímetro": "Não terminou a primeira volta. De 92% para 86%.",
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 24 irpm. Saturação 92% em ar ambiente.",
+          "Marcha": "Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar."
+        },
+        "andar": {
+          "vel": 0.68,
+          "folego": 2.4
+        },
+        "pescoco": {
+          "veias": 8,
+          "refluxo": true
+        },
+        "torax": [
+          {
+            "ponto": "base_costas_direito",
+            "sons": [
+              {
+                "tipo": "estalos_finos",
+                "fase": "inspiracao",
+                "inicio": 0.6,
+                "fim": 1,
+                "quantidade": 1
+              }
+            ]
+          },
+          {
+            "ponto": "base_costas_esquerdo",
+            "sons": [
+              {
+                "tipo": "estalos_finos",
+                "fase": "inspiracao",
+                "inicio": 0.6,
+                "fim": 1,
+                "quantidade": 1
+              }
+            ]
+          },
+          {
+            "ponto": "meio_costas_direito",
+            "sons": [
+              {
+                "tipo": "estalos_finos",
+                "fase": "inspiracao",
+                "inicio": 0.6,
+                "fim": 1,
+                "quantidade": 1
+              }
+            ]
+          },
+          {
+            "ponto": "meio_costas_esquerdo",
+            "sons": [
+              {
+                "tipo": "estalos_finos",
+                "fase": "inspiracao",
+                "inicio": 0.6,
+                "fim": 1,
+                "quantidade": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "nome": "na_janela",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Passei a noite... na janela. Sentada."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Falta. Até... para falar.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O da pressão. E repouso.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Se deito... me afogo.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "chamar o SAMU",
+              "porque": "Precisa de oxigênio e de diurético na veia.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora"
+                ]
+              }
+            },
+            {
+              "texto": "sentada, e com alguém do lado",
+              "porque": "Deitar afoga.",
+              "quando": {
+                "cuidado": [
+                  "Repouso e companhia até o socorro"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "carta com o quadro e os horários",
+              "porque": "Travesseiros, quatro meses, a noite de ontem.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "receitar e mandar para casa",
+              "porque": "O comprimido demora mais do que ela tem.",
+              "quando": {
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "exames pela fila, antes do socorro",
+              "porque": "Nenhum chega a tempo.",
+              "quando": {
+                "exame": [
+                  "Dímero-D",
+                  "Radiografia",
+                  "ECG",
+                  "Ecocardiograma"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Insuficiência cardíaca": {
+              "vale": 1
+            }
+          },
+          "porque": "Quatro meses de aviso foram lidos como idade. Agora há água no pulmão até o meio das costas, e a saturação é de 86%."
+        },
+        "antecipa": 12,
+        "pressao": {
+          "sistolica": 172,
+          "diastolica": 102,
+          "frequencia": 118
+        },
+        "balanca": "Balança: peso 69 kg, altura 1,56 m, IMC 28,4 kg/m²",
+        "exame": {
+          "Estado geral": "Sentada, os pés para fora da maca, fala aos pedaços. Orientada.",
+          "Ausculta cardíaca": "Ritmo regular em 3 tempos. Um som grave logo depois da segunda bulha, na ponta. Sem sopros. FC 118 bpm.",
+          "Ausculta pulmonar": "Estalos finos até o meio das costas, dos dois lados. Não somem com a tosse.",
+          "Andar com o oxímetro": "Não dá para andar.",
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 30 irpm. Saturação 86% em ar ambiente.",
+          "Marcha": "Hoje não é hora de pedir que ande."
+        },
+        "andar": {
+          "vel": 0.55,
+          "folego": 2.8
+        },
+        "na_cadeira": "Deitar? Não... Não consigo.",
+        "pescoco": {
+          "veias": 10,
+          "refluxo": true
+        },
+        "torax": [
+          {
+            "ponto": "base_costas_direito",
+            "sons": [
+              {
+                "tipo": "estalos_finos",
+                "fase": "inspiracao",
+                "inicio": 0.6,
+                "fim": 1,
+                "quantidade": 1.3
+              }
+            ]
+          },
+          {
+            "ponto": "base_costas_esquerdo",
+            "sons": [
+              {
+                "tipo": "estalos_finos",
+                "fase": "inspiracao",
+                "inicio": 0.6,
+                "fim": 1,
+                "quantidade": 1.3
+              }
+            ]
+          },
+          {
+            "ponto": "meio_costas_direito",
+            "sons": [
+              {
+                "tipo": "estalos_finos",
+                "fase": "inspiracao",
+                "inicio": 0.6,
+                "fim": 1,
+                "quantidade": 1.3
+              }
+            ]
+          },
+          {
+            "ponto": "meio_costas_esquerdo",
+            "sons": [
+              {
+                "tipo": "estalos_finos",
+                "fase": "inspiracao",
+                "inicio": 0.6,
+                "fim": 1,
+                "quantidade": 1.3
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_ar",
+        "rotulo": "O fôlego",
+        "pergunta": "Como está o fôlego?",
+        "outras": [
+          [
+            "A ladeira",
+            "E a ladeira, como tem sido?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "O que mudou",
+        "pergunta": "Dor no peito, desmaio ou algo novo?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu alguma coisa que não existia?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "6a4a5a",
+    "pele": "ecc9b0",
+    "sapato": "5a3a44"
+  },
+  "braco": {
+    "circunferencia": 29
+  },
+  "andar": {
+    "vel": 0.78,
+    "folego": 1.8
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": [
+      {
+        "som": "terceira"
+      }
+    ]
+  },
+  "pernas": {},
+  "pescoco": {
+    "veias": 6,
+    "refluxo": true
+  },
+  "boca": {},
+  "torax": [
+    {
+      "ponto": "base_costas_direito",
+      "sons": [
+        {
+          "tipo": "estalos_finos",
+          "fase": "inspiracao",
+          "inicio": 0.6,
+          "fim": 1,
+          "quantidade": 1
+        }
+      ]
+    },
+    {
+      "ponto": "base_costas_esquerdo",
+      "sons": [
+        {
+          "tipo": "estalos_finos",
+          "fase": "inspiracao",
+          "inicio": 0.6,
+          "fim": 1,
+          "quantidade": 1
+        }
+      ]
+    }
+  ],
+  "abdome": [],
+  "cabeceira": 45
+}

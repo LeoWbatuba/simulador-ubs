@@ -65,7 +65,13 @@
     "iracema",
     "sandra",
     "joel",
-    "marta"
+    "marta",
+    "zilda",
+    "otavio",
+    "elza",
+    "gilberto",
+    "patricia",
+    "bete"
   ],
   "pares": [
     {
@@ -403,6 +409,48 @@
         "valdir"
       ],
       "texto": "Joel e Valdir roncam e param de respirar à noite. Um veio pela pressão, e o outro, pelo cansaço."
+    },
+    {
+      "ids": [
+        "zilda",
+        "otavio"
+      ],
+      "texto": "Zilda e Otávio têm mais de 60 anos, tosse e barulho no pulmão. O travesseiro dela aponta para o coração. O catarro de anos dele, para o cigarro. As duas doenças também andam juntas."
+    },
+    {
+      "ids": [
+        "gilberto",
+        "bete"
+      ],
+      "texto": "Gilberto e Bete têm oito meses de queixa, e os dois melhoram ao parar. Nele, vem sempre no mesmo poste, e há diabetes. Destreino não escolhe poste."
+    },
+    {
+      "ids": [
+        "patricia",
+        "bete"
+      ],
+      "texto": "Patrícia e Bete são jovens, com o pulmão limpo. Dois dias contra oito meses, e um pulso de 114 parado, separam as duas."
+    },
+    {
+      "ids": [
+        "zilda",
+        "elza"
+      ],
+      "texto": "Zilda e Elza pioraram devagar, nos mesmos quatro meses. Uma tem estalos no pulmão, a outra, o pulmão limpo e a mão pálida."
+    },
+    {
+      "ids": [
+        "gilberto",
+        "nilton"
+      ],
+      "texto": "Gilberto é o Nilton de meses antes: o mesmo coração, ainda na fase em que dá tempo de marcar consulta."
+    },
+    {
+      "ids": [
+        "patricia",
+        "luana"
+      ],
+      "texto": "Luana chegou com o coágulo na perna. Patrícia chegou com ele no pulmão, e a perna também falava, para quem olhou."
     }
   ]
 }

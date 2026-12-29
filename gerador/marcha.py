@@ -60,7 +60,9 @@ ANDA={"marlene":("Normal. Subo o morro todo dia.",N),"valdir":("Normal. Ando pou
  "sonia":("Normal. O sapato é que não serve mais.",N),"geraldo":("Devagar. Paro para respirar.",N),"vera":("Ando. De tarde a perna pesa.",N),"luana":("Dói para pisar com a esquerda.",N),"igor":("Normal. O tênis é que apertou.",N),"fatima":("Ando. A esquerda arde quando piso.",N),
  "livia":("Normal. Corro na educação física.",F),"thiago":("Normal. Carrego caixa no mercado.",N),"arlindo":("Devagar. Na subida, paro.",N),"norma":("Ando todo dia, às seis. O cachorro exige.",F),"ivanilda":("Canso. Paro para respirar.",N),"regina":("Normal. De salto, inclusive.",F),
  "breno":("Normal. Passo o dia no carro.",N),"celio":("Fraco. Vim devagar.",N),"janete":("Canso na subida.",N),"ismael":("Normal. Só não subo mais ao sino correndo.",N),"sueli":("Normal. Vou a pé para o trabalho.",N),"davi":("Normal. Entrego de bicicleta.",N),
- "vanessa":("Normal. Ando pouco, estudo muito.",N),"kaua":("Cada passo repuxa aqui.",B),"aldo":("Devagar. A barriga pesa.",N),"firmino":("Ando. De pernas fechadas.",B),"raquel":("Devagar hoje, por causa da dor.",N),"nair":("O joelho reclama. Eu vou.",N)}
+ "vanessa":("Normal. Ando pouco, estudo muito.",N),"kaua":("Cada passo repuxa aqui.",B),"aldo":("Devagar. A barriga pesa.",N),"firmino":("Ando. De pernas fechadas.",B),"raquel":("Devagar hoje, por causa da dor.",N),"nair":("O joelho reclama. Eu vou.",N),
+ "cida":("Ando. São dois ônibus e o resto a pé.",N),"roberto":("Normal. Subi correndo agora mesmo.",N),"iracema":("Devagar quando levanto. Depois vou.",N),"sandra":("Normal. Só fiquei mais pesada.",N),"joel":("Normal. Faço a ronda a pé.",N),"marta":("As pernas bambas. Escada, só com corrimão.",N),
+ "zilda":("Devagar. Paro para respirar.",N),"otavio":("No plano, vou. Carrego caixa menor.",N),"elza":("Devagar. O coração dispara.",N),"gilberto":("No plano, normal.",N),"patricia":("Com medo. A cada passo falta o ar.",B),"bete":("Normal. Só não ando.",N)}
 def perguntar(caso):
     if caso["id"] not in ANDA: return
     for l in caso["perguntas"].values(): l[:]=[q for q in l if q["id"]!="andar"] # a Marlene é lida do próprio arquivo

@@ -1,0 +1,1112 @@
+{
+  "id": "elza",
+  "nome": "Elza",
+  "identificacao": "Elza, 57 anos, cuida dos netos",
+  "retrato": "res://arte/elza.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Falta de ar",
+  "falas": [
+    [
+      "neutro",
+      "Subo a ladeira e fico sem ar. É normal, né?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 116,
+    "diastolica": 68,
+    "frequencia": 102
+  },
+  "balanca": "Balança: peso 58 kg, altura 1,60 m, IMC 22,7 kg/m²",
+  "recepcao": "Recepção: Elza, 57 anos, feminino, cuida dos netos. Cansaço na ladeira.",
+  "historico": "Junho de 2023, enfermagem da UBS: última menstruação há quatro anos.\nMarço de 2026, laboratório: hemoglobina 11,4 g/dL (referência 12 a 16).",
+  "exame": {
+    "Estado geral": "De xale, com calor lá fora. Orientada.",
+    "Mucosas": "Pálidas, também na palma da mão. Hidratadas.",
+    "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos. Sopro suave e curto no meio da sístole, no segundo espaço à esquerda. FC 102 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Andar com o oxímetro": "No corredor, 98% o tempo todo. O pulso foi de 102 para 134.",
+    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 18 irpm. Saturação 98% em ar ambiente.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Andar com o oxímetro": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "tempo": "desde quando, e como começou",
+    "sangue": "o sangue e as fezes",
+    "Mucosas": "a cor das mucosas"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "A explicação",
+        "curto": "E o que acha que é?",
+        "pergunta": "O que acha que é?",
+        "resposta": "Cansaço de avó.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Desde quando",
+        "pergunta": "Desde quando? Foi aos poucos ou de repente?",
+        "resposta": "Uns quatro meses. Aos poucos.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Quando começou? Veio devagar ou de uma vez?"
+          ],
+          [
+            "Dias ou meses",
+            "Faz dias, meses, anos? Como veio?"
+          ]
+        ]
+      },
+      {
+        "id": "para",
+        "rotulo": "Quando para",
+        "pergunta": "O que acontece quando para?",
+        "resposta": "Melhora. O coração fica batendo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Depois de parar",
+            "Parou, e aí? Em quanto tempo passa?"
+          ],
+          [
+            "No alto da ladeira",
+            "Chegando lá em cima, demora a voltar?"
+          ]
+        ]
+      },
+      {
+        "id": "deita",
+        "rotulo": "Travesseiros",
+        "pergunta": "Dorme com quantos travesseiros?",
+        "resposta": "Com um só.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "A altura da cama",
+            "Dorme com a cama reta, ou precisa de mais travesseiro?"
+          ],
+          [
+            "Para dormir",
+            "E para dormir, quantos travesseiros usa?"
+          ]
+        ]
+      },
+      {
+        "id": "tosse",
+        "rotulo": "Tosse e chiado",
+        "pergunta": "Tem tosse, catarro ou chiado?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O peito",
+            "E no peito: tosse, catarro, chiado?"
+          ],
+          [
+            "Barulho no peito",
+            "O peito faz barulho? Tosse alguma hora?"
+          ]
+        ]
+      },
+      {
+        "id": "fuma",
+        "rotulo": "Cigarro e fumaça",
+        "pergunta": "Fuma ou já fumou? Cozinhou com lenha?",
+        "resposta": "Nunca.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fumaça",
+            "Já viveu com fumaça: cigarro, fogão a lenha?"
+          ],
+          [
+            "Quanto fumou",
+            "Já fumou? Quanto, e por quanto tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "peito",
+        "rotulo": "Peito e desmaio",
+        "pergunta": "Sente aperto no peito? Já desmaiou?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O peito aperta",
+            "Junto com o ar, vem dor, aperto ou desmaio?"
+          ],
+          [
+            "Dor no peito",
+            "Sente alguma coisa no peito além da falta de ar?"
+          ]
+        ]
+      },
+      {
+        "id": "sangue",
+        "rotulo": "Sangue e fezes",
+        "pergunta": "Teve sangramento? Como estão as fezes?",
+        "resposta": "Sangue, não. Só ando de intestino preso.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O intestino",
+            "E o intestino? Viu sangue, ou fezes pretas?"
+          ],
+          [
+            "Perda de sangue",
+            "Perdeu sangue por algum lugar, inclusive nas fezes?"
+          ]
+        ]
+      },
+      {
+        "id": "parou",
+        "rotulo": "Cama e cirurgia",
+        "pergunta": "Operou, viajou ou ficou de cama?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As últimas semanas",
+            "Nas últimas semanas, operou ou ficou muito tempo sem andar?"
+          ],
+          [
+            "Tempo sem andar",
+            "Passou por cirurgia, viagem longa, cama?"
+          ]
+        ]
+      },
+      {
+        "id": "p_intestino",
+        "rotulo": "O jeito do intestino",
+        "curto": "O intestino mudou?",
+        "pergunta": "O intestino mudou de jeito?",
+        "resposta": "Prende, depois solta. Faz uns meses.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "sangue"
+      },
+      {
+        "id": "p_gelo",
+        "rotulo": "Gelo",
+        "curto": "Vontade de gelo?",
+        "pergunta": "Dá vontade de comer coisa estranha: gelo, terra?",
+        "resposta": "Gelo. Uma forma por dia. Como sabe?",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "sangue"
+      },
+      {
+        "id": "p_familia",
+        "rotulo": "Na família",
+        "curto": "E na família?",
+        "pergunta": "Alguém da família teve doença no intestino?",
+        "resposta": "Meu pai operou. Nunca disseram do quê.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tempo"
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "Devagar. O coração dispara.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "tempo",
+      "sangue"
+    ],
+    "principal": {
+      "Anemia por falta de ferro": {
+        "vale": 1
+      },
+      "Anemia": {
+        "vale": 0.8,
+        "nota": "É anemia. Falta dizer de que tipo, porque é o tipo que manda procurar a causa."
+      }
+    },
+    "porque": "Palidez, pulso rápido e pulmão limpo. O oxímetro mostra 98% e engana: ele mede quanto da hemoglobina está cheia, e não quanta existe. Ela não menstrua há sete anos, então o ferro está saindo por outro lugar.",
+    "seguranca": [
+      {
+        "texto": "procurar de onde o sangue sai",
+        "porque": "Dar ferro e encerrar é o erro mais fácil do dia: ela melhora, e a causa cresce em silêncio.",
+        "quando": {
+          "qualquer": [
+            {
+              "exame": [
+                "Colonoscopia"
+              ]
+            },
+            {
+              "cuidado": [
+                "Encaminhar ao especialista"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "pedir com prioridade",
+        "porque": "Nesta idade, com o intestino mudado, a fila comum não serve.",
+        "quando": {
+          "cuidado": [
+            "Pedir com prioridade e acompanhar",
+            "Encaminhar ao especialista"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "hemograma e ferritina",
+        "porque": "Confirmam a falta de ferro e dizem o tamanho dela.",
+        "quando": {
+          "exames": [
+            "Hemograma",
+            "Ferritina"
+          ]
+        }
+      },
+      {
+        "texto": "sulfato ferroso, explicando como",
+        "porque": "Longe do café e do leite. As fezes escurecem, e ela precisa saber disso antes.",
+        "quando": {
+          "remedio": [
+            "Sulfato ferroso"
+          ],
+          "cuidado": [
+            "Ensinar como tomar ou usar"
+          ]
+        }
+      },
+      {
+        "texto": "endoscopia também",
+        "porque": "Metade da resposta pode estar em cima.",
+        "quando": {
+          "exame": [
+            "Endoscopia"
+          ]
+        }
+      },
+      {
+        "texto": "rever em até quatro semanas",
+        "porque": "A hemoglobina já deve ter subido.",
+        "quando": {
+          "retorno_max": 28
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "ferro, e só ferro",
+        "porque": "Vai funcionar, e é esse o problema.",
+        "quando": {
+          "remedio": [
+            "Sulfato ferroso"
+          ],
+          "sem_exame": [
+            "Colonoscopia",
+            "Endoscopia"
+          ],
+          "sem_cuidado": [
+            "Encaminhar ao especialista"
+          ]
+        }
+      },
+      {
+        "texto": "polivitamínico",
+        "porque": "Quase não tem ferro, e dá a sensação de resolvido.",
+        "quando": {
+          "remedio": [
+            "Polivitamínico"
+          ]
+        }
+      },
+      {
+        "texto": "laxante, e esperar",
+        "porque": "Trata a queixa e apaga a pista.",
+        "quando": {
+          "remedio": [
+            "Lactulose"
+          ],
+          "sem_exame": [
+            "Colonoscopia"
+          ],
+          "sem_cuidado": [
+            "Encaminhar ao especialista"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Câncer": {
+        "porque": "Falta de ferro depois da menopausa é sangramento escondido até prova em contrário. O intestino que mudou diz por onde começar.",
+        "pista": [
+          "sangue",
+          "p_intestino"
+        ]
+      },
+      "Úlcera péptica": {
+        "porque": "Também sangra sem avisar. Por isso se olha por cima e por baixo.",
+        "pista": [
+          "sangue"
+        ]
+      },
+      "Insuficiência cardíaca": {
+        "porque": "Também cansa e acelera o pulso. Ela dorme com um travesseiro, e o pulmão está limpo.",
+        "pista": [
+          "deita",
+          "Ausculta pulmonar"
+        ]
+      },
+      "Hipotireoidismo": {
+        "porque": "Cansa, prende o intestino e dá frio. O TSH responde; ele não deixaria a mucosa tão pálida.",
+        "pista": [
+          "Mucosas"
+        ]
+      }
+    },
+    "nota": "Ferro todo dia ou em dias alternados? Um estudo pequeno mostrou que o corpo absorve melhor a dose quando pula um dia. O protocolo do SUS, mais antigo, manda todo dia. As duas escolhas se defendem.",
+    "dados_do_exame": [
+      "Mucosas"
+    ],
+    "mapa": {
+      "Anemia por falta de ferro": [
+        "+Mucosas",
+        "+p_gelo",
+        "+para"
+      ],
+      "Câncer": [
+        "+sangue",
+        "+p_intestino"
+      ],
+      "Úlcera péptica": [
+        "-sangue"
+      ],
+      "Insuficiência cardíaca": [
+        "-deita",
+        "-Ausculta pulmonar"
+      ],
+      "Hipotireoidismo": [
+        "+sangue",
+        "-Mucosas"
+      ]
+    }
+  },
+  "exames": {
+    "Hemograma": "hemoglobina 8,2 g/dL, hemácias pequenas (referência 12 a 16).",
+    "Ferritina": "6 ng/mL (referência 15 a 150).",
+    "Endoscopia": "sem lesões."
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_ar": "o fôlego",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "pequena",
+        "quando": {
+          "desde_exame": [
+            "Colonoscopia",
+            42
+          ],
+          "exame": [
+            "Colonoscopia"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Acharam uma coisa no intestino. Pequena, disseram."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Já subo com uma parada.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O preparo do exame. Dois dias morando no banheiro.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Medo. Isso conta?",
+            "baixo"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "garantir a cirurgia sem se perder na fila",
+              "porque": "O papel do posto agora é não deixar parar.",
+              "quando": {
+                "cuidado": [
+                  "Pedir com prioridade e acompanhar",
+                  "Encaminhar ao especialista"
+                ]
+              }
+            },
+            {
+              "texto": "ter alguém da família junto",
+              "porque": "Ela cuida de todo mundo. É a vez dela.",
+              "quando": {
+                "cuidado": [
+                  "Envolver alguém da família"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter ou começar o ferro",
+              "porque": "Chega mais forte à cirurgia.",
+              "quando": {
+                "usa": [
+                  "Sulfato ferroso"
+                ]
+              }
+            },
+            {
+              "texto": "avisar irmãos e filhos",
+              "porque": "Parente de primeiro grau começa a investigar mais cedo.",
+              "quando": {
+                "cuidado": [
+                  "Avaliar pais, irmãos e filhos"
+                ]
+              }
+            },
+            {
+              "texto": "explicar sem esconder a palavra",
+              "porque": "“Uma coisa” é o que disseram a ela.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "laxante, e esperar",
+              "porque": "Não é mais prisão de ventre.",
+              "quando": {
+                "remedio": [
+                  "Lactulose"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Câncer": {
+              "vale": 1
+            },
+            "Anemia por falta de ferro": {
+              "vale": 0.6,
+              "nota": "Era a pista. Agora se sabe de onde ela vinha."
+            }
+          },
+          "porque": "Um tumor de dois centímetros, achado porque alguém perguntou por que faltava ferro. Achado cedo, tem cirurgia com intenção de curar."
+        },
+        "demora": 42,
+        "pressao": {
+          "sistolica": 118,
+          "diastolica": 70,
+          "frequencia": 88
+        },
+        "exame": {
+          "Estado geral": "Sem o xale. Orientada.",
+          "Mucosas": "Um pouco pálidas. Hidratadas.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos. Sopro suave e curto no meio da sístole, no segundo espaço à esquerda. FC 88 bpm.",
+          "Andar com o oxímetro": "No corredor, 98% o tempo todo. O pulso foi de 88 para 110.",
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "andar": {
+          "vel": 0.88,
+          "folego": 0.8
+        },
+        "exames": {
+          "Hemograma": "hemoglobina 10,6 g/dL (referência 12 a 16).",
+          "Colonoscopia": "lesão de 2 cm no lado direito do intestino. Biópsia: adenocarcinoma."
+        },
+        "coracao": {
+          "ritmo": "regular",
+          "achados": [
+            {
+              "som": "fluxo",
+              "grau": 1
+            }
+          ]
+        }
+      },
+      {
+        "nome": "a_saia_caiu",
+        "quando": {
+          "depois_de": [
+            "bolo_de_fuba",
+            "a_saia_caiu"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "O cansaço voltou. E a saia caiu no meio da rua."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Pior que da primeira vez.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O ferro, até acabar. Eu estava boa, né?",
+            "neutro"
+          ],
+          "r_novo": [
+            "Emagreci. E o intestino não funciona.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "investigar com prioridade",
+              "porque": "Colonoscopia, ou especialista, nesta semana.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "exame": [
+                      "Colonoscopia"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Encaminhar ao especialista"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "pedir com prioridade",
+              "porque": "Já se perdeu tempo.",
+              "quando": {
+                "cuidado": [
+                  "Pedir com prioridade e acompanhar"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "hemograma",
+              "porque": "Para saber quanto falta.",
+              "quando": {
+                "exame": [
+                  "Hemograma"
+                ]
+              }
+            },
+            {
+              "texto": "ferro de novo",
+              "porque": "Agora junto com a investigação.",
+              "quando": {
+                "remedio": [
+                  "Sulfato ferroso"
+                ]
+              }
+            },
+            {
+              "texto": "ter alguém da família junto",
+              "porque": "Vai haver exame, preparo e notícia.",
+              "quando": {
+                "cuidado": [
+                  "Envolver alguém da família"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "ferro, e só ferro",
+              "porque": "Outra vez.",
+              "quando": {
+                "remedio": [
+                  "Sulfato ferroso"
+                ],
+                "sem_exame": [
+                  "Colonoscopia"
+                ],
+                "sem_cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Câncer": {
+              "vale": 1
+            },
+            "Anemia por falta de ferro": {
+              "vale": 0.6,
+              "nota": "De novo. A pergunta que faltou da outra vez é a mesma: por onde sai?"
+            }
+          },
+          "porque": "O ferro apagou a pista por alguns meses. A causa continuou lá. Seis quilos a menos e intestino parado mudam a pressa."
+        },
+        "demora": 120,
+        "pressao": {
+          "sistolica": 108,
+          "diastolica": 64,
+          "frequencia": 108
+        },
+        "balanca": "Balança: peso 52 kg, altura 1,60 m, IMC 20,3 kg/m²",
+        "exame": {
+          "Estado geral": "Emagrecida, de xale. Orientada.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos. Sopro suave e curto no meio da sístole, no segundo espaço à esquerda. FC 108 bpm.",
+          "Marcha": "Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar."
+        },
+        "andar": {
+          "vel": 0.72,
+          "folego": 2
+        },
+        "exames": {
+          "Hemograma": "hemoglobina 7,9 g/dL, hemácias pequenas (referência 12 a 16)."
+        }
+      },
+      {
+        "nome": "bolo_de_fuba",
+        "quando": {
+          "remedio": [
+            "Sulfato ferroso"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Subi a ladeira sem parar. Trouxe um bolo!"
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Uma beleza.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O ferro. Longe do café, com suco.",
+            "neutro"
+          ],
+          "r_novo": [
+            "As fezes ficaram pretas. É do ferro?",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "procurar de onde o sangue sai",
+              "porque": "Agora é a melhor hora: ela está bem para o preparo.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "exame": [
+                      "Colonoscopia"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Encaminhar ao especialista"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter o ferro",
+              "porque": "Depois que a hemoglobina sobe, ainda faltam meses para encher o estoque.",
+              "quando": {
+                "usa": [
+                  "Sulfato ferroso"
+                ]
+              }
+            },
+            {
+              "texto": "endoscopia também",
+              "porque": "Por cima e por baixo.",
+              "quando": {
+                "exame": [
+                  "Endoscopia"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "dar alta pela melhora",
+              "porque": "Vai voltar, e pior.",
+              "quando": {
+                "sem_exame": [
+                  "Colonoscopia"
+                ],
+                "sem_cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Anemia por falta de ferro": {
+              "vale": 1
+            },
+            "Anemia": {
+              "vale": 0.7,
+              "nota": "É. Falta o tipo e, sobretudo, a causa."
+            }
+          },
+          "porque": "O ferro funcionou, e é aí que mora o perigo. A melhora apagou a pista, e o sangue continua saindo por algum lugar. O bolo não encerra o caso."
+        },
+        "pressao": {
+          "sistolica": 120,
+          "diastolica": 72,
+          "frequencia": 82
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, sem o xale. Orientada.",
+          "Mucosas": "Um pouco pálidas. Hidratadas.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 82 bpm.",
+          "Andar com o oxímetro": "No corredor, 98% o tempo todo. O pulso foi de 82 para 104.",
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 15 irpm. Saturação 98% em ar ambiente.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "andar": {
+          "vel": 0.95,
+          "folego": 0
+        },
+        "exames": {
+          "Hemograma": "hemoglobina 10,9 g/dL (referência 12 a 16)."
+        },
+        "coracao": {
+          "ritmo": "regular",
+          "achados": []
+        }
+      },
+      {
+        "nome": "o_neto_busca",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Parei de subir. O neto é que busca o pão."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Pior. Canso para estender roupa.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O que passaram. Continuo sem cor.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Tontura, quando levanto.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "procurar de onde o sangue sai",
+              "porque": "Com prioridade.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "exame": [
+                      "Colonoscopia"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Encaminhar ao especialista"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "hemograma e ferritina",
+              "porque": "Se ainda não vieram.",
+              "quando": {
+                "exames": [
+                  "Hemograma",
+                  "Ferritina"
+                ]
+              }
+            },
+            {
+              "texto": "sulfato ferroso, explicando como",
+              "porque": "Longe do café e do leite.",
+              "quando": {
+                "remedio": [
+                  "Sulfato ferroso"
+                ],
+                "cuidado": [
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "polivitamínico",
+              "porque": "Quase não tem ferro.",
+              "quando": {
+                "remedio": [
+                  "Polivitamínico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Anemia por falta de ferro": {
+              "vale": 1
+            },
+            "Anemia": {
+              "vale": 0.8,
+              "nota": "É. E continua sem tipo e sem causa."
+            }
+          },
+          "porque": "A cor já dizia da primeira vez. Agora ela tem tontura e parou de subir a ladeira."
+        },
+        "pressao": {
+          "sistolica": 110,
+          "diastolica": 64,
+          "frequencia": 110
+        },
+        "exame": {
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos. Sopro suave e curto no meio da sístole, no segundo espaço à esquerda. FC 110 bpm.",
+          "Andar com o oxímetro": "No corredor, 98% o tempo todo. O pulso foi de 110 para 142.",
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 20 irpm. Saturação 98% em ar ambiente.",
+          "Marcha": "Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar."
+        },
+        "andar": {
+          "vel": 0.72,
+          "folego": 2
+        },
+        "exames": {
+          "Hemograma": "hemoglobina 7,4 g/dL, hemácias pequenas (referência 12 a 16)."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_ar",
+        "rotulo": "O fôlego",
+        "pergunta": "Como está o fôlego?",
+        "outras": [
+          [
+            "A ladeira",
+            "E a ladeira, como tem sido?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "O que mudou",
+        "pergunta": "Dor no peito, desmaio ou algo novo?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu alguma coisa que não existia?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "5a3f5f",
+    "pele": "6f4433",
+    "sapato": "4a3038"
+  },
+  "braco": {
+    "circunferencia": 27
+  },
+  "andar": {
+    "vel": 0.82,
+    "folego": 1.5
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": [
+      {
+        "som": "fluxo"
+      }
+    ]
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "torax": [],
+  "abdome": []
+}

@@ -37,7 +37,7 @@ NOMES={"duas_no_ar":"desdobramento fisiológico da segunda bulha, que é normal"
  "musculo":"sopro de cardiomiopatia hipertrófica","pulmonar_estreita":"sopro de estenose pulmonar","mitral_vaza":"sopro de insuficiência mitral","depois_do_clique":"sopro do prolapso da mitral","tricuspide_vaza":"sopro de insuficiência tricúspide",
  "furo_no_septo":"sopro de comunicação interventricular","aortica_vaza":"sopro de insuficiência aórtica","mitral_estreita":"ruflar da estenose mitral","canal_aberto":"sopro contínuo do canal arterial","zumbido_das_veias":"zumbido venoso, que é inocente"}
 # Quem não aguenta deitar, ou não deve se levantar: é examinado na cadeira mesmo. As situações vêm de docs/casos/torax-e-abdome.md; as falas são inventadas.
-NA_CADEIRA={("luana","pulmao"):"Se eu levantar, me falta o ar.",("wesley","sufocando"):"Dei... tado... não...",("leandro","crise"):"Deitado eu não respiro.",("geraldo","pior"):"Deitar? Eu afogo.",("rita","reacao"):"Não consigo... levantar."}
+NA_CADEIRA={("zilda","na_janela"):"Deitar? Não... Não consigo.",("luana","pulmao"):"Se eu levantar, me falta o ar.",("wesley","sufocando"):"Dei... tado... não...",("leandro","crise"):"Deitado eu não respiro.",("geraldo","pior"):"Deitar? Eu afogo.",("rita","reacao"):"Não consigo... levantar."}
 # Treino: (nome, ritmo, FC, sons, o que muda nas bulhas, onde e como procurar, o que o som quer dizer)
 def t(nome,sons,procure,porque,fc=72,**k): return dict(nome=nome,coracao=dict(ritmo=k.pop("ritmo","regular"),achados=[dict(som=s) for s in sons],**k),fc=fc,procure=procure,porque=porque)
 TREINO=[
@@ -72,11 +72,11 @@ TREINO=[
 ]
 def c(*sons,**k): return dict(ritmo=k.pop("ritmo","regular"),achados=[dict(som=s) if isinstance(s,str) else dict(som=s[0],grau=s[1]) for s in sons],**k)
 NORMAL=c(); DIVIDE=c("duas_no_ar"); B3=c("terceira"); B4=c("quarta")
-PACIENTES={"valdir":c(volume=.7),"renato":DIVIDE,"priscila":DIVIDE,"julia":DIVIDE,"igor":DIVIDE,"camila":c("fluxo"),"neide":c("fluxo"),"osvaldo":B4,"cida":B4,"joel":B4,"marta":B4,"geraldo":B3,
+PACIENTES={"valdir":c(volume=.7),"renato":DIVIDE,"priscila":DIVIDE,"julia":DIVIDE,"igor":DIVIDE,"camila":c("fluxo"),"neide":c("fluxo"),"osvaldo":B4,"cida":B4,"zilda":B3,"otavio":c(volume=.5),"elza":c("fluxo"),"joel":B4,"marta":B4,"geraldo":B3,
  "livia":c("vibrante","duas_no_ar"),"thiago":c("musculo","quarta",pulso="sobe rápido"),"arlindo":c("aortica_estreita","quarta",pulso="fraco e lento para subir",b2=dict(volume=.35,unica=True),recusa=dict(agachar="Agachar? Do jeito que eu estou, não levanto mais.")),
  "norma":c("aortica_espessa","duas_no_ar"),"ivanilda":c("estalido","mitral_estreita",ritmo="irregular sem padrão",pulso_no_punho=86,b1=dict(volume=1.5)),"regina":c("mitral_vaza",b1=dict(volume=.6))}
 VOLTAS={("neide","sangrou_de_novo"):c(("fluxo",1)),("neide","desmaiou"):c(("fluxo",1)),("neide","internou"):NORMAL,("neide","cuidada"):NORMAL,
- ("geraldo","compensado"):NORMAL,("geraldo","do_hospital"):NORMAL,("geraldo","melhor"):NORMAL,("nilton","fraco"):B3}
+ ("geraldo","compensado"):NORMAL,("geraldo","do_hospital"):NORMAL,("geraldo","melhor"):NORMAL,("zilda","feira"):NORMAL,("zilda","um_travesseiro"):NORMAL,("elza","pequena"):c(("fluxo",1)),("elza","bolo_de_fuba"):NORMAL,("nilton","fraco"):B3}
 T3="Ritmo regular em 3 tempos. Um som grave logo depois da segunda bulha, na ponta. Sem sopros."
 TF="Ritmo regular em 2 tempos. Sopro suave e curto no meio da sístole, no segundo espaço à esquerda."
 T4="Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros."

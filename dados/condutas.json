@@ -113,6 +113,10 @@
       "normal": "Sem alterações.",
       "grupo": "Sangue"
     },
+    "Ferritina": {
+      "normal": "Sem alterações.",
+      "grupo": "Sangue"
+    },
     "Perfil lipídico": {
       "normal": "Sem alterações.",
       "grupo": "Sangue"
@@ -175,7 +179,8 @@
     },
     "MAPA de 24 horas": {
       "normal": "Sem alterações.",
-      "grupo": "Imagem, coração e sono"
+      "grupo": "Imagem, coração e sono",
+      "demora": 14
     },
     "Ecocardiograma": {
       "normal": "Sem alterações.",
@@ -205,9 +210,18 @@
       "normal": "Sem alterações.",
       "grupo": "Imagem, coração e sono"
     },
+    "Teste de isquemia": {
+      "normal": "Sem alterações.",
+      "grupo": "Imagem, coração e sono"
+    },
     "Endoscopia": {
       "normal": "Sem alterações.",
       "grupo": "Imagem, coração e sono"
+    },
+    "Colonoscopia": {
+      "normal": "Sem alterações.",
+      "grupo": "Imagem, coração e sono",
+      "demora": 42
     },
     "Polissonografia": {
       "normal": "menos de 5 eventos por hora.",
@@ -269,6 +283,7 @@
       "Trocar o método contraceptivo",
       "Mel e líquidos mornos",
       "Lavar o nariz com soro",
+      "Pôr as vacinas em dia",
       "Apoiar a parada do cigarro",
       "Sonda para esvaziar a bexiga",
       "Enema para esvaziar o intestino"

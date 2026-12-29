@@ -3,12 +3,15 @@
 import json,os,re
 import bracos, pernas, pescoco, boca, marcha
 TUDO=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"torax_e_abdome.json"),encoding="utf-8"))
-PONTOS=TUDO["pontos_torax"]; DADOS={**TUDO["no_jogo"],**TUDO["lote_13"],**TUDO["lote_14"]}
+PONTOS=TUDO["pontos_torax"]; DADOS={**TUDO["no_jogo"],**TUDO["lote_13"],**TUDO["lote_14"],**{q:TUDO["outros_lotes"][q] for q in ("zilda","otavio")}}
 COSTAS=[p for p in PONTOS if "costas" in p]; BASES=COSTAS[4:]; PEITO=[p for p in PONTOS if p!="pescoco"]; DIREITO=[p for p in PEITO if p.endswith("direito")]
 def em(pontos,**k): return [dict(ponto=p,**k) for p in pontos]
 def estalos(quantos,tipo="estalos_finos",inicio=.6): return [dict(tipo=tipo,fase="inspiracao",inicio=inicio,fim=1,quantidade=quantos)]
 def assobio(volume=1,inicio=0): return [dict(tipo="sibilos",fase="expiracao",inicio=inicio,fim=1,altura="aguda",volume=volume)]
 DADOS["ivanilda"]=dict(torax=em(BASES,sons=estalos(.8)),abdome=[],voltas=dict(anticoagulada=dict(torax=[]),freada=dict(torax=em(BASES,sons=estalos(.3)))))
+ALTO=BASES+COSTAS[2:4]
+DADOS["zilda"].update(voltas=dict(feira=dict(torax=[]),um_travesseiro=dict(torax=em(BASES,sons=estalos(.3))),esperando_marco=dict(torax=em(ALTO,sons=estalos(1))),na_janela=dict(torax=em(ALTO,sons=estalos(1.3)))))
+DADOS["otavio"].update(voltas=dict(catarro_verde=dict(torax=em(PEITO,murmurio=.25,percussao="hipersonoro",fremito=.7,expiracao=2.2,sons=assobio(1.1)))))
 AP="Ausculta pulmonar"
 TEXTOS={("fabio","sangrou"):"Na base direita quase não se ouve o ar, a batida é surda e a voz mal chega à mão. No resto, limpo.",
  ("igor",""):"O ar entra pouco nas duas bases, sem ruídos. Ali a batida é meio surda e a voz chega fraca, igual dos dois lados."}
@@ -18,7 +21,7 @@ GERAL={("valdir",""):dict(forma="grande",cicatrizes=["hernia"]),("helio",""):dic
  ("camila",""):dict(forma="utero"),("camila","pouco_liquido"):dict(forma="utero_menor"),("tereza","operou"):dict(cicatrizes=["laparoscopia"])}
 SENTE={("lourdes","mesogastrio"):"Estufada e tensa, sem doer.",("lourdes","flanco_direito"):"Estufada e tensa, sem doer.",("lourdes","flanco_esquerdo"):"Estufada e tensa, sem doer.",("lourdes","hipogastrio"):"Uma bola lisa acima do púbis. Apertar dá vontade de urinar.",
  ("camila","hipogastrio"):"Continua firme até o púbis. Não endurece durante o exame."}
-CABECEIRA={"camila":30,"geraldo":30,"nilton":30} # quem não fica bem deitado reto
+CABECEIRA={"camila":30,"geraldo":30,"nilton":30,"zilda":45} # quem não fica bem deitado reto
 def so_da_mao(quem,p): # o texto diz o que a mão sente; a batida é do ouvido, e a respiração que para se vê
     if "sente" not in p: return dict(p)
     frases=[f for f in p["sente"].rstrip(".").split(". ") if not re.search("batida|surd|soa |som |respiração",f)]

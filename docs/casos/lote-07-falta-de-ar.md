@@ -4,6 +4,8 @@ Todos perderam o fôlego na mesma ladeira, e todos já têm uma explicação pro
 
 Os pacientes são fictícios. Falas, medidas e desfechos foram inventados. Este arquivo revela as respostas.
 
+**Os seis estão no jogo desde 29/12/2026**, em `gerador/ar.py`. O texto abaixo é o plano que os originou. O que mudou no caminho está em "Como ficou no jogo", no fim.
+
 ## O mecanismo que une os seis
 
 Para subir uma ladeira, o oxigênio precisa entrar no pulmão, passar ao sangue, ser carregado pela hemoglobina, ser empurrado pelo coração e ser usado pelo músculo. A mesma queixa nasce de qualquer elo.
@@ -197,3 +199,30 @@ As fezes escurecidas do ferro merecem o aviso duas vezes: sem ele, Elza se assus
 - A vontade de comer gelo, a normalidade da saturação na anemia e a ausência de edema na insuficiência cardíaca são conhecimento geral, sem fonte aberta aqui.
 - O caso de Bete não tem fonte própria. O diagnóstico é por exclusão.
 - As fontes foram lidas por trechos em 28/12/2026.
+
+## Como ficou no jogo
+
+- **Exame novo: "Andar com o oxímetro".** O pulso e a saturação são medidos andando no corredor. Separa quem dessatura de quem só acelera o pulso. Em Patrícia ele é um erro sem gravidade: três passos já são demais para quem pode ter embolia, e a devolutiva avisa, a menos que o SAMU tenha sido chamado.
+- **As veias do pescoço, a ausculta e as pernas se examinam com a mão**, nos painéis que já existiam. Os sons de Zilda, Otávio e Elza são sintéticos, feitos por programa. Ninguém da área os conferiu.
+- **Patrícia usava pílula com estrogênio.** O plano não dizia. É uma pergunta a mais e muda o retorno: trocar o método.
+- **O calmante tem um retorno próprio em Patrícia.** O irmão não consegue acordá-la e chama a ambulância. Ela sobrevive em todas as versões, porque o jogo não usa a morte como castigo.
+- **Gilberto usa remédio para ereção, e só conta se alguém perguntar.** Por isso a isossorbida aparece entre o que evitar.
+- **Elza tem um laboratório antigo no histórico**, com hemoglobina de 11,4, que ninguém comentou. Alguns meses separam o ferro da recaída.
+- **"Anemia" sozinha vale 80%.** Falta o tipo, que é o que manda procurar a causa. "Falta de ar a esclarecer" vale de 40 a 60% em quatro deles.
+- **Bete vale o ponto só para quem examinou.** Concluir "é o peso" sem ouvir coração e pulmão conta como falha, mesmo com o diagnóstico certo.
+- **Alguns exames demoram.** Espirometria e MAPA levam 14 dias, e colonoscopia, 42. Se a pessoa volta antes, o resultado ainda não chegou. O ecocardiograma de Zilda é a exceção: sai já no primeiro retorno, o que é otimista para o SUS.
+- **As doses de estatina e de betabloqueador não valem ponto.** O jogo confere a escolha e aceita que a cardiologia comece.
+
+## Fontes lidas em 29/12/2026, só pelo resumo, salvo indicação
+
+- **Terceira bulha e insuficiência cardíaca.** Entre os achados de exame, a terceira bulha foi o que mais aumentou a chance (razão de verossimilhança de 11). Acordar sem ar multiplicou a chance por 2,6. Pulmão sem estalos reduziu a chance só à metade, e não a afasta: [Wang e colaboradores, JAMA, 2005](https://doi.org/10.1001/jama.294.15.1944).
+- **Falta de ar como sinal de doença coronariana.** Em 17.991 pessoas encaminhadas para teste de isquemia, quem se queixava de falta de ar morreu mais de causa cardíaca. Entre quem não tinha doença conhecida, o risco foi mais que o dobro do da angina típica: [Abidov e colaboradores, NEJM, 2005](https://doi.org/10.1056/NEJMoa042741).
+- **Embolia pulmonar.** O começo costuma ser rápido, e os sintomas podem ser leves mesmo com embolia grande: [Stein e colaboradores, PIOPED II, 2007](https://doi.org/10.1016/j.amjmed.2007.03.024).
+- **Técnica da bombinha.** Só 31% usavam do jeito certo, sem melhora em quarenta anos de estudos: [Sanchis e colaboradores, Chest, 2016](https://doi.org/10.1016/j.chest.2016.03.041).
+- **Ferro em dias alternados.** Em 19 mulheres com anemia, a absorção de cada dose foi de 40 a 50% maior pulando um dia. O estudo mede absorção, e não quem ficou curado: [Stoffel e colaboradores, Haematologica, 2020](https://doi.org/10.3324/haematol.2019.220830).
+- **Vontade de gelo.** Em doadores de sangue, apareceu só em quem tinha ferritina abaixo de 50: [Liu e colaboradores, 2022](https://doi.org/10.1111/tme.12890).
+- **Investigar o intestino na falta de ferro.** O [PCDT de anemia de 2014](https://www.gov.br/saude/pt-br/assuntos/pcdt/arquivos/2014/pcdt_anemia_deficienciaferro_2014.pdf) já pedia. A [diretriz da AGA de 2020](https://doi.org/10.1053/j.gastro.2020.06.046) trata do mesmo assunto, mas o resumo não estava disponível, e **não li o texto**.
+
+Continuam sem fonte aberta: os números dos exames inventados, o prazo real da colonoscopia e do ecocardiograma em cada rede, e o caso de Bete, que é diagnóstico por exclusão.
+
+**Falta a leitura de um médico**, sobretudo na furosemida antes do ecocardiograma, no AAS e no betabloqueador antes do teste de isquemia, e no ferro junto com a investigação.

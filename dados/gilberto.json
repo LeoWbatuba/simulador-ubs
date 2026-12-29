@@ -1,0 +1,1074 @@
+{
+  "id": "gilberto",
+  "nome": "Gilberto",
+  "identificacao": "Gilberto, 60 anos, contador",
+  "retrato": "res://arte/gilberto.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Falta de ar",
+  "falas": [
+    [
+      "neutro",
+      "Subo a ladeira e fico sem ar. É normal, né?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 138,
+    "diastolica": 84,
+    "frequencia": 76
+  },
+  "balanca": "Balança: peso 88 kg, altura 1,74 m, IMC 29,1 kg/m²",
+  "recepcao": "Recepção: Gilberto, 60 anos, masculino, contador. Cansaço na ladeira.",
+  "historico": "Agosto de 2026, outro médico da UBS: diabetes há nove anos. Metformina 850 mg, 2 vezes por dia. LDL 156 mg/dL.",
+  "exame": {
+    "Estado geral": "Bom estado geral, a camisa justa na barriga. Orientado.",
+    "Mucosas": "Coradas e hidratadas.",
+    "Veias do pescoço": "Não aparecem com o tronco a 45 graus.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Andar com o oxímetro": "No corredor plano, 98% o tempo todo. Não sentiu nada.",
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 14 irpm. Saturação 98% em ar ambiente.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mucosas": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Andar com o oxímetro": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "para": "o que acontece quando para",
+    "peito": "o peito e o desmaio"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "A explicação",
+        "curto": "E o que acha que é?",
+        "pergunta": "O que acha que é?",
+        "resposta": "A barriga.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "tempo",
+        "rotulo": "Desde quando",
+        "pergunta": "Desde quando? Foi aos poucos ou de repente?",
+        "resposta": "Uns oito meses. Sempre igual.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O começo",
+            "Quando começou? Veio devagar ou de uma vez?"
+          ],
+          [
+            "Dias ou meses",
+            "Faz dias, meses, anos? Como veio?"
+          ]
+        ]
+      },
+      {
+        "id": "para",
+        "rotulo": "Quando para",
+        "pergunta": "O que acontece quando para?",
+        "resposta": "Passa em dois minutos.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Depois de parar",
+            "Parou, e aí? Em quanto tempo passa?"
+          ],
+          [
+            "No alto da ladeira",
+            "Chegando lá em cima, demora a voltar?"
+          ]
+        ]
+      },
+      {
+        "id": "deita",
+        "rotulo": "Travesseiros",
+        "pergunta": "Dorme com quantos travesseiros?",
+        "resposta": "Com um só.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "A altura da cama",
+            "Dorme com a cama reta, ou precisa de mais travesseiro?"
+          ],
+          [
+            "Para dormir",
+            "E para dormir, quantos travesseiros usa?"
+          ]
+        ]
+      },
+      {
+        "id": "tosse",
+        "rotulo": "Tosse e chiado",
+        "pergunta": "Tem tosse, catarro ou chiado?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O peito",
+            "E no peito: tosse, catarro, chiado?"
+          ],
+          [
+            "Barulho no peito",
+            "O peito faz barulho? Tosse alguma hora?"
+          ]
+        ]
+      },
+      {
+        "id": "fuma",
+        "rotulo": "Cigarro e fumaça",
+        "pergunta": "Fuma ou já fumou? Cozinhou com lenha?",
+        "resposta": "Parei faz dez anos.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fumaça",
+            "Já viveu com fumaça: cigarro, fogão a lenha?"
+          ],
+          [
+            "Quanto fumou",
+            "Já fumou? Quanto, e por quanto tempo?"
+          ]
+        ]
+      },
+      {
+        "id": "peito",
+        "rotulo": "Peito e desmaio",
+        "pergunta": "Sente aperto no peito? Já desmaiou?",
+        "resposta": "Aperto, não. É só o ar.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O peito aperta",
+            "Junto com o ar, vem dor, aperto ou desmaio?"
+          ],
+          [
+            "Dor no peito",
+            "Sente alguma coisa no peito além da falta de ar?"
+          ]
+        ]
+      },
+      {
+        "id": "sangue",
+        "rotulo": "Sangue e fezes",
+        "pergunta": "Teve sangramento? Como estão as fezes?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O intestino",
+            "E o intestino? Viu sangue, ou fezes pretas?"
+          ],
+          [
+            "Perda de sangue",
+            "Perdeu sangue por algum lugar, inclusive nas fezes?"
+          ]
+        ]
+      },
+      {
+        "id": "parou",
+        "rotulo": "Cama e cirurgia",
+        "pergunta": "Operou, viajou ou ficou de cama?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As últimas semanas",
+            "Nas últimas semanas, operou ou ficou muito tempo sem andar?"
+          ],
+          [
+            "Tempo sem andar",
+            "Passou por cirurgia, viagem longa, cama?"
+          ]
+        ]
+      },
+      {
+        "id": "p_lugar",
+        "rotulo": "O lugar",
+        "curto": "É sempre ali?",
+        "pergunta": "É sempre no mesmo lugar?",
+        "resposta": "No poste da padaria. Finjo que olho o pão.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "para"
+      },
+      {
+        "id": "p_parado",
+        "rotulo": "Em repouso",
+        "curto": "Já veio parado?",
+        "pergunta": "Já veio parado, sem esforço?",
+        "resposta": "Não. Só andando.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "peito"
+      },
+      {
+        "id": "p_erecao",
+        "rotulo": "Remédio para ereção",
+        "curto": "Usa algum?",
+        "pergunta": "Usa remédio para ereção?",
+        "resposta": "De vez em quando. Por quê? Mata?",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "peito"
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "No plano, normal.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "para",
+      "peito"
+    ],
+    "principal": {
+      "Doença coronariana": {
+        "vale": 1
+      },
+      "Falta de ar a esclarecer": {
+        "vale": 0.5,
+        "nota": "É honesto. O poste da padaria, porém, já diz muito."
+      }
+    },
+    "porque": "Vem sempre no mesmo ponto da ladeira e some dois minutos depois de parar. O coração pede mais sangue, a artéria estreita não entrega, ele relaxa mal, e a pressão sobe para o pulmão. É angina, contada como falta de ar. O diabetes ajuda a esconder a dor.",
+    "seguranca": [
+      {
+        "texto": "perguntar se já veio em repouso",
+        "porque": "Se vier parado, ou com menos ladeira, vira urgência.",
+        "quando": {
+          "perguntou": [
+            "p_parado"
+          ]
+        }
+      },
+      {
+        "texto": "ensinar quando chamar o SAMU",
+        "porque": "Falta de ar ou aperto sem esforço, que não passa, ou cada vez com menos.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "eletrocardiograma",
+        "porque": "É hoje, é aqui, e normal não encerra nada.",
+        "quando": {
+          "exame": [
+            "ECG"
+          ]
+        }
+      },
+      {
+        "texto": "teste de isquemia, ou cardiologia",
+        "porque": "É o que mostra a artéria reclamando.",
+        "quando": {
+          "qualquer": [
+            {
+              "exame": [
+                "Teste de isquemia"
+              ]
+            },
+            {
+              "cuidado": [
+                "Encaminhar ao especialista"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "AAS e estatina",
+        "porque": "Diminuem o infarto em quem tem a artéria doente.",
+        "quando": {
+          "qualquer": [
+            {
+              "remedio": [
+                "Ácido acetilsalicílico"
+              ]
+            },
+            {
+              "remedio": [
+                "Sinvastatina"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "betabloqueador",
+        "porque": "Pulso mais lento, coração que pede menos sangue.",
+        "quando": {
+          "remedio": [
+            "Metoprolol",
+            "Atenolol"
+          ]
+        }
+      },
+      {
+        "texto": "rever em até duas semanas",
+        "porque": "De perto, até o teste.",
+        "quando": {
+          "retorno_max": 14
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "dar alta pelo eletrocardiograma normal",
+        "porque": "Parado, ele é normal em boa parte de quem tem angina.",
+        "quando": {
+          "exame": [
+            "ECG"
+          ],
+          "sem_exame": [
+            "Teste de isquemia"
+          ],
+          "sem_cuidado": [
+            "Encaminhar ao especialista"
+          ]
+        }
+      },
+      {
+        "texto": "mandar fazer exercício antes do teste",
+        "porque": "É a ladeira, todo dia, sem ninguém olhando.",
+        "quando": {
+          "cuidado": [
+            "Peso, sono e atividade física",
+            "Exercício ou fisioterapia"
+          ],
+          "sem_exame": [
+            "Teste de isquemia"
+          ],
+          "sem_cuidado": [
+            "Encaminhar ao especialista"
+          ]
+        }
+      },
+      {
+        "texto": "isossorbida para levar no bolso",
+        "porque": "Ele usa remédio para ereção de vez em quando. Juntos, os dois derrubam a pressão. É preciso perguntar antes.",
+        "quando": {
+          "remedio": [
+            "Isossorbida sublingual"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Falta de condicionamento": {
+        "porque": "Também passa ao parar. Destreino, porém, não escolhe poste.",
+        "pista": [
+          "p_lugar"
+        ]
+      },
+      "Insuficiência cardíaca": {
+        "porque": "Traria falta de ar deitado. Ele dorme com um travesseiro só.",
+        "pista": [
+          "deita"
+        ]
+      },
+      "DPOC": {
+        "porque": "Ele fumou. Sem tosse e com o pulmão limpo, fica para depois.",
+        "pista": [
+          "fuma",
+          "Ausculta pulmonar"
+        ]
+      },
+      "Anemia": {
+        "porque": "Faz um coração apertado reclamar mais cedo. O hemograma é barato.",
+        "pista": [
+          "Mucosas"
+        ]
+      }
+    },
+    "nota": "Entre 18 mil pessoas encaminhadas para teste do coração, quem se queixava de falta de ar morreu mais de causa cardíaca do que quem tinha a angina clássica.",
+    "mapa": {
+      "Doença coronariana": [
+        "+para",
+        "+p_lugar",
+        "+fuma"
+      ],
+      "Falta de condicionamento": [
+        "-p_lugar"
+      ],
+      "Insuficiência cardíaca": [
+        "-deita"
+      ],
+      "DPOC": [
+        "-Ausculta pulmonar",
+        "+fuma"
+      ],
+      "Anemia": [
+        "-Mucosas"
+      ]
+    }
+  },
+  "exames": {
+    "ECG": "dentro do esperado, em repouso.",
+    "Hemograma": "hemoglobina 14,6 g/dL (referência 13 a 17).",
+    "Ecocardiograma": "dentro do esperado, em repouso."
+  },
+  "em_uso": [
+    "Metformina"
+  ],
+  "doses": {
+    "Metformina": {
+      "Manter": "850 mg, 2 vezes ao dia"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_ar": "o fôlego",
+      "r_tomou": "o que tomou, e como"
+    },
+    "versoes": [
+      {
+        "nome": "pao_de_verdade",
+        "quando": {
+          "depois_de": [
+            "terceiro_minuto",
+            "pao_de_verdade"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Passei do poste. Comprei o pão de verdade."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Subo a ladeira inteira. O padeiro estranhou.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Os comprimidos. E puseram uma molinha na artéria.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "não deixar parar o AAS",
+              "porque": "Com a molinha nova, parar é o maior risco.",
+              "quando": {
+                "usa": [
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter a estatina",
+              "porque": "Para sempre, e não até o colesterol baixar.",
+              "quando": {
+                "usa": [
+                  "Sinvastatina"
+                ]
+              }
+            },
+            {
+              "texto": "exercício agora, sim",
+              "porque": "Com o caminho aberto, a ladeira virou tratamento.",
+              "quando": {
+                "cuidado": [
+                  "Peso, sono e atividade física",
+                  "Exercício ou fisioterapia"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Com AAS e artéria doente, sangra e entope.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Naproxeno",
+                  "Diclofenaco"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Doença coronariana": {
+              "vale": 1
+            }
+          },
+          "porque": "A artéria foi aberta, e o que evita a próxima é o comprimido de todo dia."
+        },
+        "demora": 56,
+        "pressao": {
+          "sistolica": 124,
+          "diastolica": 76,
+          "frequencia": 62
+        },
+        "exame": {
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 62 bpm."
+        },
+        "andar": {
+          "vel": 1
+        }
+      },
+      {
+        "nome": "terceiro_minuto",
+        "quando": {
+          "qualquer": [
+            {
+              "exame": [
+                "Teste de isquemia"
+              ]
+            },
+            {
+              "cuidado": [
+                "Encaminhar ao especialista"
+              ]
+            }
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Na esteira, veio no terceiro minuto. Sem poste nenhum."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Subo devagar. Parei de disputar com o ônibus.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "O que está na receita.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "cardiologia com o resultado na mão",
+              "porque": "Pouco esforço é sinal de artéria importante.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista",
+                  "Pedir com prioridade e acompanhar"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar quando chamar o SAMU",
+              "porque": "Continua valendo, até resolver.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "AAS e estatina",
+              "porque": "Se ainda não toma, hoje.",
+              "quando": {
+                "usa": [
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            },
+            {
+              "texto": "betabloqueador",
+              "porque": "Baixa o pulso.",
+              "quando": {
+                "usa": [
+                  "Metoprolol",
+                  "Atenolol"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "isossorbida para levar no bolso",
+              "porque": "Só depois de acertar o remédio para ereção.",
+              "quando": {
+                "remedio": [
+                  "Isossorbida sublingual"
+                ]
+              }
+            },
+            {
+              "texto": "exercício por conta própria",
+              "porque": "Ainda não.",
+              "quando": {
+                "cuidado": [
+                  "Peso, sono e atividade física",
+                  "Exercício ou fisioterapia"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Doença coronariana": {
+              "vale": 1
+            }
+          },
+          "porque": "O teste mostrou a artéria reclamando com pouco esforço. A falta de ar era angina."
+        },
+        "pressao": {
+          "sistolica": 132,
+          "diastolica": 80,
+          "frequencia": 66
+        },
+        "exame": {
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 66 bpm."
+        },
+        "exames": {
+          "Teste de isquemia": "falta de ar e alteração no eletrocardiograma no terceiro minuto. Positivo.",
+          "ECG": "dentro do esperado, em repouso."
+        }
+      },
+      {
+        "nome": "um_poste_depois",
+        "quando": {
+          "remedio": [
+            "Ácido acetilsalicílico",
+            "Sinvastatina",
+            "Metoprolol",
+            "Atenolol"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Ganhei um poste. Agora vem no seguinte."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Um pouco melhor.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Os comprimidos novos.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "ensinar quando chamar o SAMU",
+              "porque": "Se vier parado, não espera.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "teste de isquemia, ou cardiologia",
+              "porque": "É o que falta.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "exame": [
+                      "Teste de isquemia"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Encaminhar ao especialista"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "manter os comprimidos",
+              "porque": "Estão fazendo efeito.",
+              "quando": {
+                "usa": [
+                  "Ácido acetilsalicílico",
+                  "Sinvastatina",
+                  "Metoprolol",
+                  "Atenolol"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "exercício por conta própria",
+              "porque": "Primeiro o teste.",
+              "quando": {
+                "cuidado": [
+                  "Peso, sono e atividade física",
+                  "Exercício ou fisioterapia"
+                ],
+                "sem_exame": [
+                  "Teste de isquemia"
+                ],
+                "sem_cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Doença coronariana": {
+              "vale": 1
+            }
+          },
+          "porque": "O remédio certo empurrou o limite um poste adiante. Falta saber o quanto a artéria está fechada."
+        },
+        "pressao": {
+          "sistolica": 130,
+          "diastolica": 80,
+          "frequencia": 66
+        },
+        "exame": {
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 66 bpm."
+        }
+      },
+      {
+        "nome": "vendo_televisao",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Ontem veio parado. Vendo televisão."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Vem no plano. Ontem, no sofá.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Nada de novo. Achei que era a barriga.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Meia hora sem ar. Suei frio.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "chamar o SAMU",
+              "porque": "Pode ser um infarto em andamento.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora"
+                ]
+              }
+            },
+            {
+              "texto": "AAS agora, mastigado",
+              "porque": "Antes do transporte.",
+              "quando": {
+                "remedio": [
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            },
+            {
+              "texto": "repouso, e não deixar sozinho",
+              "porque": "Nem até o ponto de ônibus.",
+              "quando": {
+                "cuidado": [
+                  "Repouso e companhia até o socorro"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "eletrocardiograma enquanto espera",
+              "porque": "Se mudar, o hospital já recebe sabendo.",
+              "quando": {
+                "exame": [
+                  "ECG"
+                ]
+              }
+            },
+            {
+              "texto": "carta com o quadro e os horários",
+              "porque": "A hora de ontem, o poste, o diabetes, o remédio para ereção.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "teste de isquemia, ou cardiologia pela fila",
+              "porque": "Já passou dessa fase.",
+              "quando": {
+                "exame": [
+                  "Teste de isquemia"
+                ],
+                "sem_cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            },
+            {
+              "texto": "isossorbida",
+              "porque": "Sem saber do remédio para ereção, derruba a pressão.",
+              "quando": {
+                "remedio": [
+                  "Isossorbida sublingual"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Síndrome coronariana aguda": {
+              "vale": 1
+            },
+            "Doença coronariana": {
+              "vale": 0.5,
+              "nota": "Era. Agora vem em repouso, e isso muda o nome e a pressa."
+            }
+          },
+          "porque": "Primeiro na ladeira, depois no plano, agora no sofá. Angina que vem em repouso é artéria fechando."
+        },
+        "antecipa": 16,
+        "pressao": {
+          "sistolica": 148,
+          "diastolica": 92,
+          "frequencia": 94
+        },
+        "exame": {
+          "Estado geral": "Pálido, a mão na gravata. Orientado.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 94 bpm.",
+          "Andar com o oxímetro": "Não dá para andar.",
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 20 irpm. Saturação 96% em ar ambiente.",
+          "Marcha": "Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar."
+        },
+        "andar": {
+          "vel": 0.7,
+          "folego": 1.6
+        },
+        "exames": {
+          "ECG": "onda T invertida na parede anterior."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_ar",
+        "rotulo": "O fôlego",
+        "pergunta": "Como está o fôlego?",
+        "outras": [
+          [
+            "A ladeira",
+            "E a ladeira, como tem sido?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "O que mudou",
+        "pergunta": "Dor no peito, desmaio ou algo novo?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu alguma coisa que não existia?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "3a4254",
+    "pele": "e4c0a2",
+    "sapato": "2c2428"
+  },
+  "braco": {
+    "circunferencia": 33
+  },
+  "andar": {},
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "torax": [],
+  "abdome": []
+}
