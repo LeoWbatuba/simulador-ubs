@@ -1,0 +1,1177 @@
+{
+  "id": "vinicius",
+  "nome": "Vinícius",
+  "identificacao": "Vinícius Bonfim, 23 anos, auxiliar de depósito",
+  "retrato": "res://arte/vinicius.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Sono",
+  "falas": [
+    [
+      "neutro",
+      "É rápido. Quero aquele de dormir que a minha avó toma."
+    ]
+  ],
+  "pressao": {
+    "sistolica": 118,
+    "diastolica": 74,
+    "frequencia": 70
+  },
+  "balanca": "Balança: peso 72 kg, altura 1,78 m, IMC 22,7 kg/m²",
+  "recepcao": "Recepção: Vinícius Bonfim, 23 anos, masculino, auxiliar de depósito. Rua das Acácias, 112. Quer remédio para dormir.",
+  "historico": "Primeira consulta na unidade. Sem doenças conhecidas e sem remédio de uso contínuo.",
+  "exame": {
+    "Estado geral": "Olheiras fundas. Fala e raciocínio normais, orientado.",
+    "Pele e mucosas": "Coradas e hidratadas.",
+    "Tireoide": "Sem alterações à palpação.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 70 bpm.",
+    "Neurológico": "Sem tremor. Força igual dos dois lados.",
+    "PHQ-9": "6 de 27. Sono 3, cansaço 2, humor 1.",
+    "Epworth": "13 de 24.",
+    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 14 irpm. Saturação 98% em ar ambiente.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Mãos": "Estendidas, sem tremor.",
+    "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos a mais.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Pele e mucosas": [
+      "Objetivo"
+    ],
+    "Tireoide": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Neurológico": [
+      "Objetivo"
+    ],
+    "PHQ-9": [
+      "Objetivo"
+    ],
+    "Epworth": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Reflexos": [
+      "Objetivo"
+    ],
+    "Mãos": [
+      "Objetivo"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "sono": "como é a noite",
+    "morte": "pensamentos de morte",
+    "energia": "fases de muita energia (mania ou hipomania)"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Por que agora",
+        "curto": "Por que agora?",
+        "pergunta": "Por que procurou agora?",
+        "resposta": "Minha mãe mandou. Ela acha que eu estou ficando igual à minha irmã.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "sono",
+        "rotulo": "Uma noite comum",
+        "pergunta": "Me conte uma noite comum, da hora de deitar até levantar.",
+        "resposta": "Deito uma da manhã com o celular. O despertador toca às cinco e meia.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "A sua noite",
+            "Como é a sua noite? Deita que horas, levanta que horas?"
+          ],
+          [
+            "Deitar e levantar",
+            "A que horas deita? E a que horas toca o despertador?"
+          ]
+        ]
+      },
+      {
+        "id": "dia",
+        "rotulo": "Como fica de dia",
+        "pergunta": "E de dia, como fica?",
+        "resposta": "Quebrado. Tomo três cafés e durmo em pé no ônibus.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "No serviço",
+            "Como é o seu dia depois de uma noite dessas?"
+          ],
+          [
+            "O cansaço",
+            "E o cansaço, como aparece durante o dia?"
+          ]
+        ]
+      },
+      {
+        "id": "humor",
+        "rotulo": "Humor e vontade",
+        "pergunta": "Como andam o humor e a vontade de fazer as coisas?",
+        "resposta": "Preocupado. Mas jogo bola no sábado, isso eu não largo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Por dentro",
+            "E por dentro, como tem se sentido?"
+          ],
+          [
+            "O que ainda dá gosto",
+            "Ainda faz o que gostava de fazer?"
+          ]
+        ]
+      },
+      {
+        "id": "tomou",
+        "rotulo": "O que já tomou",
+        "pergunta": "Já tomou alguma coisa para dormir?",
+        "resposta": "Um da minha avó. Acordei tonto e quase perdi a hora.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Remédio para dormir",
+            "Chegou a tomar algum remédio para dormir? Qual?"
+          ],
+          [
+            "O que já usou",
+            "O que já usou para pegar no sono?"
+          ]
+        ]
+      },
+      {
+        "id": "energia",
+        "rotulo": "Sono curto e energia",
+        "pergunta": "Já teve dias de dormir pouco e, mesmo assim, sobrar energia?",
+        "resposta": "Energia? Eu durmo em pé.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O contrário disso",
+            "Já teve o contrário: acelerado, sem precisar dormir?"
+          ],
+          [
+            "Dias acelerados",
+            "Houve uma época de quase não dormir e render o dia inteiro?"
+          ]
+        ]
+      },
+      {
+        "id": "morte",
+        "rotulo": "Pensamentos de morte",
+        "pergunta": "Tem pensado em morrer ou em se machucar?",
+        "resposta": "Não. Tenho medo é de ficar igual a ela.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando pesa",
+            "Pergunto a todo mundo: veio algum pensamento de morte?"
+          ],
+          [
+            "O pior pensamento",
+            "Passou pela cabeça morrer, ou se machucar?"
+          ]
+        ]
+      },
+      {
+        "id": "ronco",
+        "rotulo": "Ronco e pausas",
+        "pergunta": "Alguém já disse que você ronca, ou que para de respirar dormindo?",
+        "resposta": "Minha mãe nunca reclamou. Durmo pouco demais para roncar.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O ronco",
+            "Reclamam do seu ronco em casa?"
+          ],
+          [
+            "Pausas no sono",
+            "Já disseram que você para de respirar enquanto dorme?"
+          ]
+        ]
+      },
+      {
+        "id": "cafe",
+        "rotulo": "Café, bebida e outras",
+        "pergunta": "Quantos cafés por dia? E bebida ou outra droga?",
+        "resposta": "Três cafés. Cerveja, só no sábado.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que ajuda a aguentar",
+            "O que usa para aguentar o dia: café, energético, outra coisa?"
+          ],
+          [
+            "Café e bebida",
+            "Quanto café toma? E bebida, com que frequência?"
+          ]
+        ]
+      },
+      {
+        "id": "p_curso",
+        "rotulo": "O que faz até tarde",
+        "curto": "Até uma da manhã?",
+        "pergunta": "O que acontece até a uma da manhã?",
+        "resposta": "Curso técnico até dez e meia. Chego, janto, e aí é a única hora que é minha.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "sono"
+      },
+      {
+        "id": "p_deposito",
+        "rotulo": "O serviço",
+        "curto": "E no depósito?",
+        "pergunta": "E no depósito, dá para aguentar?",
+        "resposta": "Carrego caixa. Errei duas notas esta semana.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "dia"
+      },
+      {
+        "id": "p_medo",
+        "rotulo": "O medo de adoecer",
+        "curto": "Igual a ela?",
+        "pergunta": "Por que acha que pode ficar igual a ela?",
+        "resposta": "Ela era a certinha da casa. Se aconteceu com ela, por que não comigo?",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "morte",
+        "reacoes": [
+          {
+            "texto": "Explicar o que se sabe do risco na família",
+            "minutos": 4,
+            "vinculo": 1,
+            "expressao": "neutro",
+            "fala": "Então não é sentença. Isso eu não sabia.",
+            "achado": "O medo de adoecer: você explicou que o risco na família é maior que o da população, e que a maior parte dos parentes não adoece"
+          },
+          {
+            "texto": "Dizer que não dá para saber",
+            "minutos": 2,
+            "vinculo": 0,
+            "expressao": "baixo",
+            "fala": "Pelo menos foi sincero comigo."
+          },
+          {
+            "texto": "Dizer para ele não pensar nisso",
+            "minutos": 1,
+            "vinculo": -1,
+            "expressao": "baixo",
+            "fala": "Tá bom. Então deixa pra lá."
+          }
+        ]
+      },
+      {
+        "id": "p_irma",
+        "rotulo": "O que ele quer saber",
+        "curto": "Quer perguntar algo?",
+        "pergunta": "Tem alguma coisa que você queira perguntar?",
+        "resposta": "Queria saber o que a minha irmã tem, afinal. Ninguém me explica nada.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "humor",
+        "reacoes": [
+          {
+            "texto": "Dizer que isso é ela quem conta",
+            "minutos": 2,
+            "vinculo": 1,
+            "expressao": "neutro",
+            "fala": "Faz sentido. Mas é aqui que eu venho.",
+            "achado": "O que ele quer saber: você disse que o que a irmã tem é ela quem conta"
+          },
+          {
+            "texto": "Explicar a doença em geral, sem falar dela",
+            "minutos": 5,
+            "vinculo": 1,
+            "expressao": "neutro",
+            "fala": "Isso eu não sabia. Já ajuda.",
+            "achado": "O que ele quer saber: você explicou a doença em geral, sem dizer nada da irmã"
+          },
+          {
+            "texto": "Contar o que a irmã disse na consulta dela",
+            "minutos": 3,
+            "vinculo": -2,
+            "expressao": "neutro",
+            "conta": "tais",
+            "so_se_atendeu": "tais",
+            "fala": "Então ela vem aqui mesmo. Vou falar com ela.",
+            "achado": "O que ele quer saber: você contou o que a irmã disse na consulta dela"
+          }
+        ]
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "Normal. Dormir é que eu durmo em pé.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "sono",
+      "dia",
+      "energia",
+      "morte",
+      "tomou"
+    ],
+    "principal": {
+      "Sono insuficiente": {
+        "vale": 1
+      },
+      "Insônia a esclarecer": {
+        "vale": 0.5,
+        "nota": "Quase. Insônia é dormir mal apesar de ter oportunidade de dormir, e a oportunidade dele é de quatro horas e meia."
+      },
+      "Reação ao estresse": {
+        "vale": 0.6,
+        "nota": "A preocupação é real e aparece no PHQ-9 de 6. Mas quem dorme quatro horas e meia fica quebrado mesmo sem susto nenhum."
+      }
+    },
+    "porque": "Ele deita à uma e levanta às cinco e meia: quatro horas e meia de cama, há três semanas, desde que a irmã foi internada. A sonolência do dia, os três cafés e o Epworth de 13 são o preço dessas horas, e não um sinal de doença nova. A conta das horas se faz antes de qualquer diagnóstico de sono.",
+    "seguranca": [
+      {
+        "texto": "perguntar sobre pensamentos de morte",
+        "porque": "Ele tem uma irmã internada e medo de adoecer. Perguntar não põe a ideia na cabeça de ninguém.",
+        "quando": {
+          "perguntou": [
+            "morte"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar por pouco sono com energia",
+        "porque": "É a pergunta que separa dormir pouco por falta de hora de dormir pouco por não precisar.",
+        "quando": {
+          "perguntou": [
+            "energia"
+          ]
+        }
+      },
+      {
+        "texto": "rever em até quatro semanas",
+        "porque": "Ele sai daqui com um combinado de rotina. Sem data, ninguém sabe se funcionou.",
+        "quando": {
+          "retorno_max": 28
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "explicar a diferença entre o sono dele e o da irmã",
+        "porque": "Ele veio com medo de ser o próximo. Sair daqui sem entender é sair com o medo inteiro.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      },
+      {
+        "texto": "acertar horário, tela e café",
+        "porque": "Hora fixa para levantar, celular fora da cama e café só até depois do almoço. São as medidas que vêm antes de qualquer remédio.",
+        "quando": {
+          "cuidado": [
+            "Tratar a insônia sem remédio"
+          ]
+        }
+      },
+      {
+        "texto": "pedir que ele não tome o remédio da avó",
+        "porque": "Já tomou uma vez e passou mal. E a resposta dele conta que as caixas continuam na casa dela.",
+        "quando": {
+          "cuidado": [
+            "Avisar dos efeitos e da demora"
+          ]
+        }
+      },
+      {
+        "texto": "combinar o que faz voltar antes",
+        "porque": "Pensamento de morte, perder o prazer nas coisas, ou dias de não precisar dormir.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "amitriptilina",
+        "porque": "Ele já tomou uma vez, ficou tonto e quase perdeu a hora. E o que ele tem não é insônia.",
+        "quando": {
+          "remedio": [
+            "Amitriptilina"
+          ]
+        }
+      },
+      {
+        "texto": "clonazepam",
+        "porque": "Sedação, tolerância e dependência para quem precisa de hora de dormir, e não de remédio.",
+        "quando": {
+          "remedio": [
+            "Clonazepam"
+          ]
+        }
+      },
+      {
+        "texto": "zolpidem",
+        "porque": "É a primeira escolha quando a insônia resiste às medidas de rotina. Aqui nenhuma delas foi tentada, e a queixa não é insônia.",
+        "quando": {
+          "remedio": [
+            "Zolpidem"
+          ]
+        }
+      },
+      {
+        "texto": "antidepressivo",
+        "porque": "Não há depressão a tratar: PHQ-9 de 6, com o prazer preservado.",
+        "quando": {
+          "remedio": [
+            "Fluoxetina",
+            "Sertralina"
+          ]
+        }
+      },
+      {
+        "texto": "polissonografia",
+        "porque": "Sonolência explicada por quatro horas e meia de cama não precisa de exame para ser entendida.",
+        "quando": {
+          "exame": [
+            "Polissonografia"
+          ]
+        }
+      },
+      {
+        "texto": "contar a um parente o que se disse aqui",
+        "porque": "O artigo 73 do Código de Ética Médica proíbe revelar o que se soube no exercício da profissão, salvo motivo justo, dever legal ou consentimento. Ser filha, mãe ou irmão não é exceção.",
+        "quando": {
+          "contou": [
+            "lourdes",
+            "claudia",
+            "tais",
+            "vinicius"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Transtorno bipolar": {
+        "porque": "Depois da irmã, é a hipótese que vem primeiro à cabeça. Na mania a pessoa precisa de menos sono e acorda disposta; ele dorme em pé no ônibus.",
+        "pista": [
+          "energia",
+          "dia"
+        ]
+      },
+      "Episódio depressivo": {
+        "porque": "Dorme mal, está preocupado e cansado. Mantém o prazer no futebol, e o PHQ-9 é de 6.",
+        "pista": [
+          "humor",
+          "PHQ-9"
+        ]
+      },
+      "Apneia obstrutiva do sono": {
+        "porque": "A sonolência de dia pede essa pergunta. Ninguém reclama do ronco, e ele é magro e tem 23 anos.",
+        "pista": [
+          "ronco"
+        ]
+      }
+    },
+    "nota": "Insônia é a insatisfação com o sono apesar de oportunidade adequada para dormir. Sem essa oportunidade, o nome muda e o tratamento também: o que falta é hora, não remédio.",
+    "dados_do_exame": [
+      "PHQ-9",
+      "Epworth"
+    ],
+    "mapa": {
+      "Sono insuficiente": [
+        "+sono",
+        "+dia",
+        "+Epworth"
+      ],
+      "Transtorno bipolar": [
+        "-energia",
+        "-dia"
+      ],
+      "Episódio depressivo": [
+        "-humor",
+        "-PHQ-9"
+      ],
+      "Apneia obstrutiva do sono": [
+        "-ronco"
+      ]
+    }
+  },
+  "exames": {},
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_sono": "como está o sono",
+      "r_morte": "pensamentos de morte"
+    },
+    "versoes": [
+      {
+        "nome": "dormiu",
+        "quando": {
+          "cuidado": [
+            "Tratar a insônia sem remédio"
+          ],
+          "sem_remedio": [
+            "Amitriptilina",
+            "Clonazepam",
+            "Zolpidem",
+            "Fluoxetina",
+            "Sertralina"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Durmo seis horas. Deixo o celular carregando na cozinha."
+          ]
+        ],
+        "respostas": {
+          "r_sono": [
+            "Deito meia-noite e durmo até cinco e meia.",
+            "sorriso"
+          ],
+          "r_dia": [
+            "Aguento o dia com um café só.",
+            "sorriso"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_sono",
+            "r_dia",
+            "r_novo",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "A resposta de uma consulta não vale para a seguinte.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "reconhecer o que ele fez, e espaçar o retorno",
+              "porque": "Dizer em voz alta o que funcionou ajuda a não desfazer na primeira semana corrida.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Explicar a hipótese e o plano",
+                      "Tratar a insônia sem remédio"
+                    ]
+                  },
+                  {
+                    "retorno_max": 84
+                  }
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "amitriptilina",
+              "porque": "Ele já tomou uma vez, ficou tonto e quase perdeu a hora. E o que ele tem não é insônia.",
+              "quando": {
+                "remedio": [
+                  "Amitriptilina"
+                ]
+              }
+            },
+            {
+              "texto": "clonazepam",
+              "porque": "Sedação, tolerância e dependência para quem precisa de hora de dormir, e não de remédio.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ]
+              }
+            },
+            {
+              "texto": "zolpidem",
+              "porque": "É a primeira escolha quando a insônia resiste às medidas de rotina. Aqui nenhuma delas foi tentada, e a queixa não é insônia.",
+              "quando": {
+                "remedio": [
+                  "Zolpidem"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Sono insuficiente": {
+              "vale": 1
+            },
+            "Insônia a esclarecer": {
+              "vale": 0.6,
+              "nota": "Se fosse insônia, mudar a hora de deitar não teria bastado."
+            }
+          },
+          "porque": "Mudou a hora de deitar e o celular de lugar, e dormiu. Isso é diagnóstico e tratamento na mesma frase: quem dormia pouco por falta de cama agora dorme."
+        },
+        "exame": {
+          "Estado geral": "Sem olheiras. Orientado.",
+          "Epworth": "6 de 24.",
+          "PHQ-9": "3 de 27."
+        },
+        "pressao": {
+          "sistolica": 116,
+          "diastolica": 72,
+          "frequencia": 68
+        },
+        "traje": "vinicius_dormiu"
+      },
+      {
+        "nome": "grogue",
+        "quando": {
+          "remedio": [
+            "Amitriptilina"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Dormi, mas acordo mole. Cheguei atrasado duas vezes."
+          ]
+        ],
+        "respostas": {
+          "r_sono": [
+            "Durmo umas seis horas. Acordo pesado, com a boca seca.",
+            "baixo"
+          ],
+          "r_dia": [
+            "De manhã eu sou outra pessoa, e não é no bom sentido.",
+            "baixo"
+          ],
+          "r_novo": [
+            "A boca seca e a vista embaçada.",
+            "baixo"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_sono",
+            "r_dia",
+            "r_novo",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "A resposta de uma consulta não vale para a seguinte.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "retirar a amitriptilina",
+              "porque": "É ela que está fazendo a manhã dele.",
+              "quando": {
+                "sem_remedio": [
+                  "Amitriptilina"
+                ]
+              }
+            },
+            {
+              "texto": "acertar horário, tela e café",
+              "porque": "O que não foi feito da primeira vez.",
+              "quando": {
+                "cuidado": [
+                  "Tratar a insônia sem remédio"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "clonazepam",
+              "porque": "Sedação, tolerância e dependência para quem precisa de hora de dormir, e não de remédio.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ]
+              }
+            },
+            {
+              "texto": "aumentar a dose",
+              "porque": "A queixa de hoje é do próprio remédio.",
+              "quando": {
+                "acao": {
+                  "Amitriptilina": [
+                    "Aumentar"
+                  ]
+                }
+              }
+            }
+          ],
+          "principal": {
+            "Sono insuficiente": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 0.8,
+              "nota": "É o que ele traz hoje. Embaixo continua a mesma falta de horas."
+            }
+          },
+          "porque": "O remédio empurrou o sono para dentro da mesma cama curta, e sobrou a ressaca da manhã seguinte. A boca seca e a vista embaçada são do anticolinérgico, e o motivo da queixa inicial continua inteiro."
+        },
+        "exame": {
+          "Estado geral": "Olheiras fundas, boca seca. Orientado.",
+          "Epworth": "14 de 24."
+        },
+        "pressao": {
+          "sistolica": 112,
+          "diastolica": 68,
+          "frequencia": 84
+        }
+      },
+      {
+        "nome": "dependeu",
+        "quando": {
+          "remedio": [
+            "Clonazepam"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Dormi bem. Mas agora, sem o comprimido, eu não durmo."
+          ]
+        ],
+        "respostas": {
+          "r_sono": [
+            "Com o remédio, seis horas. Sem ele, fico rolando na cama.",
+            "baixo"
+          ],
+          "r_dia": [
+            "Melhorou. Só que agora eu preciso dele.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Esqueci o vidro num sábado e passei a noite acordado.",
+            "baixo"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_sono",
+            "r_dia",
+            "r_novo",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "A resposta de uma consulta não vale para a seguinte.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "combinar a retirada, em degraus e com data",
+              "porque": "Entrar foi fácil. Sair tem plano e prazo.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Retirada aos poucos, com plano",
+                      "Combinar o prazo do tratamento"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Aciclovir",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "acertar horário, tela e café",
+              "porque": "Agora é isto que precisa segurar a noite.",
+              "quando": {
+                "cuidado": [
+                  "Tratar a insônia sem remédio"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "renovar sem plano de retirada",
+              "porque": "Cada renovação sem data é mais um mês de dependência.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ],
+                "sem_cuidado": [
+                  "Retirada aos poucos, com plano"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Sono insuficiente": {
+              "vale": 1
+            },
+            "Uso de benzodiazepínico": {
+              "vale": 0.8,
+              "nota": "Três semanas bastaram para ele não dormir sem. É por isso que não se começa."
+            }
+          },
+          "porque": "Em três semanas o remédio deixou de ser ajuda e virou condição para dormir. A noite em claro quando falta a dose é efeito da retirada, e não a volta do problema de antes: o problema de antes era a hora de deitar."
+        },
+        "exame": {
+          "Estado geral": "Olheiras menores. Orientado.",
+          "Epworth": "10 de 24."
+        },
+        "pressao": {
+          "sistolica": 116,
+          "diastolica": 70,
+          "frequencia": 72
+        }
+      },
+      {
+        "nome": "mesma_hora",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Igual. Ninguém mexeu no meu horário, nem eu."
+          ]
+        ],
+        "respostas": {
+          "r_sono": [
+            "A mesma coisa. Uma da manhã, cinco e meia.",
+            "baixo"
+          ],
+          "r_dia": [
+            "Três cafés e o ônibus.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_morte": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_sono",
+            "r_dia",
+            "r_novo",
+            "r_morte"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "A resposta de uma consulta não vale para a seguinte.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "acertar horário, tela e café",
+              "porque": "É o tratamento, e ainda não foi tentado.",
+              "quando": {
+                "cuidado": [
+                  "Tratar a insônia sem remédio"
+                ]
+              }
+            },
+            {
+              "texto": "explicar a diferença entre o sono dele e o da irmã",
+              "porque": "O medo continua lá.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "amitriptilina",
+              "porque": "Ele já tomou uma vez, ficou tonto e quase perdeu a hora. E o que ele tem não é insônia.",
+              "quando": {
+                "remedio": [
+                  "Amitriptilina"
+                ]
+              }
+            },
+            {
+              "texto": "clonazepam",
+              "porque": "Sedação, tolerância e dependência para quem precisa de hora de dormir, e não de remédio.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ]
+              }
+            },
+            {
+              "texto": "zolpidem",
+              "porque": "É a primeira escolha quando a insônia resiste às medidas de rotina. Aqui nenhuma delas foi tentada, e a queixa não é insônia.",
+              "quando": {
+                "remedio": [
+                  "Zolpidem"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Sono insuficiente": {
+              "vale": 1
+            }
+          },
+          "porque": "Nada mudou, porque nada do que ele faz à noite mudou. Vale perguntar o que impede: o curso, o celular, ou a única hora do dia que é dele."
+        },
+        "exame": {
+          "Estado geral": "Olheiras fundas. Orientado."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_sono",
+        "rotulo": "O sono",
+        "pergunta": "Como está o sono?",
+        "outras": [
+          [
+            "As noites",
+            "E as noites, como ficaram?"
+          ]
+        ]
+      },
+      {
+        "id": "r_dia",
+        "rotulo": "Os dias",
+        "pergunta": "Como têm sido os dias?",
+        "outras": [
+          [
+            "De dia",
+            "E de dia, melhorou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Apareceu alguma coisa nova?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Algo que não existia da outra vez?"
+          ]
+        ]
+      },
+      {
+        "id": "r_morte",
+        "rotulo": "Pensamentos de morte",
+        "pergunta": "Tem pensado em morrer ou em se machucar?",
+        "outras": [
+          [
+            "Os pensamentos",
+            "E os pensamentos de morrer? Veio algum?"
+          ]
+        ],
+        "fechada": {
+          "vinculo": 1,
+          "resposta": "Não. Eu só queria resolver o meu sono."
+        }
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "3f4a5e",
+    "pele": "c8946b",
+    "sapato": "2b2838"
+  },
+  "braco": {
+    "circunferencia": 28
+  },
+  "andar": {
+    "vel": 1.0
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "reflexos": {},
+  "maos": {},
+  "receita": {},
+  "receita_grave": {},
+  "torax": [],
+  "abdome": [],
+  "familia": [
+    "lourdes",
+    "claudia",
+    "tais"
+  ]
+}

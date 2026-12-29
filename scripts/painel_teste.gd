@@ -146,7 +146,7 @@ func _comecos() -> void: # o nome de cada retorno conta o desfecho; por isso só
 	for v: Dictionary in TesteRapido.caminhos(escolhido).voltas:
 		var qual: int = v.passos.size() + 1
 		vistas[qual] = vistas.get(qual, 0) + 1
-		_acao("%dª consulta: %s" % [qual, v.mostra] if revelar else "%dª consulta, caminho %d" % [qual, vistas[qual]], Rect2(0, 0, 278, 26), "atender", [escolhido, v.passos], lista)
+		_acao("%dª consulta: %s" % [qual, v.mostra] if revelar else "%dª consulta, caminho %d" % [qual, vistas[qual]], Rect2(0, 0, 278, 26), "atender", [escolhido, v.passos, v.get("atendeu", [])], lista)
 	if revelar:
 		linha("Diagnóstico: " + Ficha.ler(Agenda.caminho(escolhido)).avaliacao.principal.keys()[0], lista, Color("5d4180"))
 	justo(botao("Esconder os desfechos" if revelar else "Revelar diagnóstico e desfechos", Rect2(320, 306, 278, 26), _revelar))

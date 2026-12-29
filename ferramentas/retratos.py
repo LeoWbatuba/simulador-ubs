@@ -422,11 +422,13 @@ PESSOAS={
  'rogerio': dict(calcado='tenis',cabelo='cheio',homem=True,bigode=True,rubor=True,unhas=True,manchas=True,roupa='camiseta',cor=cores('e6b59a','6a5a50','3f4f6a',rb='d47a68',u1='3a5fb0',u2='3a5fb0',u3='3a5fb0',u4='3a5fb0')),
  'kelly': dict(calcado='tenis',cabelo='trancas',maquiagem=True,almofada=True,roupa='social',cor=cores('6a4334','241a1f','f1ede4',bo='8a8088',mq='8a5fa0',al='7a6fc0',ald='564c96',all='a59ae0')),
  'nelson': dict(calcado='sapato',corpo='magro',cabelo='calvo',homem=True,oculos=True,bigode=True,suor=True,molhada=True,fita=True,roupa='social',cor=cores('b07a54','8d8a90','a9c0d8',bo='5a6a88',ocu='2a2630',ft='f2c14e',ftd='b8862f')),
+ # a família de Dona Lourdes: o neto. As olheiras são achado
+ 'vinicius': dict(calcado='tenis',corpo='magro',cabelo='curto',homem=True,olheiras=True,fone=True,roupa='camiseta',cor=cores('c8946b','241a1d','3f6f8f',fn='2b2838')),
 }
 SECO=dict(suor=False,molhada=False,febre=False)
 VARIANTES={ # quem sarou, dormiu ou parou de tremer; qual retorno usa cada uma está em gerador/trajes.py
  'nelson_firme':SECO,'dirce_sarou':dict(curativo=False),'ademir_dormiu':dict(olheiras=False),'rogerio_sobrio':dict(rubor=False),'leandro_sarou':dict(mao_no_rosto=False),'sergio_dormiu':dict(olheiras=False),
- 'odete_sarou':dict(avesso=False),'wagner_sarou':dict(roxo=False),'sandra_sarou':dict(lua=False,cor=cores('f0cdb4','7a4a2c','4f6f9a',hx='8a5a3a',v='f3ece2')),'joel_dormiu':dict(olheiras=False),'patricia_sarou':dict(SECO,mao_no_peito=False),
+ 'odete_sarou':dict(avesso=False),'wagner_sarou':dict(roxo=False),'sandra_sarou':dict(lua=False,cor=cores('f0cdb4','7a4a2c','4f6f9a',hx='8a5a3a',v='f3ece2')),'joel_dormiu':dict(olheiras=False),'vinicius_dormiu':dict(olheiras=False),'patricia_sarou':dict(SECO,mao_no_peito=False),
  'kaua_sarou':dict(SECO,inclina=0),'firmino_sarou':SECO,'celio_sarou':SECO,'ivanilda_sarou':SECO,'nilton_sarou':SECO,'neide_sarou':SECO,'simone_sarou':dict(SECO,mao_nas_costas=False,inclina=0,roupa='camiseta',cor=cores('ecc9b0','5a3426','c98a9a')),
  'fabio_sarou':SECO,'caio_sarou':SECO,'wesley_sarou':dict(SECO,mao_no_rosto=False,inclina=0),'rita_sarou':SECO,'fatima_sarou':SECO,
  # quem volta pior (gerador/meses.py)

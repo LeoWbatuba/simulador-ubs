@@ -45,7 +45,7 @@ Leia [Formato e regras dos casos](formato-e-regras.md) antes de escrever ou prog
 | [Quem volta meses depois](voltas-tardias.md) | Quinze voltas tardias: dez por algo que se fez ou faltou, cinco não | Sim |
 | [Receitas](receitas.md) | O rascunho: a folha esperada de 15 pacientes | Em parte |
 | [Urgências](urgencias.md) | Anafilaxia e hipoglicemia, cada uma com um caso parecido | Sim, em `dados/urgencias.json` |
-| [Família](familia.md) | Lourdes, Cláudia, Taís e Vinícius | Não |
+| [Família](familia.md) | Lourdes, Cláudia, Taís e Vinícius: o parentesco, os três momentos e o sigilo | Sim |
 | [Ausculta](ausculta.md) | Quem tem achado, quem é normal e como avaliar | Sim, pelos arquivos próprios |
 
 “Sim” quer dizer que existe um arquivo do paciente em `dados/`. Não quer dizer que tudo do texto foi programado. A ordem do que falta está em [FILA.md](../FILA.md).

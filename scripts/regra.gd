@@ -19,6 +19,11 @@ static func vale(q: Dictionary, conduta: Dictionary, perguntas: Array) -> bool:
 			"exames": ok = q[chave].all(func(x: String) -> bool: return x in conduta.get("exames", []))
 			"sem_exame": ok = not _algum(q[chave], conduta.get("exames", []))
 			"perguntou": ok = _algum(q[chave], perguntas)
+			"atendeu": ok = _algum(q[chave], conduta.get("atendeu", [])) # um parente já foi atendido por você
+			"nao_atendeu": ok = not _algum(q[chave], conduta.get("atendeu", []))
+			"contou": ok = _algum(q[chave], conduta.get("contado", [])) # nesta consulta, você contou o que o parente disse na dele
+			"contaram": ok = _algum(q[chave], conduta.get("contaram", [])) # na consulta de um parente, contaram o que esta pessoa disse aqui
+			"nao_contaram": ok = not _algum(q[chave], conduta.get("contaram", []))
 			"usa": ok = _algum(q[chave], conduta.usando) # receitado agora ou mantido do que já tomava
 			"nao_usa": ok = not _algum(q[chave], conduta.usando)
 			"acao": ok = q[chave].keys().all(func(x: String) -> bool: return conduta.get("em_uso", {}).get(x, "Manter") in q[chave][x])

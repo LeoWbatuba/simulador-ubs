@@ -415,6 +415,7 @@ func _rodar() -> void:
 	_por_conta_propria()
 	await _voltas_tardias()
 	await _urgencias()
+	_familia()
 	await _modo_desenvolvedor()
 	await _duas_vozes()
 	limpar()
@@ -1561,6 +1562,7 @@ func _condicao_integra(onde: String, q: Dictionary, ids: Array, condutas: Dictio
 			"examinou": ok = x.all(func(n: String) -> bool: return exames.has(n))
 			"exame", "sem_exame", "exames", "chegou", "nao_chegou", "chamou", "guardou", "repetiu": ok = x.all(func(n: String) -> bool: return condutas.exames.has(n))
 			"perguntou": ok = x.all(func(n: String) -> bool: return n in ids)
+			"atendeu", "nao_atendeu", "contou", "contaram", "nao_contaram": ok = x.all(func(n: String) -> bool: return FileAccess.file_exists(Agenda.caminho(n)))
 			"mal_escrito", "escreveu": ok = x.all(func(n: String) -> bool: return Receita.remedios.has(n))
 			"leitura": ok = x.keys().all(func(n: String) -> bool: return Receita.remedios.has(n) and x[n].all(func(t: String) -> bool: return Receita.FALHAS.has(t)))
 			"ritmo": ok = x.all(func(n: String) -> bool: return n in ["reta", "devagar", "rapido"])
@@ -1644,6 +1646,8 @@ func _versoes() -> void: # cada conduta leva à volta esperada, inclusive na ter
 			limpar(RAIZ + "/v")
 			var data := "2027-01-04"
 			var n := 1
+			for quem: String in v.get("atendeu", []): # a volta que só existe para quem já atendeu um parente
+				TesteRapido.atender_parente(RAIZ + "/v", quem, data)
 			for p: Dictionary in v.passos:
 				var antes := Ficha.new(Agenda.caminho(id), RAIZ + "/v", n, data)
 				TesteRapido.medir(antes, p.conduta.get("mal_medida", false))
@@ -3125,6 +3129,93 @@ func tecla(qual: Key, com_shift := false) -> void:
 func correr(u: Urgencia, segundos: float) -> void: # o jogo chama avancar a cada quadro; de um em um segundo basta para o teste
 	for i in int(segundos):
 		u.avancar(1.0)
+
+func _pergunta(f: Ficha, id: String) -> Dictionary:
+	for q: Dictionary in f.todas_as_perguntas():
+		if q.id == id:
+			return q
+	confere("a pergunta %s existe em %s" % [id, f.caso.id], false)
+	return {}
+
+func _familia() -> void: # a família de Dona Lourdes: o parentesco, os três momentos e o sigilo
+	var hoje := "2027-01-04"
+	var casos := ["lourdes", "claudia", "tais", "vinicius"].map(func(id: String) -> Dictionary: return Ficha.ler(Agenda.caminho(id)))
+	confere("os quatro são da mesma família, com o mesmo sobrenome e a mesma rua", casos.all(func(c: Dictionary) -> bool:
+		return c.get("familia", []).size() == 3 and c.identificacao.contains("Bonfim") and c.recepcao.contains("Rua das Acácias")))
+	confere("cada um deles pode ser perguntado sobre outro", casos.all(func(c: Dictionary) -> bool:
+		return c.perguntas.values().any(func(t: Array) -> bool: return t.any(func(q: Dictionary) -> bool: return q.get("reacoes", []).any(func(r: Dictionary) -> bool: return r.has("conta"))))))
+	# ---------- Vinícius: o sono que falta, e não a doença que ele teme
+	limpar(RAIZ + "/f")
+	var vi := Ficha.new(Agenda.caminho("vinicius"), RAIZ + "/f", 1, hoje)
+	confere("o diagnóstico de Vinícius é o sono insuficiente", vi.caso.avaliacao.principal.keys()[0] == "Sono insuficiente")
+	TesteRapido.perguntar_tudo(vi)
+	TesteRapido.examinar_tudo(vi)
+	var certa: Dictionary = TesteRapido.conduta_boa(vi)
+	var boa: Dictionary = Avaliador.avaliar(vi, certa)
+	confere("a consulta certa de Vinícius passa de 80: %d" % boa.total, boa.total > 80)
+	var com_remedio: Dictionary = certa.duplicate(true)
+	com_remedio.remedios = {"Amitriptilina": "25 mg à noite"}
+	Receita.completar(com_remedio, vi.caso)
+	var d_rem: Dictionary = Avaliador.avaliar(vi, com_remedio)
+	confere("receitar o remédio da avó é cobrado na devolutiva", d_rem.texto.contains("A evitar: amitriptilina") and d_rem.total < boa.total)
+	# ---------- o sigilo: só se conta o que se ouviu, e contar custa
+	limpar(RAIZ + "/f")
+	var sem := Ficha.new(Agenda.caminho("vinicius"), RAIZ + "/f", 1, hoje)
+	var r1 := sem.perguntar(_pergunta(sem, "p_irma"))
+	confere("sem ter atendido a irmã, não há o que contar", r1.reacoes.size() == 2)
+	TesteRapido.atender_parente(RAIZ + "/f", "tais", hoje)
+	var com := Ficha.new(Agenda.caminho("vinicius"), RAIZ + "/f", 1, hoje)
+	var r2 := com.perguntar(_pergunta(com, "p_irma"))
+	confere("depois de atender a irmã, a opção de contar aparece", r2.reacoes.size() == 3)
+	com.reagir("p_irma", r2.reacoes[2])
+	confere("o que saiu desta sala fica guardado na consulta", com.contados == ["tais"] and com.vinculo < 0)
+	TesteRapido.perguntar_tudo(com)
+	TesteRapido.examinar_tudo(com)
+	var d_sig: Dictionary = Avaliador.avaliar(com, TesteRapido.conduta_boa(com))
+	confere("a devolutiva cobra a quebra de sigilo", d_sig.texto.contains("artigo 73"))
+	com.encerrar(TesteRapido.conduta_boa(com))
+	var tais2 := Ficha.new(Agenda.caminho("tais"), RAIZ + "/f", 2, Agenda.somar(hoje, 28))
+	confere("quem soube que o médico contou volta com menos confiança: %d" % tais2.vinculo, tais2.vinculo <= -2)
+	confere("e desconversa na pergunta que mais depende de confiança", tais2.perguntar(_pergunta(tais2, "r_morte")).resposta == "Nada disso! Estou ótima.")
+	# ---------- momento 1: quem guarda os comprimidos de Dona Lourdes
+	limpar(RAIZ + "/f")
+	var lou := Ficha.new(Agenda.caminho("lourdes"), RAIZ + "/f", 1, hoje)
+	TesteRapido.perguntar_tudo(lou)
+	TesteRapido.examinar_tudo(lou)
+	var guardar: Dictionary = TesteRapido.conduta_boa(lou)
+	guardar.cuidados = ["Familiar guarda os remédios"]
+	var so_filha: Dictionary = Avaliador.avaliar(lou, guardar)
+	confere("sem ter atendido a filha, deixar os comprimidos com ela conta como segurança", not so_filha.texto.contains("A evitar: deixar as caixas com a filha"))
+	TesteRapido.atender_parente(RAIZ + "/f", "claudia", hoje)
+	var depois: Dictionary = Avaliador.avaliar(lou, guardar)
+	confere("atendida a filha, entregar o meio letal a ela passa a ser cobrado", depois.texto.contains("A evitar: deixar as caixas com a filha") and depois.total < so_filha.total)
+	guardar.cuidados = ["Tirar de casa o remédio que sobra"]
+	var fora: Dictionary = Avaliador.avaliar(lou, guardar)
+	confere("tirar de casa o que sobra serve nos dois casos", not fora.texto.contains("A evitar: deixar as caixas") and fora.total > depois.total)
+	# ---------- momento 2: Cláudia volta depois da internação de Taís
+	limpar(RAIZ + "/f")
+	TesteRapido.atender_parente(RAIZ + "/f", "tais", hoje)
+	var cl := Ficha.new(Agenda.caminho("claudia"), RAIZ + "/f", 1, hoje)
+	TesteRapido.perguntar_tudo(cl)
+	TesteRapido.examinar_tudo(cl)
+	cl.encerrar(TesteRapido.conduta_boa(cl))
+	var volta := Ficha.new(Agenda.caminho("claudia"), RAIZ + "/f", 2, Agenda.somar(hoje, 28))
+	confere("atendida a filha, Cláudia volta contando a internação", volta.versao == "a_filha_internada" and volta.caso.falas[0][1].contains("internada"))
+	var qh := _pergunta(volta, "r_hipomania")
+	var mal := volta.perguntar(qh, qh.jeitos[0])
+	confere("perguntar por energia de sobra fecha a resposta", mal.resposta.contains("Nunca fui disso") and "r_hipomania" in volta.mal_perguntadas)
+	var bem := volta.perguntar(qh, qh.jeitos[1])
+	confere("perguntar pelos dias, com exemplos, traz a história", bem.resposta.contains("madrugada") and "r_hipomania" in volta.perguntas)
+	TesteRapido.examinar_tudo(volta)
+	var subir := {"principal": "Episódio depressivo", "certeza": "Hipótese", "diferenciais": [], "remedios": {}, "em_uso": {"Fluoxetina": "Aumentar"}, "exames": [], "cuidados": [], "retorno": 28}
+	var d_sub: Dictionary = Avaliador.avaliar(volta, subir)
+	confere("subir a dose depois dessa história é cobrado", d_sub.texto.contains("A evitar: subir a dose hoje"))
+	var rever: Dictionary = subir.duplicate(true)
+	rever.em_uso = {}
+	rever.cuidados = ["Falar com o CAPS nesta semana", "Envolver alguém da família"]
+	var d_rev: Dictionary = Avaliador.avaliar(volta, rever)
+	confere("rever o diagnóstico antes de mexer na dose vale mais: %d contra %d" % [d_rev.total, d_sub.total], d_rev.total > d_sub.total)
+	limpar(RAIZ + "/f")
 
 func _urgencias() -> void: # quem passa mal na sala de espera: a batida, o corpo que responde e a devolutiva
 	var d: Dictionary = Urgencia.dados

@@ -7,6 +7,7 @@ TRAJES={
  "sandra":dict(sarou="rosto_de_volta"),"joel":dict(dormiu="aparelho_a_caminho"),"patricia":dict(sarou="a_ladeira_inteira alarme_no_celular mal_acordava ambulancia"),
  "kaua":dict(sarou="operado enganado furou"),"firmino":dict(sarou="aliviado madrugada"),"celio":dict(sarou="hospital sem_febre internou"),"ivanilda":dict(sarou="anticoagulada"),
  "nilton":dict(sarou="stent fraco ladeira"),"neide":dict(sarou="internou desmaiou cuidada"),"simone":dict(sarou="com_fome oito_dias dois_dias_no_soro a_irma_levou sem_febre"),
+ "vinicius":dict(dormiu="dormiu"),
  "fabio":dict(sarou="alta sangrou recuperando"),"caio":dict(sarou="dose_unica dez_dias outro_antibiotico sem_tratamento"),"wesley":dict(sarou="drenado bem"),"rita":dict(sarou="depois_da_reacao copia sem_tratamento"),"fatima":dict(sarou="sarou do_hospital recuou"),
 }
 def por(caso):

@@ -26,7 +26,7 @@ CAMINHOS = {
 "edson": [["igual", "Nada mudou", [[c(), 28]]], ["largou", "Largou depois do aumento", [[c(em_uso={"Fluoxetina": "Aumentar"}), 28]]], ["conversou", "Decidiram juntos, 4 semanas", [[c(cuidados=[JUNTO]), 28]]], ["comecando", "Decidiram juntos, 1 semana", [[c(cuidados=[JUNTO]), 7]]],
   ["sem_remedio", "Suspenso, sem outra ajuda", [[c(em_uso=SUSP("Fluoxetina")), 28]]], ["so_psicoterapia", "Suspenso, só psicoterapia", [[c(em_uso=SUSP("Fluoxetina"), cuidados=[PSI]), 28]]],
   ["conversou", "Largou, depois decidiram juntos", [[c(em_uso={"Fluoxetina": "Aumentar"}), 28], [c(FL, cuidados=[JUNTO]), 28]]]],
-"claudia": [["meu_normal", "Nada mudou", [[c(), 28]]], ["respondeu", "Dose maior há 4 semanas", [[c(em_uso={"Fluoxetina": "Aumentar"}), 28]]], ["cedo", "Dose maior há 2 semanas", [[c(em_uso={"Fluoxetina": "Aumentar"}), 14]]], ["sem_remedio", "Suspensa", [[c(em_uso=SUSP("Fluoxetina")), 28]]]],
+"claudia": [["meu_normal", "Nada mudou", [[c(), 28]]], ["respondeu", "Dose maior há 4 semanas", [[c(em_uso={"Fluoxetina": "Aumentar"}), 28]]], ["cedo", "Dose maior há 2 semanas", [[c(em_uso={"Fluoxetina": "Aumentar"}), 14]]], ["sem_remedio", "Suspensa", [[c(em_uso=SUSP("Fluoxetina")), 28]]], ["a_filha_internada", "Depois da internação da filha", [[c(cuidados=[EX]), 28]], ["tais"]]],
 "marcio": [["serotoninergica", "Piorou com os dois remédios", [[c(), 4]]], ["corrigiu", "Tramadol suspenso", [[c(em_uso=SUSP("Tramadol")), 7]]], ["sem_fluoxetina", "Os dois suspensos", [[c(em_uso=SUSP("Tramadol", "Fluoxetina")), 7]]],
   ["depois_da_emergencia", "Depois da emergência", [[c(), 4], [c(em_uso=SUSP("Tramadol"), cuidados=[SAMU]), 7]]]],
 "tais": [["piorou", "Piorou com a fluoxetina", [[c(), 5]]], ["agiu", "Suspensa, com psiquiatria", [[c(em_uso=SUSP("Fluoxetina"), cuidados=[PQ]), 14]]], ["so_suspendeu", "Só suspendeu", [[c(em_uso=SUSP("Fluoxetina")), 14]]],
@@ -62,17 +62,21 @@ BOAS = {
 "leandro": b("Dor de dente", ["Asma piorada por AINE", "Sinusite"], 28, PARA, cuidados=["Registrar reação a remédio", DENT, SEM_AINE, EX]),
 }
 SAIDA = os.environ.get("SAIDA", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dados"))
+def volta(x): # [versão, o que mostra, passos] e, quando a volta depende disso, [quem já foi atendido antes]
+    return dict(versao=x[0], mostra=x[1], passos=[dict(conduta=p[0], dias=p[1], **(dict(resultado=p[2]) if len(p) > 2 else {})) for p in x[2]], **(dict(atendeu=x[3]) if len(x) > 3 else {}))
 if __name__ == "__main__":
-    import garganta, queimacao, inchaco, sopro, tosse, barriga, caminhada, pressao, ar, inicio, ardencia, clonazepam
-    for f in (garganta.F_, queimacao.F_, inchaco.F_, sopro.F_, tosse.F_, barriga.F_, caminhada.F_, pressao.F_, ar.F_, inicio.F_, ardencia.F_, clonazepam.F_):
+    import garganta, queimacao, inchaco, sopro, tosse, barriga, caminhada, pressao, ar, inicio, ardencia, clonazepam, familia
+    for f in (garganta.F_, queimacao.F_, inchaco.F_, sopro.F_, tosse.F_, barriga.F_, caminhada.F_, pressao.F_, ar.F_, inicio.F_, ardencia.F_, clonazepam.F_, familia.F_):
         CAMINHOS.update(f.caminhos); BOAS.update(f.boas)
     import leituras
     import laudos, meses
+    for cc in familia.parentesco([familia.lou]): # importar os casos reescreve os longos, e o parentesco volta com eles
+        json.dump(cc, open(leituras.D + cc["id"] + ".json", "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=2)
     leituras.tudo(leituras.D, ["marlene", "valdir", "lourdes"]); meses.tudo(leituras.D, ["marlene", "valdir", "lourdes"]); laudos.tudo(leituras.D, ["marlene", "valdir", "lourdes"]) # importar os casos escreve os longos de novo
     for p, l in leituras.PASSOS.items(): CAMINHOS[p] = CAMINHOS[p] + l
     import chamados
     for p, l in chamados.caminhos().items(): CAMINHOS[p] = CAMINHOS[p] + [l]
     for p, l in meses.caminhos().items(): CAMINHOS[p] = CAMINHOS[p] + l
-    json.dump({p: dict(boa=BOAS[p], voltas=[dict(versao=v, mostra=m, passos=[dict(conduta=x[0], dias=x[1], **(dict(resultado=x[2]) if len(x) > 2 else {})) for x in passos]) for v, m, passos in l]) for p, l in CAMINHOS.items()},
+    json.dump({p: dict(boa=BOAS[p], voltas=[volta(x) for x in l]) for p, l in CAMINHOS.items()},
               open(SAIDA + "/caminhos.json",'w',encoding='utf-8',newline='\n'), ensure_ascii=False, indent=1)
     print(sum(len(l) for l in CAMINHOS.values()), "caminhos")

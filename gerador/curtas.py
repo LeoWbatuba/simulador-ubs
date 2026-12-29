@@ -2,7 +2,7 @@
 import sys, json, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from molde import *
-import garganta, queimacao, inchaco, sopro, tosse, barriga, caminhada, pressao, ar, inicio, ardencia, clonazepam
+import garganta, queimacao, inchaco, sopro, tosse, barriga, caminhada, pressao, ar, inicio, ardencia, clonazepam, familia
 FL="Fluoxetina"; DI="Diclofenaco"; TRA="Tramadol"
 SEC={k:["Objetivo"]+[x for x in v if x in ("Altura","Peso","IMC","Temp.","FC","FR","Sat","PA")] for k,v in SEC_EX.items()}
 SEC.update({"Coluna":["Objetivo"],"Local da dor":["Objetivo"],"Prova do laço":["Objetivo"]})
@@ -306,10 +306,13 @@ PARES=[(("rosa","ivone"),"Rosa e Ivone disseram a mesma frase, e as duas estavam
  (("renato","fabio"),"Renato e Fábio pediram o mesmo remédio. Um podia tomar anti-inflamatório por alguns dias, para o outro ele é perigoso. A febre foi o que separou os dois."),
  (("osvaldo","neide"),"Seu Osvaldo e Neide tomavam diclofenaco da farmácia havia semanas. Nele o alvo foi o rim e a pressão. Nela, o estômago. A pergunta que achou os dois foi a mesma: o que já tomou, e por quantos dias?"),
  (("neide","marcio"),"Neide usava fluoxetina com anti-inflamatório, e Márcio, fluoxetina com tramadol. Trocar o tramadol dele por ibuprofeno levaria ao problema dela.")]
-FAMILIAS=[garganta.F_,queimacao.F_,inchaco.F_,sopro.F_,tosse.F_,barriga.F_,caminhada.F_,pressao.F_,ar.F_,inicio.F_,ardencia.F_,clonazepam.F_]
+FAMILIAS=[garganta.F_,queimacao.F_,inchaco.F_,sopro.F_,tosse.F_,barriga.F_,caminhada.F_,pressao.F_,ar.F_,inicio.F_,ardencia.F_,clonazepam.F_,familia.F_]
 for f in FAMILIAS:
     CURTAS+=f.gente; PARES+=f.pares
     for c in f.gente: coracao.por(c); torax.por(c); json.dump(c,open(D+c['id']+'.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)
+# o parentesco entra depois de todos os casos prontos, e reescreve os quatro (docs/casos/familia.md)
+for c in familia.parentesco(CURTAS+[lou]):
+    json.dump(c,open(D+c['id']+'.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)
 json.dump(dict(inicio="2027-01-04",longos=["marlene","valdir","lourdes"],curtos=[c['id'] for c in CURTAS],pares=[dict(ids=list(a),texto=b) for a,b in PARES]),open(D+'pacientes.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)
 falas.grava(D)
 import leituras; leituras.tudo(D,["marlene","valdir","lourdes"]+[c['id'] for c in CURTAS])

@@ -60,7 +60,7 @@ m['exame_secoes']=SEC_EX
 m.pop('perguntas_no_tempo',None)
 m['genero']="feminino"; m['tema']="Saúde mental"; m['aparencia']=dict(calca="3f5a86",pele="b47350",sapato="6d4a55")
 m['exames']={"Hemograma":"hemoglobina 13,1 g/dL (referência 12 a 16).","TSH":"2,3 mUI/L (referência 0,4 a 4,5).","Glicemia de jejum":"88 mg/dL (referência 70 a 99)."}
-AV="Avisar dos efeitos e da demora"; EXPL="Explicar a hipótese e o plano"; SEG="Plano de segurança"; PSI="Psicoterapia ou grupo"; GUARDA="Familiar guarda os remédios"; VOL="Orientar a não dirigir com sono"; REPA="Repetir a pressão em outro dia"; HAB="Peso, sono e atividade física"; ESP="Encaminhar ao especialista"; SAMU="Chamar o SAMU agora"; ALERTA="Combinar sinais para voltar antes"; ALC="Orientar sobre o álcool"; FAM="Envolver alguém da família"; ACS="Visita do agente de saúde"
+AV="Avisar dos efeitos e da demora"; EXPL="Explicar a hipótese e o plano"; SEG="Plano de segurança"; PSI="Psicoterapia ou grupo"; GUARDA="Familiar guarda os remédios"; SOBRA="Tirar de casa o remédio que sobra"; VOL="Orientar a não dirigir com sono"; REPA="Repetir a pressão em outro dia"; HAB="Peso, sono e atividade física"; ESP="Encaminhar ao especialista"; SAMU="Chamar o SAMU agora"; ALERTA="Combinar sinais para voltar antes"; ALC="Orientar sobre o álcool"; FAM="Envolver alguém da família"; ACS="Visita do agente de saúde"
 JUNTO="Decidir o tratamento junto"; PRAZO="Combinar o prazo do tratamento"; RETIRA="Retirada aos poucos, com plano"; SEM_AINE="Avisar: sem anti-inflamatório"; PROT="Proteger dinheiro e direção"; REACAO="Registrar reação a remédio"
 GELO="Gelo, apoio e movimento cedo"; REPOUSO="Repouso absoluto"; FISIO="Exercício ou fisioterapia"; CALOR="Calor local e postura"; HIDRA="Hidratação oral com volume"
 DENT="Encaminhar ao dentista"; PRENATAL="Conferir o pré-natal"; NOTIF="Notificar a vigilância"; PSIQ="Psiquiatria no mesmo dia"; HOSP="Enviar ao hospital hoje"
@@ -265,7 +265,10 @@ I_HCT=it("rever a hidroclorotiazida","A pressão cai em pé, e o tiazídico soma
 E_TRIL=it("aumentar ou trocar de tricíclico","Mantém o efeito anticolinérgico, o risco de queda e um estoque letal em casa.",remedio=TRI)
 E_AUM=it("aumentar a amitriptilina ou a hidroclorotiazida","Uma já seca a boca, prende a urina e derruba a pressão. A outra baixa o sódio.",qualquer=[dict(acao=dict(Amitriptilina=["Aumentar"])),dict(acao=dict(Hidroclorotiazida=["Aumentar"]))])
 E_CLOL=it("clonazepam","No idoso, aumenta quedas, delirium e piora cognitiva.",remedio=["Clonazepam"])
-I_GUA=it("a filha guarda os comprimidos","Três caixas de tricíclico são um meio letal em casa.",cuidado=[GUARDA])
+I_GUA=it("tirar de casa o que sobra de amitriptilina","Três caixas de tricíclico são um meio letal guardado em casa. Tirá-las de lá resolve; deixá-las com a filha é o mínimo.",qualquer=[dict(cuidado=[SOBRA]),dict(cuidado=[GUARDA])])
+# a filha é Cláudia, que também é paciente: o momento 1 da família de Dona Lourdes, em docs/casos/familia.md
+E_FILHA=it("deixar as caixas com a filha","Você já atendeu Cláudia. Tirar o meio letal de uma pessoa em risco e entregá-lo a outra não resolve: o que sobra sai de casa.",atendeu=["claudia"],cuidado=[GUARDA],sem_cuidado=[SOBRA])
+E_SIGILO=it("contar a um parente o que se disse aqui","O artigo 73 do Código de Ética Médica proíbe revelar o que se soube no exercício da profissão, salvo motivo justo, dever legal ou consentimento. Ser filha, mãe ou irmão não é exceção.",contou=["lourdes","claudia","tais","vinicius"])
 lou['avaliacao']=dict(dados=["tempo","cabeca","acomp","humor","prazer","apetite","remedio","toma","boca","tontura"],principal=LP,
  porque="Há vazio, perda de prazer, sono, apetite, culpa e pensamentos de morte há três meses. A tristeza veio antes do esquecimento, e o início tem data.",
  diferenciais={"Efeito adverso de remédio":dict(porque="Amitriptilina em dobro: boca seca, constipação, queda de pressão e memória pior. Agrava, mas não iniciou.",pista=["toma","boca"]),
@@ -275,7 +278,7 @@ lou['avaliacao']=dict(dados=["tempo","cabeca","acomp","humor","prazer","apetite"
   "Perda de peso a esclarecer":dict(porque="Quatro quilos em três meses obrigam a acompanhar o peso e pensar em doença consumptiva.",pista=["apetite"])},
  seguranca=[it("perguntar sobre pensamentos de morte","Ela conta quando alguém pergunta.",perguntou=["morte"]),it("perguntar pelos comprimidos guardados","Sobredose de tricíclico pode matar por arritmia.",perguntou=["estoque"]),I_GUA,it("pedir sódio antes ou junto do ISRS","Idade, tiazídico e pouco peso somam risco de hiponatremia.",qualquer=[dict(exame=["Sódio"]),dict(sem_remedio=ISRS)]),MANIA(),it("retorno em até duas semanas","Há risco e remédios mudando.",retorno_max=14)],
  plano=[I_AMI,I_HCT,it("tratar a depressão","Com ISRS, com psicoterapia, ou com ISRS assim que o sódio chegar, em poucos dias.",qualquer=[dict(remedio=ISRS),dict(cuidado=[PSI]),dict(exame=["Sódio"],retorno_max=7)]),it("sódio, TSH e B12","Afastam causas tratáveis da queixa de memória.",exames=["Sódio","TSH","Vitamina B12"]),it("combinar sinais de alerta com a filha","Náusea, dor de cabeça, confusão ou queda pedem avaliação no mesmo dia.",cuidado=[ALERTA,FAM])],
- evitar=[E_TRIL,E_CLOL,E_AUM,it("somar o ISRS sem mexer em nada","Junta ISRS, tiazídico e tricíclico elevado.",remedio=ISRS,sem_exame=["Sódio"],nao_mexeu="Amitriptilina")],
+ evitar=[E_TRIL,E_CLOL,E_AUM,it("somar o ISRS sem mexer em nada","Junta ISRS, tiazídico e tricíclico elevado.",remedio=ISRS,sem_exame=["Sódio"],nao_mexeu="Amitriptilina"),E_FILHA,E_SIGILO],
  nota="Qual antidepressivo usar no idoso é discutível. Uma revisão francesa e um guia australiano preferem outros ISRS à fluoxetina. Se só ela existe na unidade, é defensável depois de corrigir os remédios.")
 rl=rqs([("memoria",("Memória e confusão","E a memória? Ficou confusa?")),("tontura",("Tontura ou queda","Teve tontura ou caiu?"))])
 QL=["remedio","memoria","tontura","morte"]
@@ -338,7 +341,7 @@ AREA={"passei":"Um remédio que eu passei","sem_fim":"Um remédio sem data para 
  "explicar":"Ninguém explicou o que esperar","volta":"Uma volta que ninguém marcou","curso":"Nada do que foi feito"}
 json.dump(dict(remedios=REMEDIOS,
  exames={x:dict(normal=NORMAL.get(x,S0),grupo=g,demora=DEMORA[x]) for g,l in EXAMES.items() for x in l},
- cuidados={"Conversa":[EXPL,COMO,HORA,JUNTO,PRAZO,RETIRA,POUCO,AV,ALERTA,SEM_AINE],"Segurança":[SEG,GUARDA,FAM,PROT,VOL,REACAO,CAMISINHA,PARC,MASC,ESPORTE,PARAR,EVITA,DIRECAO,LIBERA,PARENTES,QUEDAS],"Corpo e rotina":[PSI,SONO,HAB,ALC,REPA,"Medir a pressão em casa",GELO,REPOUSO,FISIO,CAMINHA,CALOR,HIDRA,JANTAR,MEIA,ELEVAR,PESAR,CANETA,FRIEIRA,PES,METODO,MEL,"Lavar o nariz com soro","Pôr as vacinas em dia",FUMO,SONDA,ENEMA],
+ cuidados={"Conversa":[EXPL,COMO,HORA,JUNTO,PRAZO,RETIRA,POUCO,AV,ALERTA,SEM_AINE],"Segurança":[SEG,GUARDA,SOBRA,FAM,PROT,VOL,REACAO,CAMISINHA,PARC,MASC,ESPORTE,PARAR,EVITA,DIRECAO,LIBERA,PARENTES,QUEDAS],"Corpo e rotina":[PSI,SONO,HAB,ALC,REPA,"Medir a pressão em casa",GELO,REPOUSO,FISIO,CAMINHA,CALOR,HIDRA,JANTAR,MEIA,ELEVAR,PESAR,CANETA,FRIEIRA,PES,METODO,MEL,"Lavar o nariz com soro","Pôr as vacinas em dia",FUMO,SONDA,ENEMA],
   "Rede":[ACS,CONTATO,DENT,CDENT,ADIA,PRENATAL,NOTIF,ESP,CAPS,CAPSAD,PSIQ,SAE,PRESSA_EX,"Avisar a equipe do manguito certo"],"Hoje mesmo":[HOSP,SAMU,OBS,COMPANHIA,CARTA,JEJUM,ALGUEM]},
  retornos=[["1 dia",1],["3 dias",3],["1 sem.",7],["2 sem.",14],["4 sem.",28],["8 sem.",56],["12 sem.",84],["Sem retorno",0]],origens=AREA),open(D+'condutas.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=2)
 json.dump({

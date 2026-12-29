@@ -1,7 +1,7 @@
 {
   "id": "claudia",
   "nome": "Cláudia",
-  "identificacao": "Cláudia, 51 anos, caixa de mercado",
+  "identificacao": "Cláudia Bonfim, 51 anos, caixa de mercado",
   "retrato": "res://arte/claudia.png",
   "curta": true,
   "genero": "feminino",
@@ -18,7 +18,7 @@
     "frequencia": 76
   },
   "balanca": "Balança: peso 73 kg, altura 1,65 m, IMC 26,8 kg/m²",
-  "recepcao": "Recepção: Cláudia, 51 anos, feminino, caixa de mercado. Quer renovar a receita.",
+  "recepcao": "Recepção: Cláudia Bonfim, 51 anos, feminino, caixa de mercado. Rua das Acácias, 112. Quer renovar a receita.",
   "historico": "Novembro de 2026, outra médica da UBS: episódio depressivo moderado, PHQ-9 de 17. Começou fluoxetina 20 mg. TSH e hemograma normais.",
   "exame": {
     "Estado geral": "Sorri ao entrar, e o sorriso some. Orientada.",
@@ -390,6 +390,58 @@
             "E andando na rua, como tem sido?"
           ]
         ]
+      },
+      {
+        "id": "p_mae",
+        "rotulo": "Quem cuida de quem",
+        "curto": "Cuida de alguém?",
+        "pergunta": "Quem cuida de quem na sua casa?",
+        "resposta": "Cuido da minha mãe também. A senhora do coque, que costura aqui do lado.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "humor"
+      },
+      {
+        "id": "p_mae_morte",
+        "rotulo": "A pergunta dela",
+        "curto": "Quer saber algo?",
+        "pergunta": "Tem alguma coisa que você queira perguntar?",
+        "resposta": "A minha mãe fala em morrer, quando vem aqui? Eu preciso saber.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "p_mae",
+        "reacoes": [
+          {
+            "texto": "Dizer que o que ela conta aqui é dela, e oferecer uma conversa com as duas",
+            "minutos": 2,
+            "vinculo": 1,
+            "expressao": "baixo",
+            "fala": "Eu entendo. É o que eu ia querer pra mim também.",
+            "achado": "A pergunta dela: você disse que o que a mãe conta é dela, e ofereceu conversar com as duas juntas"
+          },
+          {
+            "texto": "Perguntar o que você tem notado nela",
+            "minutos": 3,
+            "vinculo": 1,
+            "expressao": "baixo",
+            "fala": "Ela parou de costurar. Isso ela nunca tinha feito.",
+            "achado": "A pergunta dela: você perguntou o que ela tem notado na mãe, e ela contou"
+          },
+          {
+            "texto": "Contar o que a mãe disse na consulta dela",
+            "minutos": 3,
+            "vinculo": -2,
+            "expressao": "baixo",
+            "fala": "Eu sabia. Ela não me conta nada, mas conta pro médico.",
+            "achado": "A pergunta dela: você contou o que a mãe disse na consulta dela",
+            "conta": "lourdes",
+            "so_se_atendeu": "lourdes"
+          }
+        ]
       }
     ]
   },
@@ -514,6 +566,18 @@
           ],
           "nao_mexeu": "Fluoxetina"
         }
+      },
+      {
+        "texto": "contar a um parente o que se disse aqui",
+        "porque": "O artigo 73 do Código de Ética Médica proíbe revelar o que se soube no exercício da profissão, salvo motivo justo, dever legal ou consentimento. Ser filha, mãe ou irmão não é exceção.",
+        "quando": {
+          "contou": [
+            "lourdes",
+            "claudia",
+            "tais",
+            "vinicius"
+          ]
+        }
       }
     ],
     "diferenciais": {
@@ -569,6 +633,179 @@
     },
     "versoes": [
       {
+        "nome": "a_filha_internada",
+        "quando": {
+          "atendeu": [
+            "tais"
+          ],
+          "usa": [
+            "Fluoxetina",
+            "Sertralina"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "A minha filha ficou internada. Falaram em transtorno bipolar."
+          ],
+          [
+            "baixo",
+            "E eu aqui, tomando o mesmo remédio que ela tomava."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Todo dia. Não falhei nem no dia do hospital.",
+            "neutro"
+          ],
+          "r_humor": [
+            "Pior. Mas é por causa dela, não é?",
+            "baixo"
+          ],
+          "r_efeitos": [
+            "A boca seca de sempre.",
+            "neutro"
+          ],
+          "r_energia": [
+            "Não. Energia é o que me falta.",
+            "neutro"
+          ],
+          "r_morte": [
+            "Não. Mas eu durmo pensando nela.",
+            "baixo"
+          ],
+          "r_hipomania": [
+            "Quando o Vinícius era pequeno. Uns cinco dias costurando de madrugada, feliz da vida.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_humor",
+            "r_morte",
+            "r_hipomania"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "O risco se reavalia a cada consulta, e hoje ela chegou pior.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            },
+            {
+              "texto": "perguntar por hipomania com exemplos",
+              "porque": "\"Já teve energia de sobra?\" costuma render um não. A pergunta que funciona descreve os dias: dormir pouco sem cansar, falar mais, gastar mais, e os outros estranharem.",
+              "quando": {
+                "perguntou": [
+                  "r_hipomania"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "não aumentar o antidepressivo antes de rever o diagnóstico",
+              "porque": "Antidepressivo sozinho pode precipitar mania em quem tem transtorno bipolar. Rever vem antes de subir.",
+              "quando": {
+                "acao": {
+                  "Fluoxetina": [
+                    "Manter",
+                    "Reduzir"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "combinar com a psiquiatria ou o CAPS antes de mudar",
+              "porque": "A dúvida é diagnóstica, e ela já está em tratamento. Mudar sem combinar é recomeçar sozinha.",
+              "quando": {
+                "cuidado": [
+                  "Falar com o CAPS nesta semana",
+                  "Encaminhar ao especialista",
+                  "Psiquiatria no mesmo dia"
+                ]
+              }
+            },
+            {
+              "texto": "perguntar quem ajuda em casa",
+              "porque": "Parte do peso de hoje é sobrecarga, e remédio nenhum divide cuidado. O agente de saúde e um grupo contam.",
+              "quando": {
+                "cuidado": [
+                  "Envolver alguém da família",
+                  "Visita do agente de saúde",
+                  "Psicoterapia ou grupo"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "subir a dose hoje",
+              "porque": "Com uma filha internada em mania e uma história de cinco dias acelerados, subir é a decisão que precisa esperar.",
+              "quando": {
+                "acao": {
+                  "Fluoxetina": [
+                    "Aumentar"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "suspender o antidepressivo por medo",
+              "porque": "Ter uma filha com transtorno bipolar não proíbe o antidepressivo. O que se faz é rever o diagnóstico, não deixar a depressão sem tratamento.",
+              "quando": {
+                "nao_usa": [
+                  "Fluoxetina",
+                  "Sertralina"
+                ],
+                "sem_cuidado": [
+                  "Psicoterapia ou grupo"
+                ]
+              }
+            },
+            {
+              "texto": "contar a um parente o que se disse aqui",
+              "porque": "O artigo 73 do Código de Ética Médica proíbe revelar o que se soube no exercício da profissão, salvo motivo justo, dever legal ou consentimento. Ser filha, mãe ou irmão não é exceção.",
+              "quando": {
+                "contou": [
+                  "lourdes",
+                  "claudia",
+                  "tais",
+                  "vinicius"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Episódio depressivo": {
+              "vale": 1
+            },
+            "Transtorno bipolar": {
+              "vale": 0.9,
+              "nota": "Defensável, e é a hipótese que a história de hoje levanta. Quem fecha esse diagnóstico é a psiquiatria, e o que muda aqui é não aumentar o antidepressivo antes disso."
+            }
+          },
+          "porque": "Ela conta por vontade própria, e isso resolve o sigilo. E muda o caso: uma filha com provável transtorno bipolar é história familiar de primeiro grau, um dos sinais mais fortes de que uma depressão que responde mal pode vir a se revelar bipolar. Se a dose já tinha subido, a decisão era boa com o que se sabia; o que se avalia hoje é a pergunta de hoje. Antes do próximo aumento, o diagnóstico se revê.",
+          "diferenciais": {
+            "Esgotamento profissional": {
+              "porque": "Ela cuida da mãe, trabalha no caixa e agora tem uma filha internada. Aumentar remédio não divide o cuidado.",
+              "pista": [
+                "r_humor"
+              ]
+            }
+          },
+          "nota": "A revisão que sustenta isso estudou sobretudo filhos de pais com o transtorno, e aqui é o contrário: uma filha. O raciocínio é plausível, por ser também parente de primeiro grau, mas é uma extensão."
+        },
+        "exame": {
+          "PHQ-9": "14 de 27."
+        }
+      },
+      {
         "nome": "respondeu",
         "quando": {
           "qualquer": [
@@ -617,6 +854,10 @@
           ],
           "r_morte": [
             "Não.",
+            "neutro"
+          ],
+          "r_hipomania": [
+            "Quando o Vinícius era pequeno. Uns cinco dias costurando de madrugada, feliz da vida.",
             "neutro"
           ]
         },
@@ -778,6 +1019,10 @@
           "r_morte": [
             "Não.",
             "neutro"
+          ],
+          "r_hipomania": [
+            "Quando o Vinícius era pequeno. Uns cinco dias costurando de madrugada, feliz da vida.",
+            "neutro"
           ]
         },
         "desfecho": "igual",
@@ -894,6 +1139,10 @@
           "r_morte": [
             "Voltou a passar pela cabeça. Não faria.",
             "baixo"
+          ],
+          "r_hipomania": [
+            "Quando o Vinícius era pequeno. Uns cinco dias costurando de madrugada, feliz da vida.",
+            "neutro"
           ]
         },
         "desfecho": "pior",
@@ -1005,6 +1254,10 @@
           ],
           "r_morte": [
             "Não.",
+            "neutro"
+          ],
+          "r_hipomania": [
+            "Quando o Vinícius era pequeno. Uns cinco dias costurando de madrugada, feliz da vida.",
             "neutro"
           ]
         },
@@ -1146,6 +1399,33 @@
             "Quando pesa demais",
             "E os pensamentos de morte, têm aparecido?"
           ]
+        ],
+        "fechada": {
+          "vinculo": 1,
+          "resposta": "Não. Está tudo bem."
+        }
+      },
+      {
+        "id": "r_hipomania",
+        "rotulo": "Energia no passado",
+        "jeitos": [
+          {
+            "pergunta": "Já teve energia de sobra?",
+            "resposta": "Não. Nunca fui disso.",
+            "serve": false,
+            "expressao": "neutro"
+          },
+          {
+            "pergunta": "Já passou dias dormindo pouco, falando e gastando mais que o normal, a ponto de estranharem?",
+            "resposta": "Quando o Vinícius era pequeno. Uns cinco dias costurando de madrugada, feliz da vida. A minha mãe quis me levar no médico.",
+            "expressao": "neutro",
+            "vinculo": 1
+          },
+          {
+            "pergunta": "Houve alguma época em que a senhora se sentiu melhor do que o seu normal?",
+            "resposta": "Teve. Uns cinco dias, há uns vinte anos. Eu costurava de madrugada e não cansava.",
+            "expressao": "neutro"
+          }
         ]
       }
     ]
@@ -1173,5 +1453,10 @@
   "receita": {},
   "receita_grave": {},
   "torax": [],
-  "abdome": []
+  "abdome": [],
+  "familia": [
+    "lourdes",
+    "tais",
+    "vinicius"
+  ]
 }

@@ -65,7 +65,7 @@ ANDA={"marlene":("Normal. Subo o morro todo dia.",N),"valdir":("Normal. Ando pou
  "zilda":("Devagar. Paro para respirar.",N),"otavio":("No plano, vou. Carrego caixa menor.",N),"elza":("Devagar. O coração dispara.",N),"gilberto":("No plano, normal.",N),"patricia":("Com medo. A cada passo falta o ar.",B),"bete":("Normal. Só não ando.",N),
  "larissa":("Normal. Ultimamente, correndo.",N),"simone":("Normal. Hoje, dobrada para a direita.",B),"debora":("Normal. Só o cheiro do ônibus é que enjoa.",N),"rafael":("Normal. Sentar é que incomoda.",N),"conceicao":("Devagar e sempre. Ela é que corre.",F),"tania":("Normal. Sentar é que é difícil.",N),
  "marilene":("Normal. Subo e desço a escada da papelaria.",N),"dirce":("Com a bengala nova. Ela ainda não me obedece.",N),"ademir":("Normal. Só desço da boleia meio duro.",N),"rogerio":("Normal. Na escada do letreiro, seguro firme.",N),"kelly":("Normal. No aeroporto é que eu travo.",N),"nelson":("As pernas moles.",B),
- "helena":("Normal. No ônibus é que não dá.",N),"sergio":("Arrastando. Escada, só segurando.",N),"odete":("Devagar. A cabeça fica leve.",N),"wagner":("Normal. Subo e desço prédio o dia todo.",N),"murilo":("Rápido. Vim correndo, aliás.",F)}
+ "helena":("Normal. No ônibus é que não dá.",N),"sergio":("Arrastando. Escada, só segurando.",N),"odete":("Devagar. A cabeça fica leve.",N),"wagner":("Normal. Subo e desço prédio o dia todo.",N),"murilo":("Rápido. Vim correndo, aliás.",F),"vinicius":("Normal. Dormir é que eu durmo em pé.",N)}
 def perguntar(caso):
     if caso["id"] not in ANDA: return
     for l in caso["perguntas"].values(): l[:]=[q for q in l if q["id"]!="andar"] # a Marlene é lida do próprio arquivo

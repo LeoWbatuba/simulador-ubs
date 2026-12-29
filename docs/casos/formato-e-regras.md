@@ -165,9 +165,21 @@ Em `dados/condutas.json`, cada exame tem um `grupo`, que é o título que abre e
 | `ja_receitou`, `nunca_receitou` | Algum da lista já foi receitado em qualquer consulta, ou nenhum foi |
 | `primeira` | Só no primeiro retorno |
 | `vinculo_max` | O vínculo não passa disso |
+| `atendeu`, `nao_atendeu` | Algum parente da lista já teve uma consulta encerrada até esta data, ou nenhum teve |
+| `contou` | O que se contou a esta pessoa, nesta consulta, sobre outro paciente |
+| `contaram`, `nao_contaram` | O que se contou a algum parente da lista, em qualquer sala, desde a consulta anterior desta pessoa |
 | `qualquer` | Lista de condições: basta uma |
 
 As condições são avaliadas em `scripts/regra.gd` e em `_versao`, em `scripts/ficha.gd`. Uma chave nova precisa entrar também em `_condicao_integra`, em `testes/teste.gd`.
+
+### Parentes
+
+O campo `familia` de um caso traz os ids dos parentes, e é o que liga um prontuário ao outro. A partir dele:
+
+- **`atendidos()`** lê as consultas encerradas de cada parente na mesma pasta de jogo. É o que as condições `atendeu` e `nao_atendeu` consultam, e o que libera uma reação com `so_se_atendeu`.
+- **`conta`**, numa reação, registra que o jogador falou de outro paciente. O id contado fica guardado na consulta.
+- O desconto do sigilo não cai na consulta em que se falou demais. Ele cai no **vínculo inicial da consulta seguinte da pessoa exposta**, que é quando ela descobre. São dois pontos por pessoa exposta.
+- Nos exemplos de `gerador/caminhos.py`, um caminho pode trazer um quarto elemento com os parentes a atender antes, como `["tais"]`. O teste atende cada um por inteiro antes de rodar o exemplo.
 
 ### A receita nos exemplos
 

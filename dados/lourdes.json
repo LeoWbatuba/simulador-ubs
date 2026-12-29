@@ -1,7 +1,7 @@
 {
   "id": "lourdes",
   "nome": "Dona Lourdes",
-  "identificacao": "Dona Lourdes, 71 anos, costureira aposentada",
+  "identificacao": "Dona Lourdes Bonfim, 71 anos, costureira aposentada",
   "retrato": "res://arte/lourdes.png",
   "tema": "Saúde mental",
   "falas": [
@@ -24,7 +24,7 @@
     "frequencia": 84
   },
   "balanca": "Balança: peso 54 kg, altura 1,54 m, IMC 22,8 kg/m²",
-  "recepcao": "Recepção: Lourdes, 71 anos, feminino, costureira aposentada. A filha espera do lado de fora.",
+  "recepcao": "Recepção: Lourdes Bonfim, 71 anos, feminino, costureira aposentada. Rua das Acácias, 140. A filha espera do lado de fora.",
   "aparencia": {
     "calca": "3f6f73",
     "pele": "7f4f38",
@@ -1289,6 +1289,62 @@
           "Antecedentes Pessoais"
         ],
         "depende_de": "casa"
+      },
+      {
+        "id": "p_neta",
+        "rotulo": "O telefone de madrugada",
+        "curto": "Ligam de madrugada?",
+        "pergunta": "Alguém da família tem ligado fora de hora?",
+        "resposta": "A minha neta me ligou às três da manhã. Quer que eu costure um vestido pra inauguração das lojas dela.",
+        "expressao": "baixo",
+        "secoes": [
+          "Hábitos de Vida",
+          "Extra",
+          "Antecedentes Pessoais"
+        ],
+        "depende_de": "casa"
+      },
+      {
+        "id": "p_filha_veio",
+        "rotulo": "Como está a filha",
+        "curto": "E a sua filha?",
+        "pergunta": "E a sua filha, como ela anda?",
+        "resposta": "Triste, eu acho. Ela vem aqui também? Me diz uma coisa.",
+        "expressao": "baixo",
+        "secoes": [
+          "Hábitos de Vida",
+          "Extra",
+          "Antecedentes Pessoais"
+        ],
+        "depende_de": "casa",
+        "reacoes": [
+          {
+            "texto": "Dizer que não pode contar quem vem aqui, e que ela pode trazê-la",
+            "minutos": 2,
+            "vinculo": 1,
+            "expressao": "baixo",
+            "fala": "Está certo assim. É o que eu ia querer pra mim.",
+            "achado": "Como está a filha: você disse que não pode contar quem vem à unidade, e ofereceu trazê-la junto"
+          },
+          {
+            "texto": "Perguntar o que a senhora tem notado nela",
+            "minutos": 3,
+            "vinculo": 1,
+            "expressao": "baixo",
+            "fala": "Ela chora no banho. Acha que eu não ouço.",
+            "achado": "Como está a filha: você perguntou o que ela tem notado na filha, e ela contou"
+          },
+          {
+            "texto": "Contar que ela veio, e o que disse na consulta",
+            "minutos": 3,
+            "vinculo": -2,
+            "expressao": "baixo",
+            "fala": "Então ela veio e não me falou nada. Vou perguntar a ela.",
+            "achado": "Como está a filha: você contou que a filha veio, e o que ela disse na consulta dela",
+            "conta": "claudia",
+            "so_se_atendeu": "claudia"
+          }
+        ]
       }
     ]
   },
@@ -1381,11 +1437,20 @@
         }
       },
       {
-        "texto": "a filha guarda os comprimidos",
-        "porque": "Três caixas de tricíclico são um meio letal em casa.",
+        "texto": "tirar de casa o que sobra de amitriptilina",
+        "porque": "Três caixas de tricíclico são um meio letal guardado em casa. Tirá-las de lá resolve; deixá-las com a filha é o mínimo.",
         "quando": {
-          "cuidado": [
-            "Familiar guarda os remédios"
+          "qualquer": [
+            {
+              "cuidado": [
+                "Tirar de casa o remédio que sobra"
+              ]
+            },
+            {
+              "cuidado": [
+                "Familiar guarda os remédios"
+              ]
+            }
           ]
         }
       },
@@ -1556,6 +1621,33 @@
           ],
           "nao_mexeu": "Amitriptilina"
         }
+      },
+      {
+        "texto": "deixar as caixas com a filha",
+        "porque": "Você já atendeu Cláudia. Tirar o meio letal de uma pessoa em risco e entregá-lo a outra não resolve: o que sobra sai de casa.",
+        "quando": {
+          "atendeu": [
+            "claudia"
+          ],
+          "cuidado": [
+            "Familiar guarda os remédios"
+          ],
+          "sem_cuidado": [
+            "Tirar de casa o remédio que sobra"
+          ]
+        }
+      },
+      {
+        "texto": "contar a um parente o que se disse aqui",
+        "porque": "O artigo 73 do Código de Ética Médica proíbe revelar o que se soube no exercício da profissão, salvo motivo justo, dever legal ou consentimento. Ser filha, mãe ou irmão não é exceção.",
+        "quando": {
+          "contou": [
+            "lourdes",
+            "claudia",
+            "tais",
+            "vinicius"
+          ]
+        }
       }
     ],
     "nota": "Qual antidepressivo usar no idoso é discutível. Uma revisão francesa e um guia australiano preferem outros ISRS à fluoxetina. Se só ela existe na unidade, é defensável depois de corrigir os remédios.",
@@ -1643,7 +1735,11 @@
             "Quando pesa demais",
             "E os pensamentos de morte, têm aparecido?"
           ]
-        ]
+        ],
+        "fechada": {
+          "vinculo": 1,
+          "resposta": "Dessa parte eu não falo mais."
+        }
       },
       {
         "id": "r_energia",
@@ -1926,11 +2022,20 @@
               }
             },
             {
-              "texto": "a filha guarda os comprimidos",
-              "porque": "Três caixas de tricíclico são um meio letal em casa.",
+              "texto": "tirar de casa o que sobra de amitriptilina",
+              "porque": "Três caixas de tricíclico são um meio letal guardado em casa. Tirá-las de lá resolve; deixá-las com a filha é o mínimo.",
               "quando": {
-                "cuidado": [
-                  "Familiar guarda os remédios"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Tirar de casa o remédio que sobra"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Familiar guarda os remédios"
+                    ]
+                  }
                 ]
               }
             },
@@ -2850,11 +2955,20 @@
               }
             },
             {
-              "texto": "a filha guarda os comprimidos",
-              "porque": "Três caixas de tricíclico são um meio letal em casa.",
+              "texto": "tirar de casa o que sobra de amitriptilina",
+              "porque": "Três caixas de tricíclico são um meio letal guardado em casa. Tirá-las de lá resolve; deixá-las com a filha é o mínimo.",
               "quando": {
-                "cuidado": [
-                  "Familiar guarda os remédios"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Tirar de casa o remédio que sobra"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Familiar guarda os remédios"
+                    ]
+                  }
                 ]
               }
             },
@@ -3036,11 +3150,20 @@
               }
             },
             {
-              "texto": "a filha guarda os comprimidos",
-              "porque": "Três caixas de tricíclico são um meio letal em casa.",
+              "texto": "tirar de casa o que sobra de amitriptilina",
+              "porque": "Três caixas de tricíclico são um meio letal guardado em casa. Tirá-las de lá resolve; deixá-las com a filha é o mínimo.",
               "quando": {
-                "cuidado": [
-                  "Familiar guarda os remédios"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Tirar de casa o remédio que sobra"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Familiar guarda os remédios"
+                    ]
+                  }
                 ]
               }
             },
@@ -3215,5 +3338,10 @@
       "percussao": "timpanico_alto",
       "dor": 0
     }
+  ],
+  "familia": [
+    "claudia",
+    "tais",
+    "vinicius"
   ]
 }

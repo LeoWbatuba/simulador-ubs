@@ -106,12 +106,23 @@ static func dias_ate_voltar(f: Ficha, p: Dictionary) -> int: # já encerrada. No
 			f.decidir(r, p.resultado.fez, range(linhas.size()).filter(func(i: int) -> bool: return linhas[i].fora), dia)
 	return Agenda.entre(f.data, Agenda.util(Agenda.somar(dia, 1)))
 
-static func montar_volta(agenda: Agenda, id: String, passos: Array) -> void: # as consultas anteriores, encerradas, e a de hoje na fila
+static func montar_volta(agenda: Agenda, id: String, passos: Array, atendeu: Array = []) -> void: # as consultas anteriores, encerradas, e a de hoje na fila
 	var dias := _percorrer(agenda, id, passos, agenda.hoje) # quanto tudo demora, porque a pessoa pode voltar antes ou depois do marcado
 	for a in DirAccess.get_files_at("%s/%s" % [agenda.raiz, id]) if passos else PackedStringArray():
 		DirAccess.remove_absolute("%s/%s/%s" % [agenda.raiz, id, a])
+	for quem: String in atendeu:
+		atender_parente(agenda.raiz, quem, Agenda.somar(agenda.hoje, -dias))
 	_percorrer(agenda, id, passos, Agenda.somar(agenda.hoje, -dias))
 	agenda.receber_ja(id, passos.size() + 1)
+
+static func atender_parente(raiz: String, id: String, data: String) -> void: # uma consulta encerrada de outra pessoa, para a volta que depende de você já tê-la atendido
+	for a in DirAccess.get_files_at("%s/%s" % [raiz, id]) if DirAccess.dir_exists_absolute("%s/%s" % [raiz, id]) else PackedStringArray():
+		DirAccess.remove_absolute("%s/%s/%s" % [raiz, id, a])
+	var f := Ficha.new(Agenda.caminho(id), raiz, 1, data)
+	perguntar_tudo(f)
+	examinar_tudo(f)
+	escrever_tudo(f)
+	f.encerrar(conduta_boa(f))
 
 static func _percorrer(agenda: Agenda, id: String, passos: Array, desde: String) -> int:
 	var data := desde

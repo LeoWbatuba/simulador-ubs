@@ -1,6 +1,7 @@
 # O que varia na sua parte da conversa.
 # OUTRAS: outras redações da mesma pergunta. Pedem a mesma informação, na mesma direção, para a resposta continuar servindo.
 # PROPRIAS: perguntas que nascem do que cada pessoa disse. Algumas não levam a nada, e isso também custa tempo.
+# Uma pergunta própria pode trazer um oitavo item, com campos a mais: reacoes (o que você responde ao que ouviu) é o que a família de Dona Lourdes usa.
 # COMBINADOS: no retorno, o que ficou acertado na última consulta.
 # {s}: a senhora/o senhor; {o}: a/o.
 F, N, B, C = "sorriso", "neutro", "baixo", "choro"
@@ -188,9 +189,10 @@ def por(c, secoes_curta=("Subjetivo",), consulta=None, retorno=None, primeira=No
     for q in c["retorno"]["perguntas"]: outras(q, retorno or RETORNO)
     for v in c["retorno"]["versoes"]:
         if (c["id"], v["nome"]) in FALHOU: v["falhou"] = FALHOU[(c["id"], v["nome"])]
-    for pai, id_, rotulo, curto, pergunta, resposta, cara in (proprias if proprias is not None else PROPRIAS[c["id"]]):
+    for linha in (proprias if proprias is not None else PROPRIAS[c["id"]]):
+        pai, id_, rotulo, curto, pergunta, resposta, cara = linha[:7] # o oitavo item, se houver, acrescenta campos (reacoes, jeitos)
         tema, q = onde[pai]
-        c["perguntas"][tema].append(dict(id=id_, rotulo=rotulo, curto=curto, pergunta=pergunta, resposta=resposta, expressao=cara, secoes=q["secoes"], depende_de=pai))
+        c["perguntas"][tema].append(dict(id=id_, rotulo=rotulo, curto=curto, pergunta=pergunta, resposta=resposta, expressao=cara, secoes=q["secoes"], depende_de=pai, **(linha[7] if len(linha) > 7 else {})))
     if curta:
         id_, rotulo, curto, pergunta, r = primeira[:4] + ({c["id"]: primeira[4]},) if primeira else PRESSA if c["id"] in PRESSA[4] else PORQUE
         c["perguntas"]["Consulta"].insert(0, dict(id=id_, rotulo=rotulo, curto=curto, pergunta=pergunta, resposta=r[c["id"]][0], expressao=r[c["id"]][1], secoes=list(secoes_curta), **({"revela": REVELA[c["id"]]} if c["id"] in REVELA else {})))

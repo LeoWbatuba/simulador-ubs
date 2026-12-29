@@ -1387,6 +1387,26 @@
       "dias": 28
      }
     ]
+   },
+   {
+    "versao": "a_filha_internada",
+    "mostra": "Depois da internação da filha",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Explicar a hipótese e o plano"
+       ]
+      },
+      "dias": 28
+     }
+    ],
+    "atendeu": [
+     "tais"
+    ]
    }
   ]
  },
@@ -12158,6 +12178,97 @@
        }
       },
       "dias": 7
+     }
+    ]
+   }
+  ]
+ },
+ "vinicius": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Tratar a insônia sem remédio",
+    "Explicar a hipótese e o plano",
+    "Avisar dos efeitos e da demora",
+    "Combinar sinais para voltar antes"
+   ],
+   "principal": "Sono insuficiente",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Reação ao estresse",
+    "Transtorno bipolar",
+    "Apneia obstrutiva do sono"
+   ],
+   "retorno": 28
+  },
+  "voltas": [
+   {
+    "versao": "dormiu",
+    "mostra": "Rotina de sono, sem remédio",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Tratar a insônia sem remédio",
+        "Explicar a hipótese e o plano",
+        "Combinar sinais para voltar antes"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "grogue",
+    "mostra": "Amitriptilina para dormir",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Amitriptilina": "25 mg à noite"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "dependeu",
+    "mostra": "Clonazepam para dormir",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Clonazepam": "10 gotas à noite"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "mesma_hora",
+    "mostra": "Só a receita, sem rotina",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
      }
     ]
    }

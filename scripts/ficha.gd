@@ -40,6 +40,7 @@ const DEMORA_A_VIR := {"pior": 28, "igual": 56} # dias até a pessoa voltar por 
 const DESISTE := 3 # quem continua igual não insiste depois desta consulta
 const ESCALAS := {"PHQ-9": 0.75, "Epworth": 0.5, "Mini-Exame": 1.5, "AUDIT": 0.75} # minutos
 const OPCIONAIS := ["Extra", "Outros"] # em branco, não contam como falta
+const PENA_DO_SIGILO := 2 # vínculo perdido por quem soube que o que disse aqui foi contado a um parente
 # Nomes usados antes de a ficha do curso chegar, para não perder o que já foi escrito.
 const NOMES_ANTIGOS := {"Queixa principal": "Queixa Principal", "História da doença": "HDA", "Antecedentes": "Antecedentes Pessoais",
 	"Hábitos e vida": "Hábitos de Vida", "Exame físico": "Inspeção"}
@@ -49,6 +50,7 @@ signal gastou(minutos: float) # perguntar e examinar levam tempo
 var caso: Dictionary # no retorno, já com as respostas e o exame daquele dia
 var caminho_do_caso: String
 var pasta: String
+var raiz: String # onde ficam as pastas de todas as pessoas; a família é lida de lá
 var numero: int # 1 é a primeira consulta
 var data: String # AAAA-MM-DD, no calendário do jogo
 var conduta := {} # vazia até a consulta ser encerrada
@@ -63,6 +65,7 @@ var perguntas: Array[String] = [] # ids, na ordem em que foram feitas
 var mal_perguntadas: Array[String] = [] # perguntou de um jeito que fechou a resposta
 var jeitos_usados := {} # id: qual das formas deu certo
 var reagidas: Array[String] = []
+var contados: Array[String] = [] # de quem você contou nesta consulta o que foi dito em outra; quebra de sigilo
 var dificuldade := "simples" # a de quando a consulta começou: simples, media ou dificil
 var medidas: Array = [] # cada medida da pressão: {s, d, zero, tecnica}
 var em_pe := {} # a última medida em pé, igual
@@ -75,9 +78,10 @@ var refeitos: Array = [] # depois de encerrada: [{exame, data}], as segundas col
 var vinculo := 0 # confiança da pessoa em você; passa de uma consulta para a outra
 var veio := "" # como chegou a esta consulta: "sozinha", sem volta marcada; "procurada", porque o agente de saúde foi atrás; ou vazio, na hora marcada
 
-func _init(caminho_caso: String, raiz := "user://pacientes", qual := 1, quando := "", como := "") -> void:
+func _init(caminho_caso: String, raiz_das_fichas := "user://pacientes", qual := 1, quando := "", como := "") -> void:
 	caminho_do_caso = caminho_caso
 	caso = ler(caminho_caso)
+	raiz = raiz_das_fichas
 	pasta = "%s/%s" % [raiz, caso.id]
 	numero = qual
 	data = quando
@@ -87,7 +91,7 @@ func _init(caminho_caso: String, raiz := "user://pacientes", qual := 1, quando :
 		_virar_retorno()
 	_variar()
 	_limpar()
-	vinculo = _vinculo_anterior() - int(retorno() and (_assustou() or _historico().esqueceu))
+	vinculo = _vinculo_anterior() - int(retorno() and (_assustou() or _historico().esqueceu)) - PENA_DO_SIGILO * _contaram(_data_de(numero - 1)).size()
 	_carregar()
 	_receber()
 
@@ -431,6 +435,8 @@ func _historico() -> Dictionary: # o remédio é o da última consulta; exames, 
 	for r: String in _retomou(versao):
 		tudo.em_uso.erase(r)
 		tudo.escada.erase(r)
+	tudo.atendeu = atendidos(data)
+	tudo.contaram = _contaram()
 	tudo.usando = tudo.remedios.keys() + _em_uso(tudo.em_uso)
 	var antes := ler(_caminho(numero - 1))
 	var feitos := pedidos()
@@ -509,10 +515,33 @@ func _por_conta(hoje: String, saida: int, versoes: Array) -> int: # sem volta ma
 
 func completa(c: Dictionary) -> Dictionary: # a conduta, com o que a pessoa segue tomando e o que você examinou
 	return c.merged(Receita.lida(c, caso)).merged({"usando": c.remedios.keys() + ja_usa().filter(func(r: String) -> bool: return c.em_uso.get(r, "") != "Suspender"),
-		"examinou": caso.exame.keys().filter(examinou), "pressao_certa": pressao_certa()})
+		"examinou": caso.exame.keys().filter(examinou), "pressao_certa": pressao_certa(), "atendeu": atendidos(data), "contaram": _contaram(), "contado": contados})
 
 func examinou(e: String) -> bool:
 	return achados.any(func(a: String) -> bool: return do_exame(a, e))
+
+# ---------- a família: o que se sabe por ter atendido um parente, e o que se contou a ele
+func familia() -> Array: # os ids escritos no caso; só essas pastas são lidas
+	return caso.get("familia", [])
+
+func atendidos(ate := "") -> Array: # parentes com pelo menos uma consulta encerrada até esta data
+	return familia().filter(func(id: String) -> bool: return _consultas_de(id).any(func(c: Dictionary) -> bool:
+		return c.has("conduta") and (ate == "" or c.get("data", "") <= ate)))
+
+func _contaram(desde := "") -> Array: # parentes em cuja consulta você contou o que esta pessoa disse aqui
+	return familia().filter(func(id: String) -> bool: return _consultas_de(id).any(func(c: Dictionary) -> bool:
+		return caso.id in c.get("contados", []) and c.get("data", "") <= data and c.get("data", "") >= desde))
+
+func _consultas_de(id: String) -> Array: # as consultas guardadas de outra pessoa, da primeira à última
+	var saida := []
+	var n := 1
+	while true:
+		var c := ler("%s/%s/consulta_%d.json" % [raiz, id, n])
+		if c.is_empty():
+			return saida
+		saida.append(c)
+		n += 1
+	return saida
 
 static func do_exame(achado: String, e: String) -> bool: # há perguntas com o mesmo nome de um exame; a resposta vem entre aspas
 	return achado.begins_with(e + ": ") and not achado.begins_with(e + ": \"") or (e == "PA" and valor(achado, "PA") != "")
@@ -670,6 +699,9 @@ func perguntar(q: Dictionary, jeito := {}) -> Dictionary: # devolve o que foi di
 		r = q.merged(q.jeitos[int(jeitos_usados.get(q.id, 0))], true)
 	if q.has("fechada") and vinculo < int(q.fechada.vinculo): # sem confiança, a pessoa desconversa
 		r.resposta = q.fechada.resposta
+	if r.get("reacoes", []): # não se conta o que não se ouviu: a opção nem aparece
+		var vistos := atendidos(data)
+		r.reacoes = r.reacoes.filter(func(x: Dictionary) -> bool: return x.get("so_se_atendeu", "") == "" or x.so_se_atendeu in vistos)
 	if q.id in perguntas:
 		return r
 	if r.get("serve", true):
@@ -776,6 +808,8 @@ static func pressao_em_texto(m: Dictionary) -> String:
 
 func reagir(id: String, reacao: Dictionary) -> void: # como você responde à emoção
 	reagidas.append(id)
+	if reacao.get("conta", "") != "" and reacao.conta not in contados: # o que outra pessoa disse aqui saiu desta sala
+		contados.append(reacao.conta)
 	vinculo += int(reacao.get("vinculo", 0))
 	gastou.emit(float(reacao.get("minutos", 0)))
 	if reacao.get("achado", "") != "":
@@ -810,6 +844,7 @@ func recomecar() -> bool:
 	mal_perguntadas.clear()
 	jeitos_usados.clear()
 	reagidas.clear()
+	contados.clear()
 	medidas.clear()
 	em_pe = {}
 	repouso = 0.0
@@ -838,7 +873,7 @@ func salvar() -> bool:
 	if f == null:
 		return false
 	var d := {"data": data, "achados": achados, "prontuario": prontuario, "anotacoes": anotacoes, "perguntas": perguntas, "verbetes": verbetes,
-		"mal_perguntadas": mal_perguntadas, "jeitos_usados": jeitos_usados, "reagidas": reagidas, "vinculo": vinculo, "dificuldade": dificuldade, "medidas": medidas, "em_pe": em_pe, "pressao_certa": pressao_certa(), "descritos": descritos, "laudos": laudos, "veio": veio}
+		"mal_perguntadas": mal_perguntadas, "jeitos_usados": jeitos_usados, "reagidas": reagidas, "contados": contados, "vinculo": vinculo, "dificuldade": dificuldade, "medidas": medidas, "em_pe": em_pe, "pressao_certa": pressao_certa(), "descritos": descritos, "laudos": laudos, "veio": veio}
 	if conduta: # só existe depois de encerrar
 		d.conduta = conduta
 		d.parou = parou
@@ -894,6 +929,7 @@ func _carregar() -> void:
 	mal_perguntadas.assign(d.get("mal_perguntadas", []))
 	jeitos_usados = d.get("jeitos_usados", {})
 	reagidas.assign(d.get("reagidas", []))
+	contados.assign(d.get("contados", []))
 	medidas = d.get("medidas", [])
 	em_pe = d.get("em_pe", {})
 	descritos = d.get("descritos", {"Ausculta cardíaca": d.ausculta} if d.get("ausculta") else {})

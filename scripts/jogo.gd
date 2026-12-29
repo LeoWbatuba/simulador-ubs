@@ -489,7 +489,7 @@ func _testar(acao: String, valor: Variant) -> void:
 			var pasta := "%s/%s" % [agenda.raiz, valor[0]]
 			for a in DirAccess.get_files_at(pasta) if DirAccess.dir_exists_absolute(pasta) else []:
 				DirAccess.remove_absolute(pasta + "/" + a)
-			TesteRapido.montar_volta(agenda, valor[0], valor[1])
+			TesteRapido.montar_volta(agenda, valor[0], valor[1], valor[2] if valor.size() > 2 else [])
 			var f := agenda.chamar(valor[0])
 			_fechar_painel()
 			sala.esvaziar()

@@ -1,7 +1,7 @@
 {
   "id": "tais",
   "nome": "Taís",
-  "identificacao": "Taís, 26 anos, atendente",
+  "identificacao": "Taís Bonfim, 26 anos, atendente",
   "retrato": "res://arte/tais.png",
   "curta": true,
   "genero": "feminino",
@@ -18,7 +18,7 @@
     "frequencia": 102
   },
   "balanca": "Balança: peso 56 kg, altura 1,66 m, IMC 20,3 kg/m²",
-  "recepcao": "Recepção: Taís, 26 anos, feminino, atendente. Quer renovar a receita.",
+  "recepcao": "Recepção: Taís Bonfim, 26 anos, feminino, atendente. Rua das Acácias, 112. Quer renovar a receita.",
   "historico": "Outubro de 2026, outra médica da UBS: episódio depressivo moderado, PHQ-9 de 18. Começou fluoxetina 20 mg.\nNão consta pergunta sobre fases de muita energia.",
   "exame": {
     "Estado geral": "Fala rápido, muda de assunto, levanta da cadeira. Orientada.",
@@ -389,6 +389,46 @@
             "E andando na rua, como tem sido?"
           ]
         ]
+      },
+      {
+        "id": "p_avo",
+        "rotulo": "O vestido da avó",
+        "curto": "Vestido pra quem?",
+        "pergunta": "Esse vestido é pra quem?",
+        "resposta": "Pra minha avó, pra inauguração! Ela costura, mas quem paga sou eu. Ela vem aqui também, né? O que ela te conta?",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "p_negocios",
+        "reacoes": [
+          {
+            "texto": "Dizer que o que ela conta é dela",
+            "minutos": 2,
+            "vinculo": 1,
+            "expressao": "sorriso",
+            "fala": "Tá, tá. Sigilo. Eu respeito isso.",
+            "achado": "O vestido da avó: você disse que o que a avó conta é dela"
+          },
+          {
+            "texto": "Dizer que não pode falar de outra pessoa, e voltar ao sono dela",
+            "minutos": 2,
+            "vinculo": 1,
+            "expressao": "sorriso",
+            "fala": "Meu sono está ótimo! Três horas e eu acordo nova.",
+            "achado": "O vestido da avó: você não falou da avó e voltou ao sono dela"
+          },
+          {
+            "texto": "Contar que a avó vem aqui, e o que guarda em casa",
+            "minutos": 3,
+            "vinculo": -2,
+            "expressao": "sorriso",
+            "fala": "Remédio forte na casa dela? Eu vou lá hoje mesmo.",
+            "achado": "O vestido da avó: você contou que a avó vem à unidade, e o que ela guarda em casa",
+            "conta": "lourdes",
+            "so_se_atendeu": "lourdes"
+          }
+        ]
       }
     ]
   },
@@ -509,6 +549,18 @@
             "Psiquiatria no mesmo dia",
             "Enviar ao hospital hoje",
             "Chamar o SAMU agora"
+          ]
+        }
+      },
+      {
+        "texto": "contar a um parente o que se disse aqui",
+        "porque": "O artigo 73 do Código de Ética Médica proíbe revelar o que se soube no exercício da profissão, salvo motivo justo, dever legal ou consentimento. Ser filha, mãe ou irmão não é exceção.",
+        "quando": {
+          "contou": [
+            "lourdes",
+            "claudia",
+            "tais",
+            "vinicius"
           ]
         }
       }
@@ -1116,7 +1168,11 @@
             "Quando pesa demais",
             "E os pensamentos de morte, têm aparecido?"
           ]
-        ]
+        ],
+        "fechada": {
+          "vinculo": 1,
+          "resposta": "Nada disso! Estou ótima."
+        }
       }
     ]
   },
@@ -1144,5 +1200,10 @@
   "receita": {},
   "receita_grave": {},
   "torax": [],
-  "abdome": []
+  "abdome": [],
+  "familia": [
+    "lourdes",
+    "claudia",
+    "vinicius"
+  ]
 }

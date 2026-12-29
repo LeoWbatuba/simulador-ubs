@@ -2225,5 +2225,21 @@
    "linha": 6,
    "volta": 1.051
   }
+ ],
+ "vinicius": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "vinicius_dormiu": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
  ]
 }
