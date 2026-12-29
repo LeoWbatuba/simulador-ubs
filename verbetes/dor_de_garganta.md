@@ -1,0 +1,22 @@
+---
+nome: Dor de garganta
+sinonimos: dor de garganta; dor na garganta; garganta inflamada; faringite; amigdalite; amigdalite estreptocócica; estreptococo; faringoamigdalite; mononucleose; escore de Centor; Centor; abscesso peritonsilar; febre reumática
+conferido: 29/12/2026
+---
+Quase toda dor de garganta é viral e passa sozinha. A consulta existe para três coisas: achar o estreptococo, que tem motivo para ser tratado; reconhecer o que não é faringite comum; e não transformar uma semana de incômodo numa receita de antibiótico.
+
+**O que o antibiótico faz, em números.** Na revisão Cochrane com 29 ensaios e 15.337 casos, **82% das pessoas do grupo sem antibiótico estavam sem dor em uma semana**. O antibiótico reduziu a dor no terceiro dia (RR 0,70), com necessidade de tratar menos de seis pessoas para uma se beneficiar nesse dia — e dezoito, para o benefício na primeira semana. Não reduziu a febre. Reduziu o abscesso peritonsilar (OR 0,16) e a febre reumática (OR 0,36). Vale notar que a maioria desses ensaios é dos anos 1950, quando a febre reumática era muito mais frequente do que hoje: o benefício absoluto de prevenção é menor na população atual, e maior em quem tem condições de vida e aglomeração que mantêm o estreptococo circulando.
+
+**O escore, e o que ele não enxerga.** O escore de Centor modificado soma um ponto para cada um: febre, ausência de tosse, exsudato nas amígdalas, linfonodo cervical anterior doloroso, e idade entre 3 e 14 anos (subtrai um ponto acima de 45). Ele foi feito para uma única pergunta: **é estreptococo?** Num estudo com 787 pessoas, tratar empiricamente adultos com escore 3 ou 4 significou especificidade de 43,8% e quase metade das receitas desnecessárias. Ou seja: pontuação alta não é diagnóstico, e onde há teste rápido ou cultura, a receita deve seguir o teste.
+
+**Mononucleose.** Dez dias de dor de garganta, cansaço desproporcional, linfonodos também na cadeia posterior do pescoço, às vezes baço palpável, em alguém jovem. O escore de Centor pode dar três pontos e apontar para o lado errado, porque ele não foi feito para ver isto. Duas consequências práticas: **não se dá amoxicilina** (o exantema que se segue é quase a regra, e depois fica rotulado como alergia à penicilina para a vida toda), e se evita esporte de contato por algumas semanas, pelo risco de ruptura esplênica.
+
+**Infecção aguda pelo HIV.** Febre, dor de garganta, linfonodos, manchas no corpo e, às vezes, úlceras orais, duas a quatro semanas depois de uma exposição sexual sem proteção. Parece mononucleose e é tratada como virose. O que muda é a pergunta: sem perguntar por exposição, ninguém pede o teste. Nessa fase o anticorpo pode ainda não ter subido — a carga viral e o antígeno p24 aparecem antes dos anticorpos, e é por isso que um teste rápido não reagente numa suspeita de infecção aguda não encerra o assunto. Um resultado negativo pede repetição e, quando possível, teste molecular.
+
+**Abscesso peritonsilar.** Dor muito assimétrica, voz abafada, dificuldade para abrir a boca, salivação, desvio da úvula. Isso não é mais faringite: é coleção, e coleção pede drenagem, não só antibiótico. É o achado que decide encaminhar no mesmo dia.
+
+**O exame.** Veja [[Exame da garganta]]. Na prática, olhar a garganta serve menos para distinguir vírus de bactéria — exsudato existe nos dois — e mais para encontrar o que foge do padrão: assimetria, úlcera, membrana, massa.
+
+**Alergia antes da receita.** Perguntar por reação prévia a antibiótico vem antes de qualquer penicilina, e isso não é formalidade: é a única barreira que existe entre a receita e a anafilaxia.
+
+Fontes: [revisão Cochrane de Spinks, Glasziou e Del Mar, 2021](https://doi.org/10.1002/14651858.CD000023.pub5), para o efeito do antibiótico e das complicações; [McIsaac e colaboradores, 2004](https://doi.org/10.1001/jama.291.13.1587), para o escore modificado e o excesso de receitas em adultos; [Sínteses de evidências para políticas: diagnóstico da infecção pelo HIV, Ministério da Saúde, 2025](https://www.gov.br/aids/pt-br/central-de-conteudo/publicacoes/2025/sinteses-de-evidencias-para-politicas-diagnostico-da-infeccao-pelo-hiv.pdf/@@download/file), para a janela diagnóstica e a ordem em que os marcadores aparecem. Os artigos foram lidos pelo resumo. O exantema da amoxicilina na mononucleose, os sinais do abscesso peritonsilar e o quadro da infecção aguda pelo HIV são descrições clínicas correntes, sem trecho conferido.

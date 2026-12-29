@@ -1,0 +1,20 @@
+---
+nome: Quando usar antibiótico
+sinonimos: antibiótico; antibióticos; antimicrobiano; antimicrobianos; amoxicilina; azitromicina; cefalexina; resistência; resistência bacteriana; alergia a antibiótico
+conferido: 29/12/2026
+---
+Na atenção primária, a decisão difícil quase nunca é qual antibiótico, e sim **se**. A maior parte das infecções que chegam à UBS é viral ou se resolve sozinha, e cada receita desnecessária cobra três preços: o efeito adverso de quem tomou, a resistência da bactéria que fica na comunidade, e o aprendizado de que toda febre precisa de antibiótico, que traz a mesma pessoa de volta na próxima virose.
+
+**O que o guia da Anvisa para a atenção primária diz, em resumo.** Infecções respiratórias são "na maioria das vezes autolimitadas e sem gravidade e, portanto, sem necessidade de antimicrobiano"; na tosse aguda a orientação é **não prescrever** e reavaliar em 48 horas. A maior parte das faringoamigdalites é viral. A maior parte das otites médias agudas se resolve sozinha. A rinossinusite aguda não precisa de antimicrobiano na maior parte dos casos. A gastroenterocolite dispensa antibiótico "para a maioria dos casos, mesmo que a etiologia seja bacteriana". E bacteriúria assintomática não se rastreia nem se trata, fora da gestação e da cirurgia urológica. O mesmo guia lembra que a resistência "é um problema de saúde pública mundial e está relacionada ao uso de antimicrobianos".
+
+**Os números por trás disso.** Na bronquite aguda, a revisão Cochrane não encontrou diferença na proporção de pessoas que melhoraram (RR 1,07; IC 95% 0,99 a 1,15) e encontrou mais efeitos adversos (RR 1,20). Na dor de garganta, 82% das pessoas sem antibiótico estavam sem dor em uma semana. Isso não quer dizer que o antibiótico nunca sirva: quer dizer que o benefício médio é pequeno e precisa ser procurado em quem tem mais a ganhar.
+
+**Quando o antibiótico tem um motivo claro.** Pneumonia, pielonefrite, celulite e erisipela, abscesso (junto com a drenagem), infecção urinária sintomática, faringite estreptocócica confirmada ou de alta probabilidade — aqui a penicilina é o único antimicrobiano com eficácia comprovada em reduzir a febre reumática —, e qualquer infecção em quem tem imunidade comprometida ou sinal de gravidade. Nesses casos, o erro é o oposto: adiar.
+
+**Quatro perguntas antes de escrever.** Qual bactéria eu estou tratando, e qual é o espectro mais estreito que a cobre? Por quantos dias — e por que esse número? A pessoa já teve reação a antibiótico, e qual foi? Ela consegue tomar, ou vai parar no terceiro dia quando melhorar? A última é a que mais muda desfecho na UBS, e a resposta depende de explicar que melhorar não é curar, sobretudo na faringite estreptocócica, em que o guia insiste em concluir os dez dias.
+
+**Reação prévia.** Registrar qual foi a reação importa tanto quanto registrar que houve: mancha no corpo, inchaço de lábios, falta de ar e desmaio são coisas diferentes, com condutas diferentes. Anotar "alérgico a antibiótico" sem dizer qual e sem dizer o quê condena a pessoa a receber opções piores pelo resto da vida. Veja [[Como escrever uma receita]].
+
+**A regra que resume.** Não prescrever é uma conduta ativa, e precisa vir com três coisas: o nome do que a pessoa tem, o prazo esperado para melhorar e o que a traria de volta antes. Receita de antibiótico dada "para garantir" não garante nada — só transfere o risco para outra pessoa e para outro dia. Veja [[Tosse]] e [[Dor de garganta]].
+
+Fontes: [Antimicrobianos na prática clínica: guia para a atenção primária à saúde, Anvisa](https://www.gov.br/anvisa/pt-br/assuntos/servicosdesaude/AntimicrobianosnaPrticaClnica_GuiaparaAPS.pdf/@@display-file/file), lido por trechos; [revisão Cochrane de Smith e colaboradores, 2017](https://doi.org/10.1002/14651858.CD000245.pub4), para a bronquite aguda; [revisão Cochrane de Spinks, Glasziou e Del Mar, 2021](https://doi.org/10.1002/14651858.CD000023.pub5), para a dor de garganta. As revisões foram lidas pelo resumo. A estrutura das quatro perguntas e a orientação sobre registro de alergia são prática corrente, sem trecho conferido.

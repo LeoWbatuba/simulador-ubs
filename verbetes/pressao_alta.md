@@ -1,0 +1,20 @@
+---
+nome: Pressão alta
+sinonimos: pressão alta; hipertensão; hipertensão arterial; hipertensão resistente; pressão que não baixa; avental branco; efeito do avental branco; MAPA; MRPA; aldosteronismo primário; hiperaldosteronismo
+conferido: 29/12/2026
+---
+Quando a pressão não baixa com o tratamento, a tentação é subir a dose ou somar mais um remédio. Antes disso há quatro perguntas, e elas vêm sempre na mesma ordem: **a medida está certa? a pessoa está tomando? há alguma coisa subindo a pressão? e só então: é resistente de verdade?**
+
+**A medida.** Pressão alta só no consultório, normal fora dele, é **hipertensão do avental branco**; a mesma diferença em quem já tem diagnóstico é o **efeito do avental branco**. As Diretrizes Brasileiras de Hipertensão Arterial de 2020 tratam as duas como causas de pseudorresistência, isto é, de resistência aparente. Confirmar exige medida fora do consultório: a MAPA considera controlada a média de vigília abaixo de 135/85 mmHg e a de 24 horas abaixo de 130/80 mmHg. Subir dose contra um número de avental branco produz hipotensão postural, queda e abandono do tratamento. Veja [[Medida da pressão]], porque manguito estreito demais, braço pendurado e pessoa falando também inventam hipertensão.
+
+**A adesão.** É a primeira causa, não a última. A diretriz pede que a adesão seja verificada continuamente, e sugere inclusive sódio urinário de 24 horas e continuidade com o mesmo médico por pelo menos seis meses durante o ajuste. Na consulta, a pergunta que funciona não é "a senhora está tomando certinho?", que convida ao sim. É "quantas vezes na última semana a senhora não conseguiu tomar?", seguida de "qual deles acaba antes?" e "qual te faz mal?". Quem não toma geralmente tem motivo: efeito adverso, caixa que acabou, horário impossível, três remédios para três horários diferentes.
+
+**O que sobe a pressão por fora.** Anti-inflamatórios, corticoide (inclusive o nasal e o do colírio, usados por conta própria), descongestionante nasal, anticoncepcional, álcool, excesso de sal, ganho de peso e remédio para emagrecer. Esta lista deve ser perguntada caixa por caixa, porque a pessoa raramente chama isso de "remédio". Veja [[Ibuprofeno]].
+
+**Hipertensão resistente.** A definição da diretriz é precisa: pressão acima da meta **apesar de três classes em dose máxima tolerada, uma delas um diurético tiazídico**, com adesão comprovada; ou pressão controlada, mas exigindo quatro ou mais fármacos. Repare que não é "pressão difícil": é um critério com nome, número de classes e exigência de adesão. Sem o diurético, não se chama resistente.
+
+**O que procurar quando é resistente de verdade.** A diretriz separa causas não endócrinas — apneia obstrutiva do sono, doença renal, estenose de artéria renal — e endócrinas, com destaque para o **aldosteronismo primário**, que tem prevalência de cerca de 1% na população geral e chega a 22% entre hipertensos resistentes. Ele costuma vir com potássio baixo, embora possa cursar com potássio normal, e se rastreia pela relação aldosterona/renina. A apneia do sono é citada como muito frequente nessa população (a diretriz traz "mais de 30%" numa tabela e estimativas de 60 a 80% no texto, o que já mostra que o número depende de como se mede). Ronco, pausas presenciadas e sono não reparador são a porta de entrada, e tratar a apneia melhora a pressão em parte dos casos.
+
+**O erro clássico** é tratar o número e não a pessoa: três consultas, três aumentos de dose, nenhuma pergunta sobre a caixa que acabou e nenhuma medida fora do consultório. A pressão que não baixa é, na maioria das vezes, uma pressão que não foi medida direito ou um remédio que não foi tomado.
+
+Fontes: [Diretrizes Brasileiras de Hipertensão Arterial — 2020, Sociedade Brasileira de Cardiologia](https://pmc.ncbi.nlm.nih.gov/articles/PMC7792719), lidas por trechos, para as definições de hipertensão resistente e refratária, os alvos de MAPA, a pseudorresistência, a adesão e as causas secundárias. A técnica da entrevista sobre adesão e a lista de substâncias que elevam a pressão são prática corrente, sem trecho conferido.

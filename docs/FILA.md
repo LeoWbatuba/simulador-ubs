@@ -66,7 +66,9 @@ Os textos estão em `docs/casos/`, nos arquivos `receitas.md`, `ausculta.md`, `u
 
 ## 5. Verbetes
 
-O "?" tem vinte e quatro textos: onze do primeiro caso, um para cada tela do exame físico, o da infecção urinária, o dos calmantes, o de como escrever uma receita e o de como ler um resultado. Os pacientes seguintes quase não têm verbete.
+Prontos em 29/12. O "?" tinha vinte e quatro textos, quase todos do primeiro caso e do exame físico, e os outros oitenta pacientes andavam sem explicação nenhuma. Agora são trinta e seis. Os doze novos cobrem os temas do corpo — tosse, dor de garganta, dor no estômago, dor de barriga, inchaço, falta de ar, pressão que não baixa e os sopros —, o pedido de analgésico, a dengue, o antibiótico e o corticoide. Cada um explica o mecanismo antes da conduta, traz os números das fontes que foram lidas e diz, no fim, o que não foi conferido em fonte primária. Falta a leitura de um médico, como em tudo o mais.
+
+Como o "?" acha os termos sozinho pelos sinônimos de cada verbete, escrever um texto novo melhora todos os pacientes de uma vez: o paciente de tosse, que tinha sete termos clicáveis, passou a ter onze, e nenhum paciente ficou abaixo de dez.
 
 ## 6. O que nunca foi conferido
 

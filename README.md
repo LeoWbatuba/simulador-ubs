@@ -18,6 +18,7 @@ Jogo de estudo em pixel art sobre a consulta na atenção primária brasileira. 
 ![O resultado de um exame](docs/resultados.png)
 ![A sala de enfermagem, numa urgência](docs/urgencia.png)
 ![Uma família: as três maneiras de fazer a mesma pergunta](docs/familia.png)
+![O "?" abre o verbete do termo que você clicou](docs/verbete.png)
 
 ## Antes de usar
 

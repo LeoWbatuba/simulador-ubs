@@ -1,0 +1,22 @@
+---
+nome: Dor no estômago
+sinonimos: dor no estômago; dor na boca do estômago; queimação no estômago; epigastralgia; dispepsia; gastrite; úlcera; úlcera péptica; refluxo; azia; Helicobacter; H. pylori; endoscopia; sinais de alarme; omeprazol
+conferido: 29/12/2026
+---
+"Dor na boca do estômago" é uma das queixas mais frequentes da UBS e uma das mais mal resolvidas, porque o reflexo é receitar omeprazol e marcar retorno. O raciocínio tem três camadas: **primeiro afastar o que não é estômago, depois procurar o que exige endoscopia, e só então tratar a dispepsia.**
+
+**O que não é estômago.** Dor epigástrica que aparece ao esforço, não passa com repouso, vem com suor frio, náusea ou dor que irradia para queixo e braço é síndrome coronariana até prova em contrário — sobretudo em quem tem diabetes, em quem é idoso e em mulheres, grupos em que o infarto se apresenta com mais frequência sem a dor torácica típica. Dois detalhes ajudam: na dor de origem cardíaca a palpação do abdome costuma ser indolor, e o quadro não tem relação com a alimentação. Nessa suspeita, o destino não é a receita: é o eletrocardiograma e o SAMU. Dor em cólica no hipocôndrio direito, depois de comida gordurosa, com irradiação para a escápula, é via biliar, não mucosa gástrica.
+
+**Os sinais de alarme, e o seu limite.** Perda de peso, disfagia (comida que para), vômitos persistentes, sangramento, anemia e massa palpável aumentam a preocupação com câncer. Mas a metanálise de Vakil, com 15 estudos e 57.363 pessoas, mostrou que esses sinais **têm valor preditivo limitado**: a sensibilidade variou de 0% a 83% e a especificidade de 40% a 98%. Isso corta nos dois sentidos. Alarme presente não confirma câncer, e alarme ausente não autoriza relaxar em quem tem outras razões de risco. A diretriz conjunta ACG/CAG sugere endoscopia para quem tem **60 anos ou mais** com dispepsia, e lembra que quem passou a infância num país de alto risco para câncer gástrico ou tem história familiar pode ser investigado mais cedo — o que inclui boa parte da população brasileira.
+
+**Abaixo dessa idade**, a mesma diretriz recomenda testar o *Helicobacter pylori* por método não invasivo e tratar quem for positivo; quem é negativo ou não melhora recebe um teste terapêutico com inibidor de bomba de prótons; e, se isso falhar, antidepressivo tricíclico em dose baixa ou procinético, nessa ordem. Chama-se dispepsia funcional a dor sem lesão encontrada na endoscopia — um diagnóstico positivo, não um fracasso.
+
+**Quando a causa está na caixa de remédios.** Anti-inflamatórios inibem a ciclo-oxigenase e, com ela, as prostaglandinas que mantêm o muco e o bicarbonato da mucosa. O resultado é lesão que pode ser silenciosa até sangrar. Perguntar por anti-inflamatório não é perguntar por "remédio para dor": é perguntar por diclofenaco, ibuprofeno, nimesulida, cetoprofeno, aquele comprimido do vizinho e a injeção da farmácia. Veja [[Ibuprofeno]]. Quem precisa manter o anti-inflamatório e tem risco de úlcera precisa de proteção; quem pode trocar por paracetamol ou dipirona já resolveu a causa.
+
+**O sangramento.** Fezes pretas e pastosas com cheiro forte (melena), vômito com sangue ou com borra de café, tontura ao levantar e palidez indicam hemorragia digestiva alta. Isso não se investiga pelo ambulatório: é emergência, mesmo que a pessoa esteja andando e conversando. Melena sem anemia conhecida, em quem usa anti-inflamatório, é a combinação clássica.
+
+**Refluxo.** Queimação que sobe atrás do esterno, piora deitado e depois de comer muito, e melhora com antiácido. O diagnóstico é clínico, o tratamento começa por medidas e inibidor de bomba, e a endoscopia entra quando há alarme, idade de risco ou falha. Remédio contínuo sem revisão por anos não é tratamento: é hábito.
+
+**A melhora inicial não tranquiliza.** Baixar o ácido alivia também a dor de uma lesão maligna. Alguém com alarme que melhorou com omeprazol continua precisando de endoscopia — essa é a armadilha que mais atrasa diagnóstico nessa queixa.
+
+Fontes: [Vakil e colaboradores, 2006](https://doi.org/10.1053/j.gastro.2006.04.029), para o valor limitado dos sinais de alarme; [diretriz ACG/CAG de dispepsia, Moayyedi e colaboradores, 2017](https://doi.org/10.1038/ajg.2017.154), para a idade de corte, o testar-e-tratar e a ordem dos tratamentos. Os artigos foram lidos pelo resumo. A fisiopatologia da lesão por anti-inflamatório, o quadro da cólica biliar e o da hemorragia digestiva alta são conteúdo corrente, sem trecho conferido.
