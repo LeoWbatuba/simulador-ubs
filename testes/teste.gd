@@ -267,6 +267,7 @@ func _rodar() -> void:
 	_sorteio()
 	jogo.agenda.visitas = [["marlene", "07:30"], ["lourdes", "07:50"], ["valdir", "13:30"]].map(func(x: Array) -> Dictionary: # o resto do teste precisa de uma ordem conhecida
 		return {"id": x[0], "data": jogo.agenda.hoje, "hora": Agenda.minutos(x[1]), "consulta": 1, "feita": false})
+	jogo.agenda.urgencias.ultima = jogo.agenda.hoje # ninguém passa mal no meio das outras conferências: as urgências têm a sua, em _urgencias()
 	await quadros(30)
 	confere("o jogo começa na UBS fechada", jogo.sala.fora() and not jogo.agenda.aberta and jogo.agenda.esperando().is_empty())
 	jogo.aviso = 60.0 # a foto pode demorar, e o aviso não pode sumir antes do Esc
@@ -413,6 +414,7 @@ func _rodar() -> void:
 	_versoes()
 	_por_conta_propria()
 	await _voltas_tardias()
+	await _urgencias()
 	await _modo_desenvolvedor()
 	await _duas_vozes()
 	limpar()
@@ -3119,3 +3121,170 @@ func tecla(qual: Key, com_shift := false) -> void:
 	e.pressed = true
 	root.push_input(e)
 	await quadros(2)
+
+func correr(u: Urgencia, segundos: float) -> void: # o jogo chama avancar a cada quadro; de um em um segundo basta para o teste
+	for i in int(segundos):
+		u.avancar(1.0)
+
+func _urgencias() -> void: # quem passa mal na sala de espera: a batida, o corpo que responde e a devolutiva
+	var d: Dictionary = Urgencia.dados
+	jogo._fechar_painel() if jogo.painel else null
+	# os dados fecham: cada ação numa aba que existe, e cada condição falando de ação ou olhar de verdade
+	var chaves: Array = d.acoes.map(func(a: Array) -> String: return a[0])
+	var olhares: Array = d.olhares.map(func(o: Array) -> String: return o[0])
+	confere("cada ação cabe numa aba, e nenhuma tem rótulo comprido demais", d.acoes.all(func(a: Array) -> bool: return d.abas.has(a[4]) and String(a[1]).length() <= 24 and String(a[5]) != "") and d.olhares.all(func(o: Array) -> bool: return String(o[1]).length() <= 24))
+	var soltas: Array = []
+	for tipo: String in d.avaliacao:
+		for item: Dictionary in d.avaliacao[tipo]:
+			for campo: String in ["fez", "nao_fez", "viu", "viu_duas"]:
+				if item.se.has(campo) and not (chaves.has(item.se[campo]) or olhares.has(item.se[campo])):
+					soltas.append("%s/%s" % [tipo, item.se[campo]])
+			for campo2: String in ["fez_um", "nao_fez_nenhum"]:
+				for k: String in item.se.get(campo2, []):
+					if not chaves.has(k) and not olhares.has(k):
+						soltas.append("%s/%s" % [tipo, k])
+			if item.sim == "" and item.nao == "":
+				soltas.append("%s/%s sem texto" % [tipo, item.k])
+	confere("a devolutiva só cobra o que dá para fazer: %s" % str(soltas), soltas.is_empty())
+	confere("cada dupla tem duas pessoas com a mesma frase na porta", d.pessoas.values().filter(func(p: Dictionary) -> bool: return p.par == "injecao").size() == 2 and d.pessoas.values().filter(func(p: Dictionary) -> bool: return p.par == "fila").size() == 2)
+	# a anafilaxia: sem adrenalina piora, com adrenalina no músculo melhora, na veia faz mal
+	var ruim := Urgencia.new("paulo", 0.0)
+	var antes := ruim.gravidade()
+	correr(ruim, 300.0)
+	confere("sem tratamento, a anafilaxia piora", ruim.gravidade() > antes and ruim.sinais().pas < 95.0)
+	var boa := Urgencia.new("paulo", 0.0)
+	var ini := boa.pressao()
+	boa.fazer("adrenalina", {"via": "im", "dose": 0.5})
+	correr(boa, 300.0)
+	confere("adrenalina no músculo levanta a pressão em minutos: %s para %s" % [ini, boa.pressao()], boa.gravidade() < antes - 0.2 and boa.sinais().pas > 100.0 and boa.sinais().spo2 > 94.0)
+	var fraca := Urgencia.new("paulo", 0.0)
+	fraca.fazer("adrenalina", {"via": "sc", "dose": 0.5})
+	correr(fraca, 300.0)
+	confere("debaixo da pele a mesma dose faz menos e demora", fraca.gravidade() > boa.gravidade())
+	var veia := Urgencia.new("paulo", 0.0)
+	veia.fazer("adrenalina", {"via": "ev", "dose": 0.5})
+	correr(veia, 60.0)
+	confere("na veia, a adrenalina piora o quadro", veia.gravidade() > antes)
+	var so_anti := Urgencia.new("paulo", 0.0)
+	so_anti.fazer("prometazina")
+	so_anti.fazer("hidrocortisona")
+	correr(so_anti, 400.0)
+	so_anti.encerrar("liberar")
+	var r_anti := so_anti.avaliar()
+	confere("anti-histamínico e corticoide sozinhos não seguram nada", so_anti.gravidade() > antes and r_anti.nota < 0.3 and r_anti.itens.any(func(i: Dictionary) -> bool: return i.texto.contains("impressão de melhora")))
+	# a vasovagal: deitar resolve, e a adrenalina sobra
+	var bruna := Urgencia.new("bruna", 0.0)
+	correr(bruna, 20.0)
+	var pa_em_pe: float = bruna.sinais().pas
+	bruna.fazer("deitar")
+	correr(bruna, 40.0)
+	bruna.fazer("pernas")
+	correr(bruna, 120.0)
+	confere("deitada com as pernas altas, a vasovagal passa sozinha", bruna.gravidade() < 0.2 and bruna.sinais().pas > pa_em_pe + 15.0 and bruna.sinais().fc > 60.0)
+	bruna.encerrar("liberar")
+	confere("e o fim certo dela é observar e liberar", bruna.avaliar().nota > 0.7)
+	# a hipoglicemia: a fita, o açúcar, e quem não engole
+	var antenor := Urgencia.new("antenor", 0.0)
+	confere("a fita de quem tomou glibenclamida em jejum marca pouco", antenor.ver("glicemia").contains("4") and antenor.monitor.has("Glic.") and antenor.engole())
+	antenor.fazer("acucar30")
+	correr(antenor, 60.0)
+	correr(antenor, 900.0)
+	confere("trinta gramas de açúcar sobem a glicemia em quinze minutos: %d" % roundi(antenor.glicemia), antenor.glicemia > 55.0 and antenor.glicemia < 110.0)
+	antenor.ver("glicemia")
+	antenor.encerrar("hospital")
+	var r_ant := antenor.avaliar()
+	confere("medir, tratar, medir de novo e mandar ao hospital dá nota cheia", r_ant.nota > 0.8 and r_ant.fim.contains("ambulância"))
+	var solto := Urgencia.new("antenor", 0.0)
+	solto.glicemia = 24.0
+	confere("abaixo de trinta ninguém engole", not solto.engole() and not solto.acordado())
+	solto.fazer("acucar15")
+	correr(solto, 60.0)
+	solto.encerrar("observar")
+	confere("dar água com açúcar a quem não engole vira engasgo, e a devolutiva fala disso", solto.engasgou and solto.avaliar().itens.any(func(i: Dictionary) -> bool: return i.texto.contains("pulmão")))
+	# o derrame: nada pela boca, SAMU com a hora
+	var celeste := Urgencia.new("celeste", 0.0)
+	confere("no derrame a fita é normal e o exame é que aponta", celeste.ver("glicemia").contains("112") and celeste.olhar("neuro").contains("direito"))
+	celeste.ver("neuro")
+	celeste.fazer("samu", {"suspeita": "avc"})
+	correr(celeste, 70.0)
+	confere("sem a hora em que foi vista bem, a central cobra antes de mandar a equipe", celeste.samu_pediu == "hora" and celeste.samu_em > 14.0 * 60.0)
+	var outra := Urgencia.new("celeste", 0.0)
+	outra.ver("historia")
+	outra.ver("neuro")
+	outra.ver("glicemia")
+	outra.fazer("samu", {"suspeita": "avc"})
+	correr(outra, 70.0)
+	correr(outra, 900.0)
+	outra.encerrar("hospital")
+	var r_avc := outra.avaliar()
+	confere("com a hora, o SAMU sai na hora e a nota fecha", outra.samu_pediu == "" and r_avc.nota > 0.8)
+	var errada := Urgencia.new("celeste", 0.0)
+	errada.ver("neuro")
+	errada.fazer("captopril")
+	errada.fazer("aas")
+	correr(errada, 80.0)
+	errada.encerrar("liberar")
+	var r_err := errada.avaliar()
+	confere("baixar a pressão e dar AAS pela boca no derrame aparecem como erro", errada.engasgou and r_err.nota < 0.4 and r_err.itens.filter(func(i: Dictionary) -> bool: return not i.bom).size() >= 4)
+	# a tela: a batida na porta, a sala e a devolutiva
+	var a := _outra_agenda("urgencia")
+	a.visitas = [{"id": "marlene", "data": a.hoje, "hora": 450.0, "consulta": 1, "feita": false}]
+	a.minuto = 500.0
+	var f := a.chamar("marlene")
+	jogo.ficha = f
+	jogo.agenda.urgencias.quem = "paulo"
+	var vinculo := f.vinculo
+	jogo._bater_na_porta("paulo")
+	await quadros(2)
+	var batida: Painel = jogo.painel
+	confere("a técnica bate à porta e dá para perguntar uma coisa", batida != null and batida.quem == "paulo" and botao("Vou agora") != null and botao("Está acordado?") != null)
+	await apertar("Está acordado?")
+	await quadros(2)
+	confere("perguntar custa segundos e tira a pergunta da tela", batida.atraso > 0.0 and botao("Está acordado?") == null and botao("Vou agora") != null)
+	await apertar("Vou agora")
+	await quadros(2)
+	await apertar("Sair sem dizer nada")
+	await quadros(60)
+	confere("sair calado custa vínculo de quem ficou na sala", f.vinculo < vinculo)
+	confere("e a sala de enfermagem abre com quem passou mal", jogo.painel != null and jogo.painel.urgencia != null and jogo.painel.urgencia.id == "paulo" and jogo.painel.urgencia.atraso > 0.0)
+	var p: Painel = jogo.painel
+	await foto("u1_sala")
+	confere("os botões cabem no painel", p.find_children("*", "Button", true, false).all(func(b: Button) -> bool: return b.position.x + b.size.x <= p.size.x and b.position.y + b.size.y <= p.size.y))
+	p._olhar("pressao")
+	await quadros(2)
+	confere("o monitor guarda a medida com a hora", p.urgencia.monitor.has("PA") and p.urgencia.viu("pressao"))
+	p._abrir("Destino")
+	await quadros(2)
+	p._encerrar("hospital")
+	await quadros(2)
+	confere("sem ambulância não dá para mandar ao hospital", not p.urgencia.acabou)
+	p.urgencia.fazer("samu", {"suspeita": "anafilaxia"})
+	correr(p.urgencia, 1200.0)
+	await quadros(2)
+	p._encerrar("hospital")
+	await quadros(4)
+	confere("com a ambulância na porta, a urgência termina e a devolutiva aparece", p.urgencia.acabou and jogo.agenda.urgencias.quem == "" and jogo.agenda.urgencias.feitas.has("paulo"))
+	await foto("u2_devolutiva")
+	p._linha_do_tempo()
+	await quadros(2)
+	confere("a linha do tempo mostra o que foi feito e quando", p.urgencia.linha.size() > 2)
+	p.fechar()
+	await quadros(60)
+	confere("o relógio da consulta não encurta com o tempo gasto fora", a.duracao() <= 2)
+	# o sorteio: cada um aparece uma vez antes de repetir, e não toda semana
+	var ag := _outra_agenda("sorteio")
+	var vistos := {}
+	for i in 400:
+		ag.urgencias.quem = ""
+		ag.sortear_urgencia(ag.pacientes.keys()[i % ag.pacientes.size()])
+		if ag.urgencias.quem != "":
+			vistos[ag.urgencias.quem] = true
+			if vistos.size() == d.pessoas.size():
+				break
+			ag.urgencia_feita()
+		ag.hoje = Agenda.somar(ag.hoje, 1)
+	confere("com o tempo, os quatro aparecem", vistos.size() == d.pessoas.size())
+	ag.urgencias.ultima = ag.hoje
+	ag.urgencias.quem = ""
+	ag.sortear_urgencia("marlene")
+	confere("mas não dois na mesma semana", ag.urgencias.quem == "")

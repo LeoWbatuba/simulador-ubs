@@ -10,6 +10,7 @@ const FAMA := [[80, "Nome respeitado na cidade"], [60, "Referência da região"]
 const HOSPITAL := ["Chamar o SAMU agora", "Enviar ao hospital hoje", "Psiquiatria no mesmo dia"]
 
 const ESQUECIDO := 14 # dias com um resultado grave parado até a pessoa aparecer sozinha
+const DIAS_ENTRE_URGENCIAS := 18 # ninguém passa mal na sala de espera toda semana
 
 static var tempo: Dictionary = Ficha.ler("res://dados/tempo.json") # todos os números do relógio; os horários enchem na ordem da lista
 
@@ -24,6 +25,7 @@ var prestigio := 10 # de 0 a 100
 var experiencia := {} # tema: consultas boas
 var dificuldade := "simples" # como os achados aparecem no prontuário; vale para as próximas consultas
 var verbetes: Array[String] = [] # já abertos, em qualquer consulta
+var urgencias := {"feitas": [], "ultima": "", "quem": "", "quando": -1.0, "insistiu": false} # quem já passou mal na sala de espera, e quem está passando agora
 var pacientes := {} # id: {nome, identificacao, retrato, queixa}
 var farmacia := Farmacia.new()
 var _bandeja: Array = []
@@ -182,6 +184,41 @@ func chamar_de_volta(id: String) -> void: # o agente de saúde procura quem saiu
 	salvar()
 
 # ---------- a bandeja de resultados
+# ---------- quem passa mal na sala de espera
+func sortear_urgencia(paciente: String) -> void: # na hora em que a consulta começa, decide se alguém vai passar mal no meio dela
+	if urgencias.quem != "" or paciente == "":
+		return
+	if urgencias.ultima != "" and entre(urgencias.ultima, hoje) < DIAS_ENTRE_URGENCIAS:
+		return
+	var h := absi(hash(hoje + paciente))
+	if h % 100 >= 45:
+		return
+	var todos: Array = Urgencia.dados.pessoas.keys()
+	var faltam: Array = todos.filter(func(k: String) -> bool: return not urgencias.feitas.has(k))
+	if faltam.is_empty(): # todos já apareceram uma vez: a roda recomeça
+		urgencias.feitas = []
+		faltam = todos
+	urgencias.quem = faltam[h % faltam.size()]
+	urgencias.quando = minuto + 3.0 + float(h % 5)
+	urgencias.insistiu = false
+
+func urgencia_na_hora() -> String: # quem está passando mal agora, se já é a hora
+	if urgencias.quem == "" or urgencias.quando < 0.0 or minuto < urgencias.quando:
+		return ""
+	return urgencias.quem
+
+func urgencia_depois(minutos: float) -> void: # você disse que termina a consulta primeiro
+	urgencias.quando = minuto + minutos
+	urgencias.insistiu = true
+
+func urgencia_feita() -> void:
+	if urgencias.quem != "" and not urgencias.feitas.has(urgencias.quem):
+		urgencias.feitas.append(urgencias.quem)
+	urgencias.ultima = hoje
+	urgencias.quem = ""
+	urgencias.quando = -1.0
+	urgencias.insistiu = false
+
 func bandeja() -> Array: # o que chegou e ninguém resolveu: [{id, consulta, chave, exame, vez, pedido, chega, texto, devia, volta}]; volta é o dia marcado, ou vazio
 	if _bandeja_de != hoje + atual + str(visitas.size()):
 		_bandeja_de = hoje + atual + str(visitas.size())
@@ -369,7 +406,7 @@ func salvar() -> bool:
 	var f := FileAccess.open(raiz + "/agenda.json", FileAccess.WRITE)
 	if f == null:
 		return false
-	f.store_string(JSON.stringify({"hoje": hoje, "aberta": aberta, "minuto": minuto, "atual": atual, "chamado_as": chamado_as,
+	f.store_string(JSON.stringify({"hoje": hoje, "aberta": aberta, "minuto": minuto, "atual": atual, "chamado_as": chamado_as, "urgencias": urgencias,
 		"visitas": visitas, "prestigio": prestigio, "experiencia": experiencia, "verbetes": verbetes, "dificuldade": dificuldade, "farmacia": farmacia.guardar()}, "  "))
 	return true
 
@@ -390,6 +427,7 @@ func _carregar() -> void:
 	experiencia = d.experiencia
 	verbetes.assign(d.verbetes)
 	dificuldade = d.get("dificuldade", dificuldade)
+	urgencias.merge(d.get("urgencias", {}), true)
 	farmacia.carregar(d.get("farmacia", {}))
 	farmacia.receitas = farmacia.receitas.filter(func(x: Dictionary) -> bool: return pacientes.has(x.id))
 

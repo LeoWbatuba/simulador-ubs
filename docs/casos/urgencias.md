@@ -16,7 +16,7 @@ Quem fica na sala também importa. Se a conversa estava nos pensamentos de morte
 
 Paulo trouxe receita de penicilina benzatina, do pronto atendimento, para uma amigdalite. Recebeu a injeção há dez minutos e esperava sentado.
 
-**A batida na porta:** “Doutor, o rapaz da injeção está se coçando todo e com a voz esquisita.”
+**A batida na porta:** “Vem aqui depressa. Quem tomou a injeção agora pouco está passando mal, tonto e com muito suor.”
 
 | Achado | Valor |
 | --- | --- |
@@ -80,7 +80,7 @@ Pressão baixa após injeção não separa os dois quadros. O que separa é a pe
 
 Seu Antenor tem diabetes tipo 2 e toma glibenclamida 5 mg, um comprimido antes do café e um antes do jantar. Hoje tomou o da manhã e veio em jejum para colher sangue. A coleta atrasou.
 
-**A batida na porta:** “Doutor, tem um senhor na fila do sangue falando enrolado. Estão dizendo que bebeu.”
+**A batida na porta:** “Vem aqui depressa. Tem um senhor na fila da coleta falando enrolado. Estão dizendo que bebeu.”
 
 | Achado | Valor |
 | --- | --- |
@@ -143,14 +143,33 @@ O segundo conserto é da unidade: marcar diabéticos no começo da fila e rever 
 
 Em outro dia, Dona Celeste, 72 anos, também fala enrolado na fila. A glicemia é de 112 mg/dL, a boca está torta e o braço direito cai. É suspeita de AVC: SAMU na hora, com o horário em que foi vista bem pela última vez. A frase da técnica deve ser quase a mesma. Quem decide é a fita e o exame.
 
+## Como isso virou jogo
+
+A urgência começa no meio de uma consulta. A técnica abre a porta e diz uma frase com um dado, sem diagnóstico, e as duas frases de cada dupla são quase iguais. Dá para fazer uma pergunta, que custa segundos, ou terminar a consulta primeiro, que custa minutos e faz a técnica voltar à porta. Antes de sair, você escolhe o que dizer a quem ficou na sala, e sair calado custa vínculo, mais ainda se a conversa estava nos pensamentos de morte.
+
+Na sala de enfermagem, o tempo é contado em segundos e corre mais rápido quando há mão ocupada. São dois pares de mãos, o seu e o da técnica, e cada coisa leva o tempo que leva: a adrenalina, quarenta segundos; pegar uma veia, setenta. Olhar também gasta tempo. O monitor só mostra o que foi medido, com a hora da medida, e o oxímetro, uma vez no dedo, passa a mostrar sozinho a saturação e a frequência.
+
+O corpo responde ao que se faz. Na anafilaxia, a gravidade começa em 0,55, sobe 0,06 a cada minuto que você demorou a chegar e 0,04 por minuto sem tratamento; a adrenalina no músculo começa a agir em um minuto e desce a gravidade com meia-vida de dois minutos e meio, a subcutânea faz metade disso e demora o triplo, e a endovenosa piora. A pressão sistólica sai de 124 menos 50 vezes a gravidade, e nesses números o quadro de apresentação dá 88/51 mmHg, 123 bpm, 91% e 28 irpm, que é o da tabela acima. Na hipoglicemia, a glicemia cai 0,35 mg/dL por minuto, cada grama de açúcar pela boca sobe cerca de 1,35 mg/dL com meia-vida de nove minutos, o pão demora quase três vezes mais e a glicose na veia sobe em dois minutos. Abaixo de 30 mg/dL ninguém engole, e o que for oferecido pela boca engasga e aparece na devolutiva.
+
+A devolutiva no fim não é uma nota em números: é uma lista do que você fez e do que faltou, com o motivo de cada um, e uma linha do tempo minuto a minuto. O desfecho tem três versões, da melhor à pior, e nenhuma delas é a morte.
+
+Os quatro aparecem de vez em quando, nunca dois em menos de dezoito dias, e cada um aparece uma vez antes de qualquer repetição. O modo desenvolvedor (F2, em “Dia e números”) chama qualquer um deles na hora.
+
 ## O que falta conferir aqui
 
-- Se a pessoa com muita falta de ar pode ficar sentada, em vez de deitada. As fontes abertas só falam em deitar.
+- Se a pessoa com muita falta de ar pode ficar sentada, em vez de deitada. O [protocolo de Curitiba](https://saude.curitiba.pr.gov.br/images/APS/Enfermagem/Anafilaxia%20UMS%20-%20Adulto%2007.03.2023%20-%20V1_Template%20novo.pdf) diz apenas “deitar o usuário e elevar os membros inferiores”. Há uma carta de 2003 no Journal of Allergy and Clinical Immunology chamada “Fatal posture in anaphylactic shock” ([PubMed](https://pubmed.ncbi.nlm.nih.gov/12897756/), [DOI](https://doi.org/10.1067/mai.2003.1614)), cujo texto não consegui ler; pelo título, a posição não é detalhe. No jogo, sentar baixa a pressão e deitar com as pernas altas a sobe, e nenhuma das duas é cobrada na devolutiva.
+- Se a frequência com que isso aparece no jogo faz sentido para uma UBS de verdade.
 - Se a enfermagem da UBS pode aplicar a adrenalina antes da ordem médica. Depende do protocolo local.
 - A dose inicial da gliclazida e o ajuste pelo rim na consulta de volta.
 - A frequência real de anafilaxia por penicilina. É rara, e o jogo não deve repeti-la muito.
 
-**Inventado:** as pessoas, os números, os tempos de resposta e as falas.
+**Inventado:** as pessoas, os números, os tempos de resposta e as falas. As curvas de resposta do corpo são uma simplificação feita para o jogo: a direção vem das fontes, o formato não.
+
+## As fontes do derrame
+
+O que Dona Celeste precisa, e o que não se deve fazer com ela, está na [Linha de Cuidado do AVC no adulto](https://sis.unileao.edu.br/uploads/3/BIBLIOTECA-DIGITAL/Linha_de_Cuidado_do_Acidente_Vascular_Cerebral__AVC__no_adulto.pdf), do Ministério da Saúde, e no [protocolo de Sorocaba](https://saude.sorocaba.sp.gov.br/wp-content/uploads/2024/01/Protocolo-Acidente-Vascular-Encefalico.pdf), de 2024. Os dois mandam checar a glicemia capilar logo, porque “hipoglicemia pode causar sinais focais e simular um AVE”, e contam o relógio pelo “último momento em que o paciente foi visto sem sintomas”, e não pela hora da chegada. O oxigênio entra se a saturação for menor que 94%, a cabeceira fica a 0°, a dieta fica suspensa “até avaliação da capacidade adequada de deglutição”, e a pressão não se reduz, exceto acima de 220 mmHg de sistólica. Sorocaba ainda escreve, em nota: “Não administrar Aspirina”. Por isso, no jogo, baixar a pressão, dar AAS ou oferecer água com açúcar a ela contam como erro.
+
+Que a adrenalina intramuscular continua sendo a primeira linha da anafilaxia está na [orientação de 2020 da World Allergy Organization](https://doi.org/10.1016/j.waojou.2020.100472), encontrada pelo PubMed.
 
 ---
 

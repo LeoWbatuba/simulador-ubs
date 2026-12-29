@@ -44,7 +44,7 @@ Leia [Formato e regras dos casos](formato-e-regras.md) antes de escrever ou prog
 | [Os exames que demoram](exames.md) | O que chega à bandeja, o que se devia fazer com cada resultado e as faixas de referência | Sim |
 | [Quem volta meses depois](voltas-tardias.md) | Quinze voltas tardias: dez por algo que se fez ou faltou, cinco não | Sim |
 | [Receitas](receitas.md) | O rascunho: a folha esperada de 15 pacientes | Em parte |
-| [Urgências](urgencias.md) | Anafilaxia e hipoglicemia, cada uma com um caso parecido | Não |
+| [Urgências](urgencias.md) | Anafilaxia e hipoglicemia, cada uma com um caso parecido | Sim, em `dados/urgencias.json` |
 | [Família](familia.md) | Lourdes, Cláudia, Taís e Vinícius | Não |
 | [Ausculta](ausculta.md) | Quem tem achado, quem é normal e como avaliar | Sim, pelos arquivos próprios |
 

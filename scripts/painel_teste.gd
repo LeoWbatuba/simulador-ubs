@@ -200,6 +200,12 @@ func _dia() -> void:
 		_acao(a[0], Rect2(12, y, 250, 28), a[1], a[2])
 		y += 32
 	rotulo("Quem faltar num dia pulado vem no dia de chegada.", Vector2(14, y + 4), 250).add_theme_color_override("font_color", APAGADO)
+	_titulo("Alguém passa mal na sala de espera", Vector2(14, y + 30))
+	y += 52
+	for id: String in Urgencia.dados.pessoas:
+		var p: Dictionary = Urgencia.dados.pessoas[id]
+		_acao("%s, %s" % [p.nome, p.quem], Rect2(12, y, 250, 26), "urgencia", id)
+		y += 30
 	_titulo("Números", Vector2(292, 70))
 	y = 92
 	_passo("Prestígio", str(agenda.prestigio), "prestigio", [-10, 10], y)

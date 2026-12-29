@@ -119,8 +119,8 @@ def costas(p,passo=0,sentado=False,um_braco=False): # um_braco: deitado de lado,
 def braco(p,angulo,cot=0): # de lado, preso no ombro; o cotovelo dobra um pouco e mais quando o braço vai à frente; cot: quanto a mais ele fica dobrado
     a=math.radians(angulo); f=a+math.radians(10+cot+max(angulo,0)*.7); o=(46,80); c=(o[0]+27*math.sin(a),o[1]+27*math.cos(a)); m=(c[0]+26*math.sin(f),c[1]+26*math.cos(f))
     t=T(); mao=(m[0]+5*math.sin(f),m[1]+5*math.cos(f)); t.E(mao[0]-5,mao[1]-6,mao[0]+5,mao[1]+6,'s')
-    membro(t,o,c,7.5,6.8,'b','bd','bl'); t.E(o[0]-7,o[1]-8,o[0]+7,o[1]+6,'b'); t.E(c[0]-6.5,c[1]-6.5,c[0]+6.5,c[1]+6.5,'b'); membro(t,c,m,6.6,5.4,*(('s','sh','sl') if p.get('roupa')=='avental' else ('b','bd','bl')))
-    if p.get('roupa')=='avental': membro(t,o,corta(o,c,1.02),7.6,7.6,'b','bd','bl'); return t
+    membro(t,o,c,7.5,6.8,'b','bd','bl'); t.E(o[0]-7,o[1]-8,o[0]+7,o[1]+6,'b'); t.E(c[0]-6.5,c[1]-6.5,c[0]+6.5,c[1]+6.5,'b'); nu=p.get('roupa')=='avental' or p.get('bracos_nus'); membro(t,c,m,6.6,5.4,*(('s','sh','sl') if nu else ('b','bd','bl')))
+    if nu: t.E(c[0]-6.5,c[1]-6.5,c[0]+6.5,c[1]+6.5,'s') if p.get('bracos_nus') else None; membro(t,o,corta(o,c,.86 if p.get('bracos_nus') else 1.02),7.6,7.6,'b','bd','bl'); return t
     n=(math.cos(f),-math.sin(f)); t.L([(m[0]-5*n[0],m[1]-5*n[1]),(m[0]+5*n[0],m[1]+5*n[1])],'bo'); return t
 def membro(t,a,b,ra,rb,cor,sombra,luz=None): # uma peça comprida que afina: sombra atrás, luz na frente
     d=math.hypot(b[0]-a[0],b[1]-a[1]) or 1; n=((b[1]-a[1])/d,-(b[0]-a[0])/d); g=lambda q,r: (q[0]+n[0]*r,q[1]+n[1]*r)

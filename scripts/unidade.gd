@@ -24,7 +24,7 @@ const LUGARES_POR_FILEIRA := 5
 const MALHA := 0.15
 const AVISOS := {
 	"Consultório 2": "Trancado. Ainda não há ninguém atendendo aqui.",
-	"Enfermagem": "A sala de enfermagem ainda está em montagem.",
+	"Enfermagem": "A técnica está lá dentro, repondo o material do carrinho.",
 	"Vacinas": "A sala de vacinas ainda está em montagem.",
 	"Banheiro": "Ocupado.",
 }

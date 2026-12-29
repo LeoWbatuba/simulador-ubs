@@ -46,6 +46,8 @@ var guia: GuiaDaFarmacia # o próximo passo e o que há na sacola
 var cortina: Panel
 var r_cortina: Label
 var em_transicao := false
+var _fala_da_saida := "" # o que você disse a quem ficou na sala antes de correr para a urgência
+var _urgencia_atual: Urgencia # quem está passando mal agora; continua de onde parou se você sair da sala
 var em_vista := ""
 var _avisou_da_farmacia := false
 var relogio_parado := false # só no modo desenvolvedor
@@ -281,6 +283,67 @@ func sentar_os_dois() -> void: # de uma vez, sem andar
 	sala.porta_aberta = false
 	aguardando = false
 
+# ---------- quem passa mal na sala de espera
+func _bater_na_porta(quem: String) -> void:
+	agenda.urgencias.quando = -1.0 # ninguém bate duas vezes enquanto você decide
+	var p: Painel = load("res://scripts/painel_batida.gd").new()
+	p.quem = quem
+	p.insistiu = agenda.urgencias.insistiu
+	p.decidiu.connect(_depois_da_batida.bind(quem))
+	_abrir(p)
+	_tocar("batida")
+
+func _depois_da_batida(agora: bool, atraso: float, fala: String, vinculo: int, quem: String) -> void:
+	if ficha:
+		ficha.vinculo += vinculo
+	_fala_da_saida = fala
+	if agora:
+		call_deferred("_ir_para_a_urgencia", quem, atraso)
+	else:
+		agenda.urgencia_depois(5.0)
+
+func _ir_para_a_urgencia(quem: String, atraso: float) -> void:
+	if painel:
+		_fechar_painel()
+	if _urgencia_atual == null or _urgencia_atual.id != quem or _urgencia_atual.acabou:
+		_urgencia_atual = Urgencia.new(quem, atraso)
+	var u := _urgencia_atual
+	var p: Painel = load("res://scripts/painel_urgencia.gd").new()
+	p.urgencia = u
+	p.agenda = agenda
+	p.terminou.connect(_fim_da_urgencia.bind(u))
+	p.fechado.connect(_voltar_da_urgencia.bind(u))
+	_transicao("Sala de enfermagem", func() -> void: _abrir(p))
+
+func _fim_da_urgencia(resultado: Dictionary, u: Urgencia) -> void:
+	agenda.prestigio = clampi(agenda.prestigio + int(roundf(lerpf(-4.0, 5.0, float(resultado.nota)))), 0, 100)
+	agenda.experiencia["Urgência"] = int(agenda.experiencia.get("Urgência", 0)) + (1 if float(resultado.nota) >= 0.6 else 0)
+	agenda.urgencia_feita()
+	_gastar_o_tempo_da_urgencia(u)
+
+func _gastar_o_tempo_da_urgencia(u: Urgencia) -> void: # o relógio da UBS anda, mas a consulta parada não encurta por isso
+	var minutos: float = (u.t - u.contado) / 60.0
+	u.contado = u.t
+	agenda.minuto += minutos
+	if agenda.atual != "":
+		agenda.chamado_as += minutos
+
+func _voltar_da_urgencia(u: Urgencia) -> void:
+	_gastar_o_tempo_da_urgencia(u)
+	if not u.acabou: # você saiu da sala no meio: a técnica continua e logo chama de novo
+		agenda.urgencia_depois(2.0)
+	if agenda.atual == "" or ficha == null:
+		return
+	_transicao("De volta ao consultório", func() -> void:
+		avisar(ficha.caso.nome, _fala_de_volta()), 0.8)
+
+func _fala_de_volta() -> String:
+	if _fala_da_saida.begins_with("Você explicou"):
+		return "Tudo bem lá? A moça da recepção ficou aqui comigo."
+	if _fala_da_saida.begins_with("Você disse"):
+		return "Demorou um pouco. Achei que a gente ia ter que remarcar."
+	return "Fiquei aqui sem saber o que estava acontecendo. Achei que a consulta tinha acabado."
+
 func avisar(quem: String, texto: String) -> void:
 	nome_fala.text = quem
 	texto_fala.text = texto
@@ -337,6 +400,7 @@ func chamar(id: String) -> void:
 	if f == null:
 		return
 	_receber(f)
+	agenda.sortear_urgencia(id) # alguém pode passar mal na sala de espera no meio desta consulta
 	recado.hide()
 	aguardando = true
 	sala.porta_aberta = true
@@ -466,6 +530,13 @@ func _testar(acao: String, valor: Variant) -> void:
 		"examinar": TesteRapido.examinar_tudo(ficha)
 		"escrever": TesteRapido.escrever_tudo(ficha)
 		"relogio": relogio_parado = not relogio_parado
+		"urgencia":
+			_fechar_painel()
+			_urgencia_atual = null
+			agenda.urgencias.quem = valor
+			agenda.urgencias.quando = -1.0
+			_ir_para_a_urgencia(valor, 0.0)
+			return
 		"prestigio": agenda.prestigio = clampi(agenda.prestigio + int(valor), 0, 100)
 		"vinculo": ficha.vinculo += int(valor)
 		"dominio": agenda.experiencia[valor[0]] = clampi(int(agenda.experiencia.get(valor[0], 0)) + int(valor[1]), 0, int(Agenda.tempo.consultas_boas_para_dominar))
@@ -498,6 +569,8 @@ func _physics_process(delta: float) -> void:
 	if not parado:
 		agenda.correr(delta, ficha.caso.tema if ficha and agenda.atual != "" else "")
 		_pressionar()
+		if agenda.atual != "" and painel == null and not _fora_da_cadeira() and sala.sentado and agenda.urgencia_na_hora() != "":
+			_bater_na_porta(agenda.urgencias.quem)
 	relogio.visible = painel == null
 	guia.visible = not _ocupado() and not aguardando and not _fora_da_cadeira() # ali embaixo já há um atalho
 	guia.ocupado = recado.visible

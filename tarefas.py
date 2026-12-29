@@ -82,6 +82,7 @@ def testar(pasta=None):
 
 def dados():
     python("gerador/curtas.py")
+    python("gerador/urgencias.py")
     python("gerador/caminhos.py")
 
 
