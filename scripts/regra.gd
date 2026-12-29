@@ -20,6 +20,7 @@ static func vale(q: Dictionary, conduta: Dictionary, perguntas: Array) -> bool:
 			"usa": ok = _algum(q[chave], conduta.usando) # receitado agora ou mantido do que já tomava
 			"nao_usa": ok = not _algum(q[chave], conduta.usando)
 			"acao": ok = q[chave].keys().all(func(x: String) -> bool: return conduta.get("em_uso", {}).get(x, "Manter") in q[chave][x])
+			"pressao_certa": ok = conduta.get("pressao_certa", false) == q[chave]
 			"examinou": ok = _algum(q[chave], conduta.examinou)
 			"retorno_max": ok = conduta.get("retorno", 0) > 0 and conduta.retorno <= q[chave]
 			"mexeu": ok = _lista(q[chave]).all(func(x: String) -> bool: return _mexeu(x, conduta))

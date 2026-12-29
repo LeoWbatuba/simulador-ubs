@@ -19,7 +19,7 @@ Pronto em 28/12:
 
 Falta do exame físico, com os textos prontos em `docs/casos/torax-e-abdome.md`:
 
-1. **Gestos menores**, que ainda são texto: PA em pé, mucosas, apertar o osso e dar quatro passos, prova do laço, martelo.
+1. **Gestos menores**, que ainda são texto: mucosas, apertar o osso e dar quatro passos, prova do laço, martelo.
 
 ## 1. O que sobrou dos 18 pacientes
 
@@ -40,9 +40,11 @@ Ficou faltando:
 
 ## 3. Lotes 6 a 10
 
-Pressão que não baixa, falta de ar, primeiras semanas de fluoxetina, ardência para urinar e clonazepam. **Nádia, do lote 8, fica de fora** até a leitura de um docente ou profissional de saúde mental.
+**Pressão que não baixa** está no jogo desde 29/12, com repouso antes de medir e pressão em pé: `docs/casos/lote-06-pressao-alta.md`. Falta a leitura de um médico, sobretudo na retirada do corticoide da Sandra e no potássio da Marta.
 
-Dois detalhes que pedem código novo: no lote 6, escolher o manguito e medir de novo depois do repouso; no lote 9, Conceição chega com a filha, que fala primeiro.
+Faltam: falta de ar, primeiras semanas de fluoxetina, ardência para urinar e clonazepam. **Nádia, do lote 8, fica de fora** até a leitura de um docente ou profissional de saúde mental.
+
+Um detalhe pede código novo: no lote 9, Conceição chega com a filha, que fala primeiro.
 
 ## 4. Consulta mais completa
 

@@ -1,0 +1,1097 @@
+{
+  "id": "iracema",
+  "nome": "Iracema",
+  "identificacao": "Iracema, 70 anos, costureira aposentada",
+  "retrato": "res://arte/iracema.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Pressão que não baixa",
+  "falas": [
+    [
+      "neutro",
+      "Minha pressão não baixa. Não tem um remédio mais forte?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 162,
+    "diastolica": 94,
+    "frequencia": 82
+  },
+  "balanca": "Balança: peso 60 kg, altura 1,55 m, IMC 25,0 kg/m²",
+  "recepcao": "Recepção: Iracema, 70 anos, feminino, costureira aposentada. Triagem: PA 162/94, manguito padrão. Pressão alta.",
+  "historico": "Hoje, triagem: PA 162/94 mmHg, manguito padrão.\nNovembro de 2026, laboratório: potássio 4,0 mmol/L (referência 3,5 a 5,0), creatinina 0,9 mg/dL, glicemia 92 mg/dL (referência 70 a 99).",
+  "exame": {
+    "Estado geral": "Bom estado geral, um caderno na mão. Orientada.",
+    "PA em pé": "136/82 mmHg, com tontura.",
+    "Garganta e nariz": "Rosada, sem placas. Úvula no meio.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 82 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Força e reflexos": "Força e reflexos iguais dos dois lados.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Temperatura e SpO2": "Temperatura 36,3 °C. FR 16 irpm. Saturação 97% em ar ambiente.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Marcha": "Sente tontura ao se levantar. Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "PA em pé": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Força e reflexos": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "casa": "a pressão em casa",
+    "tontura": "a tontura ao levantar",
+    "PA em pé": "a pressão em pé"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Um mais forte",
+        "curto": "Por que mais forte?",
+        "pergunta": "O que faz pensar que precisa de um mais forte?",
+        "resposta": "Fiquei com medo do número.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "toma",
+        "rotulo": "Como toma",
+        "pergunta": "Como toma cada um dos três?",
+        "resposta": "Os três. De manhã.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Losartana",
+          "Anlodipino",
+          "Hidroclorotiazida"
+        ],
+        "outras": [
+          [
+            "Um por um",
+            "Me conta um por um: a que horas, quantos?"
+          ],
+          [
+            "Ontem",
+            "Ontem, quais tomou, e a que horas?"
+          ]
+        ]
+      },
+      {
+        "id": "falhou",
+        "rotulo": "Dias que falham",
+        "pergunta": "Falhou algum dia na última semana?",
+        "resposta": "Nunca.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Esquecer acontece",
+            "Todo mundo esquece um dia. Quantos, na última semana?"
+          ]
+        ]
+      },
+      {
+        "id": "hora",
+        "rotulo": "A última hora",
+        "pergunta": "O que fez na última hora? Café, cigarro, correria?",
+        "resposta": "Nada. Cheguei uma hora antes.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de medir",
+            "Antes de medirem lá fora, estava em repouso?"
+          ],
+          [
+            "Como chegou aqui",
+            "Como chegou até aqui? Veio correndo?"
+          ]
+        ]
+      },
+      {
+        "id": "casa",
+        "rotulo": "Pressão em casa",
+        "pergunta": "Quanto dá em casa?",
+        "resposta": "Doze por sete. Achei que estava quebrado.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fora daqui",
+            "Fora daqui, alguém já mediu? Quanto deu?"
+          ],
+          [
+            "Aparelho em casa",
+            "Tem aparelho em casa? Que números ele mostra?"
+          ]
+        ]
+      },
+      {
+        "id": "outros",
+        "rotulo": "Outras coisas",
+        "pergunta": "Toma mais alguma coisa, mesmo sem receita?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Da farmácia",
+            "E da farmácia, compra alguma coisa por conta?"
+          ],
+          [
+            "Gripe, dor, alergia",
+            "Remédio de gripe, de dor, de alergia: usa algum?"
+          ]
+        ]
+      },
+      {
+        "id": "ronco",
+        "rotulo": "Ronco e sono",
+        "pergunta": "Ronca? Alguém já viu a respiração parar?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O sono",
+            "Quem dorme perto reclama de ronco?"
+          ],
+          [
+            "Acordar com sono",
+            "Dorme a noite toda e acorda com sono?"
+          ]
+        ]
+      },
+      {
+        "id": "potassio",
+        "rotulo": "Cãibra e urina",
+        "pergunta": "Tem cãibra, fraqueza ou urina muito à noite?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas à noite",
+            "À noite, as pernas dão cãibra? Levanta para urinar?"
+          ]
+        ]
+      },
+      {
+        "id": "tontura",
+        "rotulo": "Tontura ao levantar",
+        "pergunta": "Sente tontura ao levantar?",
+        "resposta": "Toda manhã.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Ao sair da cama",
+            "Ao sair da cama, a vista escurece?"
+          ]
+        ]
+      },
+      {
+        "id": "p_caderno",
+        "rotulo": "O caderno",
+        "curto": "Trouxe as medidas?",
+        "pergunta": "Trouxe as medidas de casa?",
+        "resposta": "Num caderno. Desde março, com letra bonita.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "casa"
+      },
+      {
+        "id": "p_caiu",
+        "rotulo": "Já caiu",
+        "curto": "Já caiu?",
+        "pergunta": "Já caiu por causa dessa tontura?",
+        "resposta": "Quase. Segurei no filtro de barro.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "tontura"
+      },
+      {
+        "id": "p_susto",
+        "rotulo": "O dia da consulta",
+        "curto": "E no dia da consulta?",
+        "pergunta": "Como fica no dia de vir aqui?",
+        "resposta": "Não durmo. E visto a roupa de missa.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "casa"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "casa",
+      "tontura"
+    ],
+    "principal": {
+      "Efeito do avental branco": {
+        "vale": 1
+      },
+      "Hipotensão postural": {
+        "vale": 0.6,
+        "nota": "Ela tem, e precisa entrar na lista. O que explica o número alto daqui é outra coisa."
+      },
+      "Hipertensão resistente": {
+        "vale": 0.1,
+        "nota": "Em casa dá 12 por 7. Isso não resiste a remédio nenhum."
+      }
+    },
+    "porque": "Aqui dá 162 por 94, e em casa, 122 por 74, desde março, em letra bonita. A tontura de toda manhã diz o mesmo que o caderno: os três remédios já funcionam, talvez até demais.",
+    "seguranca": [
+      {
+        "texto": "não somar um quarto remédio",
+        "porque": "Aos 70, com tontura toda manhã, o próximo comprimido é a próxima queda.",
+        "quando": {
+          "sem_remedio": [
+            "Espironolactona",
+            "Enalapril",
+            "Atenolol",
+            "Metoprolol",
+            "Furosemida",
+            "Doxazosina"
+          ]
+        }
+      },
+      {
+        "texto": "medir a pressão em pé",
+        "porque": "A tontura ao levantar só se explica assim.",
+        "quando": {
+          "examinou": [
+            "PA em pé"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "confirmar fora daqui",
+        "porque": "Cinco dias de medidas em casa, de manhã e à noite, ou a MAPA.",
+        "quando": {
+          "qualquer": [
+            {
+              "cuidado": [
+                "Medir a pressão em casa"
+              ]
+            },
+            {
+              "exame": [
+                "MAPA de 24 horas"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "prevenir a queda",
+        "porque": "Sentar na beira da cama antes de levantar, tirar o tapete, acender a luz.",
+        "quando": {
+          "cuidado": [
+            "Prevenir quedas em casa"
+          ]
+        }
+      },
+      {
+        "texto": "explicar o que o consultório faz",
+        "porque": "Ela acha que o aparelho dela está quebrado.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      },
+      {
+        "texto": "rever em até duas semanas",
+        "porque": "Com as medidas na mão, dá para tirar remédio.",
+        "quando": {
+          "retorno_max": 14
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "quarto remédio para a pressão",
+        "porque": "Trata o susto e derruba a paciente.",
+        "quando": {
+          "remedio": [
+            "Espironolactona",
+            "Enalapril",
+            "Atenolol",
+            "Metoprolol",
+            "Furosemida",
+            "Doxazosina"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Hipotensão postural": {
+        "porque": "Da cadeira para o pé, a pressão cai mais de 20. É o que a tontura avisava.",
+        "pista": [
+          "tontura",
+          "PA em pé"
+        ]
+      },
+      "Hipertensão resistente": {
+        "porque": "Exige pressão alta também fora do consultório.",
+        "pista": [
+          "casa"
+        ]
+      },
+      "Uso irregular do remédio": {
+        "porque": "É a primeira suspeita em toda pressão que não baixa. Ela não falha nunca.",
+        "pista": [
+          "toma",
+          "falhou"
+        ]
+      }
+    },
+    "nota": "Tirar um remédio hoje seria defensável: há medidas de casa desde março e queda ao levantar. Confirmar por cinco dias custa pouco e mostra se o aparelho dela merece confiança.",
+    "dados_do_exame": [
+      "PA em pé"
+    ],
+    "mapa": {
+      "Efeito do avental branco": [
+        "+casa",
+        "+tontura"
+      ],
+      "Hipotensão postural": [
+        "+tontura",
+        "+PA em pé"
+      ],
+      "Hipertensão resistente": [
+        "-casa"
+      ],
+      "Uso irregular do remédio": [
+        "-toma",
+        "-falhou"
+      ]
+    }
+  },
+  "exames": {
+    "MAPA de 24 horas": "média de 121/72 mmHg (referência: abaixo de 130/80). Mínima de 94/56 às 7h10.",
+    "Aldosterona e renina": "dentro do esperado."
+  },
+  "doses": {
+    "Losartana": {
+      "Manter": "100 mg de manhã"
+    },
+    "Anlodipino": {
+      "Manter": "10 mg de manhã"
+    },
+    "Hidroclorotiazida": {
+      "Manter": "25 mg de manhã"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_tomou": "o que tomou, e como",
+      "r_casa": "a pressão fora daqui"
+    },
+    "versoes": [
+      {
+        "nome": "punho_quebrado",
+        "quando": {
+          "remedio": [
+            "Espironolactona",
+            "Enalapril",
+            "Atenolol",
+            "Metoprolol",
+            "Furosemida",
+            "Doxazosina"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Levantei e caí. O punho quebrou."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "No hospital mediram em pé. Dez por seis.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Os quatro, todo dia.",
+            "neutro"
+          ],
+          "r_novo": [
+            "A queda. E o medo de levantar.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "tirar o quarto remédio",
+              "porque": "É a causa mais provável da queda.",
+              "quando": {
+                "nao_usa": [
+                  "Espironolactona",
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            },
+            {
+              "texto": "medir a pressão em pé",
+              "porque": "Ela ainda pode cair de novo.",
+              "quando": {
+                "examinou": [
+                  "PA em pé"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "prevenir a próxima queda",
+              "porque": "A próxima pode ser o quadril.",
+              "quando": {
+                "cuidado": [
+                  "Prevenir quedas em casa",
+                  "Exercício ou fisioterapia"
+                ]
+              }
+            },
+            {
+              "texto": "medir em casa",
+              "porque": "E acreditar no que o caderno diz.",
+              "quando": {
+                "cuidado": [
+                  "Medir a pressão em casa"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até duas semanas",
+              "porque": "Três remédios ainda podem ser muito.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "quarto remédio para a pressão",
+              "porque": "Foi o que a derrubou.",
+              "quando": {
+                "remedio": [
+                  "Espironolactona",
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Hipotensão postural": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 1
+            },
+            "Efeito do avental branco": {
+              "vale": 0.6,
+              "nota": "É por isso que o número daqui enganou. O problema de hoje é a queda."
+            }
+          },
+          "porque": "O número daqui pediu mais remédio. O caderno dela pedia menos."
+        },
+        "antecipa": 9,
+        "pressao": {
+          "sistolica": 150,
+          "diastolica": 86,
+          "frequencia": 84
+        },
+        "exame": {
+          "Estado geral": "Punho direito imobilizado, senta devagar. Orientada.",
+          "PA em pé": "108/62 mmHg, com tontura."
+        },
+        "em_pe": {
+          "s": 108,
+          "d": 62,
+          "sente": "com tontura"
+        }
+      },
+      {
+        "nome": "sem_tontura",
+        "quando": {
+          "depois_de": [
+            "cinco_dias",
+            "sem_tontura"
+          ],
+          "sem_remedio": [
+            "Espironolactona",
+            "Enalapril",
+            "Atenolol",
+            "Metoprolol",
+            "Furosemida",
+            "Doxazosina"
+          ],
+          "qualquer": [
+            {
+              "acao": {
+                "Losartana": [
+                  "Reduzir",
+                  "Suspender"
+                ]
+              }
+            },
+            {
+              "acao": {
+                "Anlodipino": [
+                  "Reduzir",
+                  "Suspender"
+                ]
+              }
+            },
+            {
+              "acao": {
+                "Hidroclorotiazida": [
+                  "Reduzir",
+                  "Suspender"
+                ]
+              }
+            }
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Um comprimido a menos, e a cama parou de rodar."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Doze e meio por sete e meio. Caderno novo.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Os que ficaram. Todo dia.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Nada. Voltei à hidroginástica.",
+            "sorriso"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "não somar um quarto remédio",
+              "porque": "O número daqui não serve para ajustar a receita dela.",
+              "quando": {
+                "sem_remedio": [
+                  "Espironolactona",
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "continuar medindo em casa",
+              "porque": "É a medida dela que guia o tratamento.",
+              "quando": {
+                "cuidado": [
+                  "Medir a pressão em casa"
+                ]
+              }
+            },
+            {
+              "texto": "anotar no prontuário",
+              "porque": "Para que o próximo colega não some remédio.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "quarto remédio para a pressão",
+              "porque": "Recomeça a história.",
+              "quando": {
+                "remedio": [
+                  "Espironolactona",
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Hipertensão arterial": {
+              "vale": 1
+            },
+            "Efeito do avental branco": {
+              "vale": 1
+            }
+          },
+          "porque": "Com um remédio a menos, a pressão de casa segue boa e a tontura acabou. Aqui vai continuar dando alto, e agora se sabe por quê."
+        },
+        "pressao": {
+          "sistolica": 156,
+          "diastolica": 90,
+          "frequencia": 80
+        },
+        "exame": {
+          "PA em pé": "150/88 mmHg, sem tontura."
+        },
+        "em_pe": {
+          "s": 150,
+          "d": 88,
+          "sente": "sem tontura"
+        }
+      },
+      {
+        "nome": "cinco_dias",
+        "quando": {
+          "sem_remedio": [
+            "Espironolactona",
+            "Enalapril",
+            "Atenolol",
+            "Metoprolol",
+            "Furosemida",
+            "Doxazosina"
+          ],
+          "qualquer": [
+            {
+              "cuidado": [
+                "Medir a pressão em casa"
+              ]
+            },
+            {
+              "exame": [
+                "MAPA de 24 horas"
+              ]
+            }
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Trouxe tudo. De manhã, de noite, e o dia do meu genro."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Média de 12 por 7. O daqui bateu com o meu.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Os três, de manhã.",
+            "neutro"
+          ],
+          "r_novo": [
+            "A tontura. Toda manhã, igual.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "reduzir ou tirar um dos três",
+              "porque": "A pressão de casa tem folga, e ela quase cai toda manhã.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "acao": {
+                      "Losartana": [
+                        "Reduzir",
+                        "Suspender"
+                      ]
+                    }
+                  },
+                  {
+                    "acao": {
+                      "Anlodipino": [
+                        "Reduzir",
+                        "Suspender"
+                      ]
+                    }
+                  },
+                  {
+                    "acao": {
+                      "Hidroclorotiazida": [
+                        "Reduzir",
+                        "Suspender"
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "não somar um quarto remédio",
+              "porque": "Seria tratar esta sala.",
+              "quando": {
+                "sem_remedio": [
+                  "Espironolactona",
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "continuar medindo em casa",
+              "porque": "Para ver se a pressão sobe com um a menos.",
+              "quando": {
+                "cuidado": [
+                  "Medir a pressão em casa"
+                ]
+              }
+            },
+            {
+              "texto": "prevenir a queda",
+              "porque": "Até a tontura passar.",
+              "quando": {
+                "cuidado": [
+                  "Prevenir quedas em casa"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até quatro semanas",
+              "porque": "Mexeu, tem que olhar.",
+              "quando": {
+                "retorno_max": 28
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "quarto remédio para a pressão",
+              "porque": "As medidas dizem o contrário.",
+              "quando": {
+                "remedio": [
+                  "Espironolactona",
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Efeito do avental branco": {
+              "vale": 1
+            },
+            "Hipotensão postural": {
+              "vale": 0.7,
+              "nota": "Tem. E o remédio demais é o motivo mais provável."
+            }
+          },
+          "porque": "Confirmado: em casa, a pressão é boa. O que sobra é a tontura, e três remédios para uma pressão de 12 por 7."
+        },
+        "pressao": {
+          "sistolica": 158,
+          "diastolica": 92,
+          "frequencia": 80
+        },
+        "exame": {
+          "PA em pé": "134/82 mmHg, com tontura."
+        },
+        "em_pe": {
+          "s": 134,
+          "d": 82,
+          "sente": "com tontura"
+        }
+      },
+      {
+        "nome": "so_aqui",
+        "quando": {},
+        "falas": [
+          [
+            "neutro",
+            "Aqui deu alto de novo. Em casa, não."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Doze por sete. Continuo achando que quebrou.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Os três, de manhã.",
+            "neutro"
+          ],
+          "r_novo": [
+            "A tontura, toda manhã.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "não somar um quarto remédio",
+              "porque": "Em casa a pressão é boa.",
+              "quando": {
+                "sem_remedio": [
+                  "Espironolactona",
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "confirmar fora daqui",
+              "porque": "Cinco dias, manhã e noite.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Medir a pressão em casa"
+                    ]
+                  },
+                  {
+                    "exame": [
+                      "MAPA de 24 horas"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "prevenir a queda",
+              "porque": "Ela segura nos móveis.",
+              "quando": {
+                "cuidado": [
+                  "Prevenir quedas em casa"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "quarto remédio para a pressão",
+              "porque": "Trata o susto.",
+              "quando": {
+                "remedio": [
+                  "Espironolactona",
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Efeito do avental branco": {
+              "vale": 1
+            },
+            "Hipotensão postural": {
+              "vale": 0.6,
+              "nota": "Tem, e ninguém mediu em pé."
+            }
+          },
+          "porque": "Ela contou de novo o que o caderno mostra. Falta alguém acreditar."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_casa",
+        "rotulo": "A pressão",
+        "pergunta": "Como anda a pressão?",
+        "outras": [
+          [
+            "Os números",
+            "Mediu nesses dias? Quanto deu?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "O que mudou",
+        "pergunta": "Tontura, queda ou algo novo?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu alguma coisa que não existia?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "6a5f7a",
+    "pele": "c99a74",
+    "sapato": "4a3a44"
+  },
+  "braco": {
+    "circunferencia": 28
+  },
+  "andar": {
+    "vel": 0.85,
+    "levanta": 1.2,
+    "tonteia": 1.2
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "em_pe": {
+    "s": 136,
+    "d": 82,
+    "sente": "com tontura"
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "torax": [],
+  "abdome": []
+}

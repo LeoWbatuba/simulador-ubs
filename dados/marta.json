@@ -1,0 +1,1138 @@
+{
+  "id": "marta",
+  "nome": "Marta",
+  "identificacao": "Marta, 46 anos, bibliotecária",
+  "retrato": "res://arte/marta.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Pressão que não baixa",
+  "falas": [
+    [
+      "neutro",
+      "Minha pressão não baixa. Não tem um remédio mais forte?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 166,
+    "diastolica": 100,
+    "frequencia": 74
+  },
+  "balanca": "Balança: peso 64 kg, altura 1,62 m, IMC 24,4 kg/m²",
+  "recepcao": "Recepção: Marta, 46 anos, feminino, bibliotecária. Triagem: PA 168/102, manguito padrão. Pressão alta.",
+  "historico": "Hoje, triagem: PA 168/102 mmHg, manguito padrão.\nNovembro de 2026, laboratório: potássio 2,9 mmol/L (referência 3,5 a 5,0), creatinina 0,8 mg/dL, glicemia 96 mg/dL (referência 70 a 99).",
+  "exame": {
+    "Estado geral": "Bom estado geral, levanta apoiando nas coxas. Orientada.",
+    "PA em pé": "162/100 mmHg, sem tontura.",
+    "Garganta e nariz": "Rosada, sem placas. Úvula no meio.",
+    "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 74 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Força e reflexos": "Força um pouco menor nas coxas, igual dos dois lados. Reflexos fracos.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Marcha": "Levanta-se devagar. Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "PA em pé": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Força e reflexos": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "toma": "como toma cada remédio",
+    "potassio": "as cãibras e a fraqueza"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Um mais forte",
+        "curto": "Por que mais forte?",
+        "pergunta": "O que faz pensar que precisa de um mais forte?",
+        "resposta": "Já é o terceiro médico.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "toma",
+        "rotulo": "Como toma",
+        "pergunta": "Como toma cada um dos três?",
+        "resposta": "Os três. De manhã.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Losartana",
+          "Anlodipino",
+          "Hidroclorotiazida"
+        ],
+        "outras": [
+          [
+            "Um por um",
+            "Me conta um por um: a que horas, quantos?"
+          ],
+          [
+            "Ontem",
+            "Ontem, quais tomou, e a que horas?"
+          ]
+        ]
+      },
+      {
+        "id": "falhou",
+        "rotulo": "Dias que falham",
+        "pergunta": "Falhou algum dia na última semana?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Esquecer acontece",
+            "Todo mundo esquece um dia. Quantos, na última semana?"
+          ]
+        ]
+      },
+      {
+        "id": "hora",
+        "rotulo": "A última hora",
+        "pergunta": "O que fez na última hora? Café, cigarro, correria?",
+        "resposta": "Nada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de medir",
+            "Antes de medirem lá fora, estava em repouso?"
+          ],
+          [
+            "Como chegou aqui",
+            "Como chegou até aqui? Veio correndo?"
+          ]
+        ]
+      },
+      {
+        "id": "casa",
+        "rotulo": "Pressão em casa",
+        "pergunta": "Quanto dá em casa?",
+        "resposta": "Dezesseis.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fora daqui",
+            "Fora daqui, alguém já mediu? Quanto deu?"
+          ],
+          [
+            "Aparelho em casa",
+            "Tem aparelho em casa? Que números ele mostra?"
+          ]
+        ]
+      },
+      {
+        "id": "outros",
+        "rotulo": "Outras coisas",
+        "pergunta": "Toma mais alguma coisa, mesmo sem receita?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Da farmácia",
+            "E da farmácia, compra alguma coisa por conta?"
+          ],
+          [
+            "Gripe, dor, alergia",
+            "Remédio de gripe, de dor, de alergia: usa algum?"
+          ]
+        ]
+      },
+      {
+        "id": "ronco",
+        "rotulo": "Ronco e sono",
+        "pergunta": "Ronca? Alguém já viu a respiração parar?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O sono",
+            "Quem dorme perto reclama de ronco?"
+          ],
+          [
+            "Acordar com sono",
+            "Dorme a noite toda e acorda com sono?"
+          ]
+        ]
+      },
+      {
+        "id": "potassio",
+        "rotulo": "Cãibra e urina",
+        "pergunta": "Tem cãibra, fraqueza ou urina muito à noite?",
+        "resposta": "Cãibra toda noite. E as pernas bambas.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas à noite",
+            "À noite, as pernas dão cãibra? Levanta para urinar?"
+          ]
+        ]
+      },
+      {
+        "id": "tontura",
+        "rotulo": "Tontura ao levantar",
+        "pergunta": "Sente tontura ao levantar?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Ao sair da cama",
+            "Ao sair da cama, a vista escurece?"
+          ]
+        ]
+      },
+      {
+        "id": "p_desde",
+        "rotulo": "Desde quando",
+        "curto": "Desde quando?",
+        "pergunta": "Desde quando tem cãibra?",
+        "resposta": "Antes desses remédios. Comia banana e nada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "potassio"
+      },
+      {
+        "id": "p_familia",
+        "rotulo": "Na família",
+        "curto": "E na família?",
+        "pergunta": "Alguém da família teve pressão alta cedo?",
+        "resposta": "Meu irmão, com trinta e poucos.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "potassio"
+      },
+      {
+        "id": "p_medicos",
+        "rotulo": "Os outros médicos",
+        "curto": "O que disseram?",
+        "pergunta": "O que os outros médicos disseram?",
+        "resposta": "Que é nervoso. E cada um somou um remédio.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "casa"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "toma",
+      "potassio"
+    ],
+    "principal": {
+      "Aldosteronismo primário": {
+        "vale": 1
+      },
+      "Hipertensão resistente": {
+        "vale": 0.7,
+        "nota": "É resistente, sim. O potássio diz por quê."
+      },
+      "Potássio baixo": {
+        "vale": 0.6,
+        "nota": "É o achado que muda tudo. Falta dizer de onde vem."
+      },
+      "Hipertensão arterial": {
+        "vale": 0.3,
+        "nota": "Já se sabia. O potássio de 2,9 é a novidade."
+      }
+    },
+    "porque": "O exame de novembro trazia potássio de 2,9, e ninguém anotou. A losartana costuma segurar potássio, e mesmo assim o dela caiu. As cãibras vieram antes do diurético. Pressão que não cede e potássio que foge sugerem aldosterona sobrando: ela guarda sal e joga potássio fora.",
+    "seguranca": [
+      {
+        "texto": "eletrocardiograma hoje",
+        "porque": "Potássio de 2,9 mexe com o ritmo do coração, e a conta não espera.",
+        "quando": {
+          "exame": [
+            "ECG"
+          ]
+        }
+      },
+      {
+        "texto": "repor o potássio",
+        "porque": "Antes de qualquer outra coisa. A dose sai com quem acompanha o exame.",
+        "quando": {
+          "remedio": [
+            "Cloreto de potássio"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "colher aldosterona e renina antes da espironolactona",
+        "porque": "O remédio está certo, e atrapalha o exame se vier primeiro.",
+        "quando": {
+          "exame": [
+            "Aldosterona e renina"
+          ],
+          "sem_remedio": [
+            "Espironolactona"
+          ]
+        }
+      },
+      {
+        "texto": "encaminhar",
+        "porque": "Confirmar e procurar o lado é trabalho de especialista.",
+        "quando": {
+          "cuidado": [
+            "Encaminhar ao especialista",
+            "Pedir com prioridade e acompanhar"
+          ]
+        }
+      },
+      {
+        "texto": "repetir o potássio em poucos dias",
+        "porque": "Para saber se subiu.",
+        "quando": {
+          "exame": [
+            "Potássio"
+          ]
+        }
+      },
+      {
+        "texto": "rever em até uma semana",
+        "porque": "Potássio baixo não espera o mês virar.",
+        "quando": {
+          "retorno_max": 7
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "espironolactona antes da coleta",
+        "porque": "Vai fazer falta depois, quando o exame vier difícil de ler.",
+        "quando": {
+          "remedio": [
+            "Espironolactona"
+          ]
+        }
+      },
+      {
+        "texto": "culpar só o diurético e encerrar",
+        "porque": "Trocar a hidroclorotiazida sem investigar perde o diagnóstico.",
+        "quando": {
+          "acao": {
+            "Hidroclorotiazida": [
+              "Reduzir",
+              "Suspender"
+            ]
+          },
+          "sem_exame": [
+            "Aldosterona e renina"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Efeito adverso de remédio": {
+        "porque": "A hidroclorotiazida baixa o potássio, e contribui. As cãibras começaram antes dela, e a losartana puxa para o outro lado.",
+        "pista": [
+          "potassio",
+          "toma"
+        ]
+      },
+      "Estenose da artéria renal": {
+        "porque": "Também liga aldosterona e pressão. Nela, a renina vem alta, e na causa primária, baixa.",
+        "pista": [
+          "potassio"
+        ]
+      },
+      "Uso irregular do remédio": {
+        "porque": "Sempre a primeira a conferir. Ela não falha.",
+        "pista": [
+          "toma",
+          "falhou"
+        ]
+      }
+    },
+    "nota": "Potássio normal não afasta essa doença: ele só estava baixo em 9 a 37% dos casos, em centros de cinco continentes. Baixo, com pressão resistente, ele é uma pista grande demais para passar.",
+    "dados_do_exame": [
+      "Força e reflexos"
+    ],
+    "mapa": {
+      "Aldosteronismo primário": [
+        "+potassio",
+        "+Força e reflexos",
+        "-falhou"
+      ],
+      "Efeito adverso de remédio": [
+        "-potassio",
+        "+toma"
+      ],
+      "Estenose da artéria renal": [
+        "+potassio"
+      ],
+      "Uso irregular do remédio": [
+        "-toma",
+        "-falhou"
+      ]
+    }
+  },
+  "exames": {
+    "MAPA de 24 horas": "média de 158/96 mmHg (referência: abaixo de 130/80).",
+    "Aldosterona e renina": "aldosterona 32 ng/dL, renina suprimida.",
+    "Potássio": "2,9 mmol/L (referência 3,5 a 5,0).",
+    "ECG": "ritmo sinusal, onda T achatada e onda U."
+  },
+  "doses": {
+    "Losartana": {
+      "Manter": "100 mg de manhã"
+    },
+    "Anlodipino": {
+      "Manter": "10 mg de manhã"
+    },
+    "Hidroclorotiazida": {
+      "Manter": "25 mg de manhã"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_tomou": "o que tomou, e como",
+      "r_casa": "a pressão fora daqui"
+    },
+    "versoes": [
+      {
+        "nome": "tem_um_lado",
+        "quando": {
+          "depois_de": [
+            "colheu_primeiro",
+            "tem_um_lado"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Tem um caroço de um centímetro. Do lado esquerdo. Vou operar."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Quatorze por nove.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Os de sempre, e o potássio.",
+            "neutro"
+          ],
+          "r_novo": [
+            "A cãibra foi embora. Voltei a subir escada.",
+            "sorriso"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "manter o potássio até a cirurgia",
+              "porque": "Até lá, a causa continua.",
+              "quando": {
+                "usa": [
+                  "Cloreto de potássio"
+                ]
+              }
+            },
+            {
+              "texto": "repetir o potássio",
+              "porque": "Uma vez por mês, no mínimo.",
+              "quando": {
+                "exame": [
+                  "Potássio"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "avisar o irmão",
+              "porque": "Pressão alta aos trinta e poucos também merece o exame.",
+              "quando": {
+                "cuidado": [
+                  "Avaliar pais, irmãos e filhos"
+                ]
+              }
+            },
+            {
+              "texto": "carta para o hospital",
+              "porque": "Com as doses e os exames.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários",
+                  "Encaminhar ao especialista"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "quinto remédio",
+              "porque": "A causa tem endereço.",
+              "quando": {
+                "remedio": [
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Aldosteronismo primário": {
+              "vale": 1
+            }
+          },
+          "porque": "A tomografia e o exame das veias mostraram um lado só. Tirar essa glândula pode curar ou aliviar a pressão dela."
+        },
+        "demora": 84,
+        "pressao": {
+          "sistolica": 142,
+          "diastolica": 90,
+          "frequencia": 72
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, levanta sem apoio. Orientada.",
+          "Força e reflexos": "Força e reflexos iguais dos dois lados.",
+          "PA em pé": "138/88 mmHg, sem tontura.",
+          "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 72 bpm."
+        },
+        "em_pe": {
+          "s": 138,
+          "d": 88,
+          "sente": "sem tontura"
+        }
+      },
+      {
+        "nome": "dificil_de_ler",
+        "quando": {
+          "exame": [
+            "Aldosterona e renina"
+          ],
+          "remedio": [
+            "Espironolactona"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "O laboratório disse que o remédio atrapalha. Vou ter que repetir."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Quinze por nove.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Os quatro.",
+            "neutro"
+          ],
+          "r_novo": [
+            "A cãibra melhorou um pouco.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "repetir o potássio",
+              "porque": "Ele mudou de direção.",
+              "quando": {
+                "exame": [
+                  "Potássio"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "encaminhar já",
+              "porque": "Quem repete decide se suspende, e por quanto tempo.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista",
+                  "Pedir com prioridade e acompanhar"
+                ]
+              }
+            },
+            {
+              "texto": "explicar a demora",
+              "porque": "Ela já é paciente de três médicos.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "esquecer o exame",
+              "porque": "A pressão melhorou, e a causa ficou sem nome.",
+              "quando": {
+                "sem_cuidado": [
+                  "Encaminhar ao especialista",
+                  "Pedir com prioridade e acompanhar"
+                ],
+                "sem_exame": [
+                  "Aldosterona e renina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Aldosteronismo primário": {
+              "vale": 1
+            },
+            "Hipertensão resistente": {
+              "vale": 0.6,
+              "nota": "É. E a causa ainda está em aberto."
+            }
+          },
+          "porque": "A espironolactona age justamente no que o exame mede. A suspeita continua de pé, e a resposta vai demorar semanas a mais."
+        },
+        "pressao": {
+          "sistolica": 150,
+          "diastolica": 92,
+          "frequencia": 74
+        },
+        "exames": {
+          "Aldosterona e renina": "aldosterona 28 ng/dL, renina dentro do esperado. Observação: em uso de espironolactona.",
+          "Potássio": "3,6 mmol/L (referência 3,5 a 5,0)."
+        },
+        "exame": {
+          "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 74 bpm.",
+          "PA em pé": "146/94 mmHg, sem tontura."
+        },
+        "em_pe": {
+          "s": 146,
+          "d": 94,
+          "sente": "sem tontura"
+        }
+      },
+      {
+        "nome": "colheu_primeiro",
+        "quando": {
+          "exame": [
+            "Aldosterona e renina"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "O exame veio com um asterisco. Nunca tinha visto asterisco."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Dezesseis.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Os três, e o potássio.",
+            "neutro"
+          ],
+          "r_novo": [
+            "A cãibra melhorou. As pernas, também.",
+            "sorriso"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "encaminhar com o resultado na mão",
+              "porque": "Falta confirmar, e saber se é de um lado só. Isso decide entre cirurgia e remédio.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista",
+                  "Pedir com prioridade e acompanhar"
+                ]
+              }
+            },
+            {
+              "texto": "manter o potássio",
+              "porque": "A causa continua lá.",
+              "quando": {
+                "usa": [
+                  "Cloreto de potássio"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "espironolactona agora",
+              "porque": "Com o exame colhido, é o remédio da causa. Vale combinar com quem vai confirmar.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Espironolactona"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Encaminhar ao especialista"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "repetir o potássio",
+              "porque": "Em poucos dias, se algo mudar na receita.",
+              "quando": {
+                "exame": [
+                  "Potássio"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "tomografia de crânio",
+              "porque": "A glândula fica em cima do rim.",
+              "quando": {
+                "exame": [
+                  "Tomografia de crânio"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Aldosteronismo primário": {
+              "vale": 1
+            },
+            "Hipertensão resistente": {
+              "vale": 0.6,
+              "nota": "É. E agora tem causa provável."
+            }
+          },
+          "porque": "Aldosterona alta com renina suprimida: a glândula trabalha sem que ninguém mande. A coleta veio antes da espironolactona, e por isso se pode ler."
+        },
+        "pressao": {
+          "sistolica": 160,
+          "diastolica": 98,
+          "frequencia": 74
+        },
+        "exames": {
+          "Aldosterona e renina": "aldosterona 32 ng/dL, renina suprimida.",
+          "Potássio": "3,5 mmol/L (referência 3,5 a 5,0)."
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientada.",
+          "Força e reflexos": "Força e reflexos iguais dos dois lados.",
+          "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 74 bpm.",
+          "PA em pé": "156/100 mmHg, sem tontura."
+        },
+        "em_pe": {
+          "s": 156,
+          "d": 100,
+          "sente": "sem tontura"
+        }
+      },
+      {
+        "nome": "um_mes_de_folga",
+        "quando": {
+          "usa": [
+            "Cloreto de potássio"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Melhorei um mês. Aí as cãibras voltaram."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Dezesseis e meio.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Os três. O potássio acabou, e ninguém renovou.",
+            "neutro"
+          ],
+          "r_novo": [
+            "As pernas, de novo.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "eletrocardiograma hoje",
+              "porque": "O potássio caiu de novo.",
+              "quando": {
+                "exame": [
+                  "ECG"
+                ]
+              }
+            },
+            {
+              "texto": "repor o potássio",
+              "porque": "De novo, e com o próximo passo marcado.",
+              "quando": {
+                "remedio": [
+                  "Cloreto de potássio"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "colher aldosterona e renina",
+              "porque": "Antes da espironolactona.",
+              "quando": {
+                "exame": [
+                  "Aldosterona e renina"
+                ],
+                "sem_remedio": [
+                  "Espironolactona"
+                ]
+              }
+            },
+            {
+              "texto": "encaminhar",
+              "porque": "É a terceira receita que não resolve.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista",
+                  "Pedir com prioridade e acompanhar"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "só renovar o potássio",
+              "porque": "Já se viu quanto dura.",
+              "quando": {
+                "sem_exame": [
+                  "Aldosterona e renina"
+                ],
+                "sem_cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Aldosteronismo primário": {
+              "vale": 1
+            },
+            "Potássio baixo": {
+              "vale": 0.6,
+              "nota": "De novo, e pelo mesmo motivo."
+            },
+            "Hipertensão resistente": {
+              "vale": 0.6,
+              "nota": "É. Falta o porquê."
+            }
+          },
+          "porque": "Repor o potássio encheu um balde furado. Falta procurar o furo."
+        },
+        "exames": {
+          "Potássio": "2,8 mmol/L (referência 3,5 a 5,0)."
+        },
+        "exame": {
+          "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 74 bpm."
+        }
+      },
+      {
+        "nome": "coracao_falhando",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "O coração dá umas paradinhas. E caí subindo a escada da biblioteca."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Dezesseis.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Os remédios da pressão.",
+            "neutro"
+          ],
+          "r_novo": [
+            "As pernas não seguram. E essas paradinhas.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "hospital hoje",
+              "porque": "Potássio muito baixo com palpitação se repõe na veia, com o coração vigiado.",
+              "quando": {
+                "cuidado": [
+                  "Enviar ao hospital hoje",
+                  "Chamar o SAMU agora"
+                ]
+              }
+            },
+            {
+              "texto": "eletrocardiograma agora",
+              "porque": "Enquanto o transporte não chega.",
+              "quando": {
+                "exame": [
+                  "ECG"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "carta com os exames e as datas",
+              "porque": "Com o 2,9 de novembro sublinhado.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "mandar para casa com comprimido",
+              "porque": "A queda foi rápida demais.",
+              "quando": {
+                "sem_cuidado": [
+                  "Enviar ao hospital hoje",
+                  "Chamar o SAMU agora"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Potássio baixo": {
+              "vale": 1
+            },
+            "Aldosteronismo primário": {
+              "vale": 1
+            },
+            "Hipertensão resistente": {
+              "vale": 0.3,
+              "nota": "É, mas o perigo de hoje é o potássio."
+            }
+          },
+          "porque": "O potássio de novembro já estava baixo, e continuou caindo. Fraqueza e falhas no coração são o aviso de que não dá para tratar em casa."
+        },
+        "antecipa": 16,
+        "pressao": {
+          "sistolica": 164,
+          "diastolica": 98,
+          "frequencia": 84
+        },
+        "exames": {
+          "Potássio": "2,4 mmol/L (referência 3,5 a 5,0).",
+          "ECG": "extrassístoles, onda T achatada e onda U."
+        },
+        "exame": {
+          "Estado geral": "Assustada, precisa de ajuda para levantar. Orientada.",
+          "Força e reflexos": "Força diminuída nas coxas e nos ombros, igual dos dois lados. Reflexos quase ausentes.",
+          "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 84 bpm.",
+          "PA em pé": "160/100 mmHg, sem tontura.",
+          "Marcha": "Levanta-se devagar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "andar": {
+          "vel": 0.55,
+          "levanta": 1.8
+        },
+        "em_pe": {
+          "s": 160,
+          "d": 100,
+          "sente": "sem tontura"
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_casa",
+        "rotulo": "A pressão",
+        "pergunta": "Como anda a pressão?",
+        "outras": [
+          [
+            "Os números",
+            "Mediu nesses dias? Quanto deu?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "O que mudou",
+        "pergunta": "Tontura, queda ou algo novo?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu alguma coisa que não existia?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "5a4a5f",
+    "pele": "b98760",
+    "sapato": "33283a"
+  },
+  "braco": {
+    "circunferencia": 29
+  },
+  "andar": {
+    "vel": 0.8,
+    "levanta": 1.3
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": [
+      {
+        "som": "quarta"
+      }
+    ]
+  },
+  "em_pe": {
+    "s": 162,
+    "d": 100,
+    "sente": "sem tontura"
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "torax": [],
+  "abdome": []
+}

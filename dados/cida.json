@@ -1,0 +1,996 @@
+{
+  "id": "cida",
+  "nome": "Cida",
+  "identificacao": "Cida, 62 anos, merendeira",
+  "retrato": "res://arte/cida.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Pressão que não baixa",
+  "falas": [
+    [
+      "neutro",
+      "Minha pressão não baixa. Não tem um remédio mais forte?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 162,
+    "diastolica": 98,
+    "frequencia": 78
+  },
+  "balanca": "Balança: peso 73 kg, altura 1,58 m, IMC 29,2 kg/m²",
+  "recepcao": "Recepção: Cida, 62 anos, feminino, merendeira. Triagem: PA 164/98, manguito padrão. Pressão alta.",
+  "historico": "Hoje, triagem: PA 164/98 mmHg, manguito padrão.\nNovembro de 2026, laboratório: potássio 4,1 mmol/L (referência 3,5 a 5,0), creatinina 0,8 mg/dL, glicemia 94 mg/dL (referência 70 a 99).",
+  "exame": {
+    "Estado geral": "Bom estado geral, touca no bolso. Orientada.",
+    "PA em pé": "158/98 mmHg, sem tontura.",
+    "Garganta e nariz": "Rosada, sem placas. Úvula no meio.",
+    "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 78 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Força e reflexos": "Força e reflexos iguais dos dois lados.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "PA em pé": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Força e reflexos": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "toma": "como toma cada remédio",
+    "falhou": "os dias em que falhou"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Um mais forte",
+        "curto": "Por que mais forte?",
+        "pergunta": "O que faz pensar que precisa de um mais forte?",
+        "resposta": "Esse aí não tira a dor de cabeça.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "toma",
+        "rotulo": "Como toma",
+        "pergunta": "Como toma cada um dos três?",
+        "resposta": "Os três. Quando a cabeça dói.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Losartana",
+          "Anlodipino",
+          "Hidroclorotiazida"
+        ],
+        "outras": [
+          [
+            "Um por um",
+            "Me conta um por um: a que horas, quantos?"
+          ],
+          [
+            "Ontem",
+            "Ontem, quais tomou, e a que horas?"
+          ]
+        ]
+      },
+      {
+        "id": "falhou",
+        "rotulo": "Dias que falham",
+        "pergunta": "Falhou algum dia na última semana?",
+        "resposta": "Quantos dias tem a semana?",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Esquecer acontece",
+            "Todo mundo esquece um dia. Quantos, na última semana?"
+          ]
+        ]
+      },
+      {
+        "id": "hora",
+        "rotulo": "A última hora",
+        "pergunta": "O que fez na última hora? Café, cigarro, correria?",
+        "resposta": "Nada. Vim de carona.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de medir",
+            "Antes de medirem lá fora, estava em repouso?"
+          ],
+          [
+            "Como chegou aqui",
+            "Como chegou até aqui? Veio correndo?"
+          ]
+        ]
+      },
+      {
+        "id": "casa",
+        "rotulo": "Pressão em casa",
+        "pergunta": "Quanto dá em casa?",
+        "resposta": "Não meço.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fora daqui",
+            "Fora daqui, alguém já mediu? Quanto deu?"
+          ],
+          [
+            "Aparelho em casa",
+            "Tem aparelho em casa? Que números ele mostra?"
+          ]
+        ]
+      },
+      {
+        "id": "outros",
+        "rotulo": "Outras coisas",
+        "pergunta": "Toma mais alguma coisa, mesmo sem receita?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Da farmácia",
+            "E da farmácia, compra alguma coisa por conta?"
+          ],
+          [
+            "Gripe, dor, alergia",
+            "Remédio de gripe, de dor, de alergia: usa algum?"
+          ]
+        ]
+      },
+      {
+        "id": "ronco",
+        "rotulo": "Ronco e sono",
+        "pergunta": "Ronca? Alguém já viu a respiração parar?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O sono",
+            "Quem dorme perto reclama de ronco?"
+          ],
+          [
+            "Acordar com sono",
+            "Dorme a noite toda e acorda com sono?"
+          ]
+        ]
+      },
+      {
+        "id": "potassio",
+        "rotulo": "Cãibra e urina",
+        "pergunta": "Tem cãibra, fraqueza ou urina muito à noite?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas à noite",
+            "À noite, as pernas dão cãibra? Levanta para urinar?"
+          ]
+        ]
+      },
+      {
+        "id": "tontura",
+        "rotulo": "Tontura ao levantar",
+        "pergunta": "Sente tontura ao levantar?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Ao sair da cama",
+            "Ao sair da cama, a vista escurece?"
+          ]
+        ]
+      },
+      {
+        "id": "p_atrapalha",
+        "rotulo": "O que atrapalha",
+        "curto": "O que atrapalha?",
+        "pergunta": "O que mais atrapalha na hora de tomar?",
+        "resposta": "O do xixi. Pego dois ônibus.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "falhou"
+      },
+      {
+        "id": "p_ajuda",
+        "rotulo": "Quem ajuda",
+        "curto": "Alguém ajuda?",
+        "pergunta": "Alguém ajuda em casa?",
+        "resposta": "Eu é que ajudo todo mundo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "toma"
+      },
+      {
+        "id": "p_dor",
+        "rotulo": "Dor e pressão",
+        "curto": "A dor avisa?",
+        "pergunta": "Acha que a cabeça avisa quando a pressão sobe?",
+        "resposta": "E não avisa? Então o que é que avisa?",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "toma"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "toma",
+      "falhou"
+    ],
+    "principal": {
+      "Uso irregular do remédio": {
+        "vale": 1
+      },
+      "Hipertensão arterial": {
+        "vale": 0.7,
+        "nota": "Ela tem hipertensão, e a receita está certa. O que falta é o remédio chegar ao corpo."
+      },
+      "Hipertensão resistente": {
+        "vale": 0.2,
+        "nota": "Resistente é a pressão que não cede a três remédios tomados todo dia. Os dela ficam na gaveta."
+      }
+    },
+    "porque": "Ela usa remédio de pressão como remédio de dor. “Os três” parecia resposta, e “quando a cabeça dói” é que era. Pressão alta quase nunca avisa, e ninguém tinha contado isso a ela.",
+    "seguranca": [
+      {
+        "texto": "não somar um quarto remédio",
+        "porque": "Os três ainda não foram testados. Quatro comprimidos tomados de uma vez, no dia da dor, derrubam a pressão.",
+        "quando": {
+          "sem_remedio": [
+            "Espironolactona",
+            "Enalapril",
+            "Atenolol",
+            "Metoprolol",
+            "Furosemida",
+            "Doxazosina"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar como ela toma",
+        "porque": "Sem essa pergunta, ela sai daqui com hipertensão resistente.",
+        "quando": {
+          "perguntou": [
+            "toma",
+            "falhou"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "explicar que a pressão alta não avisa",
+        "porque": "Sem isso, ela segue esperando a cabeça doer.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      },
+      {
+        "texto": "combinar os horários com ela",
+        "porque": "O diurético não combina com dois ônibus. Mudar a hora resolve o que a bronca não resolve.",
+        "quando": {
+          "cuidado": [
+            "Decidir o tratamento junto",
+            "Ensinar como tomar ou usar"
+          ]
+        }
+      },
+      {
+        "texto": "pôr alguém da casa no combinado",
+        "porque": "Ela cuida de todo mundo.",
+        "quando": {
+          "cuidado": [
+            "Envolver alguém da família",
+            "Visita do agente de saúde"
+          ]
+        }
+      },
+      {
+        "texto": "rever em até quatro semanas",
+        "porque": "Dá tempo de ver o que os três fazem quando são tomados.",
+        "quando": {
+          "retorno_max": 28
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "quarto remédio para a pressão",
+        "porque": "Ela não toma nem os três.",
+        "quando": {
+          "remedio": [
+            "Espironolactona",
+            "Enalapril",
+            "Atenolol",
+            "Metoprolol",
+            "Furosemida",
+            "Doxazosina"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Hipertensão resistente": {
+        "porque": "Só se chama assim depois de conferir como a pessoa toma. A pergunta que afasta é a segunda.",
+        "pista": [
+          "toma",
+          "falhou"
+        ]
+      },
+      "Efeito do avental branco": {
+        "porque": "Sem medida fora daqui, continua possível. Medir em casa responde.",
+        "pista": [
+          "casa"
+        ]
+      }
+    },
+    "nota": "Tomar menos do que está escrito é um dos motivos mais comuns para a pressão não baixar, e o mais barato de resolver. Perguntar já admitindo a falha rende mais do que perguntar se toma direito.",
+    "mapa": {
+      "Uso irregular do remédio": [
+        "+toma",
+        "+falhou"
+      ],
+      "Hipertensão resistente": [
+        "-toma",
+        "-falhou"
+      ],
+      "Efeito do avental branco": [
+        "-casa"
+      ]
+    }
+  },
+  "exames": {
+    "MAPA de 24 horas": "média de 156/94 mmHg (referência: abaixo de 130/80).",
+    "Aldosterona e renina": "dentro do esperado."
+  },
+  "doses": {
+    "Losartana": {
+      "Manter": "100 mg de manhã"
+    },
+    "Anlodipino": {
+      "Manter": "10 mg de manhã"
+    },
+    "Hidroclorotiazida": {
+      "Manter": "25 mg de manhã"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_tomou": "o que tomou, e como",
+      "r_casa": "a pressão fora daqui"
+    },
+    "versoes": [
+      {
+        "nome": "quatro_de_uma_vez",
+        "quando": {
+          "remedio": [
+            "Espironolactona",
+            "Enalapril",
+            "Atenolol",
+            "Metoprolol",
+            "Furosemida",
+            "Doxazosina"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "A cabeça doeu e eu tomei os quatro. Quase caí no banheiro."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Na farmácia deu dez por seis.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Os quatro, hoje cedo. Juntos.",
+            "neutro"
+          ],
+          "r_novo": [
+            "A tontura. Vim segurando no muro.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "tirar o quarto remédio",
+              "porque": "Entrou para resolver o que não era falta de remédio.",
+              "quando": {
+                "nao_usa": [
+                  "Espironolactona",
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            },
+            {
+              "texto": "ensinar como tomar",
+              "porque": "Todo dia, com dor ou sem dor.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "prevenir a queda",
+              "porque": "A próxima pode ser no banheiro.",
+              "quando": {
+                "cuidado": [
+                  "Prevenir quedas em casa",
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até duas semanas",
+              "porque": "A pressão ainda está solta.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "suspender tudo",
+              "porque": "A hipertensão continua lá.",
+              "quando": {
+                "acao": {
+                  "Losartana": [
+                    "Suspender"
+                  ],
+                  "Anlodipino": [
+                    "Suspender"
+                  ],
+                  "Hidroclorotiazida": [
+                    "Suspender"
+                  ]
+                }
+              }
+            }
+          ],
+          "principal": {
+            "Uso irregular do remédio": {
+              "vale": 1
+            },
+            "Hipotensão postural": {
+              "vale": 0.7,
+              "nota": "A pressão cai quando ela levanta. O motivo é a dose de uma vez só."
+            },
+            "Efeito adverso de remédio": {
+              "vale": 0.6,
+              "nota": "É o remédio, sim, tomado do jeito que ela entendeu."
+            }
+          },
+          "porque": "A receita cresceu, e o jeito de tomar ficou igual. Os quatro de uma vez fizeram em uma manhã o que deviam fazer aos poucos, todo dia."
+        },
+        "antecipa": 7,
+        "pressao": {
+          "sistolica": 104,
+          "diastolica": 62,
+          "frequencia": 92
+        },
+        "exame": {
+          "Estado geral": "Cansada, anda segurando na parede. Orientada.",
+          "PA em pé": "82/54 mmHg, com tontura.",
+          "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 92 bpm."
+        },
+        "em_pe": {
+          "s": 82,
+          "d": 54,
+          "sente": "com tontura"
+        }
+      },
+      {
+        "nome": "cartela_nova",
+        "quando": {
+          "depois_de": [
+            "pote_de_cafe",
+            "cartela_nova"
+          ],
+          "sem_remedio": [
+            "Espironolactona",
+            "Enalapril",
+            "Atenolol",
+            "Metoprolol",
+            "Furosemida",
+            "Doxazosina"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Terceira cartela seguida sem furo. Pode conferir."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Treze por oito. Toda vez.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Os três, com o café. O do xixi, só na escola.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Troquei os óculos. A cabeça parou de doer.",
+            "sorriso"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "manter os três",
+              "porque": "Estão funcionando.",
+              "quando": {
+                "acao": {
+                  "Losartana": [
+                    "Manter"
+                  ],
+                  "Anlodipino": [
+                    "Manter"
+                  ],
+                  "Hidroclorotiazida": [
+                    "Manter"
+                  ]
+                }
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "continuar medindo",
+              "porque": "Uma medida por semana basta para saber se algo mudou.",
+              "quando": {
+                "cuidado": [
+                  "Medir a pressão em casa",
+                  "Repetir a pressão em outro dia"
+                ]
+              }
+            },
+            {
+              "texto": "combinar o que faz voltar antes",
+              "porque": "Dor no peito, falta de ar ou perda de força não esperam a consulta.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "quarto remédio para a pressão",
+              "porque": "Está controlada.",
+              "quando": {
+                "remedio": [
+                  "Espironolactona",
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Hipertensão arterial": {
+              "vale": 1
+            }
+          },
+          "porque": "Tomados todo dia, três remédios bastam. A dor de cabeça era dos óculos."
+        },
+        "pressao": {
+          "sistolica": 130,
+          "diastolica": 80,
+          "frequencia": 74
+        },
+        "exame": {
+          "PA em pé": "128/80 mmHg, sem tontura.",
+          "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 74 bpm."
+        },
+        "em_pe": {
+          "s": 128,
+          "d": 80,
+          "sente": "sem tontura"
+        }
+      },
+      {
+        "nome": "pote_de_cafe",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano",
+            "Ensinar como tomar ou usar",
+            "Decidir o tratamento junto",
+            "Envolver alguém da família",
+            "Visita do agente de saúde"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Prendi a cartela no pote de café. Café eu não esqueço."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Treze e pouco por oito, na farmácia.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Os três, todo dia. O do xixi, quando chego na escola.",
+            "neutro"
+          ],
+          "r_novo": [
+            "A cabeça dói igual. Vou ver os óculos.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "manter os três",
+              "porque": "Funcionam quando são tomados.",
+              "quando": {
+                "acao": {
+                  "Losartana": [
+                    "Manter"
+                  ],
+                  "Anlodipino": [
+                    "Manter"
+                  ],
+                  "Hidroclorotiazida": [
+                    "Manter"
+                  ]
+                }
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "continuar medindo",
+              "porque": "Falta pouco para a meta, e o número de hoje é de um dia só.",
+              "quando": {
+                "cuidado": [
+                  "Medir a pressão em casa",
+                  "Repetir a pressão em outro dia"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até oito semanas",
+              "porque": "Hábito novo precisa de companhia.",
+              "quando": {
+                "retorno_max": 56
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "quarto remédio para a pressão",
+              "porque": "Os três estão funcionando.",
+              "quando": {
+                "remedio": [
+                  "Espironolactona",
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Hipertensão arterial": {
+              "vale": 1
+            },
+            "Uso irregular do remédio": {
+              "vale": 0.6,
+              "nota": "Era isso. Agora ela toma todo dia."
+            }
+          },
+          "porque": "A receita é a mesma de antes. O que mudou foi ela saber para que serve."
+        },
+        "pressao": {
+          "sistolica": 134,
+          "diastolica": 82,
+          "frequencia": 76
+        },
+        "exame": {
+          "PA em pé": "132/82 mmHg, sem tontura.",
+          "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 76 bpm."
+        },
+        "em_pe": {
+          "s": 132,
+          "d": 82,
+          "sente": "sem tontura"
+        }
+      },
+      {
+        "nome": "mesma_gaveta",
+        "quando": {},
+        "falas": [
+          [
+            "neutro",
+            "Continuo com a pressão alta. E com a dor de cabeça."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Não medi.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Os três. Quando dói.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "não somar um quarto remédio",
+              "porque": "O problema continua sendo a gaveta.",
+              "quando": {
+                "sem_remedio": [
+                  "Espironolactona",
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "explicar que a pressão alta não avisa",
+              "porque": "É a conversa que falta.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            },
+            {
+              "texto": "combinar os horários com ela",
+              "porque": "Dois ônibus e um diurético.",
+              "quando": {
+                "cuidado": [
+                  "Decidir o tratamento junto",
+                  "Envolver alguém da família",
+                  "Visita do agente de saúde"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "quarto remédio para a pressão",
+              "porque": "Ela não toma nem os três.",
+              "quando": {
+                "remedio": [
+                  "Espironolactona",
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Uso irregular do remédio": {
+              "vale": 1
+            },
+            "Hipertensão arterial": {
+              "vale": 0.7,
+              "nota": "Tem, e a receita está certa. Ela é que não sabe que precisa ser todo dia."
+            }
+          },
+          "porque": "Ela disse de novo a mesma frase. A receita saiu igual, e ninguém explicou."
+        },
+        "exame": {
+          "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 78 bpm."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_casa",
+        "rotulo": "A pressão",
+        "pergunta": "Como anda a pressão?",
+        "outras": [
+          [
+            "Os números",
+            "Mediu nesses dias? Quanto deu?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "O que mudou",
+        "pergunta": "Tontura, queda ou algo novo?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu alguma coisa que não existia?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "5a5a78",
+    "pele": "5f3b2c",
+    "sapato": "3a2c34"
+  },
+  "braco": {
+    "circunferencia": 32
+  },
+  "andar": {},
+  "coracao": {
+    "ritmo": "regular",
+    "achados": [
+      {
+        "som": "quarta"
+      }
+    ]
+  },
+  "em_pe": {
+    "s": 158,
+    "d": 98,
+    "sente": "sem tontura"
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "torax": [],
+  "abdome": []
+}

@@ -3,6 +3,8 @@ extends RefCounted
 # O que se sabe e o que foi escrito em uma consulta. Tudo fica salvo em user://pacientes/<id>/consulta_N.json.
 # A primeira consulta usa a ficha de anamnese; os retornos e as consultas curtas, uma evolução em SOAP.
 
+const EM_PE := "PA em pé" # o exame que se faz com o aparelho de pressão, e não com o texto pronto
+
 # Páginas do prontuário, no modelo de ficha usado no curso. Uma página tem campos curtos ou um texto livre.
 # As marcadas com "acrescimo" não estão na ficha do curso: foram postas pelo jogo.
 const PAGINAS := [
@@ -54,6 +56,8 @@ var jeitos_usados := {} # id: qual das formas deu certo
 var reagidas: Array[String] = []
 var dificuldade := "simples" # a de quando a consulta começou: simples, media ou dificil
 var medidas: Array = [] # cada medida da pressão: {s, d, zero, tecnica}
+var em_pe := {} # a última medida em pé, igual
+var repouso := 0.0 # minutos em silêncio diante do aparelho, para quem chegou correndo
 var descritos := {} # exame: o que você descreveu dele (Descricao, Torax) e como o fez
 var vinculo := 0 # confiança da pessoa em você; passa de uma consulta para a outra
 
@@ -128,7 +132,7 @@ func _virar_retorno() -> void: # troca falas, respostas e exame pela versão que
 	caso.exame.merge(v.get("exame", {}), true)
 	caso.exames = caso.get("exames", {}).merged(v.get("exames", {}), true)
 	caso.pressao = v.get("pressao", caso.pressao)
-	for c: String in ["braco", "andar", "coracao"]:
+	for c: String in ["braco", "andar", "coracao", "em_pe"]:
 		caso[c] = caso.get(c, {}).merged(v.get(c, {}), true)
 	for c: String in ["torax", "abdome", "pernas", "pescoco", "boca"]: # aqui a volta traz tudo, e o vazio quer dizer que normalizou
 		caso[c] = v.get(c, caso.get(c, [] if c in ["torax", "abdome"] else {}))
@@ -186,7 +190,7 @@ func _versao(versoes: Array) -> Dictionary: # vale a primeira que servir; a últ
 	return versoes[-1]
 
 func _historico() -> Dictionary: # o remédio é o da última consulta; exames, cuidados e retiradas se acumulam
-	var tudo := {"remedios": _conduta_de(numero - 1).get("remedios", {}), "exames": [], "cuidados": [], "em_uso": {}, "examinou": []}
+	var tudo := {"remedios": _conduta_de(numero - 1).get("remedios", {}), "exames": [], "cuidados": [], "em_uso": {}, "examinou": [], "pressao_certa": ler(_caminho(numero - 1)).get("pressao_certa", false)}
 	for n in range(1, numero):
 		if ler(_caminho(n)).get("parou", false): # já não tomava quando chegou àquela consulta
 			for r: String in caso.get("em_uso", []):
@@ -224,7 +228,7 @@ func prazo(dias: int) -> int: # o retorno pedido, a menos que a pessoa piore ant
 
 func completa(c: Dictionary) -> Dictionary: # a conduta, com o que a pessoa segue tomando e o que você examinou
 	return c.merged({"usando": c.remedios.keys() + ja_usa().filter(func(r: String) -> bool: return c.em_uso.get(r, "") != "Suspender"),
-		"examinou": caso.exame.keys().filter(examinou)})
+		"examinou": caso.exame.keys().filter(examinou), "pressao_certa": pressao_certa()})
 
 func examinou(e: String) -> bool:
 	return achados.any(func(a: String) -> bool: return do_exame(a, e))
@@ -398,6 +402,17 @@ func medir_pressao(m: Dictionary) -> void: # valem as duas últimas de três; o 
 	achados.assign(achados.filter(func(a: String) -> bool: return valor(a, "PA") == ""))
 	achar(pressao_medida())
 
+func medir_em_pe(m: Dictionary) -> void:
+	em_pe = m
+	achados.assign(achados.filter(func(a: String) -> bool: return not do_exame(a, EM_PE)))
+	achar("%s: %s mmHg, %s." % [EM_PE, pressao_em_texto(m), caso.em_pe.sente])
+
+func pressao_certa() -> bool: # o número a que você chegou é o da pessoa em repouso, com o manguito dela
+	if medidas.is_empty():
+		return false
+	var m: Dictionary = _media()
+	return absf(m.s - caso.pressao.sistolica) <= 8 and absf(m.d - caso.pressao.diastolica) <= 8
+
 func coracao() -> Dictionary: # o da pessoa, com cada som já por extenso
 	var c: Dictionary = caso.get("coracao", {}).duplicate(true)
 	var sons: Dictionary = ler("res://dados/coracao.json").sons
@@ -456,10 +471,12 @@ func pressao_medida() -> String:
 	var n := medidas.size()
 	if n == 1:
 		return "PA %s mmHg (uma medida)" % pressao_em_texto(medidas[0])
+	return "PA %s mmHg (média das duas últimas de %d: %s)" % [pressao_em_texto(_media()), n, ", ".join(medidas.map(pressao_em_texto))]
+
+func _media() -> Dictionary: # das duas últimas, ou a única
 	var a: Dictionary = medidas[-1]
-	var b: Dictionary = medidas[-2]
-	var media := {"s": roundi((a.s + b.s) / 2.0), "d": roundi((a.d + b.d) / 2.0), "zero": a.zero and b.zero}
-	return "PA %s mmHg (média das duas últimas de %d: %s)" % [pressao_em_texto(media), n, ", ".join(medidas.map(pressao_em_texto))]
+	var b: Dictionary = medidas[maxi(medidas.size() - 2, 0)]
+	return {"s": roundi((a.s + b.s) / 2.0), "d": roundi((a.d + b.d) / 2.0), "zero": a.zero and b.zero}
 
 static func pressao_em_texto(m: Dictionary) -> String:
 	return "%d/%d%s" % [m.s, m.d, "/0" if m.zero else ""]
@@ -501,6 +518,8 @@ func recomecar() -> bool:
 	jeitos_usados.clear()
 	reagidas.clear()
 	medidas.clear()
+	em_pe = {}
+	repouso = 0.0
 	descritos = {}
 	vinculo = _vinculo_anterior()
 	anotacoes = ""
@@ -523,7 +542,7 @@ func salvar() -> bool:
 	if f == null:
 		return false
 	var d := {"data": data, "achados": achados, "prontuario": prontuario, "anotacoes": anotacoes, "perguntas": perguntas, "verbetes": verbetes,
-		"mal_perguntadas": mal_perguntadas, "jeitos_usados": jeitos_usados, "reagidas": reagidas, "vinculo": vinculo, "dificuldade": dificuldade, "medidas": medidas, "descritos": descritos}
+		"mal_perguntadas": mal_perguntadas, "jeitos_usados": jeitos_usados, "reagidas": reagidas, "vinculo": vinculo, "dificuldade": dificuldade, "medidas": medidas, "em_pe": em_pe, "pressao_certa": pressao_certa(), "descritos": descritos}
 	if conduta: # só existe depois de encerrar
 		d.conduta = conduta
 		d.parou = parou
@@ -573,6 +592,7 @@ func _carregar() -> void:
 	jeitos_usados = d.get("jeitos_usados", {})
 	reagidas.assign(d.get("reagidas", []))
 	medidas = d.get("medidas", [])
+	em_pe = d.get("em_pe", {})
 	descritos = d.get("descritos", {"Ausculta cardíaca": d.ausculta} if d.get("ausculta") else {})
 	vinculo = int(d.get("vinculo", vinculo))
 	dificuldade = d.get("dificuldade", dificuldade)

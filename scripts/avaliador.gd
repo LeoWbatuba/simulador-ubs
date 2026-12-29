@@ -119,8 +119,17 @@ static func _achado(id: String, f: Ficha) -> Dictionary: # {id, nome, estado, te
 			return {"id": id, "nome": q.rotulo, "estado": "fechado" if fechou else "faltou",
 				"texto": "Você perguntou de um jeito que fechou a resposta. Havia outro jeito de chegar lá." if fechou else "Você não perguntou: \"%s\"" % (q.pergunta if q.pergunta != "" else q.jeitos[0].pergunta)}
 	if f.examinou(id):
-		return {"id": id, "nome": id, "estado": "feito", "texto": " ".join(f.achados.filter(func(x: String) -> bool: return x.begins_with(id + ":") or x.begins_with(id + " ")).map(func(x: String) -> String: return x.trim_prefix(id + ": "))) + (_tecnica_da_pressao(f) if id == "PA" else " " + f.comparar_descrito(id).texto if f.descritos.has(id) else "")}
+		return {"id": id, "nome": id, "estado": "feito", "texto": " ".join(f.achados.filter(func(x: String) -> bool: return x.begins_with(id + ":") or x.begins_with(id + " ")).map(func(x: String) -> String: return x.trim_prefix(id + ": "))) + (_tecnica_da_pressao(f) if id == "PA" else _queda_ao_levantar(f) if id == Ficha.EM_PE else " " + f.comparar_descrito(id).texto if f.descritos.has(id) else "")}
 	return {"id": id, "nome": id, "estado": "faltou", "texto": "Você não mediu." if id == "PA" else "Você não examinou."}
+
+static func _queda_ao_levantar(f: Ficha) -> String:
+	if f.em_pe.is_empty():
+		return ""
+	var real: Dictionary = f.caso.em_pe
+	var t := " A verdadeira era %d/%d." % [real.s, real.d] if absf(f.em_pe.s - real.s) > 8 or absf(f.em_pe.d - real.d) > 8 else ""
+	var s: int = f.caso.pressao.sistolica - real.s
+	var d: int = f.caso.pressao.diastolica - real.d
+	return t + (" Da cadeira para o pé, caiu %d na máxima e %d na mínima. A partir de 20 ou de 10, é hipotensão postural." % [s, d] if s >= 20 or d >= 10 else " Da cadeira para o pé, quase não mudou.")
 
 static func _tecnica_da_pressao(f: Ficha) -> String:
 	if f.medidas.is_empty():
@@ -187,7 +196,7 @@ static func _diagnostico(a: Dictionary, f: Ficha, c: Dictionary, notas: Dictiona
 			if viu:
 				pista = " Você tinha a pista em \"%s\"." % rotulo(f, viu[0])
 			elif e.get("pista", []):
-				pista = " A pista estava em \"%s\", que você não %s." % [rotulo(f, e.pista[0]), "examinou" if f.caso.exame.has(e.pista[0]) else "perguntou"]
+				pista = " A pista estava em \"%s\", que você não %s." % [rotulo(f, e.pista[0]), "mediu" if e.pista[0] == "PA" else "examinou" if f.caso.exame.has(e.pista[0]) else "perguntou"]
 			t.append("Faltou considerar: %s. %s%s" % [d, e.porque, pista])
 	notas.diagnostico = 0.5 * valor + 0.5 * minf(acertos / minf(esperados.size(), 3.0), 1.0)
 
@@ -205,4 +214,4 @@ static func rotulo(f: Ficha, id: String) -> String:
 	for q: Dictionary in f.todas_as_perguntas():
 		if q.id == id:
 			return q.rotulo
-	return id
+	return "Pressão" if id == "PA" else id

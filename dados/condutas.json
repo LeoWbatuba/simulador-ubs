@@ -37,7 +37,9 @@
       "Atenolol",
       "Metoprolol",
       "Varfarina",
-      "Isossorbida sublingual"
+      "Isossorbida sublingual",
+      "Espironolactona",
+      "Cloreto de potássio"
     ],
     "Diabetes e colesterol": [
       "Metformina",
@@ -49,6 +51,8 @@
       "Salbutamol",
       "Beclometasona",
       "Budesonida com formoterol",
+      "Budesonida nasal",
+      "Dexclorfeniramina com betametasona",
       "Xarope de guaco",
       "Albendazol"
     ],
@@ -94,6 +98,10 @@
       "grupo": "Sangue"
     },
     "Potássio": {
+      "normal": "Sem alterações.",
+      "grupo": "Sangue"
+    },
+    "Aldosterona e renina": {
       "normal": "Sem alterações.",
       "grupo": "Sangue"
     },
@@ -162,6 +170,10 @@
       "grupo": "Infecções e gravidez"
     },
     "ECG": {
+      "normal": "Sem alterações.",
+      "grupo": "Imagem, coração e sono"
+    },
+    "MAPA de 24 horas": {
       "normal": "Sem alterações.",
       "grupo": "Imagem, coração e sono"
     },
@@ -240,6 +252,7 @@
       "Peso, sono e atividade física",
       "Orientar sobre o álcool",
       "Repetir a pressão em outro dia",
+      "Medir a pressão em casa",
       "Gelo, apoio e movimento cedo",
       "Repouso absoluto",
       "Exercício ou fisioterapia",
@@ -255,6 +268,7 @@
       "Olhar os pés todo dia",
       "Trocar o método contraceptivo",
       "Mel e líquidos mornos",
+      "Lavar o nariz com soro",
       "Apoiar a parada do cigarro",
       "Sonda para esvaziar a bexiga",
       "Enema para esvaziar o intestino"
@@ -271,7 +285,8 @@
       "Falar com o CAPS nesta semana",
       "Psiquiatria no mesmo dia",
       "Vincular ao serviço de HIV",
-      "Pedir com prioridade e acompanhar"
+      "Pedir com prioridade e acompanhar",
+      "Avisar a equipe do manguito certo"
     ],
     "Hoje mesmo": [
       "Enviar ao hospital hoje",

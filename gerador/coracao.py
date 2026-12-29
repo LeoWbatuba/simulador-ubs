@@ -72,7 +72,7 @@ TREINO=[
 ]
 def c(*sons,**k): return dict(ritmo=k.pop("ritmo","regular"),achados=[dict(som=s) if isinstance(s,str) else dict(som=s[0],grau=s[1]) for s in sons],**k)
 NORMAL=c(); DIVIDE=c("duas_no_ar"); B3=c("terceira"); B4=c("quarta")
-PACIENTES={"valdir":c(volume=.7),"renato":DIVIDE,"priscila":DIVIDE,"julia":DIVIDE,"igor":DIVIDE,"camila":c("fluxo"),"neide":c("fluxo"),"osvaldo":B4,"geraldo":B3,
+PACIENTES={"valdir":c(volume=.7),"renato":DIVIDE,"priscila":DIVIDE,"julia":DIVIDE,"igor":DIVIDE,"camila":c("fluxo"),"neide":c("fluxo"),"osvaldo":B4,"cida":B4,"joel":B4,"marta":B4,"geraldo":B3,
  "livia":c("vibrante","duas_no_ar"),"thiago":c("musculo","quarta",pulso="sobe rápido"),"arlindo":c("aortica_estreita","quarta",pulso="fraco e lento para subir",b2=dict(volume=.35,unica=True),recusa=dict(agachar="Agachar? Do jeito que eu estou, não levanto mais.")),
  "norma":c("aortica_espessa","duas_no_ar"),"ivanilda":c("estalido","mitral_estreita",ritmo="irregular sem padrão",pulso_no_punho=86,b1=dict(volume=1.5)),"regina":c("mitral_vaza",b1=dict(volume=.6))}
 VOLTAS={("neide","sangrou_de_novo"):c(("fluxo",1)),("neide","desmaiou"):c(("fluxo",1)),("neide","internou"):NORMAL,("neide","cuidada"):NORMAL,

@@ -29,7 +29,8 @@ def frame(p,expr,blink=False,b=0,pe=None): # pe: em pé, com os braços soltos; 
     L([(30,96+dy),(34,104),(33,116)],'bd'); L([(62,94+dy),(60,106),(63,118)],'bd')
     # decote e pescoco
     P([(37,67+dy),(48,86+dy),(59,67+dy)],'bo'); P([(39,66+dy),(48,83+dy),(57,66+dy)],'s'); P([(48,83+dy),(57,66+dy),(50,66+dy)],'sh')
-    R(40,54+dy,56,69+dy,'sh'); R(40,62+dy,46,69+dy,'s'); L([(40,58+dy),(56,58+dy)],'sd',2)
+    if p.get('pescoco'): R(35,52+dy,61,70+dy,'o'); R(36,52+dy,60,69+dy,'sh'); R(36,60+dy,46,69+dy,'s'); L([(37,59+dy),(59,59+dy)],'sd',2) # largo
+    else: R(40,54+dy,56,69+dy,'sh'); R(40,62+dy,46,69+dy,'s'); L([(40,58+dy),(56,58+dy)],'sd',2)
     if joias: L([(41,68+dy),(48,78+dy),(55,68+dy)],'gold'); R(47,78+dy,49,80+dy,'gold')
     roupa(p,P,L,R,E,dy,d,pe)
     # antebracos e maos juntas no colo
@@ -37,6 +38,9 @@ def frame(p,expr,blink=False,b=0,pe=None): # pe: em pé, com os braços soltos; 
         B_=('s','sl','sh','o') if p.get('roupa')=='avental' else ('b','bl','bd','bo') # de manga curta, o antebraço é pele
         P([(13,131),(16,118),(30,112),(44,118),(44,131)],B_[3]); P([(15,131),(18,120),(30,114),(42,120),(42,131)],B_[0]); L([(18,120),(30,114),(40,118)],B_[1])
         P([(83,131),(80,118),(66,112),(52,118),(52,131)],B_[3]); P([(81,131),(78,120),(66,114),(54,120),(54,131)],B_[2])
+        if p.get('caderno'): # no colo, sob as mãos
+            P([(24,106),(66,103),(70,126),(27,130)],'o'); P([(25,107),(65,104),(69,125),(28,129)],'lip'); P([(29,108),(64,106),(67,123),(31,126)],'w')
+            for a in range(4): L([(33+a,111+a*3),(62+a,109+a*3)],'g')
         E(37,115,60,130,'o'); E(38,116,59,129,'s'); E(40,117,54,123,'sl')
         for x in (43,47,51,55): L([(x,120),(x+1,127)],'sh')
     # cabelo atras + coque
@@ -73,8 +77,11 @@ def frame(p,expr,blink=False,b=0,pe=None): # pe: em pé, com os braços soltos; 
     # rosto
     f=[(31,24+hy),(35,18+hy),(48,16+hy),(61,18+hy),(65,24+hy),(66,38+hy),(63,49+hy),(56,57+hy),(48,60+hy),(40,57+hy),(33,49+hy),(30,38+hy)]
     if p.get('largo'): f=[(x+(-2 if x<40 else 2 if x>56 else 0) if y>30+hy else x,y+(1 if y>50+hy else 0)) for x,y in f]
+    lua=lambda l: [(48+(x-48)*1.22,y+(2 if y>50+hy else 0)) if y>28+hy else (48+(x-48)*1.08,y) for x,y in l] # o rosto que arredondou
+    if p.get('lua'): f=lua(f)
     P(f,'o'); g=[(32,24+hy),(36,19+hy),(48,17+hy),(60,19+hy),(64,24+hy),(65,38+hy),(62,48+hy),(55,56+hy),(48,58+hy),(41,56+hy),(34,48+hy),(31,38+hy)]
     if p.get('largo'): g=[(x+(-2 if x<40 else 2 if x>56 else 0) if y>30+hy else x,y+(1 if y>50+hy else 0)) for x,y in g]
+    if p.get('lua'): g=lua(g)
     P(g,'s'); P([(60,22+hy),(64,24+hy),(65,38+hy),(62,48+hy),(55,56+hy),(49,58+hy),(56,50+hy),(60,40+hy)],'sh')
     P([(35,24+hy),(45,21+hy),(46,27+hy),(36,29+hy)],'sl'); E(34,40+hy,42,46+hy,'sl'); E(35,43+hy,41,46+hy,'ch'); E(54,43+hy,60,46+hy,'ch')
     # cabelo frente (repartido)
@@ -120,6 +127,9 @@ def frame(p,expr,blink=False,b=0,pe=None): # pe: em pé, com os braços soltos; 
         P([(31,38+hy),(34,48+hy),(41,56+hy),(48,58+hy),(55,56+hy),(62,48+hy),(65,38+hy),(62,40+hy),(58,45+hy),(48,44+hy),(38,45+hy),(34,40+hy)],'h'); P([(55,56+hy),(62,48+hy),(65,38+hy),(62,40+hy),(58,45+hy),(53,46+hy),(52,57+hy)],'hd')
         P([(42,48+hy),(54,48+hy),(53,53+hy),(43,53+hy)],'s')
         for a in range(4): L([(37+a*7,50+hy+(a in (1,2))*4),(38+a*7,53+hy+(a in (1,2))*3)],'hl')
+    if p.get('lua'): # bochechas cheias
+        for x in (30,56): E(x,39+hy,x+10,49+hy,'ch'); E(x+2,41+hy,x+6,44+hy,'chl')
+        L([(41,57+hy),(48,59+hy),(55,57+hy)],'sh')
     if p.get('febre'): E(33,39+hy,43,47+hy,'ch'); E(53,39+hy,63,47+hy,'ch'); L([(46,40+hy),(50,40+hy)],'ch',2)
     # sobrancelhas
     ey=34+hy
@@ -139,6 +149,7 @@ def frame(p,expr,blink=False,b=0,pe=None): # pe: em pé, com os braços soltos; 
             if p.get('maquiagem'): P([(x-1,ey),(x+1,ey-4),(x+7,ey-4),(x+9,ey)],'mq')
             R(x+1,t0,x+7,ey+2,'w'); R(x+3,t0,x+5,ey+2,'i'); d.point((x+3,t0),fill=C['w']); L([(x,ey),(x+1,ey-2),(x+7,ey-2),(x+8,ey)],'o'); L([(x+2,ey+3),(x+6,ey+3)],'sh'); 
         L([(x+1,ey+6),(x+4,ey+7),(x+7,ey+6)],'sh')  # olheiras
+        if p.get('olheiras'): L([(x+1,ey+4),(x+4,ey+5),(x+7,ey+4)],'sd'); L([(x+2,ey+5),(x+6,ey+5)],'sh')
     if expr=='choro':
         R(36,ey+3,42,ey+3,'t'); R(54,ey+3,60,ey+3,'t'); L([(37,ey+4),(37,ey+11)],'t'); d.point((37,ey+12),fill=C['w'])
     # nariz e boca
@@ -213,6 +224,14 @@ def roupa(p,P,L,R,E,dy,d,pe=None):
         for y in (86,96,106): R(47,y,48,y+1,'w')
         R(60,90+dy,72,103+dy,'bo'); R(61,91+dy,71,102+dy,'b'); L([(61,94+dy),(71,94+dy)],'bo')
         R(24,90+dy,35,94+dy,'w'); L([(25,92+dy),(33,92+dy)],'bo')
+    if p.get('touca'): # a touca do trabalho, no bolso
+        E(60,83+dy,72,95+dy,'bo'); E(61,84+dy,71,94+dy,'w'); L([(63,88+dy),(66,86+dy),(69,88+dy)],'v'); R(60,91+dy,72,103+dy,'bo'); R(61,92+dy,71,102+dy,'b')
+    if r=='macacao': # peitilho e alças sobre a camisa
+        f=119 if pe is None else 134
+        for a,b_ in ((33,37),(59,63)): P([(a,68+dy),(b_,68+dy),(b_,90+dy),(a,90+dy)],'o'); P([(a+1,69+dy),(b_-1,69+dy),(b_-1,89+dy),(a+1,89+dy)],'v')
+        P([(31,88+dy),(65,88+dy),(68,f),(28,f)],'o'); P([(32,89+dy),(64,89+dy),(67,f),(29,f)],'v'); R(41,95+dy,55,106+dy,'o'); R(42,96+dy,54,105+dy,'v'); L([(50,92+dy),(50,99+dy)],'gold',2)
+        for x in (33,60): R(x+1,90+dy,x+2,91+dy,'gold')
+        L([(34,110),(39,113)],'o',2); L([(58,100+dy),(62,99+dy)],'o',2) # graxa
     if p.get('maco'): # o maço no bolso da camisa
         R(60,92+dy,71,104+dy,'bd'); R(62,87+dy,69,95+dy,'o'); R(63,88+dy,68,94+dy,'w'); R(63,88+dy,68,90+dy,'lip'); L([(60,95+dy),(71,95+dy)],'bo')
     if p.get('roupa')=='florido': # vestido florido sob o casaco de lã
@@ -298,6 +317,13 @@ PESSOAS={
  'judite': dict(baixo='saia',saia=.7,calcado='chinelo',cabelo='trancas',largo=True,rugas=True,roupa='camiseta',cor=cores('5f3b2c','8d8a90','e0b83c')),
  'olavo': dict(calcado='bota',cabelo='palha',homem=True,largo=True,rugas=True,manchas=True,roupa='camiseta',cor=cores('a8714e','4a4446','4f7f8a',cap='d9b56a',capd='b08a42',fita='3a5a3f')),
  'nair': dict(baixo='saia',saia=.75,calcado='chinelo',cabelo='solto',rugas=True,roupa='florido',cor=cores('b8835c','b9a89f','7a4a63',hx='9a8a82',v='2f7f88',fl='f2c14e')),
+ # consultas curtas: a pressão que não baixa. O rosto de Sandra e o cansaço de Joel são achados
+ 'cida': dict(calcado='sapatilha',cabelo='rabo',rugas=True,touca=True,roupa='uniforme',cor=cores('5f3b2c','4a4248','f3f1ea',bo='6a6478',v='c9c2b8')),
+ 'roberto': dict(calcado='bota',cabelo='cheio',homem=True,largo=True,corpo='',barba=True,roupa='macacao',cor=cores('e8c0a0','6a4632','c9ccd2',v='3a5a8f')),
+ 'iracema': dict(baixo='saia',saia=.6,calcado='sapatilha',cabelo='coque',rugas=True,caderno=True,roupa='social',cor=cores('c99a74','cfcac6','d98a9a')),
+ 'sandra': dict(calcado='sapatilha',corpo='',cabelo='solto',lua=True,roupa='polo',cor=cores('f0cdb4','7a4a2c','4f6f9a',hx='8a5a3a',ch='e59a88',chl='f0b5a2',v='f3ece2')),
+ 'joel': dict(calcado='bota',cabelo='raspado',homem=True,largo=True,corpo='',olheiras=True,pescoco=True,bigode=True,roupa='uniforme',cor=cores('5a3526','241a1d','3f4f6a')),
+ 'marta': dict(calcado='sapatilha',cachos=True,oculos=True,roupa='cardiga',cor=cores('b98760','2f2024','4f8a6a',v='f3ece2',ocu='8a2f3a')),
 }
 QUADROS=[('neutro',0),('neutro',1),('baixo',0),('choro',0),('sorriso',0)]
 ARTE=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','arte')

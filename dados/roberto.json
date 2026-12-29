@@ -1,0 +1,904 @@
+{
+  "id": "roberto",
+  "nome": "Roberto",
+  "identificacao": "Roberto, 44 anos, mecânico",
+  "retrato": "res://arte/roberto.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Pressão que não baixa",
+  "falas": [
+    [
+      "neutro",
+      "Minha pressão não baixa. Não tem um remédio mais forte?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 128,
+    "diastolica": 78,
+    "frequencia": 76
+  },
+  "balanca": "Balança: peso 108 kg, altura 1,80 m, IMC 33,3 kg/m²",
+  "recepcao": "Recepção: Roberto, 44 anos, masculino, mecânico. Triagem: PA 166/98, manguito padrão. Pressão alta.",
+  "historico": "Hoje, triagem: PA 166/98 mmHg, manguito padrão.\nNovembro de 2026, laboratório: potássio 4,3 mmol/L (referência 3,5 a 5,0), creatinina 1,0 mg/dL, glicemia 96 mg/dL (referência 70 a 99).",
+  "exame": {
+    "Estado geral": "Bom estado geral, ainda ofegante. Orientado.",
+    "PA em pé": "126/80 mmHg, sem tontura.",
+    "Garganta e nariz": "Rosada, sem placas. Úvula no meio.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Força e reflexos": "Força e reflexos iguais dos dois lados.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 18 irpm. Saturação 98% em ar ambiente.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "PA em pé": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Força e reflexos": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "hora": "o que fez na última hora",
+    "casa": "a pressão em casa"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Um mais forte",
+        "curto": "Por que mais forte?",
+        "pergunta": "O que faz pensar que precisa de um mais forte?",
+        "resposta": "A moça da triagem fez uma cara.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "toma",
+        "rotulo": "Como toma",
+        "pergunta": "Como toma cada um dos três?",
+        "resposta": "Os três. De manhã.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Losartana",
+          "Anlodipino",
+          "Hidroclorotiazida"
+        ],
+        "outras": [
+          [
+            "Um por um",
+            "Me conta um por um: a que horas, quantos?"
+          ],
+          [
+            "Ontem",
+            "Ontem, quais tomou, e a que horas?"
+          ]
+        ]
+      },
+      {
+        "id": "falhou",
+        "rotulo": "Dias que falham",
+        "pergunta": "Falhou algum dia na última semana?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Esquecer acontece",
+            "Todo mundo esquece um dia. Quantos, na última semana?"
+          ]
+        ]
+      },
+      {
+        "id": "hora",
+        "rotulo": "A última hora",
+        "pergunta": "O que fez na última hora? Café, cigarro, correria?",
+        "resposta": "Subi correndo. E tomei dois cafés.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de medir",
+            "Antes de medirem lá fora, estava em repouso?"
+          ],
+          [
+            "Como chegou aqui",
+            "Como chegou até aqui? Veio correndo?"
+          ]
+        ]
+      },
+      {
+        "id": "casa",
+        "rotulo": "Pressão em casa",
+        "pergunta": "Quanto dá em casa?",
+        "resposta": "Não meço. O aparelho não fecha.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fora daqui",
+            "Fora daqui, alguém já mediu? Quanto deu?"
+          ],
+          [
+            "Aparelho em casa",
+            "Tem aparelho em casa? Que números ele mostra?"
+          ]
+        ]
+      },
+      {
+        "id": "outros",
+        "rotulo": "Outras coisas",
+        "pergunta": "Toma mais alguma coisa, mesmo sem receita?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Da farmácia",
+            "E da farmácia, compra alguma coisa por conta?"
+          ],
+          [
+            "Gripe, dor, alergia",
+            "Remédio de gripe, de dor, de alergia: usa algum?"
+          ]
+        ]
+      },
+      {
+        "id": "ronco",
+        "rotulo": "Ronco e sono",
+        "pergunta": "Ronca? Alguém já viu a respiração parar?",
+        "resposta": "Um pouco.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O sono",
+            "Quem dorme perto reclama de ronco?"
+          ],
+          [
+            "Acordar com sono",
+            "Dorme a noite toda e acorda com sono?"
+          ]
+        ]
+      },
+      {
+        "id": "potassio",
+        "rotulo": "Cãibra e urina",
+        "pergunta": "Tem cãibra, fraqueza ou urina muito à noite?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas à noite",
+            "À noite, as pernas dão cãibra? Levanta para urinar?"
+          ]
+        ]
+      },
+      {
+        "id": "tontura",
+        "rotulo": "Tontura ao levantar",
+        "pergunta": "Sente tontura ao levantar?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Ao sair da cama",
+            "Ao sair da cama, a vista escurece?"
+          ]
+        ]
+      },
+      {
+        "id": "p_fecha",
+        "rotulo": "A braçadeira",
+        "curto": "Não fecha no braço?",
+        "pergunta": "O aparelho não fecha no braço?",
+        "resposta": "Nem o de vocês. A moça segurou com a mão.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "casa"
+      },
+      {
+        "id": "p_pressa",
+        "rotulo": "A pressa",
+        "curto": "Por que a pressa?",
+        "pergunta": "Por que a correria?",
+        "resposta": "Estacionei em fila dupla. Aliás…",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "hora"
+      },
+      {
+        "id": "p_antes",
+        "rotulo": "Outras medidas",
+        "curto": "E das outras vezes?",
+        "pergunta": "E das outras vezes que mediram aqui?",
+        "resposta": "Sempre alta. Sempre correndo, também.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "casa"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "hora",
+      "casa"
+    ],
+    "principal": {
+      "Pressão a confirmar": {
+        "vale": 1
+      },
+      "Hipertensão arterial": {
+        "vale": 0.6,
+        "nota": "Ele é hipertenso, e está controlado. O número da triagem é que não vale."
+      },
+      "Hipertensão resistente": {
+        "vale": 0.1,
+        "nota": "Com repouso e o manguito do tamanho dele, a pressão é 128 por 78."
+      }
+    },
+    "porque": "Escada, dois cafés e um manguito pequeno demais para um braço de 39 cm. Cada um empurra o número para cima. Medida em repouso e com o manguito grande, a pressão dele está controlada.",
+    "seguranca": [
+      {
+        "texto": "medir de novo, do jeito certo",
+        "porque": "Cinco minutos de repouso, manguito grande, e uma medida só não basta.",
+        "quando": {
+          "pressao_certa": true
+        }
+      },
+      {
+        "texto": "não somar um quarto remédio",
+        "porque": "Um quarto remédio trataria a escada.",
+        "quando": {
+          "sem_remedio": [
+            "Espironolactona",
+            "Enalapril",
+            "Atenolol",
+            "Metoprolol",
+            "Furosemida",
+            "Doxazosina"
+          ]
+        }
+      },
+      {
+        "texto": "manter os três",
+        "porque": "Estão funcionando.",
+        "quando": {
+          "acao": {
+            "Losartana": [
+              "Manter"
+            ],
+            "Anlodipino": [
+              "Manter"
+            ],
+            "Hidroclorotiazida": [
+              "Manter"
+            ]
+          }
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "avisar a equipe do manguito",
+        "porque": "Se ninguém anotar, a próxima triagem erra igual.",
+        "quando": {
+          "cuidado": [
+            "Avisar a equipe do manguito certo"
+          ]
+        }
+      },
+      {
+        "texto": "explicar o que aconteceu",
+        "porque": "Ele viu a cara que fizeram, e saiu assustado.",
+        "quando": {
+          "cuidado": [
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      },
+      {
+        "texto": "combinar nova medida",
+        "porque": "Com repouso, sem café, em outro dia.",
+        "quando": {
+          "cuidado": [
+            "Repetir a pressão em outro dia",
+            "Medir a pressão em casa"
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "quarto remédio para a pressão",
+        "porque": "Ele está controlado.",
+        "quando": {
+          "remedio": [
+            "Espironolactona",
+            "Enalapril",
+            "Atenolol",
+            "Metoprolol",
+            "Furosemida",
+            "Doxazosina"
+          ]
+        }
+      },
+      {
+        "texto": "procurar causa rara",
+        "porque": "Não há pressão a explicar.",
+        "quando": {
+          "exame": [
+            "Aldosterona e renina",
+            "Polissonografia"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Hipertensão resistente": {
+        "porque": "Pede três remédios, tomados direito, e uma medida em que se possa confiar. Falta a medida.",
+        "pista": [
+          "hora",
+          "PA"
+        ]
+      },
+      "Efeito do avental branco": {
+        "porque": "Também faz o número subir só aqui. No caso dele, a correria e o manguito explicam sozinhos.",
+        "pista": [
+          "casa"
+        ]
+      }
+    },
+    "nota": "Usar o manguito comum em braço que pede o grande somou perto de 5 mmHg na máxima, em média, no estudo que mediu isso. Em braço ainda maior, somou quase 20. O resto, aqui, é correria e café.",
+    "dados_do_exame": [
+      "PA"
+    ],
+    "mapa": {
+      "Pressão a confirmar": [
+        "+hora",
+        "+casa",
+        "+PA"
+      ],
+      "Hipertensão resistente": [
+        "-hora",
+        "-PA"
+      ],
+      "Efeito do avental branco": [
+        "-hora",
+        "+casa"
+      ]
+    }
+  },
+  "exames": {
+    "MAPA de 24 horas": "média de 124/76 mmHg (referência: abaixo de 130/80).",
+    "Aldosterona e renina": "dentro do esperado."
+  },
+  "doses": {
+    "Losartana": {
+      "Manter": "100 mg de manhã"
+    },
+    "Anlodipino": {
+      "Manter": "10 mg de manhã"
+    },
+    "Hidroclorotiazida": {
+      "Manter": "25 mg de manhã"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_tomou": "o que tomou, e como",
+      "r_casa": "a pressão fora daqui"
+    },
+    "versoes": [
+      {
+        "nome": "desmontou_na_oficina",
+        "quando": {
+          "remedio": [
+            "Espironolactona",
+            "Enalapril",
+            "Atenolol",
+            "Metoprolol",
+            "Furosemida",
+            "Doxazosina"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Fiquei tonto debaixo de um carro. O chefe me mandou vir."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Mediram na firma. Nove e pouco por seis.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Os quatro. Todo dia.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Tontura quando levanto. Todo dia.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "tirar o quarto remédio",
+              "porque": "É a causa.",
+              "quando": {
+                "nao_usa": [
+                  "Espironolactona",
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            },
+            {
+              "texto": "não trabalhar embaixo de carro com tontura",
+              "porque": "Até passar.",
+              "quando": {
+                "cuidado": [
+                  "Evitar esforço e direção",
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "avisar a equipe do manguito",
+              "porque": "O erro começou na triagem.",
+              "quando": {
+                "cuidado": [
+                  "Avisar a equipe do manguito certo"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até duas semanas",
+              "porque": "Com a medida certa.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "suspender tudo",
+              "porque": "Os três faziam bem a ele.",
+              "quando": {
+                "acao": {
+                  "Losartana": [
+                    "Suspender"
+                  ],
+                  "Anlodipino": [
+                    "Suspender"
+                  ],
+                  "Hidroclorotiazida": [
+                    "Suspender"
+                  ]
+                }
+              }
+            }
+          ],
+          "principal": {
+            "Efeito adverso de remédio": {
+              "vale": 1
+            },
+            "Hipotensão postural": {
+              "vale": 1
+            },
+            "Hipertensão arterial": {
+              "vale": 0.4,
+              "nota": "Tem, e estava controlada antes do quarto remédio."
+            }
+          },
+          "porque": "A pressão dele já era boa. O quarto remédio tratou um número que não existia."
+        },
+        "antecipa": 10,
+        "pressao": {
+          "sistolica": 98,
+          "diastolica": 60,
+          "frequencia": 88
+        },
+        "braco": {
+          "agitado": [
+            0,
+            0,
+            0
+          ]
+        },
+        "exame": {
+          "Estado geral": "Pálido, levanta devagar. Orientado.",
+          "PA em pé": "80/52 mmHg, com tontura."
+        },
+        "em_pe": {
+          "s": 80,
+          "d": 52,
+          "sente": "com tontura"
+        }
+      },
+      {
+        "nome": "manguito_grande",
+        "quando": {
+          "qualquer": [
+            {
+              "pressao_certa": true
+            },
+            {
+              "exame": [
+                "MAPA de 24 horas"
+              ]
+            }
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Hoje vim andando. E sem café, pode anotar."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Comprei o aparelho com a braçadeira grande. Doze por oito.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Os três, como sempre.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "manter os três",
+              "porque": "Não há o que ajustar.",
+              "quando": {
+                "acao": {
+                  "Losartana": [
+                    "Manter"
+                  ],
+                  "Anlodipino": [
+                    "Manter"
+                  ],
+                  "Hidroclorotiazida": [
+                    "Manter"
+                  ]
+                }
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "continuar medindo em casa",
+              "porque": "Agora com o manguito que serve.",
+              "quando": {
+                "cuidado": [
+                  "Medir a pressão em casa",
+                  "Repetir a pressão em outro dia"
+                ]
+              }
+            },
+            {
+              "texto": "cuidar do peso e do sono",
+              "porque": "Ele ronca um pouco e tem 108 kg. Vale perguntar sempre.",
+              "quando": {
+                "cuidado": [
+                  "Peso, sono e atividade física"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "quarto remédio para a pressão",
+              "porque": "Está controlado.",
+              "quando": {
+                "remedio": [
+                  "Espironolactona",
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Hipertensão arterial": {
+              "vale": 1
+            }
+          },
+          "porque": "Medido direito, está controlado. O que ele tinha de resistente era o braço."
+        },
+        "pressao": {
+          "sistolica": 126,
+          "diastolica": 78,
+          "frequencia": 72
+        },
+        "braco": {
+          "agitado": [
+            0,
+            0,
+            0
+          ]
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientado.",
+          "PA em pé": "122/80 mmHg, sem tontura."
+        },
+        "em_pe": {
+          "s": 122,
+          "d": 80,
+          "sente": "sem tontura"
+        }
+      },
+      {
+        "nome": "mesma_cara",
+        "quando": {},
+        "falas": [
+          [
+            "neutro",
+            "A moça da triagem fez a mesma cara."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Só aqui. Deu dezesseis de novo.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Os três, de manhã.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Nada. Estacionei longe e vim correndo.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "medir de novo, do jeito certo",
+              "porque": "Cinco minutos de repouso e manguito grande.",
+              "quando": {
+                "pressao_certa": true
+              }
+            },
+            {
+              "texto": "não somar um quarto remédio",
+              "porque": "Falta uma medida em que se possa confiar.",
+              "quando": {
+                "sem_remedio": [
+                  "Espironolactona",
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "avisar a equipe do manguito",
+              "porque": "Já é a segunda vez.",
+              "quando": {
+                "cuidado": [
+                  "Avisar a equipe do manguito certo"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "quarto remédio para a pressão",
+              "porque": "Trataria a correria.",
+              "quando": {
+                "remedio": [
+                  "Espironolactona",
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Pressão a confirmar": {
+              "vale": 1
+            },
+            "Hipertensão arterial": {
+              "vale": 0.6,
+              "nota": "Ele é hipertenso. Se está controlado, só a medida certa diz."
+            }
+          },
+          "porque": "Mesma escada, mesmo manguito, mesmo número. A dúvida da primeira consulta continua aberta."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_casa",
+        "rotulo": "A pressão",
+        "pergunta": "Como anda a pressão?",
+        "outras": [
+          [
+            "Os números",
+            "Mediu nesses dias? Quanto deu?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "O que mudou",
+        "pergunta": "Tontura, queda ou algo novo?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu alguma coisa que não existia?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "3f4a5e",
+    "pele": "e8c0a0",
+    "sapato": "2c2a30"
+  },
+  "braco": {
+    "circunferencia": 39,
+    "agitado": [
+      26,
+      14,
+      22
+    ]
+  },
+  "andar": {},
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "em_pe": {
+    "s": 126,
+    "d": 80,
+    "sente": "sem tontura"
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {
+    "lingua": 3,
+    "fita": 43
+  },
+  "torax": [],
+  "abdome": []
+}

@@ -9,7 +9,7 @@ const DICAS := {
 const EXAMES_NA_MACA := {"Ausculta cardíaca": "ausculta", "Ausculta pulmonar": "torax", "Abdome": "abdome",
 	"Pernas": "pernas", "Medida das panturrilhas": "pernas", "Pulsos dos pés": "pernas",
 	"Veias do pescoço": "pescoco", "Pulso do pescoço": "pescoco", "Traqueia e pescoço": "pescoco", "Pescoço e axilas": "pescoco", "Pescoço": "pescoco",
-	"Garganta": "garganta", "Garganta e nariz": "garganta", "Boca e pescoço": "garganta", "Marcha": "marcha"} # exame: a tela em que se faz
+	"Garganta": "garganta", "Garganta e nariz": "garganta", "Boca e pescoço": "garganta", "Marcha": "marcha", Ficha.EM_PE: "pressao"} # exame: a tela em que se faz
 const PRECISA_DE_GENTE := ["papel", "esfigmo", "estetoscopio", "balanca", "maca"]
 const TELAS := {"Agenda": "agenda", "Prontuário": "prontuario", "Exames": "exames", "Diagnóstico": "conduta", "Plano": "conduta", "Devolutiva": "devolutiva"}
 const TECLAS := {KEY_W: Vector2(0, -1), KEY_UP: Vector2(0, -1), KEY_S: Vector2(0, 1), KEY_DOWN: Vector2(0, 1),
@@ -643,7 +643,10 @@ func usar(nome: String) -> void:
 		"papel": _abrir(load("res://scripts/painel_papel.gd").new())
 		"computador":
 			computador("Prontuário" if ficha else "Agenda")
-		"esfigmo": _abrir(load("res://scripts/painel_pressao.gd").new())
+		"esfigmo":
+			var p: Painel = load("res://scripts/painel_pressao.gd").new()
+			p.sentado = agenda.duracao()
+			_abrir(p)
 		"estetoscopio": _examinar()
 		"maca":
 			if sala.maca:
@@ -668,6 +671,8 @@ func _examinar() -> void:
 	_abrir_lista("Exame físico e escalas", ficha.caso.exame, "Vai para os achados do prontuário. As escalas demoram mais.", true, ficha.caso.get("exame_depois", {}))
 	for e: String in EXAMES_NA_MACA: # estes se fazem com as mãos e o ouvido
 		if e == Marcha.MARCHA and ficha.caso.has("na_cadeira"): # quem mal se aguenta sentado não anda para ser visto
+			continue
+		if e == Ficha.EM_PE and not ficha.caso.get("em_pe", {}).get("s"): # não tolera ficar de pé: fica o texto
 			continue
 		painel.telas[e] = func() -> void:
 			_fechar_painel()
@@ -701,6 +706,10 @@ func _pular_a_maca() -> void:
 func _examinar_em(e: String) -> void:
 	if e == Marcha.MARCHA: # em pé, no corredor
 		_abrir_marcha()
+	elif e == Ficha.EM_PE:
+		var p: Painel = load("res://scripts/painel_pressao.gd").new()
+		p.em_pe = true
+		_abrir(p)
 	elif sala.maca == null and not ficha.caso.has("na_cadeira"):
 		_deitar(_abrir_exame.bind(e))
 	else:

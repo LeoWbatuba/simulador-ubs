@@ -1843,6 +1843,11 @@
         },
         "andar": {
           "vel": 0.65
+        },
+        "em_pe": {
+          "s": 124,
+          "d": 76,
+          "sente": "sem tontura"
         }
       },
       {
@@ -2007,6 +2012,11 @@
         "andar": {
           "vel": 0.65,
           "tonteia": 1.8
+        },
+        "em_pe": {
+          "s": 98,
+          "d": 60,
+          "sente": "com tontura"
         },
         "abdome": [
           {
@@ -2209,6 +2219,11 @@
         "andar": {
           "vel": 0.55,
           "bambeia": true
+        },
+        "em_pe": {
+          "s": 0,
+          "d": 0,
+          "sente": ""
         }
       },
       {
@@ -2387,6 +2402,11 @@
         },
         "andar": {
           "tonteia": 0
+        },
+        "em_pe": {
+          "s": 128,
+          "d": 78,
+          "sente": "sem tontura"
         }
       },
       {
@@ -2565,6 +2585,11 @@
           "vel": 0.85,
           "levanta": 0.6,
           "tonteia": 0
+        },
+        "em_pe": {
+          "s": 128,
+          "d": 76,
+          "sente": "sem tontura"
         }
       },
       {
@@ -2746,6 +2771,11 @@
         },
         "andar": {
           "vel": 0.66
+        },
+        "em_pe": {
+          "s": 116,
+          "d": 70,
+          "sente": "com leve tontura"
         }
       },
       {
@@ -2928,6 +2958,11 @@
         },
         "andar": {
           "tonteia": 0
+        },
+        "em_pe": {
+          "s": 126,
+          "d": 76,
+          "sente": "sem tontura"
         }
       },
       {
@@ -3107,7 +3142,12 @@
         "falhou": [
           "Peso, sono e atividade física",
           "Exercício ou fisioterapia"
-        ]
+        ],
+        "em_pe": {
+          "s": 108,
+          "d": 66,
+          "sente": "com tontura"
+        }
       }
     ]
   },
@@ -3122,6 +3162,11 @@
   "coracao": {
     "ritmo": "regular",
     "achados": []
+  },
+  "em_pe": {
+    "s": 110,
+    "d": 68,
+    "sente": "com tontura"
   },
   "pernas": {},
   "pescoco": {},

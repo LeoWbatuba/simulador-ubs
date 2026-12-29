@@ -12,6 +12,8 @@ const FASES := [[1, 0.0], [2, 0.28], [3, 0.55], [4, 0.86]] # onde cada fase come
 const FORCA := {1: 0.8, 2: 0.55, 3: 1.0, 4: 0.4}
 const NOMES_DO_SOM := {1: "tum", 2: "tuff", 3: "TOC", 4: "fuu"}
 
+var sentado := 0.0 # minutos desde que a pessoa entrou: conversar também acalma, só que devagar
+var em_pe := false # a mesma medida, com a pessoa de pé: o que cai diz se há remédio ou perda demais
 var treino := false # fora de consulta: conta a verdade depois de cada medida
 var braco: Dictionary
 var manguito := "adulto"
@@ -51,7 +53,7 @@ func _ready() -> void:
 	gasta_tempo = true
 	braco = ficha.caso.get("braco", {})
 	sorte.seed = hash("%s %d %d" % [ficha.caso.id, ficha.numero, ficha.medidas.size()])
-	montar("Pressão arterial", Rect2(8, 8, 624, 344))
+	montar("Pressão em pé" if em_pe else "Pressão arterial", Rect2(8, 8, 624, 344))
 	_desenho_do_braco()
 	var fita := botao("Medir o braço", Rect2(230, 140, 104, 26), medir_braco)
 	justo(fita)
@@ -77,8 +79,9 @@ func _ready() -> void:
 	b_registrar = botao("Anotar medida", Rect2(516, 236, 96, 26), registrar)
 	for b: Button in [b_registrar, b_insuflar, b_modo[false], b_modo[true]]:
 		justo(b)
-	justo(botao("Abrir e fechar a mão", Rect2(12, 268, 140, 24), abrir_e_fechar_a_mao))
-	justo(botao("+1 min", Rect2(156, 268, 66, 24), esperar))
+	justo(botao("Mexer a mão", Rect2(12, 268, 100, 24), abrir_e_fechar_a_mao))
+	justo(botao("1 min", Rect2(116, 268, 50, 24), esperar))
+	justo(botao("5 min", Rect2(170, 268, 50, 24), esperar.bind(5)))
 	r_aviso = rotulo("", Vector2(14, 298), 600)
 	for i in [1, 2, 3, 4]:
 		sons[i] = _tocador("korotkoff_%d" % i)
@@ -91,7 +94,7 @@ func _ready() -> void:
 	vestir("adulto")
 	ouvir(false)
 	_recomecar()
-	r_aviso.text = _lista() if ficha.medidas else "Cinco minutos de repouso, sem falar, com o braço na altura do coração. O resto é com você."
+	r_aviso.text = "Ficou de pé, o braço apoiado na altura do coração. Meça com um minuto e de novo com três." if em_pe else _lista() if ficha.medidas else "Cinco minutos de repouso, sem falar, com o braço na altura do coração. O resto é com você."
 
 func _tocador(nome: String) -> AudioStreamPlayer:
 	var a := AudioStreamPlayer.new()
@@ -158,13 +161,14 @@ func ouvir(sim: bool) -> void:
 		fundo.stop()
 	_atualizar()
 
-func esperar() -> void: # com o manguito vazio
+func esperar(minutos := 1) -> void: # com o manguito vazio
 	if pressao > 0:
 		r_aviso.text = "Esvazie o manguito antes de esperar."
 		return
 	descanso = maxf(descanso, 1.0)
-	ficha.gastou.emit(1.0)
-	r_aviso.text = "Um minuto com o braço solto. O sangue parado voltou a circular."
+	ficha.gastou.emit(float(minutos))
+	ficha.repouso += minutos
+	r_aviso.text = ("Mais um minuto de pé." if minutos == 1 else "Mais %d minutos de pé." % minutos) if em_pe else "Um minuto com o braço solto. O sangue parado voltou a circular." if minutos == 1 else "Cinco minutos sem falar, os pés no chão e as costas apoiadas."
 
 func abrir_e_fechar_a_mao() -> void:
 	mao = 75.0
@@ -186,9 +190,14 @@ func _recomecar() -> void:
 
 # ---------- o braço de verdade
 func verdade() -> Array: # [sistólica, diastólica] desta medida, já com o desvio do manguito
-	var repouso: Array = REPOUSO[mini(ficha.medidas.size(), REPOUSO.size() - 1)]
 	var desvio: Array = DESVIO[tamanho()]
-	return [ficha.caso.pressao.sistolica + repouso[0] + desvio[0], ficha.caso.pressao.diastolica + repouso[1] + desvio[1]]
+	if em_pe:
+		return [ficha.caso.em_pe.s + desvio[0], ficha.caso.em_pe.d + desvio[1]]
+	var repouso: Array = REPOUSO[mini(ficha.medidas.size(), REPOUSO.size() - 1)]
+	return [ficha.caso.pressao.sistolica + repouso[0] + desvio[0] + _agito(0), ficha.caso.pressao.diastolica + repouso[1] + desvio[1] + _agito(1)]
+
+func _agito(qual: int) -> float: # o que a correria e o café somam na máxima, na mínima e no coração; some em cinco minutos de repouso, ou em quinze de conversa
+	return float(braco.agitado[qual]) * clampf(1.0 - ficha.repouso / 5.0 - maxf(0.0, sentado - ficha.repouso) / 15.0, 0.0, 1.0) if braco.has("agitado") else 0.0
 
 func tamanho() -> int: # -1 manguito pequeno demais, 1 grande demais
 	var nomes := MANGUITOS.keys()
@@ -220,7 +229,7 @@ func _bater() -> void: # uma batida do coração: cada uma tem a sua pressão
 	var irregular: bool = braco.get("ritmo", "") == "irregular"
 	var s: float = v[0] + (sorte.randf_range(-12, 8) if irregular else sorte.randf_range(-1, 0))
 	var d: float = v[1] + (sorte.randf_range(-3, 6) if irregular else 0.0)
-	var intervalo := 60.0 / float(ficha.caso.pressao.frequencia)
+	var intervalo := 60.0 / (float(ficha.caso.pressao.frequencia) + _agito(2))
 	ate_a_batida = intervalo * (sorte.randf_range(0.55, 1.5) if irregular else sorte.randf_range(0.97, 1.03))
 	if pressao > 15:
 		tremor = 1.0 if pressao < s + 6 else 0.35
@@ -284,6 +293,11 @@ func marcar(qual: String) -> void:
 
 func registrar() -> void:
 	var m := {"s": primeiro, "d": abafou if ultimo <= 10 and abafou > 0 else ultimo, "zero": ultimo <= 10 and abafou > 0, "tecnica": _falhas()}
+	if em_pe:
+		ficha.medir_em_pe(m)
+		r_aviso.text = "Em pé: %s, %s.%s" % [Ficha.pressao_em_texto(m), ficha.caso.em_pe.sente, " Na cadeira, você achou %s." % Ficha.pressao_em_texto(ficha.medidas[-1]) if ficha.medidas else " Falta medir também com a pessoa sentada, para comparar."]
+		_recomecar()
+		return
 	ficha.medir_pressao(m)
 	r_aviso.text = _lista() + ((" " + " ".join(m.tecnica)) if ficha.dificuldade == "simples" else "")
 	if treino:
@@ -298,6 +312,8 @@ func _lista() -> String:
 func _falhas() -> Array: # o que a técnica pode ter estragado; no simples aparece na hora, sempre na devolutiva
 	var v := verdade()
 	var saida := []
+	if not em_pe and _agito(0) > 2.0:
+		saida.append("Quem acabou de correr ou tomar café mede mais alto. Cinco minutos em repouso, sem falar, mudam o número.")
 	if tamanho() != 0:
 		saida.append("O braço tem %d cm e pede manguito %s. O %s dá pressão falsamente %s." % [circunferencia(), manguito_certo(circunferencia()), manguito, "alta" if tamanho() < 0 else "baixa"])
 	if primeiro < v[0] - 9:

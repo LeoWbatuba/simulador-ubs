@@ -1453,5 +1453,65 @@
    },
    "parada": 15
   }
+ ],
+ "sandra": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  },
+  {
+   "passo": 27,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.727
+  }
+ ],
+ "joel": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "marta": [
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.889
+  },
+  {
+   "passo": 27,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.727
+  }
+ ],
+ "roberto": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "cida": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "iracema": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  }
  ]
 }

@@ -4,6 +4,8 @@ Os seis chegam com a mesma receita: losartana 100 mg, anlodipino 10 mg e hidrocl
 
 Os pacientes são fictícios. Falas, medidas e desfechos foram inventados. Este arquivo revela as respostas.
 
+**Os seis estão no jogo desde 29/12/2026**, em `gerador/pressao.py`. O texto abaixo é o plano que os originou. O que mudou no caminho está em "Como ficou no jogo", no fim. A mudança maior é a Sandra: **o remédio dela não é mais um antigripal**.
+
 ## A ideia que une os seis
 
 Quando a pressão não baixa, o reflexo é somar um comprimido. Esse passo só faz sentido depois de quatro perguntas, nesta ordem, porque cada uma pode encerrar o caso:
@@ -189,5 +191,32 @@ O aparelho de pressão precisa de duas ações novas: **escolher o manguito** e 
 - Se a UBS consegue pedir aldosterona e renina, e se há manguito grande.
 - A dose de reposição de potássio. O jogo não deve mostrar número.
 - Se 25 mg é a dose máxima aceita de hidroclorotiazida na definição de resistência. O trecho lido do protocolo não traz a tabela de doses.
-- O mecanismo da pressão na apneia, a losartana segurando potássio, o corticoide nasal e o exame na artéria renal são conhecimento geral, sem fonte aberta aqui.
+- O mecanismo da pressão na apneia, a losartana segurando potássio e o exame na artéria renal são conhecimento geral, sem fonte aberta aqui.
 - As fontes foram lidas por trechos em 28/12/2026.
+
+## Como ficou no jogo
+
+- **O remédio de Sandra mudou.** O plano culpava a fenilefrina do antigripal. As revisões não sustentam isso: a da Cochrane, de 2025, achou diferença média de 0,91 mmHg na máxima com descongestionante pela boca, com certeza muito baixa. Sandra agora toma, sem receita, um antialérgico que mistura dexclorfeniramina e **betametasona**, três vezes ao dia, há oito meses. O corticoide explica a pressão, o rosto redondo, os sete quilos, a glicemia de 112 e o potássio de 3,6. A parte difícil passa a ser a saída: parar de uma vez pode deixar o corpo sem cortisol.
+- **A pressão em pé de Iracema é 136 por 82**, e não 118 por 66. A queda de 26 na máxima já define hipotensão postural.
+- **Repouso conta.** No aparelho de pressão há "1 min" e "5 min". Quem chegou correndo mede mais alto, e o excesso some em cinco minutos de silêncio, ou em quinze de conversa. O jogo não avisa antes: o aviso de técnica só vem depois da medida, no nível simples, ou na devolutiva.
+- **A pressão em pé se mede com o mesmo aparelho**, e a devolutiva calcula a queda.
+- **O retorno de Roberto lembra o que você mediu.** Se o número final bate com o verdadeiro, com margem de 8 mmHg, a história é uma. Se não, é outra.
+- **O potássio de Marta está no laboratório de novembro**, dentro do histórico, e ninguém comenta.
+- **Diagnóstico parcial vale parte.** Para Marta, "Hipertensão resistente" e "Potássio baixo" pontuam. Para Sandra, "Efeito adverso de remédio" vale quase tudo.
+- **A dose de potássio não tem número**, de propósito: ela depende do exame e de quem acompanha.
+- O rosto redondo de Sandra não muda no desenho quando ela melhora. Só o texto do exame muda.
+
+## Fontes lidas em 29/12/2026, só pelo resumo, salvo indicação
+
+- **Hipertensão resistente.** Exige conferir medida, adesão e o que a pessoa toma por conta, e pede rastreio de aldosteronismo: [American Heart Association, 2018](https://doi.org/10.1161/HYP.0000000000000084).
+- **Quarto remédio.** A espironolactona baixou 8,7 mmHg a mais que o placebo na máxima medida em casa, e mais que bisoprolol e doxazosina: [PATHWAY-2, Lancet, 2015](https://doi.org/10.1016/S0140-6736(15)00257-3).
+- **Manguito.** Quem precisava do grande e usou o comum teve 4,8 mmHg a mais na máxima; quem precisava do extragrande, 19,5: [Ishigami e colaboradores, JAMA Internal Medicine, 2023](https://doi.org/10.1001/jamainternmed.2023.3264).
+- **Aldosteronismo primário.** O potássio só estava baixo em 9 a 37% dos casos, em cinco continentes: [Mulatero e colaboradores, 2004](https://doi.org/10.1210/jc.2003-031337).
+- **Apneia.** Mais de 7 em cada 10 pessoas com hipertensão resistente tinham apneia, e o aparelho baixou a média de 24 horas em 3,1 mmHg: [HIPARCO, JAMA, 2013](https://doi.org/10.1001/jama.2013.281250).
+- **Descongestionante e pressão.** [Cochrane, 2025](https://doi.org/10.1002/14651858.CD007895.pub3) e [Hatton e colaboradores, 2007](https://doi.org/10.1345/aph.1H679).
+- **Corticoide e pressão.** Quanto maior a dose somada, maior o risco de hipertensão: [Mebrahtu e colaboradores, 2020](https://doi.org/10.1503/cmaj.191012).
+- **Retirada do corticoide.** Redução gradual depois de uso longo, e quadro de falta de cortisol tratado como urgência: [diretriz europeia e da Endocrine Society, 2024](https://doi.org/10.1093/ejendo/lvae029).
+- **Dexclorfeniramina com betametasona.** A bula avisa sobre pressão, retenção de sal, perda de potássio e retirada: [bula lida na página](https://www.drogasil.com.br/bulas/maleato-de-dexclorfeniramina-betametasona-ems).
+- **Remédios do SUS.** Rename 2024, componente básico: espironolactona de 25 e 100 mg e budesonida nasal. O cloreto de potássio aparece só como injeção, e a mistura com betametasona não aparece.
+
+Continuam sem fonte aberta: a frequência com que os sintomas de cada um aparecem, os números dos exames inventados e o tempo exato em que o repouso acalma a pressão.

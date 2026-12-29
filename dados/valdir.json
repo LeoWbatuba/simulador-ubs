@@ -1713,6 +1713,7 @@
           "Estado geral": "Fala arrastada, olhos pesados. Orientado.",
           "Epworth": "18 de 24.",
           "PHQ-9": "12 de 27.",
+          "PA em pé": "148/96 mmHg, sem tontura.",
           "Marcha": "Levanta-se devagar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade."
         },
         "pressao": {
@@ -1724,6 +1725,11 @@
         "andar": {
           "vel": 0.72,
           "levanta": 1.2
+        },
+        "em_pe": {
+          "s": 148,
+          "d": 96,
+          "sente": "sem tontura"
         }
       },
       {
@@ -1877,14 +1883,20 @@
         },
         "exame": {
           "Epworth": "15 de 24.",
-          "PHQ-9": "11 de 27."
+          "PHQ-9": "11 de 27.",
+          "PA em pé": "146/94 mmHg, sem tontura."
         },
         "pressao": {
           "sistolica": 150,
           "diastolica": 92,
           "frequencia": 78
         },
-        "balanca": "Balança: peso 101 kg, altura 1,72 m, IMC 34,1 kg/m²"
+        "balanca": "Balança: peso 101 kg, altura 1,72 m, IMC 34,1 kg/m²",
+        "em_pe": {
+          "s": 146,
+          "d": 94,
+          "sente": "sem tontura"
+        }
       },
       {
         "nome": "isrs_tarde",
@@ -2036,7 +2048,8 @@
         },
         "exame": {
           "Epworth": "15 de 24.",
-          "PHQ-9": "9 de 27."
+          "PHQ-9": "9 de 27.",
+          "PA em pé": "146/96 mmHg, sem tontura."
         },
         "fechadas": {
           "r_efeitos": {
@@ -2049,7 +2062,12 @@
           "diastolica": 94,
           "frequencia": 78
         },
-        "balanca": "Balança: peso 101 kg, altura 1,72 m, IMC 34,1 kg/m²"
+        "balanca": "Balança: peso 101 kg, altura 1,72 m, IMC 34,1 kg/m²",
+        "em_pe": {
+          "s": 146,
+          "d": 96,
+          "sente": "sem tontura"
+        }
       },
       {
         "nome": "cpap",
@@ -2174,7 +2192,8 @@
         },
         "exame": {
           "Epworth": "7 de 24.",
-          "PHQ-9": "4 de 27."
+          "PHQ-9": "4 de 27.",
+          "PA em pé": "130/86 mmHg, sem tontura."
         },
         "pressao": {
           "sistolica": 134,
@@ -2188,7 +2207,12 @@
         "falhou": [
           "Peso, sono e atividade física",
           "Orientar sobre o álcool"
-        ]
+        ],
+        "em_pe": {
+          "s": 130,
+          "d": 86,
+          "sente": "sem tontura"
+        }
       },
       {
         "nome": "exame_pronto",
@@ -2329,14 +2353,20 @@
         },
         "exame": {
           "Epworth": "14 de 24.",
-          "PHQ-9": "8 de 27."
+          "PHQ-9": "8 de 27.",
+          "PA em pé": "140/92 mmHg, sem tontura."
         },
         "pressao": {
           "sistolica": 144,
           "diastolica": 90,
           "frequencia": 78
         },
-        "balanca": "Balança: peso 100 kg, altura 1,72 m, IMC 33,8 kg/m²"
+        "balanca": "Balança: peso 100 kg, altura 1,72 m, IMC 33,8 kg/m²",
+        "em_pe": {
+          "s": 140,
+          "d": 92,
+          "sente": "sem tontura"
+        }
       },
       {
         "nome": "no_caminho",
@@ -2507,14 +2537,20 @@
         ],
         "exame": {
           "Epworth": "13 de 24.",
-          "PHQ-9": "8 de 27."
+          "PHQ-9": "8 de 27.",
+          "PA em pé": "144/92 mmHg, sem tontura."
         },
         "pressao": {
           "sistolica": 148,
           "diastolica": 90,
           "frequencia": 78
         },
-        "balanca": "Balança: peso 100 kg, altura 1,72 m, IMC 33,8 kg/m²"
+        "balanca": "Balança: peso 100 kg, altura 1,72 m, IMC 33,8 kg/m²",
+        "em_pe": {
+          "s": 144,
+          "d": 92,
+          "sente": "sem tontura"
+        }
       },
       {
         "nome": "na_mesma",
@@ -2673,14 +2709,20 @@
         },
         "exame": {
           "Epworth": "16 de 24.",
-          "PHQ-9": "10 de 27."
+          "PHQ-9": "10 de 27.",
+          "PA em pé": "146/96 mmHg, sem tontura."
         },
         "pressao": {
           "sistolica": 150,
           "diastolica": 94,
           "frequencia": 78
         },
-        "balanca": "Balança: peso 102 kg, altura 1,72 m, IMC 34,5 kg/m²"
+        "balanca": "Balança: peso 102 kg, altura 1,72 m, IMC 34,5 kg/m²",
+        "em_pe": {
+          "s": 146,
+          "d": 96,
+          "sente": "sem tontura"
+        }
       }
     ]
   },
@@ -2695,6 +2737,11 @@
     "ritmo": "regular",
     "achados": [],
     "volume": 0.7
+  },
+  "em_pe": {
+    "s": 146,
+    "d": 92,
+    "sente": "sem tontura"
   },
   "pernas": {},
   "pescoco": {},

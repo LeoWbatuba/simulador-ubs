@@ -14,6 +14,9 @@ DADOS={
  "marlene":dict(boca=dict(lingua=1,fita=34)),
  "lourdes":dict(boca=dict(lingua=1,seca=True,fita=33)),
  "valdir":dict(boca=dict(lingua=4,fita=44)),
+ "joel":dict(boca=dict(lingua=4,fita=45)),
+ "roberto":dict(boca=dict(lingua=3,fita=43)),
+ "sandra":dict(boca=dict(nariz="palido"),voltas=dict(rosto_de_volta={},aos_poucos=dict(nariz="palido"))),
 }
 def por(caso):
     d=DADOS.get(caso["id"],{}); caso["boca"]=d.get("boca",{}); ex=caso["exame"]

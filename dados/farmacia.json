@@ -47,7 +47,9 @@
     "Levodopa com benserazida": "Repõe dopamina. Comprimidos de 100 mg + 25 mg e 200 mg + 50 mg.",
     "Biperideno": "Anticolinérgico. Comprimido de 2 mg.",
     "Haloperidol": "Antipsicótico. Comprimidos de 1 mg e 5 mg, solução oral de 2 mg/mL.",
-    "Metoclopramida": "Contra enjoo e vômito. Comprimido de 10 mg."
+    "Metoclopramida": "Contra enjoo e vômito. Comprimido de 10 mg.",
+    "Espironolactona": "Diurético que poupa potássio. Comprimidos de 25 mg e 100 mg.",
+    "Budesonida nasal": "Corticoide em jato para o nariz, de 32, 50 ou 64 mcg por dose."
   },
   "fora": {
     "Sertralina": "ISRS. Não está na Rename 2024.",
@@ -59,7 +61,9 @@
     "Escopolamina": "Relaxa músculo de órgão oco. Não está na Rename 2024.",
     "Loperamida": "Segura o intestino. Não está na Rename 2024.",
     "Antigripal": "Mistura com descongestionante e antialérgico. Vendido sem receita.",
-    "Flunarizina": "Usada em tontura e enxaqueca. Não está na Rename 2024."
+    "Flunarizina": "Usada em tontura e enxaqueca. Não está na Rename 2024.",
+    "Cloreto de potássio": "Repõe potássio. Na UBS, a Rename 2024 traz só a injeção; o comprimido e o xarope são comprados.",
+    "Dexclorfeniramina com betametasona": "Antialérgico com corticoide. A mistura não está na Rename 2024."
   },
   "estoque": {
     "Fluoxetina": {
@@ -296,6 +300,16 @@
       "tem": 6,
       "cabe": 15,
       "saida": 0.7
+    },
+    "Espironolactona": {
+      "tem": 5,
+      "cabe": 10,
+      "saida": 0.4
+    },
+    "Budesonida nasal": {
+      "tem": 4,
+      "cabe": 10,
+      "saida": 0.4
     }
   },
   "na_hora": [

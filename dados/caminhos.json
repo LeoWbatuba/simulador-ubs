@@ -6123,5 +6123,676 @@
     ]
    }
   ]
+ },
+ "cida": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Explicar a hipótese e o plano",
+    "Decidir o tratamento junto",
+    "Ensinar como tomar ou usar",
+    "Envolver alguém da família",
+    "Medir a pressão em casa"
+   ],
+   "principal": "Uso irregular do remédio",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Hipertensão resistente",
+    "Efeito do avental branco"
+   ],
+   "retorno": 28
+  },
+  "voltas": [
+   {
+    "versao": "cartela_nova",
+    "mostra": "Entendeu, e seguiu: dois meses",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Explicar a hipótese e o plano",
+        "Decidir o tratamento junto",
+        "Envolver alguém da família"
+       ]
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Medir a pressão em casa"
+       ]
+      },
+      "dias": 56
+     }
+    ]
+   },
+   {
+    "versao": "pote_de_cafe",
+    "mostra": "Entendeu para que serve",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Explicar a hipótese e o plano",
+        "Decidir o tratamento junto",
+        "Envolver alguém da família"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "quatro_de_uma_vez",
+    "mostra": "Ganhou o quarto remédio",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Espironolactona": "25 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "mesma_gaveta",
+    "mostra": "Saiu com a mesma receita",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "roberto": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Avisar a equipe do manguito certo",
+    "Explicar a hipótese e o plano",
+    "Medir a pressão em casa",
+    "Repetir a pressão em outro dia"
+   ],
+   "principal": "Pressão a confirmar",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Hipertensão resistente",
+    "Efeito do avental branco"
+   ],
+   "retorno": 56
+  },
+  "voltas": [
+   {
+    "versao": "manguito_grande",
+    "mostra": "Mediu de novo, do jeito certo",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Avisar a equipe do manguito certo",
+        "Explicar a hipótese e o plano",
+        "Medir a pressão em casa"
+       ]
+      },
+      "dias": 56
+     }
+    ]
+   },
+   {
+    "versao": "desmontou_na_oficina",
+    "mostra": "Ganhou o quarto remédio",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Espironolactona": "25 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "mesma_cara",
+    "mostra": "Ninguém mediu de novo",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [],
+       "mal_medida": true
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "iracema": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [
+    "MAPA de 24 horas"
+   ],
+   "cuidados": [
+    "Medir a pressão em casa",
+    "Prevenir quedas em casa",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Efeito do avental branco",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Hipotensão postural",
+    "Hipertensão resistente",
+    "Uso irregular do remédio"
+   ],
+   "retorno": 14
+  },
+  "voltas": [
+   {
+    "versao": "sem_tontura",
+    "mostra": "Mediu em casa e tirou um",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Medir a pressão em casa",
+        "Prevenir quedas em casa",
+        "Explicar a hipótese e o plano"
+       ]
+      },
+      "dias": 14
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Hidroclorotiazida": "Suspender"
+       },
+       "exames": [],
+       "cuidados": [
+        "Medir a pressão em casa",
+        "Prevenir quedas em casa"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "cinco_dias",
+    "mostra": "Mediu em casa",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Medir a pressão em casa",
+        "Prevenir quedas em casa",
+        "Explicar a hipótese e o plano"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "punho_quebrado",
+    "mostra": "Ganhou o quarto remédio",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Espironolactona": "25 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "so_aqui",
+    "mostra": "Saiu com a mesma receita",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 56
+     }
+    ]
+   }
+  ]
+ },
+ "sandra": {
+  "boa": {
+   "remedios": {
+    "Budesonida nasal": "1 jato em cada narina, de manhã"
+   },
+   "em_uso": {
+    "Dexclorfeniramina com betametasona": "Reduzir"
+   },
+   "exames": [],
+   "cuidados": [
+    "Retirada aos poucos, com plano",
+    "Combinar sinais para voltar antes",
+    "Lavar o nariz com soro",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Excesso de corticoide",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Hipertensão resistente",
+    "Aldosteronismo primário",
+    "Diabetes tipo 2"
+   ],
+   "retorno": 28
+  },
+  "voltas": [
+   {
+    "versao": "rosto_de_volta",
+    "mostra": "Reduziu até o fim",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Budesonida nasal": "1 jato em cada narina, de manhã"
+       },
+       "em_uso": {
+        "Dexclorfeniramina com betametasona": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": [
+        "Retirada aos poucos, com plano",
+        "Combinar sinais para voltar antes",
+        "Lavar o nariz com soro"
+       ]
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Budesonida nasal": "1 jato em cada narina, de manhã"
+       },
+       "em_uso": {
+        "Dexclorfeniramina com betametasona": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": [
+        "Retirada aos poucos, com plano",
+        "Combinar sinais para voltar antes",
+        "Lavar o nariz com soro"
+       ]
+      },
+      "dias": 56
+     }
+    ]
+   },
+   {
+    "versao": "aos_poucos",
+    "mostra": "Reduziu com plano",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Budesonida nasal": "1 jato em cada narina, de manhã"
+       },
+       "em_uso": {
+        "Dexclorfeniramina com betametasona": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": [
+        "Retirada aos poucos, com plano",
+        "Combinar sinais para voltar antes",
+        "Lavar o nariz com soro"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "parou_de_uma_vez",
+    "mostra": "Suspendeu no mesmo dia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Dexclorfeniramina com betametasona": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "quatro_na_bolsa",
+    "mostra": "Ganhou o quarto remédio",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Espironolactona": "25 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "mesma_farmacia",
+    "mostra": "Saiu com a mesma receita",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "joel": {
+  "boa": {
+   "remedios": {
+    "Espironolactona": "25 mg de manhã"
+   },
+   "em_uso": {},
+   "exames": [
+    "Polissonografia",
+    "Potássio",
+    "Creatinina",
+    "Aldosterona e renina"
+   ],
+   "cuidados": [
+    "Orientar a não dirigir com sono",
+    "Encaminhar ao especialista",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Hipertensão resistente",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Apneia obstrutiva do sono",
+    "Aldosteronismo primário",
+    "Uso irregular do remédio"
+   ],
+   "retorno": 28
+  },
+  "voltas": [
+   {
+    "versao": "aparelho_a_caminho",
+    "mostra": "Pediu o exame do sono",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Espironolactona": "25 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [
+        "Polissonografia",
+        "Potássio",
+        "Creatinina",
+        "Aldosterona e renina"
+       ],
+       "cuidados": [
+        "Orientar a não dirigir com sono",
+        "Encaminhar ao especialista"
+       ]
+      },
+      "dias": 70
+     }
+    ]
+   },
+   {
+    "versao": "cochilou_no_plantao",
+    "mostra": "Só ganhou o quarto remédio",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Espironolactona": "25 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "cochilou_dirigindo",
+    "mostra": "Ganhou remédio para dormir",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Clonazepam": "1 comprimido à noite"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "ainda_na_sala",
+    "mostra": "Saiu com a mesma receita",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "marta": {
+  "boa": {
+   "remedios": {
+    "Cloreto de potássio": "conforme o exame, até o retorno"
+   },
+   "em_uso": {},
+   "exames": [
+    "Aldosterona e renina",
+    "ECG",
+    "Potássio"
+   ],
+   "cuidados": [
+    "Encaminhar ao especialista",
+    "Pedir com prioridade e acompanhar",
+    "Explicar a hipótese e o plano",
+    "Combinar sinais para voltar antes"
+   ],
+   "principal": "Aldosteronismo primário",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Efeito adverso de remédio",
+    "Estenose da artéria renal",
+    "Uso irregular do remédio"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "tem_um_lado",
+    "mostra": "Colheu antes e encaminhou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Cloreto de potássio": "conforme o exame, até o retorno"
+       },
+       "em_uso": {},
+       "exames": [
+        "Aldosterona e renina",
+        "ECG",
+        "Potássio"
+       ],
+       "cuidados": [
+        "Encaminhar ao especialista",
+        "Explicar a hipótese e o plano"
+       ]
+      },
+      "dias": 7
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Cloreto de potássio": "conforme o exame, até o retorno"
+       },
+       "em_uso": {},
+       "exames": [
+        "Potássio"
+       ],
+       "cuidados": [
+        "Encaminhar ao especialista"
+       ]
+      },
+      "dias": 84
+     }
+    ]
+   },
+   {
+    "versao": "colheu_primeiro",
+    "mostra": "Colheu antes da espironolactona",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Cloreto de potássio": "conforme o exame, até o retorno"
+       },
+       "em_uso": {},
+       "exames": [
+        "Aldosterona e renina",
+        "ECG",
+        "Potássio"
+       ],
+       "cuidados": [
+        "Encaminhar ao especialista",
+        "Explicar a hipótese e o plano"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "dificil_de_ler",
+    "mostra": "Espironolactona antes do exame",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Espironolactona": "25 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [
+        "Aldosterona e renina"
+       ],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "um_mes_de_folga",
+    "mostra": "Só repôs o potássio",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Cloreto de potássio": "conforme o exame, por um mês"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 56
+     }
+    ]
+   },
+   {
+    "versao": "coracao_falhando",
+    "mostra": "Ninguém viu o exame de novembro",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
  }
 }

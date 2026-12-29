@@ -66,12 +66,16 @@ static func perguntar_tudo(f: Ficha) -> void:
 		var jeitos: Array = q.get("jeitos", []).filter(func(j: Dictionary) -> bool: return j.get("serve", true))
 		f.perguntar(q, jeitos[0] if jeitos else {})
 
-static func examinar_tudo(f: Ficha) -> void:
+static func examinar_tudo(f: Ficha, mal := false) -> void:
 	for e: String in f.caso.exame:
 		f.examinar(e)
 	f.achar(f.caso.balanca)
 	if f.medidas.is_empty():
-		f.medir_pressao({"s": f.caso.pressao.sistolica, "d": f.caso.pressao.diastolica, "zero": f.caso.get("braco", {}).get("ate_zero", false), "tecnica": []})
+		medir(f, mal)
+
+static func medir(f: Ficha, mal := false) -> void: # mal: logo depois da correria, e uma vez só
+	var a: Array = f.caso.get("braco", {}).get("agitado", [0, 0]) if mal else [0, 0]
+	f.medir_pressao({"s": f.caso.pressao.sistolica + a[0], "d": f.caso.pressao.diastolica + a[1], "zero": f.caso.get("braco", {}).get("ate_zero", false), "tecnica": []})
 
 static func escrever_tudo(f: Ficha) -> void: # cada achado na primeira página onde cabe
 	for p: Dictionary in f.paginas:
@@ -95,7 +99,7 @@ static func montar_volta(agenda: Agenda, id: String, passos: Array) -> void: # a
 	for p: Dictionary in passos:
 		var f := Ficha.new(Agenda.caminho(id), agenda.raiz, n, data)
 		perguntar_tudo(f)
-		examinar_tudo(f)
+		examinar_tudo(f, p.conduta.get("mal_medida", false))
 		escrever_tudo(f)
 		var c: Dictionary = {"principal": f.caso.avaliacao.principal.keys()[0].trim_suffix(" (confirmado)"), "certeza": "Hipótese", "diferenciais": [], "retorno": int(p.dias)}.merged(p.conduta.duplicate(true))
 		c.devolutiva = Avaliador.avaliar(f, c)

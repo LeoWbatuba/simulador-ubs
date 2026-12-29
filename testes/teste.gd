@@ -469,7 +469,7 @@ func _pressao() -> void:
 	confere("repetir sem esperar também", p._falhas().any(func(t: String) -> bool: return t.contains("esperar um minuto")))
 	p._recomecar()
 	var hora: float = jogo.agenda.minuto
-	await apertar("+1 min")
+	await apertar("1 min")
 	confere("esperar custa um minuto", jogo.agenda.minuto - hora > 0.95 and p.descanso >= 1.0)
 	await medir(100, "Devagar")
 	confere("insuflar pouco subestima e avisa", p.primeiro < 110 and p._falhas().any(func(t: String) -> bool: return t.contains("Insufle mais")))
@@ -535,6 +535,26 @@ func _bracos() -> void:
 	print("       Ritmo irregular: ", p.primeiro, "/", p.ultimo)
 	confere("no ritmo irregular dá para medir", p.primeiro > 120 and p.ultimo < 100)
 	p.free()
+	p = medir_em("roberto", 220)
+	print("       Roberto recém-chegado: ", p.primeiro, "/", p.ultimo)
+	p.registrar()
+	var correndo: Ficha = p.ficha
+	confere("quem veio correndo mede alto, e o aviso diz por quê", correndo.medidas[0].s >= 148 and not correndo.pressao_certa() and " ".join(correndo.medidas[0].tecnica).contains("repouso"))
+	p.esperar(5)
+	confere("cinco minutos quietos acalmam", p.verdade()[0] <= 134 and p._agito(0) == 0.0)
+	p.vestir("adulto")
+	confere("no braço dele, o manguito comum ainda soma", p.verdade()[0] >= 134)
+	p.free()
+	p = medir_em("roberto", 200, {"agitado": [0, 0, 0]})
+	p.registrar()
+	confere("em repouso e com o manguito dele, a pressão é a certa", p.ficha.pressao_certa())
+	p.free()
+	var f := Ficha.new(Agenda.caminho("iracema"), RAIZ + "/bracos", 1, "2027-01-04")
+	f.medir_em_pe({"s": f.caso.em_pe.s, "d": f.caso.em_pe.d, "zero": false, "tecnica": []})
+	confere("a pressão em pé vira achado, e a queda aparece na devolutiva", f.examinou(Ficha.EM_PE) and Avaliador._queda_ao_levantar(f).contains("hipotensão postural"))
+	f = Ficha.new(Agenda.caminho("joel"), RAIZ + "/bracos", 1, "2027-01-04")
+	f.medir_em_pe({"s": f.caso.em_pe.s, "d": f.caso.em_pe.d, "zero": false, "tecnica": []})
+	confere("e quem não cai ao levantar também ouve isso", Avaliador._queda_ao_levantar(f).contains("quase não mudou"))
 
 func _anamnese() -> void:
 	var ids := {}
@@ -1157,7 +1177,7 @@ func _avaliacao_integra(onde: String, a: Dictionary, ids: Array, nomes: Array, c
 			confere("%s: diagnóstico %s" % [onde, d], false)
 	for d: Dictionary in a.get("diferenciais", {}).values():
 		for p: String in d.pista:
-			if p not in ids:
+			if p not in ids and p != "PA":
 				confere("%s: pista %s" % [onde, p], false)
 	for bloco in ["seguranca", "plano", "evitar"]:
 		for i: Dictionary in a.get(bloco, []):
@@ -1180,7 +1200,7 @@ func _condicao_integra(onde: String, q: Dictionary, ids: Array, condutas: Dictio
 			"desde_exame": ok = condutas.exames.has(x[0])
 			"perguntou": ok = x.all(func(n: String) -> bool: return n in ids)
 			"tratamento": ok = x.all(func(n: String) -> bool: return n in condutas.remedios or n in condutas.cuidados)
-			"retorno_max", "mexeu", "nao_mexeu", "depois_de", "dias_min", "dias_max", "vinculo_max", "primeira", "passou_min", "passou_max": pass
+			"retorno_max", "pressao_certa", "mexeu", "nao_mexeu", "depois_de", "dias_min", "dias_max", "vinculo_max", "primeira", "passou_min", "passou_max": pass
 			_: ok = false
 		if not ok:
 			confere("%s: condição %s %s" % [onde, chave, x], false)
@@ -1251,7 +1271,9 @@ func _versoes() -> void: # cada conduta leva à volta esperada, inclusive na ter
 			var data := "2027-01-04"
 			var n := 1
 			for p: Dictionary in v.passos:
-				Ficha.new(Agenda.caminho(id), RAIZ + "/v", n, data).encerrar(base.merged(p.conduta, true))
+				var antes := Ficha.new(Agenda.caminho(id), RAIZ + "/v", n, data)
+				TesteRapido.medir(antes, p.conduta.get("mal_medida", false))
+				antes.encerrar(base.merged(p.conduta, true))
 				data = Agenda.somar(data, int(p.dias))
 				n += 1
 			var volta := Ficha.new(Agenda.caminho(id), RAIZ + "/v", n, data)

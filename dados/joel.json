@@ -1,0 +1,1057 @@
+{
+  "id": "joel",
+  "nome": "Joel",
+  "identificacao": "Joel, 54 anos, vigia noturno",
+  "retrato": "res://arte/joel.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Pressão que não baixa",
+  "falas": [
+    [
+      "neutro",
+      "Minha pressão não baixa. Não tem um remédio mais forte?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 164,
+    "diastolica": 98,
+    "frequencia": 80
+  },
+  "balanca": "Balança: peso 104 kg, altura 1,73 m, IMC 34,7 kg/m²",
+  "recepcao": "Recepção: Joel, 54 anos, masculino, vigia noturno. Triagem: PA 166/100, manguito padrão. Pressão alta.",
+  "historico": "Hoje, triagem: PA 166/100 mmHg, manguito padrão.\nNovembro de 2026, laboratório: potássio 4,2 mmol/L (referência 3,5 a 5,0), creatinina 1,1 mg/dL, glicemia 104 mg/dL (referência 70 a 99).",
+  "exame": {
+    "Estado geral": "Olheiras, boceja duas vezes. Orientado.",
+    "PA em pé": "160/98 mmHg, sem tontura.",
+    "Garganta e nariz": "Rosada, sem placas. A língua tampa o fundo, e só se vê o céu da boca. Pescoço de 45 cm.",
+    "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 80 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Força e reflexos": "Força e reflexos iguais dos dois lados.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 95% em ar ambiente.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "PA em pé": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Força e reflexos": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "toma": "como toma cada remédio",
+    "ronco": "o ronco e as pausas",
+    "casa": "a pressão em casa"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Um mais forte",
+        "curto": "Por que mais forte?",
+        "pergunta": "O que faz pensar que precisa de um mais forte?",
+        "resposta": "Meu pai teve derrame.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "toma",
+        "rotulo": "Como toma",
+        "pergunta": "Como toma cada um dos três?",
+        "resposta": "Os três. De manhã.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Losartana",
+          "Anlodipino",
+          "Hidroclorotiazida"
+        ],
+        "outras": [
+          [
+            "Um por um",
+            "Me conta um por um: a que horas, quantos?"
+          ],
+          [
+            "Ontem",
+            "Ontem, quais tomou, e a que horas?"
+          ]
+        ]
+      },
+      {
+        "id": "falhou",
+        "rotulo": "Dias que falham",
+        "pergunta": "Falhou algum dia na última semana?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Esquecer acontece",
+            "Todo mundo esquece um dia. Quantos, na última semana?"
+          ]
+        ]
+      },
+      {
+        "id": "hora",
+        "rotulo": "A última hora",
+        "pergunta": "O que fez na última hora? Café, cigarro, correria?",
+        "resposta": "Nada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de medir",
+            "Antes de medirem lá fora, estava em repouso?"
+          ],
+          [
+            "Como chegou aqui",
+            "Como chegou até aqui? Veio correndo?"
+          ]
+        ]
+      },
+      {
+        "id": "casa",
+        "rotulo": "Pressão em casa",
+        "pergunta": "Quanto dá em casa?",
+        "resposta": "Dezesseis.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fora daqui",
+            "Fora daqui, alguém já mediu? Quanto deu?"
+          ],
+          [
+            "Aparelho em casa",
+            "Tem aparelho em casa? Que números ele mostra?"
+          ]
+        ]
+      },
+      {
+        "id": "outros",
+        "rotulo": "Outras coisas",
+        "pergunta": "Toma mais alguma coisa, mesmo sem receita?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Da farmácia",
+            "E da farmácia, compra alguma coisa por conta?"
+          ],
+          [
+            "Gripe, dor, alergia",
+            "Remédio de gripe, de dor, de alergia: usa algum?"
+          ]
+        ]
+      },
+      {
+        "id": "ronco",
+        "rotulo": "Ronco e sono",
+        "pergunta": "Ronca? Alguém já viu a respiração parar?",
+        "resposta": "Minha esposa dorme na sala.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O sono",
+            "Quem dorme perto reclama de ronco?"
+          ],
+          [
+            "Acordar com sono",
+            "Dorme a noite toda e acorda com sono?"
+          ]
+        ]
+      },
+      {
+        "id": "potassio",
+        "rotulo": "Cãibra e urina",
+        "pergunta": "Tem cãibra, fraqueza ou urina muito à noite?",
+        "resposta": "Levanto pra urinar três vezes.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas à noite",
+            "À noite, as pernas dão cãibra? Levanta para urinar?"
+          ]
+        ]
+      },
+      {
+        "id": "tontura",
+        "rotulo": "Tontura ao levantar",
+        "pergunta": "Sente tontura ao levantar?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Ao sair da cama",
+            "Ao sair da cama, a vista escurece?"
+          ]
+        ]
+      },
+      {
+        "id": "p_cochila",
+        "rotulo": "De dia",
+        "curto": "Cochila de dia?",
+        "pergunta": "Cochila durante o dia?",
+        "resposta": "No plantão, em pé. É um dom.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "ronco"
+      },
+      {
+        "id": "p_folga",
+        "rotulo": "Na folga",
+        "curto": "E na folga?",
+        "pergunta": "Bebe antes de dormir?",
+        "resposta": "Cerveja, na folga. Aí o ronco dobra.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "ronco"
+      },
+      {
+        "id": "p_dirige",
+        "rotulo": "Volante",
+        "curto": "E dirigindo?",
+        "pergunta": "Dirige? Já deu sono no volante?",
+        "resposta": "Pouco. Já acordei na faixa do lado.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "ronco"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "toma",
+      "casa",
+      "ronco"
+    ],
+    "principal": {
+      "Hipertensão resistente": {
+        "vale": 1
+      },
+      "Apneia obstrutiva do sono": {
+        "vale": 0.9,
+        "nota": "É a causa mais provável, e falta o exame. O nome do que já se sabe hoje é hipertensão resistente."
+      },
+      "Hipertensão arterial": {
+        "vale": 0.4,
+        "nota": "Já se sabia. O que mudou é que ela não cede a três remédios bem tomados, e isso tem outro caminho."
+      }
+    },
+    "porque": "Ele toma os três todo dia, e em casa também dá alto. Agora sim o nome é resistente. O ronco, o pescoço de 45 cm e as três idas ao banheiro apontam para apneia: a cada pausa o oxigênio cai, o corpo descarrega adrenalina, e a pressão não descansa à noite.",
+    "seguranca": [
+      {
+        "texto": "cuidar do sono ao volante",
+        "porque": "Ele já acordou na faixa do lado.",
+        "quando": {
+          "cuidado": [
+            "Orientar a não dirigir com sono",
+            "Proteger dinheiro e direção",
+            "Evitar esforço e direção"
+          ]
+        }
+      },
+      {
+        "texto": "nenhum remédio que dê sono",
+        "porque": "Relaxa a garganta e alonga as pausas.",
+        "quando": {
+          "sem_remedio": [
+            "Clonazepam",
+            "Amitriptilina",
+            "Nortriptilina"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "pedir o exame do sono",
+        "porque": "Sem ele, a causa mais provável fica sem nome.",
+        "quando": {
+          "exame": [
+            "Polissonografia"
+          ]
+        }
+      },
+      {
+        "texto": "espironolactona, ou encaminhar para quem ajuste",
+        "porque": "É o quarto remédio que mais baixou a pressão no estudo que comparou os candidatos. Potássio e creatinina dele permitem.",
+        "quando": {
+          "qualquer": [
+            {
+              "remedio": [
+                "Espironolactona"
+              ]
+            },
+            {
+              "cuidado": [
+                "Encaminhar ao especialista"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "conferir potássio e creatinina",
+        "porque": "A espironolactona, somada à losartana, segura potássio.",
+        "quando": {
+          "exame": [
+            "Potássio",
+            "Creatinina"
+          ]
+        }
+      },
+      {
+        "texto": "aldosterona e renina",
+        "porque": "Vale pedir em toda hipertensão resistente, mesmo com potássio normal.",
+        "quando": {
+          "exame": [
+            "Aldosterona e renina"
+          ]
+        }
+      },
+      {
+        "texto": "rever em até quatro semanas",
+        "porque": "Remédio novo e potássio pedem olho.",
+        "quando": {
+          "retorno_max": 28
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "remédio para dormir",
+        "porque": "O sono dele já vem demais. Falta é ar.",
+        "quando": {
+          "remedio": [
+            "Clonazepam",
+            "Amitriptilina",
+            "Nortriptilina"
+          ]
+        }
+      },
+      {
+        "texto": "só repetir a receita",
+        "porque": "Três remédios bem tomados não bastaram.",
+        "quando": {
+          "sem_remedio": [
+            "Espironolactona",
+            "Enalapril",
+            "Atenolol",
+            "Metoprolol",
+            "Furosemida",
+            "Doxazosina"
+          ],
+          "sem_exame": [
+            "Polissonografia",
+            "Aldosterona e renina",
+            "MAPA de 24 horas"
+          ],
+          "sem_cuidado": [
+            "Encaminhar ao especialista"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Apneia obstrutiva do sono": {
+        "porque": "Está em mais de 7 de cada 10 pessoas com hipertensão resistente. A pergunta sobre o ronco abre o caso.",
+        "pista": [
+          "ronco",
+          "Garganta e nariz"
+        ]
+      },
+      "Aldosteronismo primário": {
+        "porque": "Potássio normal não afasta. Procura-se em toda hipertensão resistente.",
+        "pista": [
+          "potassio"
+        ]
+      },
+      "Uso irregular do remédio": {
+        "porque": "Sempre a primeira a conferir. Ele não falha, e em casa também dá alto.",
+        "pista": [
+          "toma",
+          "falhou"
+        ]
+      }
+    },
+    "nota": "O aparelho para apneia baixa pouco a pressão, cerca de 3 mmHg em média. Ele trata o sono, o cochilo ao volante e parte da pressão. O resto continua sendo remédio, sal e peso.",
+    "dados_do_exame": [
+      "Garganta e nariz"
+    ],
+    "mapa": {
+      "Hipertensão resistente": [
+        "+toma",
+        "+casa",
+        "-falhou"
+      ],
+      "Apneia obstrutiva do sono": [
+        "+ronco",
+        "+Garganta e nariz",
+        "+potassio"
+      ],
+      "Aldosteronismo primário": [
+        "-potassio"
+      ],
+      "Uso irregular do remédio": [
+        "-toma",
+        "-falhou"
+      ]
+    }
+  },
+  "exames": {
+    "MAPA de 24 horas": "média de 156/94 mmHg (referência: abaixo de 130/80). Não caiu durante o sono.",
+    "Aldosterona e renina": "dentro do esperado.",
+    "Polissonografia": "42 eventos por hora, saturação mínima de 76% (referência: menos de 5 eventos por hora).",
+    "Potássio": "4,3 mmol/L (referência 3,5 a 5,0).",
+    "Creatinina": "1,1 mg/dL (referência 0,7 a 1,3)."
+  },
+  "doses": {
+    "Losartana": {
+      "Manter": "100 mg de manhã"
+    },
+    "Anlodipino": {
+      "Manter": "10 mg de manhã"
+    },
+    "Hidroclorotiazida": {
+      "Manter": "25 mg de manhã"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_tomou": "o que tomou, e como",
+      "r_casa": "a pressão fora daqui"
+    },
+    "versoes": [
+      {
+        "nome": "cochilou_dirigindo",
+        "quando": {
+          "remedio": [
+            "Clonazepam",
+            "Amitriptilina",
+            "Nortriptilina"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Bati o carro. Devagar. Eu não vi o poste chegar."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Dezessete.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Tudo. O de dormir também, e apaguei.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Minha esposa filmou. Eu paro de respirar.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "tirar o remédio de dormir",
+              "porque": "Aos poucos, se já usa há semanas.",
+              "quando": {
+                "nao_usa": [
+                  "Clonazepam",
+                  "Amitriptilina",
+                  "Nortriptilina"
+                ]
+              }
+            },
+            {
+              "texto": "não dirigir até tratar",
+              "porque": "Ele já bateu uma vez.",
+              "quando": {
+                "cuidado": [
+                  "Orientar a não dirigir com sono",
+                  "Proteger dinheiro e direção",
+                  "Evitar esforço e direção"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "exame do sono com prioridade",
+              "porque": "Acidente muda a ordem da fila.",
+              "quando": {
+                "exame": [
+                  "Polissonografia"
+                ],
+                "cuidado": [
+                  "Pedir com prioridade e acompanhar",
+                  "Encaminhar ao especialista"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até duas semanas",
+              "porque": "Não dá para esperar meses.",
+              "quando": {
+                "retorno_max": 14
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "trocar por outro que dê sono",
+              "porque": "O problema é a classe inteira.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam",
+                  "Amitriptilina",
+                  "Nortriptilina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Apneia obstrutiva do sono": {
+              "vale": 1
+            },
+            "Hipertensão resistente": {
+              "vale": 0.6,
+              "nota": "Continua. O perigo de hoje é o sono."
+            }
+          },
+          "porque": "O remédio para dormir relaxou ainda mais a garganta. O vídeo da esposa mostra o que ninguém tinha perguntado."
+        },
+        "antecipa": 12,
+        "pressao": {
+          "sistolica": 170,
+          "diastolica": 102,
+          "frequencia": 84
+        },
+        "exame": {
+          "Estado geral": "Sonolento, um curativo na testa. Orientado.",
+          "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 84 bpm.",
+          "PA em pé": "166/104 mmHg, sem tontura."
+        },
+        "em_pe": {
+          "s": 166,
+          "d": 104,
+          "sente": "sem tontura"
+        }
+      },
+      {
+        "nome": "aparelho_a_caminho",
+        "quando": {
+          "desde_exame": [
+            "Polissonografia",
+            70
+          ],
+          "exame": [
+            "Polissonografia"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Quarenta e duas paradas por hora. Eu achava que dormia bem."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Quatorze e meio. Já foi pior.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Tudo, todo dia.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Parei de dirigir à noite. Minha esposa voltou para o quarto, com tampão.",
+            "sorriso"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "encaminhar para o aparelho",
+              "porque": "É o que trata a pausa.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista",
+                  "Pedir com prioridade e acompanhar"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "seguir com o quarto remédio, ou começar",
+              "porque": "A pressão ainda está acima da meta.",
+              "quando": {
+                "usa": [
+                  "Espironolactona"
+                ]
+              }
+            },
+            {
+              "texto": "conferir potássio e creatinina",
+              "porque": "Losartana e espironolactona, juntas, seguram potássio.",
+              "quando": {
+                "exame": [
+                  "Potássio",
+                  "Creatinina"
+                ]
+              }
+            },
+            {
+              "texto": "peso e álcool à noite",
+              "porque": "Os dois fecham a garganta.",
+              "quando": {
+                "cuidado": [
+                  "Peso, sono e atividade física",
+                  "Orientar sobre o álcool"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "remédio para dormir",
+              "porque": "Continua proibido.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam",
+                  "Amitriptilina",
+                  "Nortriptilina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Apneia obstrutiva do sono": {
+              "vale": 1
+            },
+            "Hipertensão resistente": {
+              "vale": 1
+            }
+          },
+          "porque": "Apneia grave. O exame deu nome ao que a esposa já sabia. A pressão melhora aos poucos, com mais de uma frente."
+        },
+        "demora": 70,
+        "pressao": {
+          "sistolica": 146,
+          "diastolica": 90,
+          "frequencia": 76
+        },
+        "exame": {
+          "Estado geral": "Menos olheiras, conversa mais. Orientado.",
+          "PA em pé": "142/88 mmHg, sem tontura.",
+          "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 76 bpm."
+        },
+        "em_pe": {
+          "s": 142,
+          "d": 88,
+          "sente": "sem tontura"
+        }
+      },
+      {
+        "nome": "cochilou_no_plantao",
+        "quando": {
+          "remedio": [
+            "Espironolactona",
+            "Enalapril",
+            "Atenolol",
+            "Metoprolol",
+            "Furosemida",
+            "Doxazosina"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "A pressão melhorou. Mas dormi no plantão, e me filmaram."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Quatorze e meio.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Os quatro.",
+            "neutro"
+          ],
+          "r_novo": [
+            "O sono. Agora é piada na firma.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "cuidar do sono ao volante",
+              "porque": "Quem dorme em pé dorme dirigindo.",
+              "quando": {
+                "cuidado": [
+                  "Orientar a não dirigir com sono",
+                  "Proteger dinheiro e direção",
+                  "Evitar esforço e direção"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "pedir o exame do sono",
+              "porque": "Ainda falta.",
+              "quando": {
+                "exame": [
+                  "Polissonografia"
+                ]
+              }
+            },
+            {
+              "texto": "conferir potássio e creatinina",
+              "porque": "Já devia ter sido feito.",
+              "quando": {
+                "exame": [
+                  "Potássio",
+                  "Creatinina"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até quatro semanas",
+              "porque": "Potássio alto não avisa.",
+              "quando": {
+                "retorno_max": 28
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "quinto remédio",
+              "porque": "Falta causa, não comprimido.",
+              "quando": {
+                "remedio": [
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Hipertensão resistente": {
+              "vale": 1
+            },
+            "Apneia obstrutiva do sono": {
+              "vale": 1
+            }
+          },
+          "porque": "O número melhorou e o problema ficou. O quarto remédio estava certo, e a pergunta sobre o sono faltou."
+        },
+        "pressao": {
+          "sistolica": 146,
+          "diastolica": 90,
+          "frequencia": 78
+        },
+        "exame": {
+          "PA em pé": "142/90 mmHg, sem tontura.",
+          "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 78 bpm."
+        },
+        "em_pe": {
+          "s": 142,
+          "d": 90,
+          "sente": "sem tontura"
+        }
+      },
+      {
+        "nome": "ainda_na_sala",
+        "quando": {},
+        "falas": [
+          [
+            "neutro",
+            "Igual. E minha esposa continua na sala."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Dezesseis.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Os três, todo dia.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "cuidar do sono ao volante",
+              "porque": "Ele já mudou de faixa dormindo.",
+              "quando": {
+                "cuidado": [
+                  "Orientar a não dirigir com sono",
+                  "Proteger dinheiro e direção",
+                  "Evitar esforço e direção"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "pedir o exame do sono",
+              "porque": "A pista dorme na sala.",
+              "quando": {
+                "exame": [
+                  "Polissonografia"
+                ]
+              }
+            },
+            {
+              "texto": "somar espironolactona, ou encaminhar",
+              "porque": "Os três não bastam.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Espironolactona"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Encaminhar ao especialista"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "aldosterona e renina",
+              "porque": "Vale pedir em toda hipertensão resistente.",
+              "quando": {
+                "exame": [
+                  "Aldosterona e renina"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "remédio para dormir",
+              "porque": "Alonga as pausas.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam",
+                  "Amitriptilina",
+                  "Nortriptilina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Hipertensão resistente": {
+              "vale": 1
+            },
+            "Apneia obstrutiva do sono": {
+              "vale": 1
+            },
+            "Hipertensão arterial": {
+              "vale": 0.4,
+              "nota": "Já se sabia."
+            }
+          },
+          "porque": "Três remédios bem tomados e pressão alta em casa. O próximo passo ainda não foi dado."
+        },
+        "exame": {
+          "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 80 bpm."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_casa",
+        "rotulo": "A pressão",
+        "pergunta": "Como anda a pressão?",
+        "outras": [
+          [
+            "Os números",
+            "Mediu nesses dias? Quanto deu?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "O que mudou",
+        "pergunta": "Tontura, queda ou algo novo?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu alguma coisa que não existia?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "2f3a4a",
+    "pele": "5a3526",
+    "sapato": "20202a"
+  },
+  "braco": {
+    "circunferencia": 38,
+    "som": 0.8
+  },
+  "andar": {},
+  "coracao": {
+    "ritmo": "regular",
+    "achados": [
+      {
+        "som": "quarta"
+      }
+    ]
+  },
+  "em_pe": {
+    "s": 160,
+    "d": 98,
+    "sente": "sem tontura"
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {
+    "lingua": 4,
+    "fita": 45
+  },
+  "torax": [],
+  "abdome": []
+}

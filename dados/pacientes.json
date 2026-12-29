@@ -59,7 +59,13 @@
     "everaldo",
     "armando",
     "judite",
-    "olavo"
+    "olavo",
+    "cida",
+    "roberto",
+    "iracema",
+    "sandra",
+    "joel",
+    "marta"
   ],
   "pares": [
     {
@@ -362,6 +368,41 @@
         "osvaldo"
       ],
       "texto": "Olavo e seu Osvaldo tomavam diclofenaco da farmácia, todo dia, por causa de uma junta gasta. Nos dois, “quando aperta” queria dizer sempre."
+    },
+    {
+      "ids": [
+        "roberto",
+        "iracema"
+      ],
+      "texto": "Roberto e Iracema têm pressão alta só no papel. Nele, a correria e o manguito fizeram o número. Nela, o aparelho está certo, e é o consultório que assusta."
+    },
+    {
+      "ids": [
+        "joel",
+        "marta"
+      ],
+      "texto": "Joel e Marta tomam tudo, medem alto em casa e são os dois resistentes de verdade. O sono denuncia um, e o potássio, a outra."
+    },
+    {
+      "ids": [
+        "cida",
+        "joel"
+      ],
+      "texto": "Cida e Joel trouxeram a mesma receita e quase o mesmo número. Um quarto remédio cabe para ele. Para ela, que não toma os três, é um perigo."
+    },
+    {
+      "ids": [
+        "sandra",
+        "osvaldo"
+      ],
+      "texto": "Sandra e Osvaldo tomam por conta própria o que empurra a pressão para cima. O anti-inflamatório dele para hoje. O corticoide dela sai aos poucos."
+    },
+    {
+      "ids": [
+        "joel",
+        "valdir"
+      ],
+      "texto": "Joel e Valdir roncam e param de respirar à noite. Um veio pela pressão, e o outro, pelo cansaço."
     }
   ]
 }

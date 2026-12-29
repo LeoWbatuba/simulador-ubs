@@ -1,0 +1,1224 @@
+{
+  "id": "sandra",
+  "nome": "Sandra",
+  "identificacao": "Sandra, 49 anos, telefonista",
+  "retrato": "res://arte/sandra.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Pressão que não baixa",
+  "falas": [
+    [
+      "neutro",
+      "Minha pressão não baixa. Não tem um remédio mais forte?"
+    ]
+  ],
+  "pressao": {
+    "sistolica": 158,
+    "diastolica": 96,
+    "frequencia": 88
+  },
+  "balanca": "Balança: peso 72 kg, altura 1,63 m, IMC 27,1 kg/m²",
+  "recepcao": "Recepção: Sandra, 49 anos, feminino, telefonista. Triagem: PA 160/98, manguito padrão. Pressão alta.",
+  "historico": "Hoje, triagem: PA 160/98 mmHg, manguito padrão.\nNovembro de 2026, laboratório: potássio 3,6 mmol/L (referência 3,5 a 5,0), creatinina 0,8 mg/dL, glicemia 112 mg/dL (referência 70 a 99).",
+  "exame": {
+    "Estado geral": "Rosto redondo e corado, fala pelo nariz. Orientada.",
+    "PA em pé": "154/96 mmHg, sem tontura.",
+    "Garganta e nariz": "Rosada, sem placas. Úvula no meio. Mucosa do nariz pálida e inchada, dos dois lados.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 88 bpm.",
+    "Ausculta pulmonar": "Murmúrio vesicular presente, sem ruídos adventícios.",
+    "Força e reflexos": "Força e reflexos iguais dos dois lados.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "PA em pé": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Força e reflexos": [
+      "Objetivo"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "outros": "o que toma por conta própria",
+    "casa": "a pressão em casa"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Um mais forte",
+        "curto": "Por que mais forte?",
+        "pergunta": "O que faz pensar que precisa de um mais forte?",
+        "resposta": "Os três não dão conta.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "toma",
+        "rotulo": "Como toma",
+        "pergunta": "Como toma cada um dos três?",
+        "resposta": "Os três. De manhã.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Losartana",
+          "Anlodipino",
+          "Hidroclorotiazida"
+        ],
+        "outras": [
+          [
+            "Um por um",
+            "Me conta um por um: a que horas, quantos?"
+          ],
+          [
+            "Ontem",
+            "Ontem, quais tomou, e a que horas?"
+          ]
+        ]
+      },
+      {
+        "id": "falhou",
+        "rotulo": "Dias que falham",
+        "pergunta": "Falhou algum dia na última semana?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Esquecer acontece",
+            "Todo mundo esquece um dia. Quantos, na última semana?"
+          ]
+        ]
+      },
+      {
+        "id": "hora",
+        "rotulo": "A última hora",
+        "pergunta": "O que fez na última hora? Café, cigarro, correria?",
+        "resposta": "Nada.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes de medir",
+            "Antes de medirem lá fora, estava em repouso?"
+          ],
+          [
+            "Como chegou aqui",
+            "Como chegou até aqui? Veio correndo?"
+          ]
+        ]
+      },
+      {
+        "id": "casa",
+        "rotulo": "Pressão em casa",
+        "pergunta": "Quanto dá em casa?",
+        "resposta": "Dezesseis.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Fora daqui",
+            "Fora daqui, alguém já mediu? Quanto deu?"
+          ],
+          [
+            "Aparelho em casa",
+            "Tem aparelho em casa? Que números ele mostra?"
+          ]
+        ]
+      },
+      {
+        "id": "outros",
+        "rotulo": "Outras coisas",
+        "pergunta": "Toma mais alguma coisa, mesmo sem receita?",
+        "resposta": "Só o da alergia. Todo dia.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "revela": [
+          "Dexclorfeniramina com betametasona"
+        ],
+        "outras": [
+          [
+            "Da farmácia",
+            "E da farmácia, compra alguma coisa por conta?"
+          ],
+          [
+            "Gripe, dor, alergia",
+            "Remédio de gripe, de dor, de alergia: usa algum?"
+          ]
+        ]
+      },
+      {
+        "id": "ronco",
+        "rotulo": "Ronco e sono",
+        "pergunta": "Ronca? Alguém já viu a respiração parar?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O sono",
+            "Quem dorme perto reclama de ronco?"
+          ],
+          [
+            "Acordar com sono",
+            "Dorme a noite toda e acorda com sono?"
+          ]
+        ]
+      },
+      {
+        "id": "potassio",
+        "rotulo": "Cãibra e urina",
+        "pergunta": "Tem cãibra, fraqueza ou urina muito à noite?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas à noite",
+            "À noite, as pernas dão cãibra? Levanta para urinar?"
+          ]
+        ]
+      },
+      {
+        "id": "tontura",
+        "rotulo": "Tontura ao levantar",
+        "pergunta": "Sente tontura ao levantar?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Ao sair da cama",
+            "Ao sair da cama, a vista escurece?"
+          ]
+        ]
+      },
+      {
+        "id": "p_nome",
+        "rotulo": "O nome dele",
+        "curto": "Qual é o nome?",
+        "pergunta": "Qual é o nome do remédio da alergia?",
+        "resposta": "Dexclorfeniramina com betametasona. É antialérgico, né?",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "outros"
+      },
+      {
+        "id": "p_tempo",
+        "rotulo": "Há quanto tempo",
+        "curto": "Há quanto tempo?",
+        "pergunta": "Há quanto tempo toma, e quantos por dia?",
+        "resposta": "Uns oito meses. Três por dia. A farmácia já me conhece.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "outros"
+      },
+      {
+        "id": "p_peso",
+        "rotulo": "O peso",
+        "curto": "O peso mudou?",
+        "pergunta": "O peso ou o rosto mudaram nesse tempo?",
+        "resposta": "Sete quilos. Quase tudo na cara.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "outros"
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "outros",
+      "casa"
+    ],
+    "principal": {
+      "Excesso de corticoide": {
+        "vale": 1
+      },
+      "Efeito adverso de remédio": {
+        "vale": 0.9,
+        "nota": "É isso, e vale dizer qual: o antialérgico dela tem corticoide."
+      },
+      "Hipertensão arterial": {
+        "vale": 0.4,
+        "nota": "Tem, e estava controlada antes do comprimido da alergia."
+      },
+      "Rinite": {
+        "vale": 0.3,
+        "nota": "É por causa dela que tudo começou. O que sobe a pressão é o tratamento."
+      }
+    },
+    "porque": "O comprimido da alergia tem betametasona, um corticoide. São três por dia, há oito meses. Corticoide faz o corpo segurar sal e água, sobe a pressão e o açúcar e arredonda o rosto. Ela só contou quando a pergunta incluiu o que se compra por conta.",
+    "seguranca": [
+      {
+        "texto": "reduzir o corticoide aos poucos",
+        "porque": "Depois de meses, a glândula que faz o cortisol está dormindo. Parar de uma vez deixa o corpo sem ele.",
+        "quando": {
+          "acao": {
+            "Dexclorfeniramina com betametasona": [
+              "Reduzir"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "não somar um quarto remédio",
+        "porque": "Trataria com mais remédio o efeito de um remédio.",
+        "quando": {
+          "sem_remedio": [
+            "Espironolactona",
+            "Enalapril",
+            "Atenolol",
+            "Metoprolol",
+            "Furosemida",
+            "Doxazosina"
+          ]
+        }
+      },
+      {
+        "texto": "combinar o que faz voltar no mesmo dia",
+        "porque": "Fraqueza, vômito ou tontura durante a redução podem ser falta de cortisol.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "escrever o plano da retirada",
+        "porque": "Com datas. Ela compra sozinha, e sozinha não sabe parar.",
+        "quando": {
+          "cuidado": [
+            "Retirada aos poucos, com plano"
+          ]
+        }
+      },
+      {
+        "texto": "tratar a rinite no nariz",
+        "porque": "Budesonida em jato age onde precisa, e chega muito menos ao resto do corpo.",
+        "quando": {
+          "remedio": [
+            "Budesonida nasal"
+          ]
+        }
+      },
+      {
+        "texto": "lavar o nariz com soro",
+        "porque": "Barato, sem risco, todo dia.",
+        "quando": {
+          "cuidado": [
+            "Lavar o nariz com soro"
+          ]
+        }
+      },
+      {
+        "texto": "rever em até quatro semanas",
+        "porque": "Para acompanhar a redução.",
+        "quando": {
+          "retorno_max": 28
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "quarto remédio para a pressão",
+        "porque": "A causa continua na bolsa.",
+        "quando": {
+          "remedio": [
+            "Espironolactona",
+            "Enalapril",
+            "Atenolol",
+            "Metoprolol",
+            "Furosemida",
+            "Doxazosina"
+          ]
+        }
+      },
+      {
+        "texto": "outro corticoide em comprimido",
+        "porque": "É trocar a caixa.",
+        "quando": {
+          "remedio": [
+            "Prednisona"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Hipertensão resistente": {
+        "porque": "Só depois de procurar o que empurra a pressão para cima. Aqui havia algo.",
+        "pista": [
+          "outros"
+        ]
+      },
+      "Aldosteronismo primário": {
+        "porque": "Também dá pressão alta que não cede e potássio no limite de baixo. O corticoide explica os dois.",
+        "pista": [
+          "potassio"
+        ]
+      },
+      "Diabetes tipo 2": {
+        "porque": "A glicemia de 112 pode ser do próprio corticoide. Repete-se depois que ele sair.",
+        "pista": [
+          "outros"
+        ]
+      }
+    },
+    "nota": "Muita gente culpa o descongestionante do antigripal. Os estudos, quase todos em jovens sem pressão alta, acharam perto de 1 mmHg de diferença, com pouca certeza. Do corticoide há bem mais motivo para desconfiar.",
+    "mapa": {
+      "Excesso de corticoide": [
+        "+outros"
+      ],
+      "Hipertensão resistente": [
+        "-outros"
+      ],
+      "Aldosteronismo primário": [
+        "-potassio"
+      ],
+      "Diabetes tipo 2": [
+        "+outros"
+      ]
+    }
+  },
+  "exames": {
+    "MAPA de 24 horas": "média de 150/92 mmHg (referência: abaixo de 130/80).",
+    "Aldosterona e renina": "dentro do esperado.",
+    "Glicemia de jejum": "110 mg/dL (referência 70 a 99)."
+  },
+  "doses": {
+    "Losartana": {
+      "Manter": "100 mg de manhã"
+    },
+    "Anlodipino": {
+      "Manter": "10 mg de manhã"
+    },
+    "Hidroclorotiazida": {
+      "Manter": "25 mg de manhã"
+    },
+    "Dexclorfeniramina com betametasona": {
+      "Manter": "1 comprimido, 3 vezes ao dia",
+      "Reduzir": "menos, por etapas escritas"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_tomou": "o que tomou, e como",
+      "r_casa": "a pressão fora daqui"
+    },
+    "versoes": [
+      {
+        "nome": "parou_de_uma_vez",
+        "quando": {
+          "acao": {
+            "Dexclorfeniramina com betametasona": [
+              "Suspender"
+            ]
+          }
+        },
+        "falas": [
+          [
+            "baixo",
+            "Não consigo levantar. Vomitei duas vezes."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Nove por cinco. O aparelho apitou.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Parei o da alergia no mesmo dia. Era para parar, não era?",
+            "baixo"
+          ],
+          "r_novo": [
+            "Uma fraqueza que eu nunca tive. E enjoo de tudo.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "hospital hoje",
+              "porque": "Falta de cortisol com pressão baixa se trata com hidrocortisona na veia, e não espera.",
+              "quando": {
+                "cuidado": [
+                  "Enviar ao hospital hoje",
+                  "Chamar o SAMU agora"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "carta com o quadro e as datas",
+              "porque": "Quem receber precisa saber do corticoide e do dia em que parou.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários"
+                ]
+              }
+            },
+            {
+              "texto": "não deixar que vá sozinha",
+              "porque": "Ela mal fica em pé.",
+              "quando": {
+                "cuidado": [
+                  "Repouso e companhia até o socorro",
+                  "Chamar alguém para ficar junto",
+                  "Envolver alguém da família"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "tratar como virose",
+              "porque": "Hidratar ajuda e não resolve.",
+              "quando": {
+                "sem_cuidado": [
+                  "Enviar ao hospital hoje",
+                  "Chamar o SAMU agora"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Insuficiência adrenal": {
+              "vale": 1
+            },
+            "Excesso de corticoide": {
+              "vale": 0.5,
+              "nota": "É a história de fundo. Hoje falta o que antes sobrava."
+            },
+            "Efeito adverso de remédio": {
+              "vale": 0.4,
+              "nota": "É a falta súbita do remédio que derruba."
+            }
+          },
+          "porque": "Oito meses de corticoide fizeram a glândula parar de trabalhar. Sem o comprimido, faltou cortisol de um dia para o outro: pressão baixa, vômito, fraqueza."
+        },
+        "antecipa": 6,
+        "pressao": {
+          "sistolica": 92,
+          "diastolica": 56,
+          "frequencia": 112
+        },
+        "exame": {
+          "Estado geral": "Pálida, suada, fala pouco. Orientada.",
+          "PA em pé": "70/44 mmHg, com tontura.",
+          "Temperatura e SpO2": "Temperatura 36,8 °C. FR 20 irpm. Saturação 97% em ar ambiente.",
+          "Marcha": "Sente tontura ao se levantar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "andar": {
+          "vel": 0.5,
+          "levanta": 2,
+          "tonteia": 1.5
+        },
+        "em_pe": {
+          "s": 70,
+          "d": 44,
+          "sente": "com tontura"
+        }
+      },
+      {
+        "nome": "quatro_na_bolsa",
+        "quando": {
+          "remedio": [
+            "Espironolactona",
+            "Enalapril",
+            "Atenolol",
+            "Metoprolol",
+            "Furosemida",
+            "Doxazosina"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Agora são quatro da pressão. E o da alergia."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Quinze e meio.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Tudo. Todo dia.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Mais dois quilos.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "reduzir o corticoide aos poucos",
+              "porque": "É a causa. De uma vez, não.",
+              "quando": {
+                "acao": {
+                  "Dexclorfeniramina com betametasona": [
+                    "Reduzir"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "tirar o quarto remédio",
+              "porque": "Quando o corticoide sair, ele sobra.",
+              "quando": {
+                "nao_usa": [
+                  "Espironolactona",
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "escrever o plano da retirada",
+              "porque": "Com datas.",
+              "quando": {
+                "cuidado": [
+                  "Retirada aos poucos, com plano",
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            },
+            {
+              "texto": "tratar a rinite no nariz",
+              "porque": "Senão ela volta ao comprimido.",
+              "quando": {
+                "remedio": [
+                  "Budesonida nasal"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até quatro semanas",
+              "porque": "A pressão pode cair rápido.",
+              "quando": {
+                "retorno_max": 28
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "parar o corticoide hoje",
+              "porque": "A glândula está dormindo.",
+              "quando": {
+                "acao": {
+                  "Dexclorfeniramina com betametasona": [
+                    "Suspender"
+                  ]
+                }
+              }
+            }
+          ],
+          "principal": {
+            "Excesso de corticoide": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 0.9,
+              "nota": "E o nome dele é corticoide."
+            }
+          },
+          "porque": "Quatro remédios empurram para baixo o que um quinto empurra para cima."
+        },
+        "pressao": {
+          "sistolica": 156,
+          "diastolica": 96,
+          "frequencia": 86
+        },
+        "balanca": "Balança: peso 74 kg, altura 1,63 m, IMC 27,9 kg/m²",
+        "exame": {
+          "PA em pé": "152/98 mmHg, sem tontura."
+        },
+        "em_pe": {
+          "s": 152,
+          "d": 98,
+          "sente": "sem tontura"
+        }
+      },
+      {
+        "nome": "rosto_de_volta",
+        "quando": {
+          "depois_de": [
+            "aos_poucos",
+            "rosto_de_volta"
+          ],
+          "sem_remedio": [
+            "Espironolactona",
+            "Enalapril",
+            "Atenolol",
+            "Metoprolol",
+            "Furosemida",
+            "Doxazosina"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Achei meu queixo. Estava aqui o tempo todo."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Treze por oito.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Terminei a redução. Agora é só o jato no nariz.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Nada. Só saudade do efeito rápido.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "manter os três",
+              "porque": "Estão funcionando.",
+              "quando": {
+                "acao": {
+                  "Losartana": [
+                    "Manter"
+                  ],
+                  "Anlodipino": [
+                    "Manter"
+                  ],
+                  "Hidroclorotiazida": [
+                    "Manter"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "não somar um quarto remédio",
+              "porque": "Não falta remédio.",
+              "quando": {
+                "sem_remedio": [
+                  "Espironolactona",
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "manter o cuidado do nariz",
+              "porque": "É o que impede a volta do comprimido.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Budesonida nasal"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Lavar o nariz com soro"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "repetir a glicemia",
+              "porque": "A de 112 foi com corticoide.",
+              "quando": {
+                "exame": [
+                  "Glicemia de jejum"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "corticoide em comprimido de novo",
+              "porque": "Foi assim que começou.",
+              "quando": {
+                "remedio": [
+                  "Prednisona"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Hipertensão arterial": {
+              "vale": 1
+            }
+          },
+          "porque": "Sem o corticoide, a pressão obedece aos três. A rinite se trata no nariz."
+        },
+        "demora": 56,
+        "terminou": [
+          "Dexclorfeniramina com betametasona"
+        ],
+        "pressao": {
+          "sistolica": 130,
+          "diastolica": 82,
+          "frequencia": 78
+        },
+        "balanca": "Balança: peso 67 kg, altura 1,63 m, IMC 25,2 kg/m²",
+        "exame": {
+          "Estado geral": "Rosto mais fino, voz limpa. Orientada.",
+          "Garganta e nariz": "Rosada, sem placas. Úvula no meio.",
+          "PA em pé": "128/82 mmHg, sem tontura."
+        },
+        "em_pe": {
+          "s": 128,
+          "d": 82,
+          "sente": "sem tontura"
+        },
+        "boca": {}
+      },
+      {
+        "nome": "aos_poucos",
+        "quando": {
+          "acao": {
+            "Dexclorfeniramina com betametasona": [
+              "Reduzir"
+            ]
+          },
+          "sem_remedio": [
+            "Espironolactona",
+            "Enalapril",
+            "Atenolol",
+            "Metoprolol",
+            "Furosemida",
+            "Doxazosina"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Estou em um por dia. O nariz reclama, mas a cara desinchou."
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Quatorze por nove.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Um comprimido a menos por vez, como no papel.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Um cansaço. Nada que me derrube.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "seguir reduzindo, sem parar de uma vez",
+              "porque": "Falta a parte mais delicada.",
+              "quando": {
+                "acao": {
+                  "Dexclorfeniramina com betametasona": [
+                    "Reduzir"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "lembrar o que faz voltar no mesmo dia",
+              "porque": "O cansaço de hoje é o limite do aceitável.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "tratar a rinite no nariz",
+              "porque": "É o que segura a vontade do comprimido.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Budesonida nasal"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Lavar o nariz com soro"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "rever em até quatro semanas",
+              "porque": "Até terminar.",
+              "quando": {
+                "retorno_max": 28
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "quarto remédio para a pressão",
+              "porque": "A pressão já está descendo.",
+              "quando": {
+                "remedio": [
+                  "Espironolactona",
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            },
+            {
+              "texto": "parar hoje o que falta",
+              "porque": "É onde a retirada costuma dar errado.",
+              "quando": {
+                "acao": {
+                  "Dexclorfeniramina com betametasona": [
+                    "Suspender"
+                  ]
+                }
+              }
+            }
+          ],
+          "principal": {
+            "Excesso de corticoide": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 0.9,
+              "nota": "E o nome dele é corticoide."
+            }
+          },
+          "porque": "A pressão desce junto com a dose. A parte final da redução é a mais lenta, porque é quando a glândula precisa voltar."
+        },
+        "pressao": {
+          "sistolica": 140,
+          "diastolica": 88,
+          "frequencia": 82
+        },
+        "balanca": "Balança: peso 70 kg, altura 1,63 m, IMC 26,3 kg/m²",
+        "exame": {
+          "Estado geral": "Rosto menos inchado. Orientada.",
+          "PA em pé": "136/86 mmHg, sem tontura."
+        },
+        "em_pe": {
+          "s": 136,
+          "d": 86,
+          "sente": "sem tontura"
+        },
+        "boca": {
+          "nariz": "palido"
+        }
+      },
+      {
+        "nome": "mesma_farmacia",
+        "quando": {},
+        "falas": [
+          [
+            "neutro",
+            "Continua alta. Será que é o nervoso?"
+          ]
+        ],
+        "respostas": {
+          "r_casa": [
+            "Dezesseis.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Os três. E o da alergia, claro.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Engordei mais. Sem comer.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_casa",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "reduzir o corticoide aos poucos",
+              "porque": "É a causa. De uma vez, não.",
+              "quando": {
+                "acao": {
+                  "Dexclorfeniramina com betametasona": [
+                    "Reduzir"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "não somar um quarto remédio",
+              "porque": "Falta tirar, não somar.",
+              "quando": {
+                "sem_remedio": [
+                  "Espironolactona",
+                  "Enalapril",
+                  "Atenolol",
+                  "Metoprolol",
+                  "Furosemida",
+                  "Doxazosina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "escrever o plano da retirada",
+              "porque": "Com datas.",
+              "quando": {
+                "cuidado": [
+                  "Retirada aos poucos, com plano",
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            },
+            {
+              "texto": "tratar a rinite no nariz",
+              "porque": "Sem isso, ela volta à farmácia.",
+              "quando": {
+                "remedio": [
+                  "Budesonida nasal"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "parar o corticoide hoje",
+              "porque": "A glândula está dormindo.",
+              "quando": {
+                "acao": {
+                  "Dexclorfeniramina com betametasona": [
+                    "Suspender"
+                  ]
+                }
+              }
+            }
+          ],
+          "principal": {
+            "Excesso de corticoide": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 0.9,
+              "nota": "E o nome dele é corticoide."
+            },
+            "Hipertensão arterial": {
+              "vale": 0.3,
+              "nota": "Tem, e há algo empurrando."
+            }
+          },
+          "porque": "“E o da alergia, claro.” Desta vez ela disse sem que ninguém perguntasse."
+        },
+        "pressao": {
+          "sistolica": 160,
+          "diastolica": 98,
+          "frequencia": 88
+        },
+        "balanca": "Balança: peso 74 kg, altura 1,63 m, IMC 27,9 kg/m²",
+        "exame": {
+          "PA em pé": "156/100 mmHg, sem tontura."
+        },
+        "em_pe": {
+          "s": 156,
+          "d": 100,
+          "sente": "sem tontura"
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_casa",
+        "rotulo": "A pressão",
+        "pergunta": "Como anda a pressão?",
+        "outras": [
+          [
+            "Os números",
+            "Mediu nesses dias? Quanto deu?"
+          ]
+        ]
+      },
+      {
+        "id": "r_tomou",
+        "rotulo": "O que fez",
+        "pergunta": "O que fez e tomou desde então?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Seguiu o que combinamos? O que tomou?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "O que mudou",
+        "pergunta": "Tontura, queda ou algo novo?",
+        "outras": [
+          [
+            "Algo novo",
+            "Apareceu alguma coisa que não existia?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "4f5a72",
+    "pele": "f0cdb4",
+    "sapato": "3a3040"
+  },
+  "braco": {
+    "circunferencia": 31
+  },
+  "andar": {},
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "em_pe": {
+    "s": 154,
+    "d": 96,
+    "sente": "sem tontura"
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {
+    "nariz": "palido"
+  },
+  "torax": [],
+  "abdome": []
+}
