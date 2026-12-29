@@ -32,6 +32,7 @@
     "Garganta": "Rosada, sem placas. Úvula no meio.",
     "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar.",
     "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Mãos": "Estendidas, sem tremor.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -94,6 +95,9 @@
       "Objetivo"
     ],
     "Reflexos": [
+      "Objetivo"
+    ],
+    "Mãos": [
       "Objetivo"
     ],
     "Abdome": [
@@ -1227,6 +1231,7 @@
   "pescoco": {},
   "boca": {},
   "reflexos": {},
+  "maos": {},
   "torax": [
     {
       "ponto": "apice_costas_direito",

@@ -35,6 +35,7 @@
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
     "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Mãos": "Estendidas, tremor fino dos dois lados.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -106,6 +107,9 @@
       "Objetivo"
     ],
     "Reflexos": [
+      "Objetivo"
+    ],
+    "Mãos": [
       "Objetivo"
     ],
     "Abdome": [
@@ -628,7 +632,8 @@
         "exame": {
           "Estado geral": "Cansado, conversa com calma. Orientado.",
           "Braços e mãos": "Um pouco duros, iguais dos dois lados. Quase sem tremor.",
-          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+          "Mãos": "Estendidas, tremor fino dos dois lados."
         },
         "andar": {
           "vel": 0.85,
@@ -650,6 +655,14 @@
           "hesita": 0,
           "vira": 2,
           "levanta": 0.9
+        },
+        "maos": {
+          "direita": {
+            "estendidas": 1
+          },
+          "esquerda": {
+            "estendidas": 1
+          }
         }
       },
       {
@@ -763,7 +776,8 @@
           "Estado geral": "Sorri, conversa à vontade. Orientado.",
           "Braços e mãos": "Soltos, sem resistência ao dobrar. Sem tremor no colo.",
           "Equilíbrio": "De olhos fechados, não sai do lugar.",
-          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+          "Mãos": "Estendidas, sem tremor."
         },
         "andar": {
           "passo": 1,
@@ -788,7 +802,8 @@
           "treme_mao": [],
           "vel": 1,
           "levanta": 0.6
-        }
+        },
+        "maos": {}
       },
       {
         "nome": "reduziu_por_aqui",
@@ -891,7 +906,8 @@
         },
         "exame": {
           "Braços e mãos": "Um pouco duros, iguais dos dois lados. Quase sem tremor.",
-          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+          "Mãos": "Estendidas, tremor fino dos dois lados."
         },
         "andar": {
           "vel": 0.85,
@@ -913,6 +929,14 @@
           "hesita": 0,
           "vira": 2,
           "levanta": 0.9
+        },
+        "maos": {
+          "direita": {
+            "estendidas": 1
+          },
+          "esquerda": {
+            "estendidas": 1
+          }
         }
       },
       {
@@ -1014,7 +1038,8 @@
         },
         "exame": {
           "Braços e mãos": "Menos duros, iguais dos dois lados. Sem tremor.",
-          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+          "Mãos": "Estendidas, sem tremor."
         },
         "andar": {
           "vel": 0.8,
@@ -1036,7 +1061,8 @@
           "hesita": 0,
           "vira": 3,
           "levanta": 1
-        }
+        },
+        "maos": {}
       },
       {
         "nome": "parou_por_vergonha",
@@ -1146,7 +1172,8 @@
         "exame": {
           "Estado geral": "Olheiras, responde depressa. Orientado.",
           "Braços e mãos": "Soltos, sem resistência ao dobrar. Sem tremor no colo.",
-          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+          "Mãos": "Estendidas, sem tremor."
         },
         "andar": {
           "passo": 1,
@@ -1171,7 +1198,8 @@
           "treme_mao": [],
           "vel": 1.05,
           "levanta": 0.6
-        }
+        },
+        "maos": {}
       }
     ],
     "perguntas": [
@@ -1247,6 +1275,14 @@
   "pescoco": {},
   "boca": {},
   "reflexos": {},
+  "maos": {
+    "direita": {
+      "estendidas": 2
+    },
+    "esquerda": {
+      "estendidas": 2
+    }
+  },
   "torax": [],
   "abdome": []
 }

@@ -57,6 +57,16 @@ def estampa(p,t):
             if px[x,y] in pano:
                 if r=='xadrez' and ((x-12)%10<2 or (y-82)%9==0): px[x,y]=C['v']
                 if r=='time' and (x-18)%14<6 and y>76: px[x,y]=C['v']
+    if p.get('colete'): # de lado e de costas, o colete cobre o tronco
+        troca={C['b']:C['v'],C['bl']:C['v'],C['bd']:C['vd']}
+        for y in range(68,134):
+            for x in range(W):
+                if px[x,y] in troca: px[x,y]=troca[px[x,y]]
+    if r=='estampada': # as mesmas folhas da frente
+        for i in range(46):
+            x,y,c=(i*37+11)%84+5,(i*23+7)%56+72,C[('v','fl','x1','x2')[i%4]]
+            for a,b_ in ((0,0),(1,0),(0,1),(1,1),(2,1),(-1,0),(1,-1),(0,2)):
+                if 0<=x+a<96 and y+b_<134 and px[x+a,y+b_] in pano: px[x+a,y+b_]=c
     if p.get('manchas'):
         for x,y,k in ((34,88,4),(58,98,3),(44,112,4),(62,120,3)): t.E(x,y,x+k,y+k-1,'w')
 def costas(p,passo=0,sentado=False,um_braco=False): # um_braco: deitado de lado, o de baixo não se vê
@@ -263,12 +273,14 @@ def quadro(): return Image.new('RGBA',(CW,CH))
 def no_quadro(im,y,x=0): # o tronco, com a barra da roupa na altura do quadril
     q=quadro(); q.paste(im,(MEIO-48+x,round(y)-131)); return q
 def de_lado(p,h,pes,angulo=0,de_la=None,inclina=0,sentado=False,qx=0,troca=False,cot=(0,0),gira=False): # pes: boa e a que dói; troca: a que dói é a de lá; gira: inclina o desenho antes de pintar, sem serrilhar (não serve para roupa estampada)
-    tela=quadro(); q=(MEIO+qx,CHAO-PE-h); inc=inclina+p.get('inclina',0); y=q[1]+5; gira=gira and p.get('roupa') not in ('xadrez','time') and not p.get('manchas')
+    tela=quadro(); q=(MEIO+qx,CHAO-PE-h); inc=inclina+p.get('inclina',0); y=q[1]+5; gira=gira and p.get('roupa') not in ('xadrez','time','estampada') and not p.get('manchas') and not p.get('colete')
     if gira: T.giro=(-inc,(48,131),(MEIO+qx,round(y)),(CW,CH))
     atras,frente=lado(p,angulo,sentado,de_la,cot); T.giro=None; X=(lambda im: im) if gira else lambda im: tomba(no_quadro(im,y,qx),inc,round(y))
     tela.alpha_composite(X(atras)); ordem=[pes[1],pes[0]] if troca else pes; js=[]
     for i,(x,alto,giro) in enumerate(ordem): a=(MEIO+x,CHAO-PE+alto); js.append((perna_de_lado(tela,p,q,a,giro,i==0),a))
     if p.get('baixo')=='saia': saia_de_lado(tela,p,q,js,sentado)
+    if p.get('bengala') and not sentado and not troca: # na mão direita, a do lado de cá; de volta, a ponta fica para trás
+        a=math.radians(angulo+inc*.3); f=a+math.radians(10+cot[0]+max(angulo,0)*.7); m=(q[0]-2+27*math.sin(a)+30*math.sin(f),y-51+27*math.cos(a)+30*math.cos(f)); bengala(tela,m,(m[0]+(m[0]-MEIO)*.25,CHAO+2))
     tela.alpha_composite(X(frente)); return tela
 def de_frente(p,tronco,h,pes,c=.2,encurta=0,inclina=0,costas=False,abre=0,sentado=False,base=0,volta=0): # base: pés afastados; volta: a perna que ceifa vai por fora; c: quanto o que está à frente desce no desenho, por ser visto de cima
     tela=quadro(); tam=(CW,CH); v=p.get('baixo','calca'); g=p.get('_k',0); sinal=-1 if costas else 1; q=(0,CHAO-PE-h); ps=[]
@@ -308,7 +320,13 @@ def de_frente(p,tronco,h,pes,c=.2,encurta=0,inclina=0,costas=False,abre=0,sentad
         t=T(tam); t.P([(MEIO-w,y-8),(MEIO+w,y-8),(MEIO+w,y+6),(MEIO+6,y+16),(MEIO-6,y+16),(MEIO-w,y+6)],'k'); t.P([(MEIO+w-9,y-8),(MEIO+w,y-8),(MEIO+w,y+6),(MEIO+w-10,y+11)],'kd'); t.L([(MEIO,y+4),(MEIO,y+16)],'kd'); tela.alpha_composite(t.i)
         o=contorno(t.i,C['o']); o.paste(Image.new('RGBA',(CW,CH)),(MEIO-w+1,0)) if False else None
         borda=Image.new('L',(CW,CH)); ImageDraw.Draw(borda).rectangle((0,0,MEIO-w-1,CH),fill=255); ImageDraw.Draw(borda).rectangle((MEIO+w+1,0,CW,CH),fill=255); m=Image.new('RGBA',(CW,CH)); m.paste(o,(0,0),borda); m.paste((0,0,0,0),(0,round(y)+7,CW,CH)); tela.alpha_composite(m)
-    im=alarga(encolhe(no_quadro(tronco,131),encurta),g); o=quadro(); o.paste(im,(0,round(y)-131)); tela.alpha_composite(tomba(o,inclina,round(y))); return tela
+    im=alarga(encolhe(no_quadro(tronco,131),encurta),g); o=quadro(); o.paste(im,(0,round(y)-131)); tela.alpha_composite(tomba(o,inclina,round(y)))
+    if p.get('bengala'):
+        if not sentado: x=MEIO-35-g if not costas else MEIO+35+g; m=y+7+p.get('_mao',0)*(-1 if costas else 1); bengala(tela,(x,m),(x+(-3 if not costas else 3),CHAO+4))
+        elif not costas: d=ImageDraw.Draw(tela); d.line([(MEIO+38,y-1),(MEIO+38,CHAO+4)],fill=C['o'],width=5); d.line([(MEIO+38,y-1),(MEIO+38,CHAO+3)],fill=C['bg'],width=3) # encostada na perna
+    return tela
+def bengala(tela,mao,chao): # do punho ao chão, com o cabo por cima da mão
+    d=ImageDraw.Draw(tela); (x,y),(a,b)=mao,chao; r=lambda w,c: (d.line([(x,y),(a,b)],fill=C[c],width=w),d.line([(x-6,y),(x+5,y)],fill=C[c],width=w)); r(5,'o'); d.line([(x-7,y),(x+6,y)],fill=C['o'],width=5); r(3,'bg'); d.line([(x+1,y+1),(a+1,b)],fill=C['bgd']); d.rectangle((a-2,b-2,a+2,b),fill=C['o'])
 def no_colo(p,expr,pisca): # o retrato, com os cotovelos arredondados para não terminar em linha reta
     im=frame(p,expr,pisca); m=Image.new('L',im.size,255); d=ImageDraw.Draw(m)
     for x in (0,1):
@@ -382,8 +400,9 @@ if __name__=='__main__':
     os.makedirs(ARTE,exist_ok=True); J=os.path.join(ARTE,'corpos.json'); info=json.load(open(J,encoding='utf-8')) if os.path.exists(J) else {}; so=sys.argv[1:]
     for n,p in {**PESSOAS,**EQUIPE,**PEDESTRES,**andadores()}.items():
         if so and n not in so: continue
-        c=os.path.join(CASOS,n+'.json'); d=json.load(open(c,encoding='utf-8')) if os.path.exists(c) else dict(aparencia=p.get('aparencia'),andar=p['andar'][0] if n.startswith('marcha_') else {},retorno=dict(versoes=[dict(andar=dict(vel=v)) for v in p.get('andar',[]) if not isinstance(v,dict)]))
+        c=os.path.join(CASOS,p.get('de',n)+'.json'); d=json.load(open(c,encoding='utf-8')) if os.path.exists(c) else dict(aparencia=p.get('aparencia'),andar=p['andar'][0] if n.startswith('marcha_') else {},retorno=dict(versoes=[dict(andar=dict(vel=v)) for v in p.get('andar',[]) if not isinstance(v,dict)]))
         if not d['aparencia']: continue
+        if 'de' in p: d['retorno']=dict(versoes=[v for v in d['retorno']['versoes'] if v.get('traje')==n]) # só os passos dos dias em que aparece assim
         f,info[n]=folha(p,d['aparencia'],acha(d)); f.save(os.path.join(ARTE,n+'.png'))
     json.dump(info,open(J,'w',encoding='utf-8',newline='\n'),indent=1)
     s=Image.new('RGBA',(40,20)) # a sombra no chão, pontilhada na borda

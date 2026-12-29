@@ -32,6 +32,7 @@
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
     "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
     "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Mãos": "Estendidas, sem tremor.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -94,6 +95,9 @@
       "Objetivo"
     ],
     "Reflexos": [
+      "Objetivo"
+    ],
+    "Mãos": [
       "Objetivo"
     ],
     "Abdome": [
@@ -621,7 +625,8 @@
           "Estado geral": "Pálida, suada, fala pouco. Orientada.",
           "PA em pé": "70/44 mmHg, com tontura.",
           "Temperatura e SpO2": "Temperatura 36,8 °C. FR 20 irpm. Saturação 97% em ar ambiente.",
-          "Marcha": "Sente tontura ao se levantar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade."
+          "Marcha": "Sente tontura ao se levantar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade.",
+          "Mãos": "Estendidas, sem tremor. Palmas molhadas."
         },
         "andar": {
           "vel": 0.5,
@@ -632,6 +637,9 @@
           "s": 70,
           "d": 44,
           "sente": "com tontura"
+        },
+        "maos": {
+          "umidas": true
         }
       },
       {
@@ -910,7 +918,8 @@
           "d": 82,
           "sente": "sem tontura"
         },
-        "boca": {}
+        "boca": {},
+        "traje": "sandra_sarou"
       },
       {
         "nome": "aos_poucos",
@@ -1244,6 +1253,7 @@
     "nariz": "palido"
   },
   "reflexos": {},
+  "maos": {},
   "torax": [],
   "abdome": []
 }

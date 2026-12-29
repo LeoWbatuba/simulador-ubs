@@ -29,7 +29,7 @@ const PAGINAS_RETORNO := [
 	{"grupo": "Evolução (SOAP)", "nome": "Subjetivo"}, {"nome": "Objetivo"}, {"nome": "Medidas e Sinais Vitais", "campos": MEDIDAS, "opcional": true},
 	{"nome": "Avaliação"}, {"nome": "Plano"},
 ]
-const ESCALAS := {"PHQ-9": 0.75, "Epworth": 0.5, "Mini-Exame": 1.5} # minutos
+const ESCALAS := {"PHQ-9": 0.75, "Epworth": 0.5, "Mini-Exame": 1.5, "AUDIT": 0.75} # minutos
 const OPCIONAIS := ["Extra", "Outros"] # em branco, não contam como falta
 # Nomes usados antes de a ficha do curso chegar, para não perder o que já foi escrito.
 const NOMES_ANTIGOS := {"Queixa principal": "Queixa Principal", "História da doença": "HDA", "Antecedentes": "Antecedentes Pessoais",
@@ -111,6 +111,12 @@ func _variar() -> void: # a mesma pergunta sai com outras palavras em cada consu
 func _virar_retorno() -> void: # troca falas, respostas e exame pela versão que a conduta produziu
 	var r: Dictionary = caso.retorno
 	var v := _versao(r.versoes)
+	for remedio: String in caso.get("escada", {}): # quem reduz por degraus conta em que degrau está hoje
+		var n := gotas_hoje(remedio)
+		if _historico().escada.has(remedio):
+			caso.doses[remedio].Manter = "a escada, hoje em " + gotas_em_texto(n)
+		caso.escada[remedio] = n
+		v = JSON.parse_string(JSON.stringify(v).replace("{gotas}", gotas_em_texto(n)).replace("{Gotas}", gotas_em_texto(n).capitalize()))
 	var perguntas_do_caso: Dictionary = caso.perguntas
 	caso.perguntas = {"Retorno": r.perguntas.map(func(q: Dictionary) -> Dictionary:
 		var nova := q.merged({"resposta": v.respostas[q.id][0], "expressao": v.respostas[q.id][1], "secoes": ["Subjetivo"]})
@@ -129,6 +135,7 @@ func _virar_retorno() -> void: # troca falas, respostas e exame pela versão que
 	caso.avaliacao = v.get("avaliacao", {})
 	caso.desfecho = v.get("desfecho", "igual")
 	parou = v.get("parou", false)
+	caso.traje = v.get("traje", caso.id) # quem sarou muda de cara
 	versao = v.nome
 	caso.quem_fala = v.get("quem_fala", caso.get("quem_fala", caso.nome)) # na criança, quem responde é quem veio com ela
 	caso.exame.merge(v.get("exame", {}), true)
@@ -136,7 +143,7 @@ func _virar_retorno() -> void: # troca falas, respostas e exame pela versão que
 	caso.pressao = v.get("pressao", caso.pressao)
 	for c: String in ["braco", "andar", "coracao", "em_pe"]:
 		caso[c] = caso.get(c, {}).merged(v.get(c, {}), true)
-	for c: String in ["torax", "abdome", "pernas", "pescoco", "boca", "reflexos"]: # aqui a volta traz tudo, e o vazio quer dizer que normalizou
+	for c: String in ["torax", "abdome", "pernas", "pescoco", "boca", "reflexos", "maos"]: # aqui a volta traz tudo, e o vazio quer dizer que normalizou
 		caso[c] = v.get(c, caso.get(c, [] if c in ["torax", "abdome"] else {}))
 	caso.balanca = v.get("balanca", caso.balanca)
 	caso.doses = caso.get("doses", {}).merged(v.get("doses", {}), true)
@@ -189,17 +196,22 @@ func _serve(q: Dictionary, tudo: Dictionary) -> bool: # se, na data desta consul
 			return false
 	if q.has("desde_exame") and _dias_desde_exame(q.desde_exame[0]) < int(q.desde_exame[1]):
 		return false
+	if q.has("gotas_max") and caso.escada.keys().any(func(r: String) -> bool: return gotas_hoje(r) > int(q.gotas_max)):
+		return false
 	if q.has("vinculo_max") and _vinculo_anterior() > int(q.vinculo_max):
 		return false
 	return Regra.vale(q, tudo, perguntas_anteriores())
 
 func _historico() -> Dictionary: # o remédio é o da última consulta; exames, cuidados e retiradas se acumulam
-	var tudo := {"remedios": _conduta_de(numero - 1).get("remedios", {}), "exames": [], "cuidados": [], "em_uso": {}, "examinou": [], "pressao_certa": ler(_caminho(numero - 1)).get("pressao_certa", false)}
+	var tudo := {"remedios": _conduta_de(numero - 1).get("remedios", {}), "exames": [], "cuidados": [], "em_uso": {}, "escada": {}, "examinou": [], "pressao_certa": ler(_caminho(numero - 1)).get("pressao_certa", false)}
 	for n in range(1, numero):
 		if ler(_caminho(n)).get("parou", false): # já não tomava quando chegou àquela consulta
 			for r: String in caso.get("em_uso", []):
 				tudo.em_uso[r] = "Suspender"
 		var c := _conduta_de(n)
+		for r: String in c.get("remedios", {}).keys() + _retomou(ler(_caminho(n)).get("versao", "")): # o que tinha sido tirado voltou
+			tudo.em_uso.erase(r)
+			tudo.escada.erase(r)
 		tudo.exames.append_array(c.get("exames", []))
 		tudo.cuidados.append_array(c.get("cuidados", []))
 		var vistos: Array = ler(_caminho(n)).get("achados", [])
@@ -207,8 +219,32 @@ func _historico() -> Dictionary: # o remédio é o da última consulta; exames, 
 		for r: String in c.get("em_uso", {}):
 			if c.em_uso[r] != "Manter":
 				tudo.em_uso[r] = c.em_uso[r]
+				tudo.escada.erase(r)
+		for r: String in c.get("escada", {}):
+			tudo.escada[r] = c.escada[r].merged({"desde": _data_de(n)})
+	for r: String in _retomou(versao):
+		tudo.em_uso.erase(r)
+		tudo.escada.erase(r)
 	tudo.usando = tudo.remedios.keys() + _em_uso(tudo.em_uso)
 	return tudo
+
+func _retomou(v: String) -> Array: # o que a pessoa, ou outro serviço, pôs de volta por conta própria naquela versão
+	return ler(caminho_do_caso).retorno.versoes.reduce(func(a: Array, x: Dictionary) -> Array: return a + (x.get("retoma", []) if x.nome == v else []), [])
+
+func gotas_hoje(remedio: String) -> int: # quantas gotas a pessoa toma hoje, pelo que foi combinado
+	var tudo := _historico()
+	if tudo.em_uso.get(remedio, "") == "Suspender":
+		return 0
+	if not tudo.escada.has(remedio):
+		return int(ler(caminho_do_caso).escada[remedio])
+	var e: Dictionary = tudo.escada[remedio]
+	return int(e.degraus[clampi((Agenda.entre(e.desde, data) - 1) / Escada.DIAS, 0, e.degraus.size() - 1)])
+
+static func desenho_de(c: Dictionary) -> String: # o nome do desenho da pessoa hoje
+	return c.get("traje", c.id)
+
+static func gotas_em_texto(n: int) -> String:
+	return "%s gota%s" % [["nenhuma", "uma", "duas", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez"][n], "" if n < 2 else "s"]
 
 func perguntas_anteriores() -> Array:
 	var saida := []
@@ -325,7 +361,7 @@ static func conduta_em_texto(c: Dictionary) -> String:
 	for r: String in c.get("remedios", {}):
 		partes.append((r + " " + c.remedios[r]).strip_edges())
 	for r: String in c.get("em_uso", {}):
-		partes.append("%s %s" % [c.em_uso[r].to_lower(), r])
+		partes.append("%s %s%s" % [c.em_uso[r].to_lower(), r, " (%s)" % Escada.em_texto(c.escada[r]) if c.get("escada", {}).has(r) else ""])
 	if c.get("exames", []):
 		partes.append("exames: " + ", ".join(c.exames))
 	partes.append_array(c.get("cuidados", []))
@@ -460,6 +496,7 @@ func descrever(e: String, d: Dictionary) -> void: # o achado é o que você desc
 		_ when e in Garganta.TODOS: texto = Garganta.em_texto(d)
 		Marcha.MARCHA: texto = Marcha.em_texto(d)
 		Reflexos.REFLEXOS: texto = Reflexos.em_texto(d)
+		Maos.MAOS: texto = Maos.em_texto(d)
 	achar("%s: %s" % [e, texto])
 
 func _partes_das_pernas(d: Dictionary) -> Dictionary: # a fita e os pulsos viram achados à parte em quem tem esses exames na lista
@@ -486,6 +523,7 @@ func comparar_descrito(e: String) -> Dictionary: # {vale: 0 a 1, texto}
 		_ when e in Garganta.TODOS: return Garganta.corrigir(e, descritos[e], caso.get("boca", {}))
 		Marcha.MARCHA: return Marcha.corrigir(descritos[e], caso.get("andar", {}))
 		Reflexos.REFLEXOS: return Reflexos.corrigir(descritos[e], caso.get("reflexos", {}))
+		Maos.MAOS: return Maos.corrigir(descritos[e], caso.get("maos", {}))
 	return Abdome.corrigir(descritos[e], caso.get("abdome", []), caso.get("gestante", false))
 
 func pressao_medida() -> String:

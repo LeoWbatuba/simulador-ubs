@@ -31,7 +31,8 @@
     "Temperatura e SpO2": "Temperatura 36,6 °C. FR 16 irpm. Saturação 99% em ar ambiente.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
-    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados."
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Mãos": "Estendidas, sem tremor."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -93,6 +94,9 @@
       "Objetivo"
     ],
     "Reflexos": [
+      "Objetivo"
+    ],
+    "Mãos": [
       "Objetivo"
     ]
   },
@@ -791,6 +795,7 @@
     "cor": 2
   },
   "reflexos": {},
+  "maos": {},
   "torax": [],
   "abdome": []
 }

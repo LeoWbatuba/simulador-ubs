@@ -34,6 +34,7 @@
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
     "Marcha": "Levanta-se devagar. Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Mãos": "Estendidas, sem tremor.",
     "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos a mais.",
     "Abdome": "Plano, indolor, sem massas."
   },
@@ -129,6 +130,9 @@
       "Objetivo"
     ],
     "Reflexos": [
+      "Objetivo"
+    ],
+    "Mãos": [
       "Objetivo"
     ],
     "Coluna": [
@@ -870,7 +874,8 @@
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 112 bpm.",
           "Temperatura e SpO2": "Temperatura 38,1 °C. FR 20 irpm. Saturação 97% em ar ambiente.",
           "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
-          "Reflexos": "Joelhos e tornozelos exaltados, iguais dos dois lados. Empurrados, os pés não param de bater."
+          "Reflexos": "Joelhos e tornozelos exaltados, iguais dos dois lados. Empurrados, os pés não param de bater.",
+          "Mãos": "Estendidas, tremor grosso dos dois lados. Palmas molhadas."
         },
         "andar": {
           "vel": 1.1,
@@ -888,6 +893,15 @@
             "tornozelo": 4,
             "bate": 2
           }
+        },
+        "maos": {
+          "direita": {
+            "estendidas": 3
+          },
+          "esquerda": {
+            "estendidas": 3
+          },
+          "umidas": true
         }
       },
       {
@@ -1004,12 +1018,14 @@
           "PHQ-9": "3 de 27.",
           "Coluna": "Sem dor à palpação, mobilidade preservada.",
           "Estado geral": "Senta e levanta sem careta. Orientado.",
-          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+          "Mãos": "Estendidas, sem tremor."
         },
         "andar": {
           "vel": 1,
           "levanta": 0.5
-        }
+        },
+        "maos": {}
       },
       {
         "nome": "sem_fluoxetina",
@@ -1115,13 +1131,15 @@
         },
         "exame": {
           "PHQ-9": "8 de 27.",
-          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+          "Mãos": "Estendidas, sem tremor."
         },
         "parou": true,
         "andar": {
           "vel": 0.95,
           "levanta": 0.7
-        }
+        },
+        "maos": {}
       }
     ],
     "perguntas": [
@@ -1204,6 +1222,7 @@
   "pescoco": {},
   "boca": {},
   "reflexos": {},
+  "maos": {},
   "torax": [],
   "abdome": []
 }

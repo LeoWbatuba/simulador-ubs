@@ -69,8 +69,8 @@ func _init(caso: Dictionary, ida: PackedVector3Array, cabeceira: Node3D, cortina
 	_ida.append(AO_PE)
 	pessoa.ir(_ida.duplicate())
 	pessoa.chegou.connect(_chegou)
-	_de_avental = _folha("res://arte/maca/%s.png" % caso.id, Vector2i(9, 2), Vector2(Corpo.QUADRO.x / 2.0, Corpo.CHAO), Corpo.QUADRO)
-	_deitada = _folha("res://arte/maca/%s_deita.png" % caso.id, Vector2i(3, 5), NO_QUADRO, QUADRO)
+	_de_avental = _folha("res://arte/maca/%s.png" % Ficha.desenho_de(caso), Vector2i(9, 2), Vector2(Corpo.QUADRO.x / 2.0, Corpo.CHAO), Corpo.QUADRO)
+	_deitada = _folha("res://arte/maca/%s_deita.png" % Ficha.desenho_de(caso), Vector2i(3, 5), NO_QUADRO, QUADRO)
 	_deitada.no_depth_test = true # a cabeça afunda no travesseiro sem sumir dentro dele
 
 func _folha(caminho: String, partes: Vector2i, origem: Vector2, quadro: Vector2i) -> Sprite3D: # origem: o ponto do quadro que fica no lugar do nó

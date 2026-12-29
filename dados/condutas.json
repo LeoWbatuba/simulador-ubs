@@ -7,7 +7,9 @@
       "Nortriptilina",
       "Clomipramina",
       "Carbonato de lítio",
-      "Clonazepam"
+      "Clonazepam",
+      "Diazepam",
+      "Zolpidem"
     ],
     "Dor e febre": [
       "Paracetamol",
@@ -83,6 +85,7 @@
       "Levotiroxina",
       "Sulfato ferroso",
       "Ácido fólico",
+      "Tiamina",
       "Polivitamínico",
       "Pílula combinada",
       "Adrenalina"
@@ -138,6 +141,10 @@
       "grupo": "Sangue"
     },
     "INR": {
+      "normal": "Sem alterações.",
+      "grupo": "Sangue"
+    },
+    "Enzimas do fígado": {
       "normal": "Sem alterações.",
       "grupo": "Sangue"
     },
@@ -269,6 +276,7 @@
       "Decidir o tratamento junto",
       "Combinar o prazo do tratamento",
       "Retirada aos poucos, com plano",
+      "Receita para poucos dias",
       "Avisar dos efeitos e da demora",
       "Combinar sinais para voltar antes",
       "Avisar: sem anti-inflamatório"
@@ -286,12 +294,14 @@
       "Sem esporte de contato",
       "Parar o esporte até a avaliação",
       "Evitar esforço e direção",
+      "Tirar da direção, por escrito",
       "Liberar o esporte por escrito",
       "Avaliar pais, irmãos e filhos",
       "Prevenir quedas em casa"
     ],
     "Corpo e rotina": [
       "Psicoterapia ou grupo",
+      "Tratar a insônia sem remédio",
       "Peso, sono e atividade física",
       "Orientar sobre o álcool",
       "Repetir a pressão em outro dia",
@@ -327,6 +337,7 @@
       "Notificar a vigilância",
       "Encaminhar ao especialista",
       "Falar com o CAPS nesta semana",
+      "Falar com o CAPS AD nesta semana",
       "Psiquiatria no mesmo dia",
       "Vincular ao serviço de HIV",
       "Pedir com prioridade e acompanhar",
@@ -335,6 +346,7 @@
     "Hoje mesmo": [
       "Enviar ao hospital hoje",
       "Chamar o SAMU agora",
+      "Observar na UBS por algumas horas",
       "Repouso e companhia até o socorro",
       "Carta com o quadro e os horários",
       "Nada pela boca até o hospital",

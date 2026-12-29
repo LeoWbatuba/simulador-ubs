@@ -34,7 +34,8 @@
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
     "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
-    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados."
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Mãos": "Estendidas, sem tremor."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -128,6 +129,9 @@
       "Objetivo"
     ],
     "Reflexos": [
+      "Objetivo"
+    ],
+    "Mãos": [
       "Objetivo"
     ],
     "Coluna": [
@@ -622,7 +626,8 @@
         },
         "andar": {
           "vel": 0.85
-        }
+        },
+        "traje": "fabio_sarou"
       },
       {
         "nome": "sangrou",
@@ -743,6 +748,7 @@
         "braco": {
           "som": 0.55
         },
+        "traje": "fabio_sarou",
         "torax": [
           {
             "ponto": "base_costas_direito",
@@ -1107,7 +1113,8 @@
         "andar": {
           "vel": 0.95,
           "levanta": 0.6
-        }
+        },
+        "traje": "fabio_sarou"
       }
     ],
     "perguntas": [
@@ -1171,6 +1178,7 @@
   "pescoco": {},
   "boca": {},
   "reflexos": {},
+  "maos": {},
   "torax": [],
   "abdome": []
 }

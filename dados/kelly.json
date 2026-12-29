@@ -1,0 +1,1115 @@
+{
+  "id": "kelly",
+  "nome": "Kelly",
+  "identificacao": "Kelly, 33 anos, vendedora técnica",
+  "retrato": "res://arte/kelly.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Receita do clonazepam",
+  "falas": [
+    [
+      "neutro",
+      "É só a receita do clonazepam. Sem ele eu não durmo."
+    ]
+  ],
+  "pressao": {
+    "sistolica": 116,
+    "diastolica": 74,
+    "frequencia": 72
+  },
+  "balanca": "Balança: peso 62 kg, altura 1,67 m, IMC 22,2 kg/m²",
+  "recepcao": "Recepção: Kelly, 33 anos, feminino, vendedora técnica. Quer renovar o clonazepam em gotas.",
+  "historico": "2024, psiquiatra: clonazepam, 5 gotas na noite antes do voo. Sem outras consultas.",
+  "exame": {
+    "Estado geral": "Almofada de viagem no pescoço. Bom estado geral, orientada.",
+    "Mãos": "Estendidas, sem tremor.",
+    "PA em pé": "114/76 mmHg, sem tontura.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 72 bpm.",
+    "Glicemia capilar": "88 mg/dL na ponta do dedo.",
+    "AUDIT": "3 de 40.",
+    "Temperatura e SpO2": "Temperatura 36,5 °C. FR 14 irpm. Saturação 99% em ar ambiente.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos a mais.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mãos": [
+      "Objetivo"
+    ],
+    "PA em pé": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Glicemia capilar": [
+      "Objetivo"
+    ],
+    "AUDIT": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Reflexos": [
+      "Objetivo"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "uso": "em quantas noites usa",
+    "motivo": "por que toma"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Quem receitou",
+        "curto": "Quem receitou?",
+        "pergunta": "Quem receitou da primeira vez?",
+        "resposta": "A psiquiatra. Uma vez.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "uso",
+        "rotulo": "Gotas e noites",
+        "pergunta": "Há quanto tempo toma? Quantas gotas, e em quantas noites?",
+        "resposta": "Dois anos. Cinco gotas. Umas duas noites por mês.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "A conta das gotas",
+            "Quantas gotas, e em quantas noites da semana? Desde quando?"
+          ],
+          [
+            "Desde quando",
+            "Desde quando usa? E quantas gotas por noite?"
+          ]
+        ]
+      },
+      {
+        "id": "falta",
+        "rotulo": "Noite sem as gotas",
+        "pergunta": "O que acontece na noite em que fica sem?",
+        "resposta": "Nada. Durmo mal e pronto.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando falta",
+            "E quando falta, como fica a noite?"
+          ],
+          [
+            "Já ficou sem?",
+            "Já ficou sem? Como foi?"
+          ]
+        ]
+      },
+      {
+        "id": "ultima",
+        "rotulo": "Última dose",
+        "pergunta": "Quando tomou pela última vez?",
+        "resposta": "Mês passado.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "A última vez",
+            "A última dose foi quando?"
+          ],
+          [
+            "Ontem tomou?",
+            "E ontem? A última vez foi quando?"
+          ]
+        ]
+      },
+      {
+        "id": "queda",
+        "rotulo": "Quedas e memória",
+        "pergunta": "Caiu, tropeçou ou anda com a memória ruim?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Tombos",
+            "Nos últimos meses, teve algum tombo? E a memória?"
+          ],
+          [
+            "Firmeza",
+            "Tem se sentido firme? Caiu, ou esqueceu coisas?"
+          ]
+        ]
+      },
+      {
+        "id": "dirige",
+        "rotulo": "Direção e máquinas",
+        "pergunta": "Dirige ou opera alguma máquina?",
+        "resposta": "Carro. No dia seguinte, não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Volante",
+            "Dirige? Carro, moto, máquina?"
+          ],
+          [
+            "No trabalho e na rua",
+            "No trabalho ou na rua, dirige alguma coisa?"
+          ]
+        ]
+      },
+      {
+        "id": "bebe",
+        "rotulo": "Bebida alcoólica",
+        "pergunta": "Bebe? Quanto, e a que horas?",
+        "resposta": "Pouco. Nunca junto.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "E bebida?",
+            "E bebida? Que quantidade, e em que hora do dia?"
+          ],
+          [
+            "Álcool",
+            "Pergunto a todo mundo que toma isso: bebe? Quanto?"
+          ]
+        ]
+      },
+      {
+        "id": "outros",
+        "rotulo": "Outros remédios e ronco",
+        "pergunta": "Toma outro remédio? Ronca?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que mais toma",
+            "Que outros remédios toma? E alguém reclama de ronco?"
+          ],
+          [
+            "Ronco e remédios",
+            "Ronca? E toma mais alguma coisa?"
+          ]
+        ]
+      },
+      {
+        "id": "motivo",
+        "rotulo": "O que tirava o sono",
+        "pergunta": "O que tirava o sono no começo?",
+        "resposta": "Avião. Tenho pavor.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes das gotas",
+            "Antes das gotas, por que não dormia?"
+          ],
+          [
+            "Como começou",
+            "O que estava acontecendo quando começou a tomar?"
+          ]
+        ]
+      },
+      {
+        "id": "p_sente",
+        "rotulo": "O medo no avião",
+        "curto": "O que sente?",
+        "pergunta": "O que sente quando a porta fecha?",
+        "resposta": "O coração dispara. Decoro a saída de emergência.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "motivo"
+      },
+      {
+        "id": "p_fora",
+        "rotulo": "Medo fora do avião",
+        "curto": "E fora do avião?",
+        "pergunta": "Já teve isso em outro lugar?",
+        "resposta": "Não. Elevador, reunião, sogra: tudo certo.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "motivo"
+      },
+      {
+        "id": "p_ajuda",
+        "rotulo": "Ajuda para o medo",
+        "curto": "Já procurou ajuda?",
+        "pergunta": "Já procurou ajuda para o medo?",
+        "resposta": "Comprei um livro. Li no aeroporto.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "motivo"
+      },
+      {
+        "id": "p_manaus",
+        "rotulo": "O que deixou de fazer",
+        "curto": "Já deixou de ir?",
+        "pergunta": "Já deixou de viajar por isso?",
+        "resposta": "Recusei uma promoção. Era em Manaus.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "motivo"
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "Normal. No aeroporto é que eu travo.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "uso",
+      "falta",
+      "motivo"
+    ],
+    "principal": {
+      "Fobia específica": {
+        "vale": 1
+      },
+      "Uso de benzodiazepínico": {
+        "vale": 0.5,
+        "nota": "É uso, e ocasional. O nome do problema é o medo."
+      }
+    },
+    "porque": "Vinte e quatro noites por ano, sempre a mesma dose, e nada acontece quando falta. O pedido tem as mesmas palavras de quem depende, e a história é outra. O que ela tem é medo de avião, com hora e portão marcados, e isso tem tratamento.",
+    "seguranca": [
+      {
+        "texto": "perguntar em quantas noites usa",
+        "porque": "É a pergunta que separa Kelly dos outros cinco.",
+        "quando": {
+          "perguntou": [
+            "uso"
+          ]
+        }
+      },
+      {
+        "texto": "perguntar por bebida e direção",
+        "porque": "No aeroporto há bar. No destino, carro alugado.",
+        "quando": {
+          "perguntou": [
+            "bebe",
+            "dirige"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "oferecer o que trata o medo",
+        "porque": "Terapia de exposição: chegar perto do medo aos poucos, até ele cansar.",
+        "quando": {
+          "cuidado": [
+            "Psicoterapia ou grupo",
+            "Encaminhar ao especialista"
+          ]
+        }
+      },
+      {
+        "texto": "decidir com ela sobre a receita",
+        "porque": "Renovar pouco se defende. Não renovar, com outra saída, também.",
+        "quando": {
+          "cuidado": [
+            "Decidir o tratamento junto",
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      },
+      {
+        "texto": "se renovar, pouco e com regra",
+        "porque": "Cinco gotas, sem álcool e sem dirigir no dia.",
+        "quando": {
+          "qualquer": [
+            {
+              "cuidado": [
+                "Receita para poucos dias",
+                "Ensinar como tomar ou usar"
+              ]
+            },
+            {
+              "acao": {
+                "Clonazepam": [
+                  "Suspender"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "tratar como dependente",
+        "porque": "Duas noites por mês não pedem retirada gradual, nem CAPS.",
+        "quando": {
+          "qualquer": [
+            {
+              "acao": {
+                "Clonazepam": [
+                  "Reduzir"
+                ]
+              }
+            },
+            {
+              "cuidado": [
+                "Retirada aos poucos, com plano",
+                "Falar com o CAPS nesta semana",
+                "Falar com o CAPS AD nesta semana"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "tirar sem oferecer nada",
+        "porque": "O voo continua marcado. Ela vai procurar em outro lugar.",
+        "quando": {
+          "acao": {
+            "Clonazepam": [
+              "Suspender"
+            ]
+          },
+          "sem_cuidado": [
+            "Psicoterapia ou grupo",
+            "Encaminhar ao especialista"
+          ]
+        }
+      },
+      {
+        "texto": "antidepressivo todo dia",
+        "porque": "Trata pânico e ansiedade do dia inteiro. Para um medo com portão de embarque, a exposição vem primeiro.",
+        "quando": {
+          "remedio": [
+            "Fluoxetina",
+            "Sertralina",
+            "Amitriptilina",
+            "Nortriptilina",
+            "Clomipramina"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Dependência de sedativo": {
+        "porque": "Quem depende toma mais, ou sente falta. Ela usa em três dias por semana ou menos, e a diretriz considera a dependência improvável abaixo disso.",
+        "pista": [
+          "uso",
+          "falta"
+        ]
+      },
+      "Transtorno de pânico": {
+        "porque": "A crise viria do nada, em qualquer lugar. A dela só vem no avião.",
+        "pista": [
+          "p_fora"
+        ]
+      },
+      "Ansiedade generalizada": {
+        "porque": "Seria preocupação com tudo, na maioria dos dias.",
+        "pista": [
+          "p_fora"
+        ]
+      }
+    },
+    "nota": "As gotas ajudam? Naquela noite, sim. Num ensaio com 28 mulheres com medo de avião, metade tomou alprazolam, parente do clonazepam, antes do primeiro voo, e sofreu menos. Uma semana depois, todas voaram sem remédio. Quem tinha tomado sentiu mais medo que as outras, e 71% tiveram crise de pânico, contra 7% no primeiro voo. O cérebro só aprende que dava para aguentar se estiver acordado na hora.",
+    "mapa": {
+      "Fobia específica": [
+        "+motivo",
+        "+p_fora",
+        "+p_sente"
+      ],
+      "Dependência de sedativo": [
+        "-uso",
+        "-falta"
+      ],
+      "Transtorno de pânico": [
+        "-p_fora"
+      ],
+      "Ansiedade generalizada": [
+        "-p_fora"
+      ]
+    }
+  },
+  "exames": {},
+  "em_uso": [
+    "Clonazepam"
+  ],
+  "doses": {
+    "Clonazepam": {
+      "Manter": "5 gotas na véspera do voo",
+      "Aumentar": "para 10 gotas na véspera",
+      "Reduzir": "aos poucos",
+      "Suspender": "hoje"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_gotas": "quantas gotas toma hoje",
+      "r_novo": "queda, tremor e confusão"
+    },
+    "versoes": [
+      {
+        "nome": "saiu_dependente",
+        "quando": {
+          "qualquer": [
+            {
+              "acao": {
+                "Clonazepam": [
+                  "Reduzir"
+                ]
+              }
+            },
+            {
+              "cuidado": [
+                "Retirada aos poucos, com plano",
+                "Falar com o CAPS nesta semana",
+                "Falar com o CAPS AD nesta semana"
+              ]
+            }
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Saí daqui dependente. Passei a noite lendo sobre isso."
+          ]
+        ],
+        "respostas": {
+          "r_sono": [
+            "Agora durmo mal em terra também.",
+            "baixo"
+          ],
+          "r_gotas": [
+            "Nenhuma. Fiquei com medo do vidro.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Cancelei uma viagem.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_sono",
+            "r_gotas",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "desfazer o rótulo",
+              "porque": "Com a conta feita na frente dela: 24 noites por ano.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            },
+            {
+              "texto": "oferecer o que trata o medo",
+              "porque": "Terapia de exposição.",
+              "quando": {
+                "cuidado": [
+                  "Psicoterapia ou grupo",
+                  "Encaminhar ao especialista"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "manter a retirada",
+              "porque": "Não há o que retirar.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "acao": {
+                      "Clonazepam": [
+                        "Reduzir"
+                      ]
+                    }
+                  },
+                  {
+                    "cuidado": [
+                      "Retirada aos poucos, com plano",
+                      "Falar com o CAPS nesta semana",
+                      "Falar com o CAPS AD nesta semana"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Fobia específica": {
+              "vale": 1
+            },
+            "Uso de benzodiazepínico": {
+              "vale": 0.5,
+              "nota": "É uso, e ocasional. O nome do problema é o medo."
+            }
+          },
+          "porque": "Ela entrou com um medo e saiu com dois. Duas noites por mês, sem falta e sem aumento, não são dependência. A palavra errada também tem efeito adverso."
+        }
+      },
+      {
+        "nome": "fechado_na_bolsa",
+        "quando": {
+          "cuidado": [
+            "Psicoterapia ou grupo",
+            "Encaminhar ao especialista"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Voei com o vidro na bolsa. Fechado!"
+          ]
+        ],
+        "respostas": {
+          "r_sono": [
+            "Na véspera, pouco. No avião, nada. Vi as nuvens.",
+            "sorriso"
+          ],
+          "r_gotas": [
+            "Nenhuma, desde aquele dia.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Chorei na decolagem. A moça do lado me deu uma bala.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_sono",
+            "r_gotas",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "seguir com a terapia",
+              "porque": "Um voo é começo.",
+              "quando": {
+                "cuidado": [
+                  "Psicoterapia ou grupo",
+                  "Encaminhar ao especialista"
+                ]
+              }
+            },
+            {
+              "texto": "combinar o destino do vidro",
+              "porque": "Vencido, volta para a farmácia. Não vai para a pia.",
+              "quando": {
+                "cuidado": [
+                  "Ensinar como tomar ou usar",
+                  "Explicar a hipótese e o plano",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "receitar outra vez, por garantia",
+              "porque": "A garantia agora é outra.",
+              "quando": {
+                "remedio": [
+                  "Zolpidem",
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina",
+                  "Clonazepam",
+                  "Diazepam",
+                  "Fluoxetina",
+                  "Sertralina",
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Fobia específica": {
+              "vale": 1
+            },
+            "Uso de benzodiazepínico": {
+              "vale": 0.5,
+              "nota": "Era uso, e ocasional. Agora é um vidro fechado."
+            }
+          },
+          "porque": "Ela teve medo o voo inteiro e chegou. É isso que a exposição ensina: o medo sobe, para e desce, com o avião no ar."
+        }
+      },
+      {
+        "nome": "vinte_da_colega",
+        "quando": {
+          "acao": {
+            "Clonazepam": [
+              "Suspender"
+            ]
+          }
+        },
+        "falas": [
+          [
+            "baixo",
+            "Uma colega me arrumou. Tomei vinte. Não lembro do pouso."
+          ]
+        ],
+        "respostas": {
+          "r_sono": [
+            "No avião, apagada. Com a boca aberta.",
+            "baixo"
+          ],
+          "r_gotas": [
+            "Vinte, de uma vez. Só naquele dia.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Deixei a mala na esteira. E o paletó no táxi.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_sono",
+            "r_gotas",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar por bebida e direção",
+              "porque": "Vinte gotas e um carro alugado: vale repetir.",
+              "quando": {
+                "perguntou": [
+                  "r_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "oferecer o que trata o medo",
+              "porque": "Terapia de exposição. É o que faltou.",
+              "quando": {
+                "cuidado": [
+                  "Psicoterapia ou grupo",
+                  "Encaminhar ao especialista"
+                ]
+              }
+            },
+            {
+              "texto": "decidir com ela sobre a próxima viagem",
+              "porque": "Pouco e com regra, ou nada e com ajuda.",
+              "quando": {
+                "cuidado": [
+                  "Decidir o tratamento junto",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "sermão",
+              "porque": "Ela já perdeu a mala.",
+              "quando": {
+                "sem_cuidado": [
+                  "Psicoterapia ou grupo",
+                  "Encaminhar ao especialista",
+                  "Decidir o tratamento junto",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Fobia específica": {
+              "vale": 1
+            },
+            "Uso de benzodiazepínico": {
+              "vale": 0.5,
+              "nota": "É uso, e ocasional. O nome do problema é o medo."
+            }
+          },
+          "porque": "Quatro vezes a dose, sem receita e sem ninguém para dizer quanto. O remédio saiu do consultório, e o medo, não."
+        }
+      },
+      {
+        "nome": "enjoo_em_terra",
+        "quando": {
+          "remedio": [
+            "Fluoxetina",
+            "Sertralina",
+            "Amitriptilina",
+            "Nortriptilina",
+            "Clomipramina"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Tomei três semanas. Enjoei em terra mesmo."
+          ]
+        ],
+        "respostas": {
+          "r_sono": [
+            "Igual.",
+            "neutro"
+          ],
+          "r_gotas": [
+            "Cinco, na véspera. Como sempre.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Só o enjoo.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_sono",
+            "r_gotas",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "parar o antidepressivo",
+              "porque": "Três semanas não pedem despedida longa.",
+              "quando": {
+                "sem_remedio": [
+                  "Fluoxetina",
+                  "Sertralina",
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            },
+            {
+              "texto": "oferecer o que trata o medo",
+              "porque": "Terapia de exposição.",
+              "quando": {
+                "cuidado": [
+                  "Psicoterapia ou grupo",
+                  "Encaminhar ao especialista"
+                ]
+              }
+            },
+            {
+              "texto": "decidir com ela sobre a receita",
+              "porque": "Pouco e com regra.",
+              "quando": {
+                "cuidado": [
+                  "Decidir o tratamento junto",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "aumentar a dose",
+              "porque": "Mais enjoo.",
+              "quando": {
+                "remedio": [
+                  "Fluoxetina",
+                  "Sertralina",
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Fobia específica": {
+              "vale": 1
+            },
+            "Uso de benzodiazepínico": {
+              "vale": 0.5,
+              "nota": "É uso, e ocasional. O nome do problema é o medo."
+            }
+          },
+          "porque": "Um comprimido por dia, o ano todo, para um medo de vinte e quatro noites. O que trata o medo de avião é chegar perto dele."
+        }
+      },
+      {
+        "nome": "mao_suada",
+        "quando": {},
+        "falas": [
+          [
+            "neutro",
+            "Fui e voltei. Mão suada, cinco gotas, nenhuma lembrança."
+          ]
+        ],
+        "respostas": {
+          "r_sono": [
+            "Na véspera, com elas. No resto, normal.",
+            "neutro"
+          ],
+          "r_gotas": [
+            "Cinco, duas vezes.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_sono",
+            "r_gotas",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "oferecer o que trata o medo",
+              "porque": "Terapia de exposição: aos poucos, com alguém.",
+              "quando": {
+                "cuidado": [
+                  "Psicoterapia ou grupo",
+                  "Encaminhar ao especialista"
+                ]
+              }
+            },
+            {
+              "texto": "decidir com ela sobre a receita",
+              "porque": "Renovar pouco se defende.",
+              "quando": {
+                "cuidado": [
+                  "Decidir o tratamento junto",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "se renovar, pouco e com regra",
+              "porque": "Sem álcool e sem dirigir no dia.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Receita para poucos dias",
+                      "Ensinar como tomar ou usar"
+                    ]
+                  },
+                  {
+                    "acao": {
+                      "Clonazepam": [
+                        "Suspender"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "tratar como dependente",
+              "porque": "A conta continua a mesma: duas noites por mês.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "acao": {
+                      "Clonazepam": [
+                        "Reduzir"
+                      ]
+                    }
+                  },
+                  {
+                    "cuidado": [
+                      "Retirada aos poucos, com plano",
+                      "Falar com o CAPS nesta semana",
+                      "Falar com o CAPS AD nesta semana"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Fobia específica": {
+              "vale": 1
+            },
+            "Uso de benzodiazepínico": {
+              "vale": 0.5,
+              "nota": "É uso, e ocasional. O nome do problema é o medo."
+            }
+          },
+          "porque": "Funcionou para chegar, e não para perder o medo. Se nada mudar, serão vinte e quatro noites por ano até a aposentadoria."
+        }
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_sono",
+        "rotulo": "O sono",
+        "pergunta": "E o sono, como está?",
+        "outras": [
+          [
+            "As noites",
+            "Como têm sido as noites?"
+          ]
+        ]
+      },
+      {
+        "id": "r_gotas",
+        "rotulo": "As gotas",
+        "pergunta": "Quantas gotas, e em quantas noites?",
+        "outras": [
+          [
+            "A conta de hoje",
+            "Como está tomando as gotas?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Teve queda, tremor, confusão ou susto?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Aconteceu alguma coisa desde a consulta?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "2f3550",
+    "pele": "6a4334",
+    "sapato": "2b2838"
+  },
+  "braco": {
+    "circunferencia": 28
+  },
+  "andar": {},
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "em_pe": {
+    "s": 114,
+    "d": 76,
+    "sente": "sem tontura"
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "reflexos": {},
+  "maos": {},
+  "torax": [],
+  "abdome": []
+}

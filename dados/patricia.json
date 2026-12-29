@@ -32,6 +32,7 @@
     "Garganta": "Rosada, sem placas. Úvula no meio.",
     "Marcha": "Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar.",
     "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Mãos": "Estendidas, sem tremor.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -94,6 +95,9 @@
       "Objetivo"
     ],
     "Reflexos": [
+      "Objetivo"
+    ],
+    "Mãos": [
       "Objetivo"
     ],
     "Abdome": [
@@ -622,7 +626,8 @@
           "esquerda": {
             "medida": 36
           }
-        }
+        },
+        "traje": "patricia_sarou"
       },
       {
         "nome": "alarme_no_celular",
@@ -756,7 +761,8 @@
           "esquerda": {
             "medida": 36
           }
-        }
+        },
+        "traje": "patricia_sarou"
       },
       {
         "nome": "mal_acordava",
@@ -886,7 +892,8 @@
           "esquerda": {
             "medida": 36
           }
-        }
+        },
+        "traje": "patricia_sarou"
       },
       {
         "nome": "ambulancia",
@@ -1012,7 +1019,8 @@
           "esquerda": {
             "medida": 36
           }
-        }
+        },
+        "traje": "patricia_sarou"
       }
     ],
     "perguntas": [
@@ -1082,6 +1090,7 @@
   "pescoco": {},
   "boca": {},
   "reflexos": {},
+  "maos": {},
   "torax": [],
   "abdome": []
 }

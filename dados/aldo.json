@@ -34,7 +34,8 @@
     "Temperatura e SpO2": "Temperatura 37,8 °C. FR 20 irpm. Saturação 96% em ar ambiente.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
     "Marcha": "Levanta-se devagar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade.",
-    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados."
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Mãos": "Estendidas, tremor fino dos dois lados."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -105,6 +106,9 @@
       "Objetivo"
     ],
     "Reflexos": [
+      "Objetivo"
+    ],
+    "Mãos": [
       "Objetivo"
     ]
   },
@@ -671,7 +675,8 @@
           "Pernas": "Sem inchaço.",
           "Urina, testada na hora": "Fita sem alterações.",
           "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 98% em ar ambiente.",
-          "Marcha": "Levanta-se devagar. Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+          "Marcha": "Levanta-se devagar. Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+          "Mãos": "Estendidas, sem tremor."
         },
         "pressao": {
           "sistolica": 108,
@@ -698,7 +703,8 @@
         "pernas": {
           "direita": {},
           "esquerda": {}
-        }
+        },
+        "maos": {}
       },
       {
         "nome": "rim",
@@ -807,7 +813,8 @@
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 84 bpm.",
           "Abdome": "Crescido, macio, ruídos presentes, sem dor. A batida é surda dos lados e muda de lugar quando ele vira.",
           "Mãos estendidas": "Firmes.",
-          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 18 irpm. Saturação 97% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 18 irpm. Saturação 97% em ar ambiente.",
+          "Mãos": "Estendidas, sem tremor."
         },
         "pressao": {
           "sistolica": 100,
@@ -834,7 +841,8 @@
             "percussao": "macico",
             "sente": ""
           }
-        ]
+        ],
+        "maos": {}
       },
       {
         "nome": "confuso",
@@ -941,7 +949,8 @@
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 82 bpm.",
           "Abdome": "Crescido, macio, ruídos presentes, sem dor. A batida é surda dos lados e muda de lugar quando ele vira.",
           "Mãos estendidas": "Uma queda ou outra.",
-          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 18 irpm. Saturação 97% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 18 irpm. Saturação 97% em ar ambiente.",
+          "Mãos": "Estendidas, sem tremor."
         },
         "pressao": {
           "sistolica": 102,
@@ -965,7 +974,8 @@
             "percussao": "macico",
             "sente": ""
           }
-        ]
+        ],
+        "maos": {}
       }
     ],
     "perguntas": [
@@ -1033,6 +1043,14 @@
   "pescoco": {},
   "boca": {},
   "reflexos": {},
+  "maos": {
+    "direita": {
+      "estendidas": 1
+    },
+    "esquerda": {
+      "estendidas": 1
+    }
+  },
   "torax": [],
   "abdome": [
     {

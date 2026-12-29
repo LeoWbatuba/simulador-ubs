@@ -84,6 +84,12 @@
       "sim": "Avisei todo mundo. Uma conversa pior que a outra.",
       "nao": "Escrevi a mensagem. Está no rascunho."
     },
+    "Tratar a insônia sem remédio": {
+      "curto": "Os combinados do sono",
+      "pergunta": "E o que combinamos para o sono?",
+      "sim": "Levanto na mesma hora, até no domingo. Que castigo.",
+      "nao": "Fiquei na cama, esperando o sono. Ele não veio."
+    },
     "Mudar a hora do remédio": {
       "curto": "A hora do remédio",
       "pergunta": "Conseguiu mudar a hora do remédio?",

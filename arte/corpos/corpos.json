@@ -1783,5 +1783,381 @@
    "linha": 6,
    "volta": 1.051
   }
+ ],
+ "marilene": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "dirce": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  },
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.889
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 12,
+   "volta": 0.808
+  }
+ ],
+ "ademir": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "rogerio": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "kelly": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "nelson": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  },
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.97
+  }
+ ],
+ "nelson_firme": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  },
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.97
+  }
+ ],
+ "dirce_sarou": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  },
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.889
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 12,
+   "volta": 0.808
+  }
+ ],
+ "ademir_dormiu": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "rogerio_sobrio": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "leandro_sarou": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "sergio_dormiu": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  }
+ ],
+ "odete_sarou": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  },
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.889
+  }
+ ],
+ "wagner_sarou": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "sandra_sarou": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "joel_dormiu": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  }
+ ],
+ "patricia_sarou": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  },
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.97
+  },
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 12,
+   "volta": 0.889
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 15,
+   "volta": 0.808
+  }
+ ],
+ "kaua_sarou": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  },
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.889
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 12,
+   "volta": 0.808
+  }
+ ],
+ "firmino_sarou": [
+  {
+   "passo": 42,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.132
+  },
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.97
+  },
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 12,
+   "volta": 0.889
+  }
+ ],
+ "celio_sarou": [
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.889
+  }
+ ],
+ "ivanilda_sarou": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.808
+  }
+ ],
+ "nilton_sarou": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.808
+  }
+ ],
+ "neide_sarou": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  },
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.97
+  },
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 12,
+   "volta": 0.889
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 15,
+   "volta": 0.808
+  }
+ ],
+ "simone_sarou": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  }
+ ],
+ "fabio_sarou": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  },
+  {
+   "passo": 33,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.889
+  },
+  {
+   "passo": 30,
+   "manca": 0.0,
+   "linha": 12,
+   "volta": 0.808
+  }
+ ],
+ "caio_sarou": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  }
+ ],
+ "wesley_sarou": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  },
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.97
+  }
+ ],
+ "rita_sarou": [
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 0.97
+  }
+ ],
+ "fatima_sarou": [
+  {
+   "passo": 39,
+   "manca": 0.0,
+   "linha": 6,
+   "volta": 1.051
+  },
+  {
+   "passo": 36,
+   "manca": 0.0,
+   "linha": 9,
+   "volta": 0.97
+  },
+  {
+   "passo": 36,
+   "manca": 0.5,
+   "linha": 12,
+   "volta": 0.97
+  }
  ]
 }

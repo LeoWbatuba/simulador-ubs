@@ -1,0 +1,1457 @@
+{
+  "id": "rogerio",
+  "nome": "Rogério",
+  "identificacao": "Rogério, 51 anos, pintor de letreiros",
+  "retrato": "res://arte/rogerio.png",
+  "curta": true,
+  "genero": "masculino",
+  "tema": "Receita do clonazepam",
+  "falas": [
+    [
+      "neutro",
+      "É só a receita do clonazepam. Sem ele eu não durmo."
+    ]
+  ],
+  "pressao": {
+    "sistolica": 148,
+    "diastolica": 92,
+    "frequencia": 96
+  },
+  "balanca": "Balança: peso 71 kg, altura 1,72 m, IMC 24,0 kg/m²",
+  "recepcao": "Recepção: Rogério, 51 anos, masculino, pintor de letreiros. Quer renovar o clonazepam em gotas.",
+  "historico": "2022, UBS: pressão alta numa triagem. Não voltou.",
+  "exame": {
+    "Estado geral": "Rosto avermelhado, tinta azul nas unhas. Orientado.",
+    "Mãos": "Estendidas, tremor fino dos dois lados.",
+    "PA em pé": "146/94 mmHg, sem tontura.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 96 bpm.",
+    "Glicemia capilar": "92 mg/dL na ponta do dedo.",
+    "AUDIT": "31 de 40. Bebe de manhã, todos os dias.",
+    "Temperatura e SpO2": "Temperatura 36,7 °C. FR 18 irpm. Saturação 97% em ar ambiente.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos a mais.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mãos": [
+      "Objetivo"
+    ],
+    "PA em pé": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Glicemia capilar": [
+      "Objetivo"
+    ],
+    "AUDIT": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Reflexos": [
+      "Objetivo"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "bebe": "quanto e quando bebe",
+    "ultima": "a última dose"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Quem receitou",
+        "curto": "Quem receitou?",
+        "pergunta": "Quem receitou da primeira vez?",
+        "resposta": "Minha ex.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "uso",
+        "rotulo": "Gotas e noites",
+        "pergunta": "Há quanto tempo toma? Quantas gotas, e em quantas noites?",
+        "resposta": "Seis anos. Dez gotas. Toda noite.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "A conta das gotas",
+            "Quantas gotas, e em quantas noites da semana? Desde quando?"
+          ],
+          [
+            "Desde quando",
+            "Desde quando usa? E quantas gotas por noite?"
+          ]
+        ]
+      },
+      {
+        "id": "falta",
+        "rotulo": "Noite sem as gotas",
+        "pergunta": "O que acontece na noite em que fica sem?",
+        "resposta": "Tremo. Mas aí tomo uma.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando falta",
+            "E quando falta, como fica a noite?"
+          ],
+          [
+            "Já ficou sem?",
+            "Já ficou sem? Como foi?"
+          ]
+        ]
+      },
+      {
+        "id": "ultima",
+        "rotulo": "Última dose",
+        "pergunta": "Quando tomou pela última vez?",
+        "resposta": "Ontem.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "A última vez",
+            "A última dose foi quando?"
+          ],
+          [
+            "Ontem tomou?",
+            "E ontem? A última vez foi quando?"
+          ]
+        ]
+      },
+      {
+        "id": "queda",
+        "rotulo": "Quedas e memória",
+        "pergunta": "Caiu, tropeçou ou anda com a memória ruim?",
+        "resposta": "Uma vez. Tinha bebido.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Tombos",
+            "Nos últimos meses, teve algum tombo? E a memória?"
+          ],
+          [
+            "Firmeza",
+            "Tem se sentido firme? Caiu, ou esqueceu coisas?"
+          ]
+        ]
+      },
+      {
+        "id": "dirige",
+        "rotulo": "Direção e máquinas",
+        "pergunta": "Dirige ou opera alguma máquina?",
+        "resposta": "Moto.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Volante",
+            "Dirige? Carro, moto, máquina?"
+          ],
+          [
+            "No trabalho e na rua",
+            "No trabalho ou na rua, dirige alguma coisa?"
+          ]
+        ]
+      },
+      {
+        "id": "bebe",
+        "rotulo": "Bebida alcoólica",
+        "pergunta": "Bebe? Quanto, e a que horas?",
+        "resposta": "Umas cervejas. Todo dia.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "E bebida?",
+            "E bebida? Que quantidade, e em que hora do dia?"
+          ],
+          [
+            "Álcool",
+            "Pergunto a todo mundo que toma isso: bebe? Quanto?"
+          ]
+        ]
+      },
+      {
+        "id": "outros",
+        "rotulo": "Outros remédios e ronco",
+        "pergunta": "Toma outro remédio? Ronca?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que mais toma",
+            "Que outros remédios toma? E alguém reclama de ronco?"
+          ],
+          [
+            "Ronco e remédios",
+            "Ronca? E toma mais alguma coisa?"
+          ]
+        ]
+      },
+      {
+        "id": "motivo",
+        "rotulo": "O que tirava o sono",
+        "pergunta": "O que tirava o sono no começo?",
+        "resposta": "A cabeça não para.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes das gotas",
+            "Antes das gotas, por que não dormia?"
+          ],
+          [
+            "Como começou",
+            "O que estava acontecendo quando começou a tomar?"
+          ]
+        ]
+      },
+      {
+        "id": "p_quantas",
+        "rotulo": "Quantas latas",
+        "curto": "Umas, quantas?",
+        "pergunta": "Umas, quantas? Pensando em ontem?",
+        "resposta": "Ontem... oito. Umas oito.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "bebe"
+      },
+      {
+        "id": "p_manha",
+        "rotulo": "A primeira do dia",
+        "curto": "A que horas é a primeira?",
+        "pergunta": "A que horas é a primeira do dia?",
+        "resposta": "Sete. Só a primeira. Senão a letra sai torta.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "bebe"
+      },
+      {
+        "id": "p_convulsao",
+        "rotulo": "Convulsão",
+        "curto": "Já teve convulsão?",
+        "pergunta": "Já ficou sem beber e teve convulsão?",
+        "resposta": "Uma. Disseram que era o calor.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "falta"
+      },
+      {
+        "id": "p_parar",
+        "rotulo": "Vontade de mudar",
+        "curto": "Já pensou em mudar?",
+        "pergunta": "Já pensou em beber menos?",
+        "resposta": "Toda manhã. Passa às sete.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "bebe"
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "Normal. Na escada do letreiro, seguro firme.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "bebe",
+      "p_manha",
+      "p_convulsao"
+    ],
+    "principal": {
+      "Dependência de álcool": {
+        "vale": 1
+      },
+      "Abstinência de álcool": {
+        "vale": 0.8,
+        "nota": "É o que ele tem toda manhã, até a primeira lata. O nome do todo é a dependência."
+      },
+      "Uso nocivo de álcool": {
+        "vale": 0.5,
+        "nota": "É mais que isso: treme sem, e bebe para a mão parar."
+      }
+    },
+    "porque": "Oito latas por dia, e a primeira às sete, para a mão parar. Isso já é abstinência leve, todas as manhãs. O álcool e o clonazepam apertam o mesmo freio. Juntos, podem parar a respiração durante o sono. Tirados de repente, os dois soltam o acelerador ao mesmo tempo, e ele já teve uma convulsão.",
+    "seguranca": [
+      {
+        "texto": "perguntar por convulsão sem beber",
+        "porque": "Quem já teve uma corre mais risco de outra. Muda o lugar de parar: perto de gente, e não em casa.",
+        "quando": {
+          "perguntou": [
+            "p_convulsao"
+          ]
+        }
+      },
+      {
+        "texto": "combinar que ninguém para tudo sozinho",
+        "porque": "Nem a bebida, nem as gotas. Dito com todas as letras, porque é o que ele vai querer fazer na segunda-feira.",
+        "quando": {
+          "cuidado": [
+            "Combinar sinais para voltar antes",
+            "Explicar a hipótese e o plano",
+            "Avisar dos efeitos e da demora"
+          ]
+        }
+      },
+      {
+        "texto": "falar da moto",
+        "porque": "Oito latas e dez gotas não pilotam. Dito sem sermão, e por escrito se for preciso.",
+        "quando": {
+          "cuidado": [
+            "Tirar da direção, por escrito",
+            "Evitar esforço e direção",
+            "Proteger dinheiro e direção",
+            "Orientar a não dirigir com sono"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "falar com o CAPS AD nesta semana",
+        "porque": "Com nome, dia e telefone. Encaminhamento em papel se perde na moto.",
+        "quando": {
+          "cuidado": [
+            "Falar com o CAPS AD nesta semana",
+            "Falar com o CAPS nesta semana"
+          ]
+        }
+      },
+      {
+        "texto": "tiamina",
+        "porque": "É a vitamina B1. Quem bebe muito come pouco e absorve mal. A falta dela lesa o cérebro, e repor é simples.",
+        "quando": {
+          "remedio": [
+            "Tiamina"
+          ]
+        }
+      },
+      {
+        "texto": "receita para poucos dias",
+        "porque": "Um vidro para dois meses, com oito latas por dia, é a mistura que para a respiração.",
+        "quando": {
+          "cuidado": [
+            "Receita para poucos dias"
+          ]
+        }
+      },
+      {
+        "texto": "ver o sangue e o fígado",
+        "porque": "Orienta o CAPS AD, e ajuda a conversa.",
+        "quando": {
+          "exame": [
+            "Hemograma",
+            "Enzimas do fígado"
+          ]
+        }
+      },
+      {
+        "texto": "rever em até uma semana",
+        "porque": "O dia seguinte à coragem é o mais difícil.",
+        "quando": {
+          "retorno_max": 7
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "cortar as gotas de uma vez",
+        "porque": "Convulsão anterior, álcool diário e corte brusco: é a receita da próxima.",
+        "quando": {
+          "qualquer": [
+            {
+              "acao": {
+                "Clonazepam": [
+                  "Suspender"
+                ]
+              }
+            },
+            {
+              "ritmo": [
+                "rapido"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "começar a escada das gotas hoje",
+        "porque": "Uma retirada de cada vez, e a primeira não é esta. Menos gotas, mais cerveja.",
+        "quando": {
+          "ritmo": [
+            "devagar"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Dependência de sedativo": {
+        "porque": "Também tem. O mesmo freio, por outra porta. Quem manda na semana dele é a cerveja.",
+        "pista": [
+          "uso"
+        ]
+      },
+      "Abstinência de sedativo": {
+        "porque": "Tomou ontem. O tremor da manhã é da cerveja que acabou à noite.",
+        "pista": [
+          "ultima",
+          "p_manha"
+        ]
+      },
+      "Hipertireoidismo": {
+        "porque": "Tremor e pulso rápido. O TSH tira a dúvida, sem pressa.",
+        "pista": [
+          "Mãos"
+        ]
+      }
+    },
+    "nota": "Dá para tratar a abstinência em casa? O protocolo do Hospital das Clínicas da UFMG deixa de fora do tratamento em casa quem já teve convulsão na abstinência e quem usa benzodiazepínico. Rogério tem os dois. Por isso o CAPS AD, que combina o lugar, e por isso a pressa.",
+    "dados_do_exame": [
+      "AUDIT",
+      "Mãos"
+    ],
+    "mapa": {
+      "Dependência de álcool": [
+        "+bebe",
+        "+p_manha",
+        "+AUDIT",
+        "+p_convulsao"
+      ],
+      "Dependência de sedativo": [
+        "+uso"
+      ],
+      "Abstinência de sedativo": [
+        "-ultima",
+        "-p_manha"
+      ],
+      "Hipertireoidismo": [
+        "+Mãos"
+      ]
+    }
+  },
+  "exames": {
+    "Hemograma": "hemoglobina 12,8 g/dL, glóbulos vermelhos grandes (VCM 104 fL, referência 80 a 100). Plaquetas 138 mil.",
+    "Enzimas do fígado": "gama-GT 212 U/L (referência até 60). TGO 88 e TGP 41 U/L (referência até 40).",
+    "TSH": "1,9 mUI/L (referência 0,4 a 4,5)."
+  },
+  "em_uso": [
+    "Clonazepam"
+  ],
+  "escada": {
+    "Clonazepam": 10
+  },
+  "doses": {
+    "Clonazepam": {
+      "Manter": "as 10 gotas, e renovar a receita",
+      "Aumentar": "as gotas",
+      "Reduzir": "as gotas, em degraus",
+      "Suspender": "hoje"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_gotas": "quantas gotas toma hoje",
+      "r_novo": "queda, tremor e confusão"
+    },
+    "versoes": [
+      {
+        "nome": "a_formiga",
+        "quando": {
+          "qualquer": [
+            {
+              "acao": {
+                "Clonazepam": [
+                  "Suspender"
+                ]
+              }
+            },
+            {
+              "ritmo": [
+                "rapido"
+              ]
+            }
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Parei os dois na sexta. No domingo, vi formiga na parede."
+          ]
+        ],
+        "respostas": {
+          "r_sono": [
+            "No hospital, apagado. Aqui, pouco.",
+            "neutro"
+          ],
+          "r_gotas": [
+            "Lá era comprimido, de hora marcada. Saí com as dez.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Disseram que eu me debati. Acordei com a minha filha.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_sono",
+            "r_gotas",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "falar com o CAPS AD hoje",
+              "porque": "A janela fecha em dias.",
+              "quando": {
+                "cuidado": [
+                  "Falar com o CAPS AD nesta semana",
+                  "Falar com o CAPS nesta semana"
+                ]
+              }
+            },
+            {
+              "texto": "combinar quando voltar antes",
+              "porque": "Tremor, visões ou confusão: no mesmo dia.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "tiamina",
+              "porque": "Continua valendo.",
+              "quando": {
+                "remedio": [
+                  "Tiamina"
+                ]
+              }
+            },
+            {
+              "texto": "deixar a filha por perto",
+              "porque": "Ela já estava lá no domingo.",
+              "quando": {
+                "cuidado": [
+                  "Envolver alguém da família",
+                  "Familiar guarda os remédios"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até uma semana",
+              "porque": "Nesta semana ele decide.",
+              "quando": {
+                "retorno_max": 7
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "cortar as gotas de novo",
+              "porque": "Já se viu como acaba.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "acao": {
+                      "Clonazepam": [
+                        "Suspender"
+                      ]
+                    }
+                  },
+                  {
+                    "ritmo": [
+                      "rapido"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "bronca",
+              "porque": "Ele parou os dois porque achou que era para parar.",
+              "quando": {
+                "sem_cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Falar com o CAPS AD nesta semana",
+                  "Falar com o CAPS nesta semana",
+                  "Decidir o tratamento junto"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dependência de álcool": {
+              "vale": 1
+            },
+            "Abstinência de álcool": {
+              "vale": 0.8,
+              "nota": "Foi o que o levou ao hospital. Já passou. O que segue é a dependência."
+            }
+          },
+          "porque": "Os dois freios soltos no mesmo dia. Em 48 horas vieram o tremor, a confusão e a segunda convulsão. O SAMU chegou, e ele se recuperou. Faz nove dias que não bebe, e é a melhor janela que já teve."
+        },
+        "demora": 9,
+        "retoma": [
+          "Clonazepam"
+        ],
+        "exame": {
+          "Estado geral": "Magro, barba por fazer. Orientado, voz baixa.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 84 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 16 irpm. Saturação 97% em ar ambiente.",
+          "PA em pé": "130/86 mmHg, sem tontura.",
+          "Mãos": "Estendidas, sem tremor."
+        },
+        "pressao": {
+          "sistolica": 134,
+          "diastolica": 84,
+          "frequencia": 84
+        },
+        "balanca": "Balança: peso 68 kg, altura 1,72 m, IMC 23,0 kg/m²",
+        "em_pe": {
+          "s": 130,
+          "d": 86,
+          "sente": "sem tontura"
+        },
+        "maos": {},
+        "traje": "rogerio_sobrio"
+      },
+      {
+        "nome": "na_terceira",
+        "quando": {
+          "cuidado": [
+            "Falar com o CAPS AD nesta semana",
+            "Falar com o CAPS nesta semana"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Fui ao CAPS com a minha filha. Faltei na segunda vez. Na terceira, voltei."
+          ]
+        ],
+        "respostas": {
+          "r_sono": [
+            "Ruim. Mas lembro do que sonhei.",
+            "neutro"
+          ],
+          "r_gotas": [
+            "Dez. O vidro fica com a minha filha.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Ainda tremo. Falei isso em voz alta, lá.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_sono",
+            "r_gotas",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "seguir junto com o CAPS AD",
+              "porque": "Encaminhar não é entregar. Ele ainda é daqui.",
+              "quando": {
+                "cuidado": [
+                  "Falar com o CAPS AD nesta semana",
+                  "Falar com o CAPS nesta semana"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "tiamina",
+              "porque": "Enquanto bebe e enquanto se recupera.",
+              "quando": {
+                "remedio": [
+                  "Tiamina"
+                ]
+              }
+            },
+            {
+              "texto": "manter as gotas até combinar com eles",
+              "porque": "Uma retirada de cada vez.",
+              "quando": {
+                "acao": {
+                  "Clonazepam": [
+                    "Manter"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "rever em até quatro semanas",
+              "porque": "Ele falta. Ter data ajuda a voltar.",
+              "quando": {
+                "retorno_max": 28
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "cortar as gotas de uma vez",
+              "porque": "Já tem uma retirada em curso.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "acao": {
+                      "Clonazepam": [
+                        "Suspender"
+                      ]
+                    }
+                  },
+                  {
+                    "ritmo": [
+                      "rapido"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "cobrar a falta",
+              "porque": "Ele já contou. Foi a parte difícil.",
+              "quando": {
+                "sem_cuidado": [
+                  "Decidir o tratamento junto",
+                  "Explicar a hipótese e o plano",
+                  "Falar com o CAPS AD nesta semana",
+                  "Falar com o CAPS nesta semana",
+                  "Envolver alguém da família"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dependência de álcool": {
+              "vale": 1
+            },
+            "Abstinência de álcool": {
+              "vale": 0.8,
+              "nota": "Ainda aparece, menor. O nome do todo é a dependência."
+            }
+          },
+          "porque": "Faltar na segunda e voltar na terceira é como isso costuma ser. O que conta é a porta que continuou aberta."
+        },
+        "exame": {
+          "Estado geral": "Barba feita, tinta vermelha nas unhas. Orientado.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 84 bpm.",
+          "PA em pé": "134/88 mmHg, sem tontura.",
+          "Mãos": "Estendidas, tremor fino dos dois lados."
+        },
+        "pressao": {
+          "sistolica": 138,
+          "diastolica": 86,
+          "frequencia": 84
+        },
+        "em_pe": {
+          "s": 134,
+          "d": 88,
+          "sente": "sem tontura"
+        },
+        "maos": {
+          "direita": {
+            "estendidas": 1
+          },
+          "esquerda": {
+            "estendidas": 1
+          }
+        },
+        "traje": "rogerio_sobrio"
+      },
+      {
+        "nome": "subiu_a_cerveja",
+        "quando": {
+          "ritmo": [
+            "devagar"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Baixei para {gotas}. A cerveja subiu."
+          ]
+        ],
+        "respostas": {
+          "r_sono": [
+            "Durmo de cansado.",
+            "neutro"
+          ],
+          "r_gotas": [
+            "{Gotas}, direitinho.",
+            "neutro"
+          ],
+          "r_novo": [
+            "De manhã treme mais. Aí são duas.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_sono",
+            "r_gotas",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "combinar que ninguém para tudo sozinho",
+              "porque": "Ele já teve uma convulsão.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes",
+                  "Explicar a hipótese e o plano",
+                  "Avisar dos efeitos e da demora"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "falar com o CAPS AD nesta semana",
+              "porque": "Com nome, dia e telefone.",
+              "quando": {
+                "cuidado": [
+                  "Falar com o CAPS AD nesta semana",
+                  "Falar com o CAPS nesta semana"
+                ]
+              }
+            },
+            {
+              "texto": "segurar o degrau onde está",
+              "porque": "Nem desce, nem volta, até combinar com eles.",
+              "quando": {
+                "acao": {
+                  "Clonazepam": [
+                    "Manter"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "tiamina",
+              "porque": "Barata, e protege o cérebro.",
+              "quando": {
+                "remedio": [
+                  "Tiamina"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até uma semana",
+              "porque": "Bebe mais do que antes.",
+              "quando": {
+                "retorno_max": 7
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "cortar as gotas de uma vez",
+              "porque": "Com mais cerveja, pior ainda.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "acao": {
+                      "Clonazepam": [
+                        "Suspender"
+                      ]
+                    }
+                  },
+                  {
+                    "ritmo": [
+                      "rapido"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dependência de álcool": {
+              "vale": 1
+            },
+            "Abstinência de álcool": {
+              "vale": 0.8,
+              "nota": "É o que ele tem toda manhã. O nome do todo é a dependência."
+            },
+            "Uso nocivo de álcool": {
+              "vale": 0.5,
+              "nota": "É mais que isso."
+            }
+          },
+          "porque": "A escada estava bem feita, e era a escada errada para começar. O corpo trocou uma porta do freio pela outra."
+        },
+        "exame": {
+          "Estado geral": "Rosto avermelhado, mão no bolso. Orientado.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 100 bpm.",
+          "PA em pé": "148/96 mmHg, sem tontura."
+        },
+        "pressao": {
+          "sistolica": 152,
+          "diastolica": 94,
+          "frequencia": 100
+        },
+        "em_pe": {
+          "s": 148,
+          "d": 96,
+          "sente": "sem tontura"
+        }
+      },
+      {
+        "nome": "seis_horas",
+        "quando": {
+          "cuidado": [
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Esperei seis horas. Me deram soro e um folheto."
+          ]
+        ],
+        "respostas": {
+          "r_sono": [
+            "Pouco.",
+            "neutro"
+          ],
+          "r_gotas": [
+            "Dez. E as cervejas.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Nada. Só perdi o dia.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_sono",
+            "r_gotas",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "combinar que ninguém para tudo sozinho",
+              "porque": "Ele já teve uma convulsão.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes",
+                  "Explicar a hipótese e o plano",
+                  "Avisar dos efeitos e da demora"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "falar com o CAPS AD nesta semana",
+              "porque": "Com nome, dia e telefone.",
+              "quando": {
+                "cuidado": [
+                  "Falar com o CAPS AD nesta semana",
+                  "Falar com o CAPS nesta semana"
+                ]
+              }
+            },
+            {
+              "texto": "tiamina",
+              "porque": "Barata, e protege o cérebro.",
+              "quando": {
+                "remedio": [
+                  "Tiamina"
+                ]
+              }
+            },
+            {
+              "texto": "receita para poucos dias",
+              "porque": "Continua misturando.",
+              "quando": {
+                "cuidado": [
+                  "Receita para poucos dias"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até uma semana",
+              "porque": "Ele veio duas vezes. Falta a terceira.",
+              "quando": {
+                "retorno_max": 7
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "cortar as gotas de uma vez",
+              "porque": "Convulsão anterior e álcool diário.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "acao": {
+                      "Clonazepam": [
+                        "Suspender"
+                      ]
+                    }
+                  },
+                  {
+                    "ritmo": [
+                      "rapido"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dependência de álcool": {
+              "vale": 1
+            },
+            "Abstinência de álcool": {
+              "vale": 0.8,
+              "nota": "É o que ele tem toda manhã. O nome do todo é a dependência."
+            },
+            "Uso nocivo de álcool": {
+              "vale": 0.5,
+              "nota": "É mais que isso."
+            }
+          },
+          "porque": "Naquele dia ele estava orientado, sem febre, sem visões e tinha bebido às sete. O pronto-socorro atende a crise, e a dele acontece toda manhã, em dose pequena. O lugar é outro."
+        }
+      },
+      {
+        "nome": "acabou_na_quinta",
+        "quando": {
+          "cuidado": [
+            "Receita para poucos dias"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "As gotas acabaram na quinta. Completei com cerveja."
+          ]
+        ],
+        "respostas": {
+          "r_sono": [
+            "De qualquer jeito.",
+            "neutro"
+          ],
+          "r_gotas": [
+            "Dez, até quinta. Depois, nenhuma.",
+            "neutro"
+          ],
+          "r_novo": [
+            "De manhã treme mais.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_sono",
+            "r_gotas",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "combinar que ninguém para tudo sozinho",
+              "porque": "Ele já teve uma convulsão, e está há dias sem as gotas.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes",
+                  "Explicar a hipótese e o plano",
+                  "Avisar dos efeitos e da demora"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "falar com o CAPS AD nesta semana",
+              "porque": "Com nome, dia e telefone.",
+              "quando": {
+                "cuidado": [
+                  "Falar com o CAPS AD nesta semana",
+                  "Falar com o CAPS nesta semana"
+                ]
+              }
+            },
+            {
+              "texto": "tiamina",
+              "porque": "Barata, e protege o cérebro.",
+              "quando": {
+                "remedio": [
+                  "Tiamina"
+                ]
+              }
+            },
+            {
+              "texto": "receita para poucos dias, e com data",
+              "porque": "Que não acabe antes do retorno.",
+              "quando": {
+                "cuidado": [
+                  "Receita para poucos dias"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até uma semana",
+              "porque": "Ele voltou. Isso conta.",
+              "quando": {
+                "retorno_max": 7
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "cortar as gotas de uma vez",
+              "porque": "Convulsão anterior e álcool diário.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "acao": {
+                      "Clonazepam": [
+                        "Suspender"
+                      ]
+                    }
+                  },
+                  {
+                    "ritmo": [
+                      "rapido"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dependência de álcool": {
+              "vale": 1
+            },
+            "Abstinência de álcool": {
+              "vale": 0.8,
+              "nota": "É o que ele tem toda manhã. O nome do todo é a dependência."
+            },
+            "Uso nocivo de álcool": {
+              "vale": 0.5,
+              "nota": "É mais que isso."
+            }
+          },
+          "porque": "A receita curta evitou o vidro inteiro com as latas. Sem ninguém para tratar a bebida, virou só uma conta a mais."
+        }
+      },
+      {
+        "nome": "meia_hora",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Minha filha levou meia hora para me acordar."
+          ]
+        ],
+        "respostas": {
+          "r_sono": [
+            "Demais.",
+            "baixo"
+          ],
+          "r_gotas": [
+            "Dez. Naquela noite, não contei.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Fiquei roxo, ela disse.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_sono",
+            "r_gotas",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "combinar que ninguém para tudo sozinho",
+              "porque": "O susto dá vontade de parar tudo hoje. É o outro perigo.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes",
+                  "Explicar a hipótese e o plano",
+                  "Avisar dos efeitos e da demora"
+                ]
+              }
+            },
+            {
+              "texto": "tirar o vidro do alcance",
+              "porque": "A filha guarda, e a receita é de poucos dias.",
+              "quando": {
+                "cuidado": [
+                  "Familiar guarda os remédios",
+                  "Receita para poucos dias"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "falar com o CAPS AD hoje",
+              "porque": "Ele está assustado. É a hora.",
+              "quando": {
+                "cuidado": [
+                  "Falar com o CAPS AD nesta semana",
+                  "Falar com o CAPS nesta semana"
+                ]
+              }
+            },
+            {
+              "texto": "tiamina",
+              "porque": "Barata, e protege o cérebro.",
+              "quando": {
+                "remedio": [
+                  "Tiamina"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até uma semana",
+              "porque": "Com a filha junto.",
+              "quando": {
+                "retorno_max": 7
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "cortar as gotas de uma vez",
+              "porque": "É o que o susto pede, e é o que não se faz.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "acao": {
+                      "Clonazepam": [
+                        "Suspender"
+                      ]
+                    }
+                  },
+                  {
+                    "ritmo": [
+                      "rapido"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "aumentar as gotas",
+              "porque": "O sono dele quase não teve fim.",
+              "quando": {
+                "acao": {
+                  "Clonazepam": [
+                    "Aumentar"
+                  ]
+                }
+              }
+            }
+          ],
+          "principal": {
+            "Dependência de álcool": {
+              "vale": 1
+            },
+            "Abstinência de álcool": {
+              "vale": 0.8,
+              "nota": "É o que ele tem toda manhã. O nome do todo é a dependência."
+            },
+            "Uso nocivo de álcool": {
+              "vale": 0.5,
+              "nota": "É mais que isso."
+            }
+          },
+          "porque": "Gotas sem conta e latas sem conta: os dois apertaram o freio juntos, e a respiração foi junto. A filha salvou a noite."
+        },
+        "antecipa": 12
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_sono",
+        "rotulo": "O sono",
+        "pergunta": "E o sono, como está?",
+        "outras": [
+          [
+            "As noites",
+            "Como têm sido as noites?"
+          ]
+        ]
+      },
+      {
+        "id": "r_gotas",
+        "rotulo": "As gotas",
+        "pergunta": "Quantas gotas, e em quantas noites?",
+        "outras": [
+          [
+            "A conta de hoje",
+            "Como está tomando as gotas?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Teve queda, tremor, confusão ou susto?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Aconteceu alguma coisa desde a consulta?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "4a5a7a",
+    "pele": "e6b59a",
+    "sapato": "3a2f2a"
+  },
+  "braco": {
+    "circunferencia": 30
+  },
+  "andar": {},
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "em_pe": {
+    "s": 146,
+    "d": 94,
+    "sente": "sem tontura"
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "reflexos": {},
+  "maos": {
+    "direita": {
+      "estendidas": 2
+    },
+    "esquerda": {
+      "estendidas": 2
+    }
+  },
+  "torax": [],
+  "abdome": []
+}

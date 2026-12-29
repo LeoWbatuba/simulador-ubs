@@ -35,6 +35,7 @@
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
     "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Mãos": "Estendidas, sem tremor.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -106,6 +107,9 @@
       "Objetivo"
     ],
     "Reflexos": [
+      "Objetivo"
+    ],
+    "Mãos": [
       "Objetivo"
     ],
     "Abdome": [
@@ -1016,6 +1020,7 @@
   "pescoco": {},
   "boca": {},
   "reflexos": {},
+  "maos": {},
   "torax": [],
   "abdome": []
 }

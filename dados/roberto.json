@@ -32,6 +32,7 @@
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
     "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
     "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Mãos": "Estendidas, sem tremor.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -94,6 +95,9 @@
       "Objetivo"
     ],
     "Reflexos": [
+      "Objetivo"
+    ],
+    "Mãos": [
       "Objetivo"
     ],
     "Abdome": [
@@ -924,6 +928,7 @@
     "fita": 43
   },
   "reflexos": {},
+  "maos": {},
   "torax": [],
   "abdome": []
 }

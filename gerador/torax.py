@@ -1,7 +1,7 @@
 # O que há no pulmão e na barriga de cada pessoa. O raciocínio e as fontes estão em docs/casos/torax-e-abdome.md; os números, só para a síntese, em torax_e_abdome.json.
 # Só está escrito o que foge do normal: ponto ausente é normal, volta sem o bloco repete a chegada, e lista vazia quer dizer que normalizou.
 import json,os,re
-import bracos, pernas, pescoco, boca, marcha, reflexos
+import bracos, pernas, pescoco, boca, marcha, reflexos, maos, trajes
 TUDO=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"torax_e_abdome.json"),encoding="utf-8"))
 PONTOS=TUDO["pontos_torax"]; DADOS={**TUDO["no_jogo"],**TUDO["lote_13"],**TUDO["lote_14"],**{q:TUDO["outros_lotes"][q] for q in ("zilda","otavio")}}
 COSTAS=[p for p in PONTOS if "costas" in p]; BASES=COSTAS[4:]; PEITO=[p for p in PONTOS if p!="pescoco"]; DIREITO=[p for p in PEITO if p.endswith("direito")]
@@ -30,7 +30,7 @@ def so_da_mao(quem,p): # o texto diz o que a mão sente; a batida é do ouvido, 
 def barriga(quem,versao,pontos):
     g=GERAL.get((quem,versao),GERAL.get((quem,""),{})); return ([dict(ponto="geral",**g)] if g else [])+[so_da_mao(quem,p) for p in pontos]
 def por(caso):
-    bracos.de_pe(caso); pernas.por(caso); pescoco.por(caso); boca.por(caso); marcha.por(caso); reflexos.por(caso); quem=caso["id"]; d=DADOS.get(quem,{}); caso["torax"]=limpo(d.get("torax",[])); caso["abdome"]=barriga(quem,"",d.get("abdome",[]))
+    bracos.de_pe(caso); pernas.por(caso); pescoco.por(caso); boca.por(caso); marcha.por(caso); reflexos.por(caso); maos.por(caso); trajes.por(caso); quem=caso["id"]; d=DADOS.get(quem,{}); caso["torax"]=limpo(d.get("torax",[])); caso["abdome"]=barriga(quem,"",d.get("abdome",[]))
     if quem in CABECEIRA: caso["cabeceira"]=CABECEIRA[quem]
     for e,normal,secao in ((AP,"Murmúrio presente dos dois lados, sem ruídos a mais.","Ex. Pulmonar"),("Abdome","Plano, indolor, sem massas.","Ex. Abdominal")): # o que se faz com as mãos vale para todo mundo
         caso["exame"].setdefault(e,normal); caso["exame_secoes"].setdefault(e,[secao] if "Ex. Cardio" in caso["exame_secoes"]["Ausculta cardíaca"] else ["Objetivo"])

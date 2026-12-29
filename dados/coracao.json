@@ -2482,6 +2482,92 @@
      "porque": "Sem resposta em lugar nenhum, mesmo com o reforço, sugere nervo doente. Com fraqueza que sobe em poucos dias, é urgência: pense em Guillain-Barré e olhe a respiração."
     }
    ]
+  },
+  {
+   "grupo": "Mãos",
+   "itens": [
+    {
+     "nome": "Mãos firmes",
+     "maos": {},
+     "procure": "Olhe de perto. Depois ponha a folha.",
+     "porque": "Todo mundo treme um pouco, e a folha quase não mostra. Guarde este tanto: é com ele que você compara."
+    },
+    {
+     "nome": "Só a folha mostra",
+     "maos": {
+      "direita": {
+       "estendidas": 1
+      },
+      "esquerda": {
+       "estendidas": 1
+      }
+     },
+     "procure": "A olho nu, nada. E com a folha em cima?",
+     "porque": "A folha aumenta o que o dedo faz. O tremor fino é o de todo mundo, em volume mais alto: ansiedade, café, bombinha, tireoide acelerada, a manhã sem bebida, dias sem o remédio de dormir."
+    },
+    {
+     "nome": "Fino, com as palmas molhadas",
+     "maos": {
+      "direita": {
+       "estendidas": 2
+      },
+      "esquerda": {
+       "estendidas": 2
+      },
+      "umidas": true
+     },
+     "procure": "Olhe, ponha a folha e pegue nas mãos.",
+     "porque": "Rápido, miúdo, dos dois lados e com suor: a adrenalina está alta. Quem diz por quê é a história, e as perguntas são tireoide, bombinha, bebida e remédio que acabou."
+    },
+    {
+     "nome": "Parada, uma mão treme",
+     "maos": {
+      "direita": {
+       "colo": 2
+      },
+      "esquerda": {}
+     },
+     "procure": "Mãos no colo. Depois peça para estender.",
+     "porque": "Treme parada e melhora quando a mão trabalha: é o tremor de repouso. Lento e de um lado só, faz pensar em doença de Parkinson."
+    },
+    {
+     "nome": "Só quando a cabeça se ocupa",
+     "maos": {
+      "direita": {},
+      "esquerda": {
+       "colo": 1
+      }
+     },
+     "procure": "Mãos no colo. Peça para contar de 100 para trás.",
+     "porque": "Contar distrai, e o tremor de repouso aparece. Quem só olha dez segundos escreve que não havia."
+    },
+    {
+     "nome": "Treme ao usar",
+     "maos": {
+      "direita": {
+       "estendidas": 3,
+       "alvo": "igual"
+      },
+      "esquerda": {
+       "estendidas": 3,
+       "alvo": "igual"
+      }
+     },
+     "procure": "Compare: no colo, estendidas e tocando o seu dedo.",
+     "porque": "Parado no colo e presente no uso, dos dois lados, do começo ao fim do caminho: é o desenho do tremor essencial."
+    },
+    {
+     "nome": "Piora perto do alvo",
+     "maos": {
+      "direita": {
+       "alvo": "piora"
+      },
+      "esquerda": {}
+     },
+     "procure": "Mude o seu dedo de lugar e olhe o fim do caminho.",
+     "porque": "A mão vai bem e se perde na chegada: é o tremor de intenção, do cerebelo. De um lado só, a lesão costuma estar no mesmo lado do cerebelo."
+    }
+   ]
   }
  ]
 }

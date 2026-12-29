@@ -32,6 +32,7 @@
     "Garganta": "Rosada, sem placas. Úvula no meio.",
     "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
     "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Mãos": "Estendidas, sem tremor.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -94,6 +95,9 @@
       "Objetivo"
     ],
     "Reflexos": [
+      "Objetivo"
+    ],
+    "Mãos": [
       "Objetivo"
     ],
     "Abdome": [
@@ -786,7 +790,16 @@
           "frequencia": 96
         },
         "exame": {
-          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 96 bpm."
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 96 bpm.",
+          "Mãos": "Estendidas, tremor fino dos dois lados."
+        },
+        "maos": {
+          "direita": {
+            "estendidas": 2
+          },
+          "esquerda": {
+            "estendidas": 2
+          }
         }
       },
       {
@@ -928,6 +941,7 @@
   "pescoco": {},
   "boca": {},
   "reflexos": {},
+  "maos": {},
   "torax": [],
   "abdome": []
 }

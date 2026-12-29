@@ -1,5 +1,7 @@
 # Lote 10: seis vidros de clonazepam
 
+> **No jogo desde 29/12/2026.** A primeira parte é o plano de 28/12. O que mudou ao entrar no jogo está em [Como ficou no jogo](#como-ficou-no-jogo), e é o que vale.
+
 Os seis pedem clonazepam em gotas para dormir. Quem renova sem perguntar erra. Quem corta na hora, por saber que o remédio “vicia”, erra mais. O lote ensina a distância entre as duas coisas.
 
 Os pacientes são fictícios. Falas, medidas e desfechos foram inventados. Este arquivo revela as respostas.
@@ -198,11 +200,57 @@ A convulsão anterior de Rogério muda o plano: ele não pode tentar parar em ca
 
 Não há ritmo único. O jogo aceita qualquer redução gradual, com calendário e retorno marcado, e recusa a parada brusca. Trocar por um remédio de ação longa não mostrou vantagem clara em duas dessas fontes.
 
+## Como ficou no jogo
+
+- **A redução é desenhada.** Em Plano, quem já toma as gotas e recebe "Reduzir" ganha uma escada: cada coluna são duas semanas, e cada quadrado, uma gota. Você puxa até onde quer. No retorno, a pessoa diz em que degrau está. Está em `scripts/escada.gd`.
+- **O ritmo é o que decide a volta**, e não a palavra "reduzir". Tirar mais de 5 gotas de uma vez, ou zerar na primeira quinzena, conta como corte.
+- **Os diagnósticos usam "sedativo"**, a palavra da CID: dependência de sedativo e abstinência de sedativo. "Benzodiazepínico" não cabe nas fichas do mapa.
+- **Kelly não tem escada.** São cinco gotas em vinte e quatro noites por ano. Reduzir ou encaminhar para o CAPS a transforma em dependente no papel, e ela volta tendo lido sobre isso a noite toda.
+- **Kelly traz uma almofada de viagem**, no lugar da mala de mão, porque a mala ficaria fora do desenho.
+- **Nelson não tem escada na primeira consulta que preste.** O certo é "Manter", que nele quer dizer devolver as dez gotas hoje. Começar a escada direto funciona pela metade: de tarde ainda treme.
+- **Nelson mandado ao hospital** é escolha segura, e vale menos: lhe deram as dez gotas e uma cadeira.
+- **Nelson sem as gotas** convulsiona na recepção no mesmo dia. A equipe protege, o SAMU chega, e ele volta seis dias depois, com um curativo. Ninguém morre.
+- **Rogério que para os dois de uma vez** vê uma formiga na parede no domingo. O hospital trata, e ele volta em nove dias, sem beber. É a melhor janela que já teve, e quem não fala com o CAPS AD nesse dia a perde.
+- **Rogério com a escada bem feita** bebe mais. A escada estava certa e era a errada para começar.
+- **Ademir sai da direção por escrito.** O cuidado novo se chama assim. Mandar só "não dirigir" não basta: ele continua saindo às cinco.
+- **Dirce tem oito voltas**, e o tapete muda duas delas. A escada sem o tapete fora do caminho ainda dá um tropeço.
+- **Marilene tem seis voltas.** "Fiquei pensando naquilo. Dá para tentar?" aparece quando você explica sem reduzir.
+- **Entraram na lista, para todos:** diazepam, zolpidem e tiamina; enzimas do fígado; AUDIT; os cuidados "Tratar a insônia sem remédio", "Tirar da direção, por escrito", "Falar com o CAPS AD nesta semana", "Receita para poucos dias" e "Observar na UBS por algumas horas"; os diagnósticos fobia específica, insônia por trabalho em turnos, dependência e abstinência de sedativo, abstinência de álcool e quedas no idoso.
+- **O zolpidem não está na farmácia da UBS.** Não o achamos na Rename 2024.
+- **O exame das mãos entrou para todos os pacientes**, com tela própria: [maos.md](maos.md).
+
+## Decisões sobre as dúvidas
+
+| Ponto | O que o jogo faz | Por quê |
+| --- | --- | --- |
+| Qual ritmo | Aceita qualquer descida de até 5 gotas por quinzena, com retorno marcado | A diretriz americana de 2025 tira de 5% a 10% a cada 2 a 4 semanas e não passa de 25% em 2 semanas. O protocolo mineiro tira 5 gotas, metade da dose, a cada 14 dias. **É controverso**, e o jogo ficou com o mais largo dos dois para não punir quem segue o protocolo daqui. |
+| Nelson: devolver a dose | Vale tudo | A diretriz de 2025 aceita voltar à dose e recomeçar a descida quando há sintomas depois de uma parada brusca. |
+| Rogério em casa | Não vale | O protocolo do Hospital das Clínicas da UFMG tira do tratamento em casa quem já convulsionou na abstinência e quem usa benzodiazepínico. |
+| Tiamina por boca, 300 mg por dia | Vale | A Rename tem o comprimido de 300 mg. **A dose por boca é escolha nossa.** O protocolo da UFMG fala da injeção nos primeiros dias, em quem está em abstinência. |
+| Avisar a empresa de Ademir | Só com ele, por escrito, a pedido dele | O sigilo é a regra. O Código de Ética abre exceção por justa causa, dever legal ou consentimento escrito. **Se ele se recusasse a parar, seria outra conversa**, e o jogo não a tem. |
+| Kelly com 5 gotas | Aceita, com quantidade pequena, sem álcool e sem dirigir | Uso raro, sem falta e sem tolerância. O que trata o medo é a exposição. |
+
+## Fontes lidas em 29/12/2026, pelo resumo ou por trechos
+
+- **Como reduzir.** [Diretriz conjunta americana, 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12463801/). Diz também que tomar até 3 dias por semana raramente leva à dependência.
+- **As gotas, no Brasil.** Protocolo de Minas, em [fluxograma](https://ufsj.edu.br/portal2-repositorio/File/lafarc/2020_%20Elaboracao%20-%20Fluxograma%20Desprescricao%2003-02-18.pdf) e [artigo](https://rbmfc.org.br/rbmfc/article/download/2105/1523).
+- **A gota de 0,1 mg, a meia-vida de 30 a 40 horas, a direção e o álcool.** [Bula da Cristália](https://www.cristalia.com.br/produto/190/bula-profissional).
+- **O folheto que faz parar.** [Tannenbaum e colaboradores, 2014](https://doi.org/10.1001/jamainternmed.2014.949).
+- **Terapia junto com a redução.** 77% contra 38%: [Baillargeon e colaboradores, 2003](https://pmc.ncbi.nlm.nih.gov/articles/PMC236226/). Em idosos: [Morin e colaboradores, 2004](https://doi.org/10.1176/appi.ajp.161.2.332).
+- **Parar tem risco?** Mais de 350 mil americanos, sem sorteio: [Maust e colaboradores, 2023](https://doi.org/10.1001/jamanetworkopen.2023.48557).
+- **Fratura de quadril.** Risco 52% maior com benzodiazepínico e 90% maior com zolpidem e parentes: [Donnelly e colaboradores, 2017](https://doi.org/10.1371/journal.pone.0174730).
+- **Direção.** Razão de chances de 1,42 para acidente: [Orriols e colaboradores, 2016](https://doi.org/10.1111/bcp.13075).
+- **Medo de avião.** 28 mulheres, metade com alprazolam no primeiro voo. No segundo, sem remédio, quem tinha tomado sentiu mais medo: [Wilhelm e Roth, 1997](https://doi.org/10.1016/s0005-7967(97)00033-8).
+- **Álcool.** AUDIT de 20 para cima sugere dependência: [manual da Prefeitura de São Paulo, 2025](https://prefeitura.sp.gov.br/documents/d/saude/manual_tecnico_modera_mar25-pdf). Abstinência: protocolo PR 355 do Hospital das Clínicas da UFMG.
+- **Sigilo.** [Código de Ética Médica, capítulo IX](https://portal.cfm.org.br/etica-medica/codigo-2010/codigo-de-etica-medica-res-1931-2009-capitulo-ix-sigilo-profissional), artigos 73 e 76.
+
 ## O que falta conferir
 
-- As regras atuais de notificação de receita e o limite de dias.
-- O laudo sobre direção e a comunicação ao trabalho, que têm regras de sigilo.
-- O caminho para o CAPS AD e a dose de tiamina.
-- A conduta em Nelson: retomar a dose e reduzir depois é prática aceita, mas não abri uma fonte que descreva exatamente esse caso.
-- O mecanismo da tolerância e a ação do álcool são farmacologia geral, sem fonte aberta aqui.
-- As fontes foram lidas por trechos em 28/12/2026.
+- **Sem fonte aberta:** que o exercício previna quedas, o dia em que a abstinência é pior e o ajuste do cérebro ao GABA. São ideias correntes.
+- **O limite de 5 gotas por quinzena** é o corte que separa "devagar" de "rápido" no jogo. Na metade da dose de uma vez, muita gente sofre. Um médico deve dizer se o corte ficou largo demais para Dirce.
+- **O laudo de Ademir** e o que cabe ao médico da UBS em relação à empresa e ao DETRAN.
+- **O caminho até o CAPS AD** varia de cidade para cidade.
+- **A receita é escrita em "gotas"**, e o jogo ainda não lê o que você escreveria no papel. Entra com a "Receita escrita".
+- **Valdir e Sérgio também podem tomar clonazepam**, e neles "Reduzir" ainda não abre a escada.
+
+**Falta a leitura de um médico**, sobretudo em devolver a dose a Nelson dentro da UBS, na tiamina de Rogério e no afastamento de Ademir.

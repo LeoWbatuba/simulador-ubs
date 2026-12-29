@@ -28,7 +28,7 @@ Leia [Formato e regras dos casos](formato-e-regras.md) antes de escrever ou prog
 | [Lote 7](lote-07-falta-de-ar.md) | Falta de ar: Zilda, Otávio, Elza, Gilberto, Patrícia, Bete | Sim |
 | [Lote 8](lote-08-inicio-da-fluoxetina.md) | Primeiras semanas de fluoxetina: Helena, Sérgio, Odete, Wagner, Nádia, Murilo | Cinco. Nádia, não |
 | [Lote 9](lote-09-ardencia.md) | Ardência para urinar: Larissa, Simone, Débora, Rafael, Conceição, Tânia | Sim |
-| [Lote 10](lote-10-clonazepam.md) | Clonazepam: Marilene, Dirce, Ademir, Rogério, Kelly, Nelson | Não |
+| [Lote 10](lote-10-clonazepam.md) | Clonazepam: Marilene, Dirce, Ademir, Rogério, Kelly, Nelson | Sim |
 | [Lote 11](lote-11-marcha.md) | Alterações da marcha: Amélia, Benedito, Everaldo, Armando, Judite, Olavo | Sim |
 | [Lote 12](lote-12-sopro.md) | Sopro no coração: Lívia, Thiago, Seu Arlindo, Norma, Ivanilda, Regina | Sim |
 | [Lote 13](lote-13-tosse.md) | Tosse: Breno, Célio, Janete, Ismael, Sueli, Davi | Sim |
@@ -37,6 +37,7 @@ Leia [Formato e regras dos casos](formato-e-regras.md) antes de escrever ou prog
 | [Pernas e pescoço](pernas-e-pescoco.md) | O que cada paciente tem nas pernas e no pescoço, e de onde vieram os cortes | Sim |
 | [Garganta e nariz](garganta-e-nariz.md) | O que cada paciente tem na boca, na garganta e no nariz | Sim |
 | [Reflexos](reflexos.md) | O que o martelo encontra em cada paciente | Sim |
+| [Mãos](maos.md) | O tremor de cada paciente, parado, estendido e no uso | Sim |
 | [Marcha](marcha.md) | Como cada jeito de andar é desenhado, descrito e corrigido | Sim |
 | [Receitas, urgências, família e ausculta](receitas-urgencias-familia-ausculta.md) | Visão geral e lista de fontes dos quatro arquivos abaixo | Referência |
 | [Receitas](receitas.md) | A folha esperada de 15 pacientes e o efeito de cada erro de escrita | Não |

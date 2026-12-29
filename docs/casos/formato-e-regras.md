@@ -103,6 +103,8 @@ As perguntas ficam em grupos, como “Consulta”:
 - `pescoco`: o que há no pescoço. Vazio é normal: `veias` (altura da coluna em cm, na vertical, acima do ângulo de Louis; até 3 é normal), `refluxo` (a coluna sobe e fica com a mão na barriga), `traqueia` (0 é no meio; positivo, para a esquerda da pessoa), `nodulos` (cada um com `onde`, `cm`, `dor` de 0 a 2 e `rola`) e `axilas`. O pulso é o de `coracao`. Fica em `gerador/pescoco.py`. Os exames que abrem a tela são "Veias do pescoço", "Pulso do pescoço", "Traqueia e pescoço", "Pescoço e axilas" e "Pescoço"; quem não tem nenhum ganha o último.
 - `boca`: o que há na boca, na garganta e no nariz. Vazio é normal: `cor`, `amigdalas`, `placas`, `abaulado`, `uvula`, `abre`, `lingua`, `ulceras`, `pontos`, `seca`, `nariz`, `corte` e `fita`, explicados em [garganta-e-nariz.md](garganta-e-nariz.md). Fica em `gerador/boca.py`. Os exames que abrem a tela são "Garganta", "Garganta e nariz" e "Boca e pescoço"; quem não tem nenhum ganha o primeiro. Se a pessoa sarou, o retorno precisa dizer isso no exame e nos sinais: o que falta nele repete o primeiro dia.
 - `reflexos`: o que o martelo encontra, em `direita` e `esquerda`. Vazio é normal: `joelho` e `tornozelo` (0 a 4), `bate` (0 a 2), `sola` e `lento`, explicados em [reflexos.md](reflexos.md). Fica em `gerador/reflexos.py`, que também escreve o texto do exame.
+- `maos`: o que as mãos fazem estendidas, no colo e indo até um alvo. Vazio é normal: `direita` e `esquerda`, cada uma com `estendidas` (0 a 3), `colo` (0 a 2) e `alvo`, e `umidas`, explicados em [maos.md](maos.md). Fica em `gerador/maos.py`, que também escreve o texto do exame "Mãos".
+- `escada`: quantas gotas por noite a pessoa toma de cada remédio, como `{"Clonazepam": 10}`. Quem reduz esse remédio abre a escada, com um degrau a cada duas semanas. `{gotas}` e `{Gotas}`, numa fala do retorno, viram o número do dia por extenso. As contas estão em `scripts/escada.gd`.
 - `coracao`: o que o estetoscópio ouve. `ritmo` (`regular`, `irregular` ou `adiantados`), `achados` (cada um com `som`, um dos nomes de `SONS` em `gerador/coracao.py`, e o `grau` do sopro), `b1` e `b2` (volume das bulhas), `volume`, `pulso`, `pulso_no_punho` (quantas batidas chegam ao punho) e `recusa` (`{"agachar": "o motivo"}`). Sem o campo, o coração é normal. A frequência vem de `pressao`. Os corações ficam em `PACIENTES` e `VOLTAS`, no mesmo arquivo, e o texto de `exame["Ausculta cardíaca"]` precisa dizer a mesma coisa, sem dar o nome.
 
 Em `dados/condutas.json`, cada exame tem um `grupo`, que é o título que abre e fecha na aba Plano.
@@ -124,6 +126,9 @@ Em `dados/condutas.json`, cada exame tem um `grupo`, que é o título que abre e
 | `torax`, `abdome` | A lista inteira daquele dia. Vazia quer dizer que normalizou; ausente, que está como na primeira vez. |
 | `em_uso`, `doses` | Remédios que outro serviço começou desde a última vez. Continuam nas consultas seguintes. |
 | `suspensos` | Remédios que outro serviço tirou desde a última vez, mesmo que quem joga não os tenha suspendido. |
+| `retoma` | Remédios que a pessoa voltou a tomar por conta própria ou no hospital, mesmo suspensos por quem joga. |
+| `traje` | O desenho com que ela aparece nesse dia, no lugar do da chegada. Fica em `gerador/trajes.py`. |
+| `maos`, `reflexos` | O exame inteiro daquele dia. **Ausente, está como na chegada**; quem sarou precisa de `{}`. |
 | `fechadas` | Respostas de quem não tem confiança para contar. |
 
 | Condição | Vale quando |
@@ -131,6 +136,8 @@ Em `dados/condutas.json`, cada exame tem um `grupo`, que é o título que abre e
 | `remedio`, `sem_remedio` | Algum da lista foi receitado, ou nenhum foi |
 | `usa`, `nao_usa` | O mesmo, contando o que a pessoa já tomava e foi mantido |
 | `acao` | O que foi feito com um remédio em uso: Manter, Reduzir, Suspender |
+| `ritmo` | Como a escada das gotas desceu: `devagar`, `rapido` (mais de 5 gotas num degrau, ou zero na primeira quinzena) ou `reta` |
+| `gotas_max` | Pela escada, ela já está hoje em no máximo tantas gotas. Só numa versão do retorno |
 | `mexeu`, `nao_mexeu` | Reduziu ou suspendeu, ou deixou como estava |
 | `cuidado`, `sem_cuidado` | Algum cuidado foi marcado, ou nenhum |
 | `exame`, `sem_exame`, `exames` | Algum pedido, nenhum pedido, todos pedidos |

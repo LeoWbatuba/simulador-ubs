@@ -82,7 +82,13 @@
     "debora",
     "rafael",
     "conceicao",
-    "tania"
+    "tania",
+    "marilene",
+    "dirce",
+    "ademir",
+    "rogerio",
+    "kelly",
+    "nelson"
   ],
   "pares": [
     {
@@ -532,6 +538,41 @@
         "diego"
       ],
       "texto": "Rafael e Diego quase não disseram o que importava. Nos dois, a pergunta sobre camisinha, feita sem susto, valeu mais que o exame."
+    },
+    {
+      "ids": [
+        "marilene",
+        "nelson"
+      ],
+      "texto": "Marilene e Nelson tomam as mesmas dez gotas há doze anos. Ela tomou ontem, ele está há quatro dias sem. Nela, começa-se a tirar. Nele, devolve-se. A pergunta foi a mesma: quando foi a última?"
+    },
+    {
+      "ids": [
+        "rogerio",
+        "nelson"
+      ],
+      "texto": "Rogério e Nelson chegaram com a mão tremendo. Num, faltava a cerveja, e no outro, as gotas. O freio que sumiu é o mesmo, e por isso as mãos se parecem. Quem separa é a pergunta sobre a bebida."
+    },
+    {
+      "ids": [
+        "marilene",
+        "dirce"
+      ],
+      "texto": "Marilene e Dirce precisam das mesmas gotas a menos. Os 77 anos e as duas quedas mudam a pressa e o tamanho do degrau. E põem o tapete na receita."
+    },
+    {
+      "ids": [
+        "kelly",
+        "marilene"
+      ],
+      "texto": "Kelly e Marilene pediram com as mesmas palavras. Uma toma em 24 noites por ano, a outra em 365. Pedir o remédio não diz quem depende dele."
+    },
+    {
+      "ids": [
+        "ademir",
+        "dirce"
+      ],
+      "texto": "Ademir e Dirce dormem com as mesmas dez gotas. Nela, o perigo está entre a cama e o banheiro. Nele, entre as cinco da manhã e a serra. O remédio é igual, e o risco é o que a pessoa faz depois dele."
     }
   ]
 }

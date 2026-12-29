@@ -30,6 +30,7 @@
     "Temperatura e SpO2": "Temperatura 38,7 °C. FR 24 irpm. Saturação 96% em ar ambiente.",
     "Marcha": "Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade.",
     "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Mãos": "Estendidas, sem tremor. Palmas molhadas.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -86,6 +87,9 @@
       "Objetivo"
     ],
     "Reflexos": [
+      "Objetivo"
+    ],
+    "Mãos": [
       "Objetivo"
     ],
     "Abdome": [
@@ -618,7 +622,8 @@
           "Estado geral": "Bom estado geral. Orientado.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 78 bpm.",
           "Ausculta pulmonar": "Poucos estalos na base direita. No resto, limpo.",
-          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 16 irpm. Saturação 97% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 16 irpm. Saturação 97% em ar ambiente.",
+          "Mãos": "Estendidas, sem tremor."
         },
         "pressao": {
           "sistolica": 122,
@@ -638,7 +643,9 @@
               }
             ]
           }
-        ]
+        ],
+        "maos": {},
+        "traje": "celio_sarou"
       },
       {
         "nome": "parou_cedo",
@@ -864,13 +871,16 @@
         "exame": {
           "Estado geral": "Bom estado geral. Orientado.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 82 bpm.",
-          "Temperatura e SpO2": "Temperatura 36,8 °C. FR 18 irpm. Saturação 97% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 36,8 °C. FR 18 irpm. Saturação 97% em ar ambiente.",
+          "Mãos": "Estendidas, sem tremor."
         },
         "pressao": {
           "sistolica": 124,
           "diastolica": 78,
           "frequencia": 82
-        }
+        },
+        "maos": {},
+        "traje": "celio_sarou"
       },
       {
         "nome": "internou",
@@ -947,7 +957,8 @@
           "Estado geral": "Mais magro, fala sem cansar. Orientado.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 84 bpm.",
           "Ausculta pulmonar": "Poucos estalos na base direita. No resto, limpo.",
-          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 18 irpm. Saturação 96% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 18 irpm. Saturação 96% em ar ambiente.",
+          "Mãos": "Estendidas, sem tremor."
         },
         "pressao": {
           "sistolica": 118,
@@ -968,7 +979,9 @@
               }
             ]
           }
-        ]
+        ],
+        "maos": {},
+        "traje": "celio_sarou"
       }
     ],
     "perguntas": [
@@ -1027,6 +1040,9 @@
   "pescoco": {},
   "boca": {},
   "reflexos": {},
+  "maos": {
+    "umidas": true
+  },
   "torax": [
     {
       "ponto": "base_costas_direito",

@@ -90,9 +90,9 @@ func sentar(caso: Dictionary) -> void:
 		ao_lado = Pessoa.new(caso if Pessoa.de_pe(caso) else caso.acompanhante)
 		add_child(ao_lado)
 		ao_lado.position = JUNTO
-	paciente = Corpo.folha(senta.id)
+	paciente = Corpo.folha(Ficha.desenho_de(senta))
 	_jeito = senta.get("andar", {})
-	_passo = Corpo.caminhada(senta.id, _jeito)
+	_passo = Corpo.caminhada(Ficha.desenho_de(senta), _jeito)
 	assento.add_child(paciente)
 	_sombra = Corpo.sombra(Vector2(0.56, 0.5))
 	_sombra.position.z = 0.2

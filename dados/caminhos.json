@@ -8904,5 +8904,1117 @@
     ]
    }
   ]
+ },
+ "marilene": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {
+    "Clonazepam": "Reduzir"
+   },
+   "exames": [],
+   "cuidados": [
+    "Explicar a hipótese e o plano",
+    "Tratar a insônia sem remédio",
+    "Combinar sinais para voltar antes"
+   ],
+   "escada": {
+    "Clonazepam": {
+     "de": 10,
+     "degraus": [
+      8,
+      6,
+      4,
+      3,
+      2,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "principal": "Dependência de sedativo",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Insônia primária",
+    "Abstinência de sedativo",
+    "Ansiedade generalizada"
+   ],
+   "retorno": 14
+  },
+  "voltas": [
+   {
+    "versao": "descendo",
+    "mostra": "Desceu aos poucos",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Clonazepam": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": [
+        "Explicar a hipótese e o plano",
+        "Tratar a insônia sem remédio"
+       ],
+       "escada": {
+        "Clonazepam": {
+         "de": 10,
+         "degraus": [
+          8,
+          6,
+          4,
+          3,
+          2,
+          1,
+          0,
+          0
+         ]
+        }
+       }
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "terminou",
+    "mostra": "Desceu até o fim",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Clonazepam": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": [
+        "Explicar a hipótese e o plano",
+        "Tratar a insônia sem remédio"
+       ],
+       "escada": {
+        "Clonazepam": {
+         "de": 10,
+         "degraus": [
+          8,
+          6,
+          4,
+          2,
+          0,
+          0,
+          0,
+          0
+         ]
+        }
+       }
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Tratar a insônia sem remédio"
+       ]
+      },
+      "dias": 56
+     }
+    ]
+   },
+   {
+    "versao": "outro_vidro",
+    "mostra": "Trocou por zolpidem",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Zolpidem": "10 mg ao deitar"
+       },
+       "em_uso": {
+        "Clonazepam": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "tres_noites",
+    "mostra": "Cortou de uma vez",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Clonazepam": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "fiquei_pensando",
+    "mostra": "Conversou, e não mudou a dose",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Explicar a hipótese e o plano",
+        "Decidir o tratamento junto"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "a_de_sempre",
+    "mostra": "Renovou sem conversa",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "dirce": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {
+    "Clonazepam": "Reduzir"
+   },
+   "exames": [],
+   "cuidados": [
+    "Prevenir quedas em casa",
+    "Tratar a insônia sem remédio",
+    "Envolver alguém da família"
+   ],
+   "escada": {
+    "Clonazepam": {
+     "de": 10,
+     "degraus": [
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2
+     ]
+    }
+   },
+   "principal": "Quedas no idoso",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Hipotensão postural",
+    "Arritmia",
+    "Demência"
+   ],
+   "retorno": 14
+  },
+  "voltas": [
+   {
+    "versao": "tapete_fora",
+    "mostra": "Reduziu, e arrumou a casa",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Clonazepam": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": [
+        "Prevenir quedas em casa",
+        "Tratar a insônia sem remédio",
+        "Envolver alguém da família"
+       ],
+       "escada": {
+        "Clonazepam": {
+         "de": 10,
+         "degraus": [
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2
+         ]
+        }
+       }
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "terminou",
+    "mostra": "Desceu até o fim",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Clonazepam": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": [
+        "Prevenir quedas em casa",
+        "Tratar a insônia sem remédio",
+        "Envolver alguém da família"
+       ],
+       "escada": {
+        "Clonazepam": {
+         "de": 10,
+         "degraus": [
+          8,
+          6,
+          4,
+          2,
+          0,
+          0,
+          0,
+          0
+         ]
+        }
+       }
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Exercício ou fisioterapia"
+       ]
+      },
+      "dias": 56
+     }
+    ]
+   },
+   {
+    "versao": "tapete_dentro",
+    "mostra": "Reduziu, e esqueceu a casa",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Clonazepam": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": [
+        "Tratar a insônia sem remédio"
+       ],
+       "escada": {
+        "Clonazepam": {
+         "de": 10,
+         "degraus": [
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2
+         ]
+        }
+       }
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "quatro_noites",
+    "mostra": "Cortou de uma vez",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Clonazepam": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "boca_seca",
+    "mostra": "Trocou por amitriptilina",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Amitriptilina": "25 mg à noite"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "luz_acesa",
+    "mostra": "Só arrumou a casa",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Prevenir quedas em casa"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "terceira_queda",
+    "mostra": "Renovou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "ademir": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {
+    "Clonazepam": "Reduzir"
+   },
+   "exames": [],
+   "cuidados": [
+    "Tirar da direção, por escrito",
+    "Tratar a insônia sem remédio",
+    "Explicar a hipótese e o plano"
+   ],
+   "escada": {
+    "Clonazepam": {
+     "de": 10,
+     "degraus": [
+      8,
+      6,
+      4,
+      3,
+      2,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "principal": "Insônia por trabalho em turnos",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Apneia obstrutiva do sono",
+    "Uso de outras drogas",
+    "Episódio depressivo"
+   ],
+   "retorno": 14
+  },
+  "voltas": [
+   {
+    "versao": "deposito",
+    "mostra": "Saiu da direção e desceu",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Clonazepam": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": [
+        "Tirar da direção, por escrito",
+        "Tratar a insônia sem remédio"
+       ],
+       "escada": {
+        "Clonazepam": {
+         "de": 10,
+         "degraus": [
+          8,
+          6,
+          4,
+          3,
+          2,
+          1,
+          0,
+          0
+         ]
+        }
+       }
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "terminou",
+    "mostra": "Desceu até o fim",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Clonazepam": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": [
+        "Tirar da direção, por escrito",
+        "Tratar a insônia sem remédio"
+       ],
+       "escada": {
+        "Clonazepam": {
+         "de": 10,
+         "degraus": [
+          8,
+          6,
+          4,
+          2,
+          0,
+          0,
+          0,
+          0
+         ]
+        }
+       }
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Tirar da direção, por escrito",
+        "Tratar a insônia sem remédio"
+       ]
+      },
+      "dias": 56
+     }
+    ]
+   },
+   {
+    "versao": "ainda_as_cinco",
+    "mostra": "Desceu, e continuou dirigindo",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Clonazepam": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": [
+        "Tratar a insônia sem remédio"
+       ],
+       "escada": {
+        "Clonazepam": {
+         "de": 10,
+         "degraus": [
+          8,
+          6,
+          4,
+          3,
+          2,
+          1,
+          0,
+          0
+         ]
+        }
+       }
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "caixa_no_pe",
+    "mostra": "Saiu da direção e cortou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Clonazepam": "Suspender"
+       },
+       "exames": [],
+       "cuidados": [
+        "Tirar da direção, por escrito"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "a_serra",
+    "mostra": "Cortou, e continuou dirigindo",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Clonazepam": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "as_gotas_no_deposito",
+    "mostra": "Só saiu da direção",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Tirar da direção, por escrito"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "cochilou",
+    "mostra": "Renovou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "rogerio": {
+  "boa": {
+   "remedios": {
+    "Tiamina": "300 mg por dia"
+   },
+   "em_uso": {},
+   "exames": [
+    "Hemograma",
+    "Enzimas do fígado"
+   ],
+   "cuidados": [
+    "Falar com o CAPS AD nesta semana",
+    "Receita para poucos dias",
+    "Combinar sinais para voltar antes",
+    "Explicar a hipótese e o plano",
+    "Evitar esforço e direção"
+   ],
+   "principal": "Dependência de álcool",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Dependência de sedativo",
+    "Abstinência de sedativo",
+    "Hipertireoidismo"
+   ],
+   "retorno": 7
+  },
+  "voltas": [
+   {
+    "versao": "na_terceira",
+    "mostra": "Foi ao CAPS AD",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Tiamina": "300 mg por dia"
+       },
+       "em_uso": {},
+       "exames": [
+        "Hemograma",
+        "Enzimas do fígado"
+       ],
+       "cuidados": [
+        "Falar com o CAPS AD nesta semana",
+        "Receita para poucos dias",
+        "Combinar sinais para voltar antes",
+        "Explicar a hipótese e o plano"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "a_formiga",
+    "mostra": "Cortou tudo",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Clonazepam": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "subiu_a_cerveja",
+    "mostra": "Só a escada das gotas",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Clonazepam": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": [],
+       "escada": {
+        "Clonazepam": {
+         "de": 10,
+         "degraus": [
+          8,
+          6,
+          4,
+          3,
+          2,
+          1,
+          0,
+          0
+         ]
+        }
+       }
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "seis_horas",
+    "mostra": "Foi para o hospital",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Enviar ao hospital hoje"
+       ]
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "acabou_na_quinta",
+    "mostra": "Só a receita curta",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Receita para poucos dias"
+       ]
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "meia_hora",
+    "mostra": "Renovou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "kelly": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Psicoterapia ou grupo",
+    "Decidir o tratamento junto",
+    "Receita para poucos dias",
+    "Explicar a hipótese e o plano"
+   ],
+   "principal": "Fobia específica",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Dependência de sedativo",
+    "Transtorno de pânico",
+    "Ansiedade generalizada"
+   ],
+   "retorno": 28
+  },
+  "voltas": [
+   {
+    "versao": "fechado_na_bolsa",
+    "mostra": "Começou a terapia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Psicoterapia ou grupo",
+        "Decidir o tratamento junto",
+        "Receita para poucos dias"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "saiu_dependente",
+    "mostra": "Foi tratada como dependente",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Clonazepam": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": [
+        "Retirada aos poucos, com plano"
+       ]
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "vinte_da_colega",
+    "mostra": "Ficou sem a receita",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Clonazepam": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "enjoo_em_terra",
+    "mostra": "Tomou fluoxetina",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Fluoxetina": "20 mg de manhã"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "mao_suada",
+    "mostra": "Renovou",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 28
+     }
+    ]
+   }
+  ]
+ },
+ "nelson": {
+  "boa": {
+   "remedios": {},
+   "em_uso": {},
+   "exames": [],
+   "cuidados": [
+    "Observar na UBS por algumas horas",
+    "Explicar a hipótese e o plano",
+    "Combinar sinais para voltar antes",
+    "Combinar o prazo do tratamento"
+   ],
+   "principal": "Abstinência de sedativo",
+   "certeza": "Hipótese",
+   "diferenciais": [
+    "Abstinência de álcool",
+    "Hipertireoidismo",
+    "Hipoglicemia"
+   ],
+   "retorno": 3
+  },
+  "voltas": [
+   {
+    "versao": "mao_parada",
+    "mostra": "Voltou à dose de antes",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Observar na UBS por algumas horas",
+        "Explicar a hipótese e o plano",
+        "Combinar sinais para voltar antes",
+        "Combinar o prazo do tratamento"
+       ]
+      },
+      "dias": 3
+     }
+    ]
+   },
+   {
+    "versao": "a_linha_na_agulha",
+    "mostra": "Firmou, e depois desceu",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Observar na UBS por algumas horas",
+        "Explicar a hipótese e o plano",
+        "Combinar sinais para voltar antes",
+        "Combinar o prazo do tratamento"
+       ]
+      },
+      "dias": 3
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Clonazepam": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": [
+        "Tratar a insônia sem remédio"
+       ],
+       "escada": {
+        "Clonazepam": {
+         "de": 10,
+         "degraus": [
+          8,
+          6,
+          4,
+          3,
+          2,
+          1,
+          0,
+          0
+         ]
+        }
+       }
+      },
+      "dias": 14
+     }
+    ]
+   },
+   {
+    "versao": "terminou",
+    "mostra": "Firmou, e desceu até o fim",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Observar na UBS por algumas horas",
+        "Explicar a hipótese e o plano",
+        "Combinar sinais para voltar antes",
+        "Combinar o prazo do tratamento"
+       ]
+      },
+      "dias": 3
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Clonazepam": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": [
+        "Tratar a insônia sem remédio"
+       ],
+       "escada": {
+        "Clonazepam": {
+         "de": 10,
+         "degraus": [
+          8,
+          6,
+          4,
+          2,
+          0,
+          0,
+          0,
+          0
+         ]
+        }
+       }
+      },
+      "dias": 28
+     },
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Tratar a insônia sem remédio"
+       ]
+      },
+      "dias": 56
+     }
+    ]
+   },
+   {
+    "versao": "mordeu_a_lingua",
+    "mostra": "Ficou sem",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Clonazepam": "Suspender"
+       },
+       "exames": [],
+       "cuidados": []
+      },
+      "dias": 3
+     }
+    ]
+   },
+   {
+    "versao": "cadeira",
+    "mostra": "Foi para o hospital",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Enviar ao hospital hoje"
+       ]
+      },
+      "dias": 3
+     }
+    ]
+   },
+   {
+    "versao": "ainda_treme",
+    "mostra": "Começou a escada no mesmo dia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {
+        "Clonazepam": "Reduzir"
+       },
+       "exames": [],
+       "cuidados": [],
+       "escada": {
+        "Clonazepam": {
+         "de": 10,
+         "degraus": [
+          8,
+          6,
+          4,
+          3,
+          2,
+          1,
+          0,
+          0
+         ]
+        }
+       }
+      },
+      "dias": 7
+     }
+    ]
+   }
+  ]
  }
 }

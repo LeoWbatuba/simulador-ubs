@@ -34,7 +34,7 @@ func _ready() -> void:
 		abertos = {}
 		var antes := ficha.conduta_anterior()
 		rascunho = {"principal": antes.get("principal", ""), "certeza": antes.get("certeza", "Hipótese"), "diferenciais": [],
-			"remedios": antes.get("remedios", {}).duplicate(), "em_uso": {}, "exames": [], "cuidados": [], "retorno": -1}
+			"remedios": antes.get("remedios", {}).duplicate(), "em_uso": {}, "escada": {}, "exames": [], "cuidados": [], "retorno": -1}
 	ligar()
 	pessoa()
 	aviso = rotulo("", Vector2(DIREITA + 2, 329))
@@ -179,6 +179,12 @@ func _remedios() -> void:
 		var b := _opcao("", 276, false, func() -> void: pass, lista)
 		b.pressed.connect(_mexer.bind(r, b))
 		_escrever_uso(r, b)
+		if rascunho.escada.has(r):
+			var e := Escada.new()
+			e.nome = r
+			e.escada = rascunho.escada[r]
+			e.mudou.connect(_resumir)
+			lista.add_child(e)
 	for grupo: String in dados.remedios:
 		if not _grupo(grupo, dados.remedios[grupo].filter(func(r: String) -> bool: return rascunho.remedios.has(r)).size()):
 			continue
@@ -223,6 +229,12 @@ func _receitar(r: String, b: Button, dose: LineEdit) -> void:
 
 func _mexer(r: String, b: Button) -> void:
 	rascunho.em_uso[r] = MEXER[(MEXER.find(rascunho.em_uso.get(r, "Manter")) + 1) % MEXER.size()]
+	if int(ficha.caso.get("escada", {}).get(r, 0)) > 0: # quem reduz as gotas diz quanto e quando
+		rascunho.escada.erase(r)
+		if rascunho.em_uso[r] == "Reduzir":
+			rascunho.escada[r] = Escada.reta(int(ficha.caso.escada[r]))
+		abrir_parte.call_deferred(parte)
+		return
 	_escrever_uso(r, b)
 	_resumir()
 
@@ -253,7 +265,7 @@ func _resumir() -> void: # tudo o que já foi decidido, de uma vez
 	_limpar(resumo)
 	linha("Hipótese principal", resumo, TITULO)
 	linha(rascunho.principal if rascunho.principal != "" else "Falta escolher.", resumo)
-	var mexidos: Array = rascunho.em_uso.keys().filter(func(r: String) -> bool: return rascunho.em_uso[r] != "Manter").map(func(r: String) -> String: return "%s %s" % [rascunho.em_uso[r], r.to_lower()])
+	var mexidos: Array = rascunho.em_uso.keys().filter(func(r: String) -> bool: return rascunho.em_uso[r] != "Manter").map(func(r: String) -> String: return "%s %s%s" % [rascunho.em_uso[r], r.to_lower(), ": " + Escada.em_texto(rascunho.escada[r]) if rascunho.escada.has(r) else ""])
 	var remedios: Array = rascunho.remedios.keys().map(func(r: String) -> String: return (r + " " + rascunho.remedios[r]).strip_edges())
 	for x: Array in [["Remédios", mexidos + remedios], ["Exames", rascunho.exames], ["Cuidados", rascunho.cuidados]]:
 		if x[1]:
@@ -271,6 +283,9 @@ func _resumir() -> void: # tudo o que já foi decidido, de uma vez
 func _confirmar() -> void:
 	if rascunho.principal == "":
 		aviso.text = "Falta a principal, na aba Diagnóstico."
+	elif rascunho.escada.values().any(func(e: Dictionary) -> bool: return Escada.ritmo(e) == "reta"):
+		abrir_parte("Remédios")
+		aviso.text = "Falta puxar a escada das gotas para baixo."
 	elif rascunho.retorno < 0:
 		abrir_parte("Retorno")
 		aviso.text = "Escolha quando a pessoa volta."

@@ -41,7 +41,8 @@
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
     "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
-    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados."
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Mãos": "Estendidas, sem tremor."
   },
   "perguntas": {
     "Cadastro": [
@@ -1258,6 +1259,9 @@
       "Inspeção"
     ],
     "Reflexos": [
+      "Ex. Neurológico"
+    ],
+    "Mãos": [
       "Ex. Neurológico"
     ]
   },
@@ -2680,5 +2684,6 @@
     "d": 76,
     "sente": "sem tontura"
   },
-  "reflexos": {}
+  "reflexos": {},
+  "maos": {}
 }

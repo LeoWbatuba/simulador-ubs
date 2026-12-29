@@ -34,6 +34,7 @@
     "Garganta": "Rosada, sem placas. Úvula no meio.",
     "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
     "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Mãos": "Estendidas, tremor fino dos dois lados.",
     "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos a mais."
   },
   "exame_secoes": {
@@ -102,6 +103,9 @@
       "Objetivo"
     ],
     "Reflexos": [
+      "Objetivo"
+    ],
+    "Mãos": [
       "Objetivo"
     ],
     "Ausculta pulmonar": [
@@ -633,13 +637,16 @@
           "Abdome": "Plano, macio, sem dor. O punho nas costas não dói.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 72 bpm.",
           "Urina, testada na hora": "Fita sem alterações.",
-          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 14 irpm. Saturação 99% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 14 irpm. Saturação 99% em ar ambiente.",
+          "Mãos": "Estendidas, sem tremor."
         },
         "pressao": {
           "sistolica": 116,
           "diastolica": 72,
           "frequencia": 72
         },
+        "maos": {},
+        "traje": "simone_sarou",
         "abdome": []
       },
       {
@@ -754,14 +761,17 @@
           "Abdome": "Plano, macio, sem dor. O punho nas costas não dói.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 84 bpm.",
           "Urina, testada na hora": "Fita sem alterações.",
-          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 15 irpm. Saturação 98% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 36,5 °C. FR 15 irpm. Saturação 98% em ar ambiente.",
+          "Mãos": "Estendidas, sem tremor."
         },
         "pressao": {
           "sistolica": 108,
           "diastolica": 68,
           "frequencia": 84
         },
-        "balanca": "Balança: peso 61 kg, altura 1,68 m, IMC 21,6 kg/m²"
+        "balanca": "Balança: peso 61 kg, altura 1,68 m, IMC 21,6 kg/m²",
+        "maos": {},
+        "traje": "simone_sarou"
       },
       {
         "nome": "dois_dias_no_soro",
@@ -844,13 +854,16 @@
           "Abdome": "Plano, macio, sem dor. O punho nas costas não dói.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 76 bpm.",
           "Urina, testada na hora": "Leucócitos presentes. Nitrito negativo.",
-          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 15 irpm. Saturação 99% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 15 irpm. Saturação 99% em ar ambiente.",
+          "Mãos": "Estendidas, sem tremor."
         },
         "pressao": {
           "sistolica": 114,
           "diastolica": 70,
           "frequencia": 76
         },
+        "maos": {},
+        "traje": "simone_sarou",
         "abdome": []
       },
       {
@@ -934,13 +947,16 @@
           "Abdome": "Plano, macio, sem dor. O punho nas costas não dói.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm.",
           "Urina, testada na hora": "Leucócitos presentes. Nitrito negativo.",
-          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 15 irpm. Saturação 98% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 36,6 °C. FR 15 irpm. Saturação 98% em ar ambiente.",
+          "Mãos": "Estendidas, sem tremor."
         },
         "pressao": {
           "sistolica": 110,
           "diastolica": 68,
           "frequencia": 80
-        }
+        },
+        "maos": {},
+        "traje": "simone_sarou"
       },
       {
         "nome": "sem_febre",
@@ -1032,13 +1048,16 @@
           "Abdome": "Plano, macio, sem dor na frente. O punho nas costas incomoda à direita.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm.",
           "Urina, testada na hora": "Leucócitos presentes. Nitrito negativo.",
-          "Temperatura e SpO2": "Temperatura 36,8 °C. FR 15 irpm. Saturação 99% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 36,8 °C. FR 15 irpm. Saturação 99% em ar ambiente.",
+          "Mãos": "Estendidas, sem tremor."
         },
         "pressao": {
           "sistolica": 116,
           "diastolica": 72,
           "frequencia": 80
         },
+        "maos": {},
+        "traje": "simone_sarou",
         "abdome": [
           {
             "ponto": "lombar_direito",
@@ -1147,13 +1166,15 @@
           "Estado geral": "Casaco fechado, a mão nas costas. Orientada.",
           "Pele e mucosas": "Coradas, boca seca.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 114 bpm.",
-          "Temperatura e SpO2": "Temperatura 39,2 °C. FR 22 irpm. Saturação 97% em ar ambiente."
+          "Temperatura e SpO2": "Temperatura 39,2 °C. FR 22 irpm. Saturação 97% em ar ambiente.",
+          "Mãos": "Estendidas, sem tremor."
         },
         "pressao": {
           "sistolica": 106,
           "diastolica": 64,
           "frequencia": 114
-        }
+        },
+        "maos": {}
       },
       {
         "nome": "a_bexiga_sarou",
@@ -1261,7 +1282,8 @@
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 120 bpm.",
           "Urina, testada na hora": "Leucócitos presentes. Nitrito negativo.",
           "Temperatura e SpO2": "Temperatura 39,4 °C. FR 22 irpm. Saturação 96% em ar ambiente.",
-          "Marcha": "Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade."
+          "Marcha": "Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade.",
+          "Mãos": "Estendidas, sem tremor."
         },
         "pressao": {
           "sistolica": 98,
@@ -1270,7 +1292,8 @@
         },
         "andar": {
           "vel": 0.7
-        }
+        },
+        "maos": {}
       },
       {
         "nome": "com_frio",
@@ -1382,7 +1405,8 @@
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 128 bpm.",
           "Urina, testada na hora": "Não conseguiu urinar.",
           "Temperatura e SpO2": "Temperatura 39,8 °C. FR 28 irpm. Saturação 94% em ar ambiente.",
-          "Marcha": "Hoje não é hora de pedir que ande."
+          "Marcha": "Hoje não é hora de pedir que ande.",
+          "Mãos": "Estendidas, tremor grosso dos dois lados."
         },
         "pressao": {
           "sistolica": 84,
@@ -1393,7 +1417,15 @@
           "vel": 0.5,
           "tonteia": 2
         },
-        "na_cadeira": "Não... não sei. Que frio."
+        "na_cadeira": "Não... não sei. Que frio.",
+        "maos": {
+          "direita": {
+            "estendidas": 3
+          },
+          "esquerda": {
+            "estendidas": 3
+          }
+        }
       }
     ],
     "perguntas": [
@@ -1451,6 +1483,14 @@
   "pescoco": {},
   "boca": {},
   "reflexos": {},
+  "maos": {
+    "direita": {
+      "estendidas": 2
+    },
+    "esquerda": {
+      "estendidas": 2
+    }
+  },
   "torax": [],
   "abdome": [
     {

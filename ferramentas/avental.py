@@ -7,7 +7,7 @@ T,C=K.T,K.C
 ARTE=os.path.join(K.AQUI,'..','arte','maca'); LW,LH=288,200; QUADRIL=(150,152) # onde fica o quadril de quem está deitado
 AVENTAL='a9d6cf'; MEIO,CHAO,PE=K.MEIO,K.CHAO,K.PE
 def tira_a_roupa(p,ap):
-    p={**p,'roupa':'avental','baixo':'saia','saia':.18,'calcado':'descalco','manchas':False,'mao_no_rosto':False,'inclina':0}
+    p={**p,'roupa':'avental','baixo':'saia','saia':.18,'calcado':'descalco','manchas':False,'mao_no_rosto':False,'inclina':0,**{k:False for k in ('colete','molhada','fita','corrente','almofada','bengala')}}
     if p.get('cabelo') in ('bone','palha'): p['cabelo']='curto'
     m=K.R_['cores']('c08a62','000000',AVENTAL); p['cor']={**p.get('cor',{}),**{k:m[k] for k in ('b','bl','bd','bo')},'v':'5f9f98'}
     K.pintar(p); K.vestir(p,dict(calca=AVENTAL,sapato=ap['pele'])); C.update(curta=True,z=C['s'],zd=C['sh'],zl=C['sl'],kdd=C['bo'])
@@ -73,7 +73,7 @@ def rosto(p,ap):
 if __name__=='__main__':
     os.makedirs(ARTE,exist_ok=True); so=sys.argv[1:]
     for n,p in K.PESSOAS.items():
-        c=os.path.join(K.CASOS,n+'.json')
+        c=os.path.join(K.CASOS,p.get('de',n)+'.json')
         if so and n not in so or not os.path.exists(c): continue
         caso=json.load(open(c,encoding='utf-8')); ap=caso['aparencia']; forma=next((a.get('forma','plana') for a in caso.get('abdome',[]) if a['ponto']=='geral'),'plana'); rosto(p,ap).save(os.path.join(ARTE,n+'_rosto.png'))
         f,g=folhas(p,ap,forma,caso.get('cabeceira',12)); f.save(os.path.join(ARTE,n+'.png')); g.save(os.path.join(ARTE,n+'_deita.png'))

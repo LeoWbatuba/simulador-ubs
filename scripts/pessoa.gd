@@ -38,7 +38,7 @@ static func de_pe(caso: Dictionary) -> bool: # quem veio com alguém costuma dei
 	return caso.has("acompanhante") and not caso.get("senta", false)
 
 func _init(caso: Dictionary) -> void:
-	id = caso.id
+	id = Ficha.desenho_de(caso)
 	jeito = caso.get("andar", {})
 	expressao = caso.falas[0][0] if caso.has("falas") else "neutro"
 	_passo = Corpo.caminhada(id, jeito)

@@ -33,6 +33,7 @@
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
     "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Mãos": "Estendidas, sem tremor.",
     "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos a mais.",
     "Abdome": "Plano, indolor, sem massas."
   },
@@ -99,6 +100,9 @@
       "Objetivo"
     ],
     "Marcha": [
+      "Objetivo"
+    ],
+    "Mãos": [
       "Objetivo"
     ],
     "Ausculta pulmonar": [
@@ -690,7 +694,8 @@
           "sistolica": 126,
           "diastolica": 80,
           "frequencia": 72
-        }
+        },
+        "traje": "wagner_sarou"
       },
       {
         "nome": "camisa_limpa",
@@ -828,7 +833,8 @@
         },
         "exames": {
           "Hemograma": "hemoglobina 14,6 g/dL (referência 13 a 17), plaquetas 236 mil (referência 150 a 450)."
-        }
+        },
+        "traje": "wagner_sarou"
       },
       {
         "nome": "largou_o_certo",
@@ -1164,6 +1170,7 @@
   "pescoco": {},
   "boca": {},
   "reflexos": {},
+  "maos": {},
   "torax": [],
   "abdome": []
 }

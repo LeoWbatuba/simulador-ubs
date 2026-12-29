@@ -132,6 +132,9 @@
     ],
     "Reflexos": [
       "Ex. Neurológico"
+    ],
+    "Mãos": [
+      "Ex. Neurológico"
     ]
   },
   "criticas": {
@@ -158,7 +161,8 @@
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
     "Marcha": "Sente tontura ao se levantar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade.",
-    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados."
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Mãos": "Estendidas, sem tremor."
   },
   "exames": {
     "Sódio": "134 mEq/L (referência 135 a 145).",
@@ -3180,6 +3184,7 @@
     "fita": 33
   },
   "reflexos": {},
+  "maos": {},
   "torax": [],
   "abdome": [
     {

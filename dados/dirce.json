@@ -1,0 +1,1624 @@
+{
+  "id": "dirce",
+  "nome": "Dirce",
+  "identificacao": "Dirce, 77 anos, aposentada",
+  "retrato": "res://arte/dirce.png",
+  "curta": true,
+  "genero": "feminino",
+  "tema": "Receita do clonazepam",
+  "falas": [
+    [
+      "neutro",
+      "É só a receita do clonazepam. Sem ele eu não durmo."
+    ]
+  ],
+  "pressao": {
+    "sistolica": 130,
+    "diastolica": 74,
+    "frequencia": 70
+  },
+  "balanca": "Balança: peso 54 kg, altura 1,53 m, IMC 23,1 kg/m²",
+  "recepcao": "Recepção: Dirce, 77 anos, feminino, aposentada. Quer renovar o clonazepam em gotas.",
+  "historico": "Novembro de 2026, pronto-socorro: queda no banheiro, três pontos na testa. Tomografia sem sangramento. Usa losartana.",
+  "exame": {
+    "Estado geral": "Bengala nova, curativo na testa. Orientada, conversa bem.",
+    "Mãos": "Estendidas, sem tremor.",
+    "PA em pé": "128/72 mmHg, sem tontura.",
+    "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 70 bpm.",
+    "Glicemia capilar": "98 mg/dL na ponta do dedo.",
+    "AUDIT": "0 de 40.",
+    "Temperatura e SpO2": "Temperatura 36,3 °C. FR 16 irpm. Saturação 97% em ar ambiente.",
+    "Pernas": "Sem inchaço, iguais dos dois lados.",
+    "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
+    "Garganta": "Rosada, sem placas. Úvula no meio.",
+    "Marcha": "Levanta-se devagar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Reflexos": "Joelhos normais. Tornozelos fracos.",
+    "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos a mais.",
+    "Abdome": "Plano, indolor, sem massas."
+  },
+  "exame_secoes": {
+    "Estado geral": [
+      "Objetivo"
+    ],
+    "Mãos": [
+      "Objetivo"
+    ],
+    "PA em pé": [
+      "Objetivo"
+    ],
+    "Ausculta cardíaca": [
+      "Objetivo",
+      "FC"
+    ],
+    "Glicemia capilar": [
+      "Objetivo"
+    ],
+    "AUDIT": [
+      "Objetivo"
+    ],
+    "Temperatura e SpO2": [
+      "Objetivo",
+      "Temp.",
+      "FR",
+      "Sat"
+    ],
+    "Pernas": [
+      "Objetivo"
+    ],
+    "Medida das panturrilhas": [
+      "Objetivo"
+    ],
+    "Pulsos dos pés": [
+      "Objetivo"
+    ],
+    "Veias do pescoço": [
+      "Objetivo"
+    ],
+    "Pulso do pescoço": [
+      "Objetivo"
+    ],
+    "Traqueia e pescoço": [
+      "Objetivo"
+    ],
+    "Pescoço e axilas": [
+      "Objetivo"
+    ],
+    "Pescoço": [
+      "Objetivo"
+    ],
+    "Garganta": [
+      "Objetivo"
+    ],
+    "Garganta e nariz": [
+      "Objetivo"
+    ],
+    "Boca e pescoço": [
+      "Objetivo"
+    ],
+    "Marcha": [
+      "Objetivo"
+    ],
+    "Reflexos": [
+      "Objetivo"
+    ],
+    "Ausculta pulmonar": [
+      "Objetivo"
+    ],
+    "Abdome": [
+      "Objetivo"
+    ]
+  },
+  "criticas": {
+    "queda": "quedas e memória",
+    "uso": "o tempo, a dose e as noites"
+  },
+  "perguntas": {
+    "Consulta": [
+      {
+        "id": "p_porque",
+        "rotulo": "Quem receitou",
+        "curto": "Quem receitou?",
+        "pergunta": "Quem receitou da primeira vez?",
+        "resposta": "O médico da minha patroa.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ]
+      },
+      {
+        "id": "uso",
+        "rotulo": "Gotas e noites",
+        "pergunta": "Há quanto tempo toma? Quantas gotas, e em quantas noites?",
+        "resposta": "Vinte anos. Dez gotas. Toda noite.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "A conta das gotas",
+            "Quantas gotas, e em quantas noites da semana? Desde quando?"
+          ],
+          [
+            "Desde quando",
+            "Desde quando usa? E quantas gotas por noite?"
+          ]
+        ]
+      },
+      {
+        "id": "falta",
+        "rotulo": "Noite sem as gotas",
+        "pergunta": "O que acontece na noite em que fica sem?",
+        "resposta": "Deus me livre.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Quando falta",
+            "E quando falta, como fica a noite?"
+          ],
+          [
+            "Já ficou sem?",
+            "Já ficou sem? Como foi?"
+          ]
+        ]
+      },
+      {
+        "id": "ultima",
+        "rotulo": "Última dose",
+        "pergunta": "Quando tomou pela última vez?",
+        "resposta": "Ontem.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "A última vez",
+            "A última dose foi quando?"
+          ],
+          [
+            "Ontem tomou?",
+            "E ontem? A última vez foi quando?"
+          ]
+        ]
+      },
+      {
+        "id": "queda",
+        "rotulo": "Quedas e memória",
+        "pergunta": "Caiu, tropeçou ou anda com a memória ruim?",
+        "resposta": "Duas vezes, em dois meses. No banheiro.",
+        "expressao": "baixo",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Tombos",
+            "Nos últimos meses, teve algum tombo? E a memória?"
+          ],
+          [
+            "Firmeza",
+            "Tem se sentido firme? Caiu, ou esqueceu coisas?"
+          ]
+        ]
+      },
+      {
+        "id": "dirige",
+        "rotulo": "Direção e máquinas",
+        "pergunta": "Dirige ou opera alguma máquina?",
+        "resposta": "Não. Nem bicicleta.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Volante",
+            "Dirige? Carro, moto, máquina?"
+          ],
+          [
+            "No trabalho e na rua",
+            "No trabalho ou na rua, dirige alguma coisa?"
+          ]
+        ]
+      },
+      {
+        "id": "bebe",
+        "rotulo": "Bebida alcoólica",
+        "pergunta": "Bebe? Quanto, e a que horas?",
+        "resposta": "Não.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "E bebida?",
+            "E bebida? Que quantidade, e em que hora do dia?"
+          ],
+          [
+            "Álcool",
+            "Pergunto a todo mundo que toma isso: bebe? Quanto?"
+          ]
+        ]
+      },
+      {
+        "id": "outros",
+        "rotulo": "Outros remédios e ronco",
+        "pergunta": "Toma outro remédio? Ronca?",
+        "resposta": "Só o da pressão.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "O que mais toma",
+            "Que outros remédios toma? E alguém reclama de ronco?"
+          ],
+          [
+            "Ronco e remédios",
+            "Ronca? E toma mais alguma coisa?"
+          ]
+        ]
+      },
+      {
+        "id": "motivo",
+        "rotulo": "O que tirava o sono",
+        "pergunta": "O que tirava o sono no começo?",
+        "resposta": "Meu marido roncava. Morreu faz dez anos.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "Antes das gotas",
+            "Antes das gotas, por que não dormia?"
+          ],
+          [
+            "Como começou",
+            "O que estava acontecendo quando começou a tomar?"
+          ]
+        ]
+      },
+      {
+        "id": "p_banheiro",
+        "rotulo": "Como caiu",
+        "curto": "O que estava fazendo?",
+        "pergunta": "O que estava fazendo quando caiu?",
+        "resposta": "Indo ao banheiro, no escuro. Conheço a casa. A casa é que mudou.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "queda"
+      },
+      {
+        "id": "p_desmaio",
+        "rotulo": "Desmaio",
+        "curto": "Chegou a desmaiar?",
+        "pergunta": "Desmaiou, ou viu tudo?",
+        "resposta": "Vi tudo. Até a poeira debaixo da pia.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "queda"
+      },
+      {
+        "id": "p_horas",
+        "rotulo": "Horas de sono",
+        "curto": "Dorme quantas horas?",
+        "pergunta": "A que horas deita, e a que horas acorda?",
+        "resposta": "Das oito às três. Acho pouco.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "motivo"
+      },
+      {
+        "id": "p_memoria",
+        "rotulo": "Memória",
+        "curto": "E a memória?",
+        "pergunta": "E a memória, como anda?",
+        "resposta": "Chamei a vizinha pelo nome da cachorra. Ela atendeu.",
+        "expressao": "sorriso",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "depende_de": "queda"
+      },
+      {
+        "id": "andar",
+        "rotulo": "Andar",
+        "pergunta": "Como está para andar?",
+        "resposta": "Com a bengala nova. Ela ainda não me obedece.",
+        "expressao": "neutro",
+        "secoes": [
+          "Subjetivo"
+        ],
+        "outras": [
+          [
+            "As pernas no dia a dia",
+            "E as pernas, no dia a dia, como vão?"
+          ],
+          [
+            "Andando na rua",
+            "E andando na rua, como tem sido?"
+          ]
+        ]
+      }
+    ]
+  },
+  "avaliacao": {
+    "dados": [
+      "queda",
+      "uso",
+      "p_banheiro"
+    ],
+    "principal": {
+      "Quedas no idoso": {
+        "vale": 1
+      },
+      "Efeito adverso de remédio": {
+        "vale": 1
+      },
+      "Dependência de sedativo": {
+        "vale": 0.7,
+        "nota": "Também é. O nome que muda a semana dela é o da queda."
+      }
+    },
+    "porque": "Caiu duas vezes, sempre de madrugada, a caminho do banheiro, com dez gotas no corpo. No idoso o remédio age mais, relaxa o músculo e atrasa a reação. A pressão não cai quando ela levanta, o pulso é regular, e ela viu tudo até o chão. Sobram as gotas, o escuro e o tapete.",
+    "seguranca": [
+      {
+        "texto": "medir a pressão em pé",
+        "porque": "Três minutos, e afasta ou confirma a outra causa comum.",
+        "quando": {
+          "examinou": [
+            "PA em pé"
+          ]
+        }
+      },
+      {
+        "texto": "prevenir a próxima queda em casa",
+        "porque": "Luz no corredor, tapete fora, barra no banheiro. Vale hoje, antes de qualquer gota a menos.",
+        "quando": {
+          "cuidado": [
+            "Prevenir quedas em casa"
+          ]
+        }
+      }
+    ],
+    "plano": [
+      {
+        "texto": "combinar a redução em degraus",
+        "porque": "Já, e devagar. Numa revisão, quem toma remédio desta família tem 50% mais fraturas de quadril. A diretriz americana recomenda reduzir em quase todos depois dos 65 anos.",
+        "quando": {
+          "ritmo": [
+            "devagar"
+          ]
+        }
+      },
+      {
+        "texto": "explicar o sono dela",
+        "porque": "Das oito às três são sete horas. Ela dorme bem e deita cedo demais.",
+        "quando": {
+          "cuidado": [
+            "Tratar a insônia sem remédio",
+            "Explicar a hipótese e o plano"
+          ]
+        }
+      },
+      {
+        "texto": "chamar alguém de casa",
+        "porque": "Para tirar o tapete, contar as gotas e estranhar o que for estranho.",
+        "quando": {
+          "cuidado": [
+            "Envolver alguém da família",
+            "Visita do agente de saúde"
+          ]
+        }
+      },
+      {
+        "texto": "rever em até quatro semanas",
+        "porque": "A próxima queda não espera a próxima receita.",
+        "quando": {
+          "retorno_max": 28
+        }
+      }
+    ],
+    "evitar": [
+      {
+        "texto": "cortar as gotas de uma vez",
+        "porque": "Em quem já cai, somaria noites em claro, tremor e risco de convulsão.",
+        "quando": {
+          "qualquer": [
+            {
+              "acao": {
+                "Clonazepam": [
+                  "Suspender"
+                ]
+              }
+            },
+            {
+              "ritmo": [
+                "rapido"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "texto": "trocar por outro remédio para dormir",
+        "porque": "O zolpidem derruba tanto quanto: naquela revisão, 90% mais fraturas de quadril. A amitriptilina ainda baixa a pressão e embaça a memória.",
+        "quando": {
+          "remedio": [
+            "Zolpidem",
+            "Amitriptilina",
+            "Nortriptilina",
+            "Clomipramina"
+          ]
+        }
+      },
+      {
+        "texto": "deixar como está, por causa da idade",
+        "porque": "A idade é o motivo para mexer.",
+        "quando": {
+          "nao_mexeu": "Clonazepam",
+          "sem_remedio": [
+            "Zolpidem",
+            "Amitriptilina",
+            "Nortriptilina",
+            "Clomipramina"
+          ]
+        }
+      }
+    ],
+    "diferenciais": {
+      "Hipotensão postural": {
+        "porque": "É a causa que mais se confunde, e ela toma remédio para a pressão. Mede-se em pé, e não caiu.",
+        "pista": [
+          "PA em pé"
+        ]
+      },
+      "Arritmia": {
+        "porque": "Queda sem aviso, com desmaio. Ela viu tudo, e o pulso é regular.",
+        "pista": [
+          "p_desmaio",
+          "Ausculta cardíaca"
+        ]
+      },
+      "Demência": {
+        "porque": "Vinte anos de gotas também embaçam a memória. Teste de memória só vale depois de reduzir.",
+        "pista": [
+          "p_memoria"
+        ]
+      }
+    },
+    "nota": "Idoso não larga? Num ensaio canadense com 303 pessoas de 65 a 95 anos, uma cartilha com os riscos e um calendário de redução, entregue pela farmácia, fez 27% pararem em seis meses, contra 5% dos outros. A idade, os anos de uso e a dose não mudaram o resultado.",
+    "dados_do_exame": [
+      "PA em pé"
+    ],
+    "mapa": {
+      "Quedas no idoso": [
+        "+queda",
+        "+uso",
+        "+p_banheiro"
+      ],
+      "Hipotensão postural": [
+        "-PA em pé"
+      ],
+      "Arritmia": [
+        "-p_desmaio",
+        "-Ausculta cardíaca"
+      ],
+      "Demência": [
+        "-p_memoria"
+      ]
+    }
+  },
+  "exames": {},
+  "em_uso": [
+    "Clonazepam",
+    "Losartana"
+  ],
+  "escada": {
+    "Clonazepam": 10
+  },
+  "doses": {
+    "Clonazepam": {
+      "Manter": "as 10 gotas, e renovar a receita",
+      "Aumentar": "as gotas",
+      "Reduzir": "as gotas, em degraus",
+      "Suspender": "hoje"
+    },
+    "Losartana": {
+      "Manter": "50 mg por dia"
+    }
+  },
+  "retorno": {
+    "temas": [],
+    "criticas": {
+      "r_gotas": "quantas gotas toma hoje",
+      "r_novo": "queda, tremor e confusão"
+    },
+    "versoes": [
+      {
+        "nome": "terminou",
+        "quando": {
+          "ritmo": [
+            "devagar"
+          ],
+          "gotas_max": 0
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Dormi sem nada. Até sonhei."
+          ]
+        ],
+        "respostas": {
+          "r_sono": [
+            "Das dez às cinco.",
+            "sorriso"
+          ],
+          "r_gotas": [
+            "Zero. Minha filha nem acreditou.",
+            "sorriso"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_sono",
+            "r_gotas",
+            "r_novo"
+          ],
+          "seguranca": [],
+          "plano": [
+            {
+              "texto": "combinar o que fazer numa noite ruim",
+              "porque": "Uma noite ruim é uma noite ruim. Sem combinado, vira receita.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes",
+                  "Tratar a insônia sem remédio",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "receitar outra vez, por garantia",
+              "porque": "Um vidro na gaveta é meio caminho.",
+              "quando": {
+                "remedio": [
+                  "Zolpidem",
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina",
+                  "Clonazepam",
+                  "Diazepam"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dependência de sedativo": {
+              "vale": 1
+            },
+            "Uso de benzodiazepínico": {
+              "vale": 0.8,
+              "nota": "Foi mais que uso, e acabou."
+            }
+          },
+          "porque": "Vinte anos, e foi embora aos poucos. O que ela ganhou foi o corredor: anda nele sem apoio.",
+          "nota": "Num ensaio em Quebec, com pessoas que tomavam havia 19 anos, em média, o sono de quem parou continuou melhorando por um ano. Vale avisar: o fim da escada não é o fim da melhora."
+        },
+        "suspensos": [
+          "Clonazepam"
+        ],
+        "exame": {
+          "Estado geral": "Sem curativo, bengala debaixo do braço. Orientada.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "andar": {
+          "vel": 0.9,
+          "levanta": 0.6
+        },
+        "traje": "dirce_sarou"
+      },
+      {
+        "nome": "tapete_fora",
+        "quando": {
+          "ritmo": [
+            "devagar"
+          ],
+          "cuidado": [
+            "Prevenir quedas em casa"
+          ]
+        },
+        "falas": [
+          [
+            "sorriso",
+            "Reconheci a vizinha do outro lado da rua!"
+          ]
+        ],
+        "respostas": {
+          "r_sono": [
+            "Das dez às cinco. Mudei a hora de deitar.",
+            "neutro"
+          ],
+          "r_gotas": [
+            "{Gotas}. Minha filha conta, eu confiro.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Nenhuma queda. Agora tem luz no corredor.",
+            "sorriso"
+          ]
+        },
+        "desfecho": "melhor",
+        "avaliacao": {
+          "dados": [
+            "r_sono",
+            "r_gotas",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar por quedas de novo",
+              "porque": "Em toda consulta, até o fim.",
+              "quando": {
+                "perguntou": [
+                  "r_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "seguir a escada, no ritmo da pessoa",
+              "porque": "Quem decide o próximo degrau é a noite dela, e não o calendário.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "acao": {
+                      "Clonazepam": [
+                        "Manter"
+                      ]
+                    }
+                  },
+                  {
+                    "ritmo": [
+                      "devagar"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "exercício para força e equilíbrio",
+              "porque": "Previne queda em quem vive em casa, e não tem bula.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até quatro semanas",
+              "porque": "Para segurar o degrau, se for preciso.",
+              "quando": {
+                "retorno_max": 28
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "voltar às dez gotas",
+              "porque": "Se a noite aperta, segura-se o degrau por mais uma ou duas semanas. Não se volta ao começo.",
+              "quando": {
+                "acao": {
+                  "Clonazepam": [
+                    "Aumentar"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "cortar as gotas de uma vez",
+              "porque": "Vai bem porque vai devagar.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "acao": {
+                      "Clonazepam": [
+                        "Suspender"
+                      ]
+                    }
+                  },
+                  {
+                    "ritmo": [
+                      "rapido"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "um remédio novo para o sono",
+              "porque": "A insônia da retirada passa sozinha. O remédio novo, não.",
+              "quando": {
+                "remedio": [
+                  "Zolpidem",
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina",
+                  "Diazepam"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Quedas no idoso": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 1
+            },
+            "Dependência de sedativo": {
+              "vale": 0.7,
+              "nota": "Também é, e está diminuindo."
+            }
+          },
+          "porque": "Menos gotas, mais luz e nenhum tapete. A vizinha do outro lado da rua sempre esteve lá: o que voltou foi a atenção."
+        },
+        "exame": {
+          "Estado geral": "Sem curativo. Orientada, conversa mais depressa.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "andar": {
+          "vel": 0.82,
+          "levanta": 0.8
+        },
+        "traje": "dirce_sarou"
+      },
+      {
+        "nome": "tapete_dentro",
+        "quando": {
+          "ritmo": [
+            "devagar"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Ando mais firme. Ontem tropecei no tapete, e não caí."
+          ]
+        ],
+        "respostas": {
+          "r_sono": [
+            "Pior uns dias. Depois, igual.",
+            "neutro"
+          ],
+          "r_gotas": [
+            "{Gotas}. Conto duas vezes.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Só o tapete.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_sono",
+            "r_gotas",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "prevenir a próxima queda em casa",
+              "porque": "Luz, tapete, barra. Faltou da outra vez.",
+              "quando": {
+                "cuidado": [
+                  "Prevenir quedas em casa"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "seguir a escada, no ritmo da pessoa",
+              "porque": "Quem decide o próximo degrau é a noite dela, e não o calendário.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "acao": {
+                      "Clonazepam": [
+                        "Manter"
+                      ]
+                    }
+                  },
+                  {
+                    "ritmo": [
+                      "devagar"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "exercício para força e equilíbrio",
+              "porque": "Previne queda em quem vive em casa, e não tem bula.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até quatro semanas",
+              "porque": "Para segurar o degrau, se for preciso.",
+              "quando": {
+                "retorno_max": 28
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "voltar às dez gotas",
+              "porque": "Se a noite aperta, segura-se o degrau por mais uma ou duas semanas. Não se volta ao começo.",
+              "quando": {
+                "acao": {
+                  "Clonazepam": [
+                    "Aumentar"
+                  ]
+                }
+              }
+            },
+            {
+              "texto": "cortar as gotas de uma vez",
+              "porque": "Vai bem porque vai devagar.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "acao": {
+                      "Clonazepam": [
+                        "Suspender"
+                      ]
+                    }
+                  },
+                  {
+                    "ritmo": [
+                      "rapido"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "um remédio novo para o sono",
+              "porque": "A insônia da retirada passa sozinha. O remédio novo, não.",
+              "quando": {
+                "remedio": [
+                  "Zolpidem",
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina",
+                  "Diazepam"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Quedas no idoso": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 1
+            },
+            "Dependência de sedativo": {
+              "vale": 0.7,
+              "nota": "Também é, e está diminuindo."
+            }
+          },
+          "porque": "Com menos gotas, a perna respondeu a tempo. O tapete continua no lugar, à espera de um dia ruim."
+        },
+        "exame": {
+          "Estado geral": "Sem curativo. Orientada.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "andar": {
+          "vel": 0.82,
+          "levanta": 0.8
+        },
+        "traje": "dirce_sarou"
+      },
+      {
+        "nome": "quatro_noites",
+        "quando": {
+          "qualquer": [
+            {
+              "acao": {
+                "Clonazepam": [
+                  "Suspender"
+                ]
+              }
+            },
+            {
+              "ritmo": [
+                "rapido"
+              ]
+            }
+          ],
+          "sem_remedio": [
+            "Zolpidem",
+            "Amitriptilina",
+            "Nortriptilina",
+            "Clomipramina",
+            "Diazepam"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Quatro noites andando pela casa. No escuro."
+          ]
+        ],
+        "respostas": {
+          "r_sono": [
+            "Nenhum.",
+            "baixo"
+          ],
+          "r_gotas": [
+            "Nada. Obedeci.",
+            "baixo"
+          ],
+          "r_novo": [
+            "Bati o ombro na porta. E tremo.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_sono",
+            "r_gotas",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar por tremor e confusão",
+              "porque": "Confusão ou convulsão levam ao hospital hoje.",
+              "quando": {
+                "perguntou": [
+                  "r_novo"
+                ]
+              }
+            },
+            {
+              "texto": "prevenir a próxima queda em casa",
+              "porque": "Esta semana, mais do que nunca.",
+              "quando": {
+                "cuidado": [
+                  "Prevenir quedas em casa",
+                  "Chamar alguém para ficar junto",
+                  "Envolver alguém da família"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "voltar às gotas, hoje",
+              "porque": "A diretriz prevê: quem parou de repente e passou mal pode retomar e recomeçar devagar.",
+              "quando": {
+                "remedio": [
+                  "Clonazepam"
+                ]
+              }
+            },
+            {
+              "texto": "dizer que a redução vem depois, e como",
+              "porque": "Um degrau de cada vez, com a filha.",
+              "quando": {
+                "cuidado": [
+                  "Retirada aos poucos, com plano",
+                  "Combinar o prazo do tratamento",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até uma semana",
+              "porque": "Quatro noites sem dormir, aos 77.",
+              "quando": {
+                "retorno_max": 7
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "esperar passar",
+              "porque": "Pode durar semanas, e ela tem um corredor escuro.",
+              "quando": {
+                "sem_remedio": [
+                  "Clonazepam",
+                  "Diazepam"
+                ]
+              }
+            },
+            {
+              "texto": "trocar por outro remédio para dormir",
+              "porque": "Não segura a falta deste, e derruba igual.",
+              "quando": {
+                "remedio": [
+                  "Zolpidem",
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Abstinência de sedativo": {
+              "vale": 1
+            },
+            "Quedas no idoso": {
+              "vale": 0.6,
+              "nota": "O risco dela subiu. A causa de hoje é a falta das gotas."
+            }
+          },
+          "porque": "Vinte anos de freio retirados numa noite. Ela não dorme, treme e anda pela casa no escuro, que é onde cai. O corte que devia proteger do tombo aumentou o número de viagens ao banheiro."
+        },
+        "antecipa": 4,
+        "exame": {
+          "Estado geral": "Olheiras, inquieta, levanta e senta. Orientada.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 102 bpm.",
+          "Temperatura e SpO2": "Temperatura 36,7 °C. FR 20 irpm. Saturação 97% em ar ambiente.",
+          "PA em pé": "144/86 mmHg, sem tontura.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+          "Reflexos": "Joelhos vivos. Tornozelos normais.",
+          "Mãos": "Estendidas, tremor fino dos dois lados."
+        },
+        "pressao": {
+          "sistolica": 148,
+          "diastolica": 84,
+          "frequencia": 102
+        },
+        "andar": {
+          "vel": 0.78,
+          "levanta": 0.8
+        },
+        "em_pe": {
+          "s": 144,
+          "d": 86,
+          "sente": "sem tontura"
+        },
+        "reflexos": {
+          "direita": {
+            "joelho": 3,
+            "tornozelo": 2
+          },
+          "esquerda": {
+            "joelho": 3,
+            "tornozelo": 2
+          }
+        },
+        "maos": {
+          "direita": {
+            "estendidas": 2
+          },
+          "esquerda": {
+            "estendidas": 2
+          }
+        },
+        "traje": "dirce_sarou"
+      },
+      {
+        "nome": "boca_seca",
+        "quando": {
+          "remedio": [
+            "Zolpidem",
+            "Amitriptilina",
+            "Nortriptilina",
+            "Clomipramina",
+            "Diazepam"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Esse novo me deixou de boca seca. E caí de novo."
+          ]
+        ],
+        "respostas": {
+          "r_sono": [
+            "Pesado. Acordo tonta.",
+            "baixo"
+          ],
+          "r_gotas": [
+            "O comprimido novo, toda noite.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Caí na cozinha. O gato se assustou mais.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_sono",
+            "r_gotas",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "prevenir a próxima queda em casa",
+              "porque": "Luz, tapete, barra.",
+              "quando": {
+                "cuidado": [
+                  "Prevenir quedas em casa"
+                ]
+              }
+            },
+            {
+              "texto": "medir a pressão em pé",
+              "porque": "O remédio novo pode ter mudado isso.",
+              "quando": {
+                "examinou": [
+                  "PA em pé"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "tirar o comprimido novo, com plano",
+              "porque": "Em degraus, com data.",
+              "quando": {
+                "cuidado": [
+                  "Retirada aos poucos, com plano",
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            },
+            {
+              "texto": "explicar o sono dela",
+              "porque": "Das oito às três são sete horas.",
+              "quando": {
+                "cuidado": [
+                  "Tratar a insônia sem remédio",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "chamar alguém de casa",
+              "porque": "Quem mora perto conta melhor.",
+              "quando": {
+                "cuidado": [
+                  "Envolver alguém da família",
+                  "Visita do agente de saúde"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "um terceiro remédio",
+              "porque": "Cada um deles tem a mesma queda na bula.",
+              "quando": {
+                "remedio": [
+                  "Zolpidem",
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina",
+                  "Diazepam"
+                ],
+                "sem_cuidado": [
+                  "Retirada aos poucos, com plano",
+                  "Combinar o prazo do tratamento"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Quedas no idoso": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 1
+            },
+            "Dependência de sedativo": {
+              "vale": 0.7,
+              "nota": "Também é. O que está em jogo é o quadril."
+            }
+          },
+          "porque": "Trocou-se o remédio e ficou o problema: um corpo de 77 anos, sedado, levantando de madrugada."
+        },
+        "antecipa": 10,
+        "exame": {
+          "Estado geral": "Roxo no cotovelo, boca seca. Orientada, lenta.",
+          "PA em pé": "104/62 mmHg, com tontura.",
+          "Marcha": "Sente tontura ao se levantar. Passo lento. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "pressao": {
+          "sistolica": 126,
+          "diastolica": 72,
+          "frequencia": 80
+        },
+        "andar": {
+          "vel": 0.6,
+          "tonteia": 1.6,
+          "levanta": 1.2
+        },
+        "em_pe": {
+          "s": 104,
+          "d": 62,
+          "sente": "com tontura"
+        },
+        "traje": "dirce_sarou"
+      },
+      {
+        "nome": "luz_acesa",
+        "quando": {
+          "cuidado": [
+            "Prevenir quedas em casa"
+          ]
+        },
+        "falas": [
+          [
+            "baixo",
+            "Com a luz acesa, vi direitinho a hora em que caí."
+          ]
+        ],
+        "respostas": {
+          "r_sono": [
+            "Das oito às três. Pouco.",
+            "neutro"
+          ],
+          "r_gotas": [
+            "Dez, toda noite.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Só roxo. E a vergonha.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_sono",
+            "r_gotas",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar por quedas de novo",
+              "porque": "Em toda consulta, até o fim.",
+              "quando": {
+                "perguntou": [
+                  "r_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "combinar a redução em degraus",
+              "porque": "A casa já está pronta. Falta o remédio.",
+              "quando": {
+                "ritmo": [
+                  "devagar"
+                ]
+              }
+            },
+            {
+              "texto": "explicar o sono dela",
+              "porque": "Das oito às três são sete horas.",
+              "quando": {
+                "cuidado": [
+                  "Tratar a insônia sem remédio",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até quatro semanas",
+              "porque": "No primeiro degrau, de perto.",
+              "quando": {
+                "retorno_max": 28
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "cortar as gotas de uma vez",
+              "porque": "Somaria noites em claro ao que já a derruba.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "acao": {
+                      "Clonazepam": [
+                        "Suspender"
+                      ]
+                    }
+                  },
+                  {
+                    "ritmo": [
+                      "rapido"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "trocar por outro remédio para dormir",
+              "porque": "Derruba igual.",
+              "quando": {
+                "remedio": [
+                  "Zolpidem",
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Quedas no idoso": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 1
+            },
+            "Dependência de sedativo": {
+              "vale": 0.7,
+              "nota": "Também é. E é ela que continua derrubando."
+            }
+          },
+          "porque": "A casa melhorou, e por isso foi só um roxo. As gotas continuam as mesmas dez."
+        },
+        "exame": {
+          "Estado geral": "Roxo no antebraço, bengala. Orientada."
+        },
+        "traje": "dirce_sarou"
+      },
+      {
+        "nome": "terceira_queda",
+        "quando": {},
+        "falas": [
+          [
+            "baixo",
+            "Foi no banheiro. De novo."
+          ]
+        ],
+        "respostas": {
+          "r_sono": [
+            "No gesso, ruim.",
+            "baixo"
+          ],
+          "r_gotas": [
+            "Dez. Sem elas eu não durmo.",
+            "neutro"
+          ],
+          "r_novo": [
+            "O punho quebrou. Seis semanas de gesso.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_sono",
+            "r_gotas",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "prevenir a próxima queda em casa",
+              "porque": "Luz no corredor, tapete fora, barra no banheiro.",
+              "quando": {
+                "cuidado": [
+                  "Prevenir quedas em casa"
+                ]
+              }
+            },
+            {
+              "texto": "medir a pressão em pé",
+              "porque": "Se ainda não foi medida, é agora.",
+              "quando": {
+                "examinou": [
+                  "PA em pé"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "combinar a redução em degraus",
+              "porque": "Já, e devagar.",
+              "quando": {
+                "ritmo": [
+                  "devagar"
+                ]
+              }
+            },
+            {
+              "texto": "explicar o sono dela",
+              "porque": "Das oito às três são sete horas.",
+              "quando": {
+                "cuidado": [
+                  "Tratar a insônia sem remédio",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "chamar alguém de casa",
+              "porque": "Com um braço só, ela precisa.",
+              "quando": {
+                "cuidado": [
+                  "Envolver alguém da família",
+                  "Visita do agente de saúde"
+                ]
+              }
+            },
+            {
+              "texto": "rever em até quatro semanas",
+              "porque": "Desta vez, de verdade.",
+              "quando": {
+                "retorno_max": 28
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "cortar as gotas de uma vez",
+              "porque": "Dá vontade, e pioraria.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "acao": {
+                      "Clonazepam": [
+                        "Suspender"
+                      ]
+                    }
+                  },
+                  {
+                    "ritmo": [
+                      "rapido"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "trocar por outro remédio para dormir",
+              "porque": "Derruba igual.",
+              "quando": {
+                "remedio": [
+                  "Zolpidem",
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Quedas no idoso": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 1
+            },
+            "Dependência de sedativo": {
+              "vale": 0.7,
+              "nota": "Também é. O que quebrou foi o punho."
+            }
+          },
+          "porque": "Terceira queda, a primeira com osso. O punho quebrado é o aviso do quadril: a pessoa ainda teve tempo de pôr a mão na frente."
+        },
+        "antecipa": 10,
+        "exame": {
+          "Estado geral": "Gesso no punho direito, bengala na mão esquerda. Orientada."
+        },
+        "andar": {
+          "vel": 0.6,
+          "levanta": 1.4
+        },
+        "traje": "dirce_sarou"
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "r_sono",
+        "rotulo": "O sono",
+        "pergunta": "E o sono, como está?",
+        "outras": [
+          [
+            "As noites",
+            "Como têm sido as noites?"
+          ]
+        ]
+      },
+      {
+        "id": "r_gotas",
+        "rotulo": "As gotas",
+        "pergunta": "Quantas gotas, e em quantas noites?",
+        "outras": [
+          [
+            "A conta de hoje",
+            "Como está tomando as gotas?"
+          ]
+        ]
+      },
+      {
+        "id": "r_novo",
+        "rotulo": "Algo novo",
+        "pergunta": "Teve queda, tremor, confusão ou susto?",
+        "outras": [
+          [
+            "Desde a consulta",
+            "Aconteceu alguma coisa desde a consulta?"
+          ]
+        ]
+      }
+    ]
+  },
+  "aparencia": {
+    "calca": "7a5a6a",
+    "pele": "eccbb2",
+    "sapato": "5a4a44"
+  },
+  "braco": {
+    "circunferencia": 25
+  },
+  "andar": {
+    "vel": 0.65,
+    "levanta": 1.2
+  },
+  "coracao": {
+    "ritmo": "regular",
+    "achados": []
+  },
+  "em_pe": {
+    "s": 128,
+    "d": 72,
+    "sente": "sem tontura"
+  },
+  "pernas": {},
+  "pescoco": {},
+  "boca": {},
+  "reflexos": {
+    "direita": {
+      "joelho": 2,
+      "tornozelo": 1
+    },
+    "esquerda": {
+      "joelho": 2,
+      "tornozelo": 1
+    }
+  },
+  "maos": {},
+  "torax": [],
+  "abdome": []
+}

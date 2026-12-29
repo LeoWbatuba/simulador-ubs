@@ -140,7 +140,7 @@ func _janela_ao_vivo(texto_do_treino: String) -> void: # a pessoa examinada, na 
 
 func _janela_do_rosto() -> void: # é nele que a dor aparece
 	if _face.atlas == null:
-		_face.atlas = load("res://arte/maca/%s_rosto.png" % ficha.caso.id)
+		_face.atlas = load("res://arte/maca/%s_rosto.png" % Ficha.desenho_de(ficha.caso))
 	var j := Panel.new()
 	j.position = Vector2(470, 34)
 	j.size = Vector2(142, 116)

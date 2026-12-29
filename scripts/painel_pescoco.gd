@@ -46,7 +46,7 @@ func _ready() -> void:
 		_folhas[f] = load("res://arte/pescoco/%s.png" % f)
 	for d: String in ["abdome/mao_que_aperta", "torax/dedos"]:
 		_folhas[d.get_file() + "_mao"] = load("res://arte/%s.png" % d)
-	_cabelo = cor_do_cabelo(load("res://arte/maca/%s_rosto.png" % ficha.caso.id), cor_da_pele())
+	_cabelo = cor_do_cabelo(load("res://arte/maca/%s_rosto.png" % Ficha.desenho_de(ficha.caso)), cor_da_pele())
 	for g: int in Pescoco.LOUIS:
 		_pontos[g] = [Pescoco.caminho(Pescoco.EXTERNA, g), Pescoco.caminho(Pescoco.INTERNA, g)]
 	if _sentada():

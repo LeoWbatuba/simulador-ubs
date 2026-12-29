@@ -8,6 +8,7 @@ DADOS={
  "marcio":dict(voltas=dict(serotoninergica=duas(4,4,bate=2))),
  "judite":dict(reflexos=duas(2,1)),
  "marta":dict(reflexos=duas(1,1),voltas=dict(tem_um_lado={},colheu_primeiro={},coracao_falhando=duas(1,0))),
+ "nelson":dict(reflexos=duas(3,3),voltas=dict(terminou={},a_linha_na_agulha={},mordeu_a_lingua={},cadeira={},mao_parada={})),"dirce":dict(reflexos=IDADE,voltas=dict(quatro_noites=duas(3,2))),
  "arlindo":dict(reflexos=IDADE),"odete":dict(reflexos=IDADE),"amelia":dict(reflexos=IDADE),
 }
 GRAU=["sem resposta","fracos","normais","vivos","exaltados"]; UM=["sem resposta","fraco","normal","vivo","exaltado"]

@@ -33,6 +33,7 @@
     "Garganta": "Rosada, sem placas. Úvula no meio.",
     "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
     "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Mãos": "Estendidas, sem tremor.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -92,6 +93,9 @@
       "Objetivo"
     ],
     "Reflexos": [
+      "Objetivo"
+    ],
+    "Mãos": [
       "Objetivo"
     ],
     "Abdome": [
@@ -722,7 +726,8 @@
             "medida": 38,
             "descama": true
           }
-        }
+        },
+        "traje": "fatima_sarou"
       },
       {
         "nome": "do_hospital",
@@ -836,7 +841,8 @@
             "descama": true,
             "rachadura": true
           }
-        }
+        },
+        "traje": "fatima_sarou"
       },
       {
         "nome": "recuou",
@@ -959,7 +965,8 @@
             "quente": 1,
             "rachadura": true
           }
-        }
+        },
+        "traje": "fatima_sarou"
       },
       {
         "nome": "avancou",
@@ -1168,6 +1175,7 @@
   "pescoco": {},
   "boca": {},
   "reflexos": {},
+  "maos": {},
   "torax": [],
   "abdome": []
 }

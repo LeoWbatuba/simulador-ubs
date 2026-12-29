@@ -17,17 +17,18 @@ Pronto em 28/12:
 - **Exame da marcha.** Num corredor, de lado e de frente ao mesmo tempo: levantar, andar, passar pela porta, virar e, se for o caso, duas quadras. O jeito de andar é o mesmo que se vê na sala de espera. Todos os pacientes têm o exame, e o treino tem nove marchas. Os números estão em `docs/casos/marcha.md`.
 - **Exame da garganta.** Sentada, de boca aberta: a luz segue a mão, o abaixador baixa a língua ou dá ânsia, o "aaah" levanta o céu da boca, as bochechas se afastam e o nariz tem a sua vista. Todos os pacientes têm uma boca própria, e o treino tem oito.
 - **Exame dos reflexos.** Na beira da maca, de lado: o martelo sobe enquanto você segura e cai quando você solta, no joelho e no tornozelo, com e sem o reforço das mãos. O pé se empurra para procurar o clônus, e a sola se risca. Todos os pacientes têm reflexos próprios, e o treino tem oito.
+- **Exame das mãos.** Estendidas, com uma folha de papel em cima, quietas no colo e indo até o seu dedo. Todos os pacientes têm mãos próprias, e o treino tem sete. Está em `docs/casos/maos.md`.
 
 Falta do exame físico, com os textos prontos em `docs/casos/torax-e-abdome.md`:
 
-1. **Gestos menores**, que ainda são texto: mucosas, apertar o osso e dar quatro passos, prova do laço. Do martelo, faltam os braços.
+1. **Gestos menores**, que ainda são texto: mucosas, apertar o osso e dar quatro passos, prova do laço. Do martelo, faltam os braços. Das mãos, falta a que cai e volta com o punho para trás, do fígado e do rim que falham.
 
 ## 1. O que sobrou dos 18 pacientes
 
 - **Conferência clínica.** Os textos novos dos lotes 4, 5, 12, 13 e 14 seguem `docs/casos/`, mas falas, exames e retornos foram escritos sem leitura de médico ou docente. A parte "O que falta conferir" de cada lote continua valendo.
 - **Receita ao pé da letra.** A tabela de cada lote está em `docs/casos/`, e o jogo ainda não lê a dose escrita. Entra com a "Receita escrita", no item 4.
 - **Acompanhante fora de Caio.** O sistema existe (`acompanhante`, `quem_fala` e `altura` no caso) e Caio e Lívia usam. Conceição também, desde 29/12, com a filha respondendo só o que é dela. No retorno em que outra pessoa responde pelo paciente, ela ainda não aparece na cena.
-- **Quem sarou continua com cara de doente.** A febre, o suor e a mão no lugar da dor fazem parte do desenho e não somem na volta em que a pessoa está bem.
+- **Quem sarou muda de cara** desde 29/12, em 23 pacientes: `gerador/trajes.py` diz qual retorno usa qual desenho. O ícone do prontuário continua o da chegada. Quem piora com um sinal novo, como um gesso, ainda não tem desenho próprio.
 - **Jogar os 18.** O teste atende todos sozinho; ninguém jogou os 18 com calma.
 
 ## 2. Alterações da marcha
@@ -50,13 +51,15 @@ Ficou faltando:
 
 **Ardência para urinar** está no jogo desde 29/12, com os seis: `docs/casos/lote-09-ardencia.md`. Falta a leitura de um médico, sobretudo na conduta da Simone em casa, no antibiótico da Débora e no que dizer à filha da Conceição.
 
-Falta: clonazepam.
+**Clonazepam** está no jogo desde 29/12, com os seis, a escada das gotas e o exame das mãos: `docs/casos/lote-10-clonazepam.md`. Falta a leitura de um médico, sobretudo em devolver a dose ao Nelson na UBS, na tiamina do Rogério e no afastamento do Ademir.
+
+Com isso, os lotes 6 a 10 estão prontos. Falta só Nádia, do lote 8.
 
 ## 4. Consulta mais completa
 
 Os textos estão em `docs/casos/`, nos arquivos `receitas.md`, `ausculta.md`, `urgencias.md` e `familia.md`.
 
-- **Receita escrita**, com dose, horário e duração. A pessoa segue ao pé da letra.
+- **Receita escrita**, com dose, horário e duração. A pessoa segue ao pé da letra. A escada das gotas é a primeira peça pronta.
 - **Exames que demoram dias**, com resultado sem destaque do que está alterado, e a opção de repetir.
 - **Pacientes que voltam por causa de um erro**, inclusive meses depois.
 - **Urgência na sala de espera.**
@@ -64,7 +67,7 @@ Os textos estão em `docs/casos/`, nos arquivos `receitas.md`, `ausculta.md`, `u
 
 ## 5. Verbetes
 
-O "?" tem vinte textos: onze do primeiro caso, um para cada tela do exame físico e o da infecção urinária. Os pacientes seguintes quase não têm verbete.
+O "?" tem vinte e dois textos: onze do primeiro caso, um para cada tela do exame físico, o da infecção urinária e o dos calmantes. Os pacientes seguintes quase não têm verbete.
 
 ## 6. O que nunca foi conferido
 

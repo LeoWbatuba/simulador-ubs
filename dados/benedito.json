@@ -35,6 +35,7 @@
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
     "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Mãos": "Estendidas, sem tremor. Paradas no colo, tremem à direita.",
     "Abdome": "Plano, indolor, sem massas."
   },
   "exame_secoes": {
@@ -106,6 +107,9 @@
       "Objetivo"
     ],
     "Reflexos": [
+      "Objetivo"
+    ],
+    "Mãos": [
       "Objetivo"
     ],
     "Abdome": [
@@ -721,7 +725,8 @@
           "Estado geral": "Fala mais alto, mostra os botões. Orientado.",
           "Braços e mãos": "À direita, um pouco duro. Tremor leve, só quando conta de trás para a frente. À esquerda, solto.",
           "Equilíbrio": "De olhos fechados, não sai do lugar.",
-          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+          "Mãos": "Estendidas, sem tremor. Paradas no colo, tremem à direita."
         },
         "andar": {
           "passo": 0.88,
@@ -749,6 +754,12 @@
           ],
           "vel": 0.88,
           "levanta": 0.9
+        },
+        "maos": {
+          "direita": {
+            "colo": 1
+          },
+          "esquerda": {}
         }
       },
       {
@@ -860,7 +871,8 @@
           "Estado geral": "Fala mais alto, conta da consulta. Orientado.",
           "Braços e mãos": "À direita, um pouco duro. Tremor leve, só quando conta de trás para a frente. À esquerda, solto.",
           "Equilíbrio": "De olhos fechados, não sai do lugar.",
-          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
+          "Mãos": "Estendidas, sem tremor. Paradas no colo, tremem à direita."
         },
         "andar": {
           "passo": 0.88,
@@ -888,6 +900,12 @@
           ],
           "vel": 0.88,
           "levanta": 0.9
+        },
+        "maos": {
+          "direita": {
+            "colo": 1
+          },
+          "esquerda": {}
         }
       },
       {
@@ -1102,6 +1120,12 @@
   "pescoco": {},
   "boca": {},
   "reflexos": {},
+  "maos": {
+    "direita": {
+      "colo": 2
+    },
+    "esquerda": {}
+  },
   "torax": [],
   "abdome": []
 }

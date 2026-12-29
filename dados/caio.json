@@ -31,7 +31,8 @@
     "Temperatura e SpO2": "Temperatura 38,9 °C. FR 22 irpm. Saturação 98% em ar ambiente.",
     "Pernas": "Sem inchaço, iguais dos dois lados.",
     "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade.",
-    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados."
+    "Reflexos": "Joelhos e tornozelos normais, iguais dos dois lados.",
+    "Mãos": "Estendidas, sem tremor."
   },
   "exame_secoes": {
     "Estado geral": [
@@ -93,6 +94,9 @@
       "Objetivo"
     ],
     "Reflexos": [
+      "Objetivo"
+    ],
+    "Mãos": [
       "Objetivo"
     ]
   },
@@ -578,7 +582,8 @@
           "frequencia": 88
         },
         "pescoco": {},
-        "boca": {}
+        "boca": {},
+        "traje": "caio_sarou"
       },
       {
         "nome": "parou_cedo",
@@ -802,7 +807,8 @@
             2,
             2
           ]
-        }
+        },
+        "traje": "caio_sarou"
       },
       {
         "nome": "outro_antibiotico",
@@ -889,7 +895,8 @@
           "frequencia": 88
         },
         "pescoco": {},
-        "boca": {}
+        "boca": {},
+        "traje": "caio_sarou"
       },
       {
         "nome": "sem_tratamento",
@@ -993,7 +1000,8 @@
             2,
             2
           ]
-        }
+        },
+        "traje": "caio_sarou"
       }
     ],
     "perguntas": [
@@ -1074,6 +1082,7 @@
     ]
   },
   "reflexos": {},
+  "maos": {},
   "torax": [],
   "abdome": []
 }

@@ -354,6 +354,9 @@ func _rodar() -> void:
 	_gargantas()
 	_marchas()
 	_reflexos()
+	_maos()
+	_escada()
+	_trajes()
 	await _na_maca()
 	await usar("armario")
 	await apertar("Fluoxetina")
@@ -1258,8 +1261,9 @@ func _condicao_integra(onde: String, q: Dictionary, ids: Array, condutas: Dictio
 			"exame", "sem_exame", "exames": ok = x.all(func(n: String) -> bool: return condutas.exames.has(n))
 			"desde_exame": ok = condutas.exames.has(x[0])
 			"perguntou": ok = x.all(func(n: String) -> bool: return n in ids)
+			"ritmo": ok = x.all(func(n: String) -> bool: return n in ["reta", "devagar", "rapido"])
 			"tratamento": ok = x.all(func(n: String) -> bool: return n in condutas.remedios or n in condutas.cuidados)
-			"retorno_max", "pressao_certa", "mexeu", "nao_mexeu", "depois_de", "dias_min", "dias_max", "vinculo_max", "primeira", "passou_min", "passou_max": pass
+			"retorno_max", "pressao_certa", "mexeu", "nao_mexeu", "depois_de", "dias_min", "dias_max", "vinculo_max", "primeira", "passou_min", "passou_max", "gotas_max": pass
 			_: ok = false
 		if not ok:
 			confere("%s: condição %s %s" % [onde, chave, x], false)
@@ -2284,6 +2288,120 @@ func _reflexos() -> void: # descrever o que há vale tudo, em todo mundo, e o te
 	confere("trocar o lado do reflexo custa quase tudo", Reflexos.corrigir(trocado, um_lado).vale < 0.2)
 	confere("inventar o dedão que sobe custa", Reflexos.corrigir(Reflexos.verdade({"direita": {"sola": "sobe"}}), {}).vale < 0.8)
 
+func _maos() -> void: # como nos reflexos: descrever o que há vale tudo, e o texto de Python é o mesmo
+	var casos := []
+	var gente := Ficha.ler("res://dados/pacientes.json")
+	for id: String in gente.longos + gente.curtos:
+		var c := Ficha.ler(Agenda.caminho(id))
+		casos.append([id, c.maos, c.exame.get("Mãos", "")])
+		for v: Dictionary in c.retorno.versoes:
+			casos.append([id + "/" + v.nome, v.get("maos", c.maos), v.get("exame", {}).get("Mãos", c.exame["Mãos"])])
+	var treino: Array = Ficha.ler("res://dados/coracao.json").treino.filter(func(g: Dictionary) -> bool: return g.grupo == "Mãos")[0].itens
+	for t: Dictionary in treino:
+		casos.append([t.nome, t.maos, ""])
+	var alteradas := 0
+	for c: Array in casos:
+		var certa := Maos.corrigir(Maos.essencial(c[1]), c[1])
+		var tudo := Maos.corrigir(Maos.verdade(c[1]), c[1])
+		var texto := Maos.em_texto(Maos.essencial(c[1]))
+		var tem := Maos.alterada(Maos.verdade(c[1]))
+		alteradas += int(tem)
+		if certa.vale < 0.999 or tudo.vale < 0.999 or (c[2] and c[2] != texto) or texto.contains("null"):
+			confere("%s: descrição das mãos (%s | %s | %s)" % [c[0], certa, c[2], texto], false)
+		if (Maos.corrigir(Maos.normal(), c[1]).vale < 0.95) != tem:
+			confere("%s: dizer que as mãos estão firmes" % c[0], false)
+	confere("em todas as pessoas, descrever as mãos vale tudo (%d, %d alteradas)" % [casos.size(), alteradas], casos.size() > 200 and alteradas > 15)
+	var um_lado := {"direita": {"colo": 2}, "esquerda": {}}
+	confere("trocar o lado do tremor custa metade", Maos.corrigir(Maos.verdade({"esquerda": {"colo": 2}}), um_lado).vale < 0.55)
+	confere("inventar tremor custa", Maos.corrigir(Maos.verdade({"direita": {"estendidas": 2}, "esquerda": {"estendidas": 2}}), {}).vale < 0.55)
+
+func _escada() -> void: # os degraus, o ritmo, o texto e quantas gotas a pessoa toma quando volta
+	var e := Escada.reta(10)
+	confere("a escada começa reta", Escada.ritmo(e) == "reta" and Escada.em_texto(e) == "de 10 para 10 gotas")
+	Escada.puxar(e, 0, 5)
+	confere("puxar um degrau baixa os seguintes", e.degraus.all(func(g: float) -> bool: return int(g) == 5) and Escada.ritmo(e) == "devagar")
+	Escada.puxar(e, 3, 0)
+	confere("e não mexe nos de trás", int(e.degraus[2]) == 5 and int(e.degraus[3]) == 0 and Escada.em_texto(e) == "de 10 para 5, 5, 5 e 0 gotas, 2 semanas em cada")
+	Escada.puxar(e, 0, 4)
+	confere("tirar mais de cinco de uma vez é rápido", Escada.ritmo(e) == "rapido")
+	var pouco := Escada.reta(4)
+	Escada.puxar(pouco, 0, 0)
+	confere("zerar na primeira quinzena é cortar", Escada.ritmo(pouco) == "rapido")
+	confere("as gotas por extenso", Ficha.gotas_em_texto(0) == "nenhuma gota" and Ficha.gotas_em_texto(1) == "uma gota" and Ficha.gotas_em_texto(8) == "oito gotas")
+
+func _trajes() -> void: # quem volta com outra cara tem todos os desenhos dela
+	var n := 0
+	var gente := Ficha.ler("res://dados/pacientes.json")
+	for id: String in gente.longos + gente.curtos:
+		var c := Ficha.ler(Agenda.caminho(id))
+		for v: Dictionary in c.retorno.versoes:
+			if v.has("traje"):
+				n += 1
+				var folha := Corpo.caminhada(v.traje, c.andar.merged(v.get("andar", {}), true))
+				if folha.is_empty() or ["corpos/%s", "maca/%s", "maca/%s_deita", "maca/%s_rosto", "%s"].any(func(x: String) -> bool: return not ResourceLoader.exists("res://arte/" + x % v.traje + ".png")):
+					confere("%s/%s: faltam desenhos de %s" % [id, v.nome, v.traje], false)
+	confere("quem sarou volta com outra cara (%d retornos)" % n, n > 40)
+
+func _nas_maos(f: Ficha) -> void: # estendidas, com a folha, no colo contando e tocando o dedo; só se descreve o que se olhou
+	var guarda: Dictionary = f.caso.maos
+	f.caso.maos = {"direita": {"estendidas": 2, "colo": 1, "alvo": "piora"}, "esquerda": {}, "umidas": true}
+	jogo._examinar_em("Mãos")
+	await quadros(3)
+	var p: Painel = jogo.painel
+	confere("o exame das mãos abre", p != null and p.jeito == "estendidas")
+	p.dizer_que_estao_firmes()
+	p._escolher("direita estendidas", "fino")
+	confere("não se descreve sem olhar", jogo.painel == p and p.descricao.direita.is_empty())
+	await quadros(100)
+	p._escolher("direita estendidas", "fino")
+	p._escolher("esquerda estendidas", "nao")
+	confere("dizer que não treme pede a folha", p.descricao.direita.get("estendidas") == "fino" and not p.descricao.esquerda.has("estendidas"))
+	p.por_a_folha()
+	await quadros(100)
+	p._escolher("esquerda estendidas", "nao")
+	p.por(Vector2(60, 110))
+	p._marcar_umidas()
+	confere("pegar na mão conta se está molhada", p.pegou and p.descricao.umidas)
+	p.pedir("colo")
+	var parada := 0.0
+	for i in 100:
+		await process_frame
+		parada = maxf(parada, absf(p.tremor("direita")))
+	p._escolher("esquerda colo", "nao")
+	confere("sem contar, o tremor de repouso se esconde", parada < 0.1 and not p.descricao.esquerda.has("colo"))
+	p.pedir_que_conte()
+	var contando := 0.0
+	for i in 100:
+		await process_frame
+		contando = maxf(contando, absf(p.tremor("direita")))
+	p._escolher("direita colo", "treme")
+	p._escolher("esquerda colo", "nao")
+	confere("contando, ele aparece", contando > 2.0 and p.descricao.esquerda.get("colo") == "nao")
+	p.pedir("alvo")
+	var longe := 0.0
+	var perto := 0.0
+	for l: String in Maos.LADOS:
+		p.virar(l)
+		for onde: Vector2 in [Vector2(70, 140), Vector2(160, 170)]:
+			p.por(onde)
+			for i in 180:
+				await process_frame
+				if l == "direita" and p.indo and p.fase < 0.35:
+					longe = maxf(longe, absf(p.tremor(l)))
+				elif l == "direita" and p.indo and p.fase > 0.8 and p.fase < 1.0:
+					perto = maxf(perto, absf(p.tremor(l)))
+	confere("a mão vai até o seu dedo e treme mais na chegada (%.1f, %.1f)" % [longe, perto], p.tocou.get("direita", 0) >= 2 and p.tocou.get("esquerda", 0) >= 2 and perto > longe * 2.0)
+	p._escolher("direita alvo", "piora")
+	p._escolher("esquerda alvo", "nao")
+	p.registrar(p.descricao)
+	await quadros(3)
+	confere("a descrição das mãos vira achado", jogo.painel == null and f.achados.has("Mãos: Estendidas, tremor fino à direita. Paradas no colo, tremem à direita. Ao tocar o meu dedo, treme mais perto dele à direita. Palmas molhadas."))
+	confere("e acertar tudo vale tudo nas mãos", f.comparar_descrito("Mãos").vale > 0.99)
+	f.caso.maos = guarda
+	f.descritos.erase("Mãos")
+	f.achados.assign(f.achados.filter(func(a: String) -> bool: return not a.begins_with("Mãos: ")))
+	await quadros(3)
+
 func _nos_reflexos(f: Ficha) -> void: # erguer e soltar, bater no lugar errado, fraco demais, com o reforço; empurrar o pé e riscar a sola
 	var guarda: Dictionary = f.caso.reflexos
 	f.caso.reflexos = {"direita": {"joelho": 4, "tornozelo": 4, "bate": 2, "sola": "sobe"}, "esquerda": {"joelho": 1, "tornozelo": 0}}
@@ -2558,6 +2676,7 @@ func _na_maca() -> void: # a cena inteira uma vez, a ausculta com o estetoscópi
 	await _no_pescoco(f)
 	await _na_garganta(f)
 	await _nos_reflexos(f)
+	await _nas_maos(f)
 	await _na_marcha_do_paciente(f)
 	await _na_marcha()
 	jogo.usar("balanca")

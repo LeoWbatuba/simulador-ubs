@@ -30,7 +30,7 @@ func _init(caso: Dictionary, ida: PackedVector3Array, regua: Node3D, visor: Viso
 	altura = _numero("altura ([\\d,]+) m", caso.balanca)
 	_regua = regua
 	_visor = visor
-	_topo = EM_CIMA.y + Corpo.altura(caso.id) * caso.get("altura", 1.0)
+	_topo = EM_CIMA.y + Corpo.altura(Ficha.desenho_de(caso)) * caso.get("altura", 1.0)
 	_em_pe = Pessoa.de_pe(caso)
 	pessoa = Pessoa.new(caso)
 	add_child(pessoa)

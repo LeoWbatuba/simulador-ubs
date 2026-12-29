@@ -33,6 +33,7 @@
     "Pescoço": "Veias que não aparecem com o tronco a 45 graus. Traqueia no meio, sem caroços.",
     "Garganta": "Rosada, sem placas. Úvula no meio.",
     "Marcha": "Levanta-se devagar. Passo lento, com o tronco que oscila. Os braços balançam dos dois lados. Vira sem dificuldade.",
+    "Mãos": "Estendidas, sem tremor.",
     "Ausculta pulmonar": "Murmúrio presente dos dois lados, sem ruídos a mais.",
     "Abdome": "Plano, indolor, sem massas."
   },
@@ -99,6 +100,9 @@
       "Objetivo"
     ],
     "Marcha": [
+      "Objetivo"
+    ],
+    "Mãos": [
       "Objetivo"
     ],
     "Ausculta pulmonar": [
@@ -688,7 +692,8 @@
           "vel": 0.9,
           "levanta": 0.8,
           "bambeia": 0
-        }
+        },
+        "traje": "odete_sarou"
       },
       {
         "nome": "de_novo",
@@ -1003,7 +1008,8 @@
         "andar": {
           "vel": 0.8,
           "bambeia": 0
-        }
+        },
+        "traje": "odete_sarou"
       },
       {
         "nome": "so_um_parado",
@@ -1147,7 +1153,8 @@
         },
         "exames": {
           "Sódio": "124 mEq/L (referência 135 a 145)."
-        }
+        },
+        "traje": "odete_sarou"
       },
       {
         "nome": "a_filha_trouxe",
@@ -1377,6 +1384,7 @@
       "tornozelo": 1
     }
   },
+  "maos": {},
   "torax": [],
   "abdome": []
 }

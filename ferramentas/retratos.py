@@ -3,12 +3,13 @@
 import os
 from PIL import Image, ImageDraw
 def h(s): return tuple(int(s[i:i+2],16) for i in (0,2,4))+(255,)
-BASE=dict(o='2b1b26',s='b47350',sl='cf9068',sh='8f5440',sd='6f3f36',ch='c0705a',h='33222a',hl='5b3d42',hd='22161d',g='8a7f88',
+BASE=dict(o='2b1b26',bg='a8703f',bgd='7a4c2a',rb='d47a68',s='b47350',sl='cf9068',sh='8f5440',sd='6f3f36',ch='c0705a',h='33222a',hl='5b3d42',hd='22161d',g='8a7f88',
  b='8a6bb0',bl='a98ccb',bd='634a8a',bo='463466',w='f3ece2',i='3b2320',lip='9a4a48',lipd='74333a',ap='e8e4da',apd='c3bdb6',t='8fd0e8',gold='e0b04e')
 C={}
 W,H=96,132
 def frame(p,expr,blink=False,b=0,pe=None): # pe: em pé, com os braços soltos; o número é quanto um desce e o outro sobe
     cab=p.get('cabelo','coque'); homem=p.get('homem',False); joias=not homem and not p.get('sem_joias')
+    if pe is not None: p['_mao']=pe[0][0] if isinstance(pe,tuple) else pe # quanto a mão da bengala desceu
     curto=cab in ('curto','cheio','raspado','calvo','bone','palha','franja')
     im=Image.new('RGBA',(W,H if pe is None else 150)); d=ImageDraw.Draw(im)
     P=lambda pts,c: d.polygon(pts,fill=C[c]); L=lambda pts,c,w=1: d.line(pts,fill=C[c],width=w); E=lambda x0,y0,x1,y1,c: d.ellipse((x0,y0,x1,y1),fill=C[c])
@@ -141,6 +142,8 @@ def frame(p,expr,blink=False,b=0,pe=None): # pe: em pé, com os braços soltos; 
         for x in (30,56): E(x,39+hy,x+10,49+hy,'ch'); E(x+2,41+hy,x+6,44+hy,'chl')
         L([(41,57+hy),(48,59+hy),(55,57+hy)],'sh')
     if p.get('febre'): E(33,39+hy,43,47+hy,'ch'); E(53,39+hy,63,47+hy,'ch'); L([(46,40+hy),(50,40+hy)],'ch',2)
+    if p.get('rubor'): E(33,39+hy,43,46+hy,'rb'); E(53,39+hy,63,46+hy,'rb'); E(45,43+hy,52,47+hy,'rb'); L([(46,39+hy),(50,39+hy)],'rb')
+    if p.get('curativo'): d.polygon([(52,20+hy),(62,22+hy),(61,28+hy),(51,26+hy)],fill=C['o']); d.polygon([(53,21+hy),(61,23+hy),(60,27+hy),(52,25+hy)],fill=C['w']); L([(55,22+hy),(54,25+hy)],'sl'); L([(59,23+hy),(58,26+hy)],'sl')
     # sobrancelhas
     ey=34+hy
     if expr=='neutro': L([(35,ey-5),(39,ey-6),(43,ey-5)],'h'); L([(53,ey-5),(57,ey-6),(61,ey-5)],'h')
@@ -182,6 +185,8 @@ def frame(p,expr,blink=False,b=0,pe=None): # pe: em pé, com os braços soltos; 
     if p.get('oculos'):
         for x in (34,52): d.rounded_rectangle((x-1,ey-4,x+10,ey+5),3,outline=C['ocu'])
         L([(44,ey-1),(51,ey-1)],'ocu'); L([(33,ey-1),(29,ey)],'ocu'); L([(62,ey-1),(66,ey)],'ocu')
+    if p.get('bengala') and pe is None: # apoiada na perna, à direita do desenho
+        d.arc((74,96,88,110),170,360,fill=C['o'],width=5); d.arc((75,97,87,109),175,355,fill=C['bg'],width=3); L([(86,103),(86,131)],'o',5); L([(86,102),(86,131)],'bg',3)
     if p.get('mao_no_peito'): # do lado direito dela, à esquerda do desenho
         z=131 if pe is None else 114
         P([(9,z),(10,112),(16,99),(34,92),(42,96),(40,104),(28,110),(26,z)],'bo'); P([(11,z),(12,113),(17,101),(34,94),(38,102),(26,109),(24,z)],'b'); L([(14,112),(19,102),(32,96)],'bl')
@@ -279,6 +284,26 @@ def roupa(p,P,L,R,E,dy,d,pe=None):
         if pe is None:
             E(37,115,60,130,'o'); E(38,116,59,129,'s'); E(40,117,54,123,'sl')
             for x in (43,47,51,55): L([(x,120),(x+1,127)],'sh')
+    f=119 if pe is None else 134
+    if p.get('colete'): # aberto, de bolsos
+        for a in (0,1):
+            X=lambda pts: [(95-x if a else x,y) for x,y in pts]; P(X([(35,69+dy),(24,72+dy),(17,82+dy),(19,96),(17,f),(40,f),(39,92+dy)]),'o'); P(X([(35,70+dy),(25,73+dy),(18,83+dy),(20,96),(18,f),(39,f),(38,92+dy)]),'vd' if a else 'v')
+            P(X([(22,100),(35,100),(35,112),(22,112)]),'o'); P(X([(23,101),(34,101),(34,111),(23,111)]),'vd' if a else 'v'); L(X([(23,104),(34,104)]),'o')
+    if p.get('molhada'): # o suor na camisa
+        E(40,84+dy,56,104+dy,'bd'); E(13,88+dy,22,104+dy,'bd'); E(74,88+dy,83,104+dy,'bd')
+        for x,y in ((44,107),(52,109),(47,112)): R(x,y,x+1,y+1,'bd')
+    if p.get('fita'): # a fita métrica em volta do pescoço
+        for l in ([(37,66+dy),(33,82+dy),(35,f-2)],[(59,66+dy),(63,82+dy),(61,f-14)]):
+            L(l,'o',6); L(l,'ft',4)
+            for (x0,y0),(x1,y1) in zip(l,l[1:]):
+                for t in range(1,9): x,y=x0+(x1-x0)*t/9,y0+(y1-y0)*t/9; L([(x-1,y),(x+(1 if t%3 else 2),y)],'ftd')
+    if p.get('corrente'): # os óculos descansam no peito
+        L([(38,66+dy),(36,82+dy),(42,96+dy)],'gold'); L([(58,66+dy),(60,82+dy),(54,96+dy)],'gold')
+        for x in (39,49): d.rounded_rectangle((x,95+dy,x+8,102+dy),2,fill=C['w'],outline=C['ocu'])
+        L([(47,98+dy),(49,98+dy)],'ocu'); L([(41,97+dy),(43,99+dy)],'bl'); L([(51,97+dy),(53,99+dy)],'bl')
+    if p.get('almofada'): # de viagem, em volta do pescoço
+        d.arc((27,50+dy,69,90+dy),-25,205,fill=C['o'],width=15); d.arc((28,51+dy,68,89+dy),-24,204,fill=C['al'],width=13); d.arc((28,51+dy,68,89+dy),-24,60,fill=C['ald'],width=13); d.arc((30,53+dy,66,87+dy),95,190,fill=C['all'],width=3)
+        for x in (44,52): L([(x,80+dy),(x,86+dy)],'ald')
     if p.get('fone'): # no pescoço, descansando
         d.arc((31,56+dy,65,92+dy),20,160,fill=C['o'],width=5); d.arc((32,57+dy,64,91+dy),22,158,fill=C['fn'],width=3)
         for x in (28,60): E(x,66+dy,x+9,82+dy,'o'); E(x+1,67+dy,x+8,81+dy,'fn'); E(x+3,70+dy,x+6,78+dy,'g')
@@ -390,7 +415,22 @@ PESSOAS={
  'conceicao': dict(baixo='saia',saia=.75,calcado='sapatilha',cabelo='lenco',turbante=True,rugas=True,maquiagem=True,roupa='estampada',cor=cores('5f3b2c','8d8a90','e08a3c',lk='c9454f',lkd='8f2c38',fl='f2c14e',v='f2c14e',x1='3f8f8a',x2='7a3f6b',mq='4f8a9a',lip='b8384a',lipd='6f2430')),
  'filha_da_conceicao': dict(calcado='sapato',cabelo='chanel',oculos=True,roupa='cardiga',aparencia=dict(calca='4a4f63',pele='6f4433',sapato='2b2838'),cor=cores('6f4433','2c2024','5a6a8f',v='f3ece2',ocu='f2c14e')),
  'tania': dict(calcado='tenis',cabelo='coque',roupa='polo',cor=cores('efc9ae','a8683a','9fd0c8',v='f7f7f2')),
+ # consultas curtas: as gotas para dormir. As olheiras de Ademir, o rosto de Rogério, o curativo de Dirce e o suor de Nelson são achados
+ 'marilene': dict(calcado='sapatilha',cabelo='chanel',corrente=True,roupa='camiseta',cor=cores('b8835c','6a3a2c','2f8f8a',ocu='7a2f3a')),
+ 'dirce': dict(baixo='saia',saia=.65,calcado='sapato',cabelo='coque',rugas=True,curativo=True,bengala=True,roupa='estampada',cor=cores('eccbb2','dedad6','7a6fa8',v='f3ece2',fl='e8a0b8',x1='a9c8ea',x2='f2dca0')),
+ 'ademir': dict(calcado='bota',cabelo='bone',homem=True,largo=True,olheiras=True,barba=True,colete=True,roupa='camiseta',cor=cores('5f3b2c','241a1d','e9e4d8',sd='341c1a',v='4a5a3f',vd='36432e',cap='c98f3c',capd='96682a')),
+ 'rogerio': dict(calcado='tenis',cabelo='cheio',homem=True,bigode=True,rubor=True,unhas=True,manchas=True,roupa='camiseta',cor=cores('e6b59a','6a5a50','3f4f6a',rb='d47a68',u1='3a5fb0',u2='3a5fb0',u3='3a5fb0',u4='3a5fb0')),
+ 'kelly': dict(calcado='tenis',cabelo='trancas',maquiagem=True,almofada=True,roupa='social',cor=cores('6a4334','241a1f','f1ede4',bo='8a8088',mq='8a5fa0',al='7a6fc0',ald='564c96',all='a59ae0')),
+ 'nelson': dict(calcado='sapato',corpo='magro',cabelo='calvo',homem=True,oculos=True,bigode=True,suor=True,molhada=True,fita=True,roupa='social',cor=cores('b07a54','8d8a90','a9c0d8',bo='5a6a88',ocu='2a2630',ft='f2c14e',ftd='b8862f')),
 }
+SECO=dict(suor=False,molhada=False,febre=False)
+VARIANTES={ # quem sarou, dormiu ou parou de tremer; qual retorno usa cada uma está em gerador/trajes.py
+ 'nelson_firme':SECO,'dirce_sarou':dict(curativo=False),'ademir_dormiu':dict(olheiras=False),'rogerio_sobrio':dict(rubor=False),'leandro_sarou':dict(mao_no_rosto=False),'sergio_dormiu':dict(olheiras=False),
+ 'odete_sarou':dict(avesso=False),'wagner_sarou':dict(roxo=False),'sandra_sarou':dict(lua=False,cor=cores('f0cdb4','7a4a2c','4f6f9a',hx='8a5a3a',v='f3ece2')),'joel_dormiu':dict(olheiras=False),'patricia_sarou':dict(SECO,mao_no_peito=False),
+ 'kaua_sarou':dict(SECO,inclina=0),'firmino_sarou':SECO,'celio_sarou':SECO,'ivanilda_sarou':SECO,'nilton_sarou':SECO,'neide_sarou':SECO,'simone_sarou':dict(SECO,mao_nas_costas=False,inclina=0,roupa='camiseta',cor=cores('ecc9b0','5a3426','c98a9a')),
+ 'fabio_sarou':SECO,'caio_sarou':SECO,'wesley_sarou':dict(SECO,mao_no_rosto=False,inclina=0),'rita_sarou':SECO,'fatima_sarou':SECO,
+}
+for nome,muda in VARIANTES.items(): de=nome.rsplit('_',1)[0]; PESSOAS[nome]={**PESSOAS[de],**muda,'de':de}
 QUADROS=[('neutro',0),('neutro',1),('baixo',0),('choro',0),('sorriso',0)]
 ARTE=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','arte')
 def pintar(p):
