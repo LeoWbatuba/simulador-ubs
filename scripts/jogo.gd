@@ -322,7 +322,7 @@ func _porta_da_frente() -> void:
 	else:
 		_avisou_da_farmacia = false
 		var dias := agenda.fechar_ubs()
-		_transicao("%s\n\n%s" % [Agenda.por_extenso(agenda.hoje), "No dia seguinte" if dias == 1 else "Passaram %d dias" % dias], func() -> void:
+		_transicao("%s\n\n%s" % [Agenda.por_extenso(agenda.hoje), ("No dia seguinte" if dias == 1 else "Passaram %d dias" % dias) + ("" if agenda.de_hoje() else ". Ninguém marcado")], func() -> void:
 			unidade.atualizar()
 			ir_para_a_ubs(true))
 

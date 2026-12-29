@@ -1587,6 +1587,15 @@ func _voltar_outro_dia() -> void:
 	await ir("Saída")
 	await foto("e2_calendario")
 	await esperar_cortina()
+	confere("o calendário para no dia em que chega um resultado, mesmo sem ninguém marcado", a.hoje == "2027-01-06" and a.de_hoje().is_empty() and jogo.sala.na_bandeja == 0 and a.bandeja().size() > 0)
+	await ir("Saída")
+	confere("e, ao abrir a porta, as folhas estão na mesa", a.aberta and jogo.sala.na_bandeja == a.bandeja().size())
+	await foto("e2_bandeja")
+	while a.de_hoje().is_empty():
+		if not a.aberta:
+			await ir("Saída")
+		await ir("Saída")
+		await esperar_cortina()
 	confere("o calendário anda até o próximo dia com gente", a.hoje == "2027-01-18" and not a.aberta and a.de_hoje().size() == 3)
 	await ir("Saída")
 	await ir("@marlene")

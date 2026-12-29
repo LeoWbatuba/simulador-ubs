@@ -25,6 +25,7 @@ var verbetes: Array[String] = [] # já abertos, em qualquer consulta
 var pacientes := {} # id: {nome, identificacao, retrato, queixa}
 var farmacia := Farmacia.new()
 var _bandeja: Array = []
+var _dias_de := {} # id: [consulta, dias em que chega resultado]
 var _bandeja_de := "" # o dia e as visitas de quando a lista foi montada
 var sorte := RandomNumberGenerator.new() # decide quem vem e em que ordem; nunca mexe nos dados clínicos
 
@@ -139,6 +140,7 @@ func encerrar_consulta(f: Ficha, conduta: Dictionary) -> bool: # a devolutiva j�
 		farmacia.receitar(v.id, toma)
 	v.feita = true
 	atual = ""
+	_dias_de.erase(v.id)
 	if conduta.has("devolutiva"):
 		prestigio = clampi(prestigio + int(conduta.devolutiva.prestigio), 0, 100)
 		if conduta.devolutiva.boa:
@@ -150,6 +152,7 @@ func encerrar_consulta(f: Ficha, conduta: Dictionary) -> bool: # a devolutiva j�
 
 func receber_ja(id: String, consulta: int) -> void: # modo desenvolvedor: a pessoa está na sala de espera agora
 	visitas = visitas.filter(func(v: Dictionary) -> bool: return v.id != id)
+	_dias_de.erase(id)
 	aberta = true
 	visitas.append({"id": id, "data": hoje, "hora": floorf(minuto), "consulta": consulta, "feita": false})
 
@@ -179,14 +182,28 @@ func bandeja() -> Array: # o que chegou e ninguém resolveu: [{id, consulta, cha
 		_bandeja_de = hoje + atual + str(visitas.size())
 		_bandeja = []
 		for id: String in pacientes:
-			var ultima := _ultima_feita(id)
-			if ultima.is_empty() or id == atual or not _pediu(id, int(ultima.consulta)):
+			if id == atual or _chegadas(id).all(func(dia: String) -> bool: return dia > hoje):
 				continue
+			var ultima := _ultima_feita(id)
 			var volta: Array = visitas.filter(func(v: Dictionary) -> bool: return v.id == id and not v.feita)
 			for p: Dictionary in abrir(ultima).chegaram(hoje, volta[0].data if volta else ""):
 				_bandeja.append(p.merged({"id": id, "consulta": int(ultima.consulta), "volta": volta[0].data if volta else ""}))
 		_bandeja.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.chega + a.id + a.chave < b.chega + b.id + b.chave)
 	return _bandeja
+
+func _proximo_resultado() -> String: # o dia em que chega o primeiro resultado ainda a caminho; vazio se não há nenhum
+	var dias := []
+	for id: String in pacientes:
+		dias.append_array(_chegadas(id).filter(func(dia: String) -> bool: return dia > hoje))
+	return dias.min() if dias else ""
+
+func _chegadas(id: String) -> Array: # os dias dos resultados que ninguém resolveu desde a última consulta. Abrir a ficha é caro, então fica guardado
+	var ultima := _ultima_feita(id)
+	if ultima.is_empty():
+		return []
+	if not _dias_de.has(id) or _dias_de[id][0] != int(ultima.consulta):
+		_dias_de[id] = [int(ultima.consulta), abrir(ultima).a_caminho() if _pediu(id, int(ultima.consulta)) else []]
+	return _dias_de[id][1]
 
 func _ultima_feita(id: String) -> Dictionary:
 	var saida := {}
@@ -204,6 +221,7 @@ func resolver(r: Dictionary, fez: String, marcas: Array) -> String: # guarda o q
 	var ultima := _ultima_feita(r.id)
 	var f := abrir(ultima)
 	f.decidir(r, fez, marcas, hoje)
+	_dias_de.erase(r.id)
 	var dia: String = r.volta
 	if fez == "chamar":
 		dia = _encaixar(r.id, util(somar(hoje, 1)), int(ultima.consulta) + 1)
@@ -245,7 +263,7 @@ func abrir_ubs() -> void:
 func pode_fechar() -> bool:
 	return aberta and atual == "" and (pendentes().is_empty() or minuto >= turnos()[-1][1])
 
-func fechar_ubs() -> int: # devolve quantos dias passaram até o próximo com gente marcada
+func fechar_ubs() -> int: # devolve quantos dias passaram até o próximo com gente marcada ou com resultado para ler
 	var antes := hoje
 	var amanha := util(somar(hoje, 1))
 	for v: Dictionary in pendentes():
@@ -254,7 +272,10 @@ func fechar_ubs() -> int: # devolve quantos dias passaram até o próximo com ge
 		prestigio = maxi(prestigio - 1, 0) # veio e voltou para casa sem atendimento
 	prestigio = maxi(prestigio - farmacia.fechar_dia(hoje), 0) # foi para casa sem o remédio
 	var futuras := proximas()
+	var resultado := _proximo_resultado()
 	hoje = futuras[0].data if futuras else amanha
+	if resultado != "" and (resultado < hoje or futuras.is_empty()): # sem parar aqui, ninguém teria como ligar a tempo
+		hoje = [util(resultado), amanha].max()
 	farmacia.receber(hoje)
 	aberta = false
 	minuto = turnos()[0][0]

@@ -5,7 +5,7 @@
 ## O que você faz
 
 1. **Pede, no Plano.** Ao lado de cada exame está o prazo. Marcar “Pedir com prioridade e acompanhar”, nos Cuidados, encurta a fila. O prazo aparece também no resumo, ao lado do retorno: marcar a volta para antes do resultado é voltar para nada.
-2. **O resultado chega na bandeja da sua mesa**, no dia certo, com ou sem consulta marcada. Pelo computador, a Agenda também leva até ela.
+2. **O resultado chega na bandeja da sua mesa**, no dia certo. O calendário para ali mesmo que ninguém tenha consulta, porque sem isso não haveria como ligar a tempo. Pelo computador, a Agenda também leva até ela.
 3. **Lê a folha.** Ela vem inteira, com todas as linhas do exame, a referência ao lado e nada em destaque. Clicar numa linha passa a caneta em volta do valor. O que você circulou é o que fica no prontuário.
 4. **Decide.** Ver no retorno, chamar antes, colher de novo ou mandar para o hospital hoje. O jogo não comenta a escolha.
 5. **No retorno**, o que ninguém abriu espera fechado na aba Exames.

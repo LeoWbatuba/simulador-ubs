@@ -202,6 +202,12 @@ func decidir(r: Dictionary, fez: String, marcas: Array, hoje: String) -> void: #
 		refeitos.append({"exame": r.exame, "data": hoje})
 	salvar()
 
+func a_caminho() -> Array: # já encerrada: os dias dos resultados que chegam depois desta consulta, fora os já resolvidos
+	numero += 1
+	var saida := pedidos().filter(func(p: Dictionary) -> bool: return p.chega > data and not bandeja.has(p.chave)).map(func(p: Dictionary) -> String: return p.chega)
+	numero -= 1
+	return saida
+
 func chegaram(ate: String, volta := "") -> Array: # já encerrada: o que chegou até este dia e ninguém resolveu, com o texto e o que se devia fazer
 	var de := data
 	numero += 1
