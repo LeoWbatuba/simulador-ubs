@@ -368,6 +368,24 @@
               "cuidado": [
                 "Combinar o prazo do tratamento"
               ]
+            },
+            {
+              "escreveu": [
+                "Prednisona",
+                "Amoxicilina",
+                "Amoxicilina-clavulanato",
+                "Cefalexina",
+                "Azitromicina",
+                "Claritromicina",
+                "Clindamicina",
+                "Doxiciclina",
+                "Ciprofloxacino",
+                "Nitrofurantoína",
+                "Sulfametoxazol com trimetoprima",
+                "Miconazol vaginal",
+                "Omeprazol",
+                "Flunarizina"
+              ]
             }
           ]
         }
@@ -588,11 +606,17 @@
       {
         "nome": "parou_cedo",
         "quando": {
-          "remedio": [
-            "Amoxicilina",
-            "Amoxicilina-clavulanato",
-            "Cefalexina"
-          ],
+          "leitura": {
+            "Amoxicilina": [
+              "sem_dias"
+            ],
+            "Amoxicilina-clavulanato": [
+              "sem_dias"
+            ],
+            "Cefalexina": [
+              "sem_dias"
+            ]
+          },
           "sem_cuidado": [
             "Combinar o prazo do tratamento"
           ],
@@ -652,6 +676,24 @@
                     "cuidado": [
                       "Combinar o prazo do tratamento"
                     ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
                   }
                 ]
               }
@@ -684,8 +726,9 @@
               "vale": 1
             }
           },
-          "porque": "Parou quando a febre passou, e a infecção não tinha ido embora. A receita não dizia o prazo, ou não disse o motivo dele."
+          "porque": "Parou quando a febre passou, e a infecção não tinha ido embora. A receita não dizia por quantos dias."
         },
+        "papel": "Não dizia por quantos dias. Ele melhorou, eu guardei o resto.",
         "exame": {
           "Garganta": "Amígdalas vermelhas, com placas do lado esquerdo.",
           "Temperatura e SpO2": "Temperatura 38,3 °C. FR 20 irpm. Saturação 98% em ar ambiente.",
@@ -749,8 +792,30 @@
               "texto": "reforçar o prazo",
               "porque": "Ele está ótimo, e é agora que se para.",
               "quando": {
-                "cuidado": [
-                  "Combinar o prazo do tratamento"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Combinar o prazo do tratamento"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             }
@@ -1083,6 +1148,10 @@
   },
   "reflexos": {},
   "maos": {},
+  "receita": {
+    "Amoxicilina": "garganta"
+  },
+  "receita_grave": {},
   "torax": [],
   "abdome": []
 }

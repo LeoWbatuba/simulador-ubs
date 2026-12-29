@@ -423,10 +423,32 @@
         "texto": "avisar que a tosse demora a sumir",
         "porque": "De uma a quatro semanas, às vezes três meses. Sem o aviso, ele conclui que não era o remédio.",
         "quando": {
-          "cuidado": [
-            "Avisar dos efeitos e da demora",
-            "Explicar a hipótese e o plano",
-            "Combinar o prazo do tratamento"
+          "qualquer": [
+            {
+              "cuidado": [
+                "Avisar dos efeitos e da demora",
+                "Explicar a hipótese e o plano",
+                "Combinar o prazo do tratamento"
+              ]
+            },
+            {
+              "escreveu": [
+                "Prednisona",
+                "Amoxicilina",
+                "Amoxicilina-clavulanato",
+                "Cefalexina",
+                "Azitromicina",
+                "Claritromicina",
+                "Clindamicina",
+                "Doxiciclina",
+                "Ciprofloxacino",
+                "Nitrofurantoína",
+                "Sulfametoxazol com trimetoprima",
+                "Miconazol vaginal",
+                "Omeprazol",
+                "Flunarizina"
+              ]
+            }
           ]
         }
       },
@@ -852,10 +874,32 @@
               "texto": "trocar de novo, avisando do prazo",
               "porque": "Quatro semanas é a prova justa.",
               "quando": {
-                "cuidado": [
-                  "Avisar dos efeitos e da demora",
-                  "Explicar a hipótese e o plano",
-                  "Combinar o prazo do tratamento"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Avisar dos efeitos e da demora",
+                      "Explicar a hipótese e o plano",
+                      "Combinar o prazo do tratamento"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             },
@@ -1070,10 +1114,32 @@
               "texto": "avisar que a tosse demora a sumir",
               "porque": "De uma a quatro semanas.",
               "quando": {
-                "cuidado": [
-                  "Avisar dos efeitos e da demora",
-                  "Explicar a hipótese e o plano",
-                  "Combinar o prazo do tratamento"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Avisar dos efeitos e da demora",
+                      "Explicar a hipótese e o plano",
+                      "Combinar o prazo do tratamento"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             }
@@ -1154,6 +1220,8 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {},
+  "receita_grave": {},
   "torax": [],
   "abdome": []
 }

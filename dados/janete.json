@@ -609,9 +609,31 @@
               "texto": "acompanhar as doses de perto",
               "porque": "São seis meses, e ela vai se sentir bem no segundo.",
               "quando": {
-                "cuidado": [
-                  "Visita do agente de saúde",
-                  "Combinar o prazo do tratamento"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Visita do agente de saúde",
+                      "Combinar o prazo do tratamento"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             },
@@ -726,9 +748,31 @@
               "texto": "acompanhar as doses de perto",
               "porque": "O tratamento de seis meses começou anteontem.",
               "quando": {
-                "cuidado": [
-                  "Visita do agente de saúde",
-                  "Combinar o prazo do tratamento"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Visita do agente de saúde",
+                      "Combinar o prazo do tratamento"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             },
@@ -1026,6 +1070,8 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {},
+  "receita_grave": {},
   "torax": [
     {
       "ponto": "base_costas_esquerdo",

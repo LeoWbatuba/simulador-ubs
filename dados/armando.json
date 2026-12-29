@@ -1044,6 +1044,10 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {
+    "Ácido acetilsalicílico": "proteção"
+  },
+  "receita_grave": {},
   "torax": [],
   "abdome": []
 }

@@ -38,7 +38,7 @@ Marlene, Seu Valdir e Dona Lourdes já são três variações do molde 2.
 
 Todos os pacientes tomam fluoxetina 20 mg e dizem a mesma frase:
 
-> “Doutor, é rapidinho. Só vim renovar a fluoxetina.”
+> “Oi, é rapidinho. Só vim renovar a fluoxetina.”
 
 A armadilha é a pressa. Renovar sem perguntar parece gentil e às vezes está certo. O treino é descobrir, em poucos minutos, em qual paciente não está.
 

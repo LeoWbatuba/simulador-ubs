@@ -9,7 +9,7 @@
   "falas": [
     [
       "sorriso",
-      "Doutor, é rapidinho. Só vim renovar a fluoxetina."
+      "Oi, é rapidinho. Só vim renovar a fluoxetina."
     ]
   ],
   "pressao": {
@@ -663,9 +663,31 @@
               "texto": "combinar o prazo",
               "porque": "Depois da melhora, são 6 a 9 meses de tratamento.",
               "quando": {
-                "cuidado": [
-                  "Combinar o prazo do tratamento",
-                  "Explicar a hipótese e o plano"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Combinar o prazo do tratamento",
+                      "Explicar a hipótese e o plano"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             }
@@ -1147,6 +1169,8 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {},
+  "receita_grave": {},
   "torax": [],
   "abdome": []
 }

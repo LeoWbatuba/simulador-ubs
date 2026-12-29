@@ -9,7 +9,7 @@
   "falas": [
     [
       "baixo",
-      "Doutor, é rapidinho. Só vim renovar a fluoxetina."
+      "Oi, é rapidinho. Só vim renovar a fluoxetina."
     ]
   ],
   "pressao": {
@@ -972,7 +972,7 @@
         "falas": [
           [
             "baixo",
-            "Parei, como o senhor mandou. Aquilo melhorou. O resto, não."
+            "Parei, como você mandou. Aquilo melhorou. O resto, não."
           ]
         ],
         "respostas": {
@@ -1195,7 +1195,7 @@
         "falas": [
           [
             "baixo",
-            "Estou do mesmo jeito. Renovar resolve, doutor?"
+            "Estou do mesmo jeito. Renovar resolve?"
           ]
         ],
         "respostas": {
@@ -1387,6 +1387,8 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {},
+  "receita_grave": {},
   "torax": [],
   "abdome": []
 }

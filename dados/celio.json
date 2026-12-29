@@ -424,9 +424,31 @@
         "texto": "ensinar até quando tomar",
         "porque": "A febre some em dois ou três dias, e é aí que se abandona o remédio.",
         "quando": {
-          "cuidado": [
-            "Ensinar como tomar ou usar",
-            "Combinar o prazo do tratamento"
+          "qualquer": [
+            {
+              "cuidado": [
+                "Ensinar como tomar ou usar",
+                "Combinar o prazo do tratamento"
+              ]
+            },
+            {
+              "escreveu": [
+                "Prednisona",
+                "Amoxicilina",
+                "Amoxicilina-clavulanato",
+                "Cefalexina",
+                "Azitromicina",
+                "Claritromicina",
+                "Clindamicina",
+                "Doxiciclina",
+                "Ciprofloxacino",
+                "Nitrofurantoína",
+                "Sulfametoxazol com trimetoprima",
+                "Miconazol vaginal",
+                "Omeprazol",
+                "Flunarizina"
+              ]
+            }
           ]
         }
       },
@@ -594,9 +616,31 @@
               "texto": "lembrar até que dia tomar",
               "porque": "A receita da alta também tem prazo.",
               "quando": {
-                "cuidado": [
-                  "Ensinar como tomar ou usar",
-                  "Combinar o prazo do tratamento"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Ensinar como tomar ou usar",
+                      "Combinar o prazo do tratamento"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             },
@@ -650,12 +694,20 @@
       {
         "nome": "parou_cedo",
         "quando": {
-          "remedio": [
-            "Amoxicilina",
-            "Amoxicilina-clavulanato",
-            "Azitromicina",
-            "Claritromicina"
-          ],
+          "leitura": {
+            "Amoxicilina": [
+              "sem_dias"
+            ],
+            "Amoxicilina-clavulanato": [
+              "sem_dias"
+            ],
+            "Azitromicina": [
+              "sem_dias"
+            ],
+            "Claritromicina": [
+              "sem_dias"
+            ]
+          },
           "sem_cuidado": [
             "Ensinar como tomar ou usar",
             "Combinar o prazo do tratamento"
@@ -724,9 +776,31 @@
               "texto": "dizer até que dia",
               "porque": "Escrito na caixa, com a data.",
               "quando": {
-                "cuidado": [
-                  "Ensinar como tomar ou usar",
-                  "Combinar o prazo do tratamento"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Ensinar como tomar ou usar",
+                      "Combinar o prazo do tratamento"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             },
@@ -754,9 +828,10 @@
               "vale": 1
             }
           },
-          "porque": "Sentir-se bem não é estar tratado. Ninguém lhe disse até quando tomar, e ele fez o que quase todo mundo faz."
+          "porque": "Sentir-se bem não é estar tratado. Nem o papel dizia até quando tomar, e ele fez o que quase todo mundo faz."
         },
         "demora": 6,
+        "papel": "Dizia de quantas em quantas horas. Até quando, não.",
         "exame": {
           "Estado geral": "Cansado, corado de febre. Orientado.",
           "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 96 bpm.",
@@ -824,9 +899,31 @@
               "texto": "lembrar até que dia tomar",
               "porque": "É agora, sem febre, que se abandona.",
               "quando": {
-                "cuidado": [
-                  "Ensinar como tomar ou usar",
-                  "Combinar o prazo do tratamento"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Ensinar como tomar ou usar",
+                      "Combinar o prazo do tratamento"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             },
@@ -1043,6 +1140,12 @@
   "maos": {
     "umidas": true
   },
+  "receita": {
+    "Amoxicilina": "pulmão",
+    "Azitromicina": "pulmão",
+    "Claritromicina": "infecção"
+  },
+  "receita_grave": {},
   "torax": [
     {
       "ponto": "base_costas_direito",

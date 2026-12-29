@@ -11,6 +11,7 @@ static var rascunho := {} # sobrevive a fechar, abrir e trocar de aba, enquanto 
 static var area := ""
 static var parte := "Remédios"
 static var abertos := {} # "parte/grupo": true, para as listas longas
+static var escrevendo := "" # o remédio cuja linha está aberta
 static var _de := ""
 
 var dados: Dictionary
@@ -32,9 +33,10 @@ func _ready() -> void:
 		area = areas.keys()[0]
 		parte = "Remédios"
 		abertos = {}
+		escrevendo = ""
 		var antes := ficha.conduta_anterior()
 		rascunho = {"principal": antes.get("principal", ""), "certeza": antes.get("certeza", "Hipótese"), "diferenciais": [],
-			"remedios": antes.get("remedios", {}).duplicate(), "em_uso": {}, "escada": {}, "exames": [], "cuidados": [], "retorno": -1}
+			"remedios": antes.get("remedios", {}).duplicate(), "receitas": antes.get("receitas", {}).duplicate(true), "em_uso": {}, "escada": {}, "exames": [], "cuidados": [], "retorno": -1}
 	ligar()
 	pessoa()
 	aviso = rotulo("", Vector2(DIREITA + 2, 329))
@@ -130,7 +132,7 @@ func _seguir() -> void:
 func _plano() -> void:
 	var y := 132.0
 	for p: String in PARTES:
-		menu[p] = item(p, PARTES[p], y, abrir_parte.bind(p))
+		menu[p] = item(p, PARTES[p], y, _ir_para.bind(p))
 		y += 29
 	lista = coluna(Rect2(DIREITA, 38, 290, 282))
 	var b := botao("Encerrar consulta", Rect2(460, 322, 172, 26), _confirmar)
@@ -139,6 +141,8 @@ func _plano() -> void:
 	abrir_parte(parte)
 
 func abrir_parte(p: String) -> void:
+	if p != parte:
+		escrevendo = ""
 	parte = p
 	_limpar(lista)
 	match p:
@@ -162,6 +166,10 @@ func abrir_parte(p: String) -> void:
 				_opcao(par[0], 276, int(par[1]) == rascunho.retorno, _retornar.bind(int(par[1])), lista)
 	_resumir()
 
+func _ir_para(p: String) -> void: # clicar em Remédios com uma linha aberta volta à lista
+	escrevendo = ""
+	abrir_parte(p)
+
 func _grupo(nome: String, marcados: int) -> bool: # o título abre e fecha a lista dele; diz se está aberta
 	var chave := "%s/%s" % [parte, nome]
 	var aberto: bool = abertos.get(chave, false)
@@ -173,6 +181,9 @@ func _grupo(nome: String, marcados: int) -> bool: # o título abre e fecha a lis
 	return aberto
 
 func _remedios() -> void:
+	if escrevendo != "":
+		_escrever_linha()
+		return
 	if ficha.ja_usa():
 		linha("Já usa. Clique para mudar.", lista, TITULO)
 	for r: String in ficha.ja_usa():
@@ -189,20 +200,8 @@ func _remedios() -> void:
 		if not _grupo(grupo, dados.remedios[grupo].filter(func(r: String) -> bool: return rascunho.remedios.has(r)).size()):
 			continue
 		for r: String in dados.remedios[grupo]:
-			var h := HBoxContainer.new()
-			h.add_theme_constant_override("separation", 3)
-			lista.add_child(h)
-			var b := _opcao(r, 276 if not rascunho.remedios.has(r) else 134, rascunho.remedios.has(r), func() -> void: pass, h)
-			var dose := LineEdit.new()
-			dose.placeholder_text = "dose e horário"
-			dose.text = rascunho.remedios.get(r, "")
-			dose.custom_minimum_size = Vector2(139, 26)
-			dose.visible = rascunho.remedios.has(r)
-			dose.text_changed.connect(func(t: String) -> void:
-				rascunho.remedios[r] = t
-				_resumir())
-			h.add_child(dose)
-			b.pressed.connect(_receitar.bind(r, b, dose))
+			var b := _opcao(r, 276, rascunho.remedios.has(r), func() -> void: pass, lista)
+			b.pressed.connect(_receitar.bind(r))
 			var tem := Label.new() # o que há na farmácia da UBS
 			tem.name = "Tem"
 			tem.text = agenda.farmacia.situacao(r)
@@ -211,21 +210,35 @@ func _remedios() -> void:
 			tem.position = Vector2(166, 4)
 			tem.size = Vector2(102, 18)
 			tem.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			tem.visible = not dose.visible
 			b.add_child(tem)
 
-func _receitar(r: String, b: Button, dose: LineEdit) -> void:
-	if rascunho.remedios.has(r):
-		rascunho.remedios.erase(r)
-	else:
-		rascunho.remedios[r] = dose.text
-	dose.visible = rascunho.remedios.has(r)
-	b.custom_minimum_size.x = 134 if dose.visible else 276
-	b.get_node("Tem").visible = not dose.visible
-	pintar(b, cor if dose.visible else VAZIO)
-	if dose.visible:
-		dose.grab_focus()
-	_resumir()
+func _receitar(r: String) -> void: # abre a linha da receita, em branco na primeira vez
+	if not rascunho.receitas.has(r):
+		rascunho.receitas[r] = Receita.nova()
+	escrevendo = r
+	_anotar_receita()
+	abrir_parte.call_deferred("Remédios")
+
+func _escrever_linha() -> void:
+	var e := PainelReceita.new()
+	lista.add_child(e)
+	e.montar(self, escrevendo, rascunho.receitas[escrevendo])
+	e.mudou.connect(func() -> void:
+		_anotar_receita()
+		_resumir())
+	e.voltou.connect(_fechar_linha)
+	e.tirou.connect(func() -> void:
+		rascunho.remedios.erase(escrevendo)
+		rascunho.receitas.erase(escrevendo)
+		_fechar_linha())
+	_anotar_receita()
+
+func _anotar_receita() -> void: # a frase curta é o que o prontuário guarda
+	rascunho.remedios[escrevendo] = Receita.resumo(escrevendo, rascunho.receitas[escrevendo], ficha.caso)
+
+func _fechar_linha() -> void:
+	escrevendo = ""
+	abrir_parte.call_deferred("Remédios")
 
 func _mexer(r: String, b: Button) -> void:
 	rascunho.em_uso[r] = MEXER[(MEXER.find(rascunho.em_uso.get(r, "Manter")) + 1) % MEXER.size()]
@@ -263,10 +276,17 @@ func _retornar(dias: int) -> void:
 func _resumir() -> void: # tudo o que já foi decidido, de uma vez
 	aviso.text = ""
 	_limpar(resumo)
+	var remedios: Array = rascunho.remedios.keys().map(func(r: String) -> String: return (r + " " + rascunho.remedios[r]).strip_edges())
+	var mexidos: Array = rascunho.em_uso.keys().filter(func(r: String) -> bool: return rascunho.em_uso[r] != "Manter").map(func(r: String) -> String: return "%s %s%s" % [rascunho.em_uso[r], r.to_lower(), ": " + Escada.em_texto(rascunho.escada[r]) if rascunho.escada.has(r) else ""])
+	var quantos := {"Remédios": mexidos.size() + remedios.size(), "Exames": rascunho.exames.size(), "Cuidados": rascunho.cuidados.size(), "Retorno": 0}
+	for p: String in menu:
+		menu[p].text = p + ("  %d" % quantos[p] if quantos[p] else "")
+		pintar(menu[p], cor if p == parte else VAZIO)
+	if escrevendo != "" and lista.get_child_count() and lista.get_child(0) is PainelReceita: # com uma linha aberta, a frase dela
+		lista.get_child(0).escrever(resumo)
+		return
 	linha("Hipótese principal", resumo, TITULO)
 	linha(rascunho.principal if rascunho.principal != "" else "Falta escolher.", resumo)
-	var mexidos: Array = rascunho.em_uso.keys().filter(func(r: String) -> bool: return rascunho.em_uso[r] != "Manter").map(func(r: String) -> String: return "%s %s%s" % [rascunho.em_uso[r], r.to_lower(), ": " + Escada.em_texto(rascunho.escada[r]) if rascunho.escada.has(r) else ""])
-	var remedios: Array = rascunho.remedios.keys().map(func(r: String) -> String: return (r + " " + rascunho.remedios[r]).strip_edges())
 	for x: Array in [["Remédios", mexidos + remedios], ["Exames", rascunho.exames], ["Cuidados", rascunho.cuidados]]:
 		if x[1]:
 			linha(x[0], resumo, TITULO)
@@ -275,10 +295,6 @@ func _resumir() -> void: # tudo o que já foi decidido, de uma vez
 	linha("Retorno", resumo, TITULO)
 	var volta: Array = dados.retornos.filter(func(par: Array) -> bool: return int(par[1]) == rascunho.retorno)
 	linha(volta[0][0] if volta else "Falta escolher.", resumo)
-	var quantos := {"Remédios": mexidos.size() + remedios.size(), "Exames": rascunho.exames.size(), "Cuidados": rascunho.cuidados.size(), "Retorno": 0}
-	for p: String in menu:
-		menu[p].text = p + ("  %d" % quantos[p] if quantos[p] else "")
-		pintar(menu[p], cor if p == parte else VAZIO)
 
 func _confirmar() -> void:
 	if rascunho.principal == "":
@@ -290,4 +306,10 @@ func _confirmar() -> void:
 		abrir_parte("Retorno")
 		aviso.text = "Escolha quando a pessoa volta."
 	else:
-		confirmou.emit(rascunho.duplicate(true))
+		_entregar()
+
+func _entregar() -> void: # a folha, antes de a pessoa sair com ela
+	var f := FolhaDaReceita.new()
+	add_child(f)
+	f.montar(self, rascunho)
+	f.assinou.connect(func() -> void: confirmou.emit(rascunho.duplicate(true)))

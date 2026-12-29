@@ -1013,6 +1013,24 @@
                     "nao_usa": [
                       "Biperideno"
                     ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
                   }
                 ]
               }
@@ -1283,6 +1301,8 @@
       "estendidas": 2
     }
   },
+  "receita": {},
+  "receita_grave": {},
   "torax": [],
   "abdome": []
 }

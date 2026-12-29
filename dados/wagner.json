@@ -645,8 +645,30 @@
               "texto": "combinar até quando",
               "porque": "Para ninguém parar na primeira semana boa.",
               "quando": {
-                "cuidado": [
-                  "Combinar o prazo do tratamento"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Combinar o prazo do tratamento"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             },
@@ -1171,6 +1193,8 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {},
+  "receita_grave": {},
   "torax": [],
   "abdome": []
 }

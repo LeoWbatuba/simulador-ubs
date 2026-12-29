@@ -61,6 +61,7 @@ class Familia:
         return c
 # condutas de exemplo, para o teste e para o modo desenvolvedor
 def c_(remedios=None,em_uso=None,exames=(),cuidados=(),escada=None): return dict(remedios=remedios or {},em_uso=em_uso or {},exames=list(exames),cuidados=list(cuidados),**(dict(escada=escada) if escada else {}))
+def folha(conduta,**errado): return dict(conduta,receitas=errado) # o que está escrito diferente do certo. Sem isso, a receita do exemplo sai certa (Receita.completar)
 def desce(r,de,*degraus): return dict(em_uso={r:"Reduzir"},escada={r:dict(de=de,degraus=list(degraus))}) # a redução em gotas, um degrau a cada duas semanas
 def boa_(principal,difs,retorno,*a,**k): return dict(c_(*a,**k),principal=principal,certeza="Hipótese",diferenciais=difs,retorno=retorno)
 def susp(*n): return {x:"Suspender" for x in n}

@@ -390,9 +390,31 @@
         "texto": "dizer quanto tempo costuma durar",
         "porque": "Quem não sabe que pode levar semanas conclui, no décimo dia, que o tratamento falhou.",
         "quando": {
-          "cuidado": [
-            "Explicar a hipótese e o plano",
-            "Combinar o prazo do tratamento"
+          "qualquer": [
+            {
+              "cuidado": [
+                "Explicar a hipótese e o plano",
+                "Combinar o prazo do tratamento"
+              ]
+            },
+            {
+              "escreveu": [
+                "Prednisona",
+                "Amoxicilina",
+                "Amoxicilina-clavulanato",
+                "Cefalexina",
+                "Azitromicina",
+                "Claritromicina",
+                "Clindamicina",
+                "Doxiciclina",
+                "Ciprofloxacino",
+                "Nitrofurantoína",
+                "Sulfametoxazol com trimetoprima",
+                "Miconazol vaginal",
+                "Omeprazol",
+                "Flunarizina"
+              ]
+            }
           ]
         }
       },
@@ -682,9 +704,31 @@
               "texto": "dizer quanto tempo costuma durar",
               "porque": "É a parte da consulta que faltou.",
               "quando": {
-                "cuidado": [
-                  "Explicar a hipótese e o plano",
-                  "Combinar o prazo do tratamento"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Explicar a hipótese e o plano",
+                      "Combinar o prazo do tratamento"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             },
@@ -862,6 +906,8 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {},
+  "receita_grave": {},
   "torax": [],
   "abdome": []
 }

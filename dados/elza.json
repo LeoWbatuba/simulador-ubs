@@ -817,6 +817,118 @@
         }
       },
       {
+        "nome": "cafe_com_leite",
+        "quando": {
+          "leitura": {
+            "Sulfato ferroso": [
+              "comida"
+            ]
+          }
+        },
+        "falas": [
+          [
+            "neutro",
+            "Tomei o mês inteiro. Continuo parando na ladeira."
+          ]
+        ],
+        "respostas": {
+          "r_ar": [
+            "Igual. Paro no mesmo portão.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O ferro, com o café com leite. Para não esquecer.",
+            "neutro"
+          ],
+          "r_novo": [
+            "As fezes escureceram. É do ferro?",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_ar",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "procurar de onde o sangue sai",
+              "porque": "Tomar o ferro direito não responde a essa pergunta.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "exame": [
+                      "Colonoscopia"
+                    ]
+                  },
+                  {
+                    "cuidado": [
+                      "Encaminhar ao especialista"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "escrever o ferro longe da comida",
+              "porque": "Uma hora antes ou duas depois. Longe do café e do leite, e bem com suco de laranja.",
+              "quando": {
+                "escreveu": [
+                  "Sulfato ferroso"
+                ]
+              }
+            },
+            {
+              "texto": "repetir o hemograma em um mês",
+              "porque": "É ele que diz se agora entrou.",
+              "quando": {
+                "exame": [
+                  "Hemograma"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "escrever do mesmo jeito",
+              "porque": "Com café, nem o dobro da dose entra.",
+              "quando": {
+                "mal_escrito": [
+                  "Sulfato ferroso"
+                ]
+              }
+            },
+            {
+              "texto": "polivitamínico",
+              "porque": "Quase não tem ferro.",
+              "quando": {
+                "remedio": [
+                  "Polivitamínico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Anemia por falta de ferro": {
+              "vale": 1
+            },
+            "Anemia": {
+              "vale": 0.7,
+              "nota": "É. Falta o tipo e, sobretudo, a causa."
+            }
+          },
+          "porque": "O ferro certo, na hora errada. Num estudo com mulheres com pouco ferro, tomá-lo junto do café da manhã cortou dois terços do que entrava. Um mês depois, a hemoglobina quase não se mexeu."
+        },
+        "papel": "De comida, não dizia para ficar longe. Pus junto do café.",
+        "exames": {
+          "Hemograma": "hemoglobina 8,5 g/dL, hemácias pequenas (referência 12 a 16)."
+        }
+      },
+      {
         "nome": "bolo_de_fuba",
         "quando": {
           "remedio": [
@@ -1117,6 +1229,12 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {},
+  "receita_grave": {
+    "Sulfato ferroso": [
+      "comida"
+    ]
+  },
   "torax": [],
   "abdome": []
 }

@@ -652,7 +652,7 @@
             "baixo"
           ],
           "r_tomou": [
-            "O remédio que o senhor passou.",
+            "O remédio que você passou.",
             "baixo"
           ],
           "r_novo": [
@@ -1179,6 +1179,8 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {},
+  "receita_grave": {},
   "torax": [],
   "abdome": []
 }

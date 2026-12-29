@@ -1627,6 +1627,126 @@
     },
     "versoes": [
       {
+        "nome": "nos_dias_ruins",
+        "quando": {
+          "leitura": {
+            "Fluoxetina": [
+              "se_precisar"
+            ],
+            "Sertralina": [
+              "se_precisar"
+            ]
+          },
+          "primeira": true
+        },
+        "falas": [
+          [
+            "baixo",
+            "Tomei quatro. Nos outros dias, até que dava."
+          ]
+        ],
+        "respostas": {
+          "r_remedio": [
+            "Só quando o dia era ruim demais. O resto está na gaveta.",
+            "neutro"
+          ],
+          "r_efeitos": [
+            "Um enjoo, cada vez que tomava.",
+            "neutro"
+          ],
+          "r_sono": [
+            "Três da manhã, igual.",
+            "baixo"
+          ],
+          "r_humor": [
+            "Do mesmo jeito. Pensei que ia ser rápido.",
+            "baixo"
+          ],
+          "r_trabalho": [
+            "Vou, me arrastando.",
+            "baixo"
+          ],
+          "r_morte": [
+            "Ainda passa pela cabeça. Não pensei em fazer nada.",
+            "baixo"
+          ],
+          "r_energia": [
+            "Não. Quem me dera.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_remedio",
+            "r_efeitos",
+            "r_humor",
+            "r_morte",
+            "r_energia"
+          ],
+          "seguranca": [
+            {
+              "texto": "retorno em até duas semanas",
+              "porque": "O risco ainda pede acompanhamento de perto.",
+              "quando": {
+                "retorno_max": 14
+              }
+            },
+            {
+              "texto": "perguntar de novo sobre morte",
+              "porque": "O risco se reavalia a cada consulta.",
+              "quando": {
+                "perguntou": [
+                  "r_morte"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "escrever de novo, para todo dia",
+              "porque": "Uma vez por dia, com a hora e até quando.",
+              "quando": {
+                "escreveu": [
+                  "Fluoxetina",
+                  "Sertralina"
+                ]
+              }
+            },
+            {
+              "texto": "explicar por que é todo dia",
+              "porque": "Quem entende o motivo não precisa adivinhar o papel.",
+              "quando": {
+                "cuidado": [
+                  "Avisar dos efeitos e da demora",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "dar o remédio como fracassado",
+              "porque": "Quatro comprimidos em duas semanas não testam nada.",
+              "quando": {
+                "remedio": [
+                  "Amitriptilina",
+                  "Nortriptilina",
+                  "Clomipramina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Episódio depressivo": {
+              "vale": 1
+            }
+          },
+          "porque": "O quadro é o mesmo: o tratamento não chegou a começar. Antidepressivo não age no dia ruim. Age porque foi tomado também nos bons, por semanas."
+        },
+        "papel": "Dizia “se precisar”. Eu achei que precisar era no dia ruim."
+      },
+      {
         "nome": "parou",
         "quando": {
           "tratamento": [
@@ -2685,5 +2805,7 @@
     "sente": "sem tontura"
   },
   "reflexos": {},
-  "maos": {}
+  "maos": {},
+  "receita": {},
+  "receita_grave": {}
 }

@@ -830,8 +830,30 @@
               "texto": "combinar quando parar o omeprazol",
               "porque": "Sem a causa, ele não precisa de omeprazol para sempre.",
               "quando": {
-                "cuidado": [
-                  "Combinar o prazo do tratamento"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Combinar o prazo do tratamento"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             }
@@ -1110,6 +1132,10 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {
+    "Omeprazol": "estômago"
+  },
+  "receita_grave": {},
   "torax": [],
   "abdome": [
     {

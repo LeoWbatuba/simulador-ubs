@@ -1238,6 +1238,12 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {},
+  "receita_grave": {
+    "Furosemida": [
+      "hora"
+    ]
+  },
   "torax": [
     {
       "ponto": "base_costas_direito",

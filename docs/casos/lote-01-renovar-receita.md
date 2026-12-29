@@ -8,7 +8,7 @@ Os pacientes são fictícios. Falas, medidas, notas do PHQ-9 e desfechos foram i
 
 Todos têm fluoxetina 20 mg por dia no prontuário, com diagnóstico de episódio depressivo, e começam assim:
 
-> “Doutor, é rapidinho. Só vim renovar a fluoxetina.”
+> “Oi, é rapidinho. Só vim renovar a fluoxetina.”
 
 **No jogo**, a consulta é curta e cabem as oito perguntas. O que falta é paciência: o paciente olha para o relógio, e a sala está cheia.
 

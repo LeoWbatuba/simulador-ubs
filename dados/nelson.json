@@ -416,10 +416,32 @@
         "texto": "dizer que a redução vem depois",
         "porque": "Primeiro o corpo para. Depois se combina a escada.",
         "quando": {
-          "cuidado": [
-            "Retirada aos poucos, com plano",
-            "Combinar o prazo do tratamento",
-            "Explicar a hipótese e o plano"
+          "qualquer": [
+            {
+              "cuidado": [
+                "Retirada aos poucos, com plano",
+                "Combinar o prazo do tratamento",
+                "Explicar a hipótese e o plano"
+              ]
+            },
+            {
+              "escreveu": [
+                "Prednisona",
+                "Amoxicilina",
+                "Amoxicilina-clavulanato",
+                "Cefalexina",
+                "Azitromicina",
+                "Claritromicina",
+                "Clindamicina",
+                "Doxiciclina",
+                "Ciprofloxacino",
+                "Nitrofurantoína",
+                "Sulfametoxazol com trimetoprima",
+                "Miconazol vaginal",
+                "Omeprazol",
+                "Flunarizina"
+              ]
+            }
           ]
         }
       },
@@ -716,10 +738,32 @@
               "texto": "receita que não acabe antes do retorno",
               "porque": "Foi assim que tudo começou.",
               "quando": {
-                "cuidado": [
-                  "Combinar o prazo do tratamento",
-                  "Combinar sinais para voltar antes",
-                  "Receita para poucos dias"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Combinar o prazo do tratamento",
+                      "Combinar sinais para voltar antes",
+                      "Receita para poucos dias"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             },
@@ -885,10 +929,32 @@
               "texto": "dizer que a redução vem depois, e como",
               "porque": "Um degrau de cada vez.",
               "quando": {
-                "cuidado": [
-                  "Retirada aos poucos, com plano",
-                  "Combinar o prazo do tratamento",
-                  "Explicar a hipótese e o plano"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Retirada aos poucos, com plano",
+                      "Combinar o prazo do tratamento",
+                      "Explicar a hipótese e o plano"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             },
@@ -1032,10 +1098,32 @@
               "texto": "receita que não acabe antes do retorno",
               "porque": "Foi assim que tudo começou.",
               "quando": {
-                "cuidado": [
-                  "Combinar o prazo do tratamento",
-                  "Combinar sinais para voltar antes",
-                  "Receita para poucos dias"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Combinar o prazo do tratamento",
+                      "Combinar sinais para voltar antes",
+                      "Receita para poucos dias"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             },
@@ -1320,10 +1408,32 @@
               "texto": "receita que não acabe antes do retorno",
               "porque": "Foi assim que tudo começou.",
               "quando": {
-                "cuidado": [
-                  "Combinar o prazo do tratamento",
-                  "Combinar sinais para voltar antes",
-                  "Receita para poucos dias"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Combinar o prazo do tratamento",
+                      "Combinar sinais para voltar antes",
+                      "Receita para poucos dias"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             },
@@ -1485,6 +1595,8 @@
     },
     "umidas": true
   },
+  "receita": {},
+  "receita_grave": {},
   "torax": [],
   "abdome": []
 }

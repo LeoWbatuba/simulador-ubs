@@ -983,6 +983,165 @@
         }
       },
       {
+        "pressao": {
+          "sistolica": 136,
+          "diastolica": 84,
+          "frequencia": 74
+        },
+        "exame": {
+          "Estado geral": "Bom estado geral, sem edema.",
+          "Ausculta cardíaca": "Ritmo regular. Um som grave e fraco logo antes da primeira bulha, na ponta. Sem sopros. FC 74 bpm.",
+          "Pernas": "Sem inchaço."
+        },
+        "pernas": {
+          "direita": {},
+          "esquerda": {}
+        },
+        "nome": "dez_num_dia",
+        "quando": {
+          "mexeu": "Diclofenaco",
+          "sem_remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Naproxeno",
+            "Ácido acetilsalicílico"
+          ],
+          "leitura": {
+            "Paracetamol": [
+              "sem_teto"
+            ]
+          }
+        },
+        "falas": [
+          [
+            "neutro",
+            "Domingo o joelho gritou. Tomei dez do que você passou."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Foi só no domingo. Hoje está calmo.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Os da pressão, e o da dor. Dez num dia. Nos outros, dois ou três.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Nada. Nem enjoo.",
+            "neutro"
+          ],
+          "r_urina": [
+            "Normal.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo",
+            "r_urina"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar quantos, e em quanto tempo",
+              "porque": "É a conta que decide se é para o hospital. Enjoo, vômito e dor do lado direito também contam.",
+              "quando": {
+                "perguntou": [
+                  "r_tomou"
+                ]
+              }
+            },
+            {
+              "texto": "escrever o máximo por dia",
+              "porque": "Intervalo, máximo e motivo. É o que um “se doer” precisa ter.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "escreveu": [
+                      "Paracetamol",
+                      "Dipirona"
+                    ]
+                  },
+                  {
+                    "sem_remedio": [
+                      "Paracetamol",
+                      "Dipirona"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "contar o que o paracetamol faz em excesso",
+              "porque": "Ele acha que remédio de farmácia não faz mal. Já é a segunda vez.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Ensinar como tomar ou usar",
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            },
+            {
+              "texto": "cuidar do joelho",
+              "porque": "Exercício e fisioterapia. O comprimido só abafa.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia",
+                  "Peso, sono e atividade física"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "voltar ao anti-inflamatório",
+              "porque": "Foi ele que subiu a pressão e apertou o rim.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            },
+            {
+              "texto": "mandar ao hospital hoje",
+              "porque": "Foi num dia só, 5 g, e ele está bem.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Artrose": {
+              "vale": 1
+            },
+            "Hipertensão arterial": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 0.7,
+              "nota": "O do diclofenaco passou. O paracetamol, desta vez, não deixou marca."
+            }
+          },
+          "porque": "Dez comprimidos de 500 mg são 5 g: passou do máximo de 4 g num dia. Ficou abaixo do que manda ao pronto-socorro, que é 10 g ou 200 mg por quilo em 24 horas, ou 6 g por dia em dois dias seguidos. Foi sorte, e não segurança."
+        },
+        "papel": "Dizia “se doer”. Doeu, eu tomei. Doeu de novo, tomei de novo.",
+        "exames": {
+          "Enzimas do fígado": "TGO 24 U/L, TGP 27 U/L (referência até 40)."
+        }
+      },
+      {
         "nome": "suspendeu",
         "quando": {},
         "falas": [
@@ -997,7 +1156,7 @@
             "neutro"
           ],
           "r_tomou": [
-            "Só os da pressão. E o que o senhor passou.",
+            "Só os da pressão. E o que você passou.",
             "neutro"
           ],
           "r_novo": [
@@ -1205,6 +1364,8 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {},
+  "receita_grave": {},
   "torax": [],
   "abdome": []
 }

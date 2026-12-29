@@ -977,6 +977,10 @@
   "maos": {
     "umidas": true
   },
+  "receita": {
+    "Ácido acetilsalicílico": "infarto"
+  },
+  "receita_grave": {},
   "torax": [],
   "abdome": [],
   "cabeceira": 30

@@ -517,6 +517,146 @@
     },
     "versoes": [
       {
+        "receita": {
+          "Amoxicilina": "pylori",
+          "Claritromicina": "pylori",
+          "Omeprazol": "pylori"
+        },
+        "nome": "sobrou_bacteria",
+        "quando": {
+          "depois_de": [
+            "positivo"
+          ],
+          "remedio": [
+            "Amoxicilina"
+          ],
+          "leitura": {
+            "Amoxicilina": [
+              "curto"
+            ],
+            "Claritromicina": [
+              "curto"
+            ]
+          }
+        },
+        "falas": [
+          [
+            "baixo",
+            "Fiquei ótima. Durou uns dez dias. Voltou a queimar."
+          ]
+        ],
+        "respostas": {
+          "r_queima": [
+            "Do jeito que era antes.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Os três, até o dia que dizia. A boca ficou com gosto de metal.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ],
+          "r_alergia": [
+            "Nunca.",
+            "neutro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_queima",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "conferir se ela ainda está lá",
+              "porque": "Quatro semanas depois do antibiótico e duas sem omeprazol, para o teste não mentir.",
+              "quando": {
+                "exame": [
+                  "Pesquisa de H. pylori"
+                ]
+              }
+            },
+            {
+              "texto": "perguntar de novo pelos sinais de alarme",
+              "porque": "Fezes pretas ou peso caindo mudam o caminho.",
+              "quando": {
+                "perguntou": [
+                  "r_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "esquema diferente, com quem trata disso",
+              "porque": "Há outras combinações, com bismuto ou levofloxacino, que não estão nesta prateleira.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            },
+            {
+              "texto": "explicar por que são 14 dias",
+              "porque": "Desta vez vai doer mais tomar até o fim.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Explicar a hipótese e o plano",
+                      "Combinar o prazo do tratamento"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "repetir a claritromicina",
+              "porque": "Já foi usada e não resolveu. A chance agora é menor.",
+              "quando": {
+                "remedio": [
+                  "Claritromicina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Dispepsia não investigada": {
+              "vale": 1
+            }
+          },
+          "porque": "O tratamento é de 14 dias. Com 7, a bactéria sobrevive em 27 de cada 100 pessoas, e com 14, em 18. Em Lúcia, sobreviveu, e a que fica é, muitas vezes, a que resiste à claritromicina."
+        },
+        "papel": "Dizia os dias. Parei no dia certo.",
+        "exames": {
+          "Pesquisa de H. pylori": "positiva."
+        }
+      },
+      {
         "nome": "curou",
         "quando": {
           "depois_de": [
@@ -746,8 +886,30 @@
               "texto": "combinar os 14 dias",
               "porque": "Se parar antes, a bactéria pode ficar, e o segundo tratamento é mais difícil.",
               "quando": {
-                "cuidado": [
-                  "Combinar o prazo do tratamento"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Combinar o prazo do tratamento"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             }
@@ -799,14 +961,22 @@
           },
           "porque": "Com o teste positivo, trata-se a bactéria. Parte das pessoas melhora do sintoma, e o risco de úlcera cai.",
           "nota": "O esquema de 14 dias é o do protocolo de Jundiaí. O V Consenso aceita outros."
+        },
+        "receita": {
+          "Amoxicilina": "pylori",
+          "Claritromicina": "pylori",
+          "Omeprazol": "pylori"
         }
       },
       {
         "nome": "sem_prazo",
         "quando": {
-          "remedio": [
-            "Omeprazol"
-          ],
+          "leitura": {
+            "Omeprazol": [
+              "sem_dias",
+              "longo"
+            ]
+          },
           "sem_cuidado": [
             "Combinar o prazo do tratamento"
           ]
@@ -847,9 +1017,31 @@
               "texto": "combinar quando parar",
               "porque": "Ao parar, a queimação pode voltar por alguns dias. Avisar evita que ela recomece sozinha.",
               "quando": {
-                "cuidado": [
-                  "Combinar o prazo do tratamento",
-                  "Retirada aos poucos, com plano"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Combinar o prazo do tratamento",
+                      "Retirada aos poucos, com plano"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             }
@@ -882,7 +1074,8 @@
             }
           },
           "porque": "Melhorou, e ninguém disse quando parar. É assim que oito semanas viram dez anos."
-        }
+        },
+        "papel": "Não falava em parar. Perguntei para a minha mãe."
       },
       {
         "nome": "com_prazo",
@@ -928,9 +1121,31 @@
               "texto": "manter o combinado de parar",
               "porque": "O prazo continua valendo.",
               "quando": {
-                "cuidado": [
-                  "Combinar o prazo do tratamento",
-                  "Retirada aos poucos, com plano"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Combinar o prazo do tratamento",
+                      "Retirada aos poucos, com plano"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             }
@@ -1104,6 +1319,10 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {
+    "Omeprazol": "estômago"
+  },
+  "receita_grave": {},
   "torax": [],
   "abdome": [
     {

@@ -1022,6 +1022,9 @@
         },
         "exames": {
           "ECG": "onda T invertida na parede anterior."
+        },
+        "receita": {
+          "Ácido acetilsalicílico": "infarto"
         }
       }
     ],
@@ -1079,6 +1082,10 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {
+    "Ácido acetilsalicílico": "proteção"
+  },
+  "receita_grave": {},
   "torax": [],
   "abdome": []
 }

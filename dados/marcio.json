@@ -9,7 +9,7 @@
   "falas": [
     [
       "neutro",
-      "Doutor, é rapidinho. Só vim renovar a fluoxetina."
+      "Oi, é rapidinho. Só vim renovar a fluoxetina."
     ]
   ],
   "pressao": {
@@ -1038,7 +1038,7 @@
         ],
         "respostas": {
           "r_remedio": [
-            "Parei o da cabeça, como o senhor mandou.",
+            "Parei o da cabeça, como você mandou.",
             "neutro"
           ],
           "r_humor": [
@@ -1223,6 +1223,8 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {},
+  "receita_grave": {},
   "torax": [],
   "abdome": []
 }

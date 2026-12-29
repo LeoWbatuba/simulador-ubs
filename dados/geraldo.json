@@ -891,6 +891,187 @@
         "torax": []
       },
       {
+        "exame": {
+          "Estado geral": "Bom estado geral. Orientado.",
+          "Pernas": "Inchaço leve nos tornozelos.",
+          "Medida das panturrilhas": "38 cm nas duas.",
+          "Veias do pescoço": "Pouco visíveis com o tronco a 45 graus.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 80 bpm.",
+          "Ausculta pulmonar": "Raros estalos nas bases.",
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 96% em ar ambiente.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade. Para no caminho, sem ar."
+        },
+        "pressao": {
+          "sistolica": 128,
+          "diastolica": 78,
+          "frequencia": 80
+        },
+        "balanca": "Balança: peso 79 kg, altura 1,70 m, IMC 27,3 kg/m²",
+        "andar": {
+          "vel": 0.82,
+          "folego": 5.0
+        },
+        "coracao": {
+          "ritmo": "regular",
+          "achados": []
+        },
+        "pernas": {
+          "direita": {
+            "inchaco": 1,
+            "marca": 1,
+            "medida": 38
+          },
+          "esquerda": {
+            "inchaco": 1,
+            "marca": 1,
+            "medida": 38
+          }
+        },
+        "pescoco": {
+          "veias": 3
+        },
+        "torax": [
+          {
+            "ponto": "base_costas_direito",
+            "sons": [
+              {
+                "tipo": "estalos_finos",
+                "fase": "inspiracao",
+                "inicio": 0.6,
+                "fim": 1,
+                "quantidade": 0.3
+              }
+            ]
+          },
+          {
+            "ponto": "base_costas_esquerdo",
+            "sons": [
+              {
+                "tipo": "estalos_finos",
+                "fase": "inspiracao",
+                "inicio": 0.6,
+                "fim": 1,
+                "quantidade": 0.3
+              }
+            ]
+          }
+        ],
+        "nome": "cinco_vezes",
+        "quando": {
+          "remedio": [
+            "Furosemida"
+          ],
+          "leitura": {
+            "Furosemida": [
+              "hora"
+            ]
+          },
+          "mexeu": "Ibuprofeno",
+          "sem_remedio": [
+            "Ibuprofeno",
+            "Diclofenaco",
+            "Naproxeno",
+            "Ácido acetilsalicílico"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Desinchou. Mas levanto cinco vezes por noite."
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "A bota entrou.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O da água, à noite. Como está no papel.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Tropecei no tapete, às três da manhã. Segurei na parede.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "passar para a manhã",
+              "porque": "Escrito na receita, com a hora.",
+              "quando": {
+                "escreveu": [
+                  "Furosemida"
+                ]
+              }
+            },
+            {
+              "texto": "continuar sem anti-inflamatório",
+              "porque": "O joelho dói, e é aí que ele volta ao mercado.",
+              "quando": {
+                "cuidado": [
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            },
+            {
+              "texto": "creatinina e potássio",
+              "porque": "Com diurético e enalapril, conferem-se logo.",
+              "quando": {
+                "exame": [
+                  "Creatinina",
+                  "Potássio"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "perguntar pelo tapete",
+              "porque": "Uma queda aos 68 pode custar mais que o coração.",
+              "quando": {
+                "cuidado": [
+                  "Prevenir quedas em casa"
+                ]
+              }
+            },
+            {
+              "texto": "continuar a se pesar",
+              "porque": "É o que mostra a hora de ajustar o diurético.",
+              "quando": {
+                "cuidado": [
+                  "Pesar-se todo dia"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "suspender a furosemida",
+              "porque": "Ela está certa. A hora é que não estava.",
+              "quando": {
+                "sem_remedio": [
+                  "Furosemida"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Insuficiência cardíaca": {
+              "vale": 1
+            }
+          },
+          "porque": "O remédio funcionou, na hora errada. A furosemida faz urinar nas seis horas seguintes. Tomada ao deitar, são 68 anos num corredor escuro, cinco vezes por noite."
+        },
+        "papel": "Dizia “à noite”. Deitei, e a bexiga acordou."
+      },
+      {
         "nome": "melhor",
         "quando": {
           "remedio": [
@@ -1485,6 +1666,12 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {},
+  "receita_grave": {
+    "Furosemida": [
+      "hora"
+    ]
+  },
   "torax": [
     {
       "ponto": "base_costas_direito",

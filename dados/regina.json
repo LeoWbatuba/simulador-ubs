@@ -821,6 +821,10 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {
+    "Amoxicilina": "dentista"
+  },
+  "receita_grave": {},
   "torax": [],
   "abdome": []
 }

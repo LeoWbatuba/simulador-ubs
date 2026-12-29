@@ -129,6 +129,8 @@ Em `dados/condutas.json`, cada exame tem um `grupo`, que é o título que abre e
 | `retoma` | Remédios que a pessoa voltou a tomar por conta própria ou no hospital, mesmo suspensos por quem joga. |
 | `traje` | O desenho com que ela aparece nesse dia, no lugar do da chegada. Fica em `gerador/trajes.py`. |
 | `maos`, `reflexos` | O exame inteiro daquele dia. **Ausente, está como na chegada**; quem sarou precisa de `{}`. |
+| `receita` | Que uso de um remédio vale daqui para a frente, no lugar do da primeira consulta. Sai de `POR`, em `gerador/receitas.py`. |
+| `papel` | O que ela responde a “Deu para entender a receita?”. Sem isso, a resposta sai da leitura do que você escreveu. |
 | `fechadas` | Respostas de quem não tem confiança para contar. |
 
 | Condição | Vale quando |
@@ -138,6 +140,8 @@ Em `dados/condutas.json`, cada exame tem um `grupo`, que é o título que abre e
 | `acao` | O que foi feito com um remédio em uso: Manter, Reduzir, Suspender |
 | `ritmo` | Como a escada das gotas desceu: `devagar`, `rapido` (mais de 5 gotas num degrau, ou zero na primeira quinzena) ou `reta` |
 | `gotas_max` | Pela escada, ela já está hoje em no máximo tantas gotas. Só numa versão do retorno |
+| `leitura` | `{remédio: [o que há de errado]}`: a receita foi escrita com aquele erro. Os nomes estão em [A receita escrita](receita-escrita.md) |
+| `mal_escrito`, `escreveu` | Algum da lista foi receitado com erro grave, ou foi receitado e dá para seguir ao pé da letra |
 | `mexeu`, `nao_mexeu` | Reduziu ou suspendeu, ou deixou como estava |
 | `cuidado`, `sem_cuidado` | Algum cuidado foi marcado, ou nenhum |
 | `exame`, `sem_exame`, `exames` | Algum pedido, nenhum pedido, todos pedidos |
@@ -153,6 +157,10 @@ Em `dados/condutas.json`, cada exame tem um `grupo`, que é o título que abre e
 | `qualquer` | Lista de condições: basta uma |
 
 As condições são avaliadas em `scripts/regra.gd` e em `_versao`, em `scripts/ficha.gd`. Uma chave nova precisa entrar também em `_condicao_integra`, em `testes/teste.gd`.
+
+### A receita nos exemplos
+
+Em `caminhos`, uma conduta com `remedios` ganha sozinha a folha certa para aquela pessoa. Para testar um erro, use `folha(c_(...), Remédio=dict(...))`, só com o que muda: `folha(c_({AMOX:"500 mg"}),**{AMOX:dict(dias=0)})`. Remédio novo precisa entrar na tabela `R`, de `gerador/receitas.py`, e, se servir para mais de uma coisa, em `POR`.
 
 ### O jeito de andar
 

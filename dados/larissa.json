@@ -406,8 +406,19 @@
         "texto": "dizer o intervalo e os dias",
         "porque": "Nitrofurantoína é de 6 em 6 horas. Tomada uma vez por dia, não trata.",
         "quando": {
-          "cuidado": [
-            "Ensinar como tomar ou usar"
+          "qualquer": [
+            {
+              "cuidado": [
+                "Ensinar como tomar ou usar"
+              ]
+            },
+            {
+              "escreveu": [
+                "Fosfomicina",
+                "Nitrofurantoína",
+                "Sulfametoxazol com trimetoprima"
+              ]
+            }
           ]
         }
       },
@@ -524,6 +535,119 @@
       "r_tomou": "o que tomou, e como"
     },
     "versoes": [
+      {
+        "exame": {
+          "Estado geral": "Pernas cruzadas, olheiras.",
+          "Urina, testada na hora": "Leucócitos e sangue presentes. Nitrito negativo."
+        },
+        "exames": {
+          "Urocultura": "Escherichia coli, mais de 100 mil colônias. Sensível a nitrofurantoína, fosfomicina e ciprofloxacino. Resistente a sulfametoxazol com trimetoprima."
+        },
+        "nome": "uma_por_dia",
+        "quando": {
+          "leitura": {
+            "Nitrofurantoína": [
+              "sem_quando"
+            ],
+            "Cefalexina": [
+              "sem_quando"
+            ],
+            "Sulfametoxazol com trimetoprima": [
+              "sem_quando"
+            ]
+          }
+        },
+        "falas": [
+          [
+            "baixo",
+            "Tomei tudo o que dizia. Continua ardendo."
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Alivia umas horas. De noite, volta.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "Um de manhã, com o café. Até o último dia.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Não.",
+            "neutro"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "perguntar por febre e dor nas costas",
+              "porque": "Já são muitos dias. Pode ter subido.",
+              "quando": {
+                "perguntou": [
+                  "r_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "tratar de novo, com o intervalo escrito",
+              "porque": "De 6 em 6 horas quer dizer quatro por dia, com uma de madrugada. Ou a dose única, que não depende de relógio.",
+              "quando": {
+                "escreveu": [
+                  "Nitrofurantoína",
+                  "Cefalexina",
+                  "Sulfametoxazol com trimetoprima",
+                  "Fosfomicina"
+                ]
+              }
+            },
+            {
+              "texto": "urocultura, desta vez",
+              "porque": "Depois de um tratamento que não resolveu, o resultado ajuda a escolher.",
+              "quando": {
+                "exame": [
+                  "Urocultura"
+                ]
+              }
+            },
+            {
+              "texto": "contar que o erro estava no papel",
+              "porque": "Ela fez o que estava escrito. Se ninguém disser, vai achar que é culpa dela.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "ciprofloxacino, porque o outro falhou",
+              "porque": "O outro não falhou. Quase não foi tomado.",
+              "quando": {
+                "remedio": [
+                  "Ciprofloxacino"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Infecção urinária": {
+              "vale": 1
+            }
+          },
+          "porque": "O remédio era o certo. Ele sai na urina em poucas horas, e a bactéria passou o resto do dia sem ele. Não é resistência: é um papel sem intervalo."
+        },
+        "papel": "Dizia quanto tomar. Não dizia de quantas em quantas horas. Tomei um por dia."
+      },
       {
         "nome": "nem_lembrava",
         "quando": {
@@ -811,8 +935,19 @@
               "texto": "dizer o intervalo e os dias",
               "porque": "Para que o erro não seja de horário.",
               "quando": {
-                "cuidado": [
-                  "Ensinar como tomar ou usar"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Ensinar como tomar ou usar"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Fosfomicina",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima"
+                    ]
+                  }
                 ]
               }
             }
@@ -1107,6 +1242,8 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {},
+  "receita_grave": {},
   "torax": [],
   "abdome": [
     {

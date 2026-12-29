@@ -547,7 +547,7 @@
             "baixo"
           ],
           "r_tomou": [
-            "O que o senhor passou.",
+            "O que você passou.",
             "neutro"
           ],
           "r_novo": [
@@ -623,6 +623,151 @@
           "direita": {},
           "esquerda": {}
         }
+      },
+      {
+        "exame": {
+          "Estado geral": "Bom estado geral. Anda sem mancar.",
+          "Local da dor": "Sem inchaço nem dor óssea.",
+          "Pernas": "Sem inchaço, iguais dos dois lados.",
+          "Marcha": "Passo firme. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "andar": {
+          "vel": 1.1,
+          "manca": 0
+        },
+        "falhou": [
+          "Combinar sinais para voltar antes"
+        ],
+        "pernas": {
+          "direita": {},
+          "esquerda": {}
+        },
+        "nome": "ate_hoje",
+        "quando": {
+          "leitura": {
+            "Ibuprofeno": [
+              "sem_dias"
+            ],
+            "Diclofenaco": [
+              "sem_dias"
+            ],
+            "Naproxeno": [
+              "sem_dias"
+            ]
+          },
+          "sem_cuidado": [
+            "Repouso absoluto"
+          ],
+          "passou_min": 10
+        },
+        "falas": [
+          [
+            "baixo",
+            "O pé sarou. O estômago é que arde agora."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "No pé? Nada. Já esqueci qual era.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O comprimido. Até hoje.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Um ardor na boca do estômago, depois que tomo.",
+            "baixo"
+          ],
+          "r_andar": [
+            "Pedalando normal.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "parar o anti-inflamatório",
+              "porque": "É a causa, e não há mais o que tratar.",
+              "quando": {
+                "sem_remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            },
+            {
+              "texto": "perguntar por fezes pretas e vômito com sangue",
+              "porque": "É o que separa um ardor de uma urgência.",
+              "quando": {
+                "perguntou": [
+                  "r_novo"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "dizer o que faria voltar antes",
+              "porque": "Fezes pretas, vômito com sangue, tontura.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            },
+            {
+              "texto": "explicar o que aconteceu",
+              "porque": "Na próxima torção ele vai lembrar do comprimido, e não do prazo.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "omeprazol para continuar tomando",
+              "porque": "Um remédio para o efeito do outro, e o outro já não serve para nada.",
+              "quando": {
+                "remedio": [
+                  "Omeprazol"
+                ],
+                "qualquer": [
+                  {
+                    "remedio": [
+                      "Ibuprofeno",
+                      "Diclofenaco",
+                      "Naproxeno",
+                      "Ácido acetilsalicílico"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Efeito adverso de remédio": {
+              "vale": 1
+            },
+            "Entorse": {
+              "vale": 0.5,
+              "nota": "Era. Já sarou."
+            }
+          },
+          "porque": "A dor acabou em poucos dias, e o remédio continuou, porque o papel não tinha fim. O anti-inflamatório tira a proteção do estômago enquanto é tomado. Aos 29 anos arde. Aos 70, sangra."
+        },
+        "papel": "Não dizia até quando. Fui tomando."
       },
       {
         "nome": "bem",
@@ -736,7 +881,7 @@
             "neutro"
           ],
           "r_tomou": [
-            "O que o senhor passou.",
+            "O que você passou.",
             "neutro"
           ],
           "r_novo": [
@@ -877,6 +1022,8 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {},
+  "receita_grave": {},
   "torax": [],
   "abdome": []
 }

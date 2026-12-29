@@ -832,7 +832,7 @@
             "baixo"
           ],
           "r_tomou": [
-            "O que o senhor passou.",
+            "O que você passou.",
             "neutro"
           ],
           "r_novo": [
@@ -929,6 +929,129 @@
         "exame": {
           "Local da dor": "Molar inferior com cárie profunda. Sem inchaço no rosto."
         }
+      },
+      {
+        "exame": {
+          "Local da dor": "Dente tratado, sem dor.",
+          "Estado geral": "Bom estado geral, orientado."
+        },
+        "traje": "leandro_sarou",
+        "nome": "dois_de_uma_vez",
+        "quando": {
+          "cuidado": [
+            "Encaminhar ao dentista"
+          ],
+          "leitura": {
+            "Paracetamol": [
+              "muito"
+            ]
+          }
+        },
+        "falas": [
+          [
+            "neutro",
+            "O dente, resolvido. O remédio é que me chiou o peito."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Zero.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "O que você passou, como dizia. Dois de uma vez.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Um chiado, uma hora depois. Fraco. Passou com a bombinha.",
+            "baixo"
+          ],
+          "r_bombinha": [
+            "Cinco vezes.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_bombinha",
+            "r_tomou"
+          ],
+          "seguranca": [
+            {
+              "texto": "completar o registro da reação",
+              "porque": "Até 500 mg por vez. Quem receitar depois precisa saber.",
+              "quando": {
+                "cuidado": [
+                  "Registrar reação a remédio",
+                  "Avisar: sem anti-inflamatório"
+                ]
+              }
+            },
+            {
+              "texto": "não repetir a dose alta",
+              "porque": "Um comprimido por vez, se precisar.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "escreveu": [
+                      "Paracetamol"
+                    ]
+                  },
+                  {
+                    "sem_remedio": [
+                      "Paracetamol"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "rever o tratamento da asma",
+              "porque": "Bombinha cinco vezes por semana é falta de controle.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista",
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            },
+            {
+              "texto": "marcar retorno",
+              "porque": "A asma se acompanha.",
+              "quando": {
+                "retorno_max": 56
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório ou AAS",
+              "porque": "Risco de crise, e essa não seria leve.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Asma": {
+              "vale": 1
+            },
+            "Asma piorada por AINE": {
+              "vale": 1
+            }
+          },
+          "porque": "Em quem a aspirina fecha o peito, o paracetamol costuma ser seguro até 500 mg por vez. Com 1.000 mg ou mais, num estudo de 1995, 17 de 50 pessoas chiaram, quase todas de leve."
+        },
+        "papel": "Dizia dois por vez. Um sozinho nunca me fez nada."
       },
       {
         "nome": "tratado",
@@ -1085,6 +1208,13 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {
+    "Paracetamol": {
+      "uso": "",
+      "dose": 500
+    }
+  },
+  "receita_grave": {},
   "torax": [],
   "abdome": []
 }

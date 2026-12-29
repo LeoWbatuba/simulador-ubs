@@ -527,6 +527,121 @@
     },
     "versoes": [
       {
+        "exame": {
+          "Estado geral": "Bom estado geral.",
+          "Exame íntimo": "Com licença e explicação: secreção clara, pouca. Sem feridas."
+        },
+        "exames": {
+          "Teste molecular de gonococo e clamídia": "gonococo não detectado. Clamídia detectada."
+        },
+        "nome": "guardou_o_outro",
+        "quando": {
+          "remedio": [
+            "Ceftriaxona"
+          ],
+          "leitura": {
+            "Azitromicina": [
+              "pouco"
+            ]
+          },
+          "cuidado": [
+            "Avisar e tratar as parcerias"
+          ]
+        },
+        "falas": [
+          [
+            "neutro",
+            "Secou quase tudo. Ficou uma aguinha."
+          ]
+        ],
+        "respostas": {
+          "r_ardencia": [
+            "Um pouco, ainda.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "A injeção e o comprimido. Sobrou na caixa. Guardei.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Essa aguinha. Clara, de manhã.",
+            "neutro"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_ardencia",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "tratar a clamídia, com a dose inteira",
+              "porque": "1 g de azitromicina de uma vez, ou doxiciclina por 7 dias.",
+              "quando": {
+                "escreveu": [
+                  "Azitromicina",
+                  "Doxiciclina"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "avisar as parcerias de novo",
+              "porque": "O relógio recomeça para todo mundo.",
+              "quando": {
+                "cuidado": [
+                  "Avisar e tratar as parcerias"
+                ]
+              }
+            },
+            {
+              "texto": "camisinha, e uma semana sem relação desprotegida",
+              "porque": "Até a dose inteira fazer efeito.",
+              "quando": {
+                "cuidado": [
+                  "Camisinha até o resultado"
+                ]
+              }
+            },
+            {
+              "texto": "perguntar o que fazer com a sobra",
+              "porque": "Antibiótico guardado vira o tratamento de outra pessoa.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano",
+                  "Ensinar como tomar ou usar"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "repetir só a injeção",
+              "porque": "Já fez a parte dela.",
+              "quando": {
+                "remedio": [
+                  "Ceftriaxona"
+                ],
+                "sem_remedio": [
+                  "Azitromicina",
+                  "Doxiciclina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Uretrite": {
+              "vale": 1
+            }
+          },
+          "porque": "A ceftriaxona tirou o gonococo. A clamídia pede 1 g de azitromicina de uma vez, e ele tomou metade. A dose única só vale inteira."
+        },
+        "papel": "Um comprimido, dizia. A caixa veio com mais."
+      },
+      {
         "nome": "vieram_juntos",
         "quando": {
           "remedio": [
@@ -1024,6 +1139,9 @@
         },
         "andar": {
           "vel": 0.7
+        },
+        "receita": {
+          "Doxiciclina": "epididimite"
         }
       }
     ],
@@ -1081,6 +1199,12 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {
+    "Azitromicina": "uretrite",
+    "Doxiciclina": "uretrite",
+    "Ceftriaxona": "injeção"
+  },
+  "receita_grave": {},
   "torax": [],
   "abdome": []
 }

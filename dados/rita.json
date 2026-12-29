@@ -395,8 +395,30 @@
         "texto": "combinar o prazo",
         "porque": "Azitromicina por 5 dias ou clindamicina por 10. A caixa pode vir com menos.",
         "quando": {
-          "cuidado": [
-            "Combinar o prazo do tratamento"
+          "qualquer": [
+            {
+              "cuidado": [
+                "Combinar o prazo do tratamento"
+              ]
+            },
+            {
+              "escreveu": [
+                "Prednisona",
+                "Amoxicilina",
+                "Amoxicilina-clavulanato",
+                "Cefalexina",
+                "Azitromicina",
+                "Claritromicina",
+                "Clindamicina",
+                "Doxiciclina",
+                "Ciprofloxacino",
+                "Nitrofurantoína",
+                "Sulfametoxazol com trimetoprima",
+                "Miconazol vaginal",
+                "Omeprazol",
+                "Flunarizina"
+              ]
+            }
           ]
         }
       },
@@ -1126,6 +1148,11 @@
   },
   "reflexos": {},
   "maos": {},
+  "receita": {
+    "Azitromicina": "garganta",
+    "Clindamicina": "garganta"
+  },
+  "receita_grave": {},
   "torax": [],
   "abdome": []
 }

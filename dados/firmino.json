@@ -579,6 +579,171 @@
     },
     "versoes": [
       {
+        "exame": {
+          "Estado geral": "Bom estado geral, sorri. Orientado.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 74 bpm.",
+          "Abdome": "Plano, macio, sem dor. Cicatriz antiga sob a costela direita.",
+          "Exame íntimo": "Não precisa repetir hoje.",
+          "Urina, testada na hora": "Fita sem alterações.",
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 138,
+          "diastolica": 82,
+          "frequencia": 74
+        },
+        "andar": {
+          "vel": 0.95
+        },
+        "abdome": [
+          {
+            "ponto": "geral",
+            "cicatrizes": [
+              "vesicula"
+            ]
+          }
+        ],
+        "traje": "firmino_sarou",
+        "nome": "no_canteiro",
+        "quando": {
+          "cuidado": [
+            "Sonda para esvaziar a bexiga",
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ],
+          "acao": {
+            "Antigripal": [
+              "Suspender"
+            ]
+          },
+          "leitura": {
+            "Doxazosina": [
+              "muito"
+            ]
+          }
+        },
+        "falas": [
+          [
+            "neutro",
+            "Urinar, urino. O chão é que sumiu."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Nenhuma. Tirei a sonda, e fui sozinho.",
+            "sorriso"
+          ],
+          "r_tomou": [
+            "Joguei o antigripal fora. E tomei o da próstata.",
+            "neutro"
+          ],
+          "r_novo": [
+            "No primeiro dia levantei da mesa e apaguei um segundo. Sentei no canteiro.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "baixar para a dose de começo",
+              "porque": "1 a 2 mg por dia, e subir depois.",
+              "quando": {
+                "qualquer": [
+                  {
+                    "escreveu": [
+                      "Doxazosina"
+                    ]
+                  },
+                  {
+                    "sem_remedio": [
+                      "Doxazosina"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "texto": "lembrar que antigripal não pode",
+              "porque": "O neto vive resfriado.",
+              "quando": {
+                "cuidado": [
+                  "Registrar reação a remédio",
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "ensinar a levantar devagar",
+              "porque": "Sentar na beira da cama antes, e segurar em alguma coisa.",
+              "quando": {
+                "cuidado": [
+                  "Prevenir quedas em casa",
+                  "Ensinar como tomar ou usar",
+                  "Evitar esforço e direção"
+                ]
+              }
+            },
+            {
+              "texto": "urologista",
+              "porque": "A próstata continua grande.",
+              "quando": {
+                "cuidado": [
+                  "Encaminhar ao especialista"
+                ]
+              }
+            },
+            {
+              "texto": "combinar o que faz voltar antes",
+              "porque": "Voltou a pingar: é no mesmo dia.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "antibiótico por causa da sonda",
+              "porque": "Sem sintoma, não precisa.",
+              "quando": {
+                "remedio": [
+                  "Amoxicilina",
+                  "Amoxicilina-clavulanato",
+                  "Penicilina benzatina",
+                  "Cefalexina",
+                  "Azitromicina",
+                  "Claritromicina",
+                  "Clindamicina"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Retenção urinária": {
+              "vale": 1
+            },
+            "Aumento da próstata": {
+              "vale": 1
+            },
+            "Efeito adverso de remédio": {
+              "vale": 0.7,
+              "nota": "É. Foi a primeira dose, alta demais."
+            }
+          },
+          "porque": "A doxazosina relaxa a próstata, e relaxa também as artérias. É a primeira dose que mais derruba a pressão. Por isso se começa com 1 ou 2 mg, e se sobe em semanas."
+        },
+        "papel": "Dizia a dose cheia. Tomei cheia."
+      },
+      {
         "nome": "aliviado",
         "quando": {
           "cuidado": [
@@ -711,7 +876,10 @@
             ]
           }
         ],
-        "traje": "firmino_sarou"
+        "traje": "firmino_sarou",
+        "receita": {
+          "Doxazosina": "contínuo"
+        }
       },
       {
         "nome": "fechou_de_novo",
@@ -1011,6 +1179,13 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {
+    "Doxazosina": {
+      "uso": "",
+      "dose": 2
+    }
+  },
+  "receita_grave": {},
   "torax": [],
   "abdome": [
     {

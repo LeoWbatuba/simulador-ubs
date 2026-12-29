@@ -7,6 +7,7 @@ extends RefCounted
 const PESOS := {"dados": 25, "diagnostico": 30, "seguranca": 20, "plano": 25}
 const NOMES := {"dados": "Dados colhidos", "diagnostico": "Diagnóstico", "seguranca": "Segurança", "plano": "Plano"}
 const PENA := 0.35 # cada conduta a evitar tira isto da parte de plano
+const PENA_DA_RECEITA := 0.12 # cada remédio certo escrito de um jeito que não funciona
 const DESFECHO := {"melhor": 3, "igual": 0, "pior": -3}
 const BOA := 70
 
@@ -25,6 +26,11 @@ static func avaliar(f: Ficha, conduta: Dictionary) -> Dictionary:
 		if Regra.vale(e.quando, conduta, f.perguntas):
 			notas.plano = maxf(notas.get("plano", 1.0) - PENA, 0.0)
 			t.plano.append("A evitar: %s. %s" % [e.texto, e.porque])
+	for x: Dictionary in _receitas(f, conduta):
+		var g: Array = x.falhas.filter(func(y: Dictionary) -> bool: return y.grave)
+		if g:
+			notas.plano = maxf(notas.get("plano", 1.0) - PENA_DA_RECEITA, 0.0)
+			t.plano.append("Na receita de %s: %s Ficaria: %s" % [x.nome.to_lower(), " ".join(g.map(func(y: Dictionary) -> String: return y.titulo.trim_suffix("?").trim_suffix(".") + (": falta dizer." if y.titulo.ends_with("?") else ".") )), x.certo])
 	var soma := 0.0
 	var peso := 0.0
 	for k: String in notas:
@@ -54,7 +60,7 @@ static func avaliar(f: Ficha, conduta: Dictionary) -> Dictionary:
 
 # ---------- a devolutiva na tela
 static func _mapa(a: Dictionary, f: Ficha, c: Dictionary, notas: Dictionary, t: Dictionary) -> Dictionary:
-	var m := {"notas": {}, "resumos": {}, "hipoteses": _hipoteses(a, c), "achados": [], "ligas": [], "itens": [], "comparar": _comparar(f), "nota": a.get("nota", "")}
+	var m := {"notas": {}, "resumos": {}, "hipoteses": _hipoteses(a, c), "achados": [], "ligas": [], "itens": [], "comparar": _comparar(f), "nota": a.get("nota", ""), "receita": _receitas(f, c)}
 	for k: String in notas:
 		m.notas[k] = roundi(notas[k] * 100)
 		m.resumos[k] = " ".join(t[k])
@@ -81,6 +87,16 @@ static func _mapa(a: Dictionary, f: Ficha, c: Dictionary, notas: Dictionary, t: 
 		if Regra.vale(i.quando, c, f.perguntas):
 			m.itens.append({"tipo": "evitar", "bloco": "plano", "texto": i.texto, "porque": i.porque})
 	return m
+
+static func _receitas(f: Ficha, c: Dictionary) -> Array: # a folha corrigida: [{nome, titulo, frase, certo, falhas: [{titulo, porque, grave}]}]
+	var saida := []
+	for r: String in c.leitura:
+		var l: Dictionary = c.receitas[r]
+		var graves := Receita.graves(r, c.leitura[r], f.caso)
+		var certo := Receita.modelo(r, f.caso, l)
+		saida.append({"nome": r, "titulo": Receita.titulo(r, l), "frase": Receita.frase(r, l, f.caso, "____"), "certo": Receita.titulo(r, certo) + ". " + Receita.frase(r, certo, f.caso),
+			"falhas": c.leitura[r].map(func(x: String) -> Dictionary: return {"titulo": Receita.FALHAS[x][0], "porque": Receita.FALHAS[x][1], "grave": x in graves})})
+	return saida
 
 static func _hipoteses(a: Dictionary, c: Dictionary) -> Array: # [{nome, estado, texto}]; estados: certa, parcial, errada, esquecida, considerada, faltou, extra
 	if not a.has("principal"):

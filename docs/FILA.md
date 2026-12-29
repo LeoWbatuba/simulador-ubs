@@ -26,7 +26,6 @@ Falta do exame físico, com os textos prontos em `docs/casos/torax-e-abdome.md`:
 ## 1. O que sobrou dos 18 pacientes
 
 - **Conferência clínica.** Os textos novos dos lotes 4, 5, 12, 13 e 14 seguem `docs/casos/`, mas falas, exames e retornos foram escritos sem leitura de médico ou docente. A parte "O que falta conferir" de cada lote continua valendo.
-- **Receita ao pé da letra.** A tabela de cada lote está em `docs/casos/`, e o jogo ainda não lê a dose escrita. Entra com a "Receita escrita", no item 4.
 - **Acompanhante fora de Caio.** O sistema existe (`acompanhante`, `quem_fala` e `altura` no caso) e Caio e Lívia usam. Conceição também, desde 29/12, com a filha respondendo só o que é dela. No retorno em que outra pessoa responde pelo paciente, ela ainda não aparece na cena.
 - **Quem sarou muda de cara** desde 29/12, em 23 pacientes: `gerador/trajes.py` diz qual retorno usa qual desenho. O ícone do prontuário continua o da chegada. Quem piora com um sinal novo, como um gesso, ainda não tem desenho próprio.
 - **Jogar os 18.** O teste atende todos sozinho; ninguém jogou os 18 com calma.
@@ -59,7 +58,7 @@ Com isso, os lotes 6 a 10 estão prontos. Falta só Nádia, do lote 8.
 
 Os textos estão em `docs/casos/`, nos arquivos `receitas.md`, `ausculta.md`, `urgencias.md` e `familia.md`.
 
-- **Receita escrita**, com dose, horário e duração. A pessoa segue ao pé da letra. A escada das gotas é a primeira peça pronta.
+- **Receita escrita:** pronta em 29/12. Você preenche a linha, assina a folha, e a pessoa segue ao pé da letra. Dezessete erros têm volta própria, e os outros a farmácia pega. Está em `docs/casos/receita-escrita.md`. Falta a leitura de um médico ou farmacêutico, sobretudo na tabela de doses, e escrever também o que se faz com o remédio que a pessoa já usa.
 - **Exames que demoram dias**, com resultado sem destaque do que está alterado, e a opção de repetir.
 - **Pacientes que voltam por causa de um erro**, inclusive meses depois.
 - **Urgência na sala de espera.**
@@ -67,7 +66,7 @@ Os textos estão em `docs/casos/`, nos arquivos `receitas.md`, `ausculta.md`, `u
 
 ## 5. Verbetes
 
-O "?" tem vinte e dois textos: onze do primeiro caso, um para cada tela do exame físico, o da infecção urinária e o dos calmantes. Os pacientes seguintes quase não têm verbete.
+O "?" tem vinte e três textos: onze do primeiro caso, um para cada tela do exame físico, o da infecção urinária, o dos calmantes e o de como escrever uma receita. Os pacientes seguintes quase não têm verbete.
 
 ## 6. O que nunca foi conferido
 
@@ -75,7 +74,6 @@ O "?" tem vinte e dois textos: onze do primeiro caso, um para cada tela do exame
 - Som: quem programou não ouve os arquivos. Os do coração e do pulmão são sintéticos, conferidos só pelo desenho da onda. Falta comparar com gravações reais, como as do [CirCor DigiScope](https://physionet.org/content/circor-heart-sound/1.0.3/) (coração, licença ODC-BY) e as de [Fraiwan e colaboradores](https://doi.org/10.17632/jwyy9np4gv.3) (pulmão, licença CC BY 4.0), e com o ouvido de um professor.
 - Fluidez numa placa de vídeo de verdade e a passagem para tela cheia pelo F11 no Windows.
 - Rename 2026, lista detalhada.
-- "Doutor, é rapidinho", no lote 1, supõe o gênero de quem joga.
 
 ## Para depois, só com pedido
 

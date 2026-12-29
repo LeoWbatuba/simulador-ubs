@@ -40,7 +40,8 @@ Leia [Formato e regras dos casos](formato-e-regras.md) antes de escrever ou prog
 | [Mãos](maos.md) | O tremor de cada paciente, parado, estendido e no uso | Sim |
 | [Marcha](marcha.md) | Como cada jeito de andar é desenhado, descrito e corrigido | Sim |
 | [Receitas, urgências, família e ausculta](receitas-urgencias-familia-ausculta.md) | Visão geral e lista de fontes dos quatro arquivos abaixo | Referência |
-| [Receitas](receitas.md) | A folha esperada de 15 pacientes e o efeito de cada erro de escrita | Não |
+| [A receita escrita](receita-escrita.md) | Como a folha é lida, as doses aceitas e o que acontece com cada erro | Sim |
+| [Receitas](receitas.md) | O rascunho: a folha esperada de 15 pacientes | Em parte |
 | [Urgências](urgencias.md) | Anafilaxia e hipoglicemia, cada uma com um caso parecido | Não |
 | [Família](familia.md) | Lourdes, Cláudia, Taís e Vinícius | Não |
 | [Ausculta](ausculta.md) | Quem tem achado, quem é normal e como avaliar | Sim, pelos arquivos próprios |

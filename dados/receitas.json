@@ -1,0 +1,3290 @@
+{
+ "Fluoxetina": {
+  "forma": [
+   "cápsula",
+   "cápsulas"
+  ],
+  "ap": [
+   [
+    "20 mg",
+    20
+   ]
+  ],
+  "bula": "20 mg uma vez por dia. Máximo de 80 mg por dia. Pode tirar o sono.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "manhã"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     20,
+     80
+    ],
+    "hora": "manhã"
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "controle",
+  "un": "mg",
+  "passo": 1
+ },
+ "Sertralina": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "50 mg",
+    50
+   ]
+  ],
+  "bula": "50 mg uma vez por dia. Máximo de 200 mg por dia.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "manhã"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     50,
+     200
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "controle",
+  "un": "mg",
+  "passo": 1
+ },
+ "Amitriptilina": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "25 mg",
+    25
+   ],
+   [
+    "75 mg",
+    75
+   ]
+  ],
+  "bula": "25 a 150 mg por dia, de preferência ao deitar. No idoso, 10 a 50 mg.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "noite"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     25,
+     150
+    ],
+    "hora": "noite"
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "controle",
+  "un": "mg",
+  "passo": 1
+ },
+ "Nortriptilina": {
+  "forma": [
+   "cápsula",
+   "cápsulas"
+  ],
+  "ap": [
+   [
+    "25 mg",
+    25
+   ],
+   [
+    "50 mg",
+    50
+   ]
+  ],
+  "bula": "25 a 150 mg por dia, à noite. No idoso, doses menores.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "noite"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     25,
+     150
+    ],
+    "hora": "noite"
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "controle",
+  "un": "mg",
+  "passo": 1
+ },
+ "Clomipramina": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "25 mg",
+    25
+   ],
+   [
+    "10 mg",
+    10
+   ]
+  ],
+  "bula": "Começar com 25 mg por dia, depois de comer. Máximo de 200 mg por dia.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "noite"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": "com"
+    },
+    "dia": [
+     10,
+     200
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "controle",
+  "un": "mg",
+  "passo": 1
+ },
+ "Carbonato de lítio": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "300 mg",
+    300
+   ]
+  ],
+  "bula": "300 mg de duas a três vezes por dia, depois de comer. Máximo de 1.800 mg. Precisa de litemia.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "manhã",
+      "noite"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": "com"
+    },
+    "dia": [
+     300,
+     1800
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "controle",
+  "un": "mg",
+  "passo": 1
+ },
+ "Clonazepam": {
+  "forma": [
+   "gota",
+   "gotas"
+  ],
+  "ap": [
+   [
+    "2,5 mg/mL",
+    0.1
+   ]
+  ],
+  "bula": "Cada gota tem 0,1 mg. À noite, na menor dose e pelo menor tempo.",
+  "usos": [
+   {
+    "nome": "sono",
+    "modo": "tanto",
+    "modelo": {
+     "ap": 0,
+     "n": 5,
+     "quando": [
+      "noite"
+     ],
+     "se": true,
+     "max": 5,
+     "dias": 30,
+     "comida": ""
+    },
+    "dose": 2,
+    "dia": [
+     0,
+     2
+    ],
+    "dias": [
+     1,
+     60
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "azul",
+  "un": "mg",
+  "passo": 1
+ },
+ "Diazepam": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "5 mg",
+    5
+   ],
+   [
+    "10 mg",
+    10
+   ]
+  ],
+  "bula": "5 a 10 mg por dose. Máximo de 30 mg por dia, pelo menor tempo.",
+  "usos": [
+   {
+    "nome": "sono",
+    "modo": "tanto",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "noite"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 7,
+     "comida": ""
+    },
+    "dose": 10,
+    "dia": [
+     0,
+     30
+    ],
+    "dias": [
+     1,
+     60
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "azul",
+  "un": "mg",
+  "passo": 1
+ },
+ "Zolpidem": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "10 mg",
+    10
+   ]
+  ],
+  "bula": "Um comprimido, já na cama. No idoso, metade. Por até 4 semanas.",
+  "usos": [
+   {
+    "nome": "sono",
+    "modo": "tanto",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "noite"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 7,
+     "comida": ""
+    },
+    "dose": 10,
+    "dia": [
+     0,
+     10
+    ],
+    "dias": [
+     1,
+     28
+    ],
+    "hora": "noite"
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "azul",
+  "un": "mg",
+  "passo": 1
+ },
+ "Paracetamol": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "500 mg",
+    500
+   ]
+  ],
+  "bula": "500 a 1.000 mg por vez, até de 6 em 6 horas. Máximo de 4 g por dia, somando tudo o que tiver paracetamol.",
+  "usos": [
+   {
+    "nome": "dor",
+    "modo": "tanto",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "6h"
+     ],
+     "se": true,
+     "max": 4,
+     "dias": 5,
+     "comida": ""
+    },
+    "dose": 1000,
+    "dia": [
+     0,
+     4000
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Dipirona": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "500 mg",
+    500
+   ]
+  ],
+  "bula": "500 a 1.000 mg por vez, até de 6 em 6 horas. Máximo de 4 g por dia.",
+  "usos": [
+   {
+    "nome": "dor",
+    "modo": "tanto",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "6h"
+     ],
+     "se": true,
+     "max": 4,
+     "dias": 5,
+     "comida": ""
+    },
+    "dose": 1000,
+    "dia": [
+     0,
+     4000
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Ibuprofeno": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "600 mg",
+    600
+   ],
+   [
+    "300 mg",
+    300
+   ],
+   [
+    "200 mg",
+    200
+   ]
+  ],
+  "bula": "200 a 600 mg por vez, até de 8 em 8 horas, com comida. Poucos dias.",
+  "usos": [
+   {
+    "nome": "dor",
+    "modo": "tanto",
+    "modelo": {
+     "ap": 1,
+     "n": 1,
+     "quando": [
+      "8h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 3,
+     "comida": "com"
+    },
+    "dose": 600,
+    "dia": [
+     0,
+     2400
+    ],
+    "dias": [
+     1,
+     7
+    ],
+    "prazo": true
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Diclofenaco": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "50 mg",
+    50
+   ]
+  ],
+  "bula": "50 mg por vez, até de 8 em 8 horas, com comida. Poucos dias.",
+  "usos": [
+   {
+    "nome": "dor",
+    "modo": "tanto",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "8h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 3,
+     "comida": "com"
+    },
+    "dose": 50,
+    "dia": [
+     0,
+     150
+    ],
+    "dias": [
+     1,
+     7
+    ],
+    "prazo": true
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Naproxeno": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "500 mg",
+    500
+   ],
+   [
+    "250 mg",
+    250
+   ]
+  ],
+  "bula": "250 a 500 mg de 12 em 12 horas, com comida. Poucos dias.",
+  "usos": [
+   {
+    "nome": "dor",
+    "modo": "tanto",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "12h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 3,
+     "comida": "com"
+    },
+    "dose": 500,
+    "dia": [
+     0,
+     1000
+    ],
+    "dias": [
+     1,
+     7
+    ],
+    "prazo": true
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Ácido acetilsalicílico": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "100 mg",
+    100
+   ],
+   [
+    "500 mg",
+    500
+   ]
+  ],
+  "bula": "Para proteger o coração, 100 mg por dia, depois do almoço. No infarto, 160 a 325 mg mastigados, na hora.",
+  "usos": [
+   {
+    "nome": "proteção",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "almoço"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": "com"
+    },
+    "dia": [
+     75,
+     200
+    ]
+   },
+   {
+    "nome": "infarto",
+    "modo": "unica",
+    "modelo": {
+     "ap": 0,
+     "n": 2,
+     "quando": [
+      "única"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 0,
+     "comida": ""
+    },
+    "dia": [
+     160,
+     325
+    ]
+   },
+   {
+    "nome": "dor",
+    "modo": "tanto",
+    "modelo": {
+     "ap": 1,
+     "n": 1,
+     "quando": [
+      "6h"
+     ],
+     "se": true,
+     "max": 4,
+     "dias": 3,
+     "comida": "com"
+    },
+    "dose": 1000,
+    "dia": [
+     0,
+     4000
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Tramadol": {
+  "forma": [
+   "cápsula",
+   "cápsulas"
+  ],
+  "ap": [
+   [
+    "50 mg",
+    50
+   ]
+  ],
+  "bula": "50 a 100 mg por vez, até de 6 em 6 horas. Máximo de 400 mg por dia. Dá sono e prende o intestino.",
+  "usos": [
+   {
+    "nome": "dor",
+    "modo": "tanto",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "8h"
+     ],
+     "se": true,
+     "max": 3,
+     "dias": 5,
+     "comida": ""
+    },
+    "dose": 100,
+    "dia": [
+     0,
+     400
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "controle",
+  "un": "mg",
+  "passo": 1
+ },
+ "Prednisona": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "20 mg",
+    20
+   ],
+   [
+    "5 mg",
+    5
+   ]
+  ],
+  "bula": "Até 60 mg por dia, de manhã, com comida. Poucos dias: uso longo se retira aos poucos.",
+  "usos": [
+   {
+    "nome": "curto",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 2,
+     "quando": [
+      "manhã"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 5,
+     "comida": "com"
+    },
+    "dia": [
+     5,
+     60
+    ],
+    "dias": [
+     1,
+     14
+    ],
+    "hora": "manhã"
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Amoxicilina": {
+  "forma": [
+   "cápsula",
+   "cápsulas"
+  ],
+  "ap": [
+   [
+    "500 mg",
+    500
+   ]
+  ],
+  "bula": "500 mg de 8 em 8 horas. Garganta: 10 dias. Pneumonia: 5 a 7. H. pylori: 1 g de 12 em 12 horas, por 14 dias.",
+  "usos": [
+   {
+    "nome": "garganta",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "8h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 10,
+     "comida": ""
+    },
+    "dia": [
+     1000,
+     3000
+    ],
+    "dias": [
+     10,
+     10
+    ]
+   },
+   {
+    "nome": "pulmão",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "8h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 7,
+     "comida": ""
+    },
+    "dia": [
+     1500,
+     3000
+    ],
+    "dias": [
+     5,
+     10
+    ]
+   },
+   {
+    "nome": "pylori",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 2,
+     "quando": [
+      "12h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 14,
+     "comida": ""
+    },
+    "dia": [
+     2000,
+     3000
+    ],
+    "dias": [
+     14,
+     14
+    ]
+   },
+   {
+    "nome": "urina",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "8h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 7,
+     "comida": ""
+    },
+    "dia": [
+     1500,
+     3000
+    ],
+    "dias": [
+     5,
+     7
+    ]
+   },
+   {
+    "nome": "dentista",
+    "modo": "unica",
+    "modelo": {
+     "ap": 0,
+     "n": 4,
+     "quando": [
+      "única"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 0,
+     "comida": ""
+    },
+    "dia": [
+     2000,
+     2000
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "antibiótico",
+  "un": "mg",
+  "passo": 1
+ },
+ "Amoxicilina-clavulanato": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "500 + 125 mg",
+    500
+   ]
+  ],
+  "bula": "Um comprimido de 8 em 8 horas, por 5 a 10 dias.",
+  "usos": [
+   {
+    "nome": "infecção",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "8h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 7,
+     "comida": "com"
+    },
+    "dia": [
+     1500,
+     3000
+    ],
+    "dias": [
+     5,
+     10
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "antibiótico",
+  "un": "mg",
+  "passo": 1
+ },
+ "Penicilina benzatina": {
+  "forma": [
+   "frasco",
+   "frascos"
+  ],
+  "ap": [
+   [
+    "1.200.000 UI",
+    1.2
+   ]
+  ],
+  "bula": "Uma injeção de 1.200.000 UI no músculo, em dose única.",
+  "usos": [
+   {
+    "nome": "injeção",
+    "modo": "unica",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "única"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 0,
+     "comida": ""
+    },
+    "dia": [
+     1.2,
+     2.4
+    ]
+   }
+  ],
+  "via": "no músculo",
+  "tarja": "antibiótico",
+  "un": "mi",
+  "passo": 1
+ },
+ "Cefalexina": {
+  "forma": [
+   "cápsula",
+   "cápsulas"
+  ],
+  "ap": [
+   [
+    "500 mg",
+    500
+   ]
+  ],
+  "bula": "500 mg de 6 em 6 horas, por 7 dias. Na pele infectada, 500 mg a 1 g por vez.",
+  "usos": [
+   {
+    "nome": "urina",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "6h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 7,
+     "comida": ""
+    },
+    "dia": [
+     2000,
+     4000
+    ],
+    "dias": [
+     7,
+     10
+    ]
+   },
+   {
+    "nome": "pele",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 2,
+     "quando": [
+      "6h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 7,
+     "comida": ""
+    },
+    "dia": [
+     2000,
+     4000
+    ],
+    "dias": [
+     5,
+     10
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "antibiótico",
+  "un": "mg",
+  "passo": 1
+ },
+ "Ceftriaxona": {
+  "forma": [
+   "frasco",
+   "frascos"
+  ],
+  "ap": [
+   [
+    "500 mg",
+    500
+   ],
+   [
+    "1 g",
+    1000
+   ]
+  ],
+  "bula": "500 mg a 1 g no músculo, aplicada na UBS.",
+  "usos": [
+   {
+    "nome": "injeção",
+    "modo": "unica",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "única"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 0,
+     "comida": ""
+    },
+    "dia": [
+     500,
+     1000
+    ]
+   },
+   {
+    "nome": "rim",
+    "modo": "unica",
+    "modelo": {
+     "ap": 1,
+     "n": 1,
+     "quando": [
+      "única"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 0,
+     "comida": ""
+    },
+    "dia": [
+     1000,
+     1000
+    ]
+   }
+  ],
+  "via": "no músculo",
+  "tarja": "antibiótico",
+  "un": "mg",
+  "passo": 1
+ },
+ "Azitromicina": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "500 mg",
+    500
+   ]
+  ],
+  "bula": "500 mg uma vez por dia, por 3 a 5 dias. Na uretrite, 1 g em dose única.",
+  "usos": [
+   {
+    "nome": "garganta",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "manhã"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 5,
+     "comida": ""
+    },
+    "dia": [
+     500,
+     500
+    ],
+    "dias": [
+     5,
+     5
+    ]
+   },
+   {
+    "nome": "pulmão",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "manhã"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 5,
+     "comida": ""
+    },
+    "dia": [
+     500,
+     500
+    ],
+    "dias": [
+     3,
+     5
+    ]
+   },
+   {
+    "nome": "uretrite",
+    "modo": "unica",
+    "modelo": {
+     "ap": 0,
+     "n": 2,
+     "quando": [
+      "única"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 0,
+     "comida": ""
+    },
+    "dia": [
+     1000,
+     1000
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "antibiótico",
+  "un": "mg",
+  "passo": 1
+ },
+ "Claritromicina": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "500 mg",
+    500
+   ],
+   [
+    "250 mg",
+    250
+   ]
+  ],
+  "bula": "500 mg de 12 em 12 horas. H. pylori: 14 dias.",
+  "usos": [
+   {
+    "nome": "infecção",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "12h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 10,
+     "comida": ""
+    },
+    "dia": [
+     500,
+     1000
+    ],
+    "dias": [
+     5,
+     10
+    ]
+   },
+   {
+    "nome": "pylori",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "12h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 14,
+     "comida": ""
+    },
+    "dia": [
+     1000,
+     1000
+    ],
+    "dias": [
+     14,
+     14
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "antibiótico",
+  "un": "mg",
+  "passo": 1
+ },
+ "Clindamicina": {
+  "forma": [
+   "cápsula",
+   "cápsulas"
+  ],
+  "ap": [
+   [
+    "300 mg",
+    300
+   ],
+   [
+    "150 mg",
+    150
+   ]
+  ],
+  "bula": "300 mg de 8 em 8 horas, por 10 dias, com bastante água.",
+  "usos": [
+   {
+    "nome": "garganta",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "8h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 10,
+     "comida": ""
+    },
+    "dia": [
+     900,
+     1800
+    ],
+    "dias": [
+     10,
+     10
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "antibiótico",
+  "un": "mg",
+  "passo": 1
+ },
+ "Doxiciclina": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "100 mg",
+    100
+   ]
+  ],
+  "bula": "100 mg de 12 em 12 horas, com água, sem deitar logo. Uretrite: 7 dias. Epididimite: 10.",
+  "usos": [
+   {
+    "nome": "uretrite",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "12h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 7,
+     "comida": ""
+    },
+    "dia": [
+     200,
+     200
+    ],
+    "dias": [
+     7,
+     7
+    ]
+   },
+   {
+    "nome": "epididimite",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "12h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 10,
+     "comida": ""
+    },
+    "dia": [
+     200,
+     200
+    ],
+    "dias": [
+     10,
+     14
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "antibiótico",
+  "un": "mg",
+  "passo": 1
+ },
+ "Ciprofloxacino": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "500 mg",
+    500
+   ],
+   [
+    "250 mg",
+    250
+   ]
+  ],
+  "bula": "Rim: 500 mg de 12 em 12 horas, por 7 dias. Longe do leite.",
+  "usos": [
+   {
+    "nome": "rim",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "12h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 7,
+     "comida": ""
+    },
+    "dia": [
+     1000,
+     1500
+    ],
+    "dias": [
+     5,
+     10
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "antibiótico",
+  "un": "mg",
+  "passo": 1
+ },
+ "Nitrofurantoína": {
+  "forma": [
+   "cápsula",
+   "cápsulas"
+  ],
+  "ap": [
+   [
+    "100 mg",
+    100
+   ]
+  ],
+  "bula": "100 mg de 6 em 6 horas, por 5 dias, com comida.",
+  "usos": [
+   {
+    "nome": "bexiga",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "6h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 5,
+     "comida": "com"
+    },
+    "dia": [
+     400,
+     400
+    ],
+    "dias": [
+     5,
+     7
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "antibiótico",
+  "un": "mg",
+  "passo": 1
+ },
+ "Fosfomicina": {
+  "forma": [
+   "envelope",
+   "envelopes"
+  ],
+  "ap": [
+   [
+    "3 g",
+    3000
+   ]
+  ],
+  "bula": "Um envelope de 3 g em dose única, dissolvido em água, ao deitar.",
+  "usos": [
+   {
+    "nome": "bexiga",
+    "modo": "unica",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "única"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 0,
+     "comida": ""
+    },
+    "dia": [
+     3000,
+     3000
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "antibiótico",
+  "un": "mg",
+  "passo": 1
+ },
+ "Sulfametoxazol com trimetoprima": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "400 + 80 mg",
+    400
+   ]
+  ],
+  "bula": "Dois comprimidos de 12 em 12 horas. Bexiga: 3 dias.",
+  "usos": [
+   {
+    "nome": "bexiga",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 2,
+     "quando": [
+      "12h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 3,
+     "comida": ""
+    },
+    "dia": [
+     1600,
+     1600
+    ],
+    "dias": [
+     3,
+     5
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "antibiótico",
+  "un": "mg",
+  "passo": 1
+ },
+ "Miconazol vaginal": {
+  "forma": [
+   "aplicador cheio",
+   "aplicadores cheios"
+  ],
+  "ap": [
+   [
+    "creme a 2%",
+    1
+   ]
+  ],
+  "bula": "Um aplicador cheio, dentro da vagina, ao deitar, por 7 noites.",
+  "usos": [
+   {
+    "nome": "candidíase",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "noite"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 7,
+     "comida": ""
+    },
+    "dia": [
+     1,
+     1
+    ],
+    "dias": [
+     7,
+     14
+    ],
+    "hora": "noite"
+   }
+  ],
+  "via": "dentro da vagina",
+  "tarja": "",
+  "un": "ap",
+  "passo": 1
+ },
+ "Fluconazol": {
+  "forma": [
+   "cápsula",
+   "cápsulas"
+  ],
+  "ap": [
+   [
+    "150 mg",
+    150
+   ]
+  ],
+  "bula": "150 mg em dose única.",
+  "usos": [
+   {
+    "nome": "candidíase",
+    "modo": "unica",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "única"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 0,
+     "comida": ""
+    },
+    "dia": [
+     150,
+     150
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Hidroclorotiazida": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "25 mg",
+    25
+   ],
+   [
+    "12,5 mg",
+    12.5
+   ]
+  ],
+  "bula": "12,5 a 50 mg uma vez por dia, de manhã.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "manhã"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     12.5,
+     50
+    ],
+    "hora": "manhã"
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Furosemida": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "40 mg",
+    40
+   ]
+  ],
+  "bula": "Começar com 40 mg por dia, de manhã: a urina vem nas horas seguintes.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "manhã"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     40,
+     160
+    ],
+    "hora": "manhã"
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Anlodipino": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "5 mg",
+    5
+   ],
+   [
+    "10 mg",
+    10
+   ]
+  ],
+  "bula": "5 mg uma vez por dia. Máximo de 10 mg.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "manhã"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     5,
+     10
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Losartana": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "50 mg",
+    50
+   ]
+  ],
+  "bula": "50 mg uma vez por dia. Máximo de 100 mg.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "manhã"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     50,
+     100
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Enalapril": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "10 mg",
+    10
+   ],
+   [
+    "5 mg",
+    5
+   ],
+   [
+    "20 mg",
+    20
+   ]
+  ],
+  "bula": "5 a 40 mg por dia, de uma ou duas vezes.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "12h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     5,
+     40
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Atenolol": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "50 mg",
+    50
+   ],
+   [
+    "100 mg",
+    100
+   ]
+  ],
+  "bula": "50 a 100 mg uma vez por dia. Não parar de repente.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "manhã"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     50,
+     200
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Metoprolol": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "25 mg",
+    25
+   ],
+   [
+    "50 mg",
+    50
+   ],
+   [
+    "100 mg",
+    100
+   ]
+  ],
+  "bula": "25 a 200 mg uma vez por dia. Não parar de repente. Na insuficiência cardíaca, começar baixo.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "manhã"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     25,
+     200
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Varfarina": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "5 mg",
+    5
+   ],
+   [
+    "1 mg",
+    1
+   ]
+  ],
+  "bula": "Começar com 5 mg por dia, sempre na mesma hora. O INR diz o resto.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "noite"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     2,
+     10
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Isossorbida sublingual": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "5 mg",
+    5
+   ]
+  ],
+  "bula": "Um debaixo da língua na dor, sentado. Pode repetir. Se não passar, SAMU.",
+  "usos": [
+   {
+    "nome": "crise",
+    "modo": "sintoma",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [],
+     "se": true,
+     "max": 3,
+     "dias": 30,
+     "comida": ""
+    },
+    "dose": 10,
+    "dia": [
+     0,
+     30
+    ]
+   }
+  ],
+  "via": "debaixo da língua",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Espironolactona": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "25 mg",
+    25
+   ],
+   [
+    "100 mg",
+    100
+   ]
+  ],
+  "bula": "25 a 100 mg uma vez por dia. Potássio e creatinina depois de começar.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "manhã"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     25,
+     100
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Cloreto de potássio": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "600 mg",
+    600
+   ]
+  ],
+  "bula": "Um a dois comprimidos, de duas a três vezes por dia, com comida. Dosar de novo em poucos dias.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "8h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 7,
+     "comida": "com"
+    },
+    "dia": [
+     600,
+     3600
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Metformina": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "500 mg",
+    500
+   ],
+   [
+    "850 mg",
+    850
+   ]
+  ],
+  "bula": "Começar com 500 mg, junto da refeição. Máximo de 2 g por dia.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "almoço",
+      "noite"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": "com"
+    },
+    "dia": [
+     500,
+     2000
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Sinvastatina": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "20 mg",
+    20
+   ],
+   [
+    "40 mg",
+    40
+   ],
+   [
+    "10 mg",
+    10
+   ]
+  ],
+  "bula": "20 a 40 mg uma vez por dia, à noite.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "noite"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     20,
+     40
+    ],
+    "hora": "noite"
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Loratadina": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "10 mg",
+    10
+   ]
+  ],
+  "bula": "10 mg uma vez por dia.",
+  "usos": [
+   {
+    "nome": "alergia",
+    "modo": "tanto",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "manhã"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 7,
+     "comida": ""
+    },
+    "dose": 10,
+    "dia": [
+     0,
+     10
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Antigripal": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "da farmácia",
+    1
+   ]
+  ],
+  "bula": "Mistura de vários remédios. Leia o que vem na caixa: pode ter paracetamol e descongestionante.",
+  "usos": [
+   {
+    "nome": "resfriado",
+    "modo": "tanto",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "8h"
+     ],
+     "se": true,
+     "max": 3,
+     "dias": 3,
+     "comida": ""
+    },
+    "dose": 1,
+    "dia": [
+     0,
+     4
+    ],
+    "dias": [
+     1,
+     5
+    ],
+    "prazo": true
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "un",
+  "passo": 1
+ },
+ "Salbutamol": {
+  "forma": [
+   "jato",
+   "jatos"
+  ],
+  "ap": [
+   [
+    "100 mcg",
+    100
+   ]
+  ],
+  "bula": "2 a 4 jatos se faltar ar, até de 4 em 4 horas. Precisar todo dia é sinal de piora.",
+  "usos": [
+   {
+    "nome": "falta de ar",
+    "modo": "sintoma",
+    "modelo": {
+     "ap": 0,
+     "n": 2,
+     "quando": [
+      "6h"
+     ],
+     "se": true,
+     "max": 8,
+     "dias": 30,
+     "comida": ""
+    },
+    "dose": 400,
+    "dia": [
+     0,
+     2400
+    ],
+    "dose_min": 200
+   }
+  ],
+  "via": "para inalar",
+  "tarja": "",
+  "un": "mcg",
+  "passo": 1
+ },
+ "Beclometasona": {
+  "forma": [
+   "jato",
+   "jatos"
+  ],
+  "ap": [
+   [
+    "200 mcg",
+    200
+   ],
+   [
+    "50 mcg",
+    50
+   ]
+  ],
+  "bula": "200 a 1.000 mcg por dia, de 12 em 12 horas, com ou sem sintoma. Enxaguar a boca.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "12h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     200,
+     1000
+    ]
+   }
+  ],
+  "via": "para inalar",
+  "tarja": "",
+  "un": "mcg",
+  "passo": 1
+ },
+ "Budesonida com formoterol": {
+  "forma": [
+   "inalação",
+   "inalações"
+  ],
+  "ap": [
+   [
+    "200 + 6 mcg",
+    200
+   ]
+  ],
+  "bula": "Uma inalação se tiver sintoma, ou de 12 em 12 horas. Máximo de 12 por dia. Enxaguar a boca.",
+  "usos": [
+   {
+    "nome": "asma",
+    "modo": "tanto",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [],
+     "se": true,
+     "max": 12,
+     "dias": 30,
+     "comida": ""
+    },
+    "dose": 400,
+    "dia": [
+     0,
+     2400
+    ]
+   }
+  ],
+  "via": "para inalar",
+  "tarja": "",
+  "un": "mcg",
+  "passo": 1
+ },
+ "Budesonida nasal": {
+  "forma": [
+   "jato em cada narina",
+   "jatos em cada narina"
+  ],
+  "ap": [
+   [
+    "50 mcg",
+    50
+   ],
+   [
+    "32 mcg",
+    32
+   ]
+  ],
+  "bula": "1 a 2 jatos em cada narina, uma ou duas vezes por dia, todo dia. Demora dias para agir.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "12h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     32,
+     200
+    ]
+   }
+  ],
+  "via": "no nariz",
+  "tarja": "",
+  "un": "mcg",
+  "passo": 1
+ },
+ "Dexclorfeniramina com betametasona": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "2 + 0,25 mg",
+    1
+   ]
+  ],
+  "bula": "Tem corticoide dentro. Poucos dias. Dá sono.",
+  "usos": [
+   {
+    "nome": "alergia",
+    "modo": "tanto",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "8h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 3,
+     "comida": ""
+    },
+    "dose": 2,
+    "dia": [
+     0,
+     6
+    ],
+    "dias": [
+     1,
+     7
+    ],
+    "prazo": true
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "un",
+  "passo": 1
+ },
+ "Xarope de guaco": {
+  "forma": [
+   "mL",
+   "mL"
+  ],
+  "ap": [
+   [
+    "117,5 mg/mL",
+    1
+   ]
+  ],
+  "bula": "5 mL até três vezes por dia. Pouca evidência de que encurte a tosse.",
+  "usos": [
+   {
+    "nome": "tosse",
+    "modo": "tanto",
+    "modelo": {
+     "ap": 0,
+     "n": 5,
+     "quando": [
+      "8h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 7,
+     "comida": ""
+    },
+    "dose": 15,
+    "dia": [
+     0,
+     30
+    ],
+    "dias": [
+     1,
+     14
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mL",
+  "passo": 5
+ },
+ "Albendazol": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "400 mg",
+    400
+   ]
+  ],
+  "bula": "400 mg em dose única, mastigado.",
+  "usos": [
+   {
+    "nome": "vermes",
+    "modo": "unica",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "única"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 0,
+     "comida": ""
+    },
+    "dia": [
+     400,
+     400
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Omeprazol": {
+  "forma": [
+   "cápsula",
+   "cápsulas"
+  ],
+  "ap": [
+   [
+    "20 mg",
+    20
+   ],
+   [
+    "10 mg",
+    10
+   ]
+  ],
+  "bula": "20 mg em jejum, 30 minutos antes do café, por 4 a 8 semanas. No H. pylori, de 12 em 12 horas, por 14 dias.",
+  "usos": [
+   {
+    "nome": "estômago",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "manhã"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 60,
+     "comida": "jejum"
+    },
+    "dia": [
+     20,
+     40
+    ],
+    "dias": [
+     28,
+     60
+    ],
+    "hora": "manhã",
+    "jejum": true
+   },
+   {
+    "nome": "pylori",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "12h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 14,
+     "comida": "jejum"
+    },
+    "dia": [
+     40,
+     40
+    ],
+    "dias": [
+     14,
+     14
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Escopolamina": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "10 mg",
+    10
+   ]
+  ],
+  "bula": "10 a 20 mg na cólica, até três vezes no dia. Só nos dias de crise.",
+  "usos": [
+   {
+    "nome": "cólica",
+    "modo": "sintoma",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "8h"
+     ],
+     "se": true,
+     "max": 3,
+     "dias": 30,
+     "comida": ""
+    },
+    "dose": 20,
+    "dia": [
+     0,
+     100
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Lactulose": {
+  "forma": [
+   "mL",
+   "mL"
+  ],
+  "ap": [
+   [
+    "667 mg/mL",
+    1
+   ]
+  ],
+  "bula": "15 a 30 mL por dia, todo dia. Leva um a dois dias para agir.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 15,
+     "quando": [
+      "manhã"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     10,
+     60
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mL",
+  "passo": 5
+ },
+ "Loperamida": {
+  "forma": [
+   "cápsula",
+   "cápsulas"
+  ],
+  "ap": [
+   [
+    "2 mg",
+    2
+   ]
+  ],
+  "bula": "Uma depois de cada evacuação líquida. Não usar com febre ou sangue.",
+  "usos": [
+   {
+    "nome": "diarreia",
+    "modo": "sintoma",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "6h"
+     ],
+     "se": true,
+     "max": 4,
+     "dias": 3,
+     "comida": ""
+    },
+    "dose": 4,
+    "dia": [
+     0,
+     16
+    ],
+    "dias": [
+     1,
+     3
+    ],
+    "prazo": true
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Doxazosina": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "2 mg",
+    2
+   ],
+   [
+    "4 mg",
+    4
+   ]
+  ],
+  "bula": "Começar com 1 a 2 mg por dia. A primeira dose é a que mais derruba a pressão: melhor ao deitar. Pode chegar a 8 mg.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "noite"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     1,
+     8
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Sais para reidratação oral": {
+  "forma": [
+   "envelope em 1 litro de água",
+   "envelopes, cada um em 1 litro de água"
+  ],
+  "ap": [
+   [
+    "pó",
+    1
+   ]
+  ],
+  "bula": "Um envelope em 1 litro de água filtrada, em goles, ao longo do dia. Preparar de novo a cada dia.",
+  "usos": [
+   {
+    "nome": "diarreia",
+    "modo": "tanto",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "12h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 3,
+     "comida": ""
+    },
+    "dose": 2,
+    "dia": [
+     0,
+     6
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "un",
+  "passo": 1
+ },
+ "Levodopa com benserazida": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "100 + 25 mg",
+    100
+   ],
+   [
+    "200 + 50 mg",
+    200
+   ]
+  ],
+  "bula": "Começar com meio a um comprimido de 100 + 25 mg, de duas a três vezes por dia, longe das refeições.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "8h"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": "jejum"
+    },
+    "dia": [
+     100,
+     800
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Biperideno": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "2 mg",
+    2
+   ]
+  ],
+  "bula": "2 mg de uma a três vezes por dia, com comida. No idoso, dá confusão.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "manhã"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": "com"
+    },
+    "dia": [
+     1,
+     16
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Haloperidol": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "1 mg",
+    1
+   ],
+   [
+    "5 mg",
+    5
+   ]
+  ],
+  "bula": "1 a 15 mg por dia. A menor dose que controla.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "noite"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     1,
+     15
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "controle",
+  "un": "mg",
+  "passo": 1
+ },
+ "Metoclopramida": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "10 mg",
+    10
+   ]
+  ],
+  "bula": "10 mg até de 8 em 8 horas. No máximo 5 dias.",
+  "usos": [
+   {
+    "nome": "enjoo",
+    "modo": "tanto",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "8h"
+     ],
+     "se": true,
+     "max": 3,
+     "dias": 3,
+     "comida": ""
+    },
+    "dose": 10,
+    "dia": [
+     0,
+     30
+    ],
+    "dias": [
+     1,
+     5
+    ],
+    "prazo": true
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Flunarizina": {
+  "forma": [
+   "cápsula",
+   "cápsulas"
+  ],
+  "ap": [
+   [
+    "10 mg",
+    10
+   ]
+  ],
+  "bula": "5 a 10 mg à noite, por no máximo dois meses.",
+  "usos": [
+   {
+    "nome": "tontura",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "noite"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     5,
+     10
+    ],
+    "dias": [
+     7,
+     60
+    ],
+    "hora": "noite"
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Levotiroxina": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "50 mcg",
+    50
+   ],
+   [
+    "25 mcg",
+    25
+   ],
+   [
+    "100 mcg",
+    100
+   ]
+  ],
+  "bula": "Uma vez por dia, em jejum, 30 minutos antes do café. A dose sai do TSH.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "manhã"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": "jejum"
+    },
+    "dia": [
+     25,
+     200
+    ],
+    "jejum": true
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mcg",
+  "passo": 1
+ },
+ "Sulfato ferroso": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "40 mg de ferro",
+    40
+   ]
+  ],
+  "bula": "Um a cinco comprimidos por dia, uma hora antes ou duas depois de comer. Longe do café e do leite.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 3,
+     "quando": [
+      "manhã"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": "jejum"
+    },
+    "dia": [
+     40,
+     200
+    ],
+    "jejum": true
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Ácido fólico": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "5 mg",
+    5
+   ]
+  ],
+  "bula": "0,4 a 5 mg uma vez por dia.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "manhã"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     0.4,
+     5
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Tiamina": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "300 mg",
+    300
+   ]
+  ],
+  "bula": "300 mg uma vez por dia.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "manhã"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     100,
+     600
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ },
+ "Polivitamínico": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "da farmácia",
+    1
+   ]
+  ],
+  "bula": "Um por dia. Não trata cansaço sem falta de vitamina.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "almoço"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     1,
+     1
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "un",
+  "passo": 1
+ },
+ "Pílula combinada": {
+  "forma": [
+   "comprimido",
+   "comprimidos"
+  ],
+  "ap": [
+   [
+    "0,03 + 0,15 mg",
+    1
+   ]
+  ],
+  "bula": "Um por dia, na mesma hora, por 21 dias. Pausa de 7.",
+  "usos": [
+   {
+    "nome": "contínuo",
+    "modo": "todo_dia",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "noite"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 30,
+     "comida": ""
+    },
+    "dia": [
+     1,
+     1
+    ]
+   }
+  ],
+  "via": "pela boca",
+  "tarja": "",
+  "un": "un",
+  "passo": 1
+ },
+ "Adrenalina": {
+  "forma": [
+   "ampola",
+   "ampolas"
+  ],
+  "ap": [
+   [
+    "1 mg/mL",
+    1
+   ]
+  ],
+  "bula": "0,5 mL no músculo da coxa, já.",
+  "usos": [
+   {
+    "nome": "anafilaxia",
+    "modo": "unica",
+    "modelo": {
+     "ap": 0,
+     "n": 1,
+     "quando": [
+      "única"
+     ],
+     "se": false,
+     "max": 0,
+     "dias": 0,
+     "comida": ""
+    },
+    "dia": [
+     0,
+     1
+    ]
+   }
+  ],
+  "via": "no músculo",
+  "tarja": "",
+  "un": "mg",
+  "passo": 1
+ }
+}

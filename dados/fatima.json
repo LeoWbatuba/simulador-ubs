@@ -769,8 +769,30 @@
               "texto": "combinar o prazo do antibiótico",
               "porque": "Até o fim, mesmo sem dor.",
               "quando": {
-                "cuidado": [
-                  "Combinar o prazo do tratamento"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Combinar o prazo do tratamento"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             }
@@ -845,6 +867,151 @@
         "traje": "fatima_sarou"
       },
       {
+        "criticas": {
+          "Pernas": "as pernas"
+        },
+        "exame": {
+          "Estado geral": "Muito abatida, com calafrios. Orientada.",
+          "Pernas": "Esquerda vermelha até o joelho, com bolhas pequenas. Rachadura entre dois dedos do pé.",
+          "Medida das panturrilhas": "42 cm à esquerda, 38 cm à direita.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 114 bpm.",
+          "Temperatura e SpO2": "Temperatura 39,2 °C. FR 22 irpm. Saturação 96% em ar ambiente.",
+          "Marcha": "Passo lento. Apoia pouco a perna esquerda. Os braços balançam dos dois lados. Vira sem dificuldade."
+        },
+        "pressao": {
+          "sistolica": 112,
+          "diastolica": 70,
+          "frequencia": 114
+        },
+        "andar": {
+          "vel": 0.68,
+          "manca": 0.6
+        },
+        "pernas": {
+          "direita": {
+            "medida": 38
+          },
+          "esquerda": {
+            "inchaco": 3,
+            "marca": 1,
+            "medida": 42,
+            "dor": 2,
+            "bolhas": true,
+            "cor": "vermelha",
+            "quente": 2,
+            "borda": true,
+            "rachadura": true
+          }
+        },
+        "nome": "igualzinho",
+        "quando": {
+          "leitura": {
+            "Cefalexina": [
+              "pouco",
+              "sem_quando"
+            ],
+            "Amoxicilina-clavulanato": [
+              "pouco",
+              "sem_quando"
+            ]
+          }
+        },
+        "falas": [
+          [
+            "baixo",
+            "Subiu para o joelho. E eu tomei direitinho, viu?"
+          ]
+        ],
+        "respostas": {
+          "r_inchaco": [
+            "Pior. Nem o lençol encosta.",
+            "baixo"
+          ],
+          "r_tomou": [
+            "O antibiótico, igualzinho ao papel. Nem esqueci.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Febre de trinta e nove, a noite toda.",
+            "baixo"
+          ]
+        },
+        "desfecho": "pior",
+        "avaliacao": {
+          "dados": [
+            "r_inchaco",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "mandar hoje ao hospital",
+              "porque": "Avanço rápido com febre alta pede antibiótico na veia.",
+              "quando": {
+                "cuidado": [
+                  "Chamar o SAMU agora",
+                  "Enviar ao hospital hoje"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "carta com o quadro, e com a dose tomada",
+              "porque": "Quem receber precisa saber que não foi o remédio que falhou.",
+              "quando": {
+                "cuidado": [
+                  "Carta com o quadro e os horários",
+                  "Marcar a borda com caneta"
+                ]
+              }
+            },
+            {
+              "texto": "reconhecer o erro do papel",
+              "porque": "Ela trouxe a receita na bolsa.",
+              "quando": {
+                "cuidado": [
+                  "Explicar a hipótese e o plano"
+                ]
+              }
+            },
+            {
+              "texto": "tratar a micose dos pés, depois",
+              "porque": "É a porta de entrada.",
+              "quando": {
+                "cuidado": [
+                  "Tratar a micose dos pés"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório",
+              "porque": "Pode esconder o avanço.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Erisipela": {
+              "vale": 1
+            },
+            "Celulite": {
+              "vale": 1
+            }
+          },
+          "porque": "O antibiótico era o certo, e a quantidade, não. A cefalexina some do sangue em poucas horas. Entre uma dose e a outra, longe demais, a infecção andou."
+        },
+        "papel": "Fiz como estava escrito. Quer ver? Está na bolsa."
+      },
+      {
         "nome": "recuou",
         "quando": {
           "remedio": [
@@ -884,8 +1051,30 @@
               "texto": "combinar o prazo do antibiótico",
               "porque": "Já melhorou, e é agora que se para.",
               "quando": {
-                "cuidado": [
-                  "Combinar o prazo do tratamento"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Combinar o prazo do tratamento"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             },
@@ -1176,6 +1365,10 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {
+    "Cefalexina": "pele"
+  },
+  "receita_grave": {},
   "torax": [],
   "abdome": []
 }

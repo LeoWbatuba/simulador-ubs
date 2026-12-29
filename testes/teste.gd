@@ -403,6 +403,7 @@ func _rodar() -> void:
 	await _consulta_curta()
 	await _dificuldades()
 	_dados_dos_casos()
+	_receitas()
 	_do_hospital()
 	await _devolutivas()
 	_guardar_jogo()
@@ -845,7 +846,24 @@ func _encerrar() -> void:
 	await apertar("Seguir para o plano")
 	await quadros(2)
 	c = jogo.painel
-	c.rascunho.remedios["Fluoxetina"] = "20 mg de manhã"
+	c.abrir_parte("Remédios")
+	await quadros(2)
+	await apertar("+ Humor e sono")
+	await quadros(2)
+	await apertar("Fluoxetina")
+	await quadros(3)
+	confere("receitar abre a linha em branco, e a frase mostra o que falta", c.rascunho.receitas.Fluoxetina == Receita.nova() and Receita.frase("Fluoxetina", c.rascunho.receitas.Fluoxetina, jogo.ficha.caso, "____").count("____") == 2)
+	await foto("c3a_linha_em_branco")
+	for b in ["Manhã", "30"]:
+		await apertar(b)
+		await quadros(2)
+	confere("a frase se escreve com os botões", c.rascunho.remedios.Fluoxetina == "20 mg: 1 cápsula, de manhã, todos os dias, por 30 dias")
+	await foto("c3b_linha_escrita")
+	await apertar("Lista")
+	await quadros(2)
+	confere("a lista volta com o remédio marcado", botao("- Humor e sono  (1)") != null)
+	await apertar("- Humor e sono  (1)")
+	await quadros(2)
 	c.rascunho.em_uso["Ibuprofeno"] = "Suspender"
 	c.rascunho.exames.assign(["Hemograma", "TSH"])
 	c.rascunho.cuidados.assign(["Explicar a hipótese e o plano", "Plano de segurança", "Avisar dos efeitos e da demora"])
@@ -873,7 +891,12 @@ func _encerrar() -> void:
 	await apertar("2 sem.")
 	await quadros(1)
 	await apertar("Encerrar consulta")
-	await quadros(2)
+	await quadros(3)
+	confere("antes de sair, a folha inteira", botao("Assinar e entregar") != null and jogo.ficha.conduta.is_empty())
+	await foto("c4x_folha")
+	await apertar("Assinar e entregar")
+	await quadros(140)
+	confere("a folha leva a leitura e fica guardada", jogo.ficha.conduta.get("leitura", {}) == {"Fluoxetina": []} and jogo.ficha.conduta.mal_escrito == [])
 	var d: Dictionary = jogo.ficha.conduta.get("devolutiva", {})
 	confere("a devolutiva aparece", d.has("texto") and jogo.agenda.atual == "")
 	print(d.texto)
@@ -889,6 +912,10 @@ func _encerrar() -> void:
 	await quadros(2)
 	await foto("c5c_conduta")
 	confere("a conduta vira cartões", jogo.painel.cartoes.size() == m.itens.size())
+	await clique(jogo.painel.abas["Receita"].get_global_rect().get_center())
+	await quadros(2)
+	await foto("c5d_receita")
+	confere("a receita certa volta sem caneta vermelha", m.receita.size() == 1 and m.receita[0].falhas.is_empty())
 	confere("o prestígio sobe", jogo.agenda.prestigio > 10)
 	await esc()
 	await esperar_cortina()
@@ -1196,6 +1223,73 @@ func _dados_dos_casos() -> void:
 	_redacoes()
 	confere("casos íntegros", true)
 
+func _receitas() -> void: # a tabela de doses, a leitura ao pé da letra e o que a pessoa conta depois
+	var nomes: Array = Ficha.ler("res://dados/condutas.json").remedios.values().reduce(func(a: Array, b: Array) -> Array: return a + b, [])
+	confere("todo remédio tem apresentação e dose", nomes.size() == Receita.remedios.size() and nomes.all(func(r: String) -> bool: return Receita.remedios.has(r)))
+	var tontos := []
+	for r: String in nomes:
+		for u: Dictionary in Receita.remedios[r].usos:
+			if Receita._falhas(r, u.modelo, u, 28) or Receita.frase(r, u.modelo, {}, "____").contains("____"):
+				tontos.append("%s, %s" % [r, u.nome])
+		for f: String in Receita.FALHAS:
+			if f in Receita.GRAVES and Receita.contar(r, Receita.modelo(r), [f]).length() < 20:
+				tontos.append("%s não conta %s" % [r, f])
+	for id: String in jogo.agenda.pacientes: # o exemplo certo é certo em cada pessoa e em cada volta
+		var c := Ficha.ler(Agenda.caminho(id))
+		for v: Dictionary in [{}] + c.retorno.versoes:
+			var nela := {"receita": c.receita.merged(v.get("receita", {}), true), "receita_grave": c.receita_grave}
+			for r: String in nomes:
+				if Receita.falhas(r, Receita.modelo(r, nela), nela, 28):
+					tontos.append("%s/%s: %s" % [id, v.get("nome", ""), r])
+	confere("o exemplo certo de cada remédio passa na leitura", tontos.is_empty())
+	if tontos:
+		print("       ", tontos)
+	var amox := {"ap": 0, "n": 1, "quando": ["8h"], "se": false, "max": 0, "dias": 7, "comida": ""}
+	confere("21 cápsulas para 7 dias de 8 em 8 horas", Receita.quantidade("Amoxicilina", amox) == "21 cápsulas" and Receita.frase("Amoxicilina", amox) == "Tomar 1 cápsula, de 8 em 8 horas, por 7 dias.")
+	var garganta := {"receita": {"Amoxicilina": "garganta"}}
+	var pulmao := {"receita": {"Amoxicilina": "pulmão"}}
+	var leandro := Ficha.ler(Agenda.caminho("leandro"))
+	var geraldo := Ficha.ler(Agenda.caminho("geraldo"))
+	for x: Array in [ # [o que se testa, remédio, o que muda na folha certa, pessoa, o que a leitura acha, o que é grave]
+		["sete dias servem ao pulmão", "Amoxicilina", {"dias": 7}, pulmao, [], []],
+		["sete dias são poucos para a garganta", "Amoxicilina", {"dias": 7}, garganta, ["curto"], ["curto"]],
+		["antibiótico sem dias", "Amoxicilina", {"dias": 0}, garganta, ["sem_dias"], ["sem_dias"]],
+		["antibiótico sem horário", "Amoxicilina", {"quando": []}, garganta, ["sem_quando"], ["sem_quando"]],
+		["antibiótico uma vez por dia", "Amoxicilina", {"quando": ["1 vez"]}, garganta, ["pouco"], ["pouco"]],
+		["antibiótico de uso contínuo", "Amoxicilina", {"dias": Receita.CONTINUO}, garganta, ["longo"], ["longo"]],
+		["antidepressivo se precisar", "Fluoxetina", {"se": true, "quando": []}, {}, ["se_precisar"], ["se_precisar"]],
+		["uso contínuo é detalhe", "Losartana", {"dias": Receita.CONTINUO}, {}, ["continuo"], []],
+		["até voltar vale como prazo", "Losartana", {"dias": Receita.ATE_VOLTAR}, {}, [], []],
+		["se doer, sem intervalo nem máximo", "Paracetamol", {"quando": [], "max": 0}, {}, ["sem_teto"], ["sem_teto"]],
+		["oito comprimidos por dia são 4 g", "Paracetamol", {"max": 8}, {}, [], []],
+		["nove passam", "Paracetamol", {"max": 9}, {}, ["muito"], ["muito"]],
+		["um grama serve para quase todo mundo", "Paracetamol", {"n": 2}, {}, [], []],
+		["um grama não serve para quem reage à aspirina", "Paracetamol", {"n": 2}, leandro, ["muito"], ["muito"]],
+		["escopolamina todo dia", "Escopolamina", {"se": false, "max": 0}, {}, ["todo_dia"], ["todo_dia"]],
+		["dose única em dias", "Fosfomicina", {"quando": ["manhã"], "dias": 3}, {}, ["era_unica"], ["era_unica"]],
+		["diurético à noite é detalhe em muita gente", "Furosemida", {"quando": ["noite"]}, {}, ["hora"], []],
+		["e deixa de ser em quem levanta e cai", "Furosemida", {"quando": ["noite"]}, geraldo, ["hora"], ["hora"]],
+		["depois do almoço ainda é dia", "Furosemida", {"quando": ["almoço"]}, geraldo, [], []],
+		["ferro sem falar de comida", "Sulfato ferroso", {"comida": ""}, {}, ["comida"], []]]:
+		var l := Receita.modelo(x[1], x[3]).merged(x[2], true)
+		var f := Receita.falhas(x[1], l, x[3], 28)
+		confere("receita: " + x[0], f == x[4] and Receita.graves(x[1], f, x[3]) == x[5])
+		if f != x[4]:
+			print("       leu ", f)
+	var c := {"remedios": {"Omeprazol": "", "Amoxicilina": ""}, "receitas": {"Omeprazol": {"dias": 0}}, "retorno": 28}
+	Receita.completar(c, garganta)
+	c.merge(Receita.lida(c, garganta))
+	confere("completar escreve o que falta e respeita o que veio escrito", c.leitura == {"Omeprazol": ["sem_dias"], "Amoxicilina": []} and c.mal_escrito == ["Omeprazol"] and c.remedios.Amoxicilina.begins_with("500 mg: 1 cápsula, de 8 em 8 horas"))
+	confere("a condição sabe o que saiu bem e mal escrito", Regra.vale({"mal_escrito": ["Omeprazol"], "escreveu": ["Amoxicilina"], "leitura": {"Omeprazol": ["sem_dias"]}}, c, []) and not Regra.vale({"escreveu": ["Omeprazol"]}, c, []) and not Regra.vale({"mal_escrito": ["Amoxicilina"]}, c, []))
+	for certa in [true, false]: # no retorno, a pessoa fala da folha
+		var f := Ficha.new(Agenda.caminho("debora"), RAIZ + "/papel%s" % certa, 1, "2027-01-04")
+		var nova := {"principal": "x", "remedios": {"Cefalexina": ""}, "receitas": {} if certa else {"Cefalexina": {"dias": 0}}, "em_uso": {}, "exames": [], "cuidados": [], "retorno": 7}
+		Receita.completar(nova, f.caso)
+		f.encerrar(nova)
+		f = Ficha.new(Agenda.caminho("debora"), RAIZ + "/papel%s" % certa, 2, "2027-01-11")
+		var dita: String = f.caso.perguntas.Combinados[0].resposta
+		confere("a receita %s volta na fala" % ("certa" if certa else "sem prazo"), dita in Receita.CLARA if certa else dita.contains("Não dizia por quantos dias"))
+
 func _redacoes() -> void:
 	var caminho := Agenda.caminho("rosa")
 	var textos := {}
@@ -1215,7 +1309,7 @@ func _redacoes() -> void:
 	var volta := Ficha.new(caminho, RAIZ + "/combinados", 2, "2027-02-01")
 	confere("no retorno, dá para cobrar o combinado e os exames", volta.caso.perguntas.has("Combinados") and volta.caso.perguntas.Combinados.size() == 2)
 	confere("quem manteve o tratamento cumpriu o prazo", volta.caso.perguntas.Combinados[0].resposta == falas.cuidados["Combinar o prazo do tratamento"].sim)
-	for par: Array in [["marlene", 0, false], ["marlene", 7, true], ["marlene", 3, true]]: # largou; piorou sem culpa; melhorou
+	for par: Array in [["marlene", 1, false], ["marlene", 8, true], ["marlene", 4, true]]: # largou; piorou sem culpa; melhorou
 		var f := Ficha.new(Agenda.caminho(par[0]), RAIZ + "/combinados", 1, "2027-01-04")
 		f.encerrar({"remedios": {}, "em_uso": {}, "exames": [], "cuidados": ["Envolver alguém da família"], "retorno": 28})
 		f = Ficha.new(Agenda.caminho(par[0]), RAIZ + "/combinados", 2, "2027-02-01")
@@ -1261,6 +1355,8 @@ func _condicao_integra(onde: String, q: Dictionary, ids: Array, condutas: Dictio
 			"exame", "sem_exame", "exames": ok = x.all(func(n: String) -> bool: return condutas.exames.has(n))
 			"desde_exame": ok = condutas.exames.has(x[0])
 			"perguntou": ok = x.all(func(n: String) -> bool: return n in ids)
+			"mal_escrito", "escreveu": ok = x.all(func(n: String) -> bool: return Receita.remedios.has(n))
+			"leitura": ok = x.keys().all(func(n: String) -> bool: return Receita.remedios.has(n) and x[n].all(func(t: String) -> bool: return Receita.FALHAS.has(t)))
 			"ritmo": ok = x.all(func(n: String) -> bool: return n in ["reta", "devagar", "rapido"])
 			"tratamento": ok = x.all(func(n: String) -> bool: return n in condutas.remedios or n in condutas.cuidados)
 			"retorno_max", "pressao_certa", "mexeu", "nao_mexeu", "depois_de", "dias_min", "dias_max", "vinculo_max", "primeira", "passou_min", "passou_max", "gotas_max": pass
@@ -1336,7 +1432,9 @@ func _versoes() -> void: # cada conduta leva à volta esperada, inclusive na ter
 			for p: Dictionary in v.passos:
 				var antes := Ficha.new(Agenda.caminho(id), RAIZ + "/v", n, data)
 				TesteRapido.medir(antes, p.conduta.get("mal_medida", false))
-				antes.encerrar(base.merged(p.conduta, true))
+				var c := base.merged(p.conduta, true)
+				Receita.completar(c, antes.caso)
+				antes.encerrar(c)
 				data = Agenda.somar(data, antes.prazo(int(p.dias))) # o dia em que ela vem, e não o marcado
 				n += 1
 			var volta := Ficha.new(Agenda.caminho(id), RAIZ + "/v", n, data)

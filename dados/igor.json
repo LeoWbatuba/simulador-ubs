@@ -1061,6 +1061,8 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {},
+  "receita_grave": {},
   "torax": [
     {
       "ponto": "base_costas_direito",

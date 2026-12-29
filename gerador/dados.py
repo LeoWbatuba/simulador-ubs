@@ -324,14 +324,16 @@ SONDA="Sonda para esvaziar a bexiga"; ENEMA="Enema para esvaziar o intestino"; C
 MEL="Mel e líquidos mornos"; MASC="Máscara e janela aberta"; CONTATO="Examinar quem mora junto"; FUMO="Apoiar a parada do cigarro"
 JANTAR="Cabeceira alta e jantar cedo"; MEIA="Meia de compressão"; ELEVAR="Elevar as pernas"; PESAR="Pesar-se todo dia"; CANETA="Marcar a borda com caneta"; FRIEIRA="Tratar a micose dos pés"; METODO="Trocar o método contraceptivo"
 SONO="Tratar a insônia sem remédio"; DIRECAO="Tirar da direção, por escrito"; CAPSAD="Falar com o CAPS AD nesta semana"; POUCO="Receita para poucos dias"; OBS="Observar na UBS por algumas horas"
-json.dump(dict(remedios={"Humor e sono":["Fluoxetina","Sertralina","Amitriptilina","Nortriptilina","Clomipramina","Carbonato de lítio","Clonazepam","Diazepam","Zolpidem"],
+REMEDIOS={"Humor e sono":["Fluoxetina","Sertralina","Amitriptilina","Nortriptilina","Clomipramina","Carbonato de lítio","Clonazepam","Diazepam","Zolpidem"],
   "Dor e febre":["Paracetamol","Dipirona","Ibuprofeno","Diclofenaco","Naproxeno","Ácido acetilsalicílico","Tramadol","Prednisona"],
   "Antibióticos e antifúngicos":["Amoxicilina","Amoxicilina-clavulanato","Penicilina benzatina","Cefalexina","Ceftriaxona","Azitromicina","Claritromicina","Clindamicina","Doxiciclina","Ciprofloxacino","Nitrofurantoína","Fosfomicina","Sulfametoxazol com trimetoprima","Miconazol vaginal","Fluconazol"],
   "Pressão e coração":["Hidroclorotiazida","Furosemida","Anlodipino","Losartana","Enalapril","Atenolol","Metoprolol","Varfarina","Isossorbida sublingual","Espironolactona","Cloreto de potássio"],
    "Diabetes e colesterol":["Metformina","Sinvastatina"],"Alergia, pulmão e vermes":["Loratadina","Antigripal","Salbutamol","Beclometasona","Budesonida com formoterol","Budesonida nasal","Dexclorfeniramina com betametasona","Xarope de guaco","Albendazol"],
    "Barriga e bexiga":["Omeprazol","Escopolamina","Lactulose","Loperamida","Doxazosina","Sais para reidratação oral"],
    "Movimento e tontura":["Levodopa com benserazida","Biperideno","Haloperidol","Metoclopramida","Flunarizina"],
-   "Outros":["Levotiroxina","Sulfato ferroso","Ácido fólico","Tiamina","Polivitamínico","Pílula combinada","Adrenalina"]},
+   "Outros":["Levotiroxina","Sulfato ferroso","Ácido fólico","Tiamina","Polivitamínico","Pílula combinada","Adrenalina"]}
+import receitas; receitas.escrever(D,REMEDIOS)
+json.dump(dict(remedios=REMEDIOS,
  exames={x:dict(normal=NORMAL.get(x,S0),grupo=g,**({"demora":DEMORA[x]} if x in DEMORA else {})) for g,l in EXAMES.items() for x in l},
  cuidados={"Conversa":[EXPL,COMO,HORA,JUNTO,PRAZO,RETIRA,POUCO,AV,ALERTA,SEM_AINE],"Segurança":[SEG,GUARDA,FAM,PROT,VOL,REACAO,CAMISINHA,PARC,MASC,ESPORTE,PARAR,EVITA,DIRECAO,LIBERA,PARENTES,QUEDAS],"Corpo e rotina":[PSI,SONO,HAB,ALC,REPA,"Medir a pressão em casa",GELO,REPOUSO,FISIO,CAMINHA,CALOR,HIDRA,JANTAR,MEIA,ELEVAR,PESAR,CANETA,FRIEIRA,PES,METODO,MEL,"Lavar o nariz com soro","Pôr as vacinas em dia",FUMO,SONDA,ENEMA],
   "Rede":[ACS,CONTATO,DENT,CDENT,ADIA,PRENATAL,NOTIF,ESP,CAPS,CAPSAD,PSIQ,SAE,PRESSA_EX,"Avisar a equipe do manguito certo"],"Hoje mesmo":[HOSP,SAMU,OBS,COMPANHIA,CARTA,JEJUM,ALGUEM]},

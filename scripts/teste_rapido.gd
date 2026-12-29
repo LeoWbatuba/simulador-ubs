@@ -88,9 +88,13 @@ static func escrever_tudo(f: Ficha) -> void: # cada achado na primeira página o
 
 static func conduta_boa(f: Ficha) -> Dictionary: # na volta, repete o que já está em curso e acerta só a hipótese
 	if not f.retorno():
-		return caminhos(f.caso.id).boa.duplicate(true)
-	return {"principal": f.caso.avaliacao.principal.keys()[0].trim_suffix(" (confirmado)"), "certeza": "Hipótese", "diferenciais": [], "remedios": f.conduta_anterior().get("remedios", {}).duplicate(),
-		"em_uso": {}, "exames": [], "cuidados": ["Explicar a hipótese e o plano"], "retorno": 14}
+		return _com_receitas(caminhos(f.caso.id).boa.duplicate(true), f)
+	return _com_receitas({"principal": f.caso.avaliacao.principal.keys()[0].trim_suffix(" (confirmado)"), "certeza": "Hipótese", "diferenciais": [], "remedios": f.conduta_anterior().get("remedios", {}).duplicate(),
+		"em_uso": {}, "exames": [], "cuidados": ["Explicar a hipótese e o plano"], "retorno": 14}, f)
+
+static func _com_receitas(c: Dictionary, f: Ficha) -> Dictionary: # a folha preenchida, como se você tivesse escrito
+	Receita.completar(c, f.caso)
+	return c
 
 static func montar_volta(agenda: Agenda, id: String, passos: Array) -> void: # as consultas anteriores, encerradas, e a de hoje na fila
 	var dias := _percorrer(agenda, id, passos, agenda.hoje) # quanto tudo demora, porque a pessoa pode voltar antes ou depois do marcado
@@ -108,6 +112,7 @@ static func _percorrer(agenda: Agenda, id: String, passos: Array, desde: String)
 		examinar_tudo(f, p.conduta.get("mal_medida", false))
 		escrever_tudo(f)
 		var c: Dictionary = {"principal": f.caso.avaliacao.principal.keys()[0].trim_suffix(" (confirmado)"), "certeza": "Hipótese", "diferenciais": [], "retorno": int(p.dias)}.merged(p.conduta.duplicate(true))
+		Receita.completar(c, f.caso)
 		c.devolutiva = Avaliador.avaliar(f, c)
 		f.encerrar(c)
 		data = Agenda.somar(data, f.prazo(int(p.dias)))

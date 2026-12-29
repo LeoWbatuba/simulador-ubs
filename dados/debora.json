@@ -1111,6 +1111,11 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {
+    "Amoxicilina": "urina",
+    "Cefalexina": "urina"
+  },
+  "receita_grave": {},
   "torax": [],
   "abdome": [
     {

@@ -601,7 +601,7 @@
             "neutro"
           ],
           "r_tomou": [
-            "O que o senhor passou, todo dia.",
+            "O que você passou, todo dia.",
             "baixo"
           ],
           "r_novo": [
@@ -955,6 +955,8 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {},
+  "receita_grave": {},
   "torax": [],
   "abdome": [
     {

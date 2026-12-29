@@ -788,9 +788,31 @@
               "texto": "combinar a redução do que toma agora",
               "porque": "Em degraus, com data. Vale para o remédio novo o que valia para as gotas.",
               "quando": {
-                "cuidado": [
-                  "Retirada aos poucos, com plano",
-                  "Combinar o prazo do tratamento"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Retirada aos poucos, com plano",
+                      "Combinar o prazo do tratamento"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             },
@@ -912,10 +934,32 @@
               "texto": "dizer que a redução vem depois, e como",
               "porque": "Primeiro o corpo para de tremer. Depois, um degrau de cada vez.",
               "quando": {
-                "cuidado": [
-                  "Retirada aos poucos, com plano",
-                  "Combinar o prazo do tratamento",
-                  "Explicar a hipótese e o plano"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Retirada aos poucos, com plano",
+                      "Combinar o prazo do tratamento",
+                      "Explicar a hipótese e o plano"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             },
@@ -1285,6 +1329,8 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {},
+  "receita_grave": {},
   "torax": [],
   "abdome": []
 }

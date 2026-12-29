@@ -417,8 +417,30 @@
         "texto": "combinar o prazo",
         "porque": "Em oito semanas se tenta parar.",
         "quando": {
-          "cuidado": [
-            "Combinar o prazo do tratamento"
+          "qualquer": [
+            {
+              "cuidado": [
+                "Combinar o prazo do tratamento"
+              ]
+            },
+            {
+              "escreveu": [
+                "Prednisona",
+                "Amoxicilina",
+                "Amoxicilina-clavulanato",
+                "Cefalexina",
+                "Azitromicina",
+                "Claritromicina",
+                "Clindamicina",
+                "Doxiciclina",
+                "Ciprofloxacino",
+                "Nitrofurantoína",
+                "Sulfametoxazol com trimetoprima",
+                "Miconazol vaginal",
+                "Omeprazol",
+                "Flunarizina"
+              ]
+            }
           ]
         }
       }
@@ -571,8 +593,17 @@
           "remedio": [
             "Omeprazol"
           ],
-          "cuidado": [
-            "Ensinar como tomar ou usar"
+          "qualquer": [
+            {
+              "cuidado": [
+                "Ensinar como tomar ou usar"
+              ]
+            },
+            {
+              "escreveu": [
+                "Omeprazol"
+              ]
+            }
           ]
         },
         "falas": [
@@ -587,7 +618,7 @@
             "sorriso"
           ],
           "r_tomou": [
-            "Trinta minutos antes do café, como combinamos.",
+            "Em jejum, trinta minutos antes do café.",
             "neutro"
           ],
           "r_novo": [
@@ -607,9 +638,31 @@
               "texto": "combinar como parar",
               "porque": "Reduzir ou parar no fim das oito semanas. A queimação pode voltar por alguns dias sem ser recaída.",
               "quando": {
-                "cuidado": [
-                  "Combinar o prazo do tratamento",
-                  "Retirada aos poucos, com plano"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Combinar o prazo do tratamento",
+                      "Retirada aos poucos, com plano"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             }
@@ -728,7 +781,8 @@
             }
           },
           "porque": "O remédio não falhou: foi tomado na hora errada. Depois da queimação, ele chega tarde."
-        }
+        },
+        "papel": "Não dizia que era em jejum. Pensei que era para quando queimasse."
       },
       {
         "nome": "igual",
@@ -866,6 +920,15 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {
+    "Omeprazol": "estômago"
+  },
+  "receita_grave": {
+    "Omeprazol": [
+      "hora",
+      "comida"
+    ]
+  },
   "torax": [],
   "abdome": [
     {

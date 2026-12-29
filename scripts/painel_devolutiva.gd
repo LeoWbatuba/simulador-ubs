@@ -49,17 +49,17 @@ func _ready() -> void:
 	conteudo.draw.connect(_ligar)
 	corpo.add_child(conteudo)
 	var x := 76.0
-	for a: Array in [["Raciocínio", "diagnostico", _raciocinio], ["Conduta", "plano", _conduta]]:
-		var b := _aba(a[0], a[1], x, 112, a[2])
-		abas[a[0]] = b
-		x += 115
 	var m: Dictionary = devolutiva.mapa
+	for a: Array in [["Raciocínio", "diagnostico", 104, _raciocinio], ["Conduta", "plano", 82, _conduta]] + ([["Receita", "prontuario", 82, _receita]] if m.get("receita", []) else []):
+		var b := _aba(a[0], a[1], x, a[2], a[3])
+		abas[a[0]] = b
+		x += a[2] + 3
 	if m.nota != "":
 		_aba("Nota", "nota", x, 66, _dizer.bind("Nota", m.nota))
-		x += 70
+		x += 69
 	if m.comparar:
-		_aba("Comparar", "comparar", x, 104, _dizer.bind("Comparar", " ".join(m.comparar)))
-	botao("Continuar", Rect2(504, 80, 112, 26), fechar)
+		_aba("Comparar", "comparar", x, 90, _dizer.bind("Comparar", " ".join(m.comparar)))
+	botao("Continuar", Rect2(522, 80, 94, 26), fechar)
 	if m.hipoteses:
 		_raciocinio()
 	else:
@@ -217,3 +217,48 @@ func _conduta() -> void:
 			c.pressed.connect(_acender.bind(id, {"nome": c.texto, "texto": i.porque}))
 		x += 204
 	_escrever("Conduta", "O escudo marca o que protege a pessoa, a cápsula marca o plano. Clique num cartão para saber por quê.")
+
+# ---------- aba da receita: a folha de volta, corrigida a caneta vermelha
+func _receita() -> void:
+	_limpar("Receita")
+	var folha := Panel.new()
+	folha.position = Vector2(8, 109)
+	folha.size = Vector2(608, 172)
+	folha.add_theme_stylebox_override("panel", caixa(Color("fffefa"), 2))
+	conteudo.add_child(folha)
+	var v := coluna(Rect2(8, 5, 594, 162), folha)
+	var n := 0
+	for x: Dictionary in devolutiva.mapa.receita:
+		if n > 0:
+			v.add_child(HSeparator.new())
+		n += 1
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 12)
+		v.add_child(h)
+		var sua := _meia_folha(h, 330)
+		linha("%d. %s" % [n, x.titulo], sua)
+		linha(x.frase, sua, Color("3a639f"))
+		if x.falhas:
+			var notas := HFlowContainer.new()
+			notas.add_theme_constant_override("h_separation", 3)
+			notas.add_theme_constant_override("v_separation", 3)
+			sua.add_child(notas)
+			for f: Dictionary in x.falhas:
+				var b := botao(f.titulo, Rect2(0, 0, get_theme_font("font", "Button").get_string_size(f.titulo, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 10, 22), _escrever.bind(f.titulo, f.porque), notas)
+				justo(b)
+				pintar(b, PEGA.errada if f.grave else PEGA.parcial)
+				b.add_theme_color_override("font_color", Color("a83a3f") if f.grave else TINTA)
+		var certa := _meia_folha(h, 236)
+		if x.falhas:
+			linha("Uma forma que funciona", certa, Color("2f7d57"))
+			linha(x.certo, certa)
+		else:
+			linha("Nada a mudar.", certa, Color("2f7d57"))
+	_escrever("Receita", "Em azul, o que você escreveu. Clique numa anotação para saber por que importa. [color=#b0402f]Vermelho[/color] muda o que acontece em casa, e amarelo é detalhe.")
+
+func _meia_folha(h: Node, largura: float) -> VBoxContainer:
+	var c := VBoxContainer.new()
+	c.custom_minimum_size.x = largura
+	c.add_theme_constant_override("separation", 1)
+	h.add_child(c)
+	return c

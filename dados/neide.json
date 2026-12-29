@@ -597,7 +597,7 @@
         "falas": [
           [
             "baixo",
-            "Voltou a ficar preto, doutor."
+            "Voltou a ficar preto."
           ]
         ],
         "respostas": {
@@ -606,7 +606,7 @@
             "neutro"
           ],
           "r_tomou": [
-            "O que o senhor passou.",
+            "O que você passou.",
             "neutro"
           ],
           "r_novo": [
@@ -1230,6 +1230,10 @@
   "maos": {
     "umidas": true
   },
+  "receita": {
+    "Omeprazol": "estômago"
+  },
+  "receita_grave": {},
   "torax": [],
   "abdome": [
     {

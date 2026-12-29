@@ -54,6 +54,7 @@ Depois de cada mudança: `verificar`, `testar` e, se mexeu no que se vê, olhe a
 - `farmacia.gd` guarda o estoque da UBS, as receitas por entregar, os pedidos e a sacola. `painel_farmacia.gd` são os balcões e a sacola, e `guia_da_farmacia.gd`, o próximo passo no canto da tela. Remédio novo nas condutas precisa entrar em `dados/farmacia.json`, em `itens` e `estoque`, ou em `fora`. O que o médico aplica no consultório entra também em `na_hora`.
 - `jornal.gd` e `painel_tv.gd` são a TV da recepção, com notícias inventadas. `bebedouro.gd` é a animação de beber água.
 - `agenda.gd` é o calendário, a fila e o prestígio. `ficha.gd` é uma consulta: achados, texto, conduta e a versão em que a pessoa volta. `regra.gd` avalia as condições escritas nos dados.
+- `receita.gd` é a receita escrita: a tabela de doses, a frase da folha, a leitura ao pé da letra e o que a pessoa conta no retorno. `painel_receita.gd` é a linha que se preenche dentro do Plano, `fita.gd`, o dia desenhado, e `folha_da_receita.gd`, a folha que se assina para encerrar. As doses ficam em `gerador/receitas.py`, e as voltas de quem seguiu um papel errado, em `gerador/leituras.py`, que roda por último sobre os casos prontos. Os desenhos saem de `ferramentas/receita.py`.
 - `corretor.gd` confere o prontuário e `avaliador.gd` monta a devolutiva.
 - `painel_*.gd` são as telas. As abas do computador herdam de `computador.gd`, e as demais, de `painel.gd`.
 - `teste_rapido.gd` e `painel_teste.gd` são o modo desenvolvedor (F2 dentro do jogo aberto por ele).
@@ -84,6 +85,8 @@ Depois de cada mudança: `verificar`, `testar` e, se mexeu no que se vê, olhe a
 - Listas de perguntas, exames e diagnósticos são iguais para pacientes parecidos.
 - O "?" explica um assunto que já está na tela. Ele não diz o que fazer com aquele paciente.
 - Na sala de espera não se vê o que só o exame mostraria.
+
+- A receita em branco ou errada não ganha aviso antes da assinatura. Só na dificuldade simples a folha diz em que remédio falta algo.
 
 **Tempo e avaliação**
 

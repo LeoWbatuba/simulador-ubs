@@ -9,7 +9,7 @@
   "falas": [
     [
       "neutro",
-      "Doutor, é rapidinho. Só vim renovar a fluoxetina."
+      "Oi, é rapidinho. Só vim renovar a fluoxetina."
     ]
   ],
   "pressao": {
@@ -478,10 +478,32 @@
         "texto": "dizer por que se pode parar",
         "porque": "Ela perguntou se é para sempre.",
         "quando": {
-          "cuidado": [
-            "Explicar a hipótese e o plano",
-            "Decidir o tratamento junto",
-            "Combinar o prazo do tratamento"
+          "qualquer": [
+            {
+              "cuidado": [
+                "Explicar a hipótese e o plano",
+                "Decidir o tratamento junto",
+                "Combinar o prazo do tratamento"
+              ]
+            },
+            {
+              "escreveu": [
+                "Prednisona",
+                "Amoxicilina",
+                "Amoxicilina-clavulanato",
+                "Cefalexina",
+                "Azitromicina",
+                "Claritromicina",
+                "Clindamicina",
+                "Doxiciclina",
+                "Ciprofloxacino",
+                "Nitrofurantoína",
+                "Sulfametoxazol com trimetoprima",
+                "Miconazol vaginal",
+                "Omeprazol",
+                "Flunarizina"
+              ]
+            }
           ]
         }
       }
@@ -1077,9 +1099,31 @@
               "texto": "responder: retirada com plano, ou manter com data",
               "porque": "As duas se defendem.",
               "quando": {
-                "cuidado": [
-                  "Retirada aos poucos, com plano",
-                  "Combinar o prazo do tratamento"
+                "qualquer": [
+                  {
+                    "cuidado": [
+                      "Retirada aos poucos, com plano",
+                      "Combinar o prazo do tratamento"
+                    ]
+                  },
+                  {
+                    "escreveu": [
+                      "Prednisona",
+                      "Amoxicilina",
+                      "Amoxicilina-clavulanato",
+                      "Cefalexina",
+                      "Azitromicina",
+                      "Claritromicina",
+                      "Clindamicina",
+                      "Doxiciclina",
+                      "Ciprofloxacino",
+                      "Nitrofurantoína",
+                      "Sulfametoxazol com trimetoprima",
+                      "Miconazol vaginal",
+                      "Omeprazol",
+                      "Flunarizina"
+                    ]
+                  }
                 ]
               }
             }
@@ -1199,6 +1243,8 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {},
+  "receita_grave": {},
   "torax": [],
   "abdome": []
 }

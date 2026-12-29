@@ -169,6 +169,29 @@
       "dias": 28
      }
     ]
+   },
+   {
+    "versao": "nos_dias_ruins",
+    "mostra": "Fluoxetina “se precisar”",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Fluoxetina": "20 mg"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [],
+       "receitas": {
+        "Fluoxetina": {
+         "se": true,
+         "quando": []
+        }
+       }
+      },
+      "dias": 14
+     }
+    ]
    }
   ]
  },
@@ -1297,6 +1320,28 @@
       "dias": 14
      }
     ]
+   },
+   {
+    "versao": "ate_hoje",
+    "mostra": "Ibuprofeno sem prazo",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ibuprofeno": "300 mg de 8 em 8 horas"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [],
+       "receitas": {
+        "Ibuprofeno": {
+         "dias": 0
+        }
+       }
+      },
+      "dias": 14
+     }
+    ]
    }
   ]
  },
@@ -1429,6 +1474,31 @@
        "cuidados": []
       },
       "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "dez_num_dia",
+    "mostra": "Paracetamol sem máximo por dia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Paracetamol": "500 mg, se doer"
+       },
+       "em_uso": {
+        "Diclofenaco": "Suspender"
+       },
+       "exames": [],
+       "cuidados": [],
+       "receitas": {
+        "Paracetamol": {
+         "quando": [],
+         "max": 0
+        }
+       }
+      },
+      "dias": 14
      }
     ]
    }
@@ -1875,6 +1945,30 @@
       "dias": 7
      }
     ]
+   },
+   {
+    "versao": "dois_de_uma_vez",
+    "mostra": "Paracetamol, dois por vez",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Paracetamol": "1 g"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Encaminhar ao dentista"
+       ],
+       "receitas": {
+        "Paracetamol": {
+         "n": 2
+        }
+       }
+      },
+      "dias": 7
+     }
+    ]
    }
   ]
  },
@@ -2004,7 +2098,12 @@
        },
        "em_uso": {},
        "exames": [],
-       "cuidados": []
+       "cuidados": [],
+       "receitas": {
+        "Amoxicilina": {
+         "dias": 0
+        }
+       }
       },
       "dias": 7
      }
@@ -2571,7 +2670,12 @@
        },
        "em_uso": {},
        "exames": [],
-       "cuidados": []
+       "cuidados": [],
+       "receitas": {
+        "Omeprazol": {
+         "dias": 0
+        }
+       }
       },
       "dias": 56
      }
@@ -2608,6 +2712,46 @@
        "cuidados": []
       },
       "dias": 28
+     }
+    ]
+   },
+   {
+    "versao": "sobrou_bacteria",
+    "mostra": "H. pylori tratado por 7 dias",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {},
+       "em_uso": {},
+       "exames": [
+        "Pesquisa de H. pylori"
+       ],
+       "cuidados": []
+      },
+      "dias": 14
+     },
+     {
+      "conduta": {
+       "remedios": {
+        "Amoxicilina": "1 g",
+        "Claritromicina": "500 mg",
+        "Omeprazol": "20 mg"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Explicar a hipótese e o plano"
+       ],
+       "receitas": {
+        "Amoxicilina": {
+         "dias": 7
+        },
+        "Claritromicina": {
+         "dias": 7
+        }
+       }
+      },
+      "dias": 42
      }
     ]
    }
@@ -3036,7 +3180,15 @@
        },
        "em_uso": {},
        "exames": [],
-       "cuidados": []
+       "cuidados": [],
+       "receitas": {
+        "Omeprazol": {
+         "quando": [
+          "1 vez"
+         ],
+         "comida": ""
+        }
+       }
       },
       "dias": 56
      }
@@ -3470,6 +3622,37 @@
       "dias": 5
      }
     ]
+   },
+   {
+    "versao": "cinco_vezes",
+    "mostra": "Furosemida à noite",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Furosemida": "40 mg à noite"
+       },
+       "em_uso": {
+        "Ibuprofeno": "Suspender"
+       },
+       "exames": [
+        "Creatinina",
+        "Potássio"
+       ],
+       "cuidados": [
+        "Pesar-se todo dia"
+       ],
+       "receitas": {
+        "Furosemida": {
+         "quando": [
+          "noite"
+         ]
+        }
+       }
+      },
+      "dias": 7
+     }
+    ]
    }
   ]
  },
@@ -3899,6 +4082,32 @@
        "em_uso": {},
        "exames": [],
        "cuidados": []
+      },
+      "dias": 2
+     }
+    ]
+   },
+   {
+    "versao": "igualzinho",
+    "mostra": "Cefalexina uma vez por dia",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Cefalexina": "1 g por dia"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Marcar a borda com caneta"
+       ],
+       "receitas": {
+        "Cefalexina": {
+         "quando": [
+          "1 vez"
+         ]
+        }
+       }
       },
       "dias": 2
      }
@@ -4528,7 +4737,12 @@
        },
        "em_uso": {},
        "exames": [],
-       "cuidados": []
+       "cuidados": [],
+       "receitas": {
+        "Amoxicilina": {
+         "dias": 0
+        }
+       }
       },
       "dias": 7
      }
@@ -4997,7 +5211,13 @@
        },
        "em_uso": {},
        "exames": [],
-       "cuidados": []
+       "cuidados": [],
+       "receitas": {
+        "Escopolamina": {
+         "se": false,
+         "max": 0
+        }
+       }
       },
       "dias": 56
      }
@@ -5310,6 +5530,32 @@
       "dias": 7
      }
     ]
+   },
+   {
+    "versao": "no_canteiro",
+    "mostra": "Doxazosina, dose alta no começo",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Doxazosina": "4 mg"
+       },
+       "em_uso": {
+        "Antigripal": "Suspender"
+       },
+       "exames": [],
+       "cuidados": [
+        "Sonda para esvaziar a bexiga"
+       ],
+       "receitas": {
+        "Doxazosina": {
+         "ap": 1
+        }
+       }
+      },
+      "dias": 7
+     }
+    ]
    }
   ]
  },
@@ -5489,6 +5735,34 @@
        "em_uso": {},
        "exames": [],
        "cuidados": []
+      },
+      "dias": 7
+     }
+    ]
+   },
+   {
+    "versao": "quando_apertava",
+    "mostra": "Lactulose “se precisar”",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Lactulose": "15 mL"
+       },
+       "em_uso": {
+        "Tramadol": "Suspender"
+       },
+       "exames": [],
+       "cuidados": [
+        "Enema para esvaziar o intestino",
+        "Explicar a hipótese e o plano"
+       ],
+       "receitas": {
+        "Lactulose": {
+         "se": true,
+         "quando": []
+        }
+       }
       },
       "dias": 7
      }
@@ -7177,6 +7451,32 @@
       "dias": 28
      }
     ]
+   },
+   {
+    "versao": "cafe_com_leite",
+    "mostra": "Ferro junto do café",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Sulfato ferroso": "3 comprimidos por dia"
+       },
+       "em_uso": {},
+       "exames": [
+        "Hemograma"
+       ],
+       "cuidados": [
+        "Explicar a hipótese e o plano"
+       ],
+       "receitas": {
+        "Sulfato ferroso": {
+         "comida": ""
+        }
+       }
+      },
+      "dias": 28
+     }
+    ]
    }
   ]
  },
@@ -8296,6 +8596,30 @@
       "dias": 5
      }
     ]
+   },
+   {
+    "versao": "uma_por_dia",
+    "mostra": "Nitrofurantoína, sem o intervalo",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Nitrofurantoína": "100 mg"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Combinar sinais para voltar antes"
+       ],
+       "receitas": {
+        "Nitrofurantoína": {
+         "quando": []
+        }
+       }
+      },
+      "dias": 7
+     }
+    ]
    }
   ]
  },
@@ -8721,6 +9045,32 @@
        "cuidados": []
       },
       "dias": 8
+     }
+    ]
+   },
+   {
+    "versao": "guardou_o_outro",
+    "mostra": "Azitromicina pela metade",
+    "passos": [
+     {
+      "conduta": {
+       "remedios": {
+        "Ceftriaxona": "500 mg",
+        "Azitromicina": "500 mg"
+       },
+       "em_uso": {},
+       "exames": [],
+       "cuidados": [
+        "Avisar e tratar as parcerias",
+        "Camisinha até o resultado"
+       ],
+       "receitas": {
+        "Azitromicina": {
+         "n": 1
+        }
+       }
+      },
+      "dias": 7
      }
     ]
    }

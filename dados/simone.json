@@ -1491,6 +1491,10 @@
       "estendidas": 2
     }
   },
+  "receita": {
+    "Ceftriaxona": "rim"
+  },
+  "receita_grave": {},
   "torax": [],
   "abdome": [
     {

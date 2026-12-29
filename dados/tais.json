@@ -9,7 +9,7 @@
   "falas": [
     [
       "sorriso",
-      "Doutor, é rapidinho. Só vim renovar a fluoxetina."
+      "Oi, é rapidinho. Só vim renovar a fluoxetina."
     ]
   ],
   "pressao": {
@@ -832,7 +832,7 @@
         "falas": [
           [
             "baixo",
-            "Doutor, minha irmã não dorme há duas noites. Pediu demissão e gastou o que não tem."
+            "Olha, minha irmã não dorme há duas noites. Pediu demissão e gastou o que não tem."
           ],
           [
             "baixo",
@@ -953,7 +953,7 @@
         "falas": [
           [
             "baixo",
-            "Doutor, minha irmã não dorme há duas noites. Pediu demissão e gastou o que não tem."
+            "Olha, minha irmã não dorme há duas noites. Pediu demissão e gastou o que não tem."
           ],
           [
             "baixo",
@@ -1141,6 +1141,8 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {},
+  "receita_grave": {},
   "torax": [],
   "abdome": []
 }

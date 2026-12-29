@@ -427,13 +427,8 @@
         "quando": {
           "qualquer": [
             {
-              "remedio": [
+              "escreveu": [
                 "Escopolamina"
-              ],
-              "cuidado": [
-                "Ensinar como tomar ou usar",
-                "Combinar o prazo do tratamento",
-                "Explicar a hipótese e o plano"
               ]
             },
             {
@@ -542,14 +537,11 @@
       {
         "nome": "todo_dia",
         "quando": {
-          "remedio": [
-            "Escopolamina"
-          ],
-          "sem_cuidado": [
-            "Explicar a hipótese e o plano",
-            "Ensinar como tomar ou usar",
-            "Combinar o prazo do tratamento"
-          ]
+          "leitura": {
+            "Escopolamina": [
+              "todo_dia"
+            ]
+          }
         },
         "falas": [
           [
@@ -637,6 +629,7 @@
           },
           "porque": "O que relaxa o intestino na crise também o segura fora dela. Tomado todo dia, secou a boca e prendeu o que já prendia."
         },
+        "papel": "Dizia todo dia. Eu até estranhei, e tomei.",
         "em_uso": [
           "Escopolamina"
         ],
@@ -947,6 +940,8 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {},
+  "receita_grave": {},
   "torax": [],
   "abdome": []
 }

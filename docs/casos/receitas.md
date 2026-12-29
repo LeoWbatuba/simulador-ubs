@@ -1,5 +1,7 @@
 # Receita esperada de cada paciente
 
+> **No jogo desde 29/12/2026.** Como a folha funciona, as doses aceitas e que erros têm volta própria estão em [A receita escrita](receita-escrita.md). Esta página é o rascunho clínico que veio antes, e nem tudo dela entrou: o que se escreve sobre remédio em uso, como “suspender o remédio” sem dizer qual, ainda é botão.
+
 O paciente cumpre o que está escrito, não o que o médico quis dizer. O erro só aparece no retorno, quando ele conta como tomou. Se o jogador não perguntar, o tratamento parece ter falhado e o próximo erro é aumentar a dose.
 
 ## O que uma receita precisa dizer

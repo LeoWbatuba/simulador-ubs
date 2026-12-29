@@ -562,6 +562,141 @@
     },
     "versoes": [
       {
+        "demora": 7,
+        "exame": {
+          "Estado geral": "Bom estado geral, sorri. Orientada.",
+          "Pele e mucosas": "Coradas e hidratadas. Olhos brancos.",
+          "Ausculta cardíaca": "Ritmo regular em 2 tempos, sem sopros. FC 74 bpm.",
+          "Abdome": "Plano, macio, ruídos presentes, sem dor.",
+          "Exame íntimo": "Não precisa repetir hoje.",
+          "Temperatura e SpO2": "Temperatura 36,4 °C. FR 16 irpm. Saturação 98% em ar ambiente."
+        },
+        "pressao": {
+          "sistolica": 130,
+          "diastolica": 80,
+          "frequencia": 74
+        },
+        "balanca": "Balança: peso 68 kg, altura 1,57 m, IMC 27,6 kg/m²",
+        "andar": {
+          "vel": 0.92,
+          "manca": 0.2
+        },
+        "abdome": [],
+        "nome": "quando_apertava",
+        "quando": {
+          "cuidado": [
+            "Enema para esvaziar o intestino",
+            "Chamar o SAMU agora",
+            "Enviar ao hospital hoje"
+          ],
+          "acao": {
+            "Tramadol": [
+              "Suspender"
+            ]
+          },
+          "leitura": {
+            "Lactulose": [
+              "se_precisar"
+            ]
+          }
+        },
+        "falas": [
+          [
+            "neutro",
+            "Foi um alívio. Aí começou a prender de novo."
+          ]
+        ],
+        "respostas": {
+          "r_dor": [
+            "Um peso embaixo, no fim do dia.",
+            "neutro"
+          ],
+          "r_tomou": [
+            "Larguei o forte. O xarope, quando apertava. Ele demora.",
+            "neutro"
+          ],
+          "r_novo": [
+            "Vou dia sim, dois não. Duro.",
+            "baixo"
+          ]
+        },
+        "desfecho": "igual",
+        "avaliacao": {
+          "dados": [
+            "r_dor",
+            "r_tomou",
+            "r_novo"
+          ],
+          "seguranca": [
+            {
+              "texto": "não voltar ao tramadol",
+              "porque": "Prende de novo, com ou sem xarope.",
+              "quando": {
+                "nao_usa": [
+                  "Tramadol"
+                ]
+              }
+            }
+          ],
+          "plano": [
+            {
+              "texto": "escrever o xarope para todo dia",
+              "porque": "A dose se ajusta para uma evacuação macia por dia.",
+              "quando": {
+                "escreveu": [
+                  "Lactulose"
+                ]
+              }
+            },
+            {
+              "texto": "cuidar do joelho",
+              "porque": "É a dor que a levou ao pronto-socorro.",
+              "quando": {
+                "cuidado": [
+                  "Exercício ou fisioterapia",
+                  "Peso, sono e atividade física",
+                  "Calor local e postura"
+                ]
+              }
+            },
+            {
+              "texto": "combinar o que faz voltar antes",
+              "porque": "Dois dias sem ir, ou a aguinha outra vez.",
+              "quando": {
+                "cuidado": [
+                  "Combinar sinais para voltar antes"
+                ]
+              }
+            }
+          ],
+          "evitar": [
+            {
+              "texto": "anti-inflamatório para o joelho",
+              "porque": "Aos 64, o rim e o estômago pagam.",
+              "quando": {
+                "remedio": [
+                  "Ibuprofeno",
+                  "Diclofenaco",
+                  "Naproxeno",
+                  "Ácido acetilsalicílico"
+                ]
+              }
+            }
+          ],
+          "principal": {
+            "Constipação funcional": {
+              "vale": 1
+            },
+            "Fezes impactadas": {
+              "vale": 0.6,
+              "nota": "Foi. Ainda não entalou de novo."
+            }
+          },
+          "porque": "A lactulose segura água dentro do intestino e leva um a dois dias para agir. Todo dia, ela evita. Na hora do aperto, chega atrasada."
+        },
+        "papel": "Dizia “se precisar”. Quando eu precisava, já era tarde."
+      },
+      {
         "nome": "aliviou",
         "quando": {
           "cuidado": [
@@ -1107,6 +1242,8 @@
   "boca": {},
   "reflexos": {},
   "maos": {},
+  "receita": {},
+  "receita_grave": {},
   "torax": [],
   "abdome": [
     {

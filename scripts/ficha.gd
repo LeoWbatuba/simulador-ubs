@@ -133,6 +133,7 @@ func _virar_retorno() -> void: # troca falas, respostas e exame pela versão que
 	caso.falas = v.falas
 	caso.criticas = v.get("criticas", r.criticas)
 	caso.avaliacao = v.get("avaliacao", {})
+	caso.receita = caso.get("receita", {}).merged(v.get("receita", {}), true)
 	caso.desfecho = v.get("desfecho", "igual")
 	parou = v.get("parou", false)
 	caso.traje = v.get("traje", caso.id) # quem sarou muda de cara
@@ -161,12 +162,27 @@ func _combinados(v: Dictionary) -> Array: # o que você acertou da última vez, 
 	var antes := _conduta_de(numero - 1)
 	var falhou: Variant = v.get("falhou", [])
 	var saida := []
+	if antes.get("receitas", {}):
+		saida.append(_acerto("c_receita", "A receita", {"curto": "E a receita?", "pergunta": "Deu para entender a receita?", "sim": v.get("papel", _do_papel(antes))}, true))
 	for c: String in antes.get("cuidados", []):
 		if falas.cuidados.has(c):
 			saida.append(_acerto("c_" + c, "O combinado (%s)" % c, falas.cuidados[c], falhou is Array and c not in falhou))
 	if antes.get("exames", []):
 		saida.append(_acerto("c_exames", "Exames pedidos", falas.exames, antes.exames.all(func(e: String) -> bool: return chegada(e, _data_de(numero - 1)) <= data)))
 	return saida
+
+func _do_papel(antes: Dictionary) -> String: # o que a pessoa diz da folha que levou. O erro sem volta própria foi pego pela farmácia
+	if antes.mal_escrito.is_empty():
+		return Receita.CLARA[absi(hash(caso.id + str(numero))) % Receita.CLARA.size()]
+	var original := ler(caminho_do_caso)
+	original.receita = original.get("receita", {}).merged(_receita_da_versao(ler(_caminho(numero - 1)).get("versao", "")), true)
+	return " ".join(antes.mal_escrito.slice(0, 2).map(func(r: String) -> String: return Receita.contar(r, antes.receitas[r], antes.leitura[r], original)))
+
+func _receita_da_versao(v: String) -> Dictionary:
+	for x: Dictionary in ler(caminho_do_caso).retorno.versoes:
+		if x.nome == v:
+			return x.get("receita", {})
+	return {}
 
 func _acerto(id: String, nome: String, f: Dictionary, sim: bool) -> Dictionary:
 	return {"id": id, "rotulo": nome, "curto": f.curto, "pergunta": f.pergunta, "resposta": f.sim if sim else f.nao, "expressao": "neutro" if sim else "baixo", "secoes": ["Subjetivo"]}
@@ -203,7 +219,7 @@ func _serve(q: Dictionary, tudo: Dictionary) -> bool: # se, na data desta consul
 	return Regra.vale(q, tudo, perguntas_anteriores())
 
 func _historico() -> Dictionary: # o remédio é o da última consulta; exames, cuidados e retiradas se acumulam
-	var tudo := {"remedios": _conduta_de(numero - 1).get("remedios", {}), "exames": [], "cuidados": [], "em_uso": {}, "escada": {}, "examinou": [], "pressao_certa": ler(_caminho(numero - 1)).get("pressao_certa", false)}
+	var tudo := {"remedios": _conduta_de(numero - 1).get("remedios", {}), "leitura": _conduta_de(numero - 1).get("leitura", {}), "mal_escrito": _conduta_de(numero - 1).get("mal_escrito", []), "exames": [], "cuidados": [], "em_uso": {}, "escada": {}, "examinou": [], "pressao_certa": ler(_caminho(numero - 1)).get("pressao_certa", false)}
 	for n in range(1, numero):
 		if ler(_caminho(n)).get("parou", false): # já não tomava quando chegou àquela consulta
 			for r: String in caso.get("em_uso", []):
@@ -275,7 +291,7 @@ func prazo(dias: int) -> int: # já encerrada: o retorno pedido, a menos que a p
 	return saida
 
 func completa(c: Dictionary) -> Dictionary: # a conduta, com o que a pessoa segue tomando e o que você examinou
-	return c.merged({"usando": c.remedios.keys() + ja_usa().filter(func(r: String) -> bool: return c.em_uso.get(r, "") != "Suspender"),
+	return c.merged(Receita.lida(c, caso)).merged({"usando": c.remedios.keys() + ja_usa().filter(func(r: String) -> bool: return c.em_uso.get(r, "") != "Suspender"),
 		"examinou": caso.exame.keys().filter(examinou), "pressao_certa": pressao_certa()})
 
 func examinou(e: String) -> bool:
@@ -371,6 +387,7 @@ static func conduta_em_texto(c: Dictionary) -> String:
 
 func encerrar(nova: Dictionary) -> bool:
 	conduta = nova
+	conduta.merge(Receita.lida(nova, caso), true)
 	if salvar():
 		return true
 	conduta = {}
